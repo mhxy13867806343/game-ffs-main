@@ -961,7 +961,7 @@
         </div>
       </div>
 
-      <!-- 四大超空间折跃目的地选择 -->
+      <!-- 超空间折跃目的地选择 ({{ warpDestinations.length }}) -->
       <div class="space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-indigo-300 flex items-center gap-1.5">
@@ -1499,12 +1499,12 @@
         </div>
       </div>
 
-      <!-- 四大轨道机动姿态选择 -->
+      <!-- 轨道机动姿态选择 -->
       <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="text-lg">🪐</span>
-            <h3 class="text-sm font-bold text-white uppercase tracking-wider">四大星海轨道机动姿态 (Orbital Maneuvers)</h3>
+            <h3 class="text-sm font-bold text-white uppercase tracking-wider">{{ orbitalManeuversList.length }} 大星海轨道机动姿态 (Orbital Maneuvers)</h3>
           </div>
           <span class="text-xs text-gray-400">选择天体引力捕获与轨道突防策略</span>
         </div>
@@ -1873,7 +1873,7 @@
         </div>
       </div>
 
-      <!-- 四大神话载具原型 -->
+      <!-- 神话载具原型 ({{ mythicVehicleArchetypes.length }}) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10">
         <div
           v-for="archetype in mythicVehicleArchetypes"
@@ -2129,7 +2129,7 @@
         </div>
       </div>
 
-      <!-- 四大海陆空折跃载具原型 -->
+      <!-- 海陆空折跃载具原型 -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div
           v-for="archetype in warpDriveArchetypes"
