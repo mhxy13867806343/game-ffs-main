@@ -2319,7 +2319,7 @@ const runSimulatedSpecAudit = () => {
   specAuditStep.value = 1
   specAuditLogs.value.unshift({
     time: new Date().toLocaleTimeString(),
-    text: `[Stage 1/5] 提取 16 卷白皮书核心 AST 规范节点 (Strictness: ${contractStrictness.value}%)...`,
+    text: `[Stage 1/5] 提取 ${whitepapersList.length} 卷白皮书核心 AST 规范节点 (Strictness: ${contractStrictness.value}%)...`,
     color: 'text-teal-300'
   })
 
