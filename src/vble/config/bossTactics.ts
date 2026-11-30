@@ -228,3 +228,11 @@ export const bossTacticsList: BossTacticItem[] = [
     rewards: '海皇三叉戟、克拉肯墨囊、42,000G'
   }
 ]
+
+export function getBossTacticById(id: string): BossTacticItem | undefined {
+  return bossTacticsList.find(b => b.id === id)
+}
+
+export function hasBossTactic(id: string): boolean {
+  return Boolean(id && getBossTacticById(id))
+}

@@ -1039,7 +1039,11 @@
             <span class="text-[10px] text-amber-400 font-mono">
               {{ m.exp }} EXP
             </span>
-            <router-link :to="'/vble/bosses/' + m.id" @click.stop>
+            <router-link
+              v-if="hasBossTactic(m.id)"
+              :to="'/vble/bosses/' + m.id"
+              @click.stop
+            >
               <n-button size="tiny" round secondary type="error">
                 独立战术详单 →
               </n-button>
@@ -2247,6 +2251,7 @@ import { ref, computed, watch, onUnmounted, type Directive } from 'vue'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
 import { getGodotNoticesByListPath } from '../config/godotNoticesConfig'
+import { hasBossTactic } from '../config/bossTactics'
 
 const monstersGodotNotices = getGodotNoticesByListPath('/vble/monsters')
 
