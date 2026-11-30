@@ -2777,7 +2777,7 @@ const broadcastChannels: BroadcastChannel[] = [
   },
   {
     id: 'relic_genesis',
-    name: '太古十二圣器觉醒通告 (Primordial Relic Awakening Gazette)',
+    name: '太古圣器觉醒通告 (Primordial Relic Awakening Gazette)',
     tag: '奇迹通告',
     icon: '✨',
     summary: '王者之剑/诸神之黄昏+10破限开光，全域攻击上限突破',
