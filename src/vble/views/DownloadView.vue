@@ -97,7 +97,7 @@
       </button>
     </div>
 
-    <!-- TAB 1: 官方 4 大网盘渠道与多平台安装包 -->
+    <!-- TAB 1: 官方网盘渠道与多平台安装包 -->
     <div v-show="activeTab === 'downloads'" class="space-y-8">
       <!-- 核心概览横幅：规格参数卡片 -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
@@ -126,7 +126,7 @@
         </div>
       </div>
 
-      <!-- 四网盘卡片矩阵 -->
+      <!-- 网盘卡片矩阵 -->
       <section class="space-y-4">
         <!-- 网盘分流实时测速与最优链路推荐沙盘 (Mirror Latency & Benchmark Studio) -->
         <div class="p-5 rounded-2xl bg-gradient-to-r from-blue-950/40 via-slate-900 to-cyan-950/40 border border-cyan-500/30 shadow-lg space-y-4">
@@ -141,7 +141,7 @@
                 </h3>
               </div>
               <p class="text-xs text-gray-400 mt-1">
-                实时模拟探测四大网盘直连节点延迟 (Ping)、满速下载带宽预估与网络稳定性，自动推荐当前网络环境下的最优分流通道。
+                实时模拟探测 {{ channels.length }} 大网盘直连节点延迟 (Ping)、满速下载带宽预估与网络稳定性，自动推荐当前网络环境下的最优分流通道。
               </p>
             </div>
             <div class="flex items-center gap-2">
@@ -160,7 +160,7 @@
             </div>
           </div>
 
-          <!-- 4 大网盘测速状态卡片 -->
+          <!-- 网盘测速状态卡片 -->
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div
               v-for="bench in mirrorBenchmarks"
@@ -1610,9 +1610,9 @@
         </div>
 
         <div class="p-3 rounded-lg bg-slate-900/50 border border-slate-800/80">
-          <div class="font-bold text-amber-300 mb-1">Q: 四个网盘下载的内容有什么区别吗？选择哪个好？</div>
+          <div class="font-bold text-amber-300 mb-1">Q: 各网盘下载的内容有什么区别吗？选择哪个好？</div>
           <div class="text-gray-300 leading-relaxed">
-            A: 四大网盘同步发布完全一致的官方 Release 安装包。推荐优先使用 123云盘，可直接在网页端不限速下载；若已有百度网盘 SVIP 或夸克 VIP，亦可一键转存至个人网盘满速拉取。
+            A: {{ channels.length }} 大网盘同步发布完全一致的官方 Release 安装包。推荐优先使用 123云盘，可直接在网页端不限速下载；若已有百度网盘 SVIP 或夸克 VIP，亦可一键转存至个人网盘满速拉取。
           </div>
         </div>
 
@@ -1741,7 +1741,7 @@ const mirrorBenchmarks = ref<MirrorBenchmark[]>([
 const runMirrorBenchmark = () => {
   if (isBenchmarking.value) return
   isBenchmarking.value = true
-  message.loading('正在并发探测 4 大网盘 CDN 节点直连延迟与下行带宽...', { duration: 1200 })
+  message.loading(`正在并发探测 ${channels.length} 大网盘 CDN 节点直连延迟与下行带宽...`, { duration: 1200 })
 
   setTimeout(() => {
     const p123 = Math.floor(15 + Math.random() * 8)
@@ -2486,7 +2486,7 @@ const copyText = async (text: string, label: string) => {
 const copyAllStatusText = ref('复制完整分享文案')
 const isShareModalVisible = ref(false)
 const shareModalContent = ref('')
-const shareModalTitle = ref('4 大网盘分享文案')
+const shareModalTitle = ref(`${channels.length} 大网盘分享文案`)
 
 const copyCode = async (code: string, channelName: string) => {
   try {
@@ -2524,14 +2524,14 @@ const copyAllShareText = async () => {
     copyAllStatusText.value = '✓ 已复制完整文案！'
     notification.success({
       title: '分享文案复制成功',
-      content: '已复制 4 大网盘分享文案，可直接粘贴至群聊发送给玩家！',
+      content: `已复制 ${channels.length} 大网盘分享文案，可直接粘贴至群聊发送给玩家！`,
       duration: 4000
     })
     setTimeout(() => {
       copyAllStatusText.value = '复制完整分享文案'
     }, 3500)
   } catch {
-    shareModalTitle.value = '4 大网盘完整分享文案'
+    shareModalTitle.value = `${channels.length} 大网盘完整分享文案`
     shareModalContent.value = text
     isShareModalVisible.value = true
   }
