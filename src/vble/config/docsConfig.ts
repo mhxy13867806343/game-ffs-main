@@ -24,7 +24,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     title: '世界圣经与叙事世界观 (World Bible & Narrative Design)',
     category: '叙事架构',
     summary: '奠定泰空、巴尔、第三融合世界以及虚无次元的宇宙观与三大世代历史编年史，含主线节拍追踪矩阵。',
-    keyFeatures: ['四大始源水晶法则', '艾克斯德斯千年起源', '主线节拍追踪矩阵', '虚空裂隙坍缩原理', '门户对照：WLD-C02 命名台账（未裁定）'],
+    keyFeatures: ['始源水晶法则', '艾克斯德斯千年起源', '主线节拍追踪矩阵', '虚空裂隙坍缩原理', '门户对照：WLD-C02 命名台账（未裁定）'],
     relatedRoute: { label: '史诗剧情编年史', path: '/vble/story', icon: '📜' }
   },
   {
@@ -221,8 +221,8 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '23_RUIN_METEOR_REEF',
     title: '陨星之礁与远古失落遗迹 (Ruin Meteor Reef Design)',
     category: '空间关卡',
-    summary: '天外陨石星礁迷宫、四大礁区布局、勘探数据草案、着陆/返航状态流转与测试用例附录。',
-    keyFeatures: ['四大星礁分区布局表', '着陆与返航流转协议', '水下遗迹氧气倒计时', '边界验收测试用例集', '门户对照：登礁返海模拟与用例差异'],
+    summary: '天外陨石星礁迷宫、礁区布局、勘探数据草案、着陆/返航状态流转与测试用例附录。',
+    keyFeatures: ['星礁分区布局表', '着陆与返航流转协议', '水下遗迹氧气倒计时', '边界验收测试用例集', '门户对照：登礁返海模拟与用例差异'],
     relatedRoute: { label: '地下城秘境拓扑', path: '/vble/dungeons', icon: '☄️' }
   },
   {
