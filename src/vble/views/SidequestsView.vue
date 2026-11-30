@@ -15,7 +15,7 @@
             <span>🗺️</span> 支线全域考据：时空寻宝与隐藏秘境沙盘工坊
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
-            涵盖西方王城王冠之托、星界缎带传承、大陆十六环陆行鸟巡礼，乃至四方神殿远古石板与极罕彩尾神兵。全新实装全域时空寻宝与隐秘藏宝库推演沙盘。
+            涵盖西方王城王冠之托、星界缎带传承、大陆 {{ chocoboCheckpoints.length }} 环陆行鸟巡礼，乃至四方神殿远古石板与极罕彩尾神兵。全新实装全域时空寻宝与隐秘藏宝库推演沙盘。
           </p>
           <div class="mt-3 flex flex-wrap items-center gap-2">
             <span class="text-xs text-amber-300/80 font-medium">相关权威白皮书：</span>
@@ -96,7 +96,7 @@
       </div>
     </div>
 
-    <!-- VOL.07 §5-§7 十大史诗支线 (SQ-01~10)、可错过截止状态机与斗技场/赛鸟赔率契约工坊 (v2.2.367) -->
+    <!-- VOL.07 §5-§7 史诗支线 (SQ-01~10)、可错过截止状态机与斗技场/赛鸟赔率契约工坊 (v2.2.367) -->
     <div
       id="vol07-sidequest-contract-studio"
       class="rounded-2xl border border-amber-500/30 bg-gradient-to-br from-slate-950 via-amber-950/15 to-slate-900 p-4 sm:p-5 space-y-4"
@@ -112,7 +112,7 @@
             </span>
           </div>
           <h2 class="text-base sm:text-lg font-extrabold text-white">
-            🏇 VOL.07 十大史诗支线总表 (SQ-01~10)、斗技场下注置换表与陆行鸟赛跑赔率 (0.9 抽水) 验算工坊
+            🏇 VOL.07 {{ vol07QuestSheet.length }} 大史诗支线总表 (SQ-01~10)、斗技场下注置换表与陆行鸟赛跑赔率 (0.9 抽水) 验算工坊
           </h2>
         </div>
         <div class="flex flex-wrap gap-1.5">
@@ -139,7 +139,7 @@
       <div v-if="vol07StudioTab === 'quests'" class="space-y-4 text-xs">
         <div class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2 overflow-x-auto">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-bold text-amber-300 text-sm">📜 §5 十大史诗支线数据总表 (SQ-01 ~ SQ-10)</span>
+            <span class="font-bold text-amber-300 text-sm">📜 §5 {{ vol07QuestSheet.length }} 大史诗支线数据总表 (SQ-01 ~ SQ-10)</span>
             <div class="flex items-center gap-2">
               <span class="text-gray-400">测试主线章节进度 (验证 SQ-AC-02 第18章截止):</span>
               <span class="font-mono font-bold text-cyan-300">第 {{ simCurrentChapter }} 章</span>
@@ -388,15 +388,15 @@
       </div>
     </div>
 
-    <!-- SQ-11 大陆十六环陆行鸟巡礼与幻影背心秘境跑道 (基于 Godot chocobo_circuit_route.gd / service.gd / reward.gd 实机规范) -->
+    <!-- SQ-11 大陆陆行鸟巡礼与幻影背心秘境跑道 (基于 Godot chocobo_circuit_route.gd / service.gd / reward.gd 实机规范) -->
     <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900/90 to-yellow-950/40 border border-amber-500/50 shadow-xl space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-500/30 pb-2.5">
         <div class="flex items-center gap-2">
           <span class="text-xl">🐤</span>
-          <h3 class="text-base sm:text-lg font-bold text-amber-300">SQ-11 大陆十六环陆行鸟巡礼与幻影背心秘境跑道 (Chocobo Circuit & Mirage Vest)</h3>
+          <h3 class="text-base sm:text-lg font-bold text-amber-300">SQ-11 大陆 {{ chocoboCheckpoints.length }} 环陆行鸟巡礼与幻影背心秘境跑道 (Chocobo Circuit & Mirage Vest)</h3>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap">
-          <n-tag type="warning" size="small" round strong>全域 16 环顺序传感器</n-tag>
+          <n-tag type="warning" size="small" round strong>全域 {{ chocoboCheckpoints.length }} 环顺序传感器</n-tag>
           <n-tag type="info" size="small" round>后山饲养所试炼</n-tag>
           <n-tag type="success" size="small" round>终极防具：幻影背心 (Item 2095)</n-tag>
         </div>
@@ -410,7 +410,7 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div class="p-3.5 rounded-xl bg-slate-950/80 border border-amber-800/40 space-y-1.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-amber-400">🏁 16 环单调递增打卡序列</span>
+            <span class="text-xs font-bold text-amber-400">🏁 {{ chocoboCheckpoints.length }} 环单调递增打卡序列</span>
             <n-tag size="tiny" type="warning">MONOTONIC</n-tag>
           </div>
           <div class="text-[11px] text-gray-400">
@@ -448,12 +448,12 @@
         </div>
       </div>
 
-      <!-- 交互演练台：陆行鸟 16 环全域巡礼打卡推演台 -->
+      <!-- 交互演练台：陆行鸟全域巡礼打卡推演台 -->
       <div class="p-4 rounded-xl bg-slate-950/90 border border-amber-500/40 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/20 pb-2">
           <div class="flex items-center gap-2">
             <span class="text-lg">🗺️</span>
-            <span class="font-bold text-amber-300">陆行鸟 16 环全域巡礼打卡推演台 (Chocobo Circuit Simulator)</span>
+            <span class="font-bold text-amber-300">陆行鸟 {{ chocoboCheckpoints.length }} 环全域巡礼打卡推演台 (Chocobo Circuit Simulator)</span>
           </div>
           <div class="flex items-center gap-2">
             <n-button size="tiny" secondary type="warning" @click="resetChocoboCircuit">
@@ -469,8 +469,8 @@
         <div>
           <div class="flex items-center justify-between text-xs mb-1">
             <span class="text-gray-300 font-bold">
-              当前巡礼进度: <span class="text-amber-400 font-mono">环号 #{{ currentChocoboStep }} / 16</span>
-              <span v-if="currentChocoboStep === 16" class="text-emerald-400 ml-2 font-bold">🎉 16 环全域闭环达成！</span>
+              当前巡礼进度: <span class="text-amber-400 font-mono">环号 #{{ currentChocoboStep }} / {{ chocoboCheckpoints.length }}</span>
+              <span v-if="currentChocoboStep === chocoboCheckpoints.length" class="text-emerald-400 ml-2 font-bold">🎉 {{ chocoboCheckpoints.length }} 环全域闭环达成！</span>
             </span>
             <span class="text-gray-400 text-[11px]">滑动模拟骑乘穿圈</span>
           </div>
@@ -503,7 +503,7 @@
           </div>
         </div>
 
-        <!-- 16 环微缩雷达点阵 -->
+        <!-- 环微缩雷达点阵 -->
         <div class="grid grid-cols-4 sm:grid-cols-8 gap-1.5 pt-1">
           <div
             v-for="cp in chocoboCheckpoints"
@@ -2423,7 +2423,7 @@ const resetSearch = () => {
   searchKeyword.value = ''
 }
 
-// ================= 陆行鸟 16 环全域巡礼模拟器 (chocobo_circuit_route.gd) =================
+// ================= 陆行鸟全域巡礼模拟器 (chocobo_circuit_route.gd) =================
 interface ChocoboCheckpoint {
   index: number
   coords: string
@@ -2448,7 +2448,7 @@ const chocoboCheckpoints: ChocoboCheckpoint[] = [
   { index: 13, coords: '(280, 672)', label: '影乡西侧', alias: '沉睡大陆边缘', desc: '迷雾笼罩的影之部族隐秘森林外缘。' },
   { index: 14, coords: '(600, 640)', label: '西山南缘', alias: '沉睡大陆边缘', desc: '西侧断崖巨岩南侧的山麓通道。' },
   { index: 15, coords: '(800, 448)', label: '北部山体南缘', alias: '北之山外圈', desc: '北之山脉南坡，准备折返终点。' },
-  { index: 16, coords: '(920, 760)', label: '西林归还点', alias: '终点归还', desc: '重返后山饲养所林地，完成 16 环全域闭环！' }
+  { index: 16, coords: '(920, 760)', label: '西林归还点', alias: '终点归还', desc: '重返后山饲养所林地，完成全域闭环！' }
 ]
 
 const currentChocoboStep = ref(1)
@@ -3912,7 +3912,7 @@ const copyEpochQuestScript = () => {
   message?.success('已复制 Godot 4.6 LTS 支线任务源码到剪贴板！')
 }
 
-// VOL.07 §5-§7 十大史诗支线总表、斗技场置换与陆行鸟赛跑赔率契约工坊 (v2.2.367)
+// VOL.07 §5-§7 史诗支线总表、斗技场置换与陆行鸟赛跑赔率契约工坊 (v2.2.367)
 const scrollToVol07ContractStudio = () => {
   document.getElementById('vol07-sidequest-contract-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
