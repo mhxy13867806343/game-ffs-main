@@ -4541,7 +4541,7 @@ const pioneerArchetypes: PioneerArchetype[] = [
     role: '全系精通 / 创世神座',
     icon: '👑',
     tagType: 'success',
-    desc: '二十八大职业全系 ABP 融会贯通，拥有全武器防具 SSS 掌握与自由人被动全额继承至高特权。',
+    desc: '已收录职业全系 ABP 融会贯通，拥有全武器防具 SSS 掌握与自由人被动全额继承至高特权。',
     baseCp: 99000,
     burstDmg: 125000
   }
@@ -4611,7 +4611,7 @@ const runPioneerSimulation = () => {
   if (isSimulatingPioneer.value) return
   isSimulatingPioneer.value = true
   pioneerSimStep.value = 1
-  pioneerSimCurrentLog.value = '阶段 1/5: 扫描二十八大职业水晶烙印，解构初阶与进阶技能树...'
+  pioneerSimCurrentLog.value = '阶段 1/5: 扫描已收录职业水晶烙印，解构初阶与进阶技能树...'
 
   setTimeout(() => {
     pioneerSimStep.value = 2
@@ -4639,7 +4639,7 @@ const runPioneerSimulation = () => {
 const exportPioneerCertificate = () => {
   const arch = currentPioneerArchetype.value
   const certContent = `================================================================================
-  《光之战士：时空裂隙》二十八大职业双轨觉醒与万能先驱方案证书 (v2.2.302)
+  《光之战士：时空裂隙》已收录职业双轨觉醒与万能先驱方案证书 (v2.2.302)
   生成时间: ${new Date().toISOString()}
   原型构架: ${arch.name} (${arch.track})
   先驱位阶: ${calculatedPioneerTier.value}
@@ -4684,7 +4684,7 @@ const exportPioneerCertificate = () => {
 const activePioneerCodeTab = ref<'awakening' | 'bridge' | 'secret'>('awakening')
 
 const gdPioneerAwakeningCode = `## omni_pioneer_dual_awakening.gd
-## Godot 4.6 LTS - 二十八大职业光暗双轨觉醒与战力解算器
+## Godot 4.6 LTS - 已收录职业光暗双轨觉醒与战力解算器
 extends RefCounted
 class_name OmniPioneerDualAwakening
 
