@@ -358,7 +358,7 @@
             </h3>
           </div>
           <p class="text-xs text-gray-400 mt-1">
-            横跨叙事世界观、空间地貌、核心战斗、宏观经济与系统底层五大层级，提供各白皮书与前端互动沙盘的双向拓扑映射。
+            横跨叙事世界观、空间地貌、核心战斗、宏观经济与系统底层等层级，提供各白皮书与前端互动沙盘的双向拓扑映射。
           </p>
         </div>
         <div class="flex items-center gap-2">
@@ -416,7 +416,7 @@
             <span>⚡</span> 全域时空裂隙典籍、跨卷依赖拓扑与设计规范交互推演工坊
           </h2>
           <p class="text-xs text-gray-300 mt-1 max-w-3xl leading-relaxed">
-            横跨叙事世界观、关卡地貌、动态 ATB 战斗、职业继承与系统底层五大层级！实时演算全卷规范交叉依赖、GDScript 实机契约合规度与离线架构方案书一键导出。
+            横跨叙事世界观、关卡地貌、动态 ATB 战斗、职业继承与系统底层等层级！实时演算全卷规范交叉依赖、GDScript 实机契约合规度与离线架构方案书一键导出。
           </p>
         </div>
 
@@ -749,7 +749,7 @@
         </div>
       </div>
 
-      <!-- 四大文档工程流派原型卡 -->
+      <!-- 文档工程流派原型卡 ({{ docArchetypes.length }}) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div
           v-for="archetype in docArchetypes"
@@ -1423,11 +1423,11 @@ const topologyResult = computed(() => {
   } else if (curCode === '05_EQUIPMENT_ECONOMY') {
     return {
       score: 98,
-      summary: '十二太古封印神兵与宏观商业物价指数完备',
+      summary: '太古封印神兵与宏观商业物价指数',
       gdscript: 'economy_system.gd',
-      bindingDesc: '金字塔封印神兵解禁额度、五大商业城邦物价供求曲线与极罕尾巴传承兑换双向绑定。',
+      bindingDesc: '金字塔封印神兵解禁额度、商业城邦物价供求曲线与极罕尾巴传承兑换双向绑定。',
       nodes: [
-        { name: 'Vol.02 地下城密宝', type: '上游前置', icon: '🏰', role: '四大远古石板产出秘境', tagType: 'info' as const },
+        { name: 'Vol.02 地下城密宝', type: '上游前置', icon: '🏰', role: '远古石板产出秘境', tagType: 'info' as const },
         { name: 'Vol.05 神兵与宏观经济', type: '当前核心', icon: '🗡️', role: '诸神黄昏、石中剑与正宗解封', tagType: 'success' as const },
         { name: 'Vol.16 七色尾巴兑换', type: '衍生拓展', icon: '🦚', role: '隐士洞窟专属神器淬炼', tagType: 'warning' as const },
         { name: 'economy_system.gd', type: '代码映射', icon: '📜', role: 'Godot 商店物价与金币守恒流', tagType: 'default' as const }
@@ -1462,9 +1462,9 @@ const topologyResult = computed(() => {
   } else if (curCode === '09_VOID_CASTLE') {
     return {
       score: 98,
-      summary: '次元之隙四阶空间折叠与九大行星引力矩阵完备',
+      summary: '次元之隙四阶空间折叠与行星引力矩阵',
       gdscript: 'celestial_gravity.gd',
-      bindingDesc: '流沙、蜃楼、齿轮与奇点四阶湮灭空间，九大行星战场环境引力流速与大十字异常防御。',
+      bindingDesc: '流沙、蜃楼、齿轮与奇点四阶湮灭空间，行星战场环境引力流速与大十字异常防御。',
       nodes: [
         { name: 'Vol.01 始源圣经', type: '上游溯源', icon: '💎', role: '虚无之力封印破裂与世界交汇', tagType: 'info' as const },
         { name: 'Vol.09 虚空天体与终焉', type: '当前核心', icon: '🪐', role: '行星投影引力阻尼与奇点坍缩', tagType: 'success' as const },
@@ -2319,7 +2319,7 @@ const runSimulatedSpecAudit = () => {
   specAuditStep.value = 1
   specAuditLogs.value.unshift({
     time: new Date().toLocaleTimeString(),
-    text: `[Stage 1/5] 提取 16 卷白皮书核心 AST 规范节点 (Strictness: ${contractStrictness.value}%)...`,
+    text: `[Stage 1/5] 提取 ${whitepapersList.length} 卷白皮书核心 AST 规范节点 (Strictness: ${contractStrictness.value}%)...`,
     color: 'text-teal-300'
   })
 
