@@ -5,6 +5,9 @@
  */
 
 import { OFFICIAL_GEOGRAPHY_NOTES, WORLD_SCENES } from './scenesConfig'
+import { GAME_DATABASE } from '../data/gameDatabase'
+import { jobsList } from './jobsConfig'
+import { bossTacticsList } from './bossTactics'
 
 export interface CarouselBanner {
   id: string
@@ -34,7 +37,7 @@ export const homeCarouselBanners: CarouselBanner[] = [
   },
   {
     id: 'b-3',
-    title: '全域地貌拓扑大典：18大核心地下城与深海海沟空间展开！',
+    title: `全域地貌拓扑大典：${(GAME_DATABASE.maps || []).length}处已收录秘境与深海海沟空间展开！`,
     tag: '秘境探索',
     image: '/images/world-map.png',
     link: '/vble/dungeons',
@@ -684,8 +687,8 @@ export const homeNewsList: NewsArticle[] = [
    - 始源神殿的裂变，双月宇宙的光暗双线纠葛，向虚无核心进军的终极决战。
    - 所有剧情节点、支线谜题、迷宫机关均实现纯单机无障碍运行。
 
-2. **26 大经典职业水晶系统**：
-   - 战士、黑魔法师、白魔法师、青魔法师、龙骑士、侍、药师等 26 大进阶职业全面就绪。
+2. **已收录经典职业水晶系统**：
+   - 战士、黑魔法师、白魔法师、青魔法师、龙骑士、侍、药师等 ${jobsList.length} 个已收录职业全面就绪。
    - 彻底自由的技能继承树与双职业混搭组合。
 
 3. **三重防坏档数据保障引擎**：
@@ -1092,8 +1095,8 @@ export const homeGuideShortcuts = [
   { title: '场景城镇与商铺', tag: '生态', desc: '全域王国都城、常驻NPC名录、商铺所售道具装备与栖息魔物', link: '/vble/scenes' },
   { title: '全域魔物图鉴', tag: '图鉴', desc: '147种野外魔物、神殿守关Boss与斗技场霸主弱点掉落全览', link: '/vble/monsters' },
   { title: '萌新启航指南', tag: '入门', desc: '1~30级快速升级路线与主线开荒队伍编成推荐', link: '/vble/story' },
-  { title: '全职业精通树', tag: '核心', desc: '26大经典职业被动继承规则与连续魔/二刀流搭配', link: '/vble/jobs' },
-  { title: '首领机制逃课', tag: '高难', desc: '14大阶段Boss破阵法则，吉尔伽美什六战与欧米茄攻略', link: '/vble/boss-tactics' },
+  { title: '全职业精通树', tag: '核心', desc: `${jobsList.length}个已收录职业被动继承规则与连续魔/二刀流搭配`, link: '/vble/jobs' },
+  { title: '首领机制逃课', tag: '高难', desc: `${bossTacticsList.length}份已收录首领战术破阵法则，吉尔伽美什六战与欧米茄攻略`, link: '/vble/boss-tactics' },
   { title: '药剂师调合录', tag: '秘技', desc: '两两融合超强神药配方全览，9999贯穿圣水炸弹', link: '/vble/economy' },
   { title: '十二神兵解封', tag: '装备', desc: '封印之城库扎十二救世神器与七色尾巴交换', link: '/vble/equipment' },
   { title: '全域载具全谱', tag: '探索', desc: '四大陆行鸟生态、跨海蒸汽船、深海潜水艇与月之巨鲸', link: '/vble/vehicles' }
