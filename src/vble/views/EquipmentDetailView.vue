@@ -21,7 +21,7 @@
     <div v-if="!equip" class="p-12 text-center rounded-2xl bg-slate-900/90 border border-red-500/30">
       <div class="text-4xl mb-3" aria-hidden="true">⚠️</div>
       <h2 class="text-xl font-bold text-white mb-2">未找到指定神装档案</h2>
-      <p class="text-sm text-slate-300 mb-4">该装备编号不在神兵图鉴或配装库收录中，请返回装备矩阵查验。</p>
+      <p class="text-sm text-slate-300 mb-4">该装备 ID 不在当前网页归档中，请从装备矩阵列表重新进入。</p>
       <router-link to="/vble/equipment">
         <n-button type="primary" round>返回神兵装备库</n-button>
       </router-link>

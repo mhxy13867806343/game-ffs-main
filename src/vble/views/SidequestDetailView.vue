@@ -21,7 +21,7 @@
     <div v-if="!quest" class="p-12 text-center rounded-2xl bg-slate-900/90 border border-red-500/30">
       <div class="text-4xl mb-3" aria-hidden="true">⚠️</div>
       <h2 class="text-xl font-bold text-white mb-2">未找到指定支线任务档案</h2>
-      <p class="text-sm text-slate-300 mb-4">该委托编号不在当前网页支线图鉴中，请从列表重新进入。</p>
+      <p class="text-sm text-slate-300 mb-4">该委托 ID 不在当前网页归档中，请从支线列表重新进入。</p>
       <router-link to="/vble/sidequests">
         <n-button type="primary" round>返回支线总览</n-button>
       </router-link>
