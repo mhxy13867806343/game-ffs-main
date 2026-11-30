@@ -33,7 +33,7 @@
               class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-pink-900/60 text-pink-200 border border-pink-500/40 hover:bg-pink-800/80 hover:text-white transition-all shadow-sm group"
             >
               <span>🦊</span>
-              <span>七色尾巴兑换白皮书 (VOL.16)</span>
+              <span>极罕尾巴兑换白皮书 (VOL.16)</span>
               <span class="text-[10px] opacity-70 group-hover:translate-x-0.5 transition-transform">→</span>
             </router-link>
           </div>
@@ -119,7 +119,7 @@
           <router-link to="/vble/economy">
             <n-button type="warning" size="medium" round secondary class="shadow-md">
               <template #icon><span>🦚</span></template>
-              七色尾巴兑换
+              极罕尾巴兑换
             </n-button>
           </router-link>
           <router-link to="/vble">
@@ -2185,7 +2185,7 @@ func calculate_dual_wield_damage(main_weapon: Dictionary, off_weapon: Dictionary
 
 const gdForgeScriptCode = [
   '## relic_resonance_forge_engine.gd',
-  '## 《光之战士：时空裂隙》太古十二神兵共鸣羁绊与破限熔炼引擎',
+  '## 《光之战士：时空裂隙》太古神兵共鸣羁绊与破限熔炼引擎',
   '## 官方引擎规范: VBLE Mythic Weapons & Relic Forge Matrix v2.2.262',
   'extends Node',
   'class_name RelicResonanceForgeEngine',
@@ -2481,7 +2481,7 @@ const exportForgeCertificate = () => {
 
   const certLines = [
     '========================================================================',
-    '       《光之战士：时空裂隙》太古十二神兵共鸣与破限精炼认证方案书',
+    `       《光之战士：时空裂隙》太古 ${twelveRelicsList.length} 神兵共鸣与破限精炼认证方案书`,
     '               OFFICIAL ANCIENT RELIC FORGE & RESONANCE REPORT',
     '========================================================================',
     `方案唯一编号: AGY-FORGE-20261028-${randomHex}`,
