@@ -20,7 +20,7 @@
           <div class="mt-3 flex flex-wrap items-center gap-2">
             <span class="text-xs text-cyan-300/80 font-medium">相关权威白皮书：</span>
             <router-link
-              to="/vble/docs/TURN_LIMIT_SPEC"
+              to="/vble/docs/11_TURN_LIMIT_SPEC"
               class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-900/60 text-cyan-200 border border-cyan-500/40 hover:bg-cyan-800/80 hover:text-white transition-all shadow-sm group"
             >
               <span>⏱️</span>
@@ -28,7 +28,7 @@
               <span class="text-[10px] opacity-70 group-hover:translate-x-0.5 transition-transform">→</span>
             </router-link>
             <router-link
-              to="/vble/docs/BATTLE_EVENTS_RPS"
+              to="/vble/docs/12_BATTLE_EVENTS_RPS"
               class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-900/60 text-blue-200 border border-blue-500/40 hover:bg-blue-800/80 hover:text-white transition-all shadow-sm group"
             >
               <span>🎲</span>
