@@ -1389,12 +1389,12 @@
         </div>
       </div>
 
-      <!-- 四大超维量子态选择 -->
+      <!-- 超维量子态选择 -->
       <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="text-lg">⚛️</span>
-            <h3 class="text-sm font-bold text-white uppercase tracking-wider">四大超维量子本征态配置 (Quantum Stances)</h3>
+            <h3 class="text-sm font-bold text-white uppercase tracking-wider">{{ quantumStatesList.length }} 大超维量子本征态配置 (Quantum Stances)</h3>
           </div>
           <span class="text-xs text-gray-400">点击切换以激活不同量子态的张量共鸣属性</span>
         </div>
@@ -1729,7 +1729,7 @@
           </div>
         </div>
 
-        <!-- 四大六维战力原型 -->
+        <!-- 六维战力原型 -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div
             v-for="arch in hexagonStatArchetypes"
