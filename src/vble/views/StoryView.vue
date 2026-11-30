@@ -16,7 +16,7 @@
             <span>📖</span> 史诗编年史：光与暗双线三十章节与创世神纪工坊
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
-            纵览从始源神殿晶石破裂、光暗双线各自探索、到全 44 节拍主线全域雷达导航、真实居民弱引用标记系统、七大终焉宿命与太古多元创世神纪推演沙盘。
+            纵览从始源神殿晶石破裂、光暗双线各自探索、到全 44 节拍主线全域雷达导航、真实居民弱引用标记系统、{{ allEndingsList.length }} 大终焉宿命与太古多元创世神纪推演沙盘。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
@@ -1038,7 +1038,7 @@
       </div>
     </div>
 
-    <!-- 5. 七大终焉宿命归宿与真结局推演沙盘 -->
+    <!-- 5. 终焉宿命归宿与真结局推演沙盘 -->
     <div v-if="activeMode === 'ending_matrix'" class="space-y-6">
       <!-- 快捷预设与全局操作栏 -->
       <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/80 border border-slate-800 flex flex-wrap items-center justify-between gap-3 shadow-lg">
@@ -1046,7 +1046,7 @@
           <span class="text-xl">👑</span>
           <div>
             <h3 class="text-sm font-bold text-white flex items-center gap-2">
-              七大终焉宿命归宿与真结局推演矩阵
+              {{ allEndingsList.length }} 大终焉宿命归宿与真结局推演矩阵
               <span class="px-2 py-0.5 rounded text-[10px] bg-amber-500/20 text-amber-300 font-mono font-semibold border border-amber-500/30">
                 FINAL CAUSALITY MATRIX
               </span>
@@ -1313,11 +1313,11 @@
             </div>
           </div>
 
-          <!-- 七大终焉归宿图鉴概览矩阵 -->
+          <!-- 终焉归宿图鉴概览矩阵 -->
           <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
             <div class="flex items-center justify-between">
               <h4 class="text-xs font-bold text-gray-300 flex items-center gap-1.5">
-                <span>🗂️</span> 七大终焉宿命图鉴归档矩阵（点击卡片查看达成细则）
+                <span>🗂️</span> {{ allEndingsList.length }} 大终焉宿命图鉴归档矩阵（点击卡片查看达成细则）
               </h4>
               <span class="text-[10px] text-gray-500 font-mono">7 DESTINY CODICES</span>
             </div>
@@ -1853,7 +1853,7 @@ const navModes = [
   { key: 'radar', label: '44节拍雷达导航', icon: '🧭', badge: 'NEW' },
   { key: 'branches', label: '时空因果沙盘', icon: '🔀' },
   { key: 'timeline_convergence', label: '平行世界线收束与因果坍缩工坊', icon: '🌀', badge: 'v2.2.294' },
-  { key: 'ending_matrix', label: '七大终焉宿命归宿与真结局推演沙盘', icon: '👑', badge: 'HOT' },
+  { key: 'ending_matrix', label: '已收录终焉宿命归宿与真结局推演沙盘', icon: '👑', badge: 'HOT' },
   { key: 'multiverse_epilogue', label: '太古多元创世神纪推演工坊', icon: '🌌', badge: 'EX' },
   { key: 'epic_chronicle', label: '三十章主线编年史工坊', icon: '📖', badge: 'v2.2.325' },
   { key: 'engine_code', label: '主线状态机源码', icon: '🛠️' }
@@ -2460,7 +2460,7 @@ func evaluate_ending() -> String:
 `
 
 const gdScriptEndingCode = `# ==============================================================================
-# EndingDestinyResolver - 七大终焉宿命归宿算法与因果加权解算器
+# EndingDestinyResolver - 终焉宿命归宿算法与因果加权解算器
 # 文件路径: res://scripts/core/ending_destiny_resolver.gd
 # 架构定位: 根据全域因果状态、同伴生存率与神兵解封数解算最终世界收敛态
 # ==============================================================================
