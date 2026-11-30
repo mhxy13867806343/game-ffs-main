@@ -5406,16 +5406,16 @@ const updateList: UpdateRecord[] = [
     id: 'up-personal9-gift-npc-dialogue',
     version: 'v2.2.156',
     date: '2026-10-23 18:25',
-    title: '第批次 9 位赠礼与重要对白人物个人闲谈扩充（累计达 155 条新尾句）',
+    title: '第十二批 9 位赠礼与重要对白人物个人闲谈扩充（累计达 155 条新尾句）',
     category: 'npc',
     categoryName: 'NPC与室内',
     icon: '🎁',
     tagType: 'success',
-    description: '第既有赠礼批次与重要对白人物在 exploration_residents.json 正式补入宁静村埃尔文、王宫侍女春晖、世界树精灵女王希尔菲、人鱼湾海底老巫母、焦土烬堡小琳、织造城良心工匠哈兰、黄昏界营地炊事员、帝都近卫（叛军暗哨 npc_em_rebel）及复苏世界赠礼居民共 9 处节点、9 条个人习惯与情绪尾句（b096da36f，连续批次累计达 117 个地图节点声明 / 155 条新尾句，连同宁静村首批共 121 处 / 159 条，personal9-static-proof.json）。所有 gift 服务原已领/失败分支与老巫母补领消费者保持不变。',
+    description: '第十二批既有赠礼与重要对白人物在 exploration_residents.json 正式补入宁静村埃尔文、王宫侍女春晖、世界树精灵女王希尔菲、人鱼湾海底老巫母、焦土烬堡小琳、织造城良心工匠哈兰、黄昏界营地炊事员、帝都近卫（叛军暗哨 npc_em_rebel）及复苏世界赠礼居民共 9 处节点、9 条个人习惯与情绪尾句（b096da36f，连续十二批累计达 117 个地图节点声明 / 155 条新尾句，连同宁静村首批共 121 处 / 159 条，personal9-static-proof.json）。所有 gift 服务原已领/失败分支与老巫母补领消费者保持不变。',
     highlights: [
       '宫廷与海岸 5 条尾句：埃尔文（放慢呼吸）、春晖（盼曲奇出炉）、希尔菲（当面微笑道谢）、老巫母（放柔目光）、小琳（轻步守望石缝白花）',
       '照料与暗哨 4 条尾句：哈兰（停活让人喘气）、营地炊事员（闻汤气才觉饥肠）、帝都近卫（自问服从本能）、复苏世界赠礼居民（盼人心里暖一点）',
-      '连续批次累计达 117 个地图节点声明 / 155 条新尾句（总计 121 处 / 159 条），完整逆变换与两份独立审阅（personal-court-coast5 / personal-care4）全通过'
+      '连续十二批累计达 117 个地图节点声明 / 155 条新尾句（总计 121 处 / 159 条），完整逆变换与两份独立审阅（personal-court-coast5 / personal-care4）全通过'
     ],
     relatedLinks: [
       { label: '探索世界地图名录', path: '/vble/scenes', icon: '🗺️' },
