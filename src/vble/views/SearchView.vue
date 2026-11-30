@@ -343,7 +343,7 @@
         </div>
       </div>
 
-      <!-- 四大搜索引擎流派原型卡 -->
+      <!-- 搜索引擎流派原型卡 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div
           v-for="archetype in searchArchetypes"
