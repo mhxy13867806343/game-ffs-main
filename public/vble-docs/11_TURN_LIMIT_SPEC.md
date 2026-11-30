@@ -214,7 +214,7 @@ static func check_turn_limit_exceeded(current_round: int, max_turns: int, has_al
 
 ## 8. 全域首领基准回合与推荐等级配置表（联动 VOL.03）
 
-> 对齐 VOL.03 §7 与 `src/vble/config/bossTactics.ts` 的 16 位首领，下表规定各场首领战的推荐等级 $\text{RecommendedLevel}$、初始基准回合 $T_{\text{base}}$、阶梯步长 $k_{\text{step}}=3$ 与每阶扣减 $C_{\text{reduce}}=2$：
+> 对齐 VOL.03 §7 与 `src/vble/config/bossTactics.ts` 的首领，下表规定各场首领战的推荐等级 $\text{RecommendedLevel}$、初始基准回合 $T_{\text{base}}$、阶梯步长 $k_{\text{step}}=3$ 与每阶扣减 $C_{\text{reduce}}=2$：
 
 | 站点 ID | 首领名称 | 战斗类别 | 推荐等级 | 基准回合 $T_{\text{base}}$ | 触发 2 回合硬保底的队伍均等 | 特殊规则备注 |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
@@ -259,7 +259,7 @@ static func check_turn_limit_exceeded(current_round: int, max_turns: int, has_al
 
 ---
 
-## 10. 门户站点对照：16 首领回合递减与神龙硬核 3 回合（非引擎运行时）
+## 10. 门户站点对照：首领回合递减与神龙硬核 3 回合（非引擎运行时）
 
 > 官网战斗页工坊（v2.2.361，`#vol11-vol12-contract-studio`）VOL.11 页签对照本卷 §2 / §3 / §8。它是队伍平均等级滑杆和 16 张回合预览卡，**不是**限回合战斗运行时，也**没有**超时 Game Over、压哨击杀或逃跑禁用的交互。§7 用例不能据此写成已通过。软泥与猜拳对照见《12_BATTLE_EVENTS_RPS.md》**§10**。
 
