@@ -454,7 +454,7 @@
               <span>📡</span> 离线单机周期活动与版本发布雷达 (Event Radar Studio)
             </h3>
             <p class="text-xs text-gray-400 mt-1">
-              模拟无需实时联网的本地周期性日历活动（根据系统时钟自适应解锁深渊狂欢、七色尾巴双倍产出与大魔道经验节）。
+              模拟无需实时联网的本地周期性日历活动（根据系统时钟自适应解锁深渊狂欢、极罕尾巴双倍产出与大魔道经验节）。
             </p>
           </div>
           <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
@@ -1995,7 +1995,7 @@ const scheduledEvents = ref<ScheduledEvent[]>([
     status: 'active',
     statusLabel: '进行中',
     statusType: 'success',
-    desc: '各隐藏洞窟（隐士洞窟、熔岩深渊）稀有七色尾巴遭遇概率提升。',
+    desc: '各隐藏洞窟（隐士洞窟、熔岩深渊）稀有极罕尾巴遭遇概率提升。',
     bonus: '粉色/红之尾巴掉落率 ×200%',
     map: '全域大地图洞窟',
     reminded: false
