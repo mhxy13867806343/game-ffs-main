@@ -5,7 +5,7 @@
       <n-tag type="warning" size="small" round class="mb-2">VBLE Armory Sandbox, Affix Equilibrium &amp; Stat Extremum Studio v2.2.334</n-tag>
       <h1 class="text-2xl sm:text-3xl font-extrabold text-glow-amber mb-2">⚔️ 全域神装配装全息拓扑、四人队伍极意协同与伤害天花板穿透模拟工坊</h1>
       <p class="text-gray-400 max-w-3xl mx-auto text-xs sm:text-sm">
-        支持光暗双队 8 大主角独立配装、本命神兵契约，以及太古全域神兵附魔符文锻造、词缀洗练与太古共鸣升阶工坊！
+        支持光暗双队已收录主角独立配装、本命神兵契约，以及太古全域神兵附魔符文锻造、词缀洗练与太古共鸣升阶工坊！
       </p>
       <div class="flex justify-center gap-2 mt-3">
         <n-button size="small" type="success" secondary @click="scrollToAffixEquilibriumStudio">
@@ -1446,7 +1446,7 @@
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>1.0x (单兵配装)</span>
                 <span>2.2x (光暗双队谐波)</span>
-                <span>4.0x (全员八主角大共鸣)</span>
+                <span>4.0x (全员已收录主角大共鸣)</span>
               </div>
             </div>
           </div>
@@ -2398,7 +2398,7 @@
             <span>⚖️</span> 全角色配装沙盘模拟器、词缀平衡推演与属性极值工坊
           </h2>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl">
-            收录八大主角本命神装共振、无限制全武器二刀流、词缀溢出转真实攻击力，以及突破 255 至 999 极值上限的多维沙盘推演。
+            对齐已收录主角本命神装共振、无限制全武器二刀流、词缀溢出转真实攻击力，以及突破 255 至 999 极值上限的多维沙盘推演。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -2740,7 +2740,7 @@ const currentLocation = computed(() => {
   return parts.length >= 3 ? parts[2] : parts[1]
 })
 
-// ================= 多角色队伍状态模型 (光暗双队 8 大主角 + 自由人) =================
+// ================= 多角色队伍状态模型 (光暗双队已收录主角 + 自由人) =================
 export interface HeroSlotLoadout {
   weapon: ArmoryItem | null
   offhand: ArmoryItem | null
@@ -4701,7 +4701,7 @@ const calculatedAffixMetrics = computed(() => {
 const isSimulatingAffixEquilibrium = ref(false)
 const currentAffixSimStage = ref(0)
 const affixSimulationStages = [
-  '八主角槽位本命神兵共振匹配...',
+  '已收录主角槽位本命神兵共振匹配...',
   '词缀数值张量平衡与对数拟合...',
   '二刀流双持与乱击多段破防计算...',
   '属性极值溢出真实攻击力注入...',
