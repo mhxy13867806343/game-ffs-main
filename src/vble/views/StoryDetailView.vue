@@ -42,7 +42,7 @@
                 STAGE {{ chapter.index !== undefined ? chapter.index : 'HISTORIC' }}
               </span>
               <span class="px-2.5 py-0.5 rounded bg-slate-800 text-amber-300 text-xs border border-slate-700">
-                推荐战力: {{ chapter.recommended_level || 'Lv 10 ~ 20' }}
+                推荐战力: {{ chapter.recommended_level || '未收录' }}
               </span>
               <span class="px-2.5 py-0.5 rounded bg-slate-800 text-emerald-300 text-xs border border-slate-700">
                 出战阵营: {{ getPartyLabel(chapter.party) }}
@@ -58,7 +58,10 @@
             </p>
 
             <p class="text-sm text-slate-200 leading-relaxed pt-1">
-              {{ chapter.overview || chapter.summary }}
+              {{ chapter.overview || chapter.summary || '未收录章节详述。' }}
+            </p>
+            <p class="text-[11px] text-slate-500 italic">
+              本页仅展示编年史图鉴已收录字段；未写入的推荐等级、守关首领、奖励等细节以游戏实装为准。
             </p>
           </div>
 
@@ -66,12 +69,12 @@
           <div class="p-5 rounded-xl bg-slate-950/80 border border-slate-700 text-left md:text-right space-y-3 min-w-[220px]">
             <div>
               <div class="text-xs text-slate-400">关卡核心秘境</div>
-              <div class="text-sm font-bold text-cyan-300 mt-0.5">{{ chapter.dungeon_name || '主线指定场景' }}</div>
+              <div class="text-sm font-bold text-cyan-300 mt-0.5">{{ chapter.dungeon_name || '未收录' }}</div>
             </div>
             <div class="border-t border-slate-800 pt-2">
               <div class="text-xs text-slate-400">守关决战首领</div>
               <div class="text-sm font-bold text-rose-400 mt-0.5 flex items-center justify-start md:justify-end gap-1.5">
-                <span>{{ chapter.boss_name || '未知强敌' }}</span>
+                <span>{{ chapter.boss_name || '未收录' }}</span>
                 <router-link v-if="chapter.boss_id" :to="'/vble/boss-tactics/' + chapter.boss_id">
                   <n-button size="tiny" text type="error">攻坚对策 →</n-button>
                 </router-link>
@@ -79,7 +82,7 @@
             </div>
             <div class="border-t border-slate-800 pt-2">
               <div class="text-xs text-slate-400">通关晶石与战利品</div>
-              <div class="text-xs text-amber-300 mt-0.5 font-bold">{{ chapter.rewards || '经验值与金币' }}</div>
+              <div class="text-xs text-amber-300 mt-0.5 font-bold">{{ chapter.rewards || '未收录' }}</div>
             </div>
           </div>
         </div>
