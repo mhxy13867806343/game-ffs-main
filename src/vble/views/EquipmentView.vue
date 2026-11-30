@@ -3250,7 +3250,7 @@ const relicScriptCodes = {
   controller: `class_name SealedRelicBreakthroughController
 extends RefCounted
 
-## 最终幻想：时空之轮 - 太古十二封印神兵解封与破限控制器
+## 最终幻想：时空之轮 - 太古封印神兵解封与破限控制器
 ## 文件路径: res://scripts/equipment/sealed_relic_breakthrough_controller.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
