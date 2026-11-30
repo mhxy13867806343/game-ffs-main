@@ -1438,7 +1438,7 @@ interface NexusLogItem {
 const nexusLogs = ref<NexusLogItem[]>([])
 
 const nexusStages = [
-  { id: 1, title: '全域300版本流脉扫描', desc: '检索30大子系统拓扑与全息依赖' },
+  { id: 1, title: '全域300版本流脉扫描', desc: '检索子系统拓扑与全息依赖' },
   { id: 2, title: '因果护盾与热插拔就绪', desc: '启动零停机热重载与防坍缩护盾' },
   { id: 3, title: '零拷贝跨线程调度注能', desc: '微秒级WorkerPool并发管线贯通' },
   { id: 4, title: '以太共鸣多元大收敛', desc: '多元宇宙创世神纪全维调和' },
@@ -1460,7 +1460,7 @@ const runNexusSimulation = async () => {
 
   // Step 1
   nexusSimulationStep.value = 1
-  appendLog(`[STEP 1] 扫描全域 28 大核心门户视窗与 300 个发布记录，枢纽选定【${currentNexus.value.name}】。`, 'text-cyan-300')
+  appendLog(`[STEP 1] 扫描全域核心门户视窗与发布记录，枢纽选定【${currentNexus.value.name}】。`, 'text-cyan-300')
   await new Promise(r => setTimeout(r, 450))
 
   // Step 2
