@@ -769,7 +769,7 @@
               <n-tag size="tiny" type="warning" round>sealed_weapon_rules.gd</n-tag>
             </h3>
             <span class="text-xs text-gray-400">
-              对齐 Godot 引擎 11 件法定封印武器白名单 (2100~2110)、副手严格互斥排他性与 0 MP 魔法/即死战时概率追击机制
+              对齐 Godot 引擎法定封印武器白名单 (2100~2110)、副手严格互斥排他性与 0 MP 魔法/即死战时概率追击机制
             </span>
           </div>
         </div>
@@ -785,7 +785,7 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div class="p-3 bg-slate-950/80 rounded-xl border border-amber-900/30 space-y-1.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-amber-400">📜 十一件法定神兵白名单</span>
+            <span class="text-xs font-bold text-amber-400">📜 法定神兵白名单</span>
             <n-tag size="tiny" type="warning">2100~2110</n-tag>
           </div>
           <div class="text-[11px] text-gray-300">
@@ -956,7 +956,7 @@
               <n-tag size="tiny" type="info" round>tail_weapon_rules.gd</n-tag>
             </h3>
             <span class="text-xs text-gray-400">
-              对齐 Godot 引擎 7 件法定彩尾神兵白名单 (2113~2119)、副手绝对排他性、自动连弩禁盾及战时动态换装重算管线
+              对齐 Godot 引擎 {{ tailWeaponSelectOptions.length }} 件法定彩尾神兵白名单 (2113~2119)、副手绝对排他性、自动连弩禁盾及战时动态换装重算管线
             </span>
           </div>
         </div>
@@ -1153,7 +1153,7 @@
               <n-tag size="tiny" type="error" round>personal_equipment_rules.gd</n-tag>
             </h3>
             <span class="text-xs text-gray-400">
-              对齐 Godot 引擎 5 件主角本命神兵 (2120~2124)、强身份字符核验、跨角色严禁装备、埃癸斯专属盾位与双手武器排他准则
+              对齐 Godot 引擎 {{ personalItemSelectOptions.length }} 件主角本命神兵 (2120~2124)、强身份字符核验、跨角色严禁装备、埃癸斯专属盾位与双手武器排他准则
             </span>
           </div>
         </div>
@@ -3555,7 +3555,7 @@ interface SealedAttackResult {
 const lastSealedAttackResult = ref<SealedAttackResult | null>(null)
 const sealedTraceLogs = ref<string[]>([
   '系统就绪: sealed_weapon_rules.gd 与 sealed_weapon_battle.gd 契约完成加载',
-  '契约守卫: 11件法定神兵白名单 (2100~2110) 独占数字身份，严禁双持，一次性单凭证消费'
+  '契约守卫: 法定神兵白名单 (2100~2110) 独占数字身份，严禁双持，一次性单凭证消费'
 ])
 
 const executeSealedAttack = () => {
@@ -3733,7 +3733,7 @@ const isTailWeaponEligible = computed(() => {
   const id = selectedTailWeaponId.value
   const validIds = ['2113', '2114', '2115', '2116', '2117', '2118', '2119']
   if (!validIds.includes(id)) return false
-  // 规则 1: 彩尾七件均不在二刀流白名单，严禁配副手武器
+  // 规则 1: 彩尾神兵均不在二刀流白名单，严禁配副手武器
   if (tailHasOffhandWeapon.value) return false
   // 规则 2: 自动连弩 (2119) 双手持用，与盾牌互斥
   if (id === '2119' && tailHasShield.value) return false
@@ -3779,7 +3779,7 @@ interface TailActionResult {
 const lastTailActionResult = ref<TailActionResult | null>(null)
 const tailTraceLogs = ref<string[]>([
   '系统就绪: tail_weapon_rules.gd 与 tail_weapon_projection.gd 契约完成加载',
-  '契约守卫: 7件法定彩尾白名单 (2113~2119) 独占数字身份，动态重算装备份额不丢本场状态'
+  `契约守卫: ${tailWeaponSelectOptions.length}件法定彩尾白名单 (2113~2119) 独占数字身份，动态重算装备份额不丢本场状态`
 ])
 
 const executeTailBattleAction = () => {
@@ -4004,7 +4004,7 @@ interface PersonalResonanceResult {
 const lastPersonalResonanceResult = ref<PersonalResonanceResult | null>(null)
 const personalTraceLogs = ref<string[]>([
   '系统就绪: personal_equipment_rules.gd 与 projection.gd 契约完成加载',
-  '契约守卫: 5件主角本命神兵白名单 (2120~2124) 独占专属权，严拒跨角色冒领'
+  `契约守卫: ${personalItemSelectOptions.length}件主角本命神兵白名单 (2120~2124) 独占专属权，严拒跨角色冒领`
 ])
 
 const executePersonalResonance = () => {
