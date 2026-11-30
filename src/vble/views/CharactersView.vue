@@ -940,12 +940,12 @@
         </div>
       </div>
 
-      <!-- 四大灵魂共鸣羁绊选择 -->
+      <!-- 灵魂共鸣羁绊选择 -->
       <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="text-lg">✨</span>
-            <h3 class="text-sm font-bold text-white uppercase tracking-wider">四大光暗灵魂羁绊结界 (Soul Link Bonds)</h3>
+            <h3 class="text-sm font-bold text-white uppercase tracking-wider">{{ soulLinkBondsList.length }} 大光暗灵魂羁绊结界 (Soul Link Bonds)</h3>
           </div>
           <span class="text-xs text-gray-400">选择当前激活的双人灵魂羁绊以解锁合体奥义</span>
         </div>
@@ -1275,7 +1275,7 @@
         </div>
       </div>
 
-      <!-- 四大英雄羁绊流派原型卡 -->
+      <!-- 英雄羁绊流派原型卡 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div
           v-for="archetype in heroOathArchetypes"
@@ -1510,7 +1510,7 @@
         </div>
       </div>
 
-      <!-- 四大命座觉醒原型 -->
+      <!-- 命座觉醒原型 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div
           v-for="arch in constellationArchetypes"
