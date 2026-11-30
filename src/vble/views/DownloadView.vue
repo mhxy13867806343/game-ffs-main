@@ -947,12 +947,12 @@
         </div>
       </div>
 
-      <!-- 四大多端构建目标平台 -->
+      <!-- 多端构建目标平台 ({{ pipelineTargetsList.length }}) -->
       <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="text-lg">🏗️</span>
-            <h3 class="text-sm font-bold text-white uppercase tracking-wider">多端引擎构建目标管线 (Target Architectures)</h3>
+            <h3 class="text-sm font-bold text-white uppercase tracking-wider">{{ pipelineTargetsList.length }} 端引擎构建目标管线 (Target Architectures)</h3>
           </div>
           <span class="text-xs text-gray-400">选择当前目标平台进行差量补丁合成与部署推演</span>
         </div>
@@ -1239,7 +1239,7 @@
           </div>
         </div>
 
-        <!-- 四大微端平台分发原型 -->
+        <!-- 微端平台分发原型 ({{ distArchetypes.length }}) -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div
             v-for="archetype in distArchetypes"
