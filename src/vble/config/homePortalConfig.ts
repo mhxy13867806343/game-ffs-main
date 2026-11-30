@@ -4,6 +4,8 @@
  * 所有数据均支持通过配置在此自由维护与扩充！
  */
 
+import { OFFICIAL_GEOGRAPHY_NOTES, WORLD_SCENES } from './scenesConfig'
+
 export interface CarouselBanner {
   id: string
   title: string
@@ -898,14 +900,14 @@ export const homeNewsList: NewsArticle[] = [
     category: 'world',
     typeLabel: '世界',
     tagType: 'info',
-    title: '【双月地理】从沉没沃鲁斯塔到卡尔纳克陨石坑：57处地貌生态考察笔记',
+    title: `【双月地理】从沉没沃鲁斯塔到卡尔纳克陨石坑：${OFFICIAL_GEOGRAPHY_NOTES.length}处地貌生态考察笔记`,
     date: '10-15',
     author: '双月地理勘查学会',
     readTime: '5 分钟',
     views: 18700,
     link: '/vble/news/n-8',
     isHot: false,
-    summary: '双月大陆拥有 18 大核心地质构造与 57 处官方风土节点！从沉入水下百米的古文明沃鲁斯塔，到燃烧着地脉火晶石的卡尔纳克陨石坑，全景人文图卷展开。',
+    summary: `双月大陆已收录 ${WORLD_SCENES.length} 处场景与 ${OFFICIAL_GEOGRAPHY_NOTES.length} 处官方风土节点。从沉入水下百米的古文明沃鲁斯塔，到燃烧着地脉火晶石的卡尔纳克陨石坑，全景人文图卷展开。`,
     content: `
 ### 🌍 双月大陆生态与地貌考察报告
 
