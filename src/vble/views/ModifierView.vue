@@ -625,7 +625,7 @@
         </div>
       </div>
 
-      <!-- 四大修改器流派原型卡 -->
+      <!-- 修改器流派原型卡 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div
           v-for="archetype in modifierArchetypes"
