@@ -1319,12 +1319,12 @@
         </div>
       </div>
 
-      <!-- 四大金融机制选择器 -->
+      <!-- 金融机制选择器 -->
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-rose-300 uppercase tracking-wider flex items-center gap-1.5">
             <span>⚖️</span>
-            <span>四大以太金融衍生模式 (Aether Financial Instruments)</span>
+            <span>{{ financialInstrumentsList.length }} 大以太金融衍生模式 (Aether Financial Instruments)</span>
           </span>
           <span class="text-[11px] text-gray-400">选择当前运作的宏观金融工具</span>
         </div>
@@ -1702,7 +1702,7 @@
         </div>
       </div>
 
-      <!-- 四大跨界经济流派原型 -->
+      <!-- 跨界经济流派原型 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10">
         <div
           v-for="archetype in primalEconomyArchetypes"
@@ -1958,7 +1958,7 @@
         </div>
       </div>
 
-      <!-- 四大经济平抑原型 -->
+      <!-- 经济平抑原型 -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div
           v-for="archetype in equilibriumArchetypes"
