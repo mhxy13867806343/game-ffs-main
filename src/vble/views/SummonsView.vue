@@ -946,7 +946,7 @@
       </div>
     </div>
 
-    <!-- 专区 6: 太古十二神魔天体共鸣阵与超绝召来解算工坊 -->
+    <!-- 专区 6: 太古神魔天体共鸣阵与超绝召来解算工坊 -->
     <div id="celestial-transcendence-studio" class="p-6 sm:p-8 rounded-2xl bg-[#0a0d1c]/95 border border-purple-500/30 space-y-6 shadow-[0_0_40px_rgba(168,85,247,0.18)] relative overflow-hidden">
       <div class="absolute -right-20 -top-20 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -960,7 +960,7 @@
             <span class="text-xs text-gray-400">太古天体共鸣 · 超越 99,999 极限召来</span>
           </div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            <span>🌌</span> 太古十二神魔天体共鸣阵与超绝召来解算工坊
+            <span>🌌</span> 太古神魔天体共鸣阵与超绝召来解算工坊
           </h2>
           <p class="text-xs text-gray-300 mt-1 max-w-2xl leading-relaxed">
             基于太古三位一体天体共鸣阵列与引力透镜偏转算法，解算全域超越 99,999 极限伤害、双连续魔时钟相位自锁与超绝神圣结界。
@@ -992,7 +992,7 @@
         </div>
       </div>
 
-      <!-- 四大天体共鸣阵列 Stances -->
+      <!-- 天体共鸣阵列 Stances ({{ transcendenceArrays.length }}) -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div
           v-for="arr in transcendenceArrays"
@@ -1304,7 +1304,7 @@
         </div>
       </div>
 
-      <!-- 四大高维召唤原型 -->
+      <!-- 高维召唤原型 ({{ highDimensionalArchetypes.length }}) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10">
         <div
           v-for="archetype in highDimensionalArchetypes"
@@ -1570,7 +1570,7 @@
         </div>
       </div>
 
-      <!-- 四大高阶幻兽觉醒原型 -->
+      <!-- 高阶幻兽觉醒原型 ({{ ancientPactArchetypes.length }}) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div
           v-for="arch in ancientPactArchetypes"
@@ -2907,7 +2907,7 @@ func execute_astral_descent(prim_id: String, sec_id: String, target_element: Str
 `
 
 // ==========================================
-// 🌌 太古十二神魔天体共鸣阵与超绝召来解算工坊 (v2.2.276)
+// 🌌 太古神魔天体共鸣阵与超绝召来解算工坊 (v2.2.276)
 // ==========================================
 interface TranscendenceArray {
   id: string
@@ -3009,7 +3009,7 @@ const resetTranscendenceParams = () => {
 }
 
 const transcendenceSimulationLogs = ref<string[]>([
-  '系统就绪: Godot 4.6 LTS 太古十二神魔天体共鸣阵列引擎初始化完成',
+  '系统就绪: Godot 4.6 LTS 太古神魔天体共鸣阵列引擎初始化完成',
   '晶石谐振网格: 三位一体神印同步率锁定 99.4%',
   '虚空引力透镜: 偏转角动态伺服就绪',
   '时钟自锁状态: 双连续魔相位同步准备'
@@ -3066,7 +3066,7 @@ const exportTranscendenceEvocationCertificate = () => {
   const certLines = [
     '================================================================================',
     '   光之战士：时空裂隙 (Final Fantasy: Void & Crystals)',
-    '   太古十二神魔天体共鸣阵与超绝召来方案证书 (v2.2.276)',
+    '   太古神魔天体共鸣阵与超绝召来方案证书 (v2.2.276)',
     '================================================================================',
     `颁发时间: ${timeStr}`,
     `共鸣阵列: ${currentTranscendenceArray.value.name}`,
@@ -3120,7 +3120,7 @@ const exportTranscendenceEvocationCertificate = () => {
 
 const gdTranscendenceEvocationCode = [
   '## celestial_transcendence_evocation_engine.gd',
-  '## Godot 4.6 LTS - 太古十二神魔天体共鸣阵与超绝召来解算引擎',
+  '## Godot 4.6 LTS - 太古神魔天体共鸣阵与超绝召来解算引擎',
   'extends RefCounted',
   'class_name CelestialTranscendenceEvocationEngine',
   '',
