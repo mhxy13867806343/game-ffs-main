@@ -2158,7 +2158,7 @@ const patchList = ref<PatchItem[]>([
     deltaSize: '148.5 KB',
     hash: 'SHA256-7A4DB2FE',
     isLatest: true,
-    featureSummary: '无损补齐库扎12圣兵孔位、八色彩尾、陆行鸟繁育血脉与奥丁试炼旗标。'
+    featureSummary: '无损补齐库扎圣兵孔位、彩尾、陆行鸟繁育血脉与奥丁试炼旗标。'
   },
   {
     version: 'v2.2.247',
@@ -2196,7 +2196,7 @@ const saveLegacyOptions: LegacySaveOption[] = [
     period: '2025初版',
     versionTag: 'v1.0.0-LEGACY',
     missingFields: ['kuzar_sealed_12_weapons', 'rainbow_tails_bag', 'chocobo_stables', 'odin_trial_covenant'],
-    injectList: ['库扎封印城12圣兵孔位', '八色极罕彩尾随身仓储', '马厩六大陆行鸟血统基因', '奥丁60秒斩铁试炼状态']
+    injectList: ['库扎封印城圣兵孔位', '极罕彩尾随身仓储', '马厩陆行鸟血统基因', '奥丁60秒斩铁试炼状态']
   },
   {
     id: 'ver_200',
