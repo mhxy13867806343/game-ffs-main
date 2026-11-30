@@ -15,7 +15,7 @@
             <span>📚</span> {{ whitepapersList.length }} 卷核心架构白皮书：语义溯源、契约强校验与架构演进工坊
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
-            系统归纳叙事圣经、地貌拓扑、首领攻坚、职业成长、宏观经济、载具矩阵、设计总纲、研发规程与跨界魔物等 27 部核心白皮书。全息实装白皮书交叉依赖拓扑、语义溯源有向无环图与契约校验沙盘。
+            系统归纳叙事圣经、地貌拓扑、首领攻坚、职业成长、宏观经济、载具矩阵、设计总纲、研发规程与跨界魔物等 {{ whitepapersList.length }} 部核心白皮书。全息实装白皮书交叉依赖拓扑、语义溯源有向无环图与契约校验沙盘。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
@@ -1293,7 +1293,7 @@ const exportArchitectureCatalog = async () => {
     '================================================================================',
     '规范版本: vble spec v2.2.352 官方正式版',
     '引擎环境: Godot Engine 4.6 LTS Standalone (Forward+ / Mobile)',
-    `收录总卷数: ${whitepapersList.length} 卷全部完备`,
+    `收录总卷数: ${whitepapersList.length} 卷（当前网页归档）`,
     ''
   ]
 
@@ -1937,7 +1937,7 @@ const runDocApiSimulation = () => {
   docSimProgress.value = 15
   docSimStageName.value = '已收录卷册白皮书交叉拓扑构建与循环引用检测'
   docLogs.value = [
-    { time: new Date().toLocaleTimeString(), text: '[SpecGraph] 开始解析 27 部白皮书交叉契约图谱...', color: 'text-cyan-400' }
+    { time: new Date().toLocaleTimeString(), text: `[SpecGraph] 开始解析 ${whitepapersList.length} 部白皮书交叉契约图谱...`, color: 'text-cyan-400' }
   ]
 
   setTimeout(() => {
