@@ -206,10 +206,10 @@
               <p class="text-[11px] text-gray-400 mt-1">版本 v2.2.241 · 离线单机桌面运行端</p>
             </div>
 
-            <!-- 巨型下载客户端启动按钮 (直通四大网盘下载中心) -->
+            <!-- 巨型下载客户端启动按钮 (直通网盘下载中心) -->
             <button
               class="w-full py-3.5 sm:py-4 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 text-slate-950 font-black text-base sm:text-lg shadow-[0_0_25px_rgba(245,158,11,0.5)] hover:brightness-110 active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer mb-2 group"
-              title="点击进入客户端下载中心，获取百度/123/阿里/夸克四大网盘资源"
+              :title="`点击进入客户端下载中心，获取已收录 ${DOWNLOAD_CHANNELS.length} 大网盘资源`"
               @click="router.push('/vble/download')"
             >
               <span class="text-xl sm:text-2xl group-hover:scale-110 transition-transform">📥</span>
@@ -422,11 +422,11 @@
       </div>
     </section>
 
-    <!-- 第三屏：游戏核心四大玩法特色矩阵 -->
+    <!-- 第三屏：游戏核心玩法特色矩阵 -->
     <section class="portal-features max-w-7xl mx-auto px-3 sm:px-4">
       <div class="section-header text-center mb-6">
         <n-tag type="info" size="small" round class="mb-2">Core Game Mechanics</n-tag>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-glow-cyan">四大核心革新特色</h2>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-glow-cyan">核心革新特色</h2>
         <p class="text-xs sm:text-sm text-gray-400 mt-1">回归黄金时代 JRPG 单机精髓，融合次世代动态回合制</p>
       </div>
 
@@ -439,7 +439,7 @@
           <div class="text-3xl mb-3">🏰</div>
           <h4 class="text-base font-bold text-gray-100 mb-1">全域空间地貌</h4>
           <p class="text-xs text-gray-400 leading-relaxed mb-3">
-            18 大地下城，涵盖苍穹浮空城、300 米深海海沟、地狱冥界与终焉虚无核心。
+            已收录 {{ mapArchiveCount }} 处秘境地图，涵盖苍穹浮空城、深海海沟、地狱冥界与终焉虚无等已归档地貌。
           </p>
           <span class="text-xs text-cyan-400 font-medium">查看地貌拓扑 &rarr;</span>
         </n-card>
@@ -463,9 +463,9 @@
           @click="router.push('/vble/summons')"
         >
           <div class="text-3xl mb-3">🐉</div>
-          <h4 class="text-base font-bold text-gray-100 mb-1">十二神兽契约</h4>
+          <h4 class="text-base font-bold text-gray-100 mb-1">已收录召唤契约</h4>
           <p class="text-xs text-gray-400 leading-relaxed mb-3">
-            龙王巴哈姆特亿万核爆、利维亚桑大海啸、黑铁骑皇奥丁一分钟斩铁战。
+            图鉴已收录 {{ summonArchiveCount }} 柱召唤兽契约与必杀条目。
           </p>
           <span class="text-xs text-cyan-400 font-medium">探索召唤图鉴 &rarr;</span>
         </n-card>
@@ -558,7 +558,7 @@
               <span>🏛️</span> 全域时空裂隙核心门户、三十维全息矩阵与太古创世终极枢纽工坊
             </h2>
             <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl leading-relaxed">
-              对齐 Godot 4.6 LTS 终极架构标准：深度集成四大终极枢纽维度、四维连续全息微调滑块、三大神圣因果保护断路器、五阶段创世仿真推演与 v2.2.300 终极防伪方案书离线导出。
+              对齐 Godot 4.6 LTS 终极架构标准：深度集成 {{ nexusArchetypes.length }} 大终极枢纽维度、四维连续全息微调滑块、三大神圣因果保护断路器、五阶段创世仿真推演与 v2.2.300 终极防伪方案书离线导出。
             </p>
           </div>
 
@@ -572,7 +572,7 @@
           </div>
         </div>
 
-        <!-- 四大终极枢纽维度卡片 -->
+        <!-- 终极枢纽维度卡片 -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10">
           <div
             v-for="arch in nexusArchetypes"
@@ -947,7 +947,7 @@
               <span>🌌</span> 全域时空裂隙双月宇宙门户总览、世界线态势雷达与全景航行中枢工坊
             </h2>
             <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl leading-relaxed">
-              实时监测 Alpha 原初稳态、Beta 时空坍缩、Gamma 星天升维与 Omega 创世纪四大世界线态势。求解分歧变动率与晶石共鸣通量，规划全域三十维神圣工坊超空间航道，签发 SHA-256 宇宙态势认证证书。
+              实时监测 Alpha 原初稳态、Beta 时空坍缩、Gamma 星天升维与 Omega 创世纪 {{ worldlineArchetypes.length }} 大世界线态势。求解分歧变动率与晶石共鸣通量，规划全域三十维神圣工坊超空间航道，签发 SHA-256 宇宙态势认证证书。
             </p>
           </div>
 
@@ -969,7 +969,7 @@
           </div>
         </div>
 
-        <!-- 四大宇宙世界线态势预设卡片 -->
+        <!-- 宇宙世界线态势预设卡片 -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10">
           <div
             v-for="arch in worldlineArchetypes"
@@ -1218,10 +1218,15 @@ import {
   homeGuideShortcuts
 } from '../config/homePortalConfig'
 import SocialShareBar from '@/components/SocialShareBar.vue'
+import { DOWNLOAD_CHANNELS } from '../config/downloadConfig'
+import { GAME_DATABASE } from '../data/gameDatabase'
 
 import { useMessage } from 'naive-ui'
 const message = useMessage()
 const router = useRouter()
+const mapArchiveCount = (GAME_DATABASE.maps || []).length
+const summonArchiveCount = (GAME_DATABASE.summons || []).length
+
 
 const newsTabs = [
   { id: 'all', name: '全部' },
@@ -1287,7 +1292,7 @@ const allSubsystems = [
   { title: '着色粒子画廊', icon: '🖼️', path: '/vble/gallery', tag: 'VFX Shader', desc: '着色器调参与显存预估' },
   { title: '英雄成长六维', icon: '👥', path: '/vble/characters', tag: '8 Heroes', desc: '光暗主角1~99级曲线' },
   { title: '全域倒排索引', icon: '🔍', path: '/vble/search', tag: 'Omni Search', desc: '跨系统模糊关联图谱' },
-  { title: '四大纪元规划', icon: '🚀', path: '/vble/roadmap', tag: 'Roadmap', desc: '算力排期推演沙盘' },
+  { title: '纪元规划', icon: '🚀', path: '/vble/roadmap', tag: 'Roadmap', desc: '算力排期推演沙盘' },
   { title: '史诗编年因果', icon: '📖', path: '/vble/story', tag: '30 Chapters', desc: '光暗双线44节拍雷达' },
   { title: '秘传与青魔法', icon: '✨', path: '/vble/teachings', tag: 'Blue Magic', desc: '12青魔受击拟态捕获' },
   { title: 'GM 属性修改器', icon: '🛠️', path: '/vble/modifier', tag: '1~255 Lv', desc: '内存补丁与金手指' },
