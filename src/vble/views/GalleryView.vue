@@ -3156,7 +3156,7 @@ const panoramicArchetypes = [
     icon: '🏛️',
     typeTag: '幽邃紫暗微光',
     tagClass: 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30',
-    desc: '太古十二神兵封印台符文脉冲呼吸，地面虚空以太地裂与时空粉尘微粒。',
+    desc: '太古神兵封印台符文脉冲呼吸，地面虚空以太地裂与时空粉尘微粒。',
     shaderCore: 'KuzaSealedRunePulse.gdshader',
     resSpec: '3840x2160 60FPS'
   },
