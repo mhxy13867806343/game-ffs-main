@@ -362,6 +362,7 @@ const routes: RouteRecordRaw[] = [
   { path: '/armory', redirect: '/vble/armory' },
   { path: '/armory-simulator', redirect: '/vble/armory' },
   { path: '/items', redirect: '/vble/items' },
+  { path: '/items/:id', redirect: to => `/vble/items/${to.params.id}` },
   { path: '/magic/:id', redirect: to => `/vble/magic/${to.params.id}` },
 
   { path: '/armors/:id', redirect: to => `/vble/armors/${to.params.id}` },
@@ -375,6 +376,17 @@ const routes: RouteRecordRaw[] = [
   { path: '/news', redirect: '/vble/news' },
   { path: '/news/:id', redirect: to => `/vble/news/${to.params.id}` },
   { path: '/download', redirect: '/vble/download' },
+  { path: '/characters/:id', redirect: to => `/vble/characters/${to.params.id}` },
+  { path: '/jobs/:id', redirect: to => `/vble/jobs/${to.params.id}` },
+  { path: '/dungeons/:id', redirect: to => `/vble/dungeons/${to.params.id}` },
+  { path: '/scenes/:id', redirect: to => `/vble/scenes/${to.params.id}` },
+  { path: '/vehicles/:id', redirect: to => `/vble/vehicles/${to.params.id}` },
+  { path: '/sidequests/:id', redirect: to => `/vble/sidequests/${to.params.id}` },
+  { path: '/teachings/:id', redirect: to => `/vble/teachings/${to.params.id}` },
+  { path: '/summons/:id', redirect: to => `/vble/summons/${to.params.id}` },
+  { path: '/equipment/:id', redirect: to => `/vble/equipment/${to.params.id}` },
+  { path: '/story/:id', redirect: to => `/vble/story/${to.params.id}` },
+  { path: '/boss-tactics/:id', redirect: to => `/vble/boss-tactics/${to.params.id}` },
   { path: '/:pathMatch(.*)*', redirect: '/' }
 ]
 
