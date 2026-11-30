@@ -149,7 +149,7 @@
             </div>
             <div>
               <div class="flex justify-between mb-1">
-                <span class="text-gray-400">四大图鉴完成率 (R_codex):</span>
+                <span class="text-gray-400">图鉴完成率 (R_codex):</span>
                 <span class="font-mono text-emerald-300">{{ simCodexRate }}%</span>
               </div>
               <n-slider v-model:value="simCodexRate" :min="0" :max="100" :step="1" />
