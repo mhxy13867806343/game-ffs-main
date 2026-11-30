@@ -143,7 +143,7 @@
               VOL.05 §1 / §5 / §7 EQUIPMENT CONTRACT
             </span>
             <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-xs font-mono font-bold">
-              5大超越神兵 · 5大主角专属神兵 · WLD-C02 / ECO-C01~05 对齐
+              {{ vol05SuperbossRelics.length }}大超越神兵 · {{ vol05ProtagonistWeapons.length }}大主角专属神兵 · WLD-C02 / ECO-C01~05 对齐
             </span>
           </div>
           <h2 class="text-base sm:text-lg font-extrabold text-white">
@@ -935,7 +935,7 @@
           </div>
         </div>
 
-        <!-- 四大铭文预设 Presets -->
+        <!-- 铭文预设 Presets ({{ runeInscriptions.length }}) -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div
             v-for="inscription in runeInscriptions"
@@ -1156,7 +1156,7 @@
               <span>👑</span> 全域太古神兵圣遗物灵髓注能、永恒传世精炼与神格觉醒工坊
             </h2>
             <p class="text-xs text-gray-300 mt-1 max-w-3xl leading-relaxed">
-              对齐 Godot 4.6 LTS 圣遗物灵髓注能与神性破限标准：深度覆盖四大圣遗物神格流派、四维连续注能参数、三大传世神兵保护断路器、五阶段神格觉醒仿真推演与防伪证书导出。
+              对齐 Godot 4.6 LTS 圣遗物灵髓注能与神性破限标准：深度覆盖 {{ essenceArchetypes.length }} 大圣遗物神格流派、四维连续注能参数、三大传世神兵保护断路器、五阶段神格觉醒仿真推演与防伪证书导出。
             </p>
           </div>
 
@@ -1170,7 +1170,7 @@
           </div>
         </div>
 
-        <!-- 四大圣遗物神格流派选择卡 -->
+        <!-- 圣遗物神格流派选择卡 -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div
             v-for="arch in essenceArchetypes"
@@ -1518,7 +1518,7 @@
           </div>
         </div>
 
-        <!-- 四大太古神兵原型选择 -->
+        <!-- 太古神兵原型选择 ({{ relicArchetypes.length }}) -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div
             v-for="archetype in relicArchetypes"
@@ -3109,7 +3109,7 @@ const relicArchetypes = [
     icon: '🪄',
     typeTag: '以太全知',
     tagClass: 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30',
-    desc: '调律太古四大元素禁咒，使所有高阶禁忌黑白魔法法力消耗降为 1。',
+    desc: '调律太古元素禁咒，使所有高阶禁忌黑白魔法法力消耗降为 1。',
     specialization: 'MP 消耗锁定 1 / 暴击率 100%'
   },
   {
@@ -3364,7 +3364,7 @@ const vol05ShopTiers = [
 const vol05Disambiguations = [
   { code: 'ECO-C01', topic: '诸神之黄昏通用版 vs 纳哈特专属版', resolution: '拆分为次元神龙掉落的通用版 Ragnarok (ATK+180) 与 49 层深渊奖励的纳哈特专属「终焉诸神之黄昏·改 (ATK+200)」。' },
   { code: 'ECO-C02', topic: '纳哈特暗黑战技加成 40% vs 50%', resolution: '深渊初始试炼态为 +40%，完成 49 层倒序深渊突破为「·改」后升格为 +50%。' },
-  { code: 'ECO-C03', topic: '药师调合配方表与 mixRecipes.ts 同源', resolution: '合并 VOL.05 §2 六大禁忌灵药（生体龙之灵药、龙之力 Lv+20、生命祝福 Reraise 等）与站点配方库。' },
+  { code: 'ECO-C03', topic: '药师调合配方表与 mixRecipes.ts 同源', resolution: '合并 VOL.05 §2 禁忌灵药（生体龙之灵药、龙之力 Lv+20、生命祝福 Reraise 等）与站点配方库。' },
   { code: 'ECO-C04', topic: '万灵药 (Elixir) 获取渠道限制', resolution: 'T4 常规商店不直接售卖万灵药，统一收口于首领掉落、斗技场 1→3 置换与娱乐城 500 代币兑换。' },
   { code: 'ECO-C05', topic: '防火之盾 Aegis Shield 与主角艾吉斯命名区分', resolution: '库扎 W11 封印盾使用 Flame/Aegis Ward 标识，卫珩专属巨盾定名「泰空神盾 (Aegis Bastion)」，主角龙骑定名「艾吉斯 (aigis)」。' }
 ]
