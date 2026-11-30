@@ -261,7 +261,7 @@ static func check_turn_limit_exceeded(current_round: int, max_turns: int, has_al
 
 ## 10. 门户站点对照：首领回合递减与神龙硬核 3 回合（非引擎运行时）
 
-> 官网战斗页工坊（v2.2.361，`#vol11-vol12-contract-studio`）VOL.11 页签对照本卷 §2 / §3 / §8。它是队伍平均等级滑杆和 16 张回合预览卡，**不是**限回合战斗运行时，也**没有**超时 Game Over、压哨击杀或逃跑禁用的交互。§7 用例不能据此写成已通过。软泥与猜拳对照见《12_BATTLE_EVENTS_RPS.md》**§10**。
+> 官网战斗页工坊（v2.2.361，`#vol11-vol12-contract-studio`）VOL.11 页签对照本卷 §2 / §3 / §8。它是队伍平均等级滑杆和首领回合预览卡，**不是**限回合战斗运行时，也**没有**超时 Game Over、压哨击杀或逃跑禁用的交互。§7 用例不能据此写成已通过。软泥与猜拳对照见《12_BATTLE_EVENTS_RPS.md》**§10**。
 
 - **入口**：[`/vble/battle-tactics#vol11-vol12-contract-studio`](https://mhxy13867806343.github.io/game-ffs-main/#/vble/battle-tactics#vol11-vol12-contract-studio)
 - **实现位置**：`src/vble/views/BattleTacticsView.vue`（`boss16BaseTable` / `computedBoss16Turns` / `shinryuHardcore3Turn`）
