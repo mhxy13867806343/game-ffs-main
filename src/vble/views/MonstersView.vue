@@ -127,7 +127,7 @@
             </span>
           </div>
           <h2 class="text-base sm:text-lg font-extrabold text-white">
-            🌴 VOL.22 亚马逊四大雨林生境 10 生物参数表、电影误区辟谣 (AMZ-AC-01) 与库鲁皮拉自然戒律状态机
+            🌴 VOL.22 亚马逊雨林生境生物参数表、电影误区辟谣 (AMZ-AC-01) 与库鲁皮拉自然戒律状态机
           </h2>
         </div>
         <div class="flex flex-wrap gap-1.5">
@@ -583,7 +583,7 @@
         </div>
       </div>
 
-      <!-- 四大生态地质圈选择 -->
+      <!-- 生态地质圈选择 ({{ ecologicalBiomes.length }}) -->
       <div class="space-y-2">
         <span class="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
           <span>🌍</span>
@@ -1473,7 +1473,7 @@
             <span>🧬</span> 太古魔物生态抗性图谱与弱点基因逆向工程工坊
           </h2>
           <p class="text-xs text-gray-300 mt-1 max-w-2xl leading-relaxed">
-            深入解析古龙、虚空异形、魔导机兵与冥界幽灵等四大家族的基因抗性护盾，通过分子级逆向工程推演元素硬化衰减、靶向锁定与再生抑制。
+            深入解析古龙、虚空异形、魔导机兵与冥界幽灵等家族的基因抗性护盾，通过分子级逆向工程推演元素硬化衰减、靶向锁定与再生抑制。
           </p>
         </div>
 
@@ -1502,7 +1502,7 @@
         </div>
       </div>
 
-      <!-- 四大基因原型谱系 (4 Genetic Taxonomies) -->
+      <!-- 基因原型谱系 ({{ geneticTaxonomies.length }}) -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 relative z-10">
         <div
           v-for="taxon in geneticTaxonomies"
@@ -2088,7 +2088,7 @@
         </div>
       </div>
 
-      <!-- 四大魔物生态原型 -->
+      <!-- 魔物生态原型 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div
           v-for="arch in weaknessDropArchetypes"
