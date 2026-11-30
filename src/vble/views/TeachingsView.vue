@@ -1084,7 +1084,7 @@
               <span>🎓</span> 太古导师试炼、青魔法基因烙印与技能导师传授工坊
             </h2>
             <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-2xl leading-relaxed">
-              面向 Godot 4.6 LTS 太古传授体系：融汇四大宗师门派试炼、青魔法免受击强制基因烙印、心境契合度微调与奥义心法血契推演。
+              面向 Godot 4.6 LTS 太古传授体系：融汇 {{ mentorArchetypesList.length }} 大宗师门派试炼、青魔法免受击强制基因烙印、心境契合度微调与奥义心法血契推演。
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -1103,7 +1103,7 @@
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="text-lg">🧙‍♂️</span>
-            <h3 class="text-sm font-bold text-white uppercase tracking-wider">四大太古导师宗师门派 (Ancient Mentors)</h3>
+            <h3 class="text-sm font-bold text-white uppercase tracking-wider">{{ mentorArchetypesList.length }} 大太古导师宗师门派 (Ancient Mentors)</h3>
           </div>
           <span class="text-xs text-gray-400">选择当前指导修行的导师门派以继承专属宗师秘传</span>
         </div>
