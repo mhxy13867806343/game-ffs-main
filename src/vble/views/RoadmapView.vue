@@ -1103,6 +1103,7 @@ import { useMessage } from 'naive-ui'
 import { whitepapersList } from '../config/docsConfig'
 import { GAME_DATABASE } from '../data/gameDatabase'
 import { jobsList } from '../config/jobsConfig'
+import { WORLD_SCENES, OFFICIAL_GEOGRAPHY_NOTES } from '../config/scenesConfig'
 
 const message = useMessage()
 
@@ -1150,10 +1151,10 @@ const epochList: Epoch[] = [
     progressColor: '#10b981',
     statusType: 'success',
     statusLabel: '100% 达成',
-    detailedDesc: '构建全域 97 处大地图场景、八大英雄角色、基础 14 职业体系与回合制 ATB 战斗骨架，完成单机闭环。',
+    detailedDesc: `构建全域 ${WORLD_SCENES.length} 处大地图场景、${GAME_DATABASE.characters.length} 大英雄角色、基础 ${jobsList.length} 职业体系与回合制 ATB 战斗骨架，完成单机闭环。`,
     deliverables: [
-      '97 处全域大地图场景与城镇 NPC 对话网络',
-      '基础战士/白魔/黑魔/盗贼/骑士/龙骑士等 14 职业矩阵',
+      `${WORLD_SCENES.length} 处全域大地图场景与城镇 NPC 对话网络`,
+      `基础战士/白魔/黑魔/盗贼/骑士/龙骑士等 ${jobsList.length} 职业矩阵`,
       '回合制 ATB 战斗内核与基础道具消耗体系',
       '本地存档持久化与全局配置管理'
     ],
@@ -1498,7 +1499,7 @@ const features = ref<FeaturePlan[]>([
     statusLabel: '已列入规划',
     statusType: 'info',
     targetVersion: 'v2.4.5',
-    description: '为 97 处全域探索大地图与 57 篇官方风土志建立进度追踪体系，探明所有隐藏门、宝箱密室与学者答题即可加冕全域探索大师。',
+    description: `为 ${WORLD_SCENES.length} 处全域探索大地图与 ${OFFICIAL_GEOGRAPHY_NOTES.length} 篇官方风土志建立进度追踪体系，探明所有隐藏门、宝箱密室与学者答题即可加冕全域探索大师。`,
     specs: [
       '全图全收集专属勋章与成就陈列室页面',
       '获得全地形飞跃型黄金陆行鸟与水下畅游海豚坐骑',
