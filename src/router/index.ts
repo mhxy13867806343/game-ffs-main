@@ -123,6 +123,12 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '载具 - 最终幻想：时空之轮' }
       },
       {
+        path: 'vehicles/:id',
+        name: 'VbleVehicleDetail',
+        component: () => import('@/vble/views/VehicleDetailView.vue'),
+        meta: { title: '载具档案 - 最终幻想：时空之轮' }
+      },
+      {
         path: 'sidequests',
         name: 'VbleSidequests',
         component: () => import('@/vble/views/SidequestsView.vue'),

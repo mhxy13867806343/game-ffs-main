@@ -343,16 +343,23 @@
         </div>
 
         <!-- 底部快捷载入按钮 -->
-        <div class="pt-4 mt-3 border-t border-slate-800/80 flex items-center justify-between">
+        <div class="pt-4 mt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 flex-wrap">
           <span class="text-[11px] text-gray-500">分类: {{ veh.category }}</span>
-          <button
-            type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1"
-            :class="selectedVehicleId === veh.id ? 'bg-amber-400 text-slate-950 font-bold shadow-md' : 'bg-slate-800 text-amber-300 hover:bg-slate-750 border border-slate-700'"
-            @click="selectForSimulation(veh.id)"
-          >
-            <span>{{ selectedVehicleId === veh.id ? '✓ 正在推演' : '🚀 载入巡航沙盘' }}</span>
-          </button>
+          <div class="flex items-center gap-2">
+            <router-link :to="'/vble/vehicles/' + veh.id">
+              <n-button size="tiny" round secondary type="info">
+                独立档案 →
+              </n-button>
+            </router-link>
+            <button
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1"
+              :class="selectedVehicleId === veh.id ? 'bg-amber-400 text-slate-950 font-bold shadow-md' : 'bg-slate-800 text-amber-300 hover:bg-slate-750 border border-slate-700'"
+              @click="selectForSimulation(veh.id)"
+            >
+              <span>{{ selectedVehicleId === veh.id ? '✓ 正在推演' : '🚀 载入巡航沙盘' }}</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
