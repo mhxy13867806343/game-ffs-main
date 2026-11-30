@@ -10,7 +10,7 @@
             <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-mono font-bold text-xs border border-amber-500/30">
               VBLE Mythic Weapons, VOL.05 Superboss/Protagonist Relics &amp; Set Synergy Studio v2.2.373
             </span>
-            <span class="text-xs text-gray-400">至高超越神兵、太古十二圣器、符文熔铸与多维词缀萃取</span>
+            <span class="text-xs text-gray-400">至高超越神兵、太古圣器、符文熔铸与多维词缀萃取</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
             <span>🗡️</span> 神兵矩阵：诸神之黄昏、太古 {{ twelveRelicsList.length }} 神兵共鸣与破限精炼工坊
@@ -131,7 +131,7 @@
       </div>
     </div>
 
-    <!-- 🗡️ VOL.05 §1.1/§1.2/§5/§7 五大超越神兵、五大主角专属圣器与 ECO-C01~05 跨卷口径对齐工坊 (v2.2.373) -->
+    <!-- 🗡️ VOL.05 §1.1/§1.2/§5/§7 超越神兵、主角专属圣器与 ECO-C01~05 跨卷口径对齐工坊 (v2.2.373) -->
     <div
       id="vol05-equipment-contract-studio"
       class="p-4 sm:p-6 rounded-2xl bg-gradient-to-br from-slate-950 via-amber-950/15 to-slate-900 border border-amber-500/35 shadow-xl space-y-4"
@@ -147,7 +147,7 @@
             </span>
           </div>
           <h2 class="text-base sm:text-lg font-extrabold text-white">
-            🗡️ VOL.05 终焉超越神兵、五大主角专属传说圣器与 T1~T5 商店价格带 / ECO-C01~05 消歧工坊
+            🗡️ VOL.05 终焉超越神兵、主角专属传说圣器与 T1~T5 商店价格带 / ECO-C01~05 消歧工坊
           </h2>
         </div>
         <div class="flex flex-wrap gap-1.5">
@@ -157,7 +157,7 @@
             :class="vol05EquipTab === 'relics' ? 'bg-amber-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
             @click="vol05EquipTab = 'relics'"
           >
-            ⚔️ 五大超越神兵 &amp; 五大主角专属圣器 (§1.1-§1.2)
+            ⚔️ 超越神兵 &amp; 主角专属圣器 (§1.1-§1.2)
           </button>
           <button
             type="button"
@@ -170,7 +170,7 @@
         </div>
       </div>
 
-      <!-- Tab 1: 五大超越神兵 & 五大主角专属圣器 -->
+      <!-- Tab 1: 超越神兵 & 主角专属圣器 -->
       <div v-if="vol05EquipTab === 'relics'" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2.5">
           <div class="font-bold text-amber-300 text-sm">👑 §1.1 终焉超越神兵系列 (Ultimate Superboss Relics)</div>
@@ -191,7 +191,7 @@
         </div>
 
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2.5">
-          <div class="font-bold text-cyan-300 text-sm">🌟 §1.2 五大主角个人专属传说神兵 (对齐 WLD-C02 角色 ID)</div>
+          <div class="font-bold text-cyan-300 text-sm">🌟 §1.2 主角个人专属传说神兵 (对齐 WLD-C02 角色 ID)</div>
           <div class="space-y-2">
             <div
               v-for="pw in vol05ProtagonistWeapons"
@@ -1482,7 +1482,7 @@
       </div>
     </div>
 
-    <!-- 6. 十二太古封印神兵谱系、套装共鸣与精炼突破工坊 (v2.2.319 重磅实装) -->
+    <!-- 6. 太古封印神兵谱系、套装共鸣与精炼突破工坊 (v2.2.319 重磅实装) -->
     <div v-if="activeTab === 'sealed_relic_breakthrough'" id="sealed-relic-breakthrough-studio" class="space-y-6">
       <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-slate-900/95 via-amber-950/20 to-slate-900/95 border border-amber-500/40 shadow-[0_0_40px_rgba(245,158,11,0.15)] space-y-6">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-500/30 pb-4">
@@ -1496,7 +1496,7 @@
               </span>
             </div>
             <h2 class="text-xl sm:text-2xl font-black text-white mt-1 flex items-center gap-2">
-              <span>⚡</span> 十二太古封印神兵谱系、套装共鸣与精炼突破工坊
+              <span>⚡</span> 太古封印神兵谱系、套装共鸣与精炼突破工坊
             </h2>
             <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl">
               深度解析库扎封印城太古 {{ twelveRelicsList.length }} 神兵真名觉醒、四件套跨界共鸣光环、二刀流零衰减副手破限与 Godot 4.6 LTS 实机驱动。
@@ -2523,7 +2523,7 @@ const exportForgeCertificate = () => {
     '------------------------------------------------------------------------',
     '【四、封印之城库扎大祭司认证箴言】',
     '------------------------------------------------------------------------',
-    '“十二圣器各承一脉，当王者之剑与神圣之枪交辉，当佐助与正宗合一，',
+    '“太古圣器各承一脉，当王者之剑与神圣之枪交辉，当佐助与正宗合一，',
     ' 纵使神龙吐息、欧米茄降临，亦难挡光之战士破限一击！”',
     '========================================================================'
   ]
@@ -3078,7 +3078,7 @@ const copyEssenceScript = () => {
 
 
 // ==========================================
-// 十二太古封印神兵谱系、套装共鸣与精炼突破工坊 (v2.2.319)
+// 太古封印神兵谱系、套装共鸣与精炼突破工坊 (v2.2.319)
 // ==========================================
 const selectedRelicArchetype = ref('wyrmbane')
 const relicArchetypes = [
@@ -3193,7 +3193,7 @@ const runRelicSimulation = () => {
   relicLog.value = []
 
   const steps = [
-    { p: 20, step: '解构库扎十二太古封印古文字符串与空间锁...', log: '太古封印深度校验达成：85% 解封，真言脉络连通。' },
+    { p: 20, step: '解构库扎太古封印古文字符串与空间锁...', log: '太古封印深度校验达成：85% 解封，真言脉络连通。' },
     { p: 45, step: '注入以太真火炼化，提升至 +15 极意精炼阶数...', log: '精炼升阶通过，太古武器基础白值攻击力与破甲系数跃迁。' },
     { p: 70, step: '校准四件套跨界共鸣频段 (750 MHz)...', log: '共鸣矩阵闭合，全队全元素抗性 +50% 光环成功广播。' },
     { p: 90, step: '平衡二刀流零衰减副手输出判定...', log: '二刀流双持校验完成，副手伤害衰减归零，独立双判定生效。' },
@@ -3250,7 +3250,7 @@ const relicScriptCodes = {
   controller: `class_name SealedRelicBreakthroughController
 extends RefCounted
 
-## 最终幻想：时空之轮 - 太古十二封印神兵解封与破限控制器
+## 最终幻想：时空之轮 - 太古封印神兵解封与破限控制器
 ## 文件路径: res://scripts/equipment/sealed_relic_breakthrough_controller.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3330,7 +3330,7 @@ const copyRelicScript = () => {
   message?.success('已复制 Godot 4.6 LTS 太古神兵源码到剪贴板！')
 }
 
-// VOL.05 §1.1/§1.2/§5/§7 五大超越神兵、五大主角专属圣器与 ECO-C01~05 消歧工坊 (v2.2.373)
+// VOL.05 §1.1/§1.2/§5/§7 超越神兵、主角专属圣器与 ECO-C01~05 消歧工坊 (v2.2.373)
 const scrollToVol05EquipmentStudio = () => {
   document.getElementById('vol05-equipment-contract-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
