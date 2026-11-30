@@ -539,7 +539,7 @@
       </div>
     </section>
 
-    <!-- 三百版本里程碑大典：全域时空裂隙核心门户、三十维全息矩阵与太古创世终极枢纽工坊 (Omni Nexus Studio v2.2.300) -->
+    <!-- 三百版本里程碑大典：全域时空裂隙核心门户、全息矩阵与太古创世终极枢纽工坊 (Omni Nexus Studio v2.2.300) -->
     <section id="nexus-studio" class="max-w-7xl mx-auto px-3 sm:px-4 space-y-6">
       <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-amber-950/80 via-slate-900/95 to-cyan-950/80 border-2 border-amber-500/50 shadow-[0_0_50px_rgba(245,158,11,0.28)] space-y-6 relative overflow-hidden">
         <div class="absolute -right-24 -top-24 w-80 h-80 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
@@ -555,7 +555,7 @@
               <span class="text-xs text-amber-300 font-mono font-bold">全域 300 版本史诗演进大典</span>
             </div>
             <h2 class="text-xl sm:text-3xl font-black text-white flex items-center gap-2 tracking-tight">
-              <span>🏛️</span> 全域时空裂隙核心门户、三十维全息矩阵与太古创世终极枢纽工坊
+              <span>🏛️</span> 全域时空裂隙核心门户、全息矩阵与太古创世终极枢纽工坊
             </h2>
             <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl leading-relaxed">
               对齐 Godot 4.6 LTS 终极架构标准：深度集成 {{ nexusArchetypes.length }} 大终极枢纽维度、四维连续全息微调滑块、三大神圣因果保护断路器、五阶段创世仿真推演与 v2.2.300 终极防伪方案书离线导出。
@@ -795,7 +795,7 @@
         <div class="p-5 sm:p-6 rounded-2xl bg-[#0f1422] border border-amber-500/30 shadow-2xl space-y-4 relative z-10">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
             <div class="flex items-center gap-2">
-              <span class="text-amber-400 font-bold text-sm">⚡ 全域时空裂隙核心门户与三十维全息矩阵五阶段推演终端</span>
+              <span class="text-amber-400 font-bold text-sm">⚡ 全域时空裂隙核心门户与全息矩阵五阶段推演终端</span>
               <n-tag type="warning" size="tiny" round>Live Jubilee Pipeline</n-tag>
             </div>
             <div class="flex items-center gap-2">
@@ -947,7 +947,7 @@
               <span>🌌</span> 全域时空裂隙双月宇宙门户总览、世界线态势雷达与全景航行中枢工坊
             </h2>
             <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl leading-relaxed">
-              实时监测 Alpha 原初稳态、Beta 时空坍缩、Gamma 星天升维与 Omega 创世纪 {{ worldlineArchetypes.length }} 大世界线态势。求解分歧变动率与晶石共鸣通量，规划全域三十维神圣工坊超空间航道，签发 SHA-256 宇宙态势认证证书。
+              实时监测 Alpha 原初稳态、Beta 时空坍缩、Gamma 星天升维与 Omega 创世纪 {{ worldlineArchetypes.length }} 大世界线态势。求解分歧变动率与晶石共鸣通量，规划全域神圣工坊超空间航道，签发 SHA-256 宇宙态势认证证书。
             </p>
           </div>
 
@@ -1086,7 +1086,7 @@
               <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-slate-800">
                 <div>
                   <div class="text-xs font-bold text-gray-200">自动化位面谐振同步协调</div>
-                  <div class="text-[10px] text-gray-500">三十维神圣工坊事件总线零延迟联动</div>
+                  <div class="text-[10px] text-gray-500">神圣工坊事件总线零延迟联动</div>
                 </div>
                 <n-switch v-model:value="autoCosmicHarmonization" size="small" />
               </div>
@@ -1650,7 +1650,7 @@ const worldlineArchetypes: WorldlineArchetype[] = [
     badge: 'GENESIS REBIRTH',
     divergenceCode: 'λ: 3.141592%',
     icon: '🌌',
-    desc: '宇宙重构协议激活、跨纪元资产与记忆守恒迁移、全域三十维神圣工坊全息共鸣、创世终极态。',
+    desc: '宇宙重构协议激活、跨纪元资产与记忆守恒迁移、全域神圣工坊全息共鸣、创世终极态。',
     coreMetricLabel: '创世因果率',
     coreMetricVal: '100.00%'
   }
@@ -1702,7 +1702,7 @@ const cosmicCertHash = ref('COSMIC-SHA256-8A3E91B2F04C')
 
 const cosmicLogs = ref<Array<{ time: string; text: string; color: string }>>([
   { time: 'INIT', text: '双月宇宙全景世界线雷达已上线，量子纠缠链路畅通。', color: 'text-indigo-400' },
-  { time: 'STANDBY', text: '原初世界线锚点已锁定，三十维神圣工坊全息事件总线待命中。', color: 'text-gray-400' }
+  { time: 'STANDBY', text: '原初世界线锚点已锁定，神圣工坊全息事件总线待命中。', color: 'text-gray-400' }
 ])
 
 const resetCosmicStudio = () => {
