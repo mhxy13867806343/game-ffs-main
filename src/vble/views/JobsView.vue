@@ -259,7 +259,7 @@
           @click="activeMainTab = 'omni_pioneer_matrix'"
         >
           <span>🌌</span>
-          <span>二十八大职业双轨觉醒与万能先驱者矩阵工坊</span>
+          <span>已收录职业双轨觉醒与万能先驱者矩阵工坊</span>
           <n-badge value="v2.2.302" type="error" />
         </button>
         <button
@@ -2188,7 +2188,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
       </div>
     </div>
 
-    <!-- ================= 视图 7: 二十八大职业双轨觉醒与万能先驱者矩阵工坊 (Omni Pioneer Studio v2.2.302) ================= -->
+    <!-- ================= 视图 7: 已收录职业双轨觉醒与万能先驱者矩阵工坊 (Omni Pioneer Studio v2.2.302) ================= -->
     <div v-else-if="activeMainTab === 'omni_pioneer_matrix'" class="space-y-6">
       <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-cyan-950/80 via-slate-900/90 to-purple-950/80 border border-cyan-500/40 shadow-[0_0_40px_rgba(6,182,212,0.22)] space-y-6 relative overflow-hidden">
         <div class="absolute -right-24 -top-24 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -2201,13 +2201,13 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
               <span class="px-2.5 py-0.5 rounded text-[11px] font-black font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
                 OMNI PIONEER DUAL-AWAKENING v2.2.302
               </span>
-              <span class="text-xs text-cyan-300/80 font-mono">二十八大职业双轨觉醒矩阵</span>
+              <span class="text-xs text-cyan-300/80 font-mono">已收录职业双轨觉醒矩阵</span>
             </div>
             <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2 tracking-wide">
-              <span>🌌</span> 全域二十八大职业双轨觉醒、天梯极意流转与万能先驱者矩阵工坊
+              <span>🌌</span> 全域已收录职业双轨觉醒、天梯极意流转与万能先驱者矩阵工坊
             </h2>
             <p class="text-xs text-gray-300 mt-1 max-w-2xl leading-relaxed">
-              基于 Godot 4.6 LTS 实时仿真：驱动 28 大水晶职业光暗双轨觉醒、天梯极意被动无损贯通至自由人身、ABP 秒速注入与 999999 破限暴击神威解算。
+              基于 Godot 4.6 LTS 实时仿真：驱动已收录水晶职业光暗双轨觉醒、天梯极意被动无损贯通至自由人身、ABP 秒速注入与 999999 破限暴击神威解算。
             </p>
           </div>
 
@@ -2340,7 +2340,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
               <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-950/60 border border-slate-800">
                 <div class="space-y-0.5">
                   <div class="text-xs font-bold text-gray-200">自由人全职业被动无损贯通锁 (Lossless Passive Bridge)</div>
-                  <div class="text-[11px] text-gray-400">28 大职业所有进阶被动特权 100% 贯通至自由人，零属性损耗衰减</div>
+                  <div class="text-[11px] text-gray-400">已收录职业所有进阶被动特权 100% 贯通至自由人，零属性损耗衰减</div>
                 </div>
                 <n-switch v-model:value="freemanLosslessPassiveLock" size="small" />
               </div>
@@ -4487,7 +4487,7 @@ const copyHyperCode = () => {
   }
 }
 
-// ================= 🌌 视图 7: 二十八大职业双轨觉醒与万能先驱者矩阵工坊 (v2.2.302) =================
+// ================= 🌌 视图 7: 已收录职业双轨觉醒与万能先驱者矩阵工坊 (v2.2.302) =================
 interface PioneerArchetype {
   id: string
   name: string
@@ -4541,7 +4541,7 @@ const pioneerArchetypes: PioneerArchetype[] = [
     role: '全系精通 / 创世神座',
     icon: '👑',
     tagType: 'success',
-    desc: '二十八大职业全系 ABP 融会贯通，拥有全武器防具 SSS 掌握与自由人被动全额继承至高特权。',
+    desc: '已收录职业全系 ABP 融会贯通，拥有全武器防具 SSS 掌握与自由人被动全额继承至高特权。',
     baseCp: 99000,
     burstDmg: 125000
   }
@@ -4559,7 +4559,7 @@ const limitBreakDivineGovernor = ref<boolean>(true)
 
 const isSimulatingPioneer = ref<boolean>(false)
 const pioneerSimStep = ref<number>(5)
-const pioneerSimCurrentLog = ref<string>('全域二十八职业双轨觉醒与万能先驱者矩阵已就绪，等待调控指令。')
+const pioneerSimCurrentLog = ref<string>('全域已收录职业双轨觉醒与万能先驱者矩阵已就绪，等待调控指令。')
 
 const currentPioneerArchetype = computed(() => {
   return pioneerArchetypes.find(a => a.id === selectedPioneerArchetypeId.value) || pioneerArchetypes[3]
@@ -4611,7 +4611,7 @@ const runPioneerSimulation = () => {
   if (isSimulatingPioneer.value) return
   isSimulatingPioneer.value = true
   pioneerSimStep.value = 1
-  pioneerSimCurrentLog.value = '阶段 1/5: 扫描二十八大职业水晶烙印，解构初阶与进阶技能树...'
+  pioneerSimCurrentLog.value = '阶段 1/5: 扫描已收录职业水晶烙印，解构初阶与进阶技能树...'
 
   setTimeout(() => {
     pioneerSimStep.value = 2
@@ -4639,7 +4639,7 @@ const runPioneerSimulation = () => {
 const exportPioneerCertificate = () => {
   const arch = currentPioneerArchetype.value
   const certContent = `================================================================================
-  《光之战士：时空裂隙》二十八大职业双轨觉醒与万能先驱方案证书 (v2.2.302)
+  《光之战士：时空裂隙》已收录职业双轨觉醒与万能先驱方案证书 (v2.2.302)
   生成时间: ${new Date().toISOString()}
   原型构架: ${arch.name} (${arch.track})
   先驱位阶: ${calculatedPioneerTier.value}
@@ -4684,7 +4684,7 @@ const exportPioneerCertificate = () => {
 const activePioneerCodeTab = ref<'awakening' | 'bridge' | 'secret'>('awakening')
 
 const gdPioneerAwakeningCode = `## omni_pioneer_dual_awakening.gd
-## Godot 4.6 LTS - 二十八大职业光暗双轨觉醒与战力解算器
+## Godot 4.6 LTS - 已收录职业光暗双轨觉醒与战力解算器
 extends RefCounted
 class_name OmniPioneerDualAwakening
 
