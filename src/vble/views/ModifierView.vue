@@ -47,7 +47,7 @@
             <template #icon><span>🛠️</span></template>
             词缀炼金工坊
           </n-button>
-          <router-link to="/vble/armory-simulator">
+          <router-link to="/vble/armory">
             <n-button type="warning" size="medium" round secondary class="shadow-md">
               <template #icon><span>⚔️</span></template>
               配装模拟器

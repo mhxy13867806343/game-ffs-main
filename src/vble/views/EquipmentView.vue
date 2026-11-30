@@ -110,7 +110,7 @@
             <template #icon><span>✨</span></template>
             太古神兵共鸣工坊
           </n-button>
-          <router-link to="/vble/armory-simulator">
+          <router-link to="/vble/armory">
             <n-button type="info" size="medium" round secondary class="shadow-md">
               <template #icon><span>🛡️</span></template>
               配装模拟器

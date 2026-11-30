@@ -400,7 +400,7 @@ const updateList: UpdateRecord[] = [
     categoryName: '首领参数与反击熔断契约',
     icon: '🛡️',
     tagType: 'success',
-    description: '响应《VOL.03 首领攻坚全书与生态大典》§7-§10 工程附录对齐：在首领战术攻坚库页面 (/vble/bosses) 实装「VOL.03 全域 16 大首领数值总表、死神判官天平裁决 (ΔHP/MP > 30%) 与吉尔伽美什 6 战源氏偷盗矩阵工坊」。完整收录与 bossTactics.ts 严格对齐的 T1~T4 共 16 尊首领参数，并提供深渊死神判官每 5 回合天平断头台触发模拟器、3 层反击熔断堆栈 (counter_depth >= 3) 规范与吉尔伽美什第 1/3/5/6 战源氏四件套偷盗对照。',
+    description: '响应《VOL.03 首领攻坚全书与生态大典》§7-§10 工程附录对齐：在首领战术攻坚库页面 (/vble/boss-tactics) 实装「VOL.03 全域 16 大首领数值总表、死神判官天平裁决 (ΔHP/MP > 30%) 与吉尔伽美什 6 战源氏偷盗矩阵工坊」。完整收录与 bossTactics.ts 严格对齐的 T1~T4 共 16 尊首领参数，并提供深渊死神判官每 5 回合天平断头台触发模拟器、3 层反击熔断堆栈 (counter_depth >= 3) 规范与吉尔伽美什第 1/3/5/6 战源氏四件套偷盗对照。',
     highlights: [
       '实装 VOL.03 §7 全域 16 大首领数值总表（从 T1 翼手龙 250 HP 到 T4 新·艾克斯德斯 220,000 HP 四部位全覆盖）',
       '实装 §8.1 深渊死神判官第 5 回合天平裁决推演器：实时校验 max(ΔHP%, ΔMP%) > 30% 触发【灵魂断头台】阈值',
@@ -408,7 +408,7 @@ const updateList: UpdateRecord[] = [
       '实装 BOS-AC-06 吉尔伽美什 6 战演进与第 1/3/5/6 战源氏护手/盔/盾/铠 100% 独立偷盗矩阵'
     ],
     relatedLinks: [
-      { label: '首领战术攻坚库', path: '/vble/bosses', icon: '👹' },
+      { label: '首领战术攻坚库', path: '/vble/boss-tactics', icon: '👹' },
       { label: '首领攻坚白皮书 (VOL.03)', path: '/vble/docs/03_BOSS_TACTICS', icon: '📖' }
     ]
   },
@@ -705,7 +705,7 @@ const updateList: UpdateRecord[] = [
     categoryName: '首领契约与数值沙盘',
     icon: '💀',
     tagType: 'success',
-    description: '响应《VOL.18 多阶段首领与剧情连携技》及《VOL.19 冥界骨王与死神》工程附录对齐：在首领攻坚全鉴 (/vble/bosses & /vble/boss-tactics) 实装「剧情技能【削减 (BattleAttributeDrain)】复利衰减与冥界死神亡语殉爆联合推演工坊」。支持 Lv.1~Lv.3 削减比例（普通敌 25%/35%/50%、首领 5%/8%/12%）连续施放复利序列与正值保底 1 实时验算，以及死神 HP<20% 战中三向抉择（和解/死战/封印）的 SPP/AP/EXP/G 奖励倾斜与亡语殉爆承伤公式推演。',
+    description: '响应《VOL.18 多阶段首领与剧情连携技》及《VOL.19 冥界骨王与死神》工程附录对齐：在首领攻坚全鉴 (/vble/boss-tactics & /vble/boss-tactics) 实装「剧情技能【削减 (BattleAttributeDrain)】复利衰减与冥界死神亡语殉爆联合推演工坊」。支持 Lv.1~Lv.3 削减比例（普通敌 25%/35%/50%、首领 5%/8%/12%）连续施放复利序列与正值保底 1 实时验算，以及死神 HP<20% 战中三向抉择（和解/死战/封印）的 SPP/AP/EXP/G 奖励倾斜与亡语殉爆承伤公式推演。',
     highlights: [
       '实装 VOL.18 BattleAttributeDrain 复利衰减模拟器，支持 1~10 次连续施放序列推演与正值保底 1 验证',
       '精准呈现 Lv.1(10 SPP) / Lv.2(55 SPP) / Lv.3(160 SPP) 升级消耗及 Lv.3 专属 HP 20% 破甲规则',
@@ -713,7 +713,7 @@ const updateList: UpdateRecord[] = [
       '支持战中三向抉择（和解/死战/封印）SPP、全队 AP、后备 50% AP 共享及金币经验实时对比'
     ],
     relatedLinks: [
-      { label: '首领攻坚全鉴', path: '/vble/bosses', icon: '👹' },
+      { label: '首领攻坚全鉴', path: '/vble/boss-tactics', icon: '👹' },
       { label: '多阶段绝技 (VOL.18)', path: '/vble/docs/18_MULTI_PHASE_BOSS_SKILLS', icon: '⚡' },
       { label: '冥界骨王与死神 (VOL.19)', path: '/vble/docs/19_SKELETON_REAPER_MYTH', icon: '💀' }
     ]
@@ -2630,7 +2630,7 @@ const updateList: UpdateRecord[] = [
     ],
     relatedLinks: [
       { label: '神兵装备矩阵', path: '/vble/equipment', icon: '🗡️' },
-      { label: '配装模拟器', path: '/vble/armory-simulator', icon: '🛡️' },
+      { label: '配装模拟器', path: '/vble/armory', icon: '🛡️' },
       { label: '最新开发日志', path: '/vble/updates', icon: '🔄' }
     ]
   },
@@ -2990,7 +2990,7 @@ const updateList: UpdateRecord[] = [
     ],
     relatedLinks: [
       { label: '神装武器装备图鉴', path: '/vble/equipment', icon: '⚔️' },
-      { label: '配装模拟器', path: '/vble/armory-simulator', icon: '🛡️' },
+      { label: '配装模拟器', path: '/vble/armory', icon: '🛡️' },
       { label: '最新开发演进记录', path: '/vble/updates', icon: '🔄' }
     ]
   },
@@ -3416,7 +3416,7 @@ const updateList: UpdateRecord[] = [
     ],
     relatedLinks: [
       { label: '神装锻造与远古神兵', path: '/vble/equipment', icon: '🗡️' },
-      { label: '配装模拟器工坊', path: '/vble/armory-simulator', icon: '🛡️' },
+      { label: '配装模拟器工坊', path: '/vble/armory', icon: '🛡️' },
       { label: '战斗战术与机制指南', path: '/vble/battle-tactics', icon: '⚔️' }
     ]
   },
@@ -3958,7 +3958,7 @@ const updateList: UpdateRecord[] = [
     ],
     relatedLinks: [
       { label: '神兵与二刀流', path: '/vble/equipment', icon: '🗡️' },
-      { label: '配装模拟器', path: '/vble/armory-simulator', icon: '🛡️' },
+      { label: '配装模拟器', path: '/vble/armory', icon: '🛡️' },
       { label: '宏观经济与尾巴', path: '/vble/economy', icon: '🦚' }
     ]
   },
@@ -3982,7 +3982,7 @@ const updateList: UpdateRecord[] = [
     relatedLinks: [
       { label: 'GM 属性修改器', path: '/vble/modifier', icon: '🛠️' },
       { label: '英雄传记图鉴', path: '/vble/characters', icon: '👥' },
-      { label: '配装模拟工坊', path: '/vble/armory-simulator', icon: '⚔️' }
+      { label: '配装模拟工坊', path: '/vble/armory', icon: '⚔️' }
     ]
   },
   {
@@ -4395,7 +4395,7 @@ const updateList: UpdateRecord[] = [
     ],
     relatedLinks: [
       { label: '支线与委托清单', path: '/vble/sidequests', icon: '📜' },
-      { label: '神兵军械库推演', path: '/vble/armory-simulator', icon: '⚔️' },
+      { label: '神兵军械库推演', path: '/vble/armory', icon: '⚔️' },
       { label: '装备与工坊图鉴', path: '/vble/equipment', icon: '🛡️' }
     ]
   },
@@ -4420,7 +4420,7 @@ const updateList: UpdateRecord[] = [
       '持续高频实时开发至午夜 0 点，持续全量构建与自动化部署'
     ],
     relatedLinks: [
-      { label: '神兵军械库推演', path: '/vble/armory-simulator', icon: '⚔️' },
+      { label: '神兵军械库推演', path: '/vble/armory', icon: '⚔️' },
       { label: '英雄图鉴与宿命', path: '/vble/characters', icon: '🛡️' },
       { label: '职业转职与精通', path: '/vble/jobs', icon: '📜' }
     ]
@@ -4446,7 +4446,7 @@ const updateList: UpdateRecord[] = [
       '持续高频实时开发至午夜 0 点，持续全量构建与自动化部署'
     ],
     relatedLinks: [
-      { label: '神兵军械库推演', path: '/vble/armory-simulator', icon: '⚔️' },
+      { label: '神兵军械库推演', path: '/vble/armory', icon: '⚔️' },
       { label: '装备与工坊图鉴', path: '/vble/equipment', icon: '🛡️' },
       { label: '职业转职与精通', path: '/vble/jobs', icon: '📜' }
     ]
@@ -4495,7 +4495,7 @@ const updateList: UpdateRecord[] = [
       '持续高频实时开发至午夜 0 点，持续全量构建与自动化部署'
     ],
     relatedLinks: [
-      { label: '神兵军械库推演', path: '/vble/armory-simulator', icon: '⚔️' },
+      { label: '神兵军械库推演', path: '/vble/armory', icon: '⚔️' },
       { label: '战斗法则与试炼', path: '/vble/battle-tactics', icon: '⚔️' },
       { label: '职业转职与精通', path: '/vble/jobs', icon: '📜' }
     ]
@@ -4546,7 +4546,7 @@ const updateList: UpdateRecord[] = [
     relatedLinks: [
       { label: '职业转职与精通', path: '/vble/jobs', icon: '📜' },
       { label: '属性成长模型', path: '/vble/attributes', icon: '📊' },
-      { label: '神兵军械库推演', path: '/vble/armory-simulator', icon: '⚔️' }
+      { label: '神兵军械库推演', path: '/vble/armory', icon: '⚔️' }
     ]
   },
   {
@@ -4568,7 +4568,7 @@ const updateList: UpdateRecord[] = [
       '持续高频实时开发至午夜 0 点，持续全量构建与自动化部署'
     ],
     relatedLinks: [
-      { label: '神兵军械库推演', path: '/vble/armory-simulator', icon: '⚔️' },
+      { label: '神兵军械库推演', path: '/vble/armory', icon: '⚔️' },
       { label: '系统架构总览', path: '/vble/systems', icon: '⚙️' },
       { label: '属性成长模型', path: '/vble/attributes', icon: '📊' }
     ]
@@ -4663,7 +4663,7 @@ const updateList: UpdateRecord[] = [
     relatedLinks: [
       { label: '支线任务与全域巡礼', path: '/vble/sidequests', icon: '📜' },
       { label: '全域地貌与风土志', path: '/vble/scenes', icon: '🗺️' },
-      { label: '神兵军械库推演', path: '/vble/armory-simulator', icon: '⚔️' }
+      { label: '神兵军械库推演', path: '/vble/armory', icon: '⚔️' }
     ]
   },
   {
@@ -4684,7 +4684,7 @@ const updateList: UpdateRecord[] = [
       '全线高频实时开发持续至午夜 0 点，保持全量零报错构建与自动化部署'
     ],
     relatedLinks: [
-      { label: '神兵军械库推演', path: '/vble/armory-simulator', icon: '⚔️' },
+      { label: '神兵军械库推演', path: '/vble/armory', icon: '⚔️' },
       { label: '系统架构总览', path: '/vble/systems', icon: '⚙️' },
       { label: '属性成长模型', path: '/vble/attributes', icon: '📊' }
     ]
