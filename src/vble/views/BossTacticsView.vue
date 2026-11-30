@@ -7,12 +7,12 @@
         <div>
           <div class="flex items-center gap-2 mb-2">
             <span class="px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-300 font-mono font-bold text-xs border border-red-500/30">
-              VBLE World Bosses, VOL.03 16-Boss Sheet &amp;VOL.18/19 Reaper Studio v2.2.371
+              VBLE World Bosses, VOL.03 Boss Sheet &amp;VOL.18/19 Reaper Studio v2.2.371
             </span>
             <span class="text-xs text-gray-400">首领攻坚全鉴、复利削减契约、冥界死神殉爆与终焉首领破限处决</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            <span>👹</span> 十四柱世界首领 AI 状态机、多阶段转相机制与狂暴绝境断路工坊
+            <span>👹</span> {{ bossTacticsList.length }} 柱世界首领 AI 状态机、多阶段转相机制与狂暴绝境断路工坊
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
             收录风之神殿翼手龙、卡尔纳克液态火焰、大桥死斗，乃至神龙大海啸、欧米茄与终焉虚空首领破限处决工坊。全息实装狂暴破盾、连携机制与针对克制沙盘。
@@ -27,7 +27,7 @@
             @click="scrollToVol03BossContractStudio"
           >
             <template #icon><span>🛡️</span></template>
-            VOL.03 16首领总表与源氏偷盗
+            VOL.03 {{ bossTacticsList.length }} 首领总表与源氏偷盗
           </n-button>
           <n-button
             type="warning"
@@ -59,7 +59,7 @@
             @click="scrollToWorldBossAiStudio"
           >
             <template #icon><span>👹</span></template>
-            前往十四柱首领AI工坊
+            前往已收录首领 AI 工坊
           </n-button>
           <n-button
             type="error"
@@ -1674,7 +1674,7 @@
       </div>
     </div>
 
-    <!-- 👹 工坊 5: 十四柱世界首领 AI 状态机、多阶段转相机制与狂暴绝境断路工坊 (World Boss AI State Machine & Despair Overdrive Studio v2.2.304) -->
+    <!-- 👹 工坊 5: 世界首领 AI 状态机、多阶段转相机制与狂暴绝境断路工坊 -->
     <div
       id="world-boss-ai-studio"
       class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-red-950/80 via-slate-900/90 to-purple-950/80 border border-red-500/40 shadow-[0_0_40px_rgba(239,68,68,0.22)] space-y-6 relative overflow-hidden"
@@ -1689,13 +1689,13 @@
             <span class="px-2.5 py-0.5 rounded text-[11px] font-black font-mono bg-red-500/20 text-red-300 border border-red-500/40">
               WORLD BOSS AI &amp; DESPAIR OVERDRIVE v2.2.304
             </span>
-            <span class="text-xs text-red-300/80 font-mono">十四柱世界首领AI状态机与转相机制</span>
+            <span class="text-xs text-red-300/80 font-mono">{{ bossTacticsList.length }} 柱世界首领 AI 状态机与转相机制</span>
           </div>
           <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2 tracking-wide">
-            <span>👹</span> 十四柱世界首领 AI 状态机、多阶段转相机制与狂暴绝境断路工坊
+            <span>👹</span> {{ bossTacticsList.length }} 柱世界首领 AI 状态机、多阶段转相机制与狂暴绝境断路工坊
           </h2>
           <p class="text-xs text-gray-300 mt-1 max-w-2xl leading-relaxed">
-            基于 Godot 4.6 LTS 实时仿真：驱动十四柱世界首领多阶段状态机转移、狂暴灭团绝境防猝死锁血断路器、转相无敌膜穿透与 999999 破限爆发处决解算。
+            基于 Godot 4.6 LTS 实时仿真：驱动 {{ bossTacticsList.length }} 柱世界首领多阶段状态机转移、狂暴灭团绝境防猝死锁血断路器、转相无敌膜穿透与 999999 破限爆发处决解算。
           </p>
         </div>
 
@@ -2184,7 +2184,7 @@ const hasHastegaBuff = ref(true)
 const bossList = computed(() => bossTacticsList)
 
 const tiers = [
-  { id: 'all', name: `全部首领 (${bossTacticsList.length}大核心)` },
+  { id: 'all', name: `全部首领 (${bossTacticsList.length})` },
   { id: 'bounty', name: '王城高阶悬赏 (Bounty)' },
   { id: 'T1', name: '第一世界试炼 (T1)' },
   { id: 'T2', name: '第二世界崩解 (T2)' },
@@ -3448,7 +3448,7 @@ const copyExecutionCode = () => {
   }
 }
 
-// ================= 👹 工坊 5: 十四柱世界首领 AI 状态机、多阶段转相机制与狂暴绝境断路工坊 (v2.2.304) =================
+// ================= 👹 工坊 5: 世界首领 AI 状态机、多阶段转相机制与狂暴绝境断路工坊 (v2.2.304) =================
 interface WorldBossArchetype {
   id: string
   name: string
@@ -3502,7 +3502,7 @@ const worldBossArchetypes: WorldBossArchetype[] = [
     tag: '因果断裂',
     icon: '👑',
     tagType: 'error',
-    desc: '时空裂隙深处的十四柱之首，可在战斗中强制回溯时间线抹除伤害，唯有绝境破限方可斩杀。',
+    desc: '时空裂隙深处的已收录首领之首，可在战斗中强制回溯时间线抹除伤害，唯有绝境破限方可斩杀。',
     baseHp: 8800000,
     rageDmg: 180000
   }
@@ -3520,7 +3520,7 @@ const damageCapExecutionGovernor = ref<boolean>(true)
 
 const isSimulatingWorldBossAi = ref<boolean>(false)
 const worldBossAiSimStep = ref<number>(5)
-const worldBossAiSimCurrentLog = ref<string>('十四柱世界首领 AI 状态机与狂暴绝境断路矩阵已锁定，等待调度。')
+const worldBossAiSimCurrentLog = ref<string>(`已收录 ${bossTacticsList.length} 柱世界首领 AI 状态机与狂暴绝境断路矩阵已锁定，等待调度。`)
 
 const currentWorldBossArchetype = computed(() => {
   return worldBossArchetypes.find(a => a.id === selectedWorldBossArchetypeId.value) || worldBossArchetypes[1]
@@ -3550,7 +3550,7 @@ const calculatedExecutionDmg = computed(() => {
 
 const calculatedRaidDifficultyTier = computed(() => {
   const dps = calculatedRageDps.value
-  if (dps > 200000) return 'EX·太古绝境十四柱之巅'
+  if (dps > 200000) return 'EX·太古绝境首领之巅'
   if (dps > 140000) return 'SSS·终焉湮灭灭世级'
   if (dps > 90000) return 'SS·高维狂暴过载级'
   return 'S·英雄史诗守关级'
@@ -3570,14 +3570,14 @@ const resetWorldBossAiParameters = () => {
   invinciblePhasePiercingRune.value = true
   rageWipeCircuitBreaker.value = true
   damageCapExecutionGovernor.value = true
-  if (message) message.info('已恢复十四柱首领 AI 工坊初始调控参数')
+  if (message) message.info('已恢复首领 AI 工坊初始调控参数')
 }
 
 const runWorldBossAiSimulation = () => {
   if (isSimulatingWorldBossAi.value) return
   isSimulatingWorldBossAi.value = true
   worldBossAiSimStep.value = 1
-  worldBossAiSimCurrentLog.value = '阶段 1/5: 扫描十四柱世界首领 AI 决策树，构建阶段状态转移方程...'
+  worldBossAiSimCurrentLog.value = `阶段 1/5: 扫描 ${bossTacticsList.length} 柱世界首领 AI 决策树，构建阶段状态转移方程...`
 
   setTimeout(() => {
     worldBossAiSimStep.value = 2
@@ -3598,14 +3598,14 @@ const runWorldBossAiSimulation = () => {
     worldBossAiSimStep.value = 5
     worldBossAiSimCurrentLog.value = '阶段 5/5: 生成首领攻坚方案证书，锁定实机运行时物理逻辑参数！'
     isSimulatingWorldBossAi.value = false
-    if (message) message.success('十四柱世界首领 AI 状态机推演完成！')
+    if (message) message.success('首领 AI 状态机推演完成！')
   }, 1600)
 }
 
 const exportWorldBossAiCertificate = () => {
   const arch = currentWorldBossArchetype.value
   const certContent = `================================================================================
-  《光之战士：时空裂隙》十四柱世界首领 AI 转相与狂暴绝境断路方案证书 (v2.2.304)
+  《光之战士：时空裂隙》${bossTacticsList.length} 柱世界首领 AI 转相与狂暴绝境断路方案证书 (v2.2.304)
   生成时间: ${new Date().toISOString()}
   原型构架: ${arch.name} (${arch.phases})
   攻坚评级: ${calculatedRaidDifficultyTier.value}
@@ -3644,13 +3644,13 @@ const exportWorldBossAiCertificate = () => {
     console.error('Export certificate error:', e)
   }
 
-  if (message) message.success('十四柱首领 AI 攻坚方案证书已导出并同步至剪贴板！')
+  if (message) message.success('首领 AI 攻坚方案证书已导出并同步至剪贴板！')
 }
 
 const activeWorldBossCodeTab = ref<'fsm' | 'piercer' | 'breaker'>('fsm')
 
 const gdWorldBossFsmCode = `## world_boss_ai_state_machine.gd
-## Godot 4.6 LTS - 十四柱世界首领多阶段转相 AI 状态机
+## Godot 4.6 LTS - 已收录世界首领多阶段转相 AI 状态机
 extends RefCounted
 class_name WorldBossAiStateMachine
 
