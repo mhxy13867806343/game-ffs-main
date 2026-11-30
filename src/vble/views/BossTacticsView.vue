@@ -972,13 +972,13 @@
         </div>
       </div>
 
-      <!-- 四大参战主角指令编排与右侧连携破盾解算 -->
+      <!-- 参战主角指令编排与右侧连携破盾解算 -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- 左侧：四主角动作指令选择器 -->
+        <!-- 左侧：主角动作指令选择器 -->
         <div class="lg:col-span-7 p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-3">
           <div class="flex items-center justify-between">
             <div class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
-              <span>👥</span> 四大契约英雄攻坚指令编排 (Hero Commands):
+              <span>👥</span> {{ squadCounterLoadout.length }} 大契约英雄攻坚指令编排 (Hero Commands):
             </div>
             <span class="text-[10px] text-gray-400">单轮并发连携输出</span>
           </div>
@@ -1224,7 +1224,7 @@
           </div>
         </div>
 
-        <!-- 栏 2: 四主角针对配装互锁与战术调度 -->
+        <!-- 栏 2: 主角针对配装互锁与战术调度 -->
         <div class="p-5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-4">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
@@ -1384,7 +1384,7 @@
             <span>⚔️</span> 终焉深渊虚空首领狂暴破盾与破限处决工坊
           </h2>
           <p class="text-xs text-gray-300 mt-1 max-w-2xl leading-relaxed">
-            深入神龙、欧米茄、新埃克斯迪斯与太古厄诺四大终焉首领狂暴机制，推演绝对屏障击破、弱点硬直易伤、狂暴绝杀倒计时与破限处决爆发。
+            深入神龙、欧米茄、新埃克斯迪斯与太古厄诺等终焉首领狂暴机制，推演绝对屏障击破、弱点硬直易伤、狂暴绝杀倒计时与破限处决爆发。
           </p>
         </div>
 
@@ -1413,7 +1413,7 @@
         </div>
       </div>
 
-      <!-- 四大深渊首领破限处决战姿 (4 Execution Stances) -->
+      <!-- 深渊首领破限处决战姿 ({{ voidExecutionStances.length }}) -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 relative z-10">
         <div
           v-for="stance in voidExecutionStances"
@@ -1733,7 +1733,7 @@
         </div>
       </div>
 
-      <!-- 四大世界首领代表原型 -->
+      <!-- 世界首领代表原型 ({{ worldBossArchetypes.length }}) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10">
         <div
           v-for="archetype in worldBossArchetypes"
@@ -1999,7 +1999,7 @@
         </div>
       </div>
 
-      <!-- 四大首领攻坚流派原型 -->
+      <!-- 首领攻坚流派原型 ({{ dawnStaggerArchetypes.length }}) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div
           v-for="arch in dawnStaggerArchetypes"
@@ -2791,7 +2791,7 @@ const exportStaggerCert = () => {
 护盾总量: ${boss.shieldHp.toLocaleString()} HP (灭团倒计时: ${staggerCastTimeSec.value} 秒)
 致命弱点: ${boss.weaknessTag} (加成 +${boss.weaknessBonus}%)
 
-【四主角攻坚连携编排】
+【主角攻坚连携编排】
 - 英雄 1 [巴兹 · 自由人]: ${hero1Action.value}
 - 英雄 2 [蕾娜 · 时白魔]: ${hero2Action.value}
 - 英雄 3 [法利斯 · 忍者]: ${hero3Action.value}
