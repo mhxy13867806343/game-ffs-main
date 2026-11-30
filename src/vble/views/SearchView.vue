@@ -1141,7 +1141,7 @@ const allIndexedResults = computed(() => {
         categoryName: '道具素材',
         icon: '🧪',
         tagType: 'default',
-        sourcePath: '/vble/items',
+        sourcePath: `/vble/items/${it.id}`,
         desc: it.desc || it.effect,
         extra: `类型: ${it.type} · 售价: ${it.price || 0} Gil`,
         raw: it
