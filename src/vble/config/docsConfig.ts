@@ -95,7 +95,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '09_VOID_CASTLE',
     title: '虚空天体与终焉空间 (Void Castle Spec)',
     category: '终焉深渊',
-    summary: '次元之隙四阶段裂隙映射、23 大深渊首领参数总表、九大行星引力修正与终焉虚无核心决战。',
+    summary: '次元之隙四阶段裂隙映射、深渊首领参数总表、行星引力修正与终焉虚无核心决战。',
     keyFeatures: ['四阶裂隙空间折叠', '23深渊首领参数表', '无之力量湮灭奇点', '大十字异常抗性', '门户对照：23首领数值与日核对账台'],
     relatedRoute: { label: '虚空天体星象仪', path: '/vble/celestial', icon: '🪐' }
   },
@@ -104,8 +104,8 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '10_CRYSTALS_ELEMENTS',
     title: '编年史与五大元素 (Chronicles & Elements)',
     category: '编年全史',
-    summary: '横跨三代世界的主线章节完整流程图景、地月五行倍率矩阵与九大行星战场环境修正。',
-    keyFeatures: ['30章主线逐级推进', '地月五行克制倍率表', '九大行星战场修正对齐', '水晶粉碎与时空合并', '门户对照：地月五行乘区推演台'],
+    summary: '横跨三代世界的主线章节完整流程图景、地月五行倍率矩阵与行星战场环境修正。',
+    keyFeatures: ['主线逐级推进', '地月五行克制倍率表', '行星战场修正对齐', '水晶粉碎与时空合并', '门户对照：地月五行乘区推演台'],
     relatedRoute: { label: '虚空天体与元素', path: '/vble/celestial', icon: '🔮' }
   },
   {
