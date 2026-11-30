@@ -1567,7 +1567,7 @@ const codexDomains: CodexDomain[] = [
     coreModules: '四大水晶碎片始源 · 光暗主线章节流程总谱 · 虚空奇点坍缩模型',
     gdscript: 'world_manager.gd & celestial_gravity.gd',
     upstream: '始源水晶四象法则',
-    downstream: '大地图三十章主线与时空事件流',
+    downstream: '大地图主线与时空事件流',
     pipelineNodes: [
       { name: '太古始源水晶碎片 (Vol.01)', role: '世界演化元法则', type: '元前置', tagType: 'info' },
       { name: '光暗主线章节编年史 (Vol.10)', role: '主线推进节拍器', type: '核心主干', tagType: 'success' },
