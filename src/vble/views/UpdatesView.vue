@@ -4867,9 +4867,9 @@ const updateList: UpdateRecord[] = [
       '底层架构大典（SystemsView）同步收录对白代次锁与宿主排队删除拦截规范'
     ],
     relatedLinks: [
-      { label: '支线任务与探索资料', path: '/sidequests', icon: '📜' },
-      { label: '系统底层架构体系', path: '/systems', icon: '⚙️' },
-      { label: '全域场景名录', path: '/scenes', icon: '🏘️' }
+      { label: '支线任务与探索资料', path: '/vble/sidequests', icon: '📜' },
+      { label: '系统底层架构体系', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域场景名录', path: '/vble/scenes', icon: '🏘️' }
     ]
   },
   {
@@ -4890,9 +4890,9 @@ const updateList: UpdateRecord[] = [
       '底层架构大典（SystemsView）同步收录四阶闭环交换与对白生命周期票据安全契约'
     ],
     relatedLinks: [
-      { label: '支线任务与探索资料', path: '/sidequests', icon: '📜' },
-      { label: '系统底层架构体系', path: '/systems', icon: '⚙️' },
-      { label: '全域场景名录', path: '/scenes', icon: '🏘️' }
+      { label: '支线任务与探索资料', path: '/vble/sidequests', icon: '📜' },
+      { label: '系统底层架构体系', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域场景名录', path: '/vble/scenes', icon: '🏘️' }
     ]
   },
   {
@@ -4913,9 +4913,9 @@ const updateList: UpdateRecord[] = [
       '底层架构大典（SystemsView）同步收录模态遮罩、弱引用票据与焦点防泄漏规范'
     ],
     relatedLinks: [
-      { label: '魔物与高阶悬赏图鉴', path: '/monsters', icon: '👾' },
-      { label: '系统底层架构体系', path: '/systems', icon: '⚙️' },
-      { label: '首领攻坚战术指南', path: '/boss-tactics', icon: '🛡️' }
+      { label: '魔物与高阶悬赏图鉴', path: '/vble/monsters', icon: '👾' },
+      { label: '系统底层架构体系', path: '/vble/systems', icon: '⚙️' },
+      { label: '首领攻坚战术指南', path: '/vble/boss-tactics', icon: '🛡️' }
     ]
   },
   {
@@ -4936,9 +4936,9 @@ const updateList: UpdateRecord[] = [
       '底层架构大典（SystemsView）收录会话节点弱引用生命周期与多事件退役规范'
     ],
     relatedLinks: [
-      { label: '全域地貌拓扑导览', path: '/dungeons', icon: '🏰' },
-      { label: '系统底层架构体系', path: '/systems', icon: '⚙️' },
-      { label: '全域场景名录', path: '/scenes', icon: '🏘️' }
+      { label: '全域地貌拓扑导览', path: '/vble/dungeons', icon: '🏰' },
+      { label: '系统底层架构体系', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域场景名录', path: '/vble/scenes', icon: '🏘️' }
     ]
   },
   {
@@ -4960,8 +4960,8 @@ const updateList: UpdateRecord[] = [
     ],
     relatedLinks: [
       { label: '神兵矩阵与配装模拟', path: '/vble/armory', icon: '⚔️' },
-      { label: '系统底层架构体系', path: '/systems', icon: '⚙️' },
-      { label: '悬赏与探索资料', path: '/sidequests', icon: '📜' }
+      { label: '系统底层架构体系', path: '/vble/systems', icon: '⚙️' },
+      { label: '悬赏与探索资料', path: '/vble/sidequests', icon: '📜' }
     ]
   },
   {
@@ -4982,9 +4982,9 @@ const updateList: UpdateRecord[] = [
       '宿主弱引用生命周期观察器（StoryMapScene）：多事件退役机制防跨周目与换档悬挂回调，保障单机长周期游玩稳定性'
     ],
     relatedLinks: [
-      { label: '系统底层架构体系', path: '/systems', icon: '⚙️' },
-      { label: '全域地貌拓扑导览', path: '/dungeons', icon: '🏰' },
-      { label: '全域场景名录', path: '/scenes', icon: '🏘️' }
+      { label: '系统底层架构体系', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域地貌拓扑导览', path: '/vble/dungeons', icon: '🏰' },
+      { label: '全域场景名录', path: '/vble/scenes', icon: '🏘️' }
     ]
   },
   {
@@ -5005,9 +5005,9 @@ const updateList: UpdateRecord[] = [
       '底层架构大典（SystemsView）同步收录弱引用票据自毁（WeakRef & revoked）与零超游零传送的只读工程规范'
     ],
     relatedLinks: [
-      { label: '全域场景名录', path: '/scenes', icon: '🏘️' },
-      { label: '系统底层架构体系', path: '/systems', icon: '⚙️' },
-      { label: '全域地貌拓扑导览', path: '/dungeons', icon: '🏰' }
+      { label: '全域场景名录', path: '/vble/scenes', icon: '🏘️' },
+      { label: '系统底层架构体系', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域地貌拓扑导览', path: '/vble/dungeons', icon: '🏰' }
     ]
   },
   {
@@ -5028,9 +5028,9 @@ const updateList: UpdateRecord[] = [
       '底层架构大典（SystemsView）同步收录 NorthCaveRoute 与 NorthCaveSites 底层相邻跃迁控制与纯读隔离规范'
     ],
     relatedLinks: [
-      { label: '全域地貌拓扑导览', path: '/dungeons', icon: '🏰' },
-      { label: '系统底层架构体系', path: '/systems', icon: '⚙️' },
-      { label: '全域场景名录', path: '/scenes', icon: '🏘️' }
+      { label: '全域地貌拓扑导览', path: '/vble/dungeons', icon: '🏰' },
+      { label: '系统底层架构体系', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域场景名录', path: '/vble/scenes', icon: '🏘️' }
     ]
   },
   {
@@ -5050,9 +5050,9 @@ const updateList: UpdateRecord[] = [
       '底层架构大典（SystemsView）同步收录两项组件的零持久化安全原则与三层地下拓扑连贯性规范'
     ],
     relatedLinks: [
-      { label: '道具与消耗品大典', path: '/items', icon: '🎒' },
-      { label: '系统底层架构体系', path: '/systems', icon: '⚙️' },
-      { label: '全域地貌拓扑导览', path: '/dungeons', icon: '🏰' }
+      { label: '道具与消耗品大典', path: '/vble/items', icon: '🎒' },
+      { label: '系统底层架构体系', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域地貌拓扑导览', path: '/vble/dungeons', icon: '🏰' }
     ]
   },
   {
@@ -5072,9 +5072,9 @@ const updateList: UpdateRecord[] = [
       '权威纯读安全守卫：不执行怪物 AI 步进推算下一招，底层架构大典（SystemsView）同步收录解析规范'
     ],
     relatedLinks: [
-      { label: '魔物与高阶悬赏图鉴', path: '/monsters', icon: '👾' },
-      { label: '系统底层架构体系', path: '/systems', icon: '⚙️' },
-      { label: '首领攻坚战术指南', path: '/boss-tactics', icon: '🛡️' }
+      { label: '魔物与高阶悬赏图鉴', path: '/vble/monsters', icon: '👾' },
+      { label: '系统底层架构体系', path: '/vble/systems', icon: '⚙️' },
+      { label: '首领攻坚战术指南', path: '/vble/boss-tactics', icon: '🛡️' }
     ]
   },
   {
@@ -5095,9 +5095,9 @@ const updateList: UpdateRecord[] = [
       '底层架构大典（SystemsView）收录该视图的架构边界与只读守卫规范'
     ],
     relatedLinks: [
-      { label: '全域场景与城镇生态', path: '/scenes', icon: '🏘️' },
-      { label: '系统底层架构体系', path: '/systems', icon: '⚙️' },
-      { label: '全域地貌拓扑导览', path: '/dungeons', icon: '🏰' }
+      { label: '全域场景与城镇生态', path: '/vble/scenes', icon: '🏘️' },
+      { label: '系统底层架构体系', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域地貌拓扑导览', path: '/vble/dungeons', icon: '🏰' }
     ]
   },
   {
@@ -5117,9 +5117,9 @@ const updateList: UpdateRecord[] = [
       '底层架构大典（SystemsView）同步收录两项只读提示组件的无损阅读契约与纯读守卫规范'
     ],
     relatedLinks: [
-      { label: '职业转职与特技树', path: '/jobs', icon: '🎭' },
-      { label: '系统底层架构体系', path: '/systems', icon: '⚙️' },
-      { label: '道具大典与商铺道具', path: '/items', icon: '🎒' }
+      { label: '职业转职与特技树', path: '/vble/jobs', icon: '🎭' },
+      { label: '系统底层架构体系', path: '/vble/systems', icon: '⚙️' },
+      { label: '道具大典与商铺道具', path: '/vble/items', icon: '🎒' }
     ]
   },
   {
@@ -5140,8 +5140,8 @@ const updateList: UpdateRecord[] = [
     ],
     relatedLinks: [
       { label: '神兵配装模拟器', path: '/vble/armory', icon: '⚔️' },
-      { label: '系统底层架构体系', path: '/systems', icon: '⚙️' },
-      { label: '魔法与技能图鉴', path: '/teachings', icon: '✨' }
+      { label: '系统底层架构体系', path: '/vble/systems', icon: '⚙️' },
+      { label: '魔法与技能图鉴', path: '/vble/teachings', icon: '✨' }
     ]
   },
   {
@@ -5162,9 +5162,9 @@ const updateList: UpdateRecord[] = [
       '系统架构体系（SystemsView）与神兵模拟器（ArmorySimulatorView）全面上线对应架构卡片与技术要点'
     ],
     relatedLinks: [
-      { label: '系统底层架构体系', path: '/systems', icon: '⚙️' },
+      { label: '系统底层架构体系', path: '/vble/systems', icon: '⚙️' },
       { label: '神兵配装模拟器', path: '/vble/armory', icon: '⚔️' },
-      { label: '魔物与高阶悬赏图鉴', path: '/monsters', icon: '👾' }
+      { label: '魔物与高阶悬赏图鉴', path: '/vble/monsters', icon: '👾' }
     ]
   },
   {
@@ -5185,9 +5185,9 @@ const updateList: UpdateRecord[] = [
       '支线探索大典（SidequestsView）与底层架构体系（SystemsView）同步收录两项新系统的运行机制与只读守卫原则'
     ],
     relatedLinks: [
-      { label: '系统底层架构体系', path: '/systems', icon: '⚙️' },
-      { label: '支线任务与探索资料', path: '/sidequests', icon: '📜' },
-      { label: '魔物与高阶悬赏图鉴', path: '/monsters', icon: '👾' }
+      { label: '系统底层架构体系', path: '/vble/systems', icon: '⚙️' },
+      { label: '支线任务与探索资料', path: '/vble/sidequests', icon: '📜' },
+      { label: '魔物与高阶悬赏图鉴', path: '/vble/monsters', icon: '👾' }
     ]
   },
   {
@@ -5208,9 +5208,9 @@ const updateList: UpdateRecord[] = [
       '全域地貌拓扑导览页（DungeonsView）新增主线 44 节拍雷达、首领战术指南与全域魔物图鉴的四维快速导航矩阵'
     ],
     relatedLinks: [
-      { label: '魔物与悬赏图鉴', path: '/monsters', icon: '👾' },
-      { label: '首领攻坚战术指南', path: '/boss-tactics', icon: '🛡️' },
-      { label: '全域地貌拓扑导览', path: '/dungeons', icon: '🏰' }
+      { label: '魔物与悬赏图鉴', path: '/vble/monsters', icon: '👾' },
+      { label: '首领攻坚战术指南', path: '/vble/boss-tactics', icon: '🛡️' },
+      { label: '全域地貌拓扑导览', path: '/vble/dungeons', icon: '🏰' }
     ]
   },
   {
@@ -5231,8 +5231,8 @@ const updateList: UpdateRecord[] = [
       '所有查询纯读无副作用，不擅自修改 GameState 或 NPC 状态，生命周期随地图切换或周目变更彻底退役'
     ],
     relatedLinks: [
-      { label: '主线剧情与世界地图', path: '/story', icon: '📖' },
-      { label: '功能路线图与实装规划', path: '/roadmap', icon: '🚀' }
+      { label: '主线剧情与世界地图', path: '/vble/story', icon: '📖' },
+      { label: '功能路线图与实装规划', path: '/vble/roadmap', icon: '🚀' }
     ]
   },
   {
@@ -5252,8 +5252,8 @@ const updateList: UpdateRecord[] = [
       '三项奖励均具有背包容量后一次性发放，容量不足保留待领，杜绝重复领奖漏洞'
     ],
     relatedLinks: [
-      { label: '悬赏与探索资料', path: '/sidequests', icon: '📜' },
-      { label: '战术配置与BOSS攻坚', path: '/boss-tactics', icon: '🛡️' }
+      { label: '悬赏与探索资料', path: '/vble/sidequests', icon: '📜' },
+      { label: '战术配置与BOSS攻坚', path: '/vble/boss-tactics', icon: '🛡️' }
     ]
   },
   {
@@ -5274,7 +5274,7 @@ const updateList: UpdateRecord[] = [
       '快捷菜单已核中英日显示及一个同比缩窗代表；B级沿准确合成胜利的隔离证据，尚无自然战斗或完整跨图验收，不宣称全场景、全分辨率或全平台覆盖'
     ],
     relatedLinks: [
-      { label: 'B级悬赏与探索资料', path: '/sidequests', icon: '📝' }
+      { label: 'B级悬赏与探索资料', path: '/vble/sidequests', icon: '📝' }
     ]
   },
   {
@@ -5294,7 +5294,7 @@ const updateList: UpdateRecord[] = [
       '这是原沼泽B1西廊与现有毒蝎的适配，不含原稿曼陀罗、浮岛、施毒被动或Lv15～25挑战；既有隔离验证使用准确合成胜利，不代表自然战斗、完整跨图或真人游玩验收'
     ],
     relatedLinks: [
-      { label: 'C级悬赏与探索资料', path: '/sidequests', icon: '📝' }
+      { label: 'C级悬赏与探索资料', path: '/vble/sidequests', icon: '📝' }
     ]
   },
   {
@@ -5315,7 +5315,7 @@ const updateList: UpdateRecord[] = [
       '局部中英日范围：原五个战斗按钮、敌人先攻击与战斗胜利两条提示、原职业页战士与龙骑士名称。缺键回退中文；剧情、物品说明与其它职业维持原文'
     ],
     relatedLinks: [
-      { label: '酒馆探索情报', path: '/sidequests', icon: '📝' }
+      { label: '酒馆探索情报', path: '/vble/sidequests', icon: '📝' }
     ]
   },
   {
@@ -5335,7 +5335,7 @@ const updateList: UpdateRecord[] = [
       '远洋硬木保留重要物品身份与原奖励；仅作用于帆船巡航。新周目保留硬木，航路与帆船仍须重新取得，旧物不能代替本轮接取或领奖'
     ],
     relatedLinks: [
-      { label: '支线任务与探索资料', path: '/sidequests', icon: '📝' }
+      { label: '支线任务与探索资料', path: '/vble/sidequests', icon: '📝' }
     ]
   },
   {
@@ -5355,9 +5355,9 @@ const updateList: UpdateRecord[] = [
       'Metal 真实渲染与系统体验：修复存档页槽位真实标题展示、长文本任务页视口阅读、莫古网信件回读与大地图飞空艇音量动态潜压'
     ],
     relatedLinks: [
-      { label: '支线任务与探索资料', path: '/sidequests', icon: '📝' },
-      { label: '探索世界地图名录', path: '/scenes', icon: '🗺️' },
-      { label: '查看未来功能规划', path: '/roadmap', icon: '🚀' }
+      { label: '支线任务与探索资料', path: '/vble/sidequests', icon: '📝' },
+      { label: '探索世界地图名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '查看未来功能规划', path: '/vble/roadmap', icon: '🚀' }
     ]
   },
   {
@@ -5378,8 +5378,8 @@ const updateList: UpdateRecord[] = [
       '后续同步以实际提交为准：本条为汇总，未逐条列出每次 QA 的断言数；不代表真人视觉验收'
     ],
     relatedLinks: [
-      { label: '探索世界地图名录', path: '/scenes', icon: '🗺️' },
-      { label: '查看未来功能规划', path: '/roadmap', icon: '🚀' }
+      { label: '探索世界地图名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '查看未来功能规划', path: '/vble/roadmap', icon: '🚀' }
     ]
   },
   {
@@ -5398,8 +5398,8 @@ const updateList: UpdateRecord[] = [
       '高级机关重试冷却焦点保护（decrypt_module.gd）：_waiting_for_retry 期间确认键禁用时，自动将焦点转交可用提示按钮（_hint_button）或选择框/返回键（14 项检查零诊断）'
     ],
     relatedLinks: [
-      { label: '探索世界地图名录', path: '/scenes', icon: '🗺️' },
-      { label: '查看未来功能规划', path: '/roadmap', icon: '🚀' }
+      { label: '探索世界地图名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '查看未来功能规划', path: '/vble/roadmap', icon: '🚀' }
     ]
   },
   {
@@ -5418,8 +5418,8 @@ const updateList: UpdateRecord[] = [
       '连续十二批累计达 117 个地图节点声明 / 155 条新尾句（总计 121 处 / 159 条），完整逆变换与两份独立审阅（personal-court-coast5 / personal-care4）全通过'
     ],
     relatedLinks: [
-      { label: '探索世界地图名录', path: '/scenes', icon: '🗺️' },
-      { label: '查看未来功能规划', path: '/roadmap', icon: '🚀' }
+      { label: '探索世界地图名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '查看未来功能规划', path: '/vble/roadmap', icon: '🚀' }
     ]
   },
   {
@@ -5437,8 +5437,8 @@ const updateList: UpdateRecord[] = [
       '机关解谜已解题焦点保护（decrypt_module.gd）：_refresh_view() 在确认/提示按钮因已解题禁用时，自动将焦点转交题目选择框（_choice）或返回按钮（_back_button），14 项检查零诊断'
     ],
     relatedLinks: [
-      { label: '探索世界地图名录', path: '/scenes', icon: '🗺️' },
-      { label: '查看未来功能规划', path: '/roadmap', icon: '🚀' }
+      { label: '探索世界地图名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '查看未来功能规划', path: '/vble/roadmap', icon: '🚀' }
     ]
   },
   {
@@ -5457,8 +5457,8 @@ const updateList: UpdateRecord[] = [
       '连续十一批累计达 108 个地图节点声明 / 146 条新尾句（总计 112 处 / 150 条），完整逆变换与两份独立审阅（story-kingdom7 / story-travel7）全通过'
     ],
     relatedLinks: [
-      { label: '探索世界地图名录', path: '/scenes', icon: '🗺️' },
-      { label: '查看未来功能规划', path: '/roadmap', icon: '🚀' }
+      { label: '探索世界地图名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '查看未来功能规划', path: '/vble/roadmap', icon: '🚀' }
     ]
   },
   {
@@ -5477,8 +5477,8 @@ const updateList: UpdateRecord[] = [
       '全禁用魔法页签焦点保护（item_dialog_entries.gd）：_on_tab_pressed 改用 call_deferred("_focus_selected_button")，MP 不足全禁用时安全回退焦点至返回按钮（10 项检查零诊断）'
     ],
     relatedLinks: [
-      { label: '探索世界地图名录', path: '/scenes', icon: '🗺️' },
-      { label: '查看未来功能规划', path: '/roadmap', icon: '🚀' }
+      { label: '探索世界地图名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '查看未来功能规划', path: '/vble/roadmap', icon: '🚀' }
     ]
   },
   {
@@ -5496,8 +5496,8 @@ const updateList: UpdateRecord[] = [
       '百科卷画廊关闭焦点保护（encyclopedia_volume_view.gd）：画廊资格撤销导致 _gallery_button.disabled 时，_close_extension 自动回退至 _focus_list_entry() 聚焦可读条目或返回按钮'
     ],
     relatedLinks: [
-      { label: '探索世界地图名录', path: '/scenes', icon: '🗺️' },
-      { label: '查看未来功能规划', path: '/roadmap', icon: '🚀' }
+      { label: '探索世界地图名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '查看未来功能规划', path: '/vble/roadmap', icon: '🚀' }
     ]
   },
   {
@@ -5517,8 +5517,8 @@ const updateList: UpdateRecord[] = [
       '设置键位文档同步（game/settings/README.md）：完整描述修改操作按键面板、冲突/保留键拦截、确认/取消共用规则与 user://keybindings.cfg 持久化机制'
     ],
     relatedLinks: [
-      { label: '探索世界地图名录', path: '/scenes', icon: '🗺️' },
-      { label: '查看未来功能规划', path: '/roadmap', icon: '🚀' }
+      { label: '探索世界地图名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '查看未来功能规划', path: '/vble/roadmap', icon: '🚀' }
     ]
   },
   {
@@ -5538,8 +5538,8 @@ const updateList: UpdateRecord[] = [
       '首页自动档到期焦点保护（main_menu.gd）：自动档按钮因到期隐藏且原持有焦点时，安全回退焦点至开始按钮（MainAction0），13 项检查零诊断'
     ],
     relatedLinks: [
-      { label: '探索世界地图名录', path: '/scenes', icon: '🗺️' },
-      { label: '查看未来功能规划', path: '/roadmap', icon: '🚀' }
+      { label: '探索世界地图名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '查看未来功能规划', path: '/vble/roadmap', icon: '🚀' }
     ]
   },
   {
@@ -5559,9 +5559,9 @@ const updateList: UpdateRecord[] = [
       'DataLoader（data_loader.gd）统一使用 path.simplify_path() 规范化递归栈身份，阻断 ./ 与 ../ 路径别名循环继承（0b8305a0d）'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '核心系统与菜单架构', path: '/systems', icon: '⚙️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '核心系统与菜单架构', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -5580,8 +5580,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：63 处静态组件均为独立 Node2D 几何/寻路原型，再生塔暂不触发热伤害、凤凰剧情事件、火防具/尾羽奖励，未注册 StoryMapCatalog 正式入口'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -5601,9 +5601,9 @@ const updateList: UpdateRecord[] = [
       '诚实边界：60 处静态组件均为独立 Node2D 几何/寻路原型，四祀台暂不播放晶石异响、不解锁职业、未注册 StoryMapCatalog 正式入口'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '核心系统与菜单架构', path: '/systems', icon: '⚙️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '核心系统与菜单架构', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -5622,9 +5622,9 @@ const updateList: UpdateRecord[] = [
       '诚实边界：56 处静态组件均为独立 Node2D 几何/寻路原型，尚未注册 StoryMapCatalog 正式入口、层间互传或主线推进'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '核心系统与菜单架构', path: '/systems', icon: '⚙️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '核心系统与菜单架构', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -5643,9 +5643,9 @@ const updateList: UpdateRecord[] = [
       'key_bindings.gd 接入 SAVED_FIELDS.read_fields(raw) 与 .get("code"/"ctrl"/"alt"/"shift"/"meta")，覆盖强类型键位配置安全回退与加载（12/12 用例 2,035 断言零诊断）'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '核心系统与菜单架构', path: '/systems', icon: '⚙️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '核心系统与菜单架构', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -5665,8 +5665,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：沙脊中宫（sand_spire_2）与墓室（sand_spire_3）尚未搭建，54 处静态组件尚未注册 StoryMapCatalog 正式入口或互传'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -5686,8 +5686,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：沙脊东阶（sand_spire_east）、中宫（sand_spire_2）与墓室（sand_spire_3）尚未搭建，53 处静态组件尚未注册 StoryMapCatalog 正式入口或互传'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -5706,9 +5706,9 @@ const updateList: UpdateRecord[] = [
       '存档页（save_page.gd）_make_slot_button 挂载完整摘要悬停提示（tooltip_text），兼顾单行固定布局与长摘要完整可追溯性'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '核心系统与菜单架构', path: '/systems', icon: '⚙️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '核心系统与菜单架构', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -5728,9 +5728,9 @@ const updateList: UpdateRecord[] = [
       '诚实边界：52 处静态组件均为独立 Node2D 几何/寻路原型，尚未注册 StoryMapCatalog 正式入口、层间互传或双叉塔顶指定战'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '核心系统与菜单架构', path: '/systems', icon: '⚙️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '核心系统与菜单架构', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -5750,9 +5750,9 @@ const updateList: UpdateRecord[] = [
       '诚实边界：双叉塔双顶（fork_spire_peak）尚未搭建，51 处静态组件尚未注册 StoryMapCatalog 正式入口、层间互传或指定战'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '核心系统与菜单架构', path: '/systems', icon: '⚙️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '核心系统与菜单架构', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -5772,8 +5772,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：左叉（fork_spire_left）、右叉（fork_spire_right）与双顶（fork_spire_peak）尚未搭建，未注册 StoryMapCatalog 正式入口、大陆双旗、层间互传或指定战'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -5793,8 +5793,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：48 处静态组件均为独立 Node2D 几何/寻路原型，与海底沉塔内廊（sunken_spire_in）保持独立，尚未注册 StoryMapCatalog 正式入口、层间互传、职业晶石解锁或骚动剧情'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -5813,8 +5813,8 @@ const updateList: UpdateRecord[] = [
       '覆盖重新打开设置页、真实 EditButton 关闭信号动态刷新、九动作长组合键与默认键位恢复（8/8 用例 1,738 断言零诊断）'
     ],
     relatedLinks: [
-      { label: '核心系统与菜单架构', path: '/systems', icon: '⚙️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '核心系统与菜单架构', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -5834,8 +5834,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：沃水塔三层（walz_tower_3 水晶骚动外坛）尚未搭建，未注册 StoryMapCatalog 正式入口、层间互传、职业晶石解锁或主线剧情'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -5855,8 +5855,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：沃水塔二层（walz_tower_2）与三层（walz_tower_3）尚未搭建，未注册 StoryMapCatalog 正式入口、不新增第二面陆地旗，无职业晶石或主线剧情推进'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -5876,8 +5876,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：45 处静态组件均为独立 Node2D 几何/寻路原型，尚未注册 StoryMapCatalog 正式入口、大陆插旗、深渊祭坛事件或明怪战斗'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -5897,8 +5897,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：石纹窟口与骨廊为独立静态组件原型（第三层牙厅未建），尚未注册 StoryMapCatalog 正式入口、大陆插旗或考古调查事件'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -5918,8 +5918,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：42 处静态组件均为独立 Node2D 几何/寻路原型，尚未注册 StoryMapCatalog 正式入口、层间互传、锻造温度机制或明怪战斗'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -5939,8 +5939,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：铁矿窟口为独立静态组件（锤厅/炉心未建），天空之城全城保存互操作为仓库外私原型归档，正式世界入口与生产保存字段均尚未开放'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -5960,8 +5960,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：39 处静态组件均为独立 Node2D 几何/寻路原型，尚未注册 StoryMapCatalog 正式入口、排水/浮出人鱼湾互连或明怪战斗'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -5981,8 +5981,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：下水道口为独立静态组件原型（潮沟/泵房未建），尚未注册 StoryMapCatalog 正式入口、露莎镇连接或水位排水玩法'
     ],
     relatedLinks: [
-      { label: '战斗法则与战术模拟', path: '/battle-tactics', icon: '⚔️' },
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' }
+      { label: '战斗法则与战术模拟', path: '/vble/battle-tactics', icon: '⚔️' },
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' }
     ]
   },
   {
@@ -6002,8 +6002,8 @@ const updateList: UpdateRecord[] = [
       '存档恢复后背包字典（4b7979c3b）保持普通可写状态，消除强类型只读或类型锁定导致的后续写入报错'
     ],
     relatedLinks: [
-      { label: '战斗法则与战术模拟', path: '/battle-tactics', icon: '⚔️' },
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' }
+      { label: '战斗法则与战术模拟', path: '/vble/battle-tactics', icon: '⚔️' },
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' }
     ]
   },
   {
@@ -6023,8 +6023,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：36 处静态组件均为独立 Node2D 几何/寻路原型，尚未注册 StoryMapCatalog 正式入口、层间互传、暗物质事件或明怪战斗'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6044,8 +6044,8 @@ const updateList: UpdateRecord[] = [
       '纯只读消费现有演员状态与 doom_actions_remaining，不修改异常持续时间、属性投影或战斗随机源'
     ],
     relatedLinks: [
-      { label: '战斗法则与战术模拟', path: '/battle-tactics', icon: '⚔️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '战斗法则与战术模拟', path: '/vble/battle-tactics', icon: '⚔️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6065,8 +6065,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：回声厅为独立静态组件原型（第三层深渊台未建），尚未注册 StoryMapCatalog 正式入口、层间互传或暗物质剧情'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6086,8 +6086,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：天空之城私加载适配器为验证归档（未改生产加载器或保存字段），正式世界入口与暴风绝壁映射仍保持未开放'
     ],
     relatedLinks: [
-      { label: '战斗法则与战术模拟', path: '/battle-tactics', icon: '⚔️' },
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' }
+      { label: '战斗法则与战术模拟', path: '/vble/battle-tactics', icon: '⚔️' },
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' }
     ]
   },
   {
@@ -6107,8 +6107,8 @@ const updateList: UpdateRecord[] = [
       '魔法购买记录恢复管线（81b05a9f2）完成强类型 Dictionary 键（StringName / NodePath）兼容加固'
     ],
     relatedLinks: [
-      { label: '战斗法则与战术模拟', path: '/battle-tactics', icon: '⚔️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '战斗法则与战术模拟', path: '/vble/battle-tactics', icon: '⚔️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6128,8 +6128,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：巨窟风门为独立静态组件原型（回声厅/深渊台未建），尚未注册 StoryMapCatalog 正式入口、大陆插旗或风力/暗物质玩法'
     ],
     relatedLinks: [
-      { label: '战斗法则与战术模拟', path: '/battle-tactics', icon: '⚔️' },
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' }
+      { label: '战斗法则与战术模拟', path: '/vble/battle-tactics', icon: '⚔️' },
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' }
     ]
   },
   {
@@ -6149,8 +6149,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：33 处静态组件与天空之城返航来源契约均为独立私原型，尚未注册 StoryMapCatalog 正式世界入口、存档新字段或雷核激活剧情'
     ],
     relatedLinks: [
-      { label: '战斗法则与战术模拟', path: '/battle-tactics', icon: '⚔️' },
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' }
+      { label: '战斗法则与战术模拟', path: '/vble/battle-tactics', icon: '⚔️' },
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' }
     ]
   },
   {
@@ -6170,8 +6170,8 @@ const updateList: UpdateRecord[] = [
       '存档校验与恢复管线（game_state_save.gd）支持强类型根字典字段（StringName / NodePath）无原生报错读取'
     ],
     relatedLinks: [
-      { label: '战斗法则与战术模拟', path: '/battle-tactics', icon: '⚔️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '战斗法则与战术模拟', path: '/vble/battle-tactics', icon: '⚔️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6191,8 +6191,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：鸣室为独立静态陈设组件（第三层雷核未建），尚未注册 StoryMapCatalog 正式入口、记忆舱科研事件或机关战斗'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6212,8 +6212,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：雷鸣窟口为独立静态组件（鸣室/雷核未建），天空之城正式接入方案仅为设计文档，世界入口与存档新字段均尚未开启'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6233,8 +6233,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：30 处静态组件均为独立 Node2D 几何/寻路原型，尚未注册 StoryMapCatalog 正式入口、层间互传、船钥匙机关或明怪战斗'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6254,8 +6254,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：海贼藏同属独立静态组件原型，尚未注册 StoryMapCatalog 正式入口、海贼 NPC 或船钥匙事件'
     ],
     relatedLinks: [
-      { label: '战斗法则与战术模拟', path: '/battle-tactics', icon: '⚔️' },
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' }
+      { label: '战斗法则与战术模拟', path: '/vble/battle-tactics', icon: '⚔️' },
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' }
     ]
   },
   {
@@ -6275,8 +6275,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：天空之城互连原型仅限私夹具验证，潮窟口为独立静态组件，均尚未注册 StoryMapCatalog 正式世界入口、飞空艇暴风准入或海贼船钥匙剧情'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6296,8 +6296,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：北窟三层同属独立静态组件原型，尚未注册 StoryMapCatalog 正式入口、大陆插旗或晶石推进；外层强类型字典剧情存档回归全绿'
     ],
     relatedLinks: [
-      { label: '战斗法则与战术模拟', path: '/battle-tactics', icon: '⚔️' },
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' }
+      { label: '战斗法则与战术模拟', path: '/vble/battle-tactics', icon: '⚔️' },
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' }
     ]
   },
   {
@@ -6317,8 +6317,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：静冰湖岸与北窟风口同属独立静态组件原型，尚未注册 StoryMapCatalog 正式入口、滑冰/晶石推进或明怪战斗'
     ],
     relatedLinks: [
-      { label: '战斗法则与战术模拟', path: '/battle-tactics', icon: '⚔️' },
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' }
+      { label: '战斗法则与战术模拟', path: '/vble/battle-tactics', icon: '⚔️' },
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' }
     ]
   },
   {
@@ -6338,8 +6338,8 @@ const updateList: UpdateRecord[] = [
       '诚实边界：23 处静态组件均为独立 Node2D 几何/碰撞原型，尚未注册世界入口、NPC、明怪或剧情；强类型字典存档读取与恢复回归全绿'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6359,8 +6359,8 @@ const updateList: UpdateRecord[] = [
       '落实开场 HUD 第 5/4/3 轮门槛与施术者后续有效完成指令 CD 4/3/3（同角色三级共享、跨波保留）；待目标失效与 Lv.3 奖励细则敲定后开放 UI'
     ],
     relatedLinks: [
-      { label: '战斗法则与战术模拟', path: '/battle-tactics', icon: '⚔️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '战斗法则与战术模拟', path: '/vble/battle-tactics', icon: '⚔️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6380,8 +6380,8 @@ const updateList: UpdateRecord[] = [
       '11 项主线场景测试全绿通过（未新增图片、未推进剧情或开启战斗，静态索引不代表 67 条事件全部运行验收）'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6401,8 +6401,8 @@ const updateList: UpdateRecord[] = [
       '8 项主线场景测试全绿通过（未新增图片、未推进剧情或开启战斗，图稿仍为草稿未获真人视觉批准）'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6422,8 +6422,8 @@ const updateList: UpdateRecord[] = [
       '6 项实际场景测试全绿通过（未推进剧情或开启战斗，新增图稿为草稿，未获真人视觉批准）'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6443,8 +6443,8 @@ const updateList: UpdateRecord[] = [
       '新旧 6 项测试全绿通过（含受控私奖励事务后夹具恢复，未弹琴或自然推进，复用稿仍为草稿未获真人视觉批准）'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6464,8 +6464,8 @@ const updateList: UpdateRecord[] = [
       '目录升至 152 项声明 / 74 位 NPC 稿；复用稿仍为草稿，未获真人视觉批准'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6486,8 +6486,8 @@ const updateList: UpdateRecord[] = [
       '祝福旗标、终战减伤与出现/离场门禁均保持原样；图稿为草稿，未获真人视觉批准'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6507,8 +6507,8 @@ const updateList: UpdateRecord[] = [
       '输入绑定页面身份，旧按钮不能回填正文，退场后不能复活输入'
     ],
     relatedLinks: [
-      { label: '系统机制档案', path: '/systems', icon: '⚙️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '系统机制档案', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6528,8 +6528,8 @@ const updateList: UpdateRecord[] = [
       '验证为组件宿主级，未执行完整进图、交易或自然剧情，非用户视觉批准'
     ],
     relatedLinks: [
-      { label: '世界地图与场景名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '世界地图与场景名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6549,8 +6549,8 @@ const updateList: UpdateRecord[] = [
       '官网系统档案（SystemsView.vue）与编年史同步收录'
     ],
     relatedLinks: [
-      { label: '系统机制档案', path: '/systems', icon: '⚙️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '系统机制档案', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6571,8 +6571,8 @@ const updateList: UpdateRecord[] = [
       '官网场景名录与编年史（scenesConfig.ts, UpdatesView.vue）全面收录焦土孤女小琳肖像档案'
     ],
     relatedLinks: [
-      { label: '古王遗都与焦土烬堡名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '古王遗都与焦土烬堡名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6593,8 +6593,8 @@ const updateList: UpdateRecord[] = [
       '官网场景大典与编年史（scenesConfig.ts, UpdatesView.vue）全面收录格寒遗物交付分相机制'
     ],
     relatedLinks: [
-      { label: '古王遗都与焦土烬堡名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '古王遗都与焦土烬堡名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6615,8 +6615,8 @@ const updateList: UpdateRecord[] = [
       '官网场景大典与编年史（scenesConfig.ts, UpdatesView.vue）全面收录流歌信物转交分相机制'
     ],
     relatedLinks: [
-      { label: '海角港口与人鱼圣域名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '海角港口与人鱼圣域名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6637,8 +6637,8 @@ const updateList: UpdateRecord[] = [
       '官网场景风土录与更新历史（scenesConfig.ts, UpdatesView.vue）全面同步收录 115 处安全室内与 29 处矢量标牌里程碑'
     ],
     relatedLinks: [
-      { label: '幻影之村与黄昏庇护所名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '幻影之村与黄昏庇护所名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6659,8 +6659,8 @@ const updateList: UpdateRecord[] = [
       '官网场景大典与编年史（scenesConfig.ts, UpdatesView.vue）全面收录老乞丐对话分相机制'
     ],
     relatedLinks: [
-      { label: '砂之月都与沙漠名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '砂之月都与沙漠名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6681,8 +6681,8 @@ const updateList: UpdateRecord[] = [
       '官网底层架构与系统大典（SystemsView.vue, UpdatesView.vue）全面收录魔法搜索过滤架构'
     ],
     relatedLinks: [
-      { label: '深渊系统与底层工程架构体系', path: '/systems', icon: '⚙️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '深渊系统与底层工程架构体系', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6703,8 +6703,8 @@ const updateList: UpdateRecord[] = [
       '官网场景大典与编年史（scenesConfig.ts, UpdatesView.vue）全面收录黑陆行鸟饲养员对白肖像机制'
     ],
     relatedLinks: [
-      { label: '幻影之村与黄昏庇护所名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '幻影之村与黄昏庇护所名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6725,8 +6725,8 @@ const updateList: UpdateRecord[] = [
       '官网场景风土录与更新历史（scenesConfig.ts, UpdatesView.vue）全面收录第 28 处商业标牌里程碑'
     ],
     relatedLinks: [
-      { label: '晨辉王国与郊外驿道名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '晨辉王国与郊外驿道名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6747,8 +6747,8 @@ const updateList: UpdateRecord[] = [
       '官网场景大典与编年史（scenesConfig.ts, UpdatesView.vue）全面收录烬卫空甲对白肖像机制'
     ],
     relatedLinks: [
-      { label: '古王遗都与焦土烬堡名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '古王遗都与焦土烬堡名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6769,8 +6769,8 @@ const updateList: UpdateRecord[] = [
       '官网战斗战术大典与编年史（BattleTacticsView.vue, UpdatesView.vue）全面收录剧情技能削减等级体系'
     ],
     relatedLinks: [
-      { label: '战斗法则与动态战斗战术', path: '/battle-tactics', icon: '⚔️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '战斗法则与动态战斗战术', path: '/vble/battle-tactics', icon: '⚔️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6791,8 +6791,8 @@ const updateList: UpdateRecord[] = [
       '官网场景大典与编年史（scenesConfig.ts, UpdatesView.vue）全面收录远古英灵对白肖像机制'
     ],
     relatedLinks: [
-      { label: '古王遗都与圣陵名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '古王遗都与圣陵名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6813,8 +6813,8 @@ const updateList: UpdateRecord[] = [
       '官网底层架构与系统大典（SystemsView.vue, UpdatesView.vue）全面收录状态防护详情只读架构'
     ],
     relatedLinks: [
-      { label: '深渊系统与底层工程架构体系', path: '/systems', icon: '⚙️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '深渊系统与底层工程架构体系', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6835,8 +6835,8 @@ const updateList: UpdateRecord[] = [
       '官网场景风土录与更新历史（scenesConfig.ts, UpdatesView.vue）全面同步收录 114 处安全室内与 27 处矢量标牌里程碑'
     ],
     relatedLinks: [
-      { label: '宁静村与晨辉场景配置', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '宁静村与晨辉场景配置', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6857,8 +6857,8 @@ const updateList: UpdateRecord[] = [
       '官网场景大典与编年史（scenesConfig.ts, UpdatesView.vue）全面收录王子苏醒动态肖像机制'
     ],
     relatedLinks: [
-      { label: '全域场景与风土名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '全域场景与风土名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6879,8 +6879,8 @@ const updateList: UpdateRecord[] = [
       '官网系统大典与编年史（SystemsView.vue, UpdatesView.vue）全面收录背包实时搜索架构'
     ],
     relatedLinks: [
-      { label: '核心系统与特色机制', path: '/systems', icon: '⚙️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '核心系统与特色机制', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6901,9 +6901,9 @@ const updateList: UpdateRecord[] = [
       '官网场景大典与编年史（scenesConfig.ts, UpdatesView.vue）全面收录枯枝专属肖像实装'
     ],
     relatedLinks: [
-      { label: '全域场景与风土名录', path: '/scenes', icon: '🗺️' },
-      { label: '二十六职业体系', path: '/jobs', icon: '⚔️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '全域场景与风土名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '二十六职业体系', path: '/vble/jobs', icon: '⚔️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6924,9 +6924,9 @@ const updateList: UpdateRecord[] = [
       '官网系统大典、场景名录与编年史（SystemsView.vue, scenesConfig.ts, UpdatesView.vue）全面收录'
     ],
     relatedLinks: [
-      { label: '核心系统与特色机制', path: '/systems', icon: '⚙️' },
-      { label: '全域场景与风土名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '核心系统与特色机制', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域场景与风土名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6947,8 +6947,8 @@ const updateList: UpdateRecord[] = [
       '官网场景大典与编年史（scenesConfig.ts, UpdatesView.vue）全面收录人鱼双角色肖像实装'
     ],
     relatedLinks: [
-      { label: '全域场景与风土名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '全域场景与风土名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6969,8 +6969,8 @@ const updateList: UpdateRecord[] = [
       '官网系统大典与编年史（SystemsView.vue, UpdatesView.vue）全面收录八琴演奏记录架构'
     ],
     relatedLinks: [
-      { label: '核心系统与特色机制', path: '/systems', icon: '⚙️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '核心系统与特色机制', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -6991,8 +6991,8 @@ const updateList: UpdateRecord[] = [
       '官网场景大典与编年史（scenesConfig.ts, UpdatesView.vue）全面收录玛托雅洞窟风土志与魔女肖像'
     ],
     relatedLinks: [
-      { label: '全域场景与风土名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '全域场景与风土名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7013,8 +7013,8 @@ const updateList: UpdateRecord[] = [
       '官网场景大典与编年史（scenesConfig.ts, UpdatesView.vue）全面收录两处剧情 NPC 肖像与地貌更新'
     ],
     relatedLinks: [
-      { label: '全域场景与风土名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '全域场景与风土名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7035,8 +7035,8 @@ const updateList: UpdateRecord[] = [
       '官网场景大典与编年史（scenesConfig.ts, UpdatesView.vue）全面收录两处 NPC 肖像扩展'
     ],
     relatedLinks: [
-      { label: '全域场景与风土名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '全域场景与风土名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7057,10 +7057,10 @@ const updateList: UpdateRecord[] = [
       '官网场景大典、战斗战术与职业体系（scenesConfig.ts, BattleTacticsView.vue, JobsView.vue, UpdatesView.vue）全面收录'
     ],
     relatedLinks: [
-      { label: '全域场景与风土名录', path: '/scenes', icon: '🗺️' },
-      { label: '战斗战术与跳字机制', path: '/battle-tactics', icon: '💥' },
-      { label: '二十六职业体系', path: '/jobs', icon: '⚔️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '全域场景与风土名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '战斗战术与跳字机制', path: '/vble/battle-tactics', icon: '💥' },
+      { label: '二十六职业体系', path: '/vble/jobs', icon: '⚔️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7081,8 +7081,8 @@ const updateList: UpdateRecord[] = [
       '官网场景大典与编年史（scenesConfig.ts, UpdatesView.vue）全面收录第 25、26 处标牌与实体建筑立面'
     ],
     relatedLinks: [
-      { label: '全域场景与风土名录', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '全域场景与风土名录', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7103,9 +7103,9 @@ const updateList: UpdateRecord[] = [
       '官网战斗战术大典（BattleTacticsView.vue）全面收录学者大解析多目标快照翻阅体系'
     ],
     relatedLinks: [
-      { label: '战斗战术与跳字机制', path: '/battle-tactics', icon: '💥' },
-      { label: '二十六职业体系', path: '/jobs', icon: '⚔️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '战斗战术与跳字机制', path: '/vble/battle-tactics', icon: '💥' },
+      { label: '二十六职业体系', path: '/vble/jobs', icon: '⚔️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7126,8 +7126,8 @@ const updateList: UpdateRecord[] = [
       '官网战斗战术大典（BattleTacticsView.vue）全面收录战后结算掉落行柔金高亮回落体系'
     ],
     relatedLinks: [
-      { label: '战斗战术与跳字机制', path: '/battle-tactics', icon: '💥' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '战斗战术与跳字机制', path: '/vble/battle-tactics', icon: '💥' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7149,10 +7149,10 @@ const updateList: UpdateRecord[] = [
       '官网场景与战斗战术大典（scenesConfig.ts, BattleTacticsView.vue）全面收录第 113 处场景与解析情报卡机制'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '战斗战术与跳字机制', path: '/battle-tactics', icon: '💥' },
-      { label: '二十六职业体系', path: '/jobs', icon: '⚔️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '战斗战术与跳字机制', path: '/vble/battle-tactics', icon: '💥' },
+      { label: '二十六职业体系', path: '/vble/jobs', icon: '⚔️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7173,8 +7173,8 @@ const updateList: UpdateRecord[] = [
       '官网底层架构手册（SystemsView.vue）全面收录法术列表双行属性标签设计规范与实装细节'
     ],
     relatedLinks: [
-      { label: '底层引擎架构手册', path: '/systems', icon: '⚙️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '底层引擎架构手册', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7196,10 +7196,10 @@ const updateList: UpdateRecord[] = [
       '官网场景、职业与战斗战术大典（scenesConfig.ts, JobsView.vue, BattleTacticsView.vue）全面收录第 112 处场景与最新机制'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '二十六职业体系', path: '/jobs', icon: '⚔️' },
-      { label: '战斗战术与跳字机制', path: '/battle-tactics', icon: '💥' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '二十六职业体系', path: '/vble/jobs', icon: '⚔️' },
+      { label: '战斗战术与跳字机制', path: '/vble/battle-tactics', icon: '💥' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7219,8 +7219,8 @@ const updateList: UpdateRecord[] = [
       '官网场景与 NPC 大典（scenesConfig.ts）全面收录沙漠乞丐档案与立绘实装表现'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7241,9 +7241,9 @@ const updateList: UpdateRecord[] = [
       '官网场景、商铺与风土志（scenesConfig.ts）全面收录第 111 处场景【沙月城·驼队护具铺】与第 110 篇风土志档案'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7265,9 +7265,9 @@ const updateList: UpdateRecord[] = [
       '官网底层架构手册与场景大典（SystemsView.vue, scenesConfig.ts）全面收录露营快捷管线与昼隐人物档案'
     ],
     relatedLinks: [
-      { label: '深渊系统与底层工程架构', path: '/systems', icon: '⚙️' },
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '深渊系统与底层工程架构', path: '/vble/systems', icon: '⚙️' },
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7287,9 +7287,9 @@ const updateList: UpdateRecord[] = [
       '官网场景、NPC 大典与风土志（scenesConfig.ts）全面同步三位专属角色的立绘状态与人物背景'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7309,9 +7309,9 @@ const updateList: UpdateRecord[] = [
       '官网场景与 NPC 大典（scenesConfig.ts）全面收录 4 位常驻赠礼 NPC 档案与立绘实装表现'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7333,9 +7333,9 @@ const updateList: UpdateRecord[] = [
       '官网场景、商铺、风土志与战斗法则（scenesConfig.ts, BattleTacticsView.vue）全面同步第 110 处场景与跳字管线'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '战斗法则与数值模拟', path: '/battle-tactics', icon: '⚔️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '战斗法则与数值模拟', path: '/vble/battle-tactics', icon: '⚔️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7355,9 +7355,9 @@ const updateList: UpdateRecord[] = [
       '官网场景与风土志（scenesConfig.ts）全面对齐摩陀雅反攻剧情分支与立绘表现'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7378,9 +7378,9 @@ const updateList: UpdateRecord[] = [
       '官网场景、商铺与风土志（scenesConfig.ts）全面收录第 109 处场景【古王遗都·互助药室】与第 108 篇风土志档案'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7401,9 +7401,9 @@ const updateList: UpdateRecord[] = [
       '官网场景与 NPC 大典（scenesConfig.ts）全面收录光暗学者联队档案与肖像实装状态'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '深渊系统与底层工程架构', path: '/systems', icon: '⚙️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '深渊系统与底层工程架构', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7424,9 +7424,9 @@ const updateList: UpdateRecord[] = [
       '官网场景与 NPC 大典（scenesConfig.ts）全面同步瓦达营地情报服务与双节点立绘状态'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7447,8 +7447,8 @@ const updateList: UpdateRecord[] = [
       '周目/存档与生命周期守恒：换周目、读档或切换分类时自动清理旧查询关键词，不持久化无意义历史缓存，内存与容器身份严密守恒'
     ],
     relatedLinks: [
-      { label: '全域检索中心', path: '/search', icon: '🔍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '全域检索中心', path: '/vble/search', icon: '🔍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7469,9 +7469,9 @@ const updateList: UpdateRecord[] = [
       '官网场景、商铺与风土志（scenesConfig.ts）全面收录第 108 处场景【影乡·竹叶药屋】档案与药房货架详情'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7493,8 +7493,8 @@ const updateList: UpdateRecord[] = [
       '底层系统架构手册（SystemsView.vue）同步收录键位自定义机制，全站响应式纯 UnoCSS 驱动'
     ],
     relatedLinks: [
-      { label: '深渊系统与底层工程架构', path: '/systems', icon: '⚙️' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '深渊系统与底层工程架构', path: '/vble/systems', icon: '⚙️' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7515,9 +7515,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7539,9 +7539,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7563,9 +7563,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7587,9 +7587,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7610,9 +7610,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '二十六职业体系与转职树', path: '/jobs', icon: '⚔️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '二十六职业体系与转职树', path: '/vble/jobs', icon: '⚔️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7633,9 +7633,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '二十六职业体系与转职树', path: '/jobs', icon: '⚔️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '二十六职业体系与转职树', path: '/vble/jobs', icon: '⚔️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7656,9 +7656,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7680,9 +7680,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7703,9 +7703,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7727,9 +7727,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7751,9 +7751,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7774,9 +7774,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7797,9 +7797,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7820,9 +7820,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7843,9 +7843,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7866,9 +7866,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7889,9 +7889,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7912,9 +7912,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7935,9 +7935,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7959,9 +7959,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -7982,9 +7982,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -8005,9 +8005,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -8028,9 +8028,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -8051,9 +8051,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -8074,9 +8074,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -8097,9 +8097,9 @@ const updateList: UpdateRecord[] = [
       '官网场景与 NPC 大典（scenesConfig.ts）全面收录泥板抄录员、避难旅人与水道维护员三大角色的档案、对白与肖像状态'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -8120,9 +8120,9 @@ const updateList: UpdateRecord[] = [
       '官网场景与 NPC 大典（scenesConfig.ts）全面收录雷恩、老齐与近卫骑士长三位重要角色的立绘状态与战术对白'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '英雄传记与光暗誓约', path: '/characters', icon: '👥' },
-      { label: '全域更新记录与编年史', path: '/updates', icon: '🔄' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '英雄传记与光暗誓约', path: '/vble/characters', icon: '👥' },
+      { label: '全域更新记录与编年史', path: '/vble/updates', icon: '🔄' }
     ]
   },
   {
@@ -8143,9 +8143,9 @@ const updateList: UpdateRecord[] = [
       '官网场景大典（scenesConfig.ts）同步将米西迪亚古都更新为“访学馆外院规划中”严谨状态'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '世界地图与大荒原', path: '/dungeons', icon: '🌍' },
-      { label: '未来功能规划与蓝图', path: '/roadmap', icon: '🚀' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '世界地图与大荒原', path: '/vble/dungeons', icon: '🌍' },
+      { label: '未来功能规划与蓝图', path: '/vble/roadmap', icon: '🚀' }
     ]
   },
   {
@@ -8166,9 +8166,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '英雄传记与光暗誓约', path: '/characters', icon: '👥' },
-      { label: '重要道具与魔法大典', path: '/items', icon: '🧪' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '英雄传记与光暗誓约', path: '/vble/characters', icon: '👥' },
+      { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' }
     ]
   },
   {
@@ -8189,9 +8189,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '英雄传记与光暗誓约', path: '/characters', icon: '👥' },
-      { label: '重要道具与魔法大典', path: '/items', icon: '🧪' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '英雄传记与光暗誓约', path: '/vble/characters', icon: '👥' },
+      { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' }
     ]
   },
   {
@@ -8212,9 +8212,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '英雄传记与光暗誓约', path: '/characters', icon: '👥' },
-      { label: '重要道具与魔法大典', path: '/items', icon: '🧪' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '英雄传记与光暗誓约', path: '/vble/characters', icon: '👥' },
+      { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' }
     ]
   },
   {
@@ -8236,9 +8236,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '英雄传记与光暗誓约', path: '/characters', icon: '👥' },
-      { label: '重要道具与魔法大典', path: '/items', icon: '🧪' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '英雄传记与光暗誓约', path: '/vble/characters', icon: '👥' },
+      { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' }
     ]
   },
   {
@@ -8259,9 +8259,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '英雄传记与光暗誓约', path: '/characters', icon: '👥' },
-      { label: '重要道具与魔法大典', path: '/items', icon: '🧪' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '英雄传记与光暗誓约', path: '/vble/characters', icon: '👥' },
+      { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' }
     ]
   },
   {
@@ -8282,9 +8282,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '英雄传记与光暗誓约', path: '/characters', icon: '👥' },
-      { label: '重要道具与魔法大典', path: '/items', icon: '🧪' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '英雄传记与光暗誓约', path: '/vble/characters', icon: '👥' },
+      { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' }
     ]
   },
   {
@@ -8305,9 +8305,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '英雄传记与光暗誓约', path: '/characters', icon: '👥' },
-      { label: '重要道具与魔法大典', path: '/items', icon: '🧪' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '英雄传记与光暗誓约', path: '/vble/characters', icon: '👥' },
+      { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' }
     ]
   },
   {
@@ -8328,9 +8328,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '英雄传记与光暗誓约', path: '/characters', icon: '👥' },
-      { label: '重要道具与魔法大典', path: '/items', icon: '🧪' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '英雄传记与光暗誓约', path: '/vble/characters', icon: '👥' },
+      { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' }
     ]
   },
   {
@@ -8351,9 +8351,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '英雄传记与光暗誓约', path: '/characters', icon: '👥' },
-      { label: '重要道具与魔法大典', path: '/items', icon: '🧪' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '英雄传记与光暗誓约', path: '/vble/characters', icon: '👥' },
+      { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' }
     ]
   },
   {
@@ -8374,9 +8374,9 @@ const updateList: UpdateRecord[] = [
       '全站响应式纯 UnoCSS 架构与列表通用分页器稳定运行，TypeScript 0 编译报错'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '英雄传记与光暗誓约', path: '/characters', icon: '👥' },
-      { label: '重要道具与魔法大典', path: '/items', icon: '🧪' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '英雄传记与光暗誓约', path: '/vble/characters', icon: '👥' },
+      { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' }
     ]
   },
   {
@@ -8397,9 +8397,9 @@ const updateList: UpdateRecord[] = [
       '官网英雄传记（CharactersView.vue）五大主角状态同步升格为【🎭 对话立绘已实装】'
     ],
     relatedLinks: [
-      { label: '英雄传记与光暗誓约', path: '/characters', icon: '👥' },
-      { label: '重要道具与魔法大典', path: '/items', icon: '🧪' },
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' }
+      { label: '英雄传记与光暗誓约', path: '/vble/characters', icon: '👥' },
+      { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' },
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' }
     ]
   },
   {
@@ -8420,9 +8420,9 @@ const updateList: UpdateRecord[] = [
       '官网城镇大典（scenesConfig.ts）与场景目录同步收录救济所建筑、NPC 居民与 100 G 宿屋服务清单'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '英雄传记与光暗誓约', path: '/characters', icon: '👥' },
-      { label: '重要道具与魔法大典', path: '/items', icon: '🧪' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '英雄传记与光暗誓约', path: '/vble/characters', icon: '👥' },
+      { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' }
     ]
   },
   {
@@ -8442,9 +8442,9 @@ const updateList: UpdateRecord[] = [
       'TypeScript 严格编译 0 报错，全站纯 UnoCSS 架构与列表通用分页引擎稳定运行'
     ],
     relatedLinks: [
-      { label: '英雄传记与光暗誓约', path: '/characters', icon: '👥' },
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '重要道具与魔法大典', path: '/items', icon: '🧪' }
+      { label: '英雄传记与光暗誓约', path: '/vble/characters', icon: '👥' },
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' }
     ]
   },
   {
@@ -8464,9 +8464,9 @@ const updateList: UpdateRecord[] = [
       'TypeScript 严格编译 0 报错，全站纯 UnoCSS 架构稳固运行'
     ],
     relatedLinks: [
-      { label: '英雄传记与光暗誓约', path: '/characters', icon: '👥' },
-      { label: '二十六大职业转职树', path: '/jobs', icon: '👑' },
-      { label: '重要道具与魔法大典', path: '/items', icon: '🧪' }
+      { label: '英雄传记与光暗誓约', path: '/vble/characters', icon: '👥' },
+      { label: '二十六大职业转职树', path: '/vble/jobs', icon: '👑' },
+      { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' }
     ]
   },
   {
@@ -8486,9 +8486,9 @@ const updateList: UpdateRecord[] = [
       'TypeScript 严格编译 0 报错，全站纯 UnoCSS 架构与列表通用分页引擎稳定运行'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '二十六大职业转职树', path: '/jobs', icon: '👑' },
-      { label: '多角色神兵配装模拟器', path: '/armory', icon: '⚔️' }
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '二十六大职业转职树', path: '/vble/jobs', icon: '👑' },
+      { label: '多角色神兵配装模拟器', path: '/vble/armory', icon: '⚔️' }
     ]
   },
   {
@@ -8508,9 +8508,9 @@ const updateList: UpdateRecord[] = [
       'TypeScript 严格编译 0 报错，全站纯 UnoCSS 架构与列表分页引擎稳定运行'
     ],
     relatedLinks: [
-      { label: '二十六大职业转职树', path: '/jobs', icon: '👑' },
-      { label: '多角色神兵配装模拟器', path: '/armory', icon: '⚔️' },
-      { label: '重要道具与魔法大典', path: '/items', icon: '🧪' }
+      { label: '二十六大职业转职树', path: '/vble/jobs', icon: '👑' },
+      { label: '多角色神兵配装模拟器', path: '/vble/armory', icon: '⚔️' },
+      { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' }
     ]
   },
   {
@@ -8530,9 +8530,9 @@ const updateList: UpdateRecord[] = [
       'TypeScript 严格编译 0 报错，全站纯 UnoCSS 架构与列表分页引擎稳定运行'
     ],
     relatedLinks: [
-      { label: '多角色神兵配装模拟器', path: '/armory', icon: '⚔️' },
-      { label: '重要道具与魔法大典', path: '/items', icon: '🧪' },
-      { label: '二十六大职业转职树', path: '/jobs', icon: '👑' }
+      { label: '多角色神兵配装模拟器', path: '/vble/armory', icon: '⚔️' },
+      { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' },
+      { label: '二十六大职业转职树', path: '/vble/jobs', icon: '👑' }
     ]
   },
   {
@@ -8552,9 +8552,9 @@ const updateList: UpdateRecord[] = [
       'TypeScript 严格模式 0 报错，全站纯 UnoCSS 与列表通用分页稳固运行'
     ],
     relatedLinks: [
-      { label: '多角色神兵配装模拟器', path: '/armory', icon: '⚔️' },
-      { label: '重要道具与魔法大典', path: '/items', icon: '🧪' },
-      { label: '二十六大职业转职树', path: '/jobs', icon: '👑' }
+      { label: '多角色神兵配装模拟器', path: '/vble/armory', icon: '⚔️' },
+      { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' },
+      { label: '二十六大职业转职树', path: '/vble/jobs', icon: '👑' }
     ]
   },
   {
@@ -8574,9 +8574,9 @@ const updateList: UpdateRecord[] = [
       'TypeScript 严格编译 0 报错，全站纯 UnoCSS 架构与列表分页引擎稳定运行'
     ],
     relatedLinks: [
-      { label: '二十六大职业转职树', path: '/jobs', icon: '👑' },
-      { label: '多角色神兵配装模拟器', path: '/armory', icon: '⚔️' },
-      { label: '游戏下载与键位设置', path: '/download', icon: '💾' }
+      { label: '二十六大职业转职树', path: '/vble/jobs', icon: '👑' },
+      { label: '多角色神兵配装模拟器', path: '/vble/armory', icon: '⚔️' },
+      { label: '游戏下载与键位设置', path: '/vble/download', icon: '💾' }
     ]
   },
   {
@@ -8595,9 +8595,9 @@ const updateList: UpdateRecord[] = [
       'TypeScript 严格编译 0 报错，全站纯 UnoCSS 架构与通用分页引擎稳定运行'
     ],
     relatedLinks: [
-      { label: '二十六大职业转职树', path: '/jobs', icon: '👑' },
-      { label: '多角色神兵配装模拟器', path: '/armory', icon: '⚔️' },
-      { label: '游戏下载与键位设置', path: '/download', icon: '💾' }
+      { label: '二十六大职业转职树', path: '/vble/jobs', icon: '👑' },
+      { label: '多角色神兵配装模拟器', path: '/vble/armory', icon: '⚔️' },
+      { label: '游戏下载与键位设置', path: '/vble/download', icon: '💾' }
     ]
   },
   {
@@ -8617,9 +8617,9 @@ const updateList: UpdateRecord[] = [
       '全站 100% 纯 UnoCSS 架构与列表分页引擎稳定运行，vue-tsc 编译 0 报错'
     ],
     relatedLinks: [
-      { label: '游戏下载与键位设置', path: '/download', icon: '💾' },
-      { label: '重要道具与魔法大典', path: '/items', icon: '🧪' },
-      { label: '二十六大职业转职树', path: '/jobs', icon: '👑' }
+      { label: '游戏下载与键位设置', path: '/vble/download', icon: '💾' },
+      { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' },
+      { label: '二十六大职业转职树', path: '/vble/jobs', icon: '👑' }
     ]
   },
   {
@@ -8639,9 +8639,9 @@ const updateList: UpdateRecord[] = [
       '全站 100% 纯 UnoCSS 架构与列表分页引擎稳定运行中'
     ],
     relatedLinks: [
-      { label: '重要道具与魔法大典', path: '/items', icon: '🧪' },
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '游戏下载与键位设置', path: '/download', icon: '💾' }
+      { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' },
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '游戏下载与键位设置', path: '/vble/download', icon: '💾' }
     ]
   },
   {
@@ -8660,9 +8660,9 @@ const updateList: UpdateRecord[] = [
       'TypeScript 严格编译 0 报错，全站纯 UnoCSS 架构与 0 <style scoped> 稳固运行'
     ],
     relatedLinks: [
-      { label: '重要道具与魔法大典', path: '/items', icon: '🧪' },
-      { label: '多角色神兵配装模拟器', path: '/armory', icon: '⚔️' },
-      { label: '二十六大职业转职树', path: '/jobs', icon: '👑' }
+      { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' },
+      { label: '多角色神兵配装模拟器', path: '/vble/armory', icon: '⚔️' },
+      { label: '二十六大职业转职树', path: '/vble/jobs', icon: '👑' }
     ]
   },
   {
@@ -8682,9 +8682,9 @@ const updateList: UpdateRecord[] = [
       'TypeScript 严格模式全域 0 报错，全站纯 UnoCSS 架构与列表分页平稳运行'
     ],
     relatedLinks: [
-      { label: '重要道具与魔法大典', path: '/items', icon: '🧪' },
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '游戏下载与键位设置', path: '/download', icon: '💾' }
+      { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' },
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '游戏下载与键位设置', path: '/vble/download', icon: '💾' }
     ]
   },
   {
@@ -8704,9 +8704,9 @@ const updateList: UpdateRecord[] = [
       '全站 100% 纯 UnoCSS 架构与响应式分页稳定运行，vue-tsc 保持 0 错误'
     ],
     relatedLinks: [
-      { label: '重要道具与魔法大典', path: '/items', icon: '🧪' },
-      { label: '多角色神兵配装模拟器', path: '/armory', icon: '⚔️' },
-      { label: '游戏下载与键位设置', path: '/download', icon: '💾' }
+      { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' },
+      { label: '多角色神兵配装模拟器', path: '/vble/armory', icon: '⚔️' },
+      { label: '游戏下载与键位设置', path: '/vble/download', icon: '💾' }
     ]
   },
   {
@@ -8726,9 +8726,9 @@ const updateList: UpdateRecord[] = [
       'TypeScript 严格模式全域 0 报错，全站纯 UnoCSS 架构与列表分页稳定运行'
     ],
     relatedLinks: [
-      { label: '游戏下载与键位设置', path: '/download', icon: '💾' },
-      { label: '城镇场景与商铺大典', path: '/scenes', icon: '🗺️' },
-      { label: '神兵配装与双回避模拟', path: '/armory', icon: '⚔️' }
+      { label: '游戏下载与键位设置', path: '/vble/download', icon: '💾' },
+      { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
+      { label: '神兵配装与双回避模拟', path: '/vble/armory', icon: '⚔️' }
     ]
   },
   {
@@ -8748,9 +8748,9 @@ const updateList: UpdateRecord[] = [
       '沙月月影客栈（Moon Inn）室内安全区场景与 80G 宿屋服务通过完整生命周期回归测试'
     ],
     relatedLinks: [
-      { label: '多角色神兵配装模拟器', path: '/armory', icon: '⚔️' },
-      { label: '全域场景与月影客栈', path: '/scenes', icon: '🗺️' },
-      { label: '职业转职与属性继承', path: '/jobs', icon: '👑' }
+      { label: '多角色神兵配装模拟器', path: '/vble/armory', icon: '⚔️' },
+      { label: '全域场景与月影客栈', path: '/vble/scenes', icon: '🗺️' },
+      { label: '职业转职与属性继承', path: '/vble/jobs', icon: '👑' }
     ]
   },
   {
@@ -8770,9 +8770,9 @@ const updateList: UpdateRecord[] = [
       '全站 UnoCSS 纯净架构与全列表响应式分页平稳运行中'
     ],
     relatedLinks: [
-      { label: '二十六大职业转职树', path: '/jobs', icon: '👑' },
-      { label: '全域场景与风土志', path: '/scenes', icon: '🗺️' },
-      { label: '游戏下载与键位设置', path: '/download', icon: '💾' }
+      { label: '二十六大职业转职树', path: '/vble/jobs', icon: '👑' },
+      { label: '全域场景与风土志', path: '/vble/scenes', icon: '🗺️' },
+      { label: '游戏下载与键位设置', path: '/vble/download', icon: '💾' }
     ]
   },
   {
@@ -8795,9 +8795,9 @@ const updateList: UpdateRecord[] = [
       'Web 前端已全面完成纯 UnoCSS 架构重构，全量移除 <style scoped>'
     ],
     relatedLinks: [
-      { label: '查看全域 101 处场景风土', path: '/scenes', icon: '🗺️' },
-      { label: '二十六大职业转职树', path: '/jobs', icon: '👑' },
-      { label: '神装配装模拟器', path: '/armory', icon: '⚔️' }
+      { label: '查看全域 101 处场景风土', path: '/vble/scenes', icon: '🗺️' },
+      { label: '二十六大职业转职树', path: '/vble/jobs', icon: '👑' },
+      { label: '神装配装模拟器', path: '/vble/armory', icon: '⚔️' }
     ]
   },
   {
@@ -8820,8 +8820,8 @@ const updateList: UpdateRecord[] = [
       'Web OFFICIAL_GEOGRAPHY_NOTES 典籍规模正式达到 69 篇'
     ],
     relatedLinks: [
-      { label: '查看全域 69 篇风土志', path: '/scenes', icon: '🗺️' },
-      { label: '单机资讯与档案中心', path: '/news', icon: '📢' }
+      { label: '查看全域 69 篇风土志', path: '/vble/scenes', icon: '🗺️' },
+      { label: '单机资讯与档案中心', path: '/vble/news', icon: '📢' }
     ]
   },
   {
@@ -8842,8 +8842,8 @@ const updateList: UpdateRecord[] = [
       'Web 数据库 OFFICIAL_GEOGRAPHY_NOTES 全量扩展至 63 篇官方权威风土志'
     ],
     relatedLinks: [
-      { label: '查看全域 63 篇风土志', path: '/scenes', icon: '🗺️' },
-      { label: '单机资讯与档案中心', path: '/news', icon: '📢' }
+      { label: '查看全域 63 篇风土志', path: '/vble/scenes', icon: '🗺️' },
+      { label: '单机资讯与档案中心', path: '/vble/news', icon: '📢' }
     ]
   },
   {
@@ -8863,8 +8863,8 @@ const updateList: UpdateRecord[] = [
       'Web 前端 scenesConfig.ts 核心名录已完成 100% 词条与拓扑对齐'
     ],
     relatedLinks: [
-      { label: '场景城镇与风土志', path: '/scenes', icon: '🗺️' },
-      { label: '秘境地城拓扑', path: '/dungeons', icon: '🏰' }
+      { label: '场景城镇与风土志', path: '/vble/scenes', icon: '🗺️' },
+      { label: '秘境地城拓扑', path: '/vble/dungeons', icon: '🏰' }
     ]
   },
   {
@@ -8884,7 +8884,7 @@ const updateList: UpdateRecord[] = [
       '精灵城花间舞者与精灵草药商：花间漫步忘忧，提供野外常用战备药材'
     ],
     relatedLinks: [
-      { label: '城镇场景与商铺', path: '/scenes', icon: '🗺️' }
+      { label: '城镇场景与商铺', path: '/vble/scenes', icon: '🗺️' }
     ]
   },
   {
@@ -8904,8 +8904,8 @@ const updateList: UpdateRecord[] = [
       'Web 数据库完整录入封印武器与彩尾专属特性，支持一键检索与查看'
     ],
     relatedLinks: [
-      { label: '神兵矩阵数据库', path: '/equipment', icon: '🗡️' },
-      { label: '配装模拟器', path: '/armory', icon: '⚔️' }
+      { label: '神兵矩阵数据库', path: '/vble/equipment', icon: '🗡️' },
+      { label: '配装模拟器', path: '/vble/armory', icon: '⚔️' }
     ]
   },
   {
@@ -8926,8 +8926,8 @@ const updateList: UpdateRecord[] = [
       '源氏护手：激活副手武器普攻（二刀流）；丝带：全异常绝对免疫'
     ],
     relatedLinks: [
-      { label: '英雄图鉴与专属神装', path: '/characters', icon: '👥' },
-      { label: '神兵矩阵', path: '/equipment', icon: '🗡️' }
+      { label: '英雄图鉴与专属神装', path: '/vble/characters', icon: '👥' },
+      { label: '神兵矩阵', path: '/vble/equipment', icon: '🗡️' }
     ]
   },
   {
@@ -8947,7 +8947,7 @@ const updateList: UpdateRecord[] = [
       'Web 门户端与游戏引擎保持毫秒级过渡一致性'
     ],
     relatedLinks: [
-      { label: '交互设计规范', path: '/docs', icon: '📜' }
+      { label: '交互设计规范', path: '/vble/docs', icon: '📜' }
     ]
   },
   {
@@ -8967,7 +8967,7 @@ const updateList: UpdateRecord[] = [
       '晨辉王宫侧殿·抄录室：皇家图书编纂官老张常驻整理千年前古泥板历史'
     ],
     relatedLinks: [
-      { label: '场景城镇名录', path: '/scenes', icon: '🗺️' }
+      { label: '场景城镇名录', path: '/vble/scenes', icon: '🗺️' }
     ]
   }
 ]
