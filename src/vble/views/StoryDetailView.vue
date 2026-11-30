@@ -25,7 +25,7 @@
     <div v-if="!chapter" class="p-12 text-center rounded-2xl bg-slate-900/90 border border-red-500/30">
       <div class="text-4xl mb-3">⚠️</div>
       <h2 class="text-xl font-bold text-white mb-2">未找到指定剧情纪元</h2>
-      <p class="text-sm text-slate-300 mb-4">该时间线章节尚未收录于当前世界线档案中。</p>
+      <p class="text-sm text-slate-300 mb-4">该章节 ID 不在当前网页归档中，请从编年史列表重新进入。</p>
       <router-link to="/vble/story">
         <n-button type="primary" round>返回编年史列表</n-button>
       </router-link>
