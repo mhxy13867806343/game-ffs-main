@@ -692,29 +692,29 @@
       </div>
     </div>
 
-    <!-- 四大远古石板解封额度与极罕彩尾兑换工坊 (基于 legendary_acquisition_transaction.gd / registry.gd / progress.gd) -->
+    <!-- 远古石板解封额度与极罕彩尾兑换工坊 (基于 legendary_acquisition_transaction.gd / registry.gd / progress.gd) -->
     <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900/90 to-purple-950/40 border border-amber-500/40 shadow-xl space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-800/40 pb-2.5">
         <div class="flex items-center gap-2">
           <span class="text-xl">🏛️</span>
-          <h3 class="text-base sm:text-lg font-bold text-amber-300">四大远古石板解封额度与极罕彩尾兑换工坊 (Ancient Tablets & Tail Exchange)</h3>
+          <h3 class="text-base sm:text-lg font-bold text-amber-300">{{ Object.keys(tabletObtained).length }} 块远古石板解封额度与极罕彩尾兑换工坊 (Ancient Tablets & Tail Exchange)</h3>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap">
-          <n-tag type="warning" size="small" round>四大石板 11 额度</n-tag>
+          <n-tag type="warning" size="small" round>{{ Object.keys(tabletObtained).length }} 石板 · 额度按收集核算</n-tag>
           <n-tag type="success" size="small" round>极罕彩尾 1:1 兑换</n-tag>
           <n-tag type="info" size="small" round>来源票事务防重放</n-tag>
         </div>
       </div>
 
       <p class="text-xs text-gray-300 leading-relaxed">
-        对齐 Godot 引擎 <code>legendary_acquisition_transaction.gd</code> 与 <code>legendary_acquisition_registry.gd</code> 传奇第二阶段实机规约：四大远古石板严格产出 11 点解封额度 (3+3+3+2)，极罕彩尾 (147~153) 消耗 1 尾巴 1:1 兑换终极武器 (2113~2119)，全程执行内存事务副本试算与签发票即刻到期熔断。
+        对齐 Godot 引擎 <code>legendary_acquisition_transaction.gd</code> 与 <code>legendary_acquisition_registry.gd</code> 传奇第二阶段实机规约：远古石板严格产出按收集核算的解封额度 (3+3+3+2)，极罕彩尾 (147~153) 消耗 1 尾巴 1:1 兑换终极武器 (2113~2119)，全程执行内存事务副本试算与签发票即刻到期熔断。
       </p>
 
       <!-- 核心规约卡 -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
         <div class="p-3 bg-slate-900/80 rounded-xl border border-amber-800/30 space-y-1.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-amber-300">📜 四大远古石板额度 (11 点)</span>
+            <span class="text-xs font-bold text-amber-300">📜 远古石板额度 (按收集核算)</span>
             <n-tag size="tiny" type="warning">TABLETS</n-tag>
           </div>
           <ul class="text-[10px] text-gray-400 space-y-1 list-disc list-inside">
@@ -767,9 +767,9 @@
           </div>
         </div>
 
-        <!-- 四大石板收集勾选 -->
+        <!-- 远古石板收集勾选 -->
         <div class="space-y-1.5">
-          <div class="text-[10px] text-gray-400 font-bold">四大远古石板收集状态 (Tablets Collection):</div>
+          <div class="text-[10px] text-gray-400 font-bold">远古石板收集状态 (Tablets Collection · {{ Object.keys(tabletObtained).length }} 块):</div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <label class="flex items-center gap-1.5 p-2 bg-slate-900/80 rounded border border-slate-800 text-xs text-gray-300 cursor-pointer">
               <input type="checkbox" v-model="tabletObtained.pyramid" @change="recalculateCredits" />
@@ -793,7 +793,7 @@
         <!-- 神兵解封消费区 -->
         <div class="space-y-1.5 pt-1 border-t border-slate-800">
           <div class="flex items-center justify-between text-[10px] text-gray-400 font-bold">
-            <span>消耗石板额度解封十一件法定武器 (选一件解封 -1 额度):</span>
+            <span>消耗石板额度解封 {{ sealedWeaponOptionsToUnseal.length }} 件法定武器 (选一件解封 -1 额度):</span>
             <span class="text-amber-400 font-mono">已解封: {{ unsealedWeaponsList.length }} / 11 件</span>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -1097,7 +1097,7 @@
             <n-tag size="small" type="warning" round strong>跨维调度内核</n-tag>
           </div>
           <p class="text-xs text-gray-400 mt-1">
-            推演多元裂隙探险队列分配、队长职能加成、探险补给配给，并以四大远古石板解禁封印在孤岛金字塔的十二柄传奇圣兵！
+            推演多元裂隙探险队列分配、队长职能加成、探险补给配给，并以远古石板解禁封印在孤岛金字塔的 {{ sealedWeaponOptionsToUnseal.length }} 柄传奇圣兵！
           </p>
         </div>
         <div class="flex items-center gap-2">
@@ -1246,10 +1246,10 @@
               <div class="flex justify-between items-center text-gray-300">
                 <span>已获得远古石板数量 (每块解禁 3 件):</span>
                 <span class="font-mono font-bold text-amber-300">
-                  {{ ancientTabletsFound }} / 4 块 (总额度: {{ totalSealQuota }} 件)
+                  {{ ancientTabletsFound }} / {{ Object.keys(tabletObtained).length }} 块 (总额度: {{ totalSealQuota }} 件)
                 </span>
               </div>
-              <n-slider v-model:value="ancientTabletsFound" :min="0" :max="4" :step="1" />
+              <n-slider v-model:value="ancientTabletsFound" :min="0" :max="Object.keys(tabletObtained).length" :step="1" />
               <div class="flex items-center justify-between text-[11px] pt-0.5">
                 <span class="text-gray-400">当前可用解禁点数:</span>
                 <span
@@ -2530,7 +2530,7 @@ const simulateManuscriptNGPlus = () => {
   if (manuscriptLog.value.length > 6) manuscriptLog.value.pop()
 }
 
-// ================= 四大远古石板解封额度与极罕彩尾兑换工坊 (legendary_acquisition_transaction.gd) =================
+// ================= 远古石板解封额度与极罕彩尾兑换工坊 (legendary_acquisition_transaction.gd) =================
 const tabletObtained = ref({
   pyramid: true, // +3
   island_shrine: true, // +3
