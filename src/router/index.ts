@@ -107,7 +107,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: 'scenes/:id',
         name: 'VbleSceneDetail',
-        component: () => import('@/vble/views/DungeonDetailView.vue'),
+        component: () => import('@/vble/views/SceneDetailView.vue'),
         meta: { title: '场景档案 - 最终幻想：时空之轮' }
       },
       {

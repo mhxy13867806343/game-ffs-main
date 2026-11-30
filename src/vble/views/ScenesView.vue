@@ -1064,6 +1064,11 @@
                 <div class="text-sm font-bold text-rose-400">{{ currentScene.monsters.length }}</div>
               </div>
             </div>
+            <router-link :to="'/vble/scenes/' + currentScene.id" class="block">
+              <n-button size="tiny" type="info" secondary block>
+                独立场景档案 →
+              </n-button>
+            </router-link>
             <n-button size="tiny" type="warning" secondary block @click="jumpToModifier(currentScene)">
               🛠️ 将属性器同步至该场景
             </n-button>

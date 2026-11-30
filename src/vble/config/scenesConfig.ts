@@ -2505,6 +2505,10 @@ export const WORLD_SCENES: WorldScene[] = [
   }
 ]
 
+export function getWorldSceneById(id: string): WorldScene | undefined {
+  return WORLD_SCENES.find(scene => scene.id === id)
+}
+
 /**
  * 官方全域核心地区风土志 (收录自 StoryMapCatalog.GEOGRAPHY_NOTES)
  * 核心地区只收录原 NPC 大典和现门户可知的风土
