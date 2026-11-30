@@ -16,7 +16,7 @@
             <span>🚀</span> 游戏架构路线图与里程碑演练工坊
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
-            实时总览《光之战士：时空裂隙》四大演进纪元、正在攻坚的核心系统、社区心愿投票热度与 Godot 4.x 特性分发管线。支持自定义研发算力进行动态排期沙盘推演。
+            实时总览《光之战士：时空裂隙》{{ epochList.length }} 大演进纪元、正在攻坚的核心系统、社区心愿投票热度与 Godot 4.x 特性分发管线。支持自定义研发算力进行动态排期沙盘推演。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
@@ -196,13 +196,13 @@
       </button>
     </div>
 
-    <!-- 1. 四大演进纪元与里程碑甘特推进轴 -->
+    <!-- 1. 演进纪元与里程碑甘特推进轴 -->
     <div v-if="activeTab === 'milestones'" class="space-y-6">
       <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
           <div>
             <h3 class="text-lg font-bold text-white flex items-center gap-2">
-              <span>🗺️</span> 四大演进纪元推进全景 (Evolution Epochs)
+              <span>🗺️</span> {{ epochList.length }} 大演进纪元推进全景 (Evolution Epochs)
             </h3>
             <p class="text-xs text-gray-400 mt-1">从单机核心战斗到多端云生态，量化每个阶段的关键里程碑、交付成果与技术债控制指标。</p>
           </div>
@@ -704,7 +704,7 @@
         </div>
       </div>
 
-      <!-- 四大演化流派原型卡 -->
+      <!-- 演化流派原型卡 ({{ roadmapArchetypes.length }}) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div
           v-for="archetype in roadmapArchetypes"
@@ -911,7 +911,7 @@
             <span>🗳️</span> 纪元演化路线蓝图、全息功能里程碑与玩家共创投票工坊
           </h2>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl">
-            提供四大纪元演化关键路径实时推演、社区万赞提案免审直通、金丝雀灰度无损发布与跨纪元存档热升级沙盘。
+            提供 {{ epochList.length }} 大纪元演化关键路径实时推演、社区万赞提案免审直通、金丝雀灰度无损发布与跨纪元存档热升级沙盘。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -939,7 +939,7 @@
         </div>
       </div>
 
-      <!-- 四大纪元原型 -->
+      <!-- 纪元原型 ({{ epochList.length }}) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div
           v-for="arch in epochMilestoneArchetypes"
@@ -2384,7 +2384,7 @@ const isSimulatingEpochVoting = ref(false)
 const currentEpochSimStage = ref(0)
 const epochVotingStages = [
   '全服冒险者心愿投票权值聚合计算...',
-  '四大演进纪元关键路径敏捷对齐...',
+  `${epochList.length} 大演进纪元关键路径敏捷对齐...`,
   '特性灰度金丝雀安全分流沙盒压测...',
   '跨纪元存档无损迁移协议签名对齐...',
   '路线蓝图防伪公钥计算与证书封装...'
