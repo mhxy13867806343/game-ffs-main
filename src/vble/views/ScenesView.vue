@@ -942,7 +942,7 @@
       <div class="space-y-1.5">
         <div class="flex items-center justify-between text-xs text-gray-400">
           <span class="font-semibold text-gray-300">1. 快速选择目标场景 / 城镇：</span>
-          <span class="text-cyan-400 font-mono text-[11px]">共收录 {{ WORLD_SCENES.length }} 大核心场景域</span>
+          <span class="text-cyan-400 font-mono text-[11px]">共收录 {{ WORLD_SCENES.length }} 处已收录场景</span>
         </div>
         <div class="flex flex-wrap gap-2">
           <button
