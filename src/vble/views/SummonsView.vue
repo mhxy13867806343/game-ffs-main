@@ -12,10 +12,10 @@
             <span class="text-xs text-gray-400">太古契约、神明降临与超绝召来共鸣阵</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            <span>🐉</span> 全域太古十二柱幻兽高维召唤契约、以太逆流祈愿与神威降临工坊
+            <span>🐉</span> 全域太古 {{ summonsList.length }} 柱幻兽高维召唤契约、以太逆流祈愿与神威降临工坊
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
-            收录自晶石纪元流传的十二柱远古神明契约。从巴哈姆特亿万核爆、利维亚桑灭世海啸、奥丁一分钟限时斩铁试炼，到不死鸟复活余烬与太古天体超绝召来共鸣阵。
+            收录自晶石纪元流传的 {{ summonsList.length }} 柱远古神明契约。从巴哈姆特亿万核爆、利维亚桑灭世海啸、奥丁一分钟限时斩铁试炼，到不死鸟复活余烬与太古天体超绝召来共鸣阵。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
@@ -220,7 +220,7 @@
               SIMULATION STUDIO
             </span>
             <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-              <span>🔮</span> 十二柱召唤神殿 · 战斗召唤全息沙盘
+              <span>🔮</span> {{ summonsList.length }} 柱召唤神殿 · 战斗召唤全息沙盘
             </h2>
           </div>
           <p class="text-xs text-gray-400 mt-1">
@@ -696,7 +696,7 @@
             <h3 class="text-lg sm:text-xl font-black text-white text-glow-cyan">太古十二柱神明契约共鸣与全息幻兽降临推演工坊 (Astral Descent Studio)</h3>
           </div>
           <p class="text-xs text-gray-300 mt-1 max-w-3xl leading-relaxed">
-            基于晶石纪元十二柱太古神明契约，模拟全息神兽召唤阵法绘制、双连续魔共鸣爆发、以太同步率解算与团队神圣庇护。可自由配置主副神兽、法杖神印、偏振受击目标与连锁仪式。
+            基于晶石纪元 {{ summonsList.length }} 柱太古神明契约，模拟全息神兽召唤阵法绘制、双连续魔共鸣爆发、以太同步率解算与团队神圣庇护。可自由配置主副神兽、法杖神印、偏振受击目标与连锁仪式。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -1245,7 +1245,7 @@
       <pre class="p-4 rounded-xl bg-slate-950 text-xs font-mono text-gray-300 overflow-x-auto leading-relaxed border border-slate-900 max-h-56 custom-scrollbar"><code>{{ currentDisplayCode }}</code></pre>
     </div>
 
-    <!-- 🐉 工坊 4: 全域太古十二柱幻兽高维召唤契约、以太逆流祈愿与神威降临工坊 (High-Dimensional Summons & Aetheric Prayer Studio v2.2.305) -->
+    <!-- 🐉 工坊 4: 全域太古 {{ summonsList.length }} 柱幻兽高维召唤契约、以太逆流祈愿与神威降临工坊 (High-Dimensional Summons & Aetheric Prayer Studio v2.2.305) -->
     <div
       id="high-dimensional-summon-studio"
       class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-blue-950/80 via-slate-900/90 to-purple-950/80 border border-blue-500/40 shadow-[0_0_40px_rgba(59,130,246,0.22)] space-y-6 relative overflow-hidden"
@@ -1263,7 +1263,7 @@
             <span class="text-xs text-blue-300/80 font-mono">十二柱幻兽高维神威契约矩阵</span>
           </div>
           <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2 tracking-wide">
-            <span>🐉</span> 全域太古十二柱幻兽高维召唤契约、以太逆流祈愿与神威降临工坊
+            <span>🐉</span> 全域太古 {{ summonsList.length }} 柱幻兽高维召唤契约、以太逆流祈愿与神威降临工坊
           </h2>
           <p class="text-xs text-gray-300 mt-1 max-w-2xl leading-relaxed">
             基于 Godot 4.6 LTS 实时仿真：解算太古龙王与沧海利维亚桑高维神威降临、0 MP 环境以太逆流祈愿、双重幻兽同契协奏与 999999 破限终极爆发。
@@ -3154,7 +3154,7 @@ const gdTranscendenceEvocationCode = [
   '\t}'
 ].join('\n')
 
-// ================= 🐉 工坊 4: 全域太古十二柱幻兽高维召唤契约、以太逆流祈愿与神威降临工坊 (v2.2.305) =================
+// ================= 🐉 工坊 4: 全域太古 {{ summonsList.length }} 柱幻兽高维召唤契约、以太逆流祈愿与神威降临工坊 (v2.2.305) =================
 interface HighDimensionalSummonArchetype {
   id: string
   name: string
