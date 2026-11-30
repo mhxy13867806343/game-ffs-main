@@ -9,7 +9,7 @@
             <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-mono font-bold text-xs border border-cyan-500/30">
               VBLE Omni ATB Synergy, 16-Boss Turn Limit &amp; Slime/RPS Contract Studio v2.2.361
             </span>
-            <span class="text-xs text-gray-400">实战战术法则、16首领回合上限、三软泥320穿透与ATB时序工坊</span>
+            <span class="text-xs text-gray-400">实战战术法则、{{ boss16BaseTable.length }} 首领回合上限、三软泥320穿透与ATB时序工坊</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
             <span>⚔️</span> 全域 ATB 动态时间流逝、连携技帧数对齐与极限破防战术工坊
@@ -46,7 +46,7 @@
             @click="scrollToVol11Vol12ContractStudio"
           >
             <template #icon><span>⏱️</span></template>
-            16首领回合与软泥/猜拳合同
+            {{ boss16BaseTable.length }} 首领回合与软泥/猜拳合同
           </n-button>
           <n-button
             type="warning"
@@ -117,7 +117,7 @@
       </div>
     </div>
 
-    <!-- ⏱️ VOL.11 16 大首领基准回合递减测算台 & VOL.12 首发三软泥 320 穿透与双场景问答猜拳合同工坊 -->
+    <!-- ⏱️ VOL.11 首领基准回合递减测算台 & VOL.12 首发三软泥 320 穿透与双场景问答猜拳合同工坊 -->
     <div id="vol11-vol12-contract-studio" class="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-[#0d192b]/95 via-[#121c34]/95 to-[#0b1322]/95 border border-cyan-500/40 shadow-[0_0_30px_rgba(6,182,212,0.16)] space-y-5">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-cyan-500/20 pb-4">
         <div>
@@ -126,7 +126,7 @@
               VOL.11 §8 &amp; VOL.12 §9 AUTHORIZED COMBAT CONTRACTS
             </span>
             <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
-              <span>⏱️</span> 16 大首领动态回合上限递减矩阵 &amp; 首发三软泥 320 穿透与双场景猜拳合同工坊
+              <span>⏱️</span> {{ boss16BaseTable.length }} 大首领动态回合上限递减矩阵 &amp; 首发三软泥 320 穿透与双场景猜拳合同工坊
             </h2>
           </div>
           <p class="text-xs text-gray-400 mt-1">
@@ -143,7 +143,7 @@
               : 'bg-slate-900 text-gray-300 border-slate-700 hover:text-white'"
             @click="vol11Vol12Tab = 'turn16'"
           >
-            ⏱️ VOL.11 16首领动态回合矩阵
+            ⏱️ VOL.11 {{ boss16BaseTable.length }} 首领动态回合矩阵
           </button>
           <button
             type="button"
@@ -158,7 +158,7 @@
         </div>
       </div>
 
-      <!-- Tab 1: VOL.11 16首领回合上限动态推演 -->
+      <!-- Tab 1: VOL.11 首领回合上限动态推演 -->
       <div v-if="vol11Vol12Tab === 'turn16'" class="space-y-4">
         <div class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="space-y-1 flex-1">
