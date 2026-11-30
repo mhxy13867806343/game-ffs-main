@@ -33,7 +33,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     title: '全域地貌拓扑与地下城导览 (Dungeon Topology)',
     category: '空间关卡',
     summary: '涵盖 18 大核心地下城的空间逻辑、机关锁链、参数总表、特殊机制状态机及越级防线。',
-    keyFeatures: ['18大地下城参数总表', '卡尔纳克逃生 10 分钟倒计时', '朗卡浮空遗迹', '双子分歧之塔物理魔法分流', '门户对照：特殊地宫机制卡片'],
+    keyFeatures: ['地下城参数总表', '卡尔纳克逃生 10 分钟倒计时', '朗卡浮空遗迹', '双子分歧之塔物理魔法分流', '门户对照：特殊地宫机制卡片'],
     relatedRoute: { label: '地下城秘境拓扑', path: '/vble/dungeons', icon: '🏰' }
   },
   {
@@ -113,7 +113,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '11_TURN_LIMIT_SPEC',
     title: '首领宝箱回合限制与惩罚 (Turn Limit Spec)',
     category: '战斗数值',
-    summary: '16 大首领基础回合上限表、神龙宝箱边界裁定、ATB/Quick/Jump 边界用例与死之宣告触发线。',
+    summary: '首领基础回合上限表、神龙宝箱边界裁定、ATB/Quick/Jump 边界用例与死之宣告触发线。',
     keyFeatures: ['16首领回合上限总表', '神龙宝箱边界裁定', 'Quick/Jump时序边界', '狂暴即死倒计时公式', '门户对照：回合递减与神龙硬核台'],
     relatedRoute: { label: '战斗法则与回合工坊', path: '/vble/battle-tactics', icon: '⏱️' }
   },
