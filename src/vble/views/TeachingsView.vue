@@ -10,10 +10,10 @@
             <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-mono font-bold text-xs border border-cyan-500/30">
               VBLE Teachings, VOL.13-15 v1 Contract &amp; Ninja Dual-Wield Studio v2.2.362
             </span>
-            <span class="text-xs text-gray-400">四大流派秘传、v1实机传授契约与真双持结算工坊</span>
+            <span class="text-xs text-gray-400">{{ teachingSchoolCount }} 大流派秘传、v1实机传授契约与真双持结算工坊</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            <span>✨</span> 秘传绝技研习院：四大流派、青魔法与太古导师试炼工坊
+            <span>✨</span> 秘传绝技研习院：{{ teachingSchoolCount }} 大流派、青魔法与太古导师试炼工坊
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-3xl leading-relaxed">
             融汇勇者圣所舍身庇护、米西迪亚太古双魔禁术、东洋忍法五遁奥义与青魔法学院魔物肉身拟态。支持实机伤害数值结算与魔物拟态捕获全图鉴推演。
@@ -1098,7 +1098,7 @@
         </div>
       </div>
 
-      <!-- 四大导师门派选择 -->
+      <!-- 导师门派选择 -->
       <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
@@ -1427,7 +1427,7 @@
             <span>✨</span> 初心导引全息教程、实战进阶与名师指津工坊
           </h2>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl">
-            系统性串联四大导师门派传授矩阵、首领致命大招前摇红光子弹时间演练、新手免死保底圣盾与青魔法魔物基因烙印传授，让每位初心者从见习学徒蜕变至太古宗师。
+            系统性串联 {{ mentorshipArchetypes.length }} 大导师门派传授矩阵、首领致命大招前摇红光子弹时间演练、新手免死保底圣盾与青魔法魔物基因烙印传授，让每位初心者从见习学徒蜕变至太古宗师。
           </p>
         </div>
         <div class="flex items-center gap-2">
@@ -1442,7 +1442,7 @@
         </div>
       </div>
 
-      <!-- 四大导师流派原型卡 -->
+      <!-- 导师流派原型卡 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div
           v-for="archetype in mentorshipArchetypes"
@@ -1649,7 +1649,7 @@
             <span>📖</span> 太古奥术导师法典、全系元素反应链与法术超载工坊
           </h2>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl">
-            收录四大流派导师奥术法典、水火风雷地圣暗全相元素反应连锁、以太法脉超载充能涌流与超越 99,999 破限爆发沙盘。
+            收录 {{ teachingSchoolCount }} 大流派导师奥术法典、水火风雷地圣暗全相元素反应连锁、以太法脉超载充能涌流与超越 99,999 破限爆发沙盘。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -1677,7 +1677,7 @@
         </div>
       </div>
 
-      <!-- 四大导师奥术原型 -->
+      <!-- 导师奥术原型 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div
           v-for="arch in arcanaMentorArchetypes"
@@ -1874,6 +1874,9 @@ const categories = computed(() => {
     { id: 'bluemagic', name: '青魔法学院拟态', count: teachingsList.filter(t => t.category === 'bluemagic').length }
   ]
 })
+
+const teachingSchoolCount = computed(() => categories.value.filter(c => c.id !== 'all').length)
+
 
 const filteredTeachings = computed(() => {
   if (activeCategory.value === 'all') return teachingsList
