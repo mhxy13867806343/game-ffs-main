@@ -1623,7 +1623,7 @@ const codexDomains: CodexDomain[] = [
     upstream: '关卡宝箱掉落与金币守恒流',
     downstream: '大世界载具航路碰撞与全局持久化存盘',
     pipelineNodes: [
-      { name: '神兵矩阵与宏观商业 (Vol.05)', role: '十二神兵解封与物价通胀', type: '经济核心', tagType: 'info' },
+      { name: '神兵矩阵与宏观商业 (Vol.05)', role: '太古神兵解封与物价通胀', type: '经济核心', tagType: 'info' },
       { name: '多维载具航行矩阵 (Vol.06)', role: '全地形巡航与卡门线突破', type: '载具动力', tagType: 'success' },
       { name: '系统架构调度总线 (Vol.08)', role: '60FPS削峰与音频DSP滤波', type: '底层总线', tagType: 'warning' },
       { name: 'engine_subsystem_orchestrator.gd', role: 'Godot 4.6 LTS 核心架构总线', type: '引擎映射', tagType: 'default' }
