@@ -1002,7 +1002,7 @@ export const homeGameModes: GameModeInfo[] = [
     category: '单机离线',
     tagType: 'success',
     statusText: '推荐首发',
-    desc: '三十章光暗双线史诗，体验始源神殿裂变与双月融合'
+    desc: '光暗双线史诗，体验始源神殿裂变与双月融合'
   },
   {
     name: '49层倒序深渊竞技场 (Abyss Trial)',
