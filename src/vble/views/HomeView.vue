@@ -769,7 +769,7 @@
           <div class="p-4 rounded-xl bg-slate-900/90 border border-amber-500/30 text-center shadow-lg">
             <div class="text-[11px] text-gray-400">全域枢纽综合能效 (Score)</div>
             <div class="text-2xl font-black text-amber-400 font-mono mt-1">{{ calculatedNexusScore.toLocaleString() }}</div>
-            <div class="text-[10px] text-amber-300/80 mt-0.5">300版本全息评级加权</div>
+            <div class="text-[10px] text-amber-300/80 mt-0.5">版本全息评级加权</div>
           </div>
 
           <div class="p-4 rounded-xl bg-slate-900/90 border border-cyan-500/30 text-center shadow-lg">
