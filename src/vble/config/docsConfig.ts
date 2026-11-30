@@ -133,7 +133,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     category: '导师秘传',
     summary: '圣骑士 25% 舍身庇护机制与神圣十字斩净化法则及实机传授契约速查附录。',
     keyFeatures: ['红血舍身绝对援护', '神圣十字斩净化契约', '圣水药水双倍增幅', '骑士誓约光环', 'WLD-C02 命名对照指针', '门户对照：圣所双技说明卡'],
-    relatedRoute: { label: '四大导师秘传馆', path: '/vble/teachings', icon: '🏛️' }
+    relatedRoute: { label: '导师秘传馆', path: '/vble/teachings', icon: '🏛️' }
   },
   {
     volume: 14,
@@ -142,7 +142,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     category: '魔法学院',
     summary: '古代大魔道士传承的陨石召唤术、彗星连续轰击、时空停止禁术与课程交易流转边界。',
     keyFeatures: ['陨石禁咒 4 连击', '时空停止 Quick 连续行动', '课程交易原子流转', '全魔力过载释放', '门户对照：首版四课导师说明卡'],
-    relatedRoute: { label: '四大导师秘传馆', path: '/vble/teachings', icon: '🪄' }
+    relatedRoute: { label: '导师秘传馆', path: '/vble/teachings', icon: '🪄' }
   },
   {
     volume: 15,
@@ -151,7 +151,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     category: '忍术流派',
     summary: '影之刃首领传承的 v1 二刀流与 5 大永久忍术契约、影分身绝对闪避与金蝉脱壳退避。',
     keyFeatures: ['5大永久忍术契约表', '影分身 2 次物理免疫', '手里剑极速投掷', 'v1二刀流双持协议', '门户对照：双持对照（非引擎 v1）'],
-    relatedRoute: { label: '四大导师秘传馆', path: '/vble/teachings', icon: '🥷' }
+    relatedRoute: { label: '导师秘传馆', path: '/vble/teachings', icon: '🥷' }
   },
   {
     volume: 16,
