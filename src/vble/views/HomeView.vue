@@ -439,7 +439,7 @@
           <div class="text-3xl mb-3">🏰</div>
           <h4 class="text-base font-bold text-gray-100 mb-1">全域空间地貌</h4>
           <p class="text-xs text-gray-400 leading-relaxed mb-3">
-            18 大地下城，涵盖苍穹浮空城、300 米深海海沟、地狱冥界与终焉虚无核心。
+            已收录 {{ mapArchiveCount }} 处秘境地图，涵盖苍穹浮空城、深海海沟、地狱冥界与终焉虚无等已归档地貌。
           </p>
           <span class="text-xs text-cyan-400 font-medium">查看地貌拓扑 &rarr;</span>
         </n-card>
@@ -1218,10 +1218,13 @@ import {
   homeGuideShortcuts
 } from '../config/homePortalConfig'
 import SocialShareBar from '@/components/SocialShareBar.vue'
+import { GAME_DATABASE } from '../data/gameDatabase'
 
 import { useMessage } from 'naive-ui'
 const message = useMessage()
 const router = useRouter()
+const mapArchiveCount = (GAME_DATABASE.maps || []).length
+
 
 const newsTabs = [
   { id: 'all', name: '全部' },
