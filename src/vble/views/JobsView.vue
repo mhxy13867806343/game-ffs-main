@@ -821,14 +821,14 @@
         </div>
       </div>
 
-      <!-- 八大职业战时特技裁决与战术辅助工坊 (基于 job_technique_resolver.gd) -->
+      <!-- 职业战时特技裁决与战术辅助工坊 (基于 job_technique_resolver.gd) -->
       <div class="p-5 bg-gradient-to-br from-slate-950 via-cyan-950/20 to-slate-950 border border-cyan-500/40 rounded-xl space-y-4 shadow-xl mt-4">
         <div class="border-b border-cyan-900/40 pb-3 flex items-center justify-between flex-wrap gap-2">
           <div class="flex items-center gap-2">
             <span class="text-xl">⚔️</span>
             <div>
               <h3 class="text-base font-bold text-cyan-300">
-                八大职业战时特技裁决与战术收益工坊 (Job Technique Resolver Studio)
+                {{ techniqueSelectOptions.length }} 大职业战时特技裁决与战术收益工坊 (Job Technique Resolver Studio)
               </h3>
               <span class="text-xs text-gray-400">
                 对齐 Godot 引擎 <code>job_technique_resolver.gd</code>：盗贼防虚报偷盗、学者大解析破甲、猎人夹具减速、舞者迷目混乱与魔剑士双重附魔
@@ -3135,7 +3135,7 @@ const resetMasteryStudio = () => {
   masteredJobIds.value = ['knight', 'ninja', 'black_mage']
 }
 
-// ================= 八大职业战时特技裁决与战术收益工坊 (job_technique_resolver.gd) =================
+// ================= 职业战时特技裁决与战术收益工坊 (job_technique_resolver.gd) =================
 const selectedTechniqueId = ref('steal')
 const techCasterCounterReady = ref(false)
 const techCasterElementBonus = ref(0)
