@@ -343,7 +343,7 @@ $$V_{\text{next}} = \max\left(1,\ \left\lfloor V_{\text{cur}} \times (1 - r_{\te
 
 ## 九、门户站点对照：削减复利与亡语抉择推演（非引擎运行时）
 
-> 官网首领页工坊（`#drain-reaper-studio`）左栏对照本卷 §8.1，右栏对照《19_SKELETON_REAPER_MYTH.md》§8 / §11.2 / §15.1。它是削减次数滑杆和亡语 / 抉择数值预览，**不是**剧情技能战斗、StatusPage 养成页或骷髅 / 死神战役运行时。不得把推演结果写成 MPB-AC / SKR-AC 已通过。本工坊也**不是** VOL.03 深渊死神判官的天平裁决（那是 `#vol03-boss-contract-studio`，对照见《03_BOSS_TACTICS.md》§11），二者不得混同。同页 16 首领工坊已有对照，此处不重复。文首「待落地」与 §8「削减已实装」的分层本批不裁定。
+> 官网首领页工坊（`#drain-reaper-studio`）左栏对照本卷 §8.1，右栏对照《19_SKELETON_REAPER_MYTH.md》§8 / §11.2 / §15.1。它是削减次数滑杆和亡语 / 抉择数值预览，**不是**剧情技能战斗、StatusPage 养成页或骷髅 / 死神战役运行时。不得把推演结果写成 MPB-AC / SKR-AC 已通过。本工坊也**不是** VOL.03 深渊死神判官的天平裁决（那是 `#vol03-boss-contract-studio`，对照见《03_BOSS_TACTICS.md》§11），二者不得混同。同页首领工坊已有对照，此处不重复。文首「待落地」与 §8「削减已实装」的分层本批不裁定。
 
 - **入口**：[`/vble/bosses#drain-reaper-studio`](https://mhxy13867806343.github.io/game-ffs-main/#/vble/bosses#drain-reaper-studio)
 - **实现位置**：`src/vble/views/BossTacticsView.vue`（`drainSequence` / `reaperExplosionDamage` / `reaperChoiceOptions`）
@@ -363,7 +363,7 @@ $$V_{\text{next}} = \max\left(1,\ \left\lfloor V_{\text{cur}} \times (1 - r_{\te
 | 其余五项剧情技能、多形态小队接力与阶段锁血 | 本卷 §8.1 声明、§8.2、MPB-AC-04/05 | 不在本工坊 |
 | 六形态弱点加价、HP&lt;20% 的 500% 超载、分身隔离、五匙洗牌 | VOL.19 文首页眉、§6 / §7 / §10、SKR-AC-01/02/05 | 页眉有提及，未做成交互 |
 | 全队殉爆团灭、`party_wiped_out`、专属掉落与 NPC 去向 | VOL.19 §8.1、SKR-AC-04、§9.2 | 只显示单人承伤与奖励数字，不是战役结算 |
-| 同页 `#vol03-boss-contract-studio` | 《03_BOSS_TACTICS.md》§11 | **不属于**本工坊，不在此重复 16 首领 / 天平 / 源氏 |
+| 同页 `#vol03-boss-contract-studio` | 《03_BOSS_TACTICS.md》§11 | **不属于**本工坊，不在此重复首领 / 天平 / 源氏 |
 
 ### 9.3 门户展示验收对照
 
