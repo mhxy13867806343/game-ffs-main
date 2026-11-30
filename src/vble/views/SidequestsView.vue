@@ -1327,7 +1327,7 @@
             <n-tag size="small" type="warning" round strong>绝版秘宝发掘</n-tag>
           </div>
           <p class="text-xs text-gray-400 mt-1">
-            推演孤岛沉船、蜃气楼古塔、龙之颈竞技场与海底神殿四大隐秘秘境，结合寻宝专家职能、勘探圣器与守卫破除策，实时演算神兵与战利品掉落！
+            推演孤岛沉船、蜃气楼古塔、龙之颈竞技场与海底神殿等 {{ treasureSites.length }} 处隐秘秘境，结合寻宝专家职能、勘探圣器与守卫破除策，实时演算神兵与战利品掉落！
           </p>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
@@ -1679,7 +1679,7 @@
                 <n-tag size="tiny" type="warning" round strong>v2.2.295 官方实机矩阵</n-tag>
               </div>
               <p class="text-xs text-gray-400 mt-1">
-                对齐 Godot 4.6 LTS 支线与委托调度标准：深度覆盖四大委托流派、四维连续悬赏参数、三大公会特权保障、五阶段委托仿真推演与防伪证书导出
+                对齐 Godot 4.6 LTS 支线与委托调度标准：深度覆盖 {{ bountyArchetypes.length }} 大委托流派、四维连续悬赏参数、三大公会特权保障、五阶段委托仿真推演与防伪证书导出
               </p>
             </div>
           </div>
@@ -1694,7 +1694,7 @@
         </div>
       </div>
 
-      <!-- 四大委托公会流派选择卡 -->
+      <!-- 委托公会流派选择卡 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div
           v-for="bounty in bountyArchetypes"
@@ -2132,7 +2132,7 @@
         </div>
       </div>
 
-      <!-- 四大跨纪元支线原型 -->
+      <!-- 跨纪元支线原型 ({{ epochQuestArchetypes.length }}) -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div
           v-for="archetype in epochQuestArchetypes"
@@ -2649,7 +2649,7 @@ const tradeTail = (color: string, currencyId: number, rewardId: string, rewardNa
 
 const legendaryLog = ref<string[]>([
   '系统就绪: legendary_acquisition_transaction.gd 与 registry.gd 契约完成加载',
-  '契约守卫: 四大石板产出精确 11 额度，极罕彩尾 1:1 兑换防重复'
+  '契约守卫: 远古石板产出按收集核算额度，极罕彩尾 1:1 兑换防重复'
 ])
 
 const resetLegendaryStudio = () => {
@@ -3276,7 +3276,7 @@ const copyTreasureHuntChain = () => {
 const gdTreasureExcavatorCode = `# ==============================================================================
 # TreasureHuntExcavator - 全域时空寻宝与隐秘藏宝库挖掘调度器
 # 文件路径: res://scripts/core/treasure_hunt_excavator.gd
-# 架构定位: 管理全域四大秘境探秘、职能收益修正、陷阱防卫判定与掉落物原子结算
+# 架构定位: 管理全域秘境探秘、职能收益修正、陷阱防卫判定与掉落物原子结算
 # ==============================================================================
 class_name TreasureHuntExcavator
 extends RefCounted
@@ -3701,7 +3701,7 @@ const epochQuestArchetypes = [
     tagClass: 'bg-purple-500/20 text-purple-300 border border-purple-500/30',
     desc: '追随王室遗孤从平民暗巷至王座归位的四重变装线索，解锁专属命座守护光环。',
     inheritanceReward: '王女婚誓金戒 / 命座真圣印',
-    epochSpan: '四大王国宫廷 ➔ 避风港要塞'
+    epochSpan: '王国宫廷 ➔ 避风港要塞'
   },
   {
     id: 'blacksmith_reforge',
