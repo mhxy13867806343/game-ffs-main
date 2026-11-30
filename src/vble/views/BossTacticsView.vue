@@ -1224,7 +1224,7 @@
           </div>
         </div>
 
-        <!-- 栏 2: 四主角针对配装互锁与战术调度 -->
+        <!-- 栏 2: 主角针对配装互锁与战术调度 -->
         <div class="p-5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-4">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
@@ -2791,7 +2791,7 @@ const exportStaggerCert = () => {
 护盾总量: ${boss.shieldHp.toLocaleString()} HP (灭团倒计时: ${staggerCastTimeSec.value} 秒)
 致命弱点: ${boss.weaknessTag} (加成 +${boss.weaknessBonus}%)
 
-【四主角攻坚连携编排】
+【主角攻坚连携编排】
 - 英雄 1 [巴兹 · 自由人]: ${hero1Action.value}
 - 英雄 2 [蕾娜 · 时白魔]: ${hero2Action.value}
 - 英雄 3 [法利斯 · 忍者]: ${hero3Action.value}
