@@ -1225,7 +1225,7 @@
           <div class="p-3 bg-slate-900/80 rounded border border-sky-900/30 space-y-1">
             <div class="text-sky-300 font-bold">⭐ 核心技术规范与容错设计:</div>
             <ul class="list-disc list-inside text-gray-400 space-y-1">
-              <li><strong>八大元素权威解析:</strong> 原生解析 <code>fire/ice/thunder/water/earth/wind/holy/dark</code> 映射为对应中文属性，空/<code>none</code> 显式标明“无属性”，不臆测未知属性。</li>
+              <li><strong>{{ statusElementKeys.length }} 大元素权威解析:</strong> 原生解析 <code>fire/ice/thunder/water/earth/wind/holy/dark</code> 映射为对应中文属性，空/<code>none</code> 显式标明“无属性”，不臆测未知属性。</li>
               <li><strong>双场景统一双行结构:</strong> 首行保留法术正式名称与 MP 消耗（或仅战斗可用状态），次行呈现 20px 高对比度属性行（<code>ElementLabel</code>），队伍菜单保持三列 84px 行高。</li>
               <li><strong>右侧费用列不动:</strong> 保持原有右侧 MP 消耗列对齐与几何尺寸，鼠标穿透（<code>MOUSE_FILTER_IGNORE</code>），不污染原有回传索引与 payload 字典。</li>
               <li><strong>法力不足同步置灰:</strong> 当角色 MP 不足或法术不可用时，属性标签与法术名称同步应用 <code>DISABLED_ENTRY_FONT_COLOR</code> 灰色状态。</li>
@@ -1274,11 +1274,11 @@
       <n-card hoverable class="border border-amber-900/60 bg-[#17130b]/90 rounded-xl md:col-span-2" title="🛡️ 角色状态参数页当前防护详情只读架构 (StatusProtectionView / status_protection_data.gd)">
         <div class="space-y-3 text-xs leading-relaxed">
           <p class="text-gray-300">
-            队伍菜单角色状态参数界面（<code>status_page.gd</code>）底栏原空位正式接入【防护详情】（<code>ProtectionButton</code> / <code>status_protection_view.gd</code>），直接复用原刷新流程完成投影的当前角色本人数据，以 <code>1160×780</code> 暗金边框全景解析八大元素与明确异常抗性。
+            队伍菜单角色状态参数界面（<code>status_page.gd</code>）底栏原空位正式接入【防护详情】（<code>ProtectionButton</code> / <code>status_protection_view.gd</code>），直接复用原刷新流程完成投影的当前角色本人数据，以 <code>1160×780</code> 暗金边框全景解析 {{ statusElementKeys.length }} 大元素与明确异常抗性。
           </p>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div class="p-3 bg-slate-900/80 rounded border border-amber-900/30 space-y-1">
-              <div class="text-amber-300 font-bold">⭐ 八大元素四象防护归类:</div>
+              <div class="text-amber-300 font-bold">⭐ {{ statusElementKeys.length }} 大元素四象防护归类:</div>
               <ul class="list-disc list-inside text-gray-400 space-y-1">
                 <li><strong>标准元素序列:</strong> 严格按 <code>火、冰、雷、水、土、风、光、暗</code> 8 列顺序输出。</li>
                 <li><strong>抗性倍率映射:</strong> <code>&gt; 1</code> 判定为弱点、<code>== 0</code> 判定为免疫、<code>&lt; 0</code> 判定为吸收、<code>&lt; 1</code> 判定为抗性、默认展现普通。</li>
@@ -2719,6 +2719,10 @@
 <script setup lang="ts">
 import { useMessage } from 'naive-ui'
 import { getGodotNoticesByListPath } from '../config/godotNoticesConfig'
+
+const statusElementKeys = ['fire', 'ice', 'thunder', 'water', 'earth', 'wind', 'holy', 'dark'] as const
+
+
 
 const systemsGodotNotices = getGodotNoticesByListPath('/vble/systems')
 
