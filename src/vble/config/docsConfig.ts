@@ -59,7 +59,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '05_EQUIPMENT_ECONOMY',
     title: '神兵矩阵与宏观经济 (Equipment & Macro Economy)',
     category: '装备数值',
-    summary: '十二封印神兵解封、七色尾巴神器兑换、五阶城邦物价价格带、BaseGold 阶梯与掷钱公式。',
+    summary: '封印神兵解封、极罕尾巴神器兑换、五阶城邦物价价格带、BaseGold 阶梯与掷钱公式。',
     keyFeatures: ['十二封印神兵解封', '五阶商店价格带矩阵', '回购折算与BaseGold', '钱投Gil Toss伤害公式', '门户对照：禁忌调合双源', '门户对照：神兵圣器与ECO消歧台', '门户对照：掷金击与回购测算台'],
     relatedRoute: { label: '宏观经济与贸易', path: '/vble/economy', icon: '🪙' }
   },
@@ -158,7 +158,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '16_TAIL_EXCHANGE',
     title: '七色尾巴兑换与神兵认证 (Tail Exchange Contract)',
     category: '神装锻造',
-    summary: '隐士洞窟 29 件传奇藏品速查表、v1 进度 Schema、七色尾巴兑换与原子校验规则。',
+    summary: '隐士洞窟传奇藏品速查表、v1 进度 Schema、极罕尾巴兑换与原子校验规则。',
     keyFeatures: ['29件传奇神兵速查表', 'v1兑换进度Schema', '苍蓝龙枪龙属贯穿', '原子级防刷校验规则', '门户对照：29件进度与石板额度台'],
     relatedRoute: { label: '神兵配装模拟器', path: '/vble/armory', icon: '⚔️' }
   },
