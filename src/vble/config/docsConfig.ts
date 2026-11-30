@@ -43,7 +43,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     category: '首领战斗',
     summary: '全 16 大阶段式主线与隐藏首领行动序列、血量分段、属性弱点、转阶段与反击栈法则。',
     keyFeatures: ['16首领参数对账表', '吉尔伽美什六战死斗', '欧米茄波动炮抗性配装', '神龙海啸潮汐吸收', '门户对照：16首领与天平偷盗台'],
-    relatedRoute: { label: '首领战术攻坚库', path: '/vble/bosses', icon: '👹' }
+    relatedRoute: { label: '首领战术攻坚库', path: '/vble/boss-tactics', icon: '👹' }
   },
   {
     volume: 4,
@@ -178,7 +178,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     category: '首领战斗',
     summary: '定义多血条转阶段机制、BattleAttributeDrain 属性汲取契约、转场大招演出与剧情觉醒必杀。',
     keyFeatures: ['三阶段血条锁血机制', 'BattleAttributeDrain契约', '剧情角色合体共鸣', '全屏极限技 QTE 判定', '门户对照：削减复利与亡语抉择台'],
-    relatedRoute: { label: '首领战术攻坚库', path: '/vble/bosses', icon: '🔥' }
+    relatedRoute: { label: '首领战术攻坚库', path: '/vble/boss-tactics', icon: '🔥' }
   },
   {
     volume: 19,
@@ -187,7 +187,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     category: '深渊剧情',
     summary: '冥域深渊九层炼狱守护者、8 大子系统数学公式总表、不死系骨王唤魂与死神判官灵魂交易。',
     keyFeatures: ['8大子系统数学公式表', '死神天平灵魂判定', '即死抗性与圣属性极效', '冥界灵魂契约交换', '门户对照指针：见VOL.18 §9联合对照'],
-    relatedRoute: { label: '首领战术攻坚库', path: '/vble/bosses', icon: '💀' }
+    relatedRoute: { label: '首领战术攻坚库', path: '/vble/boss-tactics', icon: '💀' }
   },
   {
     volume: 20,

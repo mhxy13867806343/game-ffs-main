@@ -153,10 +153,18 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '首领战术详单 - 最终幻想：时空之轮' }
       },
       {
+        path: 'bosses',
+        redirect: '/vble/boss-tactics'
+      },
+      {
         path: 'bosses/:id',
         name: 'VbleBossDetail',
         component: () => import('@/vble/views/BossDetailView.vue'),
         meta: { title: '首领档案 - 最终幻想：时空之轮' }
+      },
+      {
+        path: 'armory-simulator',
+        redirect: '/vble/armory'
       },
       {
         path: 'celestial',
