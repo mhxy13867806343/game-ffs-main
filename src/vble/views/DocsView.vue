@@ -1257,7 +1257,7 @@ const architectureLayers = computed(() => [
     title: '关卡与地貌层',
     icon: '🏰',
     tagType: 'success' as const,
-    desc: '18大地下城拓扑、天空之城、雨林生态、星礁遗迹与多维载具航路',
+    desc: '地下城拓扑、天空之城、雨林生态、星礁遗迹与多维载具航路',
     docs: whitepapersList.filter(d => ['02_DUNGEON_TOPOLOGY', '06_TRAVEL_VEHICLES', '09_VOID_CASTLE', '21_SKY_CITY_TOWNS', '22_AMAZON_ECOLOGY', '23_RUIN_METEOR_REEF'].includes(d.code))
   },
   {
@@ -1273,7 +1273,7 @@ const architectureLayers = computed(() => [
     title: '职业与导师层',
     icon: '🛡️',
     tagType: 'warning' as const,
-    desc: '26大职业矩阵、勇者圣所庇护、米西迪亚禁术传承与东洋影之刃忍法',
+    desc: '职业矩阵、勇者圣所庇护、米西迪亚禁术传承与东洋影之刃忍法',
     docs: whitepapersList.filter(d => ['04_JOB_SYSTEM', '13_HERO_SANCTUARY', '14_MYSIDIA_ACADEMY', '15_NINJA_TEACHING'].includes(d.code))
   },
   {
@@ -1371,12 +1371,12 @@ const topologyResult = computed(() => {
   if (curCode === '04_JOB_SYSTEM') {
     return {
       score: 98,
-      summary: '26大职业矩阵与全能力继承完备',
+      summary: '职业矩阵与全能力继承完备',
       gdscript: 'job_system.gd',
       bindingDesc: '与自由人/模仿师全能力继承协议、AP 递增模型及二刀流乱打双持逻辑完成双向真实绑定。',
       nodes: [
         { name: 'Vol.01 世界圣经 (水晶法则)', type: '上游前置', icon: '💎', role: '四水晶碎片职业解锁母法则', tagType: 'info' as const },
-        { name: 'Vol.04 职业体系规范', type: '当前核心', icon: '🛡️', role: '26大职业AP与副技能槽位', tagType: 'success' as const },
+        { name: 'Vol.04 职业体系规范', type: '当前核心', icon: '🛡️', role: '职业AP与副技能槽位', tagType: 'success' as const },
         { name: 'Vol.10 战斗数值结算模型', type: '下游依赖', icon: '⚔️', role: '职业系数注入伤害与命中公式', tagType: 'warning' as const },
         { name: 'job_system.gd (实机引擎)', type: '代码映射', icon: '📜', role: 'Godot 技能字典与熟练度结算', tagType: 'default' as const }
       ]
@@ -1384,7 +1384,7 @@ const topologyResult = computed(() => {
   } else if (curCode === '03_BOSS_TACTICS') {
     return {
       score: 96,
-      summary: '14大史诗首领阶段机制与狂暴轴完备',
+      summary: '史诗首领阶段机制与狂暴轴完备',
       gdscript: 'boss_tactics_battle.gd',
       bindingDesc: '欧米茄波动炮反击、神龙大海啸潮汐吸收与奥丁60秒真·斩铁剑计时器全量对齐。',
       nodes: [
@@ -1410,12 +1410,12 @@ const topologyResult = computed(() => {
   } else if (curCode === '02_DUNGEON_TOPOLOGY') {
     return {
       score: 97,
-      summary: '18大核心地下城机关锁链与空间拓扑完备',
+      summary: '核心地下城机关锁链与空间拓扑完备',
       gdscript: 'dungeon_manager.gd',
       bindingDesc: '涵盖风之神殿、卡尔纳克10分钟倒计时逃生、朗卡浮空遗迹与双子分歧之塔物理魔法分流。',
       nodes: [
         { name: 'Vol.01 世界圣经', type: '上游前置', icon: '📜', role: '世界地理与水晶遗迹分布', tagType: 'info' as const },
-        { name: 'Vol.02 地下城关卡拓扑', type: '当前核心', icon: '🏰', role: '18大迷宫陷阱密道与防线', tagType: 'success' as const },
+        { name: 'Vol.02 地下城关卡拓扑', type: '当前核心', icon: '🏰', role: '迷宫陷阱密道与防线', tagType: 'success' as const },
         { name: 'Vol.03 首领攻坚全书', type: '下游守卫', icon: '👹', role: '深渊守门魔物阶段遭遇', tagType: 'error' as const },
         { name: 'dungeon_manager.gd', type: '代码映射', icon: '📜', role: 'Godot 地图加载与机关状态机', tagType: 'default' as const }
       ]
@@ -1599,7 +1599,7 @@ const codexDomains: CodexDomain[] = [
     icon: '🛡️',
     tag: '成长数值',
     volumeBadge: 'Vol.04, Vol.13, Vol.14, Vol.15',
-    description: '规制 26 大职业矩阵、四阶转生以太树、自由人全能力满级无缝继承、二刀流乱打八连斩与东方忍法投掷体系。',
+    description: '规制职业矩阵、四阶转生以太树、自由人全能力满级无缝继承、二刀流乱打八连斩与东方忍法投掷体系。',
     coreModules: '自由人全特性继承 · AP 递增梯度 · 创世贤者连续魔 · 修罗影分身',
     gdscript: 'job_system.gd & job_transcendence_resolver.gd',
     upstream: '四水晶碎片职业解锁机制',
