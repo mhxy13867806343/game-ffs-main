@@ -10,7 +10,7 @@
             <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-mono font-bold text-xs border border-amber-500/30">
               VBLE Mythic Weapons, VOL.05 Superboss/Protagonist Relics &amp; Set Synergy Studio v2.2.373
             </span>
-            <span class="text-xs text-gray-400">至高超越神兵、太古十二圣器、符文熔铸与多维词缀萃取</span>
+            <span class="text-xs text-gray-400">至高超越神兵、太古圣器、符文熔铸与多维词缀萃取</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
             <span>🗡️</span> 神兵矩阵：诸神之黄昏、太古 {{ twelveRelicsList.length }} 神兵共鸣与破限精炼工坊
@@ -1482,7 +1482,7 @@
       </div>
     </div>
 
-    <!-- 6. 十二太古封印神兵谱系、套装共鸣与精炼突破工坊 (v2.2.319 重磅实装) -->
+    <!-- 6. 太古封印神兵谱系、套装共鸣与精炼突破工坊 (v2.2.319 重磅实装) -->
     <div v-if="activeTab === 'sealed_relic_breakthrough'" id="sealed-relic-breakthrough-studio" class="space-y-6">
       <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-slate-900/95 via-amber-950/20 to-slate-900/95 border border-amber-500/40 shadow-[0_0_40px_rgba(245,158,11,0.15)] space-y-6">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-500/30 pb-4">
@@ -1496,7 +1496,7 @@
               </span>
             </div>
             <h2 class="text-xl sm:text-2xl font-black text-white mt-1 flex items-center gap-2">
-              <span>⚡</span> 十二太古封印神兵谱系、套装共鸣与精炼突破工坊
+              <span>⚡</span> 太古封印神兵谱系、套装共鸣与精炼突破工坊
             </h2>
             <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl">
               深度解析库扎封印城太古 {{ twelveRelicsList.length }} 神兵真名觉醒、四件套跨界共鸣光环、二刀流零衰减副手破限与 Godot 4.6 LTS 实机驱动。
@@ -3078,7 +3078,7 @@ const copyEssenceScript = () => {
 
 
 // ==========================================
-// 十二太古封印神兵谱系、套装共鸣与精炼突破工坊 (v2.2.319)
+// 太古封印神兵谱系、套装共鸣与精炼突破工坊 (v2.2.319)
 // ==========================================
 const selectedRelicArchetype = ref('wyrmbane')
 const relicArchetypes = [
@@ -3193,7 +3193,7 @@ const runRelicSimulation = () => {
   relicLog.value = []
 
   const steps = [
-    { p: 20, step: '解构库扎十二太古封印古文字符串与空间锁...', log: '太古封印深度校验达成：85% 解封，真言脉络连通。' },
+    { p: 20, step: '解构库扎太古封印古文字符串与空间锁...', log: '太古封印深度校验达成：85% 解封，真言脉络连通。' },
     { p: 45, step: '注入以太真火炼化，提升至 +15 极意精炼阶数...', log: '精炼升阶通过，太古武器基础白值攻击力与破甲系数跃迁。' },
     { p: 70, step: '校准四件套跨界共鸣频段 (750 MHz)...', log: '共鸣矩阵闭合，全队全元素抗性 +50% 光环成功广播。' },
     { p: 90, step: '平衡二刀流零衰减副手输出判定...', log: '二刀流双持校验完成，副手伤害衰减归零，独立双判定生效。' },
