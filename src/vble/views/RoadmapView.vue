@@ -47,7 +47,7 @@
           <router-link to="/vble/docs">
             <n-button type="warning" size="medium" round secondary class="shadow-md">
               <template #icon><span>📜</span></template>
-              二十七卷架构白皮书
+              {{ whitepapersList.length }} 卷架构白皮书
             </n-button>
           </router-link>
           <router-link to="/vble">
@@ -1100,6 +1100,7 @@
 <script setup lang="ts">
 import { ref, computed, reactive } from 'vue'
 import { useMessage } from 'naive-ui'
+import { whitepapersList } from '../config/docsConfig'
 
 const message = useMessage()
 
@@ -1168,7 +1169,7 @@ const epochList: Epoch[] = [
   {
     id: 'epoch-2',
     code: 'EPOCH 02',
-    title: '二十七卷机制与架构革新',
+    title: `${whitepapersList.length} 卷机制与架构革新`,
     subtitle: '实装设计总纲、研发规程、全域魔物大典与五层架构依赖拓扑',
     icon: '🔮',
     versionRange: 'v2.1.0 ~ v2.2.352',
@@ -1178,12 +1179,12 @@ const epochList: Epoch[] = [
     progressColor: '#10b981',
     statusType: 'success',
     statusLabel: '100% 完备交付',
-    detailedDesc: '重塑深度战斗与探索机制，引入 28 大进阶职业、50+太古神兵、十二柱召唤兽合体技、十维载具海陆空潜行与二十七卷全域架构白皮书。',
+    detailedDesc: '重塑深度战斗与探索机制，引入已收录进阶职业、太古神兵、召唤兽合体技、载具海陆空潜行与已收录卷册全域架构白皮书。',
     deliverables: [
-      '十二柱召唤兽圣痕契约与极意融合技 (Fusion Artes)',
+      '已收录召唤兽圣痕契约与极意融合技 (Fusion Artes)',
       '10 维全域载具驾驶矩阵（陆行鸟、飞空艇、黑魔导潜水艇）',
       '深渊首领高难机制相克矩阵（神龙海啸、欧米茄反伤）',
-      '二十七卷核心架构白皮书规范文库与五层依赖拓扑沙盘'
+      `${whitepapersList.length} 卷核心架构白皮书规范文库与五层依赖拓扑沙盘`
     ],
     techPrereqs: [
       'Godot 4.x NavigationAgent2D 载具智能寻路与离线网格',
@@ -1387,7 +1388,7 @@ const features = ref<FeaturePlan[]>([
   },
   {
     id: 'feat-whitepaper-registry',
-    title: '二十七卷核心架构白皮书规范文库与拓扑沙盘',
+    title: `${whitepapersList.length} 卷核心架构白皮书规范文库与拓扑沙盘`,
     icon: '📜',
     status: 'completed',
     statusLabel: '已实装交付',
@@ -2306,7 +2307,7 @@ const epochMilestoneArchetypes: EpochMilestoneArchetype[] = [
     subtitle: '原野世界观、经典ATB与神圣晶石启航',
     icon: '💎',
     tag: '基础架构',
-    desc: '奠定四人回合制战斗、二十八职业水晶转职树与全域十八大地下城空间拓扑基底。',
+    desc: '奠定四人回合制战斗、已收录职业水晶转职树与全域已收录地下城空间拓扑基底。',
     completionPct: 100
   },
   {
