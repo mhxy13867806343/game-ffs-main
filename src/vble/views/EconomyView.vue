@@ -237,7 +237,7 @@
             </div>
             <n-slider v-model:value="shopSamplePrice" :min="15" :max="60000" :step="15" />
             <div class="text-[11px] text-gray-400">
-              • <strong>ECO-AC-02 禁售保护</strong>：关键道具、十二封印神兵 (2100..2110)、五大主角专属神兵 (2120..2124) 严禁出现在出售列表中；★4 以上稀有道具出售需二次弹窗确认。
+              • <strong>ECO-AC-02 禁售保护</strong>：关键道具、封印神兵 (2100..2110)、主角专属神兵 (2120..2124) 严禁出现在出售列表中；★4 以上稀有道具出售需二次弹窗确认。
             </div>
           </div>
         </div>
@@ -752,11 +752,11 @@
       </div>
     </div>
 
-    <!-- 全境五大商业城邦物价指数与黑市行情 -->
+    <!-- 全境商业城邦物价指数与黑市行情 -->
     <div class="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
       <div class="flex items-center gap-2">
         <span class="text-xl">💰</span>
-        <h3 class="text-lg font-bold text-white">全境五大商业城邦物价指数与黑市行情 (Market Price Index)</h3>
+        <h3 class="text-lg font-bold text-white">全境 {{ marketIndexList.length }} 大商业城邦物价指数与黑市行情 (Market Price Index)</h3>
       </div>
       <p class="text-xs text-gray-400">
         记录不同区域商会物价倍率与珍稀物资流通。泰空王都税率标准，蜃楼小镇黑市提供特供禁忌配方。
@@ -1664,7 +1664,7 @@
             <span>⚗️</span> 跨界时空黑市汇率平抑、吉尔金币熔断与太古拍卖行工坊
           </h2>
           <p class="text-xs text-gray-300 mt-1 max-w-2xl leading-relaxed">
-            基于 Godot 4.6 LTS 实时仿真：驱动五大商业城邦宏观金价对冲、恶性通胀 20% 自动熔断断路器、太古圣遗物暗标竞拍与 999999999 亿级金币解限。
+            基于 Godot 4.6 LTS 实时仿真：驱动 {{ marketIndexList.length }} 大商业城邦宏观金价对冲、恶性通胀 20% 自动熔断断路器、太古圣遗物暗标竞拍与 999999999 亿级金币解限。
           </p>
         </div>
 
@@ -2339,7 +2339,7 @@ const mixResult = computed(() => {
   }
 })
 
-// 五大商业城邦行情
+// 商业城邦行情
 const marketIndexList: Array<{ city: string; index: string; status: string; tagType: 'default' | 'info' | 'warning' | 'error' | 'success'; specialty: string; desc: string }> = [
   { city: '泰空王都', index: '1.0x (基准)', status: '平稳', tagType: 'success', specialty: '皇家宽剑、骑士盾', desc: '王国政治中心，物资储备充足，价格公平透明。' },
   { city: '图尔港口', index: '0.9x (特惠)', status: '繁荣', tagType: 'info', specialty: '海鲜肉干、生锈短剑', desc: '运河贸易枢纽，海员与渔民往来频繁，基础补给实惠。' },
@@ -2987,7 +2987,7 @@ interface AuctionLot {
 
 const auctionLots: AuctionLot[] = [
   { id: 'lot_onion_helm', name: '洋葱头盔 (Onion Helm)', icon: '🧅', rarity: 'EX 绝版神器', startPrice: 50000, description: '洋葱剑士传说防具，全六维属性各提升 +5 点，常驻免疫石化与即死。' },
-  { id: 'lot_excalibur_scroll', name: '王者之剑 Excalibur 圣典', icon: '📜', rarity: 'SSR 神器图纸', startPrice: 80000, description: '太古十二神兵之一锻造图录，攻击力 110，附带神圣圣光属性。' },
+  { id: 'lot_excalibur_scroll', name: '王者之剑 Excalibur 圣典', icon: '📜', rarity: 'SSR 神器图纸', startPrice: 80000, description: '太古神兵锻造图录，攻击力 110，附带神圣圣光属性。' },
   { id: 'lot_airship_blueprint', name: '星际飞空艇反引力龙骨图', icon: '🛸', rarity: 'UR 宇宙改型', startPrice: 120000, description: '希德太古亲笔手稿，改造后飞空艇可冲破卡门线飞向红月。' },
   { id: 'lot_adamantite', name: '精金黑铁原矿 (Adamantite)', icon: '💎', rarity: 'SSR 传奇矿石', startPrice: 40000, description: '打造至高防具与斩铁剑开刃必须的太古陨石核心精矿。' }
 ]
@@ -3852,7 +3852,7 @@ const primalEconomyArchetypes: PrimalEconomyArchetype[] = [
   {
     id: 'cross_realm_gil_arbitrage',
     name: '跨界时空吉尔对冲流',
-    market: '五大城邦 / 零关税对冲',
+    market: '商业城邦 / 零关税对冲',
     tag: '零风险汇兑',
     icon: '🪙',
     tagType: 'info',
@@ -3965,7 +3965,7 @@ const runPrimalAuctionSimulation = () => {
   if (isSimulatingPrimalAuction.value) return
   isSimulatingPrimalAuction.value = true
   primalSimStep.value = 1
-  primalSimCurrentLog.value = '阶段 1/5: 扫描五大商业城邦物价指数，捕获跨界以太汇率基差...'
+  primalSimCurrentLog.value = `阶段 1/5: 扫描 ${marketIndexList.length} 大商业城邦物价指数，捕获跨界以太汇率基差...`
 
   setTimeout(() => {
     primalSimStep.value = 2
