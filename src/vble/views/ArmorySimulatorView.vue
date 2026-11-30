@@ -225,14 +225,14 @@
       </div>
     </div>
 
-    <!-- ================= 核心工作台：左侧当前角色五大配装槽位 VS 右侧实时属性演算看板 ================= -->
+    <!-- ================= 核心工作台：左侧当前角色配装槽位 VS 右侧实时属性演算看板 ================= -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <!-- 左侧：五大配装槽位 -->
+      <!-- 左侧：配装槽位 -->
       <div class="lg:col-span-6 space-y-4">
         <div class="flex items-center justify-between">
           <h3 class="text-base font-bold text-cyan-300 flex items-center gap-2">
             <span>🛡️</span>
-            <span>【{{ activeHero.name }}】当前搭载的五大装备槽位</span>
+            <span>【{{ activeHero.name }}】当前搭载的 {{ EQUIP_SLOT_TYPES.length }} 大装备槽位</span>
           </h3>
           <span class="text-[11px] text-gray-400">点击槽位挑选，或在下方图鉴中选人配装</span>
         </div>
@@ -769,7 +769,7 @@
               <n-tag size="tiny" type="warning" round>sealed_weapon_rules.gd</n-tag>
             </h3>
             <span class="text-xs text-gray-400">
-              对齐 Godot 引擎 11 件法定封印武器白名单 (2100~2110)、副手严格互斥排他性与 0 MP 魔法/即死战时概率追击机制
+              对齐 Godot 引擎法定封印武器白名单 (2100~2110)、副手严格互斥排他性与 0 MP 魔法/即死战时概率追击机制
             </span>
           </div>
         </div>
@@ -785,7 +785,7 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div class="p-3 bg-slate-950/80 rounded-xl border border-amber-900/30 space-y-1.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-amber-400">📜 十一件法定神兵白名单</span>
+            <span class="text-xs font-bold text-amber-400">📜 法定神兵白名单</span>
             <n-tag size="tiny" type="warning">2100~2110</n-tag>
           </div>
           <div class="text-[11px] text-gray-300">
@@ -956,7 +956,7 @@
               <n-tag size="tiny" type="info" round>tail_weapon_rules.gd</n-tag>
             </h3>
             <span class="text-xs text-gray-400">
-              对齐 Godot 引擎 7 件法定彩尾神兵白名单 (2113~2119)、副手绝对排他性、自动连弩禁盾及战时动态换装重算管线
+              对齐 Godot 引擎 {{ tailWeaponSelectOptions.length }} 件法定彩尾神兵白名单 (2113~2119)、副手绝对排他性、自动连弩禁盾及战时动态换装重算管线
             </span>
           </div>
         </div>
@@ -1153,7 +1153,7 @@
               <n-tag size="tiny" type="error" round>personal_equipment_rules.gd</n-tag>
             </h3>
             <span class="text-xs text-gray-400">
-              对齐 Godot 引擎 5 件主角本命神兵 (2120~2124)、强身份字符核验、跨角色严禁装备、埃癸斯专属盾位与双手武器排他准则
+              对齐 Godot 引擎 {{ personalItemSelectOptions.length }} 件主角本命神兵 (2120~2124)、强身份字符核验、跨角色严禁装备、埃癸斯专属盾位与双手武器排他准则
             </span>
           </div>
         </div>
@@ -1343,7 +1343,7 @@
             <span>🔮</span> 太古全域神兵附魔符文锻造、词缀洗练与太古共鸣升阶工坊
           </h2>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl leading-relaxed">
-            面向 Godot 4.6 LTS 神兵附魔深度系统：融汇四大太古附魔流派、以太高压淬火纯度微调、词缀相干性多角色谐波共鸣与防爆防碎裂安全契约。
+            面向 Godot 4.6 LTS 神兵附魔深度系统：融汇 {{ runeSchoolsList.length }} 大太古附魔流派、以太高压淬火纯度微调、词缀相干性多角色谐波共鸣与防爆防碎裂安全契约。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -1356,12 +1356,12 @@
         </div>
       </div>
 
-      <!-- 四大符文附魔流派选择 -->
+      <!-- 符文附魔流派选择 -->
       <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="text-lg">✨</span>
-            <h3 class="text-sm font-bold text-white uppercase tracking-wider">四大太古神兵附魔流派 (Enchantment Schools)</h3>
+            <h3 class="text-sm font-bold text-white uppercase tracking-wider">{{ runeSchoolsList.length }} 大太古神兵附魔流派 (Enchantment Schools)</h3>
           </div>
           <span class="text-xs text-gray-400">选择附魔符印以激活专属战时元素共鸣与追击特效</span>
         </div>
@@ -1712,7 +1712,7 @@
         </div>
       </div>
 
-      <!-- 四大流派战队协同原型 -->
+      <!-- 流派战队协同原型 ({{ partyArchetypes.length }}) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10">
         <div
           v-for="archetype in partyArchetypes"
@@ -2426,7 +2426,7 @@
         </div>
       </div>
 
-      <!-- 四大配装极值原型 -->
+      <!-- 配装极值原型 ({{ affixEquilibriumArchetypes.length }}) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div
           v-for="arch in affixEquilibriumArchetypes"
@@ -2947,6 +2947,8 @@ const hasEquippedItems = (hero: HeroModel) => {
 const showOnlyCompatible = ref(false)
 const activeCatalogSlot = ref<string>('all')
 
+const EQUIP_SLOT_TYPES: EquipSlotType[] = ['weapon', 'offhand', 'head', 'body', 'accessory']
+
 const slotCategoryFilters = [
   { label: '全部装备', value: 'all' },
   { label: '主手神兵', value: 'weapon' },
@@ -3097,7 +3099,7 @@ const handlePopselectEquip = (heroId: string, item: ArmoryItem) => {
 // 切换角色职业时校验现有配装是否合法
 const handleActiveHeroJobChange = () => {
   const hero = activeHero.value
-  const slots: EquipSlotType[] = ['weapon', 'offhand', 'head', 'body', 'accessory']
+  const slots: EquipSlotType[] = [...EQUIP_SLOT_TYPES]
   slots.forEach(slot => {
     const item = hero.loadout[slot]
     if (item && !canJobEquipItem(hero.jobId, item)) {
@@ -3553,7 +3555,7 @@ interface SealedAttackResult {
 const lastSealedAttackResult = ref<SealedAttackResult | null>(null)
 const sealedTraceLogs = ref<string[]>([
   '系统就绪: sealed_weapon_rules.gd 与 sealed_weapon_battle.gd 契约完成加载',
-  '契约守卫: 11件法定神兵白名单 (2100~2110) 独占数字身份，严禁双持，一次性单凭证消费'
+  '契约守卫: 法定神兵白名单 (2100~2110) 独占数字身份，严禁双持，一次性单凭证消费'
 ])
 
 const executeSealedAttack = () => {
@@ -3731,7 +3733,7 @@ const isTailWeaponEligible = computed(() => {
   const id = selectedTailWeaponId.value
   const validIds = ['2113', '2114', '2115', '2116', '2117', '2118', '2119']
   if (!validIds.includes(id)) return false
-  // 规则 1: 彩尾七件均不在二刀流白名单，严禁配副手武器
+  // 规则 1: 彩尾神兵均不在二刀流白名单，严禁配副手武器
   if (tailHasOffhandWeapon.value) return false
   // 规则 2: 自动连弩 (2119) 双手持用，与盾牌互斥
   if (id === '2119' && tailHasShield.value) return false
@@ -3777,7 +3779,7 @@ interface TailActionResult {
 const lastTailActionResult = ref<TailActionResult | null>(null)
 const tailTraceLogs = ref<string[]>([
   '系统就绪: tail_weapon_rules.gd 与 tail_weapon_projection.gd 契约完成加载',
-  '契约守卫: 7件法定彩尾白名单 (2113~2119) 独占数字身份，动态重算装备份额不丢本场状态'
+  `契约守卫: ${tailWeaponSelectOptions.length}件法定彩尾白名单 (2113~2119) 独占数字身份，动态重算装备份额不丢本场状态`
 ])
 
 const executeTailBattleAction = () => {
@@ -4002,7 +4004,7 @@ interface PersonalResonanceResult {
 const lastPersonalResonanceResult = ref<PersonalResonanceResult | null>(null)
 const personalTraceLogs = ref<string[]>([
   '系统就绪: personal_equipment_rules.gd 与 projection.gd 契约完成加载',
-  '契约守卫: 5件主角本命神兵白名单 (2120~2124) 独占专属权，严拒跨角色冒领'
+  `契约守卫: ${personalItemSelectOptions.length}件主角本命神兵白名单 (2120~2124) 独占专属权，严拒跨角色冒领`
 ])
 
 const executePersonalResonance = () => {
@@ -4293,7 +4295,7 @@ const gdResonanceHarmonicsControllerCode = `# ==================================
 # ResonanceHarmonicsController - 全队多主角配装谐波共鸣控制器
 # 文件路径: res://scripts/armory/resonance_harmonics_controller.gd
 # 架构规范: Godot 4.6 LTS / VBLE Armory Matrix v2.2.290
-# 核心职责: 联动 8 大角色配装槽位、跨角色谐波增益计算与本命契约核验
+# 核心职责: 联动角色配装槽位、跨角色谐波增益计算与本命契约核验
 # ==============================================================================
 class_name ResonanceHarmonicsController
 extends RefCounted
