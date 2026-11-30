@@ -2251,7 +2251,7 @@ import { ref, computed, watch, onUnmounted, type Directive } from 'vue'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
 import { getGodotNoticesByListPath } from '../config/godotNoticesConfig'
-import { hasBossTactic } from '../config/bossTactics'
+import { hasBossTactic, bossTacticsList } from '../config/bossTactics'
 
 const monstersGodotNotices = getGodotNoticesByListPath('/vble/monsters')
 
@@ -4228,8 +4228,8 @@ const bestiary14Chapters = [
     title: '最终幻想：经典Boss、怪物与召唤兽',
     range: 'B0475 ~ B0521',
     count: 47,
-    highlights: '联动《VOL.03 首领战术》16 大实装首领（加兰德、卡奥斯、艾克斯德斯、欧米茄、神龙等）及经典幻兽',
-    crossVolumeTag: '联动 VOL.03 16首领参数表',
+    highlights: `联动《VOL.03 首领战术》已收录 ${bossTacticsList.length} 条首领战术档案及经典幻兽`,
+    crossVolumeTag: `联动 VOL.03 ${bossTacticsList.length}首领参数表`,
     docLabel: 'VOL.03 首领战术',
     docPath: '/vble/docs/03_BOSS_TACTICS'
   },
