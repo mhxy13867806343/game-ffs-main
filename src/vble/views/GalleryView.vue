@@ -576,7 +576,7 @@
         </div>
       </div>
 
-      <!-- 四大电影级 LUT 官方预设快捷套用 -->
+      <!-- 电影级 LUT 官方预设快捷套用 -->
       <div class="flex items-center gap-2 flex-wrap">
         <span class="text-xs font-bold text-gray-400">✨ 官方电影级调色预设:</span>
         <button
@@ -781,7 +781,7 @@
         </div>
       </div>
 
-      <!-- 四大渲染预设 Stances -->
+      <!-- 渲染预设 Stances -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div
           v-for="stance in volumetricStances"
@@ -1070,7 +1070,7 @@
             <span>🌈</span> 全域超光速着色器管线、全息折射光栅与虚空全光谱渲染工坊
           </h2>
           <p class="text-xs text-gray-300 mt-1 max-w-2xl leading-relaxed">
-            对齐 Godot 4.6 LTS Compute Shader 光栅渲染与视觉管线规范：深度覆盖四大光谱着色器流派、四维连续光栅渲染参数、三大光栅防护断路器、五阶段光谱渲染推演与防伪证书导出。
+            对齐 Godot 4.6 LTS Compute Shader 光栅渲染与视觉管线规范：深度覆盖 {{ spectrumArchetypes.length }} 大光谱着色器流派、四维连续光栅渲染参数、三大光栅防护断路器、五阶段光谱渲染推演与防伪证书导出。
           </p>
         </div>
 
@@ -1084,7 +1084,7 @@
         </div>
       </div>
 
-      <!-- 四大光谱着色器流派选择卡 -->
+      <!-- 光谱着色器流派选择卡 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div
           v-for="spec in spectrumArchetypes"
@@ -1412,7 +1412,7 @@
             <span>🖼️</span> 全景像素画廊、高维壁纸渲染与动态着色器工坊
           </h2>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl">
-            提供太古次元裂隙、浮空圣城、库扎封印禁地与神龙之巢四大全景视界，支持 4K 超分采样、动态视差陀螺仪与 Godot 4.6 LTS 实机着色器引擎。
+            提供太古次元裂隙、浮空圣城、库扎封印禁地与神龙之巢 {{ panoramicArchetypes.length }} 大全景视界，支持 4K 超分采样、动态视差陀螺仪与 Godot 4.6 LTS 实机着色器引擎。
           </p>
         </div>
         <div class="flex items-center gap-2">
@@ -1431,7 +1431,7 @@
         </div>
       </div>
 
-      <!-- 四大全景壁纸视觉原型 -->
+      <!-- 全景壁纸视觉原型 -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div
           v-for="archetype in panoramicArchetypes"
@@ -1684,7 +1684,7 @@
         </div>
       </div>
 
-      <!-- 四大视觉归档方案卡片 -->
+      <!-- 视觉归档方案卡片 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div
           v-for="archetype in visualArchiveArchetypes"
