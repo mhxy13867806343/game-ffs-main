@@ -15,7 +15,7 @@
             <span>🗺️</span> 支线全域考据：时空寻宝与隐藏秘境沙盘工坊
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
-            涵盖西方王城王冠之托、星界缎带传承、大陆十六环陆行鸟巡礼，乃至四方神殿远古石板与七色彩尾神兵。全新实装全域时空寻宝与隐秘藏宝库推演沙盘。
+            涵盖西方王城王冠之托、星界缎带传承、大陆十六环陆行鸟巡礼，乃至四方神殿远古石板与极罕彩尾神兵。全新实装全域时空寻宝与隐秘藏宝库推演沙盘。
           </p>
           <div class="mt-3 flex flex-wrap items-center gap-2">
             <span class="text-xs text-amber-300/80 font-medium">相关权威白皮书：</span>
@@ -692,29 +692,29 @@
       </div>
     </div>
 
-    <!-- 四大远古石板解封额度与七色彩尾兑换工坊 (基于 legendary_acquisition_transaction.gd / registry.gd / progress.gd) -->
+    <!-- 远古石板解封额度与极罕彩尾兑换工坊 (基于 legendary_acquisition_transaction.gd / registry.gd / progress.gd) -->
     <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900/90 to-purple-950/40 border border-amber-500/40 shadow-xl space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-800/40 pb-2.5">
         <div class="flex items-center gap-2">
           <span class="text-xl">🏛️</span>
-          <h3 class="text-base sm:text-lg font-bold text-amber-300">四大远古石板解封额度与七色彩尾兑换工坊 (Ancient Tablets & Tail Exchange)</h3>
+          <h3 class="text-base sm:text-lg font-bold text-amber-300">{{ Object.keys(tabletObtained).length }} 块远古石板解封额度与极罕彩尾兑换工坊 (Ancient Tablets & Tail Exchange)</h3>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap">
-          <n-tag type="warning" size="small" round>四大石板 11 额度</n-tag>
-          <n-tag type="success" size="small" round>七色彩尾 1:1 兑换</n-tag>
+          <n-tag type="warning" size="small" round>{{ Object.keys(tabletObtained).length }} 石板 · 额度按收集核算</n-tag>
+          <n-tag type="success" size="small" round>极罕彩尾 1:1 兑换</n-tag>
           <n-tag type="info" size="small" round>来源票事务防重放</n-tag>
         </div>
       </div>
 
       <p class="text-xs text-gray-300 leading-relaxed">
-        对齐 Godot 引擎 <code>legendary_acquisition_transaction.gd</code> 与 <code>legendary_acquisition_registry.gd</code> 传奇第二阶段实机规约：四大远古石板严格产出 11 点解封额度 (3+3+3+2)，七色彩尾 (147~153) 消耗 1 尾巴 1:1 兑换七大终极武器 (2113~2119)，全程执行内存事务副本试算与签发票即刻到期熔断。
+        对齐 Godot 引擎 <code>legendary_acquisition_transaction.gd</code> 与 <code>legendary_acquisition_registry.gd</code> 传奇第二阶段实机规约：远古石板严格产出按收集核算的解封额度 (3+3+3+2)，极罕彩尾 (147~153) 消耗 1 尾巴 1:1 兑换终极武器 (2113~2119)，全程执行内存事务副本试算与签发票即刻到期熔断。
       </p>
 
       <!-- 核心规约卡 -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
         <div class="p-3 bg-slate-900/80 rounded-xl border border-amber-800/30 space-y-1.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-amber-300">📜 四大远古石板额度 (11 点)</span>
+            <span class="text-xs font-bold text-amber-300">📜 远古石板额度 (按收集核算)</span>
             <n-tag size="tiny" type="warning">TABLETS</n-tag>
           </div>
           <ul class="text-[10px] text-gray-400 space-y-1 list-disc list-inside">
@@ -727,7 +727,7 @@
 
         <div class="p-3 bg-slate-900/80 rounded-xl border border-emerald-800/30 space-y-1.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-emerald-300">🌈 七色彩尾 1:1 契约 (147~153)</span>
+            <span class="text-xs font-bold text-emerald-300">🌈 极罕彩尾 1:1 契约 (147~153)</span>
             <n-tag size="tiny" type="success">TAILS</n-tag>
           </div>
           <ul class="text-[10px] text-gray-400 space-y-1 list-disc list-inside">
@@ -767,9 +767,9 @@
           </div>
         </div>
 
-        <!-- 四大石板收集勾选 -->
+        <!-- 远古石板收集勾选 -->
         <div class="space-y-1.5">
-          <div class="text-[10px] text-gray-400 font-bold">四大远古石板收集状态 (Tablets Collection):</div>
+          <div class="text-[10px] text-gray-400 font-bold">远古石板收集状态 (Tablets Collection · {{ Object.keys(tabletObtained).length }} 块):</div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <label class="flex items-center gap-1.5 p-2 bg-slate-900/80 rounded border border-slate-800 text-xs text-gray-300 cursor-pointer">
               <input type="checkbox" v-model="tabletObtained.pyramid" @change="recalculateCredits" />
@@ -793,7 +793,7 @@
         <!-- 神兵解封消费区 -->
         <div class="space-y-1.5 pt-1 border-t border-slate-800">
           <div class="flex items-center justify-between text-[10px] text-gray-400 font-bold">
-            <span>消耗石板额度解封十一件法定武器 (选一件解封 -1 额度):</span>
+            <span>消耗石板额度解封 {{ sealedWeaponOptionsToUnseal.length }} 件法定武器 (选一件解封 -1 额度):</span>
             <span class="text-amber-400 font-mono">已解封: {{ unsealedWeaponsList.length }} / 11 件</span>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -815,9 +815,9 @@
           </div>
         </div>
 
-        <!-- 七色彩尾兑换交易区 -->
+        <!-- 极罕彩尾兑换交易区 -->
         <div class="space-y-1.5 pt-2 border-t border-slate-800">
-          <div class="text-[10px] text-gray-400 font-bold">七色彩尾 1:1 兑换交易 (Tail Recipes):</div>
+          <div class="text-[10px] text-gray-400 font-bold">极罕彩尾 1:1 兑换交易 (Tail Recipes):</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
             <div v-for="tail in tailRecipeList" :key="tail.color" class="p-2 bg-slate-900/60 rounded border border-slate-800 space-y-1">
               <div class="flex items-center justify-between text-xs font-bold text-gray-200">
@@ -1097,7 +1097,7 @@
             <n-tag size="small" type="warning" round strong>跨维调度内核</n-tag>
           </div>
           <p class="text-xs text-gray-400 mt-1">
-            推演多元裂隙探险队列分配、队长职能加成、探险补给配给，并以四大远古石板解禁封印在孤岛金字塔的十二柄传奇圣兵！
+            推演多元裂隙探险队列分配、队长职能加成、探险补给配给，并以远古石板解禁封印在孤岛金字塔的 {{ sealedWeaponOptionsToUnseal.length }} 柄传奇圣兵！
           </p>
         </div>
         <div class="flex items-center gap-2">
@@ -1246,10 +1246,10 @@
               <div class="flex justify-between items-center text-gray-300">
                 <span>已获得远古石板数量 (每块解禁 3 件):</span>
                 <span class="font-mono font-bold text-amber-300">
-                  {{ ancientTabletsFound }} / 4 块 (总额度: {{ totalSealQuota }} 件)
+                  {{ ancientTabletsFound }} / {{ Object.keys(tabletObtained).length }} 块 (总额度: {{ totalSealQuota }} 件)
                 </span>
               </div>
-              <n-slider v-model:value="ancientTabletsFound" :min="0" :max="4" :step="1" />
+              <n-slider v-model:value="ancientTabletsFound" :min="0" :max="Object.keys(tabletObtained).length" :step="1" />
               <div class="flex items-center justify-between text-[11px] pt-0.5">
                 <span class="text-gray-400">当前可用解禁点数:</span>
                 <span
@@ -1327,7 +1327,7 @@
             <n-tag size="small" type="warning" round strong>绝版秘宝发掘</n-tag>
           </div>
           <p class="text-xs text-gray-400 mt-1">
-            推演孤岛沉船、蜃气楼古塔、龙之颈竞技场与海底神殿四大隐秘秘境，结合寻宝专家职能、勘探圣器与守卫破除策，实时演算神兵与战利品掉落！
+            推演孤岛沉船、蜃气楼古塔、龙之颈竞技场与海底神殿等 {{ treasureSites.length }} 处隐秘秘境，结合寻宝专家职能、勘探圣器与守卫破除策，实时演算神兵与战利品掉落！
           </p>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
@@ -1679,7 +1679,7 @@
                 <n-tag size="tiny" type="warning" round strong>v2.2.295 官方实机矩阵</n-tag>
               </div>
               <p class="text-xs text-gray-400 mt-1">
-                对齐 Godot 4.6 LTS 支线与委托调度标准：深度覆盖四大委托流派、四维连续悬赏参数、三大公会特权保障、五阶段委托仿真推演与防伪证书导出
+                对齐 Godot 4.6 LTS 支线与委托调度标准：深度覆盖 {{ bountyArchetypes.length }} 大委托流派、四维连续悬赏参数、三大公会特权保障、五阶段委托仿真推演与防伪证书导出
               </p>
             </div>
           </div>
@@ -1694,7 +1694,7 @@
         </div>
       </div>
 
-      <!-- 四大委托公会流派选择卡 -->
+      <!-- 委托公会流派选择卡 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div
           v-for="bounty in bountyArchetypes"
@@ -2132,7 +2132,7 @@
         </div>
       </div>
 
-      <!-- 四大跨纪元支线原型 -->
+      <!-- 跨纪元支线原型 ({{ epochQuestArchetypes.length }}) -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div
           v-for="archetype in epochQuestArchetypes"
@@ -2530,7 +2530,7 @@ const simulateManuscriptNGPlus = () => {
   if (manuscriptLog.value.length > 6) manuscriptLog.value.pop()
 }
 
-// ================= 四大远古石板解封额度与七色彩尾兑换工坊 (legendary_acquisition_transaction.gd) =================
+// ================= 远古石板解封额度与极罕彩尾兑换工坊 (legendary_acquisition_transaction.gd) =================
 const tabletObtained = ref({
   pyramid: true, // +3
   island_shrine: true, // +3
@@ -2591,7 +2591,7 @@ const claimUnsealedWeapon = () => {
   if (legendaryLog.value.length > 6) legendaryLog.value.pop()
 }
 
-// 七色彩尾 1:1 配方
+// 极罕彩尾 1:1 配方
 const tailRecipeList = [
   { color: 'pink', colorLabel: '粉红尾巴 (147)', currencyId: 147, rewardId: '2113', rewardName: '阿克塞尔之旋' },
   { color: 'grey', colorLabel: '灰色尾巴 (148)', currencyId: 148, rewardId: '2114', rewardName: '瓦尔哈拉圣剑' },
@@ -2649,7 +2649,7 @@ const tradeTail = (color: string, currencyId: number, rewardId: string, rewardNa
 
 const legendaryLog = ref<string[]>([
   '系统就绪: legendary_acquisition_transaction.gd 与 registry.gd 契约完成加载',
-  '契约守卫: 四大石板产出精确 11 额度，七色彩尾 1:1 兑换防重复'
+  '契约守卫: 远古石板产出按收集核算额度，极罕彩尾 1:1 兑换防重复'
 ])
 
 const resetLegendaryStudio = () => {
@@ -3276,7 +3276,7 @@ const copyTreasureHuntChain = () => {
 const gdTreasureExcavatorCode = `# ==============================================================================
 # TreasureHuntExcavator - 全域时空寻宝与隐秘藏宝库挖掘调度器
 # 文件路径: res://scripts/core/treasure_hunt_excavator.gd
-# 架构定位: 管理全域四大秘境探秘、职能收益修正、陷阱防卫判定与掉落物原子结算
+# 架构定位: 管理全域秘境探秘、职能收益修正、陷阱防卫判定与掉落物原子结算
 # ==============================================================================
 class_name TreasureHuntExcavator
 extends RefCounted
@@ -3701,7 +3701,7 @@ const epochQuestArchetypes = [
     tagClass: 'bg-purple-500/20 text-purple-300 border border-purple-500/30',
     desc: '追随王室遗孤从平民暗巷至王座归位的四重变装线索，解锁专属命座守护光环。',
     inheritanceReward: '王女婚誓金戒 / 命座真圣印',
-    epochSpan: '四大王国宫廷 ➔ 避风港要塞'
+    epochSpan: '王国宫廷 ➔ 避风港要塞'
   },
   {
     id: 'blacksmith_reforge',
