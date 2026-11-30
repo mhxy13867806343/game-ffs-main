@@ -809,6 +809,8 @@ import { mixRecipes } from '../config/mixRecipes'
 import { bossTacticsList, hasBossTactic } from '../config/bossTactics'
 import { jobsList } from '../config/jobsConfig'
 import { whitepapersList } from '../config/docsConfig'
+import { teachingsList } from '../config/teachingsConfig'
+import { WORLD_SCENES } from '../config/scenesConfig'
 
 const route = useRoute()
 const message = useMessage()
@@ -847,7 +849,10 @@ const filterCategories = [
   { id: 'doc', name: '架构白皮书', icon: '📚' },
   { id: 'magic', name: '魔法秘术', icon: '✨' },
   { id: 'mix', name: '调合药剂', icon: '⚗️' },
-  { id: 'quest', name: '史诗支线', icon: '📜' }
+  { id: 'quest', name: '史诗支线', icon: '📜' },
+  { id: 'story', name: '剧情纪元', icon: '📖' },
+  { id: 'scene', name: '世界场景', icon: '🗺️' },
+  { id: 'teaching', name: '秘传绝技', icon: '🥋' }
 ]
 
 const focalWordOptions = [
@@ -1166,6 +1171,67 @@ const allIndexedResults = computed(() => {
         desc: ar.effect || ar.stats,
         extra: `类型: ${ar.type || '未标注'} · 稀有度: ${ar.rarity || '未标注'}`,
         raw: ar
+      })
+    }
+  })
+
+
+  // 14. 剧情纪元章节（GAME_DATABASE.chapters）
+  ;(db.chapters || []).forEach((ch: any) => {
+    const text = (ch.id + (ch.title || '') + (ch.summary || '') + (ch.overview || '') + (ch.dungeon_name || '') + (ch.boss_name || '')).toLowerCase()
+    if (text.includes(q)) {
+      results.push({
+        key: `story-${ch.id}`,
+        id: ch.id,
+        name: ch.title || ch.id,
+        category: 'story',
+        categoryName: '剧情纪元',
+        icon: '📖',
+        tagType: 'info',
+        sourcePath: `/vble/story/${ch.id}`,
+        desc: ch.summary || ch.overview || '',
+        extra: [ch.dungeon_name, ch.boss_name, ch.recommended_level != null ? `推荐等级 ${ch.recommended_level}` : ''].filter(Boolean).join(' · '),
+        raw: ch
+      })
+    }
+  })
+
+  // 15. 世界场景（WORLD_SCENES）
+  WORLD_SCENES.forEach((sc: any) => {
+    const text = (sc.id + sc.name + (sc.typeName || '') + (sc.region || '') + (sc.description || '') + (sc.climate || '')).toLowerCase()
+    if (text.includes(q)) {
+      results.push({
+        key: `scene-${sc.id}`,
+        id: sc.id,
+        name: sc.name,
+        category: 'scene',
+        categoryName: '世界场景',
+        icon: '🗺️',
+        tagType: 'success',
+        sourcePath: `/vble/scenes/${sc.id}`,
+        desc: sc.description,
+        extra: `${sc.typeName || sc.type} · ${sc.region || '未标注区域'} · ${sc.tier || ''}`,
+        raw: sc
+      })
+    }
+  })
+
+  // 16. 秘传绝技（teachingsList）
+  teachingsList.forEach((tech: any) => {
+    const text = (tech.id + tech.name + (tech.categoryName || '') + (tech.mentor || '') + (tech.effect || '') + (tech.element || '')).toLowerCase()
+    if (text.includes(q)) {
+      results.push({
+        key: `teaching-${tech.id}`,
+        id: tech.id,
+        name: tech.name,
+        category: 'teaching',
+        categoryName: '秘传绝技',
+        icon: '🥋',
+        tagType: 'primary',
+        sourcePath: `/vble/teachings/${tech.id}`,
+        desc: tech.effect,
+        extra: `${tech.categoryName || tech.category} · 导师: ${tech.mentor || '未标注'} · 消耗: ${tech.cost || '未标注'}`,
+        raw: tech
       })
     }
   })
