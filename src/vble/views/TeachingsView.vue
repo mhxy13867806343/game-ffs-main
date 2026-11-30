@@ -103,7 +103,7 @@
           <router-link to="/vble/jobs">
             <n-button type="info" size="medium" round secondary class="shadow-md">
               <template #icon><span>⚔️</span></template>
-              28大职业矩阵
+              职业矩阵
             </n-button>
           </router-link>
           <router-link to="/vble/monsters">
@@ -405,11 +405,11 @@
               <span>👾</span> 青魔法拟态捕获全图鉴沙盘 (Blue Magic Learning Matrix)
             </h3>
             <p class="text-xs text-gray-400 mt-1">
-              青魔道士的核心灵魂——通过肉身硬抗魔物绝招或借助魔兽使操纵使其对自己施放，记录 12 大经典青魔法的来源魔物、生还习得条件与实机战术价值。
+              青魔道士的核心灵魂——通过肉身硬抗魔物绝招或借助魔兽使操纵使其对自己施放，记录 {{ blueMagicDatabase.length }} 大经典青魔法的来源魔物、生还习得条件与实机战术价值。
             </p>
           </div>
           <span class="text-xs font-mono text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 px-2.5 py-1 rounded-full">
-            已收录 12 大经典青魔法
+            已收录 {{ blueMagicDatabase.length }} 大经典青魔法
           </span>
         </div>
 
