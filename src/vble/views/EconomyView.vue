@@ -7,9 +7,9 @@
         <div>
           <div class="flex items-center gap-2 mb-2">
             <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-mono font-bold text-xs border border-amber-500/30">
-              VBLE Economy, 29-Legendary v1 Schema &amp; Gil Toss Contract Studio v2.2.363
+              VBLE Economy, Legendary v1 Schema &amp; Gil Toss Contract Studio v2.2.363
             </span>
-            <span class="text-xs text-gray-400">宏观经济、29件传奇藏品v1校验、掷金击公式与黑市拍卖行</span>
+            <span class="text-xs text-gray-400">宏观经济、传奇藏品v1校验、掷金击公式与黑市拍卖行</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
             <span>⚗️</span> 跨界时空黑市汇率平抑、吉尔金币熔断与太古拍卖行工坊
@@ -27,7 +27,7 @@
             @click="scrollToVol05Vol16Studio"
           >
             <template #icon><span>🦊</span></template>
-            29传奇v1校验与掷金击工坊
+            传奇v1校验与掷金击工坊
           </n-button>
           <n-button
             type="warning"
@@ -105,7 +105,7 @@
       </div>
     </div>
 
-    <!-- 🦊 VOL.16 29件传奇藏品 v1 进度 Schema 原子校验器 & VOL.05 掷金击 (Gil Toss) / 回购折算工作台 -->
+    <!-- 🦊 VOL.16 传奇藏品 v1 进度 Schema 原子校验器 & VOL.05 掷金击 (Gil Toss) / 回购折算工作台 -->
     <div id="vol05-vol16-contract-studio" class="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-[#1b140d]/95 via-[#13182a]/95 to-[#0d111e]/95 border border-amber-500/40 shadow-[0_0_30px_rgba(245,158,11,0.16)] space-y-5">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-amber-500/20 pb-4">
         <div>
@@ -114,7 +114,7 @@
               VOL.05 §6 &amp; VOL.16 APPENDIX A AUTHORIZED CONTRACTS
             </span>
             <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
-              <span>🦊</span> 29 件传奇神兵 v1 进度 Schema 原子校验器 &amp; 武士掷金击 (Gil Toss) 伤害推演工坊
+              <span>🦊</span> {{ legendaryCatalogTotal }} 件传奇神兵 v1 进度 Schema 原子校验器 &amp; 武士掷金击 (Gil Toss) 伤害推演工坊
             </h2>
           </div>
           <p class="text-xs text-gray-400 mt-1">
@@ -126,13 +126,13 @@
             <n-button size="tiny" type="warning" secondary>VOL.05 经济与掷金击 →</n-button>
           </router-link>
           <router-link to="/vble/docs/16_TAIL_EXCHANGE">
-            <n-button size="tiny" type="error" secondary>VOL.16 29传奇v1合同 →</n-button>
+            <n-button size="tiny" type="error" secondary>VOL.16 传奇v1合同 →</n-button>
           </router-link>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 text-xs">
-        <!-- 左栏：VOL.16 四石板 3/3/3/2 额度校验与 29 件传奇藏品分类总表 -->
+        <!-- 左栏：VOL.16 四石板 3/3/3/2 额度校验与传奇藏品分类总表 -->
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-3.5">
           <div class="flex items-center justify-between">
             <span class="font-bold text-amber-300 text-sm">🗿 VOL.16 四石板解封额度与 v1 Schema 原子校验模拟</span>
@@ -4388,6 +4388,8 @@ const legendary29Categories = [
   { title: '极罕尾巴专属兑换', range: '2113 .. 2119', count: 7, rule: '粉/灰/红/金/蓝/黄/绿 1尾→1件；银尾仅显示村正鬼宫5F只读线索' },
   { title: '主角专属与终极遗物', range: '2111..2112 / 2120..2124', count: 8, rule: 'Ribbon/Genji 2件 + 五主角试炼专属5件 + 英雄护身符1件(暂缓)' }
 ]
+
+const legendaryCatalogTotal = computed(() => legendary29Categories.reduce((sum, cat) => sum + cat.count, 0))
 
 const gilTossLevel = ref(80)
 const gilTossTargets = ref(3)
