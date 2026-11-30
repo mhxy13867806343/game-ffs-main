@@ -149,7 +149,7 @@
             </div>
             <div>
               <div class="flex justify-between mb-1">
-                <span class="text-gray-400">四大图鉴完成率 (R_codex):</span>
+                <span class="text-gray-400">图鉴完成率 (R_codex):</span>
                 <span class="font-mono text-emerald-300">{{ simCodexRate }}%</span>
               </div>
               <n-slider v-model:value="simCodexRate" :min="0" :max="100" :step="1" />
@@ -4081,9 +4081,9 @@ const simClearRankResult = computed(() => {
 
 const vol25ArchitectureLayers = [
   { code: 'L0 顶层总纲与工程规程层', name: '架构根基', volumes: 'VOL.25 设计总纲 · VOL.26 研发规程 · VOL.08 系统架构 · VOL.24 场景生成' },
-  { code: 'L1 叙事编年与世界观层', name: '世界脉络', volumes: 'VOL.01 世界圣经 · VOL.07 支线秘闻 · VOL.10 三十章编年 · VOL.19 骨王死神 · VOL.20 NPC交互' },
+  { code: 'L1 叙事编年与世界观层', name: '世界脉络', volumes: 'VOL.01 世界圣经 · VOL.07 支线秘闻 · VOL.10 编年史 · VOL.19 骨王死神 · VOL.20 NPC交互' },
   { code: 'L2 关卡地貌与立体交通层', name: '空间拓扑', volumes: 'VOL.02 地宫拓扑 · VOL.06 载具探索 · VOL.09 虚空天体 · VOL.21 天空之城 · VOL.22 亚马逊 · VOL.23 坠星礁' },
-  { code: 'L3 职业导师与神装经济层', name: '养成矩阵', volumes: 'VOL.04 职业成长 · VOL.05 神兵经济 · VOL.13 英灵圣所 · VOL.14 密西迪亚 · VOL.15 忍者秘传 · VOL.16 七色尾巴' },
+  { code: 'L3 职业导师与神装经济层', name: '养成矩阵', volumes: 'VOL.04 职业成长 · VOL.05 神兵经济 · VOL.13 英灵圣所 · VOL.14 密西迪亚 · VOL.15 忍者秘传 · VOL.16 极罕尾巴' },
   { code: 'L4 战斗数值与首领生态层', name: '战术终端', volumes: 'VOL.03 首领攻坚 · VOL.11 回合限制 · VOL.12 突发抉择 · VOL.17/27 跨界魔物大典 · VOL.18 多阶段首领' }
 ]
 
