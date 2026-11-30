@@ -806,7 +806,7 @@ import { useRoute } from 'vue-router'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
 import { mixRecipes } from '../config/mixRecipes'
-import { bossTacticsList } from '../config/bossTactics'
+import { bossTacticsList, hasBossTactic } from '../config/bossTactics'
 import { jobsList } from '../config/jobsConfig'
 import { whitepapersList } from '../config/docsConfig'
 
@@ -880,7 +880,7 @@ const allIndexedResults = computed(() => {
         categoryName: '魔物首领',
         icon: '👾',
         tagType: 'error',
-        sourcePath: '/vble/monsters',
+        sourcePath: hasBossTactic(m.id) ? `/vble/boss-tactics/${m.id}` : '/vble/monsters',
         desc: `等级 Lv.${m.level} · HP ${m.hp} · 弱点: ${m.weakness || '无'}`,
         extra: `常驻技能: ${(m.skills || []).join('、')}`,
         raw: m
@@ -900,7 +900,7 @@ const allIndexedResults = computed(() => {
         categoryName: '秘境地城',
         icon: '🏰',
         tagType: 'success',
-        sourcePath: '/vble/dungeons',
+        sourcePath: `/vble/dungeons/${map.id}`,
         desc: map.desc,
         extra: `层级: ${map.tier || '未收录'} · 驻留首领: ${map.boss || '未收录'}`,
         raw: map
@@ -920,7 +920,7 @@ const allIndexedResults = computed(() => {
         categoryName: '神兵装备',
         icon: '⚔️',
         tagType: 'warning',
-        sourcePath: '/vble/equipment',
+        sourcePath: `/vble/equipment/${eq.id}`,
         desc: eq.effect,
         extra: `${eq.type} · ${eq.stats}`,
         raw: eq
@@ -958,7 +958,7 @@ const allIndexedResults = computed(() => {
         categoryName: '职业矩阵',
         icon: '🛡️',
         tagType: 'info',
-        sourcePath: '/vble/jobs',
+        sourcePath: `/vble/jobs/${job.id}`,
         desc: job.desc,
         extra: `系别: ${job.type} · 核心技: ${(job.skills || []).map((s: any) => s.name).join('、')}`,
         raw: job
@@ -978,7 +978,7 @@ const allIndexedResults = computed(() => {
         categoryName: '首领攻坚',
         icon: '👹',
         tagType: 'error',
-        sourcePath: '/vble/boss-tactics',
+        sourcePath: `/vble/boss-tactics/${b.id}`,
         desc: `【${b.title}】${b.keyGimmick}`,
         extra: `弱点: ${b.weakness} · 掉落: ${b.rewards}`,
         raw: b
@@ -998,7 +998,7 @@ const allIndexedResults = computed(() => {
         categoryName: '英雄传记',
         icon: '👥',
         tagType: 'success',
-        sourcePath: '/vble/characters',
+        sourcePath: `/vble/characters/${char.id}`,
         desc: char.bio,
         extra: `极意绝技: ${char.signature_skill}`,
         raw: char
@@ -1018,7 +1018,7 @@ const allIndexedResults = computed(() => {
         categoryName: '幻兽契约',
         icon: '🐉',
         tagType: 'info',
-        sourcePath: '/vble/summons',
+        sourcePath: `/vble/summons/${s.id}`,
         desc: s.skill_desc,
         extra: `${s.skill_name} (${s.cost}) · 试炼: ${s.trial_dungeon}`,
         raw: s
@@ -1061,7 +1061,7 @@ const allIndexedResults = computed(() => {
         categoryName: '史诗支线',
         icon: '📜',
         tagType: 'warning',
-        sourcePath: '/vble/sidequests',
+        sourcePath: `/vble/sidequests/${sq.id}`,
         desc,
         extra: `奖励: ${reward} · 触发: ${sq.region || sq.location}`,
         raw: sq
@@ -1081,7 +1081,7 @@ const allIndexedResults = computed(() => {
         categoryName: '多维载具',
         icon: '🛸',
         tagType: 'warning',
-        sourcePath: '/vble/vehicles',
+        sourcePath: `/vble/vehicles/${v.id}`,
         desc: v.desc,
         extra: `类型: ${v.type} · 航行极速: ${v.speed} · 获取: ${v.obtain}`,
         raw: v
