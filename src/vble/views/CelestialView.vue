@@ -9,7 +9,7 @@
             <span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 font-mono font-bold text-xs border border-purple-500/30">
               VBLE Celestial Singularity, 23 Void Castle Bosses &amp; Sol Invictus Studio v2.2.360
             </span>
-            <span class="text-xs text-gray-400">虚空城堡23首领参数总表与终焉星体引力矩阵</span>
+            <span class="text-xs text-gray-400">虚空城堡{{ void23BossesList.length }}首领参数总表与终焉星体引力矩阵</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
             <span>🪐</span> 虚空天体：次元之隙 {{ voidStagesList.length }} 阶与 {{ solarPlanetsList.length }} 大星体引力工坊
@@ -46,7 +46,7 @@
             @click="scrollToVoid23BossStudio"
           >
             <template #icon><span>☀️</span></template>
-            虚空城23首领参数总表
+            虚空城{{ void23BossesList.length }}首领参数总表
           </n-button>
           <n-button
             type="warning"
@@ -135,16 +135,16 @@
       </div>
     </div>
 
-    <!-- ☀️ VOL.09 虚空城核心四阶段 23 大首领完整参数总表与日核真终局沙盘 -->
+    <!-- ☀️ VOL.09 虚空城核心四阶段 void23BossesList 首领完整参数总表与日核真终局沙盘 -->
     <div id="void-castle-23boss-studio" class="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-[#17112a]/95 via-[#12162d]/95 to-[#0d1122]/95 border border-purple-500/40 shadow-[0_0_30px_rgba(168,85,247,0.16)] space-y-5">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-purple-500/20 pb-4">
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2.5 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono text-xs font-bold border border-purple-500/30">
-              VOL.09 §9.2 SQLITE REGISTERED 23-BOSS PARAMETER SHEET
+              VOL.09 §9.2 SQLITE REGISTERED {{ void23BossesList.length }}-BOSS PARAMETER SHEET
             </span>
             <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
-              <span>☀️</span> 虚空城核心四阶段 23 大首领完整数值总表与日核真终局对账沙盘
+              <span>☀️</span> 虚空城核心四阶段 {{ void23BossesList.length }} 大首领完整数值总表与日核真终局对账沙盘
             </h2>
           </div>
           <p class="text-xs text-gray-400 mt-1">
@@ -177,7 +177,7 @@
         </div>
       </div>
 
-      <!-- 23首领参数网格 -->
+      <!-- void23BossesList 首领参数网格 -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[420px] overflow-y-auto pr-1">
         <div
           v-for="b in filteredVoid23Bosses"
