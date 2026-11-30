@@ -45,7 +45,7 @@ export const homeCarouselBanners: CarouselBanner[] = [
   },
   {
     id: 'b-4',
-    title: '十二封印神兵解封与七色尾巴兑换商：远古神器全矩阵登场！',
+    title: '封印神兵解封与极罕尾巴兑换商：远古神器全矩阵登场！',
     tag: '神兵现世',
     image: '/images/shop-preview.png',
     link: '/vble/economy',
@@ -931,18 +931,18 @@ export const homeNewsList: NewsArticle[] = [
     category: 'strategy',
     typeLabel: '攻略',
     tagType: 'success',
-    title: '【隐藏商旅】神秘隐士洞窟七色尾巴兑换商刷新机制与终极神装指南',
+    title: '【隐藏商旅】神秘隐士洞窟极罕尾巴兑换商刷新机制与终极神装指南',
     date: '10-14',
     author: '黑市与奇货行商工会',
     readTime: '4 分钟',
     views: 21900,
     link: '/vble/news/n-9',
     isHot: false,
-    summary: '在世界各大极隐秘角落击败稀有怪物，有极小概率掉落红、蓝、绿、黄、紫、黑、粉七色尾巴。隐士洞窟的老行商究竟收藏了哪些稀世珍宝？',
+    summary: '在世界各大极隐秘角落击败稀有怪物，有极小概率掉落极罕彩色尾巴。隐士洞窟的老行商究竟收藏了哪些稀世珍宝？',
     content: `
-### 🌈 七色尾巴收集与神级兑换清单
+### 🌈 极罕尾巴收集与神级兑换清单
 
-七色尾巴是单机收集党最高价值的战利品！集齐对应颜色的尾巴后，可在位于瀑布后方的「隐士洞窟」寻找收藏家进行 1:1 终极兑换：
+极罕尾巴是单机收集党最高价值的战利品！集齐对应颜色的尾巴后，可在位于瀑布后方的「隐士洞窟」寻找收藏家进行 1:1 终极兑换：
 
 1. **粉红之尾 (Pink Tail)**：
    - 刷怪点：月之地下溪谷稀有遭遇「粉红布丁（Flan Princess）」。
@@ -1098,6 +1098,6 @@ export const homeGuideShortcuts = [
   { title: '全职业精通树', tag: '核心', desc: `${jobsList.length}个已收录职业被动继承规则与连续魔/二刀流搭配`, link: '/vble/jobs' },
   { title: '首领机制逃课', tag: '高难', desc: `${bossTacticsList.length}份已收录首领战术破阵法则，吉尔伽美什六战与欧米茄攻略`, link: '/vble/boss-tactics' },
   { title: '药剂师调合录', tag: '秘技', desc: '两两融合超强神药配方全览，9999贯穿圣水炸弹', link: '/vble/economy' },
-  { title: '十二神兵解封', tag: '装备', desc: '封印之城库扎十二救世神器与七色尾巴交换', link: '/vble/equipment' },
+  { title: '太古神兵解封', tag: '装备', desc: '封印之城库扎太古救世神器与极罕尾巴交换', link: '/vble/equipment' },
   { title: '全域载具全谱', tag: '探索', desc: '四大陆行鸟生态、跨海蒸汽船、深海潜水艇与月之巨鲸', link: '/vble/vehicles' }
 ]
