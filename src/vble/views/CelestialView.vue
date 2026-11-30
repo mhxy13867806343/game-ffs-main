@@ -15,7 +15,7 @@
             <span>🪐</span> 虚空天体：次元之隙四阶与九大星体引力工坊
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
-            探索虚空城堡四层湮灭空间、五大始源元素共鸣，以及九大行星对战场环境的星体引力修正。全息实装引力场动态演算沙盘与奇点坍缩机制。
+            探索虚空城堡四层湮灭空间、已收录始源元素共鸣，以及已收录行星对战场环境的星体引力修正。全息实装引力场动态演算沙盘与奇点坍缩机制。
           </p>
           <div class="mt-3 flex flex-wrap items-center gap-2">
             <span class="text-xs text-purple-300/80 font-medium">相关权威白皮书：</span>
@@ -148,7 +148,7 @@
             </h2>
           </div>
           <p class="text-xs text-gray-400 mt-1">
-            完整收录《VOL.09》八大水晶、五行圣所、九大行星守卫与真终局根源首领「太阳·终焉神威 (`boss_sol_invictus`, HP 360,000, 25形态5动)」SQLite 注册参数
+            完整收录《VOL.09》已收录水晶、圣所、行星守卫与真终局根源首领「太阳·终焉神威 (`boss_sol_invictus`, HP 360,000, 25形态5动)」SQLite 注册参数
           </p>
         </div>
 
@@ -311,7 +311,7 @@
       </div>
     </div>
 
-    <!-- 核心实机推演沙盘：九大行星引力场演算工坊 -->
+    <!-- 核心实机推演沙盘：已收录行星引力场演算工坊 -->
     <div id="celestial-studio" class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#120f21] via-[#16122b] to-[#0d0918] border border-purple-500/40 shadow-[0_0_30px_rgba(168,85,247,0.18)] space-y-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-purple-950 pb-5">
         <div>
@@ -320,7 +320,7 @@
               PLANETARY SIMULATION STUDIO
             </span>
             <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-              <span>🪐</span> 九大行星战场引力修正与虚空坍缩沙盘
+              <span>🪐</span> 已收录行星战场引力修正与虚空坍缩沙盘
             </h2>
           </div>
           <p class="text-xs text-gray-400 mt-1">
@@ -482,11 +482,11 @@
       </div>
     </div>
 
-    <!-- 九大行星引力矩阵详细列表 -->
+    <!-- 已收录行星引力矩阵详细列表 -->
     <div class="space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-bold text-yellow-300 flex items-center gap-2">
-          <span>🪐</span> 九大行星战场引力修正全息矩阵
+          <span>🪐</span> 已收录行星战场引力修正全息矩阵
         </h3>
         <span class="text-xs text-gray-400">点击任意星体可直接同步至上方沙盘</span>
       </div>
@@ -2075,7 +2075,7 @@ const gravityResult = computed(() => {
 
 // Godot 核心代码
 const godotCodeText = `## celestial_gravity.gd
-## 《光之战士：时空裂隙》九大行星引力场与虚空环境修正引擎
+## 《光之战士：时空裂隙》已收录行星引力场与虚空环境修正引擎
 extends Node
 class_name CelestialGravity
 
@@ -3528,39 +3528,43 @@ const scrollToVoid23BossStudio = () => {
 const selectedVoid23Stage = ref<'all' | 'crystals' | 'elements' | 'planets' | 'sol'>('all')
 const void23Filter = ref('')
 
-const void23StageTabs = [
-  { key: 'all' as const, label: '全部阶段', count: 23 },
-  { key: 'crystals' as const, label: '一阶·八大水晶', count: 8 },
-  { key: 'elements' as const, label: '二阶·五行圣所', count: 5 },
-  { key: 'planets' as const, label: '三阶·九大行星', count: 9 },
-  { key: 'sol' as const, label: '四阶·终焉日核', count: 1 }
-]
-
 const void23BossesList = [
-  { stage: 'crystals', stageName: '第一阶段：八大水晶', id: 'crystal_water', name: '水之水晶', hp: 72000, atk: 160, def: 65, mdef: 80, spd: 55, rewards: '5,000 / 8,000 / 30', ai: 'ai_crystal_omni' },
-  { stage: 'crystals', stageName: '第一阶段：八大水晶', id: 'crystal_fire', name: '火之水晶', hp: 75000, atk: 175, def: 60, mdef: 75, spd: 58, rewards: '5,000 / 8,000 / 30', ai: 'ai_crystal_omni' },
-  { stage: 'crystals', stageName: '第一阶段：八大水晶', id: 'crystal_earth', name: '土之水晶', hp: 88000, atk: 190, def: 90, mdef: 60, spd: 42, rewards: '5,000 / 8,000 / 30', ai: 'ai_crystal_omni' },
-  { stage: 'crystals', stageName: '第一阶段：八大水晶', id: 'crystal_wood', name: '木之水晶', hp: 70000, atk: 150, def: 55, mdef: 85, spd: 50, rewards: '5,000 / 8,000 / 30', ai: 'ai_crystal_omni' },
-  { stage: 'crystals', stageName: '第一阶段：八大水晶', id: 'crystal_light', name: '光明水晶', hp: 80000, atk: 165, def: 75, mdef: 95, spd: 60, rewards: '5,000 / 8,000 / 30', ai: 'ai_crystal_omni' },
-  { stage: 'crystals', stageName: '第一阶段：八大水晶', id: 'crystal_dark', name: '黑暗水晶', hp: 82000, atk: 185, def: 70, mdef: 70, spd: 62, rewards: '5,000 / 8,000 / 30', ai: 'ai_crystal_omni' },
-  { stage: 'crystals', stageName: '第一阶段：八大水晶', id: 'crystal_wind', name: '风之水晶', hp: 68000, atk: 155, def: 50, mdef: 65, spd: 75, rewards: '5,000 / 8,000 / 30', ai: 'ai_crystal_omni' },
-  { stage: 'crystals', stageName: '第一阶段：八大水晶', id: 'crystal_thunder', name: '雷之水晶', hp: 76000, atk: 180, def: 62, mdef: 70, spd: 65, rewards: '5,000 / 8,000 / 30', ai: 'ai_crystal_omni' },
+  { stage: 'crystals', stageName: '第一阶段：已收录水晶', id: 'crystal_water', name: '水之水晶', hp: 72000, atk: 160, def: 65, mdef: 80, spd: 55, rewards: '5,000 / 8,000 / 30', ai: 'ai_crystal_omni' },
+  { stage: 'crystals', stageName: '第一阶段：已收录水晶', id: 'crystal_fire', name: '火之水晶', hp: 75000, atk: 175, def: 60, mdef: 75, spd: 58, rewards: '5,000 / 8,000 / 30', ai: 'ai_crystal_omni' },
+  { stage: 'crystals', stageName: '第一阶段：已收录水晶', id: 'crystal_earth', name: '土之水晶', hp: 88000, atk: 190, def: 90, mdef: 60, spd: 42, rewards: '5,000 / 8,000 / 30', ai: 'ai_crystal_omni' },
+  { stage: 'crystals', stageName: '第一阶段：已收录水晶', id: 'crystal_wood', name: '木之水晶', hp: 70000, atk: 150, def: 55, mdef: 85, spd: 50, rewards: '5,000 / 8,000 / 30', ai: 'ai_crystal_omni' },
+  { stage: 'crystals', stageName: '第一阶段：已收录水晶', id: 'crystal_light', name: '光明水晶', hp: 80000, atk: 165, def: 75, mdef: 95, spd: 60, rewards: '5,000 / 8,000 / 30', ai: 'ai_crystal_omni' },
+  { stage: 'crystals', stageName: '第一阶段：已收录水晶', id: 'crystal_dark', name: '黑暗水晶', hp: 82000, atk: 185, def: 70, mdef: 70, spd: 62, rewards: '5,000 / 8,000 / 30', ai: 'ai_crystal_omni' },
+  { stage: 'crystals', stageName: '第一阶段：已收录水晶', id: 'crystal_wind', name: '风之水晶', hp: 68000, atk: 155, def: 50, mdef: 65, spd: 75, rewards: '5,000 / 8,000 / 30', ai: 'ai_crystal_omni' },
+  { stage: 'crystals', stageName: '第一阶段：已收录水晶', id: 'crystal_thunder', name: '雷之水晶', hp: 76000, atk: 180, def: 62, mdef: 70, spd: 65, rewards: '5,000 / 8,000 / 30', ai: 'ai_crystal_omni' },
   { stage: 'elements', stageName: '第二阶段：五行圣所', id: 'element_metal', name: '金行灵神', hp: 95000, atk: 200, def: 120, mdef: 60, spd: 48, rewards: '6,000 / 10,000 / 35', ai: 'ai_element_metal' },
   { stage: 'elements', stageName: '第二阶段：五行圣所', id: 'element_wood', name: '木行灵神', hp: 85000, atk: 150, def: 70, mdef: 110, spd: 52, rewards: '6,000 / 10,000 / 35', ai: 'ai_element_wood' },
   { stage: 'elements', stageName: '第二阶段：五行圣所', id: 'element_water', name: '水行灵神', hp: 90000, atk: 165, def: 80, mdef: 100, spd: 56, rewards: '6,000 / 10,000 / 35', ai: 'ai_element_water' },
   { stage: 'elements', stageName: '第二阶段：五行圣所', id: 'element_fire', name: '火行灵神', hp: 92000, atk: 220, def: 75, mdef: 75, spd: 64, rewards: '6,000 / 10,000 / 35', ai: 'ai_element_fire' },
   { stage: 'elements', stageName: '第二阶段：五行圣所', id: 'element_earth', name: '土行灵神', hp: 105000, atk: 210, def: 110, mdef: 70, spd: 40, rewards: '6,000 / 10,000 / 35', ai: 'ai_element_earth' },
-  { stage: 'planets', stageName: '第三阶段：九大行星', id: 'planet_mercury', name: '水星守卫·墨丘利', hp: 95000, atk: 205, def: 75, mdef: 85, spd: 95, rewards: '12,000 / 15,000 / 50', ai: 'ai_planet_mercury' },
-  { stage: 'planets', stageName: '第三阶段：九大行星', id: 'planet_venus', name: '金星守卫·维纳斯', hp: 102000, atk: 185, def: 80, mdef: 110, spd: 72, rewards: '12,000 / 15,000 / 50', ai: 'ai_planet_venus' },
-  { stage: 'planets', stageName: '第三阶段：九大行星', id: 'planet_earth', name: '地球守卫·盖亚', hp: 120000, atk: 215, def: 115, mdef: 95, spd: 60, rewards: '12,000 / 15,000 / 50', ai: 'ai_planet_earth' },
-  { stage: 'planets', stageName: '第三阶段：九大行星', id: 'planet_mars', name: '火星守卫·阿瑞斯', hp: 115000, atk: 245, def: 85, mdef: 70, spd: 78, rewards: '12,000 / 15,000 / 50', ai: 'ai_planet_mars' },
-  { stage: 'planets', stageName: '第三阶段：九大行星', id: 'planet_jupiter', name: '木星守卫·朱庇特', hp: 135000, atk: 225, def: 95, mdef: 115, spd: 68, rewards: '15,000 / 20,000 / 60', ai: 'ai_planet_jupiter' },
-  { stage: 'planets', stageName: '第三阶段：九大行星', id: 'planet_saturn', name: '土星守卫·萨图恩', hp: 128000, atk: 210, def: 125, mdef: 100, spd: 55, rewards: '15,000 / 20,000 / 60', ai: 'ai_planet_saturn' },
-  { stage: 'planets', stageName: '第三阶段：九大行星', id: 'planet_uranus', name: '天王星守卫·乌拉诺斯', hp: 122000, atk: 195, def: 90, mdef: 120, spd: 74, rewards: '15,000 / 20,000 / 60', ai: 'ai_planet_uranus' },
-  { stage: 'planets', stageName: '第三阶段：九大行星', id: 'planet_neptune', name: '海王星守卫·涅普顿', hp: 130000, atk: 200, def: 95, mdef: 125, spd: 76, rewards: '15,000 / 20,000 / 60', ai: 'ai_planet_neptune' },
-  { stage: 'planets', stageName: '第三阶段：九大行星', id: 'planet_pluto', name: '冥王星守卫·普路托', hp: 140000, atk: 230, def: 105, mdef: 130, spd: 70, rewards: '18,000 / 25,000 / 75', ai: 'ai_planet_pluto' },
+  { stage: 'planets', stageName: '第三阶段：已收录行星', id: 'planet_mercury', name: '水星守卫·墨丘利', hp: 95000, atk: 205, def: 75, mdef: 85, spd: 95, rewards: '12,000 / 15,000 / 50', ai: 'ai_planet_mercury' },
+  { stage: 'planets', stageName: '第三阶段：已收录行星', id: 'planet_venus', name: '金星守卫·维纳斯', hp: 102000, atk: 185, def: 80, mdef: 110, spd: 72, rewards: '12,000 / 15,000 / 50', ai: 'ai_planet_venus' },
+  { stage: 'planets', stageName: '第三阶段：已收录行星', id: 'planet_earth', name: '地球守卫·盖亚', hp: 120000, atk: 215, def: 115, mdef: 95, spd: 60, rewards: '12,000 / 15,000 / 50', ai: 'ai_planet_earth' },
+  { stage: 'planets', stageName: '第三阶段：已收录行星', id: 'planet_mars', name: '火星守卫·阿瑞斯', hp: 115000, atk: 245, def: 85, mdef: 70, spd: 78, rewards: '12,000 / 15,000 / 50', ai: 'ai_planet_mars' },
+  { stage: 'planets', stageName: '第三阶段：已收录行星', id: 'planet_jupiter', name: '木星守卫·朱庇特', hp: 135000, atk: 225, def: 95, mdef: 115, spd: 68, rewards: '15,000 / 20,000 / 60', ai: 'ai_planet_jupiter' },
+  { stage: 'planets', stageName: '第三阶段：已收录行星', id: 'planet_saturn', name: '土星守卫·萨图恩', hp: 128000, atk: 210, def: 125, mdef: 100, spd: 55, rewards: '15,000 / 20,000 / 60', ai: 'ai_planet_saturn' },
+  { stage: 'planets', stageName: '第三阶段：已收录行星', id: 'planet_uranus', name: '天王星守卫·乌拉诺斯', hp: 122000, atk: 195, def: 90, mdef: 120, spd: 74, rewards: '15,000 / 20,000 / 60', ai: 'ai_planet_uranus' },
+  { stage: 'planets', stageName: '第三阶段：已收录行星', id: 'planet_neptune', name: '海王星守卫·涅普顿', hp: 130000, atk: 200, def: 95, mdef: 125, spd: 76, rewards: '15,000 / 20,000 / 60', ai: 'ai_planet_neptune' },
+  { stage: 'planets', stageName: '第三阶段：已收录行星', id: 'planet_pluto', name: '冥王星守卫·普路托', hp: 140000, atk: 230, def: 105, mdef: 130, spd: 70, rewards: '18,000 / 25,000 / 75', ai: 'ai_planet_pluto' },
   { stage: 'sol', stageName: '第四阶段：终焉日核', id: 'boss_sol_invictus', name: '太阳·终焉神威', hp: 360000, atk: 260, def: 130, mdef: 130, spd: 88, rewards: '50,000 / 99,999 / 100', ai: 'ai_sol_invictus' }
 ]
+
+const void23StageCount = (stage: 'crystals' | 'elements' | 'planets' | 'sol') =>
+  void23BossesList.filter(b => b.stage === stage).length
+
+const void23StageTabs = [
+  { key: 'all' as const, label: '全部阶段', count: void23BossesList.length },
+  { key: 'crystals' as const, label: `一阶·已收录水晶 (${void23StageCount('crystals')})`, count: void23StageCount('crystals') },
+  { key: 'elements' as const, label: `二阶·已收录圣所 (${void23StageCount('elements')})`, count: void23StageCount('elements') },
+  { key: 'planets' as const, label: `三阶·已收录行星 (${void23StageCount('planets')})`, count: void23StageCount('planets') },
+  { key: 'sol' as const, label: '四阶·终焉日核', count: void23StageCount('sol') }
+]
+
 
 const filteredVoid23Bosses = computed(() => {
   return void23BossesList.filter(b => {
