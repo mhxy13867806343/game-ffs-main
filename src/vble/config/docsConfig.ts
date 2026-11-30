@@ -77,7 +77,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '07_SIDEQUESTS_SECRETS',
     title: '十大支线、迷你游戏与秘宝 (Sidequests & Secrets)',
     category: '隐藏探索',
-    summary: '莫古利网络、八大名琴试炼、蜃气楼幻村、支线状态机与金碟赌场/斗技场数值法则。',
+    summary: '莫古利网络、名琴试炼、蜃气楼幻村、支线状态机与金碟赌场/斗技场数值法则。',
     keyFeatures: ['十大支线完整数据表', '支线推进状态机', '斗技场与金碟赌场公式', '奥丁 1 分钟限时斩铁', '门户对照：SQ-01 只读资料卡', '门户对照：支线总表与赛鸟赔率台'],
     relatedRoute: { label: '支线寻宝与秘闻', path: '/vble/sidequests', icon: '🧭' }
   },
@@ -257,7 +257,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '27_CROSS_WORLD_BOSSES_AND_MONSTERS_SPEC',
     title: '跨界首领生态与全域魔物全景大典 (Cross-World Bosses & Global Bestiary)',
     category: '首领生态',
-    summary: '130KB 全景大典，含 14 章节 B0001-B0650 全量魔物主索引、跨卷映射、抗性序列与极罕掉落矩阵。',
+    summary: '130KB 全景大典，含 B0001-B0650 魔物主索引、跨卷映射、抗性序列与极罕掉落矩阵。',
     keyFeatures: ['B0001-B0650全量主索引', '跨界首领矩阵', '反击轴与行动序列', '极罕掉落率与素材表', '门户对照指针：见VOL.17附录D对照'],
     relatedRoute: { label: '全域魔物图鉴库', path: '/vble/monsters', icon: '🐉' }
   }
