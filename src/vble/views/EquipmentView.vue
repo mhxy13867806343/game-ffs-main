@@ -935,7 +935,7 @@
           </div>
         </div>
 
-        <!-- 四大铭文预设 Presets -->
+        <!-- 铭文预设 Presets ({{ runeInscriptions.length }}) -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div
             v-for="inscription in runeInscriptions"
@@ -1156,7 +1156,7 @@
               <span>👑</span> 全域太古神兵圣遗物灵髓注能、永恒传世精炼与神格觉醒工坊
             </h2>
             <p class="text-xs text-gray-300 mt-1 max-w-3xl leading-relaxed">
-              对齐 Godot 4.6 LTS 圣遗物灵髓注能与神性破限标准：深度覆盖四大圣遗物神格流派、四维连续注能参数、三大传世神兵保护断路器、五阶段神格觉醒仿真推演与防伪证书导出。
+              对齐 Godot 4.6 LTS 圣遗物灵髓注能与神性破限标准：深度覆盖 {{ essenceArchetypes.length }} 大圣遗物神格流派、四维连续注能参数、三大传世神兵保护断路器、五阶段神格觉醒仿真推演与防伪证书导出。
             </p>
           </div>
 
@@ -1170,7 +1170,7 @@
           </div>
         </div>
 
-        <!-- 四大圣遗物神格流派选择卡 -->
+        <!-- 圣遗物神格流派选择卡 -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div
             v-for="arch in essenceArchetypes"
@@ -1518,7 +1518,7 @@
           </div>
         </div>
 
-        <!-- 四大太古神兵原型选择 -->
+        <!-- 太古神兵原型选择 ({{ relicArchetypes.length }}) -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div
             v-for="archetype in relicArchetypes"
@@ -3109,7 +3109,7 @@ const relicArchetypes = [
     icon: '🪄',
     typeTag: '以太全知',
     tagClass: 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30',
-    desc: '调律太古四大元素禁咒，使所有高阶禁忌黑白魔法法力消耗降为 1。',
+    desc: '调律太古元素禁咒，使所有高阶禁忌黑白魔法法力消耗降为 1。',
     specialization: 'MP 消耗锁定 1 / 暴击率 100%'
   },
   {
