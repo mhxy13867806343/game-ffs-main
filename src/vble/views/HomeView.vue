@@ -1951,7 +1951,7 @@ const selectedPortalDagLayer = ref('ALL')
 const portal27VolumesList = [
   { vol: 'VOL.01', layer: 'L1', badge: '节拍真源', title: '世界圣经与叙事世界观', contractSummary: '主线节拍追踪矩阵、Safe Landing 平原回弹与 WLD-AC-01~05', docPath: '/vble/docs/01_WORLD_BIBLE', studioPath: '/vble/story', studioLabel: '编年史节拍工坊' },
   { vol: 'VOL.02', layer: 'L2', badge: 'DNG-AC-01~06', title: '迷宫拓扑与特殊地宫状态机', contractSummary: 'Karnak 600s逃脱、Fork Tower双塔隔离、沉没塔420s氧气、大海沟熔岩与冥界魂火', docPath: '/vble/docs/02_DUNGEON_TOPOLOGY', studioPath: '/vble/dungeons', studioLabel: '地宫状态机工坊' },
-  { vol: 'VOL.03', layer: 'L4', badge: '16首领总表', title: '首领攻坚全书与反击熔断', contractSummary: 'T1~T4 16首领参数、死神判官天平断头台、3层反击熔断与吉尔伽美什6战源氏偷盗', docPath: '/vble/docs/03_BOSS_TACTICS', studioPath: '/vble/boss-tactics', studioLabel: '16首领攻坚工坊' },
+  { vol: 'VOL.03', layer: 'L4', badge: '首领总表', title: '首领攻坚全书与反击熔断', contractSummary: 'T1~T4 首领参数、死神判官天平断头台、3层反击熔断与吉尔伽美什6战源氏偷盗', docPath: '/vble/docs/03_BOSS_TACTICS', studioPath: '/vble/boss-tactics', studioLabel: '首领攻坚工坊' },
   { vol: 'VOL.04', layer: 'L3', badge: '21职业对齐', title: '职业体系与水晶解锁批次', contractSummary: '1+6+5+4+4+1=21职水晶批次、Lv.8=400 AP、继承池max()与转职HP等比换算', docPath: '/vble/docs/04_JOB_SYSTEM', studioPath: '/vble/jobs', studioLabel: '水晶职业契约工坊' },
   { vol: 'VOL.05', layer: 'L3', badge: '掷金击/50%回购', title: '神兵矩阵与宏观经济', contractSummary: '武士掷金击 (GilSpent=Lv×50) 分摊算式、50%向下取整回购与关键神兵禁售保护', docPath: '/vble/docs/05_EQUIPMENT_ECONOMY', studioPath: '/vble/economy', studioLabel: '宏观经济工坊' },
   { vol: 'VOL.06', layer: 'L2', badge: '9×7地形矩阵', title: '多维载具与乘降状态机', contractSummary: '7大载具参数、9×7地形停靠矩阵 (LandingCheck)、黑鸟密林降落与3秒返巢', docPath: '/vble/docs/06_TRAVEL_VEHICLES', studioPath: '/vble/vehicles', studioLabel: '全地形载具工坊' },
