@@ -48,7 +48,7 @@
           <span class="text-[10px] opacity-70 group-hover:translate-x-0.5 transition-transform">→</span>
         </router-link>
         <router-link
-          to="/vble/docs/SKY_CITY_TOWNS"
+          to="/vble/docs/21_SKY_CITY_TOWNS"
           class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sky-900/60 text-sky-200 border border-sky-500/40 hover:bg-sky-800/80 hover:text-white transition-all shadow-sm group"
         >
           <span>🏰</span>
@@ -56,7 +56,7 @@
           <span class="text-[10px] opacity-70 group-hover:translate-x-0.5 transition-transform">→</span>
         </router-link>
         <router-link
-          to="/vble/docs/AMAZON_ECOLOGY"
+          to="/vble/docs/22_AMAZON_ECOLOGY"
           class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-900/60 text-emerald-200 border border-emerald-500/40 hover:bg-emerald-800/80 hover:text-white transition-all shadow-sm group"
         >
           <span>🌴</span>
@@ -64,7 +64,7 @@
           <span class="text-[10px] opacity-70 group-hover:translate-x-0.5 transition-transform">→</span>
         </router-link>
         <router-link
-          to="/vble/docs/SCENE_GENERATION"
+          to="/vble/docs/24_SCENE_GENERATION"
           class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-teal-900/60 text-teal-200 border border-teal-500/40 hover:bg-teal-800/80 hover:text-white transition-all shadow-sm group"
         >
           <span>🌐</span>
