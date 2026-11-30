@@ -23,7 +23,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '01_WORLD_BIBLE',
     title: '世界圣经与叙事世界观 (World Bible & Narrative Design)',
     category: '叙事架构',
-    summary: '奠定泰空、巴尔、第三融合世界以及虚无次元的宇宙观与三大世代历史编年史，含 44 节拍主线追踪矩阵。',
+    summary: '奠定泰空、巴尔、第三融合世界以及虚无次元的宇宙观与三大世代历史编年史，含主线节拍追踪矩阵。',
     keyFeatures: ['四大始源水晶法则', '艾克斯德斯千年起源', '主线节拍追踪矩阵', '虚空裂隙坍缩原理', '门户对照：WLD-C02 命名台账（未裁定）'],
     relatedRoute: { label: '史诗剧情编年史', path: '/vble/story', icon: '📜' }
   },
@@ -230,7 +230,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '24_SCENE_GENERATION',
     title: '全域场景生成与无缝时空流转 (Chapter & Scene Generation Spec)',
     category: '系统底层',
-    summary: '30 章节至 44 节拍运行时映射表、场景实例化状态机、补充调色板矩阵与无缝流式加载。',
+    summary: '编年史至节拍运行时映射表、场景实例化状态机、补充调色板矩阵与无缝流式加载。',
     keyFeatures: ['编年史至节拍映射表', '场景实例化状态机', '补充视觉调色板矩阵', '节点对象池零GC回收', '门户对照：编年史节拍映射桥'],
     relatedRoute: { label: '世界区域与风土志', path: '/vble/scenes', icon: '🌌' }
   },
