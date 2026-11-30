@@ -232,11 +232,10 @@
     <n-card class="mb-4 bg-slate-900/80 border-slate-800" title="🌐 六大维度全域空间行进拓扑轴 (配置化数据驱动)">
       <div class="flex flex-wrap items-center gap-2">
         <template v-for="(node, index) in dungeonProgression" :key="node.id">
-          <button
-            type="button"
-            class="p-0 border-0 bg-transparent rounded-full cursor-pointer hover:scale-105 transition-transform focus-visible:(outline outline-2 outline-cyan-400 outline-offset-2)"
-            :aria-label="`按名称筛选：${node.name}`"
-            @click="searchQuery = node.name"
+          <router-link
+            :to="'/vble/dungeons/' + node.id"
+            class="inline-flex rounded-full focus-visible:(outline outline-2 outline-cyan-400 outline-offset-2) hover:scale-105 transition-transform"
+            :aria-label="`打开地城档案：${node.name}`"
           >
             <n-tag
               :type="node.type"
@@ -246,7 +245,7 @@
             >
               {{ node.name }}
             </n-tag>
-          </button>
+          </router-link>
           <span v-if="index < dungeonProgression.length - 1" class="text-cyan-400 font-bold">&rarr;</span>
         </template>
       </div>
