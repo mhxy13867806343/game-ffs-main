@@ -1149,6 +1149,27 @@ const allIndexedResults = computed(() => {
     }
   })
 
+
+  // 13. 防具与饰品（GAME_DATABASE.armors）
+  ;(db.armors || []).forEach((ar: any) => {
+    const text = (ar.name + (ar.type || '') + (ar.effect || '') + (ar.origin || '') + (ar.stats || '')).toLowerCase()
+    if (text.includes(q)) {
+      results.push({
+        key: `armor-${ar.id}`,
+        id: ar.id,
+        name: ar.name,
+        category: 'gear',
+        categoryName: '防具饰品',
+        icon: '🛡️',
+        tagType: 'warning',
+        sourcePath: `/vble/armors/${ar.id}`,
+        desc: ar.effect || ar.stats,
+        extra: `类型: ${ar.type || '未标注'} · 稀有度: ${ar.rarity || '未标注'}`,
+        raw: ar
+      })
+    }
+  })
+
   return results
 })
 
