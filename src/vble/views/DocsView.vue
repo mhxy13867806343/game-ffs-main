@@ -1462,9 +1462,9 @@ const topologyResult = computed(() => {
   } else if (curCode === '09_VOID_CASTLE') {
     return {
       score: 98,
-      summary: '次元之隙四阶空间折叠与九大行星引力矩阵完备',
+      summary: '次元之隙四阶空间折叠与行星引力矩阵',
       gdscript: 'celestial_gravity.gd',
-      bindingDesc: '流沙、蜃楼、齿轮与奇点四阶湮灭空间，九大行星战场环境引力流速与大十字异常防御。',
+      bindingDesc: '流沙、蜃楼、齿轮与奇点四阶湮灭空间，行星战场环境引力流速与大十字异常防御。',
       nodes: [
         { name: 'Vol.01 始源圣经', type: '上游溯源', icon: '💎', role: '虚无之力封印破裂与世界交汇', tagType: 'info' as const },
         { name: 'Vol.09 虚空天体与终焉', type: '当前核心', icon: '🪐', role: '行星投影引力阻尼与奇点坍缩', tagType: 'success' as const },
