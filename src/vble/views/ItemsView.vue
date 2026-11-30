@@ -337,6 +337,14 @@
             </div>
             <div class="text-[10px] text-gray-300">{{ armor.origin }}</div>
           </div>
+
+          <div class="pt-2 mt-1 border-t border-slate-800/80 flex justify-end">
+            <router-link :to="'/vble/armors/' + armor.id">
+              <n-button size="tiny" round secondary type="warning">
+                独立档案 →
+              </n-button>
+            </router-link>
+          </div>
         </div>
       </n-card>
     </div>
