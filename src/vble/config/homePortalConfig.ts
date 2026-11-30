@@ -21,7 +21,7 @@ export interface CarouselBanner {
 export const homeCarouselBanners: CarouselBanner[] = [
   {
     id: 'b-1',
-    title: '全新史诗篇章：双月宇宙与光暗三十章节主线单机全剧情开放！',
+    title: '全新史诗篇章：双月宇宙与光暗主线单机全剧情开放！',
     tag: '版本巨献',
     image: '/images/title-banner.png',
     link: '/vble/story',
@@ -683,7 +683,7 @@ export const homeNewsList: NewsArticle[] = [
 《最终幻想：时空之轮》V2.2 离线单机正式版本现已全面开放！玩家无需连接任何网络服务器，即可在单机环境中畅享纯正的黄金时代 JRPG 沉浸体验。
 
 #### 🎯 核心特性清单
-1. **三十章主线战役完整开放**：
+1. **主线战役完整开放**：
    - 始源神殿的裂变，双月宇宙的光暗双线纠葛，向虚无核心进军的终极决战。
    - 所有剧情节点、支线谜题、迷宫机关均实现纯单机无障碍运行。
 
