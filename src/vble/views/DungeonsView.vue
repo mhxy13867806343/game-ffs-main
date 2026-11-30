@@ -9,13 +9,13 @@
             <span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 font-mono font-bold text-xs border border-purple-500/30">
               VBLE Dungeon Topology, Special State-Machines &amp; Ruin Meteor Reef Studio v2.2.364
             </span>
-            <span class="text-xs text-gray-400">全域空间解构、五大秘境特例状态机与陨星之礁登礁返海合同</span>
+            <span class="text-xs text-gray-400">全域空间解构、{{ vol02SpecialDungeonRules.length }} 大秘境特例状态机与陨星之礁登礁返海合同</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
             <span>🏛️</span> 全域地貌拓扑与地宫导览：秘境机制、隐秘通道与多维裂隙坍缩工坊
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
-            纵览苍穹、地表、深海、地狱冥界与终局虚无；收录全域 {{ dungeons.length }} 处地宫与探索地点。实装六大维度全域空间行进拓扑轴、实景走格子动态战争迷雾与多维裂隙重力坍缩逃逸推演沙盘。
+            纵览苍穹、地表、深海、地狱冥界与终局虚无；收录全域 {{ dungeons.length }} 处地宫与探索地点。实装全域空间行进拓扑轴、实景走格子动态战争迷雾与多维裂隙重力坍缩逃逸推演沙盘。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
@@ -110,7 +110,7 @@
       </div>
     </div>
 
-    <!-- ☄️ VOL.02 五大核心地宫特例状态机 & VOL.23 陨星之礁 (2428,320) 船态登礁/返海协议与 RMR-T01~T09 验收沙盘 -->
+    <!-- ☄️ VOL.02 核心地宫特例状态机 & VOL.23 陨星之礁 (2428,320) 船态登礁/返海协议与 RMR-T01~T09 验收沙盘 -->
     <div id="vol02-vol23-dungeon-contract-studio" class="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-[#141129]/95 via-[#10182d]/95 to-[#0b1020]/95 border border-cyan-500/40 shadow-[0_0_30px_rgba(6,182,212,0.16)] space-y-5">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-cyan-500/20 pb-4">
         <div>
@@ -119,7 +119,7 @@
               VOL.02 §5-§7 &amp; VOL.23 APPENDIX B/C AUTHORIZED CONTRACTS
             </span>
             <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
-              <span>☄️</span> 五大核心地宫特殊机制状态机 &amp; 陨星之礁 (2428,320) 登礁/返海安全协议沙盘
+              <span>☄️</span> {{ vol02SpecialDungeonRules.length }} 大核心地宫特殊机制状态机 &amp; 陨星之礁 (2428,320) 登礁/返海安全协议沙盘
             </h2>
           </div>
           <p class="text-xs text-gray-400 mt-1">
@@ -136,7 +136,7 @@
               : 'bg-slate-900 text-gray-300 border-slate-700 hover:text-white'"
             @click="vol02Vol23Tab = 'vol02'"
           >
-            🏛️ VOL.02 五大地宫特例状态机与验收
+            🏛️ VOL.02 {{ vol02SpecialDungeonRules.length }} 大地宫特例状态机与验收
           </button>
           <button
             type="button"
@@ -151,7 +151,7 @@
         </div>
       </div>
 
-      <!-- Tab 1: VOL.02 五大地宫特殊机制状态机与大海沟步损推演 -->
+      <!-- Tab 1: VOL.02 地宫特殊机制状态机与大海沟步损推演 -->
       <div v-if="vol02Vol23Tab === 'vol02'" class="space-y-4 text-xs">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           <div
@@ -229,7 +229,7 @@
     </div>
 
     <!-- 拓扑演进流 -->
-    <n-card class="mb-4 bg-slate-900/80 border-slate-800" title="🌐 六大维度全域空间行进拓扑轴 (配置化数据驱动)">
+    <n-card class="mb-4 bg-slate-900/80 border-slate-800" title="🌐 全域空间行进拓扑轴 (配置化数据驱动)">
       <div class="flex flex-wrap items-center gap-2">
         <template v-for="(node, index) in dungeonProgression" :key="node.id">
           <router-link
@@ -392,7 +392,7 @@
               <span>🧭</span> 核心探索法则：动态战争迷雾 (Fog of War) × 环境极限制约沙盘
             </div>
             <p class="text-gray-400 text-[11px]">
-              支持在四大经典终极地宫之间即时跃迁；移动触发视野驱散（曼哈顿半径视野），实时演算落穴、熔岩毒沼、双生禁制与水下氧气损耗。配备盗贼鹰眼洞悉与风水师全息浮空术！
+              支持在经典终极地宫之间即时跃迁；移动触发视野驱散（曼哈顿半径视野），实时演算落穴、熔岩毒沼、双生禁制与水下氧气损耗。配备盗贼鹰眼洞悉与风水师全息浮空术！
             </p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
@@ -1147,8 +1147,8 @@
       </div>
     </n-card>
 
-    <!-- 全域六大隐藏秘境地下城勘探大典 (基于桌面 Godot 2026-10 最新实机实装规范) -->
-    <n-card class="mb-5 bg-gradient-to-br from-slate-900/95 via-indigo-950/40 to-slate-900/95 border-indigo-800/60 shadow-xl" title="🗺️ 全域六大高阶探索秘境：地宫机关、实机坐标与拓扑解谜指南">
+    <!-- 全域隐藏秘境地下城勘探大典 (基于桌面 Godot 2026-10 最新实机实装规范) -->
+    <n-card class="mb-5 bg-gradient-to-br from-slate-900/95 via-indigo-950/40 to-slate-900/95 border-indigo-800/60 shadow-xl" title="🗺️ 全域高阶探索秘境：地宫机关、实机坐标与拓扑解谜指南">
       <template #header-extra>
         <n-tag type="warning" size="small" round strong>实机引擎静态场景真实验证</n-tag>
       </template>
@@ -1324,7 +1324,7 @@
             <span>🗝️</span> 全域秘境机关解密、隐秘通道与多维宝箱推演工坊
           </h2>
           <p class="text-xs text-gray-300 mt-1 max-w-3xl leading-relaxed">
-            深入太古神殿机关核心！支持四大经典秘境（穆亚金字塔、封印城库扎、双子分歧之塔、次元狭缝回廊）拓扑排查，涵盖盗贼隐秘暗墙探查、风水士陷阱落穴轻足规避、四联动机关拉杆解密与真伪宝箱甄别系统。
+            深入太古神殿机关核心！支持 {{ sanctuaryList.length }} 大经典秘境（穆亚金字塔、封印城库扎、双子分歧之塔、次元狭缝回廊）拓扑排查，涵盖盗贼隐秘暗墙探查、风水士陷阱落穴轻足规避、四联动机关拉杆解密与真伪宝箱甄别系统。
           </p>
         </div>
 
@@ -1356,7 +1356,7 @@
 
       <!-- 三栏主推演工作台 -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- 栏 1: 四大太古秘境与探险队拓扑 -->
+        <!-- 栏 1: 太古秘境与探险队拓扑 -->
         <div class="p-5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-4 flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
@@ -1896,7 +1896,7 @@
             <span>⚔️</span> 全域高难地宫迷宫探险、机关陷阱解密与守护领主狂暴破限工坊
           </h2>
           <p class="text-xs text-gray-300 mt-1 max-w-2xl leading-relaxed">
-            对齐 Godot 4.6 LTS 高阶地宫与守门 BOSS 狂暴状态机规范：深度解密四大地宫守门领主、四维连续地宫参数、三大绝境断路器、五阶段地宫攻坚仿真推演与防伪证书导出。
+            对齐 Godot 4.6 LTS 高阶地宫与守门 BOSS 狂暴状态机规范：深度解密 {{ guardianArchetypes.length }} 大地宫守门领主、四维连续地宫参数、三大绝境断路器、五阶段地宫攻坚仿真推演与防伪证书导出。
           </p>
         </div>
 
@@ -1910,7 +1910,7 @@
         </div>
       </div>
 
-      <!-- 四大地宫守门领主选择卡 -->
+      <!-- 地宫守门领主选择卡 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div
           v-for="g in guardianArchetypes"
@@ -2256,7 +2256,7 @@
         </div>
       </div>
 
-      <!-- 四大地宫拓扑机关原型 -->
+      <!-- 地宫拓扑机关原型 -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div
           v-for="archetype in secretChainArchetypes"
@@ -3206,7 +3206,7 @@ const sanctuaryList: SanctuaryItem[] = [
     icon: '🏰',
     tier: '神兵祭坛 (SSS)',
     dangerLevel: '超维禁地',
-    description: '十二太古封印神兵的供奉圣殿，由古代石化盾龙守卫，地下三层拥有绝对反重力深井。',
+    description: '太古封印神兵的供奉圣殿，由古代石化盾龙守卫，地下三层拥有绝对反重力深井。',
     gimmick: '盾龙石化反击 + 太古神兵封印锁柱 + 反物质吸光井',
     clue: '四拉杆必须依照【偶数推下，奇数拉起】解除神兵石化力场',
     chestName: '太古神兵封印石 (Ancient Sealed Stone)',
@@ -4063,7 +4063,7 @@ const secretChainArchetypes = [
     icon: '🏛️',
     typeTag: '符文重力锁',
     tagClass: 'bg-amber-500/20 text-amber-300 border border-amber-500/30',
-    desc: '十二星座符文石板与重力感应机关，分兵四角同频踩踏即可滑开真神封印壁。',
+    desc: '星座符文石板与重力感应机关，分兵四角同频踩踏即可滑开真神封印壁。',
     chainMechanism: '四角重力联动 / 星座同频',
     topologyDim: '三层非欧立体回廊'
   },
