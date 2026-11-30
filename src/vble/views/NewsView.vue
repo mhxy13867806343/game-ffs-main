@@ -2482,7 +2482,7 @@ const worldlinesList: WorldlineDef[] = [
     icon: '🌱',
     era: '秩序时代',
     epochRange: '纪元 -1000 ~ 0 年',
-    summary: '四大水晶秩序井然，人类城邦泰空、沃鲁斯繁荣发展，虚无奇点被死死封印在深渊裂缝。',
+    summary: '水晶秩序井然，人类城邦泰空、沃鲁斯繁荣发展，虚无奇点被死死封印在深渊裂缝。',
     dominantFaction: '泰空王国圣骑士团 / 四水晶先知行会',
     tagType: 'success',
     stateBadge: 'I 阶 · 始源稳固态'
