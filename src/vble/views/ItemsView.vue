@@ -226,7 +226,7 @@
         </template>
         <div class="space-y-3 text-xs leading-relaxed">
           <p class="text-gray-300">
-            源自经典始源 FF1 史诗委托链（<code>ff1_crown_quest.gd</code>），四大核心道具层层递进，贯穿沼泽洞窟、玛托雅洞窟与精灵城堡：
+            源自经典始源 FF1 史诗委托链（<code>ff1_crown_quest.gd</code>），核心道具层层递进，贯穿沼泽洞窟、玛托雅洞窟与精灵城堡：
           </p>
           <div class="space-y-2">
             <div class="p-2 bg-slate-900/90 rounded border border-slate-800 flex items-center justify-between">
@@ -590,13 +590,13 @@
             </div>
           </div>
           <div class="flex items-center gap-2 self-start sm:self-auto">
-            <n-tag type="info" size="small" round>4 大重铸流派</n-tag>
+            <n-tag type="info" size="small" round>{{ reforgeArchetypes.length }} 大重铸流派</n-tag>
             <n-tag type="success" size="small" round>零碎裂安全保底</n-tag>
           </div>
         </div>
       </div>
 
-      <!-- 四大重铸流派选择卡 -->
+      <!-- 重铸流派选择卡 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div
           v-for="arch in reforgeArchetypes"
@@ -980,7 +980,7 @@
         </div>
       </div>
 
-      <!-- 四大炼金流派原型卡 -->
+      <!-- 炼金流派原型卡 ({{ brewingArchetypes.length }}) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div
           v-for="archetype in brewingArchetypes"
