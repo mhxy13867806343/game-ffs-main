@@ -342,6 +342,7 @@ const routes: RouteRecordRaw[] = [
   { path: '/stages', redirect: '/feather/stages' },
   // 兼容老路径直接重定向到 /vble/*
   { path: '/docs', redirect: '/vble/docs' },
+  { path: '/docs/:code', redirect: to => `/vble/docs/${to.params.code}` },
   { path: '/story', redirect: '/vble/story' },
   { path: '/characters', redirect: '/vble/characters' },
   { path: '/monsters', redirect: '/vble/monsters' },
