@@ -25,7 +25,7 @@
     <div v-if="!boss" class="p-12 text-center rounded-2xl bg-slate-900/90 border border-red-500/30">
       <div class="text-4xl mb-3">⚠️</div>
       <h2 class="text-xl font-bold text-white mb-2">未找到首领攻坚档案</h2>
-      <p class="text-sm text-slate-300 mb-4">该首领尚未记录在战术雷达中，请核对首领代号。</p>
+      <p class="text-sm text-slate-300 mb-4">该首领 ID 不在当前网页归档中，请从首领战术列表重新进入。</p>
       <router-link to="/vble/boss-tactics">
         <n-button type="primary" round>返回首领攻坚列表</n-button>
       </router-link>
