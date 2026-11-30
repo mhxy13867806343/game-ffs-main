@@ -4063,7 +4063,7 @@ const secretChainArchetypes = [
     icon: '🏛️',
     typeTag: '符文重力锁',
     tagClass: 'bg-amber-500/20 text-amber-300 border border-amber-500/30',
-    desc: '十二星座符文石板与重力感应机关，分兵四角同频踩踏即可滑开真神封印壁。',
+    desc: '星座符文石板与重力感应机关，分兵四角同频踩踏即可滑开真神封印壁。',
     chainMechanism: '四角重力联动 / 星座同频',
     topologyDim: '三层非欧立体回廊'
   },
