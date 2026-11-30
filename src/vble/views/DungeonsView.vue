@@ -2221,7 +2221,7 @@
       </div>
     </div>
 
-    <!-- 全域十八大地下城空间拓扑、密室锁链与迷宫机关工坊 (v2.2.322 重磅实装) -->
+    <!-- 全域已收录地下城空间拓扑、密室锁链与迷宫机关工坊 -->
     <div id="secret-chain-studio" class="secret-chain-studio p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-slate-900/95 via-purple-950/20 to-slate-900/95 border border-purple-500/40 shadow-[0_0_40px_rgba(168,85,247,0.15)] space-y-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-purple-500/30 pb-4">
         <div>
@@ -2234,7 +2234,7 @@
             </span>
           </div>
           <h2 class="text-xl sm:text-2xl font-black text-white mt-1 flex items-center gap-2">
-            <span>⛓️</span> 全域十八大地下城空间拓扑、密室锁链与迷宫机关工坊
+            <span>⛓️</span> 全域已收录地下城空间拓扑、密室锁链与迷宫机关工坊
           </h2>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl">
             提供重力石板符文锁链、熔岩潮汐浮岛控制阀、以太隐形光桥与莫比乌斯量子坍缩回廊，支持时空回溯防致死断路器与 Godot 4.6 LTS 底层迷宫拓扑求解器。
@@ -4049,7 +4049,7 @@ const copyGuardianScript = () => {
 
 
 // ==========================================
-// 全域十八大地下城空间拓扑、密室锁链与迷宫机关工坊 (v2.2.322)
+// 全域已收录地下城空间拓扑、密室锁链与迷宫机关工坊
 // ==========================================
 const scrollToSecretChainStudio = () => {
   document.getElementById('secret-chain-studio')?.scrollIntoView({ behavior: 'smooth' })
