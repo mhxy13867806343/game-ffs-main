@@ -131,7 +131,7 @@
       </div>
     </div>
 
-    <!-- 🗡️ VOL.05 §1.1/§1.2/§5/§7 五大超越神兵、五大主角专属圣器与 ECO-C01~05 跨卷口径对齐工坊 (v2.2.373) -->
+    <!-- 🗡️ VOL.05 §1.1/§1.2/§5/§7 超越神兵、主角专属圣器与 ECO-C01~05 跨卷口径对齐工坊 (v2.2.373) -->
     <div
       id="vol05-equipment-contract-studio"
       class="p-4 sm:p-6 rounded-2xl bg-gradient-to-br from-slate-950 via-amber-950/15 to-slate-900 border border-amber-500/35 shadow-xl space-y-4"
@@ -170,7 +170,7 @@
         </div>
       </div>
 
-      <!-- Tab 1: 五大超越神兵 & 五大主角专属圣器 -->
+      <!-- Tab 1: 超越神兵 & 主角专属圣器 -->
       <div v-if="vol05EquipTab === 'relics'" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2.5">
           <div class="font-bold text-amber-300 text-sm">👑 §1.1 终焉超越神兵系列 (Ultimate Superboss Relics)</div>
@@ -3330,7 +3330,7 @@ const copyRelicScript = () => {
   message?.success('已复制 Godot 4.6 LTS 太古神兵源码到剪贴板！')
 }
 
-// VOL.05 §1.1/§1.2/§5/§7 五大超越神兵、五大主角专属圣器与 ECO-C01~05 消歧工坊 (v2.2.373)
+// VOL.05 §1.1/§1.2/§5/§7 超越神兵、主角专属圣器与 ECO-C01~05 消歧工坊 (v2.2.373)
 const scrollToVol05EquipmentStudio = () => {
   document.getElementById('vol05-equipment-contract-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
