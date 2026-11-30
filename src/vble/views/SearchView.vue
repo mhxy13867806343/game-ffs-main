@@ -806,9 +806,12 @@ import { useRoute } from 'vue-router'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
 import { mixRecipes } from '../config/mixRecipes'
-import { bossTacticsList } from '../config/bossTactics'
+import { bossTacticsList, hasBossTactic } from '../config/bossTactics'
 import { jobsList } from '../config/jobsConfig'
 import { whitepapersList } from '../config/docsConfig'
+import { teachingsList } from '../config/teachingsConfig'
+import { WORLD_SCENES } from '../config/scenesConfig'
+import { GODOT_NOTICES } from '../config/godotNoticesConfig'
 
 const route = useRoute()
 const message = useMessage()
@@ -847,7 +850,11 @@ const filterCategories = [
   { id: 'doc', name: '架构白皮书', icon: '📚' },
   { id: 'magic', name: '魔法秘术', icon: '✨' },
   { id: 'mix', name: '调合药剂', icon: '⚗️' },
-  { id: 'quest', name: '史诗支线', icon: '📜' }
+  { id: 'quest', name: '史诗支线', icon: '📜' },
+  { id: 'story', name: '剧情纪元', icon: '📖' },
+  { id: 'scene', name: '世界场景', icon: '🗺️' },
+  { id: 'teaching', name: '秘传绝技', icon: '🥋' },
+  { id: 'godot', name: 'Godot 通知', icon: '🛠️' }
 ]
 
 const focalWordOptions = [
@@ -880,7 +887,7 @@ const allIndexedResults = computed(() => {
         categoryName: '魔物首领',
         icon: '👾',
         tagType: 'error',
-        sourcePath: '/vble/monsters',
+        sourcePath: hasBossTactic(m.id) ? `/vble/boss-tactics/${m.id}` : '/vble/monsters',
         desc: `等级 Lv.${m.level} · HP ${m.hp} · 弱点: ${m.weakness || '无'}`,
         extra: `常驻技能: ${(m.skills || []).join('、')}`,
         raw: m
@@ -900,7 +907,7 @@ const allIndexedResults = computed(() => {
         categoryName: '秘境地城',
         icon: '🏰',
         tagType: 'success',
-        sourcePath: '/vble/dungeons',
+        sourcePath: `/vble/dungeons/${map.id}`,
         desc: map.desc,
         extra: `层级: ${map.tier || '未收录'} · 驻留首领: ${map.boss || '未收录'}`,
         raw: map
@@ -920,7 +927,7 @@ const allIndexedResults = computed(() => {
         categoryName: '神兵装备',
         icon: '⚔️',
         tagType: 'warning',
-        sourcePath: '/vble/equipment',
+        sourcePath: `/vble/equipment/${eq.id}`,
         desc: eq.effect,
         extra: `${eq.type} · ${eq.stats}`,
         raw: eq
@@ -958,7 +965,7 @@ const allIndexedResults = computed(() => {
         categoryName: '职业矩阵',
         icon: '🛡️',
         tagType: 'info',
-        sourcePath: '/vble/jobs',
+        sourcePath: `/vble/jobs/${job.id}`,
         desc: job.desc,
         extra: `系别: ${job.type} · 核心技: ${(job.skills || []).map((s: any) => s.name).join('、')}`,
         raw: job
@@ -978,7 +985,7 @@ const allIndexedResults = computed(() => {
         categoryName: '首领攻坚',
         icon: '👹',
         tagType: 'error',
-        sourcePath: '/vble/boss-tactics',
+        sourcePath: `/vble/boss-tactics/${b.id}`,
         desc: `【${b.title}】${b.keyGimmick}`,
         extra: `弱点: ${b.weakness} · 掉落: ${b.rewards}`,
         raw: b
@@ -998,7 +1005,7 @@ const allIndexedResults = computed(() => {
         categoryName: '英雄传记',
         icon: '👥',
         tagType: 'success',
-        sourcePath: '/vble/characters',
+        sourcePath: `/vble/characters/${char.id}`,
         desc: char.bio,
         extra: `极意绝技: ${char.signature_skill}`,
         raw: char
@@ -1018,7 +1025,7 @@ const allIndexedResults = computed(() => {
         categoryName: '幻兽契约',
         icon: '🐉',
         tagType: 'info',
-        sourcePath: '/vble/summons',
+        sourcePath: `/vble/summons/${s.id}`,
         desc: s.skill_desc,
         extra: `${s.skill_name} (${s.cost}) · 试炼: ${s.trial_dungeon}`,
         raw: s
@@ -1061,7 +1068,7 @@ const allIndexedResults = computed(() => {
         categoryName: '史诗支线',
         icon: '📜',
         tagType: 'warning',
-        sourcePath: '/vble/sidequests',
+        sourcePath: `/vble/sidequests/${sq.id}`,
         desc,
         extra: `奖励: ${reward} · 触发: ${sq.region || sq.location}`,
         raw: sq
@@ -1081,7 +1088,7 @@ const allIndexedResults = computed(() => {
         categoryName: '多维载具',
         icon: '🛸',
         tagType: 'warning',
-        sourcePath: '/vble/vehicles',
+        sourcePath: `/vble/vehicles/${v.id}`,
         desc: v.desc,
         extra: `类型: ${v.type} · 航行极速: ${v.speed} · 获取: ${v.obtain}`,
         raw: v
@@ -1109,21 +1116,21 @@ const allIndexedResults = computed(() => {
     }
   })
 
-  // 11. 魔法与秘术
+  // 11. 魔法与咒术（GAME_DATABASE.magic → /vble/magic/:id）
   ;(db.magic || []).forEach((m: any) => {
-    const text = (m.name + (m.type || '') + (m.desc || '') + (m.tier || '')).toLowerCase()
+    const text = (m.name + (m.type || '') + (m.effect || '') + (m.origin || '') + (m.target || '')).toLowerCase()
     if (text.includes(q)) {
       results.push({
         key: `magic-${m.id}`,
         id: m.id,
         name: m.name,
         category: 'magic',
-        categoryName: '魔法秘术',
+        categoryName: '魔法咒术',
         icon: '✨',
         tagType: 'primary',
-        sourcePath: '/vble/teachings',
-        desc: m.desc,
-        extra: `系别: ${m.type} · 阶位: ${m.tier || '高阶'} · MP消耗: ${m.mp_cost || '0'}`,
+        sourcePath: `/vble/magic/${m.id}`,
+        desc: m.effect,
+        extra: `类型: ${m.type || '未标注'} · 消耗: ${m.cost || '未标注'} · 目标: ${m.target || '未标注'}`,
         raw: m
       })
     }
@@ -1145,6 +1152,109 @@ const allIndexedResults = computed(() => {
         desc: it.desc || it.effect,
         extra: `类型: ${it.type} · 售价: ${it.price || 0} Gil`,
         raw: it
+      })
+    }
+  })
+
+
+  // 13. 防具与饰品（GAME_DATABASE.armors）
+  ;(db.armors || []).forEach((ar: any) => {
+    const text = (ar.name + (ar.type || '') + (ar.effect || '') + (ar.origin || '') + (ar.stats || '')).toLowerCase()
+    if (text.includes(q)) {
+      results.push({
+        key: `armor-${ar.id}`,
+        id: ar.id,
+        name: ar.name,
+        category: 'gear',
+        categoryName: '防具饰品',
+        icon: '🛡️',
+        tagType: 'warning',
+        sourcePath: `/vble/armors/${ar.id}`,
+        desc: ar.effect || ar.stats,
+        extra: `类型: ${ar.type || '未标注'} · 稀有度: ${ar.rarity || '未标注'}`,
+        raw: ar
+      })
+    }
+  })
+
+
+  // 14. 剧情纪元章节（GAME_DATABASE.chapters）
+  ;(db.chapters || []).forEach((ch: any) => {
+    const text = (ch.id + (ch.title || '') + (ch.summary || '') + (ch.overview || '') + (ch.dungeon_name || '') + (ch.boss_name || '')).toLowerCase()
+    if (text.includes(q)) {
+      results.push({
+        key: `story-${ch.id}`,
+        id: ch.id,
+        name: ch.title || ch.id,
+        category: 'story',
+        categoryName: '剧情纪元',
+        icon: '📖',
+        tagType: 'info',
+        sourcePath: `/vble/story/${ch.id}`,
+        desc: ch.summary || ch.overview || '',
+        extra: [ch.dungeon_name, ch.boss_name, ch.recommended_level != null ? `推荐等级 ${ch.recommended_level}` : ''].filter(Boolean).join(' · '),
+        raw: ch
+      })
+    }
+  })
+
+  // 15. 世界场景（WORLD_SCENES）
+  WORLD_SCENES.forEach((sc: any) => {
+    const text = (sc.id + sc.name + (sc.typeName || '') + (sc.region || '') + (sc.description || '') + (sc.climate || '')).toLowerCase()
+    if (text.includes(q)) {
+      results.push({
+        key: `scene-${sc.id}`,
+        id: sc.id,
+        name: sc.name,
+        category: 'scene',
+        categoryName: '世界场景',
+        icon: '🗺️',
+        tagType: 'success',
+        sourcePath: `/vble/scenes/${sc.id}`,
+        desc: sc.description,
+        extra: `${sc.typeName || sc.type} · ${sc.region || '未标注区域'} · ${sc.tier || ''}`,
+        raw: sc
+      })
+    }
+  })
+
+  // 16. 秘传绝技（teachingsList）
+  teachingsList.forEach((tech: any) => {
+    const text = (tech.id + tech.name + (tech.categoryName || '') + (tech.mentor || '') + (tech.effect || '') + (tech.element || '')).toLowerCase()
+    if (text.includes(q)) {
+      results.push({
+        key: `teaching-${tech.id}`,
+        id: tech.id,
+        name: tech.name,
+        category: 'teaching',
+        categoryName: '秘传绝技',
+        icon: '🥋',
+        tagType: 'primary',
+        sourcePath: `/vble/teachings/${tech.id}`,
+        desc: tech.effect,
+        extra: `${tech.categoryName || tech.category} · 导师: ${tech.mentor || '未标注'} · 消耗: ${tech.cost || '未标注'}`,
+        raw: tech
+      })
+    }
+  })
+
+
+  // 17. Godot 开发通知（GODOT_NOTICES）
+  GODOT_NOTICES.forEach((n: any) => {
+    const text = (n.id + (n.title || '') + (n.summary || '') + (n.listPath || '') + (n.listLabel || '') + (n.category || '')).toLowerCase()
+    if (text.includes(q)) {
+      results.push({
+        key: `godot-${n.id}`,
+        id: n.id,
+        name: n.title || n.id,
+        category: 'godot',
+        categoryName: 'Godot 通知',
+        icon: n.icon || '🛠️',
+        tagType: 'info',
+        sourcePath: `/vble/godot-notices/${n.id}`,
+        desc: n.summary || '',
+        extra: [n.listLabel, n.listPath].filter(Boolean).join(' · '),
+        raw: n
       })
     }
   })
