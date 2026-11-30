@@ -238,13 +238,19 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/vble/views/ItemDetailView.vue'),
         meta: { title: '道具独立档案 - 最终幻想：时空之轮' }
       },
-
+      {
+        path: 'armors/:id',
+        name: 'VbleArmorDetail',
+        component: () => import('@/vble/views/ArmorDetailView.vue'),
+        meta: { title: '防具独立档案 - 最终幻想：时空之轮' }
+      },
       {
         path: 'systems',
         name: 'VbleSystems',
         component: () => import('@/vble/views/SystemsView.vue'),
         meta: { title: '深渊系统 - 最终幻想：时空之轮' }
       },
+
       {
         path: 'gallery',
         name: 'VbleGallery',
@@ -350,7 +356,9 @@ const routes: RouteRecordRaw[] = [
   { path: '/armory', redirect: '/vble/armory' },
   { path: '/armory-simulator', redirect: '/vble/armory' },
   { path: '/items', redirect: '/vble/items' },
+  { path: '/armors/:id', redirect: to => `/vble/armors/${to.params.id}` },
   { path: '/systems', redirect: '/vble/systems' },
+
   { path: '/gallery', redirect: '/vble/gallery' },
   { path: '/search', redirect: '/vble/search' },
   { path: '/updates', redirect: '/vble/updates' },
