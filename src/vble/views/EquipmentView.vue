@@ -21,7 +21,7 @@
           <div class="mt-3 flex flex-wrap items-center gap-2">
             <span class="text-xs text-amber-300/80 font-medium">相关权威白皮书：</span>
             <router-link
-              to="/vble/docs/EQUIPMENT_ECONOMY"
+              to="/vble/docs/05_EQUIPMENT_ECONOMY"
               class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-900/60 text-amber-200 border border-amber-500/40 hover:bg-amber-800/80 hover:text-white transition-all shadow-sm group"
             >
               <span>🗡️</span>
@@ -29,7 +29,7 @@
               <span class="text-[10px] opacity-70 group-hover:translate-x-0.5 transition-transform">→</span>
             </router-link>
             <router-link
-              to="/vble/docs/TAIL_EXCHANGE"
+              to="/vble/docs/16_TAIL_EXCHANGE"
               class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-pink-900/60 text-pink-200 border border-pink-500/40 hover:bg-pink-800/80 hover:text-white transition-all shadow-sm group"
             >
               <span>🦊</span>
