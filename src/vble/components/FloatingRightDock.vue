@@ -45,12 +45,12 @@
 
       <div class="w-9 h-px bg-slate-100 my-0.5"></div>
 
-      <!-- 3. 客户端下载专区 (四大网盘直链) -->
+      <!-- 3. 客户端下载专区 (网盘直链) -->
       <router-link
         to="/vble/download"
         class="flex flex-col items-center justify-center w-full py-2 px-1 text-slate-700 hover:(bg-slate-50 text-amber-600) transition-colors relative no-underline cursor-pointer group"
         :class="{ 'text-amber-600 bg-amber-50 font-bold': route.path === '/vble/download' }"
-        title="点击获取百度/123/阿里/夸克四大网盘完整单机包"
+        :title="`点击获取百度/123/阿里/夸克${DOWNLOAD_CHANNELS.length}大网盘完整单机包`"
       >
         <div class="relative flex items-center justify-center w-7 h-7">
           <svg class="w-5.5 h-5.5 transition-transform duration-200 group-hover:scale-112 max-sm:(w-4.5 h-4.5) text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -69,7 +69,7 @@
         to="/vble/docs"
         class="flex flex-col items-center justify-center w-full py-2 px-1 text-slate-700 hover:(bg-slate-50 text-sky-600) transition-colors relative no-underline cursor-pointer group"
         :class="{ 'text-sky-600 bg-sky-50 font-bold': route.path === '/vble/docs' }"
-        title="16 卷架构白皮书"
+        :title="`${whitepapersList.length} 卷架构白皮书`"
       >
         <div class="relative flex items-center justify-center w-7 h-7">
           <svg class="w-5.5 h-5.5 transition-transform duration-200 group-hover:scale-112 max-sm:(w-4.5 h-4.5)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -121,6 +121,9 @@
 </template>
 
 <script setup lang="ts">
+import { DOWNLOAD_CHANNELS } from '../config/downloadConfig'
+import { whitepapersList } from '../config/docsConfig'
+
 const route = useRoute()
 
 const scrollToTop = () => {
