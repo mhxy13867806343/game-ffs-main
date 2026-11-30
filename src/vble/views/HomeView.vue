@@ -1219,6 +1219,7 @@ import {
 } from '../config/homePortalConfig'
 import SocialShareBar from '@/components/SocialShareBar.vue'
 import { DOWNLOAD_CHANNELS } from '../config/downloadConfig'
+import { jobsList } from '../config/jobsConfig'
 import { GAME_DATABASE } from '../data/gameDatabase'
 
 import { useMessage } from 'naive-ui'
@@ -1628,7 +1629,7 @@ const worldlineArchetypes: WorldlineArchetype[] = [
     badge: 'ASTRAL ASCEND',
     divergenceCode: 'λ: 2.718281%',
     icon: '✨',
-    desc: '黑洞弹弓引力穿梭、超光速折跃跳跃、太古奥术元素链超载反应、三十全职业被动技能破限融合。',
+    desc: `黑洞弹弓引力穿梭、超光速折跃跳跃、太古奥术元素链超载反应、已收录 ${jobsList.length} 职业被动技能破限融合。`,
     coreMetricLabel: '维度跃迁能级',
     coreMetricVal: '10^18 J'
   },
