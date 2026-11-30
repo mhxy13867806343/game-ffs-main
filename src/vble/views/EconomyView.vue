@@ -359,7 +359,7 @@
             <span>随身尾巴仓储与击杀掉落模拟 ({{ tailDefinitions.length }} 种极罕尾巴 · 点击卡片选定 / 调整数量 / 掷骰掉落)</span>
           </span>
           <span class="text-[11px] text-gray-400 font-mono">
-            已契约神器: <strong class="text-emerald-400">{{ Object.keys(claimedTailsRelics).length }}</strong> / 8 件
+            已契约神器: <strong class="text-emerald-400">{{ Object.keys(claimedTailsRelics).length }}</strong> / {{ tailDefinitions.length }} 件
           </span>
         </div>
 
