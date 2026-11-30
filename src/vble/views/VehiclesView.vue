@@ -111,7 +111,7 @@
       </div>
     </div>
 
-    <!-- VOL.06 §5-§7 七大载具参数总表、9×7 地形通行/停靠矩阵与乘降状态机契约工坊 (v2.2.366) -->
+    <!-- VOL.06 §5-§7 载具参数总表、9×7 地形通行/停靠矩阵与乘降状态机契约工坊 (v2.2.366) -->
     <div
       id="vol06-vehicle-contract-studio"
       class="rounded-2xl border border-amber-500/30 bg-gradient-to-br from-slate-950 via-amber-950/15 to-slate-900 p-4 sm:p-5 space-y-4"
@@ -150,7 +150,7 @@
         </div>
       </div>
 
-      <!-- Tab 1: 七大载具参数总表与 9×7 地形通行矩阵 -->
+      <!-- Tab 1: 载具参数总表与 9×7 地形通行矩阵 -->
       <div v-if="vol06StudioTab === 'matrix'" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
         <div class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2 overflow-x-auto">
           <div class="font-bold text-amber-300 text-sm">📊 §5 载具数值参数总表 (基准步行速度 = 1.0x / 4格每秒)</div>
@@ -590,7 +590,7 @@
             </h2>
           </div>
           <p class="text-xs text-gray-400 mt-1">
-            探寻大陆隐秘马厩的基因交配法则：融合黄/蓝/黑/红/白五大陆行鸟优良血脉，搭配基萨尔野菜与芝奥坚果，培育飞越最高雪山与深海浅滩的【究极黄金陆行鸟】。
+            探寻大陆隐秘马厩的基因交配法则：融合黄/蓝/黑/红/白等陆行鸟优良血脉，搭配基萨尔野菜与芝奥坚果，培育飞越最高雪山与深海浅滩的【究极黄金陆行鸟】。
           </p>
         </div>
 
@@ -4504,7 +4504,7 @@ const copyWarpDriveScript = () => {
   message.success('已复制 Godot 4.6 LTS 载具折跃驱动源码到剪贴板！')
 }
 
-// VOL.06 §5-§7 七大载具参数总表、9×7 地形通行矩阵与乘降状态机工坊 (v2.2.366)
+// VOL.06 §5-§7 载具参数总表、9×7 地形通行矩阵与乘降状态机工坊 (v2.2.366)
 const scrollToVol06ContractStudio = () => {
   document.getElementById('vol06-vehicle-contract-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
