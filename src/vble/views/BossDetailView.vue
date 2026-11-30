@@ -194,36 +194,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { bossTacticsList } from '../config/bossTactics'
-import { GAME_DATABASE } from '../data/gameDatabase'
+import { getBossTacticById } from '../config/bossTactics'
 
 const route = useRoute()
 const bossId = computed(() => (route.params.id as string) || '')
 
-const boss = computed(() => {
-  const foundInTactics = bossTacticsList.find(b => b.id === bossId.value)
-  if (foundInTactics) return foundInTactics
-
-  // 兜底从 GAME_DATABASE.monsters 查找
-  const foundInDb = (GAME_DATABASE.monsters || []).find((m: any) => m.id === bossId.value)
-  if (foundInDb) {
-    return {
-      id: foundInDb.id,
-      name: foundInDb.name,
-      title: foundInDb.rankText || '原野首领',
-      tier: foundInDb.rank === 'boss' ? 'T2' : 'T1',
-      location: foundInDb.location || '时空裂隙隐秘秘境',
-      hp: String(foundInDb.hp || 1000),
-      phases: 2,
-      weakness: foundInDb.weakness ? `${foundInDb.weakness} 属性特攻` : '全属性中立',
-      keyGimmick: '【高频普通攻击与狂暴充能】周期性积攒怒气释放全屏范围冲击。',
-      strategy: '保持前排嘲讽，集火攻击其弱点属性，破韧后全员爆发极限技。',
-      rewards: (foundInDb.drops || []).map((d: any) => `${d.name} (${d.rate})`).join('、') || '稀有金币与经验值'
-    }
-  }
-
-  return null
-})
+// 仅展示 bossTacticsList 中已收录的战术详单，不为普通魔物图鉴条目编造机制/奖励
+const boss = computed(() => getBossTacticById(bossId.value) || null)
 
 const phaseBreakdown = computed(() => {
   return [
