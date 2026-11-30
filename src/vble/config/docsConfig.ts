@@ -60,7 +60,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     title: '神兵矩阵与宏观经济 (Equipment & Macro Economy)',
     category: '装备数值',
     summary: '封印神兵解封、极罕尾巴神器兑换、五阶城邦物价价格带、BaseGold 阶梯与掷钱公式。',
-    keyFeatures: ['十二封印神兵解封', '五阶商店价格带矩阵', '回购折算与BaseGold', '钱投Gil Toss伤害公式', '门户对照：禁忌调合双源', '门户对照：神兵圣器与ECO消歧台', '门户对照：掷金击与回购测算台'],
+    keyFeatures: ['封印神兵解封', '五阶商店价格带矩阵', '回购折算与BaseGold', '钱投Gil Toss伤害公式', '门户对照：禁忌调合双源', '门户对照：神兵圣器与ECO消歧台', '门户对照：掷金击与回购测算台'],
     relatedRoute: { label: '宏观经济与贸易', path: '/vble/economy', icon: '🪙' }
   },
   {
