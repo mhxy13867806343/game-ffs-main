@@ -1244,7 +1244,7 @@
       <pre class="p-4 rounded-xl bg-slate-950 text-xs font-mono text-gray-300 overflow-x-auto leading-relaxed border border-slate-900 max-h-56 custom-scrollbar"><code v-if="activeHeroGodotTab === 'growth'">{{ godotCodeText }}</code><code v-else-if="activeHeroGodotTab === 'constellation'">{{ godotConstellationCodeText }}</code><code v-else>{{ godotSoulLinkCodeText }}</code></pre>
     </div>
 
-    <!-- 二十四大英雄传记、宿命大誓约羁绊与灵魂全息共鸣工坊 (v2.2.317 重磅实装) -->
+    <!-- 已收录英雄传记、宿命大誓约羁绊与灵魂全息共鸣工坊 (v2.2.317 重磅实装) -->
     <div id="grand-oath-synergy-studio" class="grand-oath-synergy-studio p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-slate-900/95 via-rose-950/20 to-slate-900/95 border border-rose-500/40 shadow-[0_0_40px_rgba(244,63,94,0.15)] space-y-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-rose-500/30 pb-4">
         <div>
@@ -1257,7 +1257,7 @@
             </span>
           </div>
           <h2 class="text-xl sm:text-2xl font-black text-white mt-1 flex items-center gap-2">
-            <span>👥</span> 二十四大英雄传记、宿命大誓约羁绊与灵魂全息共鸣工坊
+            <span>👥</span> {{ characters.length }} 大英雄传记、宿命大誓约羁绊与灵魂全息共鸣工坊
           </h2>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl">
             系统支持英雄光暗羁绊默契解算、全队替补阵亡毫秒级替登契约、双生英雄技能双重连击与 Godot 4.6 LTS 宿命大誓约事件总线深度融合。
