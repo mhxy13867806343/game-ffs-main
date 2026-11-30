@@ -629,7 +629,7 @@
 
         <div class="p-3 bg-slate-950/80 rounded-xl border border-amber-900/30 space-y-1.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-amber-400">🗡️ 四大神兵白名单 (WEAPONS)</span>
+            <span class="text-xs font-bold text-amber-400">🗡️ 双持武器白名单 (WEAPONS)</span>
             <n-tag size="tiny" type="warning">WHITELIST</n-tag>
           </div>
           <div class="text-[11px] text-gray-300">
@@ -972,7 +972,7 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div class="p-3 bg-slate-950/80 rounded-xl border border-indigo-900/30 space-y-1.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-indigo-400">📜 七大终极彩尾武器白名单</span>
+            <span class="text-xs font-bold text-indigo-400">📜 极罕彩尾武器白名单</span>
             <n-tag size="tiny" type="info">2113~2119</n-tag>
           </div>
           <div class="text-[11px] text-gray-300">
@@ -1142,14 +1142,14 @@
       </div>
     </div>
 
-    <!-- ================= 五大主角本命神兵契约与角色专属验算工坊 (基于 personal_equipment_rules.gd / personal_equipment_projection.gd) ================= -->
+    <!-- ================= 主角本命神兵契约与角色专属验算工坊 (基于 personal_equipment_rules.gd / personal_equipment_projection.gd) ================= -->
     <div class="bg-[#1a1325]/95 border border-rose-500/50 p-4 sm:p-5 rounded-2xl shadow-xl space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-rose-900/40 pb-3">
         <div class="flex items-center gap-2">
           <span class="text-xl">👑</span>
           <div>
             <h3 class="text-base font-bold text-gray-100 flex items-center gap-2">
-              <span>五大主角本命神兵契约与角色专属验算工坊 (Personal Exclusive Weapons Studio)</span>
+              <span>主角本命神兵契约与角色专属验算工坊 (Personal Exclusive Weapons Studio)</span>
               <n-tag size="tiny" type="error" round>personal_equipment_rules.gd</n-tag>
             </h3>
             <span class="text-xs text-gray-400">
@@ -1169,7 +1169,7 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div class="p-3 bg-slate-950/80 rounded-xl border border-rose-900/30 space-y-1.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-rose-400">📜 五大主角法定专属契约</span>
+            <span class="text-xs font-bold text-rose-400">📜 主角法定专属契约</span>
             <n-tag size="tiny" type="error">OWNERS BINDING</n-tag>
           </div>
           <div class="text-[11px] text-gray-300">
@@ -3873,7 +3873,7 @@ const resetTailStudio = () => {
   ]
 }
 
-// ================= 五大主角本命神兵契约与角色专属验算工坊 (personal_equipment_rules.gd / personal_equipment_projection.gd) =================
+// ================= 主角本命神兵契约与角色专属验算工坊 (personal_equipment_rules.gd / personal_equipment_projection.gd) =================
 const selectedPersonalHeroId = ref('nahart')
 const selectedPersonalItemId = ref('2120')
 const personalHasOffhandWeapon = ref(false)
