@@ -15,7 +15,7 @@
             <span>⚗️</span> 跨界时空黑市汇率平抑、吉尔金币熔断与太古拍卖行工坊
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
-            从全境五阶商业城邦贸易物价指数，到隐士洞窟的七色尾巴神器传承兑换、药剂师两两调合的质变炼金体系，乃至穿梭次元裂隙的黑市多币种竞拍行。全息实装多模态动态模拟沙盘。
+            从全境五阶商业城邦贸易物价指数，到隐士洞窟的 {{ tailDefinitions.length }} 色尾巴神器传承兑换、药剂师两两调合的质变炼金体系，乃至穿梭次元裂隙的黑市多币种竞拍行。全息实装多模态动态模拟沙盘。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
@@ -93,7 +93,7 @@
           <router-link to="/vble/docs/16_TAIL_EXCHANGE">
             <n-button size="medium" round secondary type="warning" class="shadow-md">
               <template #icon><span>🦊</span></template>
-              七色尾巴兑换白皮书 (VOL.16)
+              {{ tailDefinitions.length }} 色尾巴兑换白皮书 (VOL.16)
             </n-button>
           </router-link>
           <router-link to="/vble/items">
@@ -247,7 +247,7 @@
     <!-- 核心统计概览卡片 -->
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
-        <div class="text-xs text-gray-400">七色尾巴神装</div>
+        <div class="text-xs text-gray-400">极罕尾巴神装</div>
         <div class="text-2xl font-black text-amber-400 font-mono mt-1">{{ tailWeaponsList.length }} 具</div>
         <div class="text-[10px] text-gray-500 mt-0.5">隐士洞窟专属传承</div>
       </div>
@@ -268,11 +268,11 @@
       </div>
     </div>
 
-    <!-- 七色尾巴神器传承矩阵 -->
+    <!-- 极罕尾巴神器传承矩阵 -->
     <div class="space-y-4">
       <div class="flex items-center justify-between">
         <h2 class="text-xl font-bold text-yellow-300 flex items-center gap-2">
-          <span>🦊</span> 七色尾巴神器传承矩阵 (Tail Seven Contracts)
+          <span>🦊</span> {{ tailDefinitions.length }} 色尾巴神器传承矩阵 (Tail Contracts)
         </h2>
         <span class="text-xs text-gray-400">击败世界极罕见魔物掉落尾巴并在隐士洞窟兑换</span>
       </div>
@@ -321,7 +321,7 @@
       </div>
     </div>
 
-    <!-- 专区 2: 七色尾巴隐士洞窟兑换与太古觉醒推演沙盘 (Hermit Cave Tail Awakening & Trade Studio) -->
+    <!-- 专区 2: 极罕尾巴隐士洞窟兑换与太古觉醒推演沙盘 -->
     <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#1c1308] via-[#141824] to-[#0c101a] border border-amber-500/40 shadow-[0_0_35px_rgba(245,158,11,0.22)] space-y-6">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-amber-950 pb-5">
         <div>
@@ -330,7 +330,7 @@
               HERMIT CAVE AWAKENING STUDIO
             </span>
             <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-              <span>🦊</span> 隐士洞窟七色尾巴兑换与太古觉醒推演沙盘
+              <span>🦊</span> 隐士洞窟 {{ tailDefinitions.length }} 色尾巴兑换与太古觉醒推演沙盘
             </h2>
           </div>
           <p class="text-xs text-gray-400 mt-1">
@@ -351,12 +351,12 @@
         </div>
       </div>
 
-      <!-- 尾巴素材随身背包仓储 (8大极罕尾巴) -->
+      <!-- 尾巴素材随身背包仓储 -->
       <div class="space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
             <span>🎒</span>
-            <span>随身尾巴仓储与击杀掉落模拟 (点击卡片选定 / 调整数量 / 掷骰掉落)</span>
+            <span>随身尾巴仓储与击杀掉落模拟 ({{ tailDefinitions.length }} 种极罕尾巴 · 点击卡片选定 / 调整数量 / 掷骰掉落)</span>
           </span>
           <span class="text-[11px] text-gray-400 font-mono">
             已契约神器: <strong class="text-emerald-400">{{ Object.keys(claimedTailsRelics).length }}</strong> / 8 件
@@ -586,7 +586,7 @@
           </div>
 
           <div class="p-2.5 rounded bg-slate-950 border border-slate-800 text-[11px] text-gray-400 leading-relaxed">
-            太古隐士箴言：收集全套 8 种极罕尾巴并完成三阶觉醒，可激活全队终极超越共鸣【时空圣痕】，物理与魔法伤害恒定提升 30%！
+            太古隐士箴言：收集全套 {{ tailDefinitions.length }} 种极罕尾巴并完成三阶觉醒，可激活全队终极超越共鸣【时空圣痕】，物理与魔法伤害恒定提升 30%！
           </div>
         </div>
       </div>
@@ -2069,7 +2069,7 @@
 
         <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between">
           <div>
-            <div class="text-xs font-bold text-white">隐士洞窟七色尾巴自由汇兑绿通</div>
+            <div class="text-xs font-bold text-white">隐士洞窟 {{ tailDefinitions.length }} 色尾巴自由汇兑绿通</div>
             <div class="text-[10px] text-gray-400 mt-0.5">神器兑换与高维资源实时秒结算</div>
           </div>
           <n-switch v-model:value="enableTailExchangeGreenChannel" size="small" />
@@ -2348,7 +2348,7 @@ const marketIndexList: Array<{ city: string; index: string; status: string; tagT
   { city: '蜃楼小镇', index: '2.5x (黑市)', status: '暴利', tagType: 'error', specialty: '万灵药、飞空艇零件', desc: '穿梭于次元裂隙的时空黑市，售卖全境绝版禁忌军火与配方。' }
 ]
 
-// ================= 专区 2: 七色尾巴隐士洞窟兑换与太古觉醒推演沙盘 =================
+// ================= 专区 2: 极罕尾巴隐士洞窟兑换与太古觉醒推演沙盘 =================
 interface TailAwakenTier {
   tier: number
   tierName: string
@@ -2760,7 +2760,7 @@ const fillAllTails = () => {
   tailDefinitions.value.forEach(t => {
     t.inventoryCount = 5
   })
-  message.success('📦 已将全套 8 种极罕尾巴背包素材补充至 5 枚！')
+  message.success(`📦 已将全套 ${tailDefinitions.value.length} 种极罕尾巴背包素材补充至 5 枚！`)
 }
 
 const clearAllTails = () => {
@@ -2900,7 +2900,7 @@ func craft_mix(item_a: String, item_b: String, has_pharmacology: bool) -> Dictio
 
 const godotTailCodeText = [
   '## tail_exchange_system.gd',
-  '## 《光之战士：时空裂隙》隐士洞窟七色尾巴极罕掉落与太古神兵觉醒引擎',
+  '## 《光之战士：时空裂隙》隐士洞窟极罕尾巴极罕掉落与太古神兵觉醒引擎',
   '## 官方引擎规范: VBLE Economy Matrix v2.2.245',
   'extends Node',
   'class_name TailExchangeSystem',
@@ -4239,7 +4239,7 @@ const runGlobalEquilibriumSimulation = () => {
     { p: 20, step: '采集全境五阶商业城邦贸易物价指数 (CPI)...', log: '物价指数基准锁定：通胀率 ' + inflationRateBasisPct.value + '%，处于温和增长区间。' },
     { p: 45, step: '启动城邦商会零关税大篷车物流与清算枢纽...', log: '跨界免税协定生效，日均物流流速达成 ' + dailyTradeThroughputGil.value.toLocaleString() + ' G。' },
     { p: 70, step: '注入央行 1.5 亿平准基金并建立 ±10% 熔断冷冻保护...', log: '逆周期蓄水池就绪，市场流动性健康度达到 ' + marketLiquidityHealthPct.value + '%。' },
-    { p: 90, step: '激活以太期货套保覆盖与七色尾巴自由汇兑绿通...', log: '套期保值覆盖率 ' + futuresHedgeCoveragePct.value + '%，物价稳定指数突破 ' + cpiStabilityIndexPct.value + '%。' },
+    { p: 90, step: '激活以太期货套保覆盖与极罕尾巴自由汇兑绿通...', log: '套期保值覆盖率 ' + futuresHedgeCoveragePct.value + '%，物价稳定指数突破 ' + cpiStabilityIndexPct.value + '%。' },
     { p: 100, step: '经济金融沙盘推演收敛，金牌认证证书签发！', log: `稳定指数: ${cpiStabilityIndexPct.value}%，日均流速: ${dailyTradeThroughputGil.value.toLocaleString()} G，认证: ${equilibriumTierBadge.value}。` }
   ]
 
@@ -4385,7 +4385,7 @@ const isUnsealSchemaValid = computed(() => {
 const legendary29Categories = [
   { title: '已确认旧来源保留', range: '2077 / 2079 / 2086', count: 3, rule: '阿波罗之琴(琴圣)、赫尔墨斯靴(30,000G+鬼宫)、村正(鬼宫5F单次宝箱)' },
   { title: '封印祭坛新神兵', range: '2100 .. 2110', count: 11, rule: '四石板额度 3/3/3/2 (总11)；阿波罗石台仅作琴圣说明不扣点' },
-  { title: '七色尾巴专属兑换', range: '2113 .. 2119', count: 7, rule: '粉/灰/红/金/蓝/黄/绿 1尾→1件；银尾仅显示村正鬼宫5F只读线索' },
+  { title: '极罕尾巴专属兑换', range: '2113 .. 2119', count: 7, rule: '粉/灰/红/金/蓝/黄/绿 1尾→1件；银尾仅显示村正鬼宫5F只读线索' },
   { title: '主角专属与终极遗物', range: '2111..2112 / 2120..2124', count: 8, rule: 'Ribbon/Genji 2件 + 五主角试炼专属5件 + 英雄护身符1件(暂缓)' }
 ]
 
