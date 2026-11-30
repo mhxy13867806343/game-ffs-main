@@ -15,7 +15,7 @@
             <span>⚔️</span> 全域 ATB 动态时间流逝、连携技帧数对齐与极限破防战术工坊
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
-            解析越级宝箱挑战的严苛回合惩罚公式、史莱姆绝对闪避机制、ATB动态微秒时滞时钟调度、以及八大属性元素连锁爆发、四相连续魔与时钟倍频过载推演沙盘。
+            解析越级宝箱挑战的严苛回合惩罚公式、史莱姆绝对闪避机制、ATB动态微秒时滞时钟调度、以及 {{ elementOptions.length }} 大属性元素连锁爆发、四相连续魔与时钟倍频过载推演沙盘。
           </p>
           <div class="mt-3 flex flex-wrap items-center gap-2">
             <span class="text-xs text-cyan-300/80 font-medium">相关权威白皮书：</span>
@@ -2240,7 +2240,7 @@
         </div>
       </div>
 
-      <!-- 四大战斗时序原型 -->
+      <!-- 战斗时序原型 ({{ atbFrameArchetypes.length }}) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10">
         <div
           v-for="archetype in atbFrameArchetypes"
@@ -2496,7 +2496,7 @@
         </div>
       </div>
 
-      <!-- 四大战斗阵形极意原型 -->
+      <!-- 战斗阵形极意原型 ({{ formationArchetypes.length }}) -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div
           v-for="archetype in formationArchetypes"
@@ -3301,7 +3301,7 @@ const triggerBurstSimulation = () => {
   const critNotice = hasCritHit.value ? '【CRITICAL暴击!】' : ''
 
   tacticsCombatLogs.value.unshift(
-    `💥 [全队连锁爆发] 四大英雄合力轰出 ${hits} 段连携，造成 ${dmg.toLocaleString()} 极巨伤害！${weakNotice} ${critNotice}`
+    `💥 [全队连锁爆发] 小队合力轰出 ${hits} 段连携，造成 ${dmg.toLocaleString()} 极巨伤害！${weakNotice} ${critNotice}`
   )
   if (tacticsCombatLogs.value.length > 20) tacticsCombatLogs.value.pop()
   message.success(`连锁轰击达成！造成 ${dmg.toLocaleString()} 点极巨伤害！`)
@@ -3670,7 +3670,7 @@ const resetMicroAtbStudio = () => {
 
   microLogs.value = [
     '微秒时间轴推演已重置，时钟锚点归零 (0.0ms)。',
-    '四大主角与神龙就绪，等待下一次时钟微步推进。'
+    '主角与神龙就绪，等待下一次时钟微步推进。'
   ]
   message.info('全域微秒 ATB 推演战局已重置！')
 }
