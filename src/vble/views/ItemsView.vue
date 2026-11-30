@@ -1448,10 +1448,10 @@
             </span>
           </div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            <span>⚗️</span> 药师【调合】6 条禁忌配方双源对照与青魔法研习规则工坊
+            <span>⚗️</span> 药师【调合】{{ vol05ForbiddenMixes.length }} 条禁忌配方双源对照与青魔法研习规则工坊
           </h2>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 leading-relaxed">
-            严格对齐 <code class="text-emerald-300 font-mono">05_EQUIPMENT_ECONOMY.md (§2 / §7 ECO-C03)</code> 与 <code class="text-cyan-300 font-mono">04_JOB_SYSTEM.md (§4)</code>：收录白皮书 §2 的 6 条禁忌调合配方及其与 <code class="text-amber-300 font-mono">mixRecipes.ts</code> 的对照、§4.1 青魔法研习三条规则验证器，以及【黑之冲击 → 等级5即死】推演器。
+            严格对齐 <code class="text-emerald-300 font-mono">05_EQUIPMENT_ECONOMY.md (§2 / §7 ECO-C03)</code> 与 <code class="text-cyan-300 font-mono">04_JOB_SYSTEM.md (§4)</code>：收录白皮书 §2 的 {{ vol05ForbiddenMixes.length }} 条禁忌调合配方及其与 <code class="text-amber-300 font-mono">mixRecipes.ts</code> 的对照、§4.1 青魔法研习三条规则验证器，以及【黑之冲击 → 等级5即死】推演器。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -1464,19 +1464,19 @@
         </div>
       </div>
 
-      <!-- 1. VOL.05 §2 & §7 ECO-C03 药剂师六大禁忌调合秘方双源对账矩阵 -->
+      <!-- 1. VOL.05 §2 & §7 ECO-C03 药剂师禁忌调合秘方双源对账矩阵 -->
       <div class="p-4 sm:p-5 rounded-xl bg-slate-950/85 border border-emerald-500/30 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 class="text-sm sm:text-base font-bold text-emerald-300 flex items-center gap-2">
-              <span>🧪</span> VOL.05 §2 药剂师【调合 (Mix)】六大禁忌秘方与 ECO-C03 双源消歧账本
+              <span>🧪</span> VOL.05 §2 药剂师【调合 (Mix)】{{ vol05ForbiddenMixes.length }} 大禁忌秘方与 ECO-C03 双源消歧账本
             </h3>
             <p class="text-xs text-gray-400 mt-0.5">
-              白皮书 §2 收录的 6 条战斗内调合配方，并标注与站点 mixRecipes.ts 的对应关系；点击秘方可推演战中数值变化。
+              白皮书 §2 收录的 {{ vol05ForbiddenMixes.length }} 条战斗内调合配方，并标注与站点 mixRecipes.ts 的对应关系；点击秘方可推演战中数值变化。
             </p>
           </div>
           <span class="px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-mono text-emerald-300">
-            ECO-C03 · 白皮书 §2 共 6 条 ⇄ mixRecipes.ts 共 6 条（名称与素材不同，待合并）
+            ECO-C03 · 白皮书 §2 共 {{ vol05ForbiddenMixes.length }} 条 ⇄ mixRecipes.ts 共 {{ mixRecipes.length }} 条（名称与素材不同，待合并）
           </span>
         </div>
 
@@ -1707,6 +1707,7 @@ import type { Directive } from 'vue'
 import { useGameStore } from '../stores/gameStore'
 import { usePagination } from '@/composables/usePagination'
 import { getGodotNoticesByListPath } from '../config/godotNoticesConfig'
+import { mixRecipes } from '../config/mixRecipes'
 
 import { useMessage } from 'naive-ui'
 
@@ -3160,7 +3161,7 @@ const copyActiveInventoryCode = () => {
   })
 }
 
-// VOL.05 §2 & §7 ECO-C03 六大禁忌调合秘方与 VOL.04 §4 青魔法黄金三法则 (v2.2.375)
+// VOL.05 §2 & §7 ECO-C03 禁忌调合秘方与 VOL.04 §4 青魔法黄金三法则 (v2.2.375)
 interface Vol05ForbiddenMix {
   id: string
   matA: string
