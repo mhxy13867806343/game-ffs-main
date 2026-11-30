@@ -233,6 +233,13 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '道具防具 - 最终幻想：时空之轮' }
       },
       {
+        path: 'items/:id',
+        name: 'VbleItemDetail',
+        component: () => import('@/vble/views/ItemDetailView.vue'),
+        meta: { title: '道具独立档案 - 最终幻想：时空之轮' }
+      },
+
+      {
         path: 'systems',
         name: 'VbleSystems',
         component: () => import('@/vble/views/SystemsView.vue'),

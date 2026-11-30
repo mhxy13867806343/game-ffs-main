@@ -303,6 +303,14 @@
               作品：FF1 / 时空物语 · 版本：Pixel Remaster · 原典名称：{{ item.name.split(' ')[0] }}
             </div>
           </div>
+
+          <div class="pt-2 mt-1 border-t border-slate-800/80 flex justify-end">
+            <router-link :to="'/vble/items/' + item.id">
+              <n-button size="tiny" round secondary type="info">
+                独立档案 →
+              </n-button>
+            </router-link>
+          </div>
         </div>
       </n-card>
     </div>
