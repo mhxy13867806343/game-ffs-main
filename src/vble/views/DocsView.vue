@@ -358,7 +358,7 @@
             </h3>
           </div>
           <p class="text-xs text-gray-400 mt-1">
-            横跨叙事世界观、空间地貌、核心战斗、宏观经济与系统底层五大层级，提供各白皮书与前端互动沙盘的双向拓扑映射。
+            横跨叙事世界观、空间地貌、核心战斗、宏观经济与系统底层等层级，提供各白皮书与前端互动沙盘的双向拓扑映射。
           </p>
         </div>
         <div class="flex items-center gap-2">
@@ -416,7 +416,7 @@
             <span>⚡</span> 全域时空裂隙典籍、跨卷依赖拓扑与设计规范交互推演工坊
           </h2>
           <p class="text-xs text-gray-300 mt-1 max-w-3xl leading-relaxed">
-            横跨叙事世界观、关卡地貌、动态 ATB 战斗、职业继承与系统底层五大层级！实时演算全卷规范交叉依赖、GDScript 实机契约合规度与离线架构方案书一键导出。
+            横跨叙事世界观、关卡地貌、动态 ATB 战斗、职业继承与系统底层等层级！实时演算全卷规范交叉依赖、GDScript 实机契约合规度与离线架构方案书一键导出。
           </p>
         </div>
 
@@ -749,7 +749,7 @@
         </div>
       </div>
 
-      <!-- 四大文档工程流派原型卡 -->
+      <!-- 文档工程流派原型卡 ({{ docArchetypes.length }}) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div
           v-for="archetype in docArchetypes"
