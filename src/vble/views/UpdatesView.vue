@@ -1534,12 +1534,12 @@ const updateList: UpdateRecord[] = [
     id: 'up-dungeons-secret-chain-v322-2026-10-29',
     version: 'v2.2.322',
     date: '2026-10-29',
-    title: '全域十八大地下城空间拓扑、密室锁链与迷宫机关工坊重磅实装',
+    title: '全域地下城空间拓扑、密室锁链与迷宫机关工坊重磅实装',
     category: 'maps',
     categoryName: '地宫拓扑',
     icon: '⛓️',
     tagType: 'success',
-    description: '全面重构升级 DungeonsView 地宫导览门户：顶部标章升级为 VBLE Dungeon Topology, Secret Chain & Labyrinth Studio v2.2.322，新增地宫密室机关工坊快捷直达；专区重磅实装【全域十八大地下城空间拓扑、密室锁链与迷宫机关工坊】（Dungeon Topology, Secret Chain Mechanisms & Labyrinth Puzzle Studio）；覆盖四大地宫拓扑机关原型（太古封印神殿地下密室·符文重力锁流、幽暗熔岩炼狱地牢·热胀浮岛水阀流、天空浮岛以太迷宫·反重力隐形桥流、终焉虚无扭曲回廊·莫比乌斯环流）；支持迷宫拓扑深度层级 (3~18 层)、密室机关解密容错时间 (5s~60s)、陷阱致死率对冲阻尼系数 (0.20~0.95) 与空间隐秘密道侦测灵敏度 (50%~100%) 连续微调；支持盗贼全队陷阱感知与拆除、密室机关时空回溯保护、全息迷宫拓扑无盲区罗盘；实时解算密室通关逃逸成功率 (高达 99.8%)、队伍陷阱致死免除率 (高达 99.9%)、隐秘宝箱完全发掘率 (高达 98.5%) 与探险家认证评级 (高达 EX·太古迷宫神殿掌门人)；内置五阶段沙盘推演进度与离线方案防伪证书 SHA-256 导出；源码展台升级 3 Tab，全面开源 Godot 4.6 LTS 实机驱动：dungeon_topology_chain_solver.gd、secret_door_puzzle_manager.gd 与 trap_disarm_rewind_pipeline.gd。',
+    description: '全面重构升级 DungeonsView 地宫导览门户：顶部标章升级为 VBLE Dungeon Topology, Secret Chain & Labyrinth Studio v2.2.322，新增地宫密室机关工坊快捷直达；专区重磅实装【全域地下城空间拓扑、密室锁链与迷宫机关工坊】（Dungeon Topology, Secret Chain Mechanisms & Labyrinth Puzzle Studio）；覆盖四大地宫拓扑机关原型（太古封印神殿地下密室·符文重力锁流、幽暗熔岩炼狱地牢·热胀浮岛水阀流、天空浮岛以太迷宫·反重力隐形桥流、终焉虚无扭曲回廊·莫比乌斯环流）；支持迷宫拓扑深度层级 (3~18 层)、密室机关解密容错时间 (5s~60s)、陷阱致死率对冲阻尼系数 (0.20~0.95) 与空间隐秘密道侦测灵敏度 (50%~100%) 连续微调；支持盗贼全队陷阱感知与拆除、密室机关时空回溯保护、全息迷宫拓扑无盲区罗盘；实时解算密室通关逃逸成功率 (高达 99.8%)、队伍陷阱致死免除率 (高达 99.9%)、隐秘宝箱完全发掘率 (高达 98.5%) 与探险家认证评级 (高达 EX·太古迷宫神殿掌门人)；内置五阶段沙盘推演进度与离线方案防伪证书 SHA-256 导出；源码展台升级 3 Tab，全面开源 Godot 4.6 LTS 实机驱动：dungeon_topology_chain_solver.gd、secret_door_puzzle_manager.gd 与 trap_disarm_rewind_pipeline.gd。',
     highlights: [
       '四大地宫拓扑机关原型：封印神殿重力锁、熔岩浮岛水阀、天空以太隐形桥与虚无莫比乌斯环',
       '四维连续地宫探险参数：迷宫拓扑深度、解密容错窗口、陷阱对冲阻尼与密道感知灵敏度',
@@ -2062,12 +2062,12 @@ const updateList: UpdateRecord[] = [
     id: 'up-home-omni-nexus-v300-2026-10-29',
     version: 'v2.2.300',
     date: '2026-10-29',
-    title: '全域时空裂隙核心门户、三十维全息矩阵与太古创世终极枢纽工坊重磅实装',
+    title: '全域时空裂隙核心门户、全息矩阵与太古创世终极枢纽工坊重磅实装',
     category: 'system',
     categoryName: '创世枢纽',
     icon: '🏛️',
     tagType: 'success',
-    description: '迎来 300 版本史诗里程碑大典！全面重构升级 HomeView 游戏核心总门户：顶部实时演进标章升级为【v2.2.300 里程碑正式版】，快捷导航条新增【太古创世终极枢纽工坊】直达锚点；专区压轴重磅实装【全域时空裂隙核心门户、三十维全息矩阵与太古创世终极枢纽工坊】（Omni Spacetime Nexus & Primal Creation Studio）；覆盖四大创世枢纽构架（太古星辰太初创世基石、光暗二元世界线收束枢纽、永恒空天浮岛拓扑回廊、虚空深渊全息量子引力中枢）；提供微调四大创世参数：以太能级共振熵 (0.1~5.0 TeV)、因果拓扑维数 (3.0~11.0 D)、跨界带宽吞吐量 (10~500 Gbps) 与全域节点同步率 (10%~100%)；集成全息矩阵量子态锁相环、多维因果回溯绝缘体与零拷贝跨进程微秒级总线三重高能保障；实时解算全域时空稳定性系数、创世矩阵神格共鸣度、跨界穿梭安全裕度与全息枢纽评定等级（高达 EX·太古创世终极主宰神域）；内置五阶段全息创世沙盘推演与离线创世证书导出；源码展台升级 3 Tab，全面开源 Godot 4.6 LTS 核心驱动：omni_spacetime_nexus_kernel.gd、quantum_dimension_synchronizer.gd 与 zero_copy_cross_realm_bus.gd。',
+    description: '迎来 300 版本史诗里程碑大典！全面重构升级 HomeView 游戏核心总门户：顶部实时演进标章升级为【v2.2.300 里程碑正式版】，快捷导航条新增【太古创世终极枢纽工坊】直达锚点；专区压轴重磅实装【全域时空裂隙核心门户、全息矩阵与太古创世终极枢纽工坊】（Omni Spacetime Nexus & Primal Creation Studio）；覆盖四大创世枢纽构架（太古星辰太初创世基石、光暗二元世界线收束枢纽、永恒空天浮岛拓扑回廊、虚空深渊全息量子引力中枢）；提供微调四大创世参数：以太能级共振熵 (0.1~5.0 TeV)、因果拓扑维数 (3.0~11.0 D)、跨界带宽吞吐量 (10~500 Gbps) 与全域节点同步率 (10%~100%)；集成全息矩阵量子态锁相环、多维因果回溯绝缘体与零拷贝跨进程微秒级总线三重高能保障；实时解算全域时空稳定性系数、创世矩阵神格共鸣度、跨界穿梭安全裕度与全息枢纽评定等级（高达 EX·太古创世终极主宰神域）；内置五阶段全息创世沙盘推演与离线创世证书导出；源码展台升级 3 Tab，全面开源 Godot 4.6 LTS 核心驱动：omni_spacetime_nexus_kernel.gd、quantum_dimension_synchronizer.gd 与 zero_copy_cross_realm_bus.gd。',
     highlights: [
       '四大创世枢纽构架：太古星辰创世基石、光暗二元收束枢纽、空天浮岛回廊与虚空量子中枢',
       '四维连续创世参数：以太能级共振熵、因果拓扑维数、跨界带宽吞吐量与全域节点同步率微调',
@@ -2414,7 +2414,7 @@ const updateList: UpdateRecord[] = [
     ],
     relatedLinks: [
       { label: '秘传绝技研习院', path: '/vble/teachings', icon: '✨' },
-      { label: '28大职业全典', path: '/vble/jobs', icon: '⚔️' },
+      { label: '职业全典', path: '/vble/jobs', icon: '⚔️' },
       { label: '最新开发日志', path: '/vble/updates', icon: '🔄' }
     ]
   },
@@ -2774,7 +2774,7 @@ const updateList: UpdateRecord[] = [
     ],
     relatedLinks: [
       { label: '秘传绝技研习院', path: '/vble/teachings', icon: '✨' },
-      { label: '28大职业全景', path: '/vble/jobs', icon: '⚔️' },
+      { label: '职业全景', path: '/vble/jobs', icon: '⚔️' },
       { label: '最新开发演进记录', path: '/vble/updates', icon: '🔄' }
     ]
   },
@@ -3994,17 +3994,17 @@ const updateList: UpdateRecord[] = [
     categoryName: '实机演进',
     icon: '✨',
     tagType: 'info',
-    description: '深度重构升级 TeachingsView 秘传绝技研习院：全面打通勇者圣所舍身庇护法、米西迪亚高级时空禁术、东洋忍者五遁奥义与青魔法学院魔物拟态四大流派；全景实装 12 大经典青魔法魔物捕获与拟态图鉴沙盘（Blue Magic Learning Matrix），覆盖白风、强力守护、5级致死、千针刺、水之吐息等来源魔物、出没地与肉身硬抗/操纵习得条件；并实装底层 Godot 4.x blue_magic_learning_system.gd 技能监听单例。',
+    description: '深度重构升级 TeachingsView 秘传绝技研习院：全面打通勇者圣所舍身庇护法、米西迪亚高级时空禁术、东洋忍者五遁奥义与青魔法学院魔物拟态四大流派；全景实装 经典青魔法魔物捕获与拟态图鉴沙盘（Blue Magic Learning Matrix），覆盖白风、强力守护、5级致死、千针刺、水之吐息等来源魔物、出没地与肉身硬抗/操纵习得条件；并实装底层 Godot 4.x blue_magic_learning_system.gd 技能监听单例。',
     highlights: [
       '四大流派秘传绝技全典：收纳 16 部绝技卷册，展示传授导师、MP/TP消耗、施法充能速度与数值算法公式',
-      '青魔法拟态捕获全图鉴沙盘：系统化解析 12 大经典青魔法，囊括来源魔物、出没场景、魔兽使操纵要求与战术评级',
+      '青魔法拟态捕获全图鉴沙盘：系统化解析 经典青魔法，囊括来源魔物、出没场景、魔兽使操纵要求与战术评级',
       '伤害与实战演练研习所：支持自由设定等级、攻魔敏精与目标类型（不死/机械/沙漠/Boss），实时结算伤害与结算剖析',
       '肉身受击拟态核心机制：还原经典 FF 系列【受击生还】硬核法则，只有在遭受技能命中且存活时才可领悟',
       'Godot 4.x 核心引擎代码对齐：内置 blue_magic_learning_system.gd 源码并支持一键复制'
     ],
     relatedLinks: [
       { label: '秘传与青魔法', path: '/vble/teachings', icon: '✨' },
-      { label: '28大职业矩阵', path: '/vble/jobs', icon: '⚔️' },
+      { label: '职业矩阵', path: '/vble/jobs', icon: '⚔️' },
       { label: '魔物与游荡首领', path: '/vble/monsters', icon: '👾' }
     ]
   },
@@ -4086,7 +4086,7 @@ const updateList: UpdateRecord[] = [
     categoryName: '实机演进',
     icon: '🔍',
     tagType: 'info',
-    description: '深度重构升级 SearchView 全域数据库检索系统：将索引范围扩充至魔物首领、秘境地宫、神兵装备、全职业矩阵、英雄传记、幻兽契约、载具、支线任务与调合药剂 10 大子系统超 300+ 核心条目；构建对齐 Godot 4.x omni_database_search.gd 的倒排索引与三维深度关联图谱沙盘，支持热门推荐一键填入与跨系统关联跳转。',
+    description: '深度重构升级 SearchView 全域数据库检索系统：将索引范围扩充至魔物首领、秘境地宫、神兵装备、全职业矩阵、英雄传记、幻兽契约、载具、支线任务与调合药剂 子系统核心条目；构建对齐 Godot 4.x omni_database_search.gd 的倒排索引与三维深度关联图谱沙盘，支持热门推荐一键填入与跨系统关联跳转。',
     highlights: [
       '十大子系统全域倒排索引：全字段模糊匹配怪物技能、装备面板、职业被动、调合公式与支线触发地',
       '三维深度关联图谱沙盘：推演单核心词汇（如奥丁、欧米茄、巨人之药）跨越地宫、绝技、职业与机制的三维网状节点树',
@@ -8465,7 +8465,7 @@ const updateList: UpdateRecord[] = [
     ],
     relatedLinks: [
       { label: '英雄传记与光暗誓约', path: '/vble/characters', icon: '👥' },
-      { label: '二十六大职业转职树', path: '/vble/jobs', icon: '👑' },
+      { label: '职业转职树', path: '/vble/jobs', icon: '👑' },
       { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' }
     ]
   },
@@ -8487,7 +8487,7 @@ const updateList: UpdateRecord[] = [
     ],
     relatedLinks: [
       { label: '城镇场景与商铺大典', path: '/vble/scenes', icon: '🗺️' },
-      { label: '二十六大职业转职树', path: '/vble/jobs', icon: '👑' },
+      { label: '职业转职树', path: '/vble/jobs', icon: '👑' },
       { label: '多角色神兵配装模拟器', path: '/vble/armory', icon: '⚔️' }
     ]
   },
@@ -8508,7 +8508,7 @@ const updateList: UpdateRecord[] = [
       'TypeScript 严格编译 0 报错，全站纯 UnoCSS 架构与列表分页引擎稳定运行'
     ],
     relatedLinks: [
-      { label: '二十六大职业转职树', path: '/vble/jobs', icon: '👑' },
+      { label: '职业转职树', path: '/vble/jobs', icon: '👑' },
       { label: '多角色神兵配装模拟器', path: '/vble/armory', icon: '⚔️' },
       { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' }
     ]
@@ -8532,7 +8532,7 @@ const updateList: UpdateRecord[] = [
     relatedLinks: [
       { label: '多角色神兵配装模拟器', path: '/vble/armory', icon: '⚔️' },
       { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' },
-      { label: '二十六大职业转职树', path: '/vble/jobs', icon: '👑' }
+      { label: '职业转职树', path: '/vble/jobs', icon: '👑' }
     ]
   },
   {
@@ -8554,7 +8554,7 @@ const updateList: UpdateRecord[] = [
     relatedLinks: [
       { label: '多角色神兵配装模拟器', path: '/vble/armory', icon: '⚔️' },
       { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' },
-      { label: '二十六大职业转职树', path: '/vble/jobs', icon: '👑' }
+      { label: '职业转职树', path: '/vble/jobs', icon: '👑' }
     ]
   },
   {
@@ -8574,7 +8574,7 @@ const updateList: UpdateRecord[] = [
       'TypeScript 严格编译 0 报错，全站纯 UnoCSS 架构与列表分页引擎稳定运行'
     ],
     relatedLinks: [
-      { label: '二十六大职业转职树', path: '/vble/jobs', icon: '👑' },
+      { label: '职业转职树', path: '/vble/jobs', icon: '👑' },
       { label: '多角色神兵配装模拟器', path: '/vble/armory', icon: '⚔️' },
       { label: '游戏下载与键位设置', path: '/vble/download', icon: '💾' }
     ]
@@ -8591,11 +8591,11 @@ const updateList: UpdateRecord[] = [
     description: '大典职业卷（job_inheritance_recommendation.gd）关于骑士（Knight）路线的兼修继承规则迎来权威完善！明确区分了「持盾格挡」与「主动守护换位」双重消费者边界；Web 职业大典与转职指南全量同步更新！',
     highlights: [
       '骑士双重继承规则明确（job_inheritance_recommendation.gd）：持合法盾牌时，有机会挡下敌方单体物理行动首个正伤害命中（每次敌方行动限检一次；不适用于魔法、群体或固定伤害）；主动守护换位仍需手动指定存活同伴',
-      '职业详情面板全矩阵同步：二十六大职业转职树与兼修指南即时反映骑士持盾格挡与主动援护规则',
+      '职业详情面板全矩阵同步：职业转职树与兼修指南即时反映骑士持盾格挡与主动援护规则',
       'TypeScript 严格编译 0 报错，全站纯 UnoCSS 架构与通用分页引擎稳定运行'
     ],
     relatedLinks: [
-      { label: '二十六大职业转职树', path: '/vble/jobs', icon: '👑' },
+      { label: '职业转职树', path: '/vble/jobs', icon: '👑' },
       { label: '多角色神兵配装模拟器', path: '/vble/armory', icon: '⚔️' },
       { label: '游戏下载与键位设置', path: '/vble/download', icon: '💾' }
     ]
@@ -8619,7 +8619,7 @@ const updateList: UpdateRecord[] = [
     relatedLinks: [
       { label: '游戏下载与键位设置', path: '/vble/download', icon: '💾' },
       { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' },
-      { label: '二十六大职业转职树', path: '/vble/jobs', icon: '👑' }
+      { label: '职业转职树', path: '/vble/jobs', icon: '👑' }
     ]
   },
   {
@@ -8662,7 +8662,7 @@ const updateList: UpdateRecord[] = [
     relatedLinks: [
       { label: '重要道具与魔法大典', path: '/vble/items', icon: '🧪' },
       { label: '多角色神兵配装模拟器', path: '/vble/armory', icon: '⚔️' },
-      { label: '二十六大职业转职树', path: '/vble/jobs', icon: '👑' }
+      { label: '职业转职树', path: '/vble/jobs', icon: '👑' }
     ]
   },
   {
@@ -8770,7 +8770,7 @@ const updateList: UpdateRecord[] = [
       '全站 UnoCSS 纯净架构与全列表响应式分页平稳运行中'
     ],
     relatedLinks: [
-      { label: '二十六大职业转职树', path: '/vble/jobs', icon: '👑' },
+      { label: '职业转职树', path: '/vble/jobs', icon: '👑' },
       { label: '全域场景与风土志', path: '/vble/scenes', icon: '🗺️' },
       { label: '游戏下载与键位设置', path: '/vble/download', icon: '💾' }
     ]
@@ -8796,7 +8796,7 @@ const updateList: UpdateRecord[] = [
     ],
     relatedLinks: [
       { label: '查看全域 101 处场景风土', path: '/vble/scenes', icon: '🗺️' },
-      { label: '二十六大职业转职树', path: '/vble/jobs', icon: '👑' },
+      { label: '职业转职树', path: '/vble/jobs', icon: '👑' },
       { label: '神装配装模拟器', path: '/vble/armory', icon: '⚔️' }
     ]
   },
