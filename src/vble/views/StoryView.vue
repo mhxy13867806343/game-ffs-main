@@ -455,7 +455,7 @@
               <span>🔀</span> 时空裂隙因果律推演沙盘 (Timeline Causality & Branching Studio)
             </h3>
             <p class="text-xs text-gray-400 mt-1">
-              推演四大主线分支选择对光暗队伍命运、太古神兵觉醒、隐藏第31章及多重结局的深远因果影响。
+              推演主线分支选择对光暗队伍命运、太古神兵觉醒、隐藏第31章及多重结局的深远因果影响。
             </p>
           </div>
           <n-button size="small" round secondary type="warning" @click="resetChoices">
@@ -709,7 +709,7 @@
               <span>🌀</span> 全域平行世界线因果坍缩、量子抉择分歧与时空收束工坊
             </h2>
             <p class="text-xs text-gray-300 mt-1 max-w-3xl leading-relaxed">
-              对齐 Godot 4.6 LTS 架构标准：深度解算四大平行世界线分支、四维连续时空因果微调、三大时空因果安全护盾、五阶段世界线收束仿真推演与防伪方案书离线导出。
+              对齐 Godot 4.6 LTS 架构标准：深度解算 {{ timelineArchetypes.length }} 大平行世界线分支、四维连续时空因果微调、三大时空因果安全护盾、五阶段世界线收束仿真推演与防伪方案书离线导出。
             </p>
           </div>
 
@@ -726,7 +726,7 @@
           </div>
         </div>
 
-        <!-- 四大平行世界线选择卡 -->
+        <!-- 平行世界线选择卡 -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div
             v-for="line in timelineArchetypes"
@@ -1389,7 +1389,7 @@
 
         <!-- 三栏主推演工作台 -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- 栏 1: 四大创世神纪终局回响选择 -->
+          <!-- 栏 1: 创世神纪终局回响选择 ({{ epiloguePresets.length }}) -->
           <div class="p-5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-4 flex flex-col justify-between">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
@@ -1613,7 +1613,7 @@
           </div>
         </div>
 
-        <!-- 四大主线史诗纪行原型 -->
+        <!-- 主线史诗纪行原型 ({{ epicChronicleArchetypes.length }}) -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div
             v-for="archetype in epicChronicleArchetypes"
@@ -2548,7 +2548,7 @@ const epiloguePresets: EpiloguePreset[] = [
     icon: '💎',
     type: '永恒创生',
     godhoodRank: 'SSS+ 始源圣典',
-    description: '四大始源水晶在虚空湮灭后重聚，原初泰空世界与分裂世界完美弥合，以太地脉永久繁茂。',
+    description: '始源水晶在虚空湮灭后重聚，原初泰空世界与分裂世界完美弥合，以太地脉永久繁茂。',
     vision: '万物生灵皆得晶石庇护，大地重归太古丰饶与纯净秩序',
     resonanceEffect: '以太浓度 +300%，全地表生态繁荣指数达到峰值 100%'
   },
@@ -3040,7 +3040,7 @@ const selectedEpicChronicleArchetype = ref('wind_awakening')
 const epicChronicleArchetypes = [
   {
     id: 'wind_awakening',
-    name: '始源风之章·四大晶石破碎',
+    name: '始源风之章·晶石破碎',
     icon: '🌪️',
     typeTag: '风之启示',
     tagClass: 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30',
