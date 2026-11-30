@@ -1516,7 +1516,7 @@
               <div class="text-orange-300 font-bold">⭐ 方案契约与六槽规范:</div>
               <ul class="list-disc list-inside text-gray-400 space-y-1">
                 <li><strong>固定 3 份方案容量:</strong> 每位角色（nahart, sera, aegis, grave, sol）固定分配 3 份方案槽位。</li>
-                <li><strong>六大合法槽位绑定:</strong> 覆盖 weapon, offhand_weapon, shield, head, armor, accessory。</li>
+                <li><strong>合法槽位绑定:</strong> 覆盖 weapon, offhand_weapon, shield, head, armor, accessory。</li>
                 <li><strong>快照捕获 (Capture):</strong> 仅捕获当前真实穿戴装备 ID，不根据高亮候选或显示总值倒推。</li>
                 <li><strong>缺件容错与校验:</strong> 允许方案中保留当前背包暂时缺席的合法 ID，应用时显式提示缺件并拒绝违规穿戴。</li>
               </ul>
