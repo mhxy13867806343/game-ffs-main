@@ -1975,7 +1975,7 @@ const portal27VolumesList = [
   { vol: 'VOL.24', layer: 'L0', badge: '切图7步状态机', title: '全域场景生成与无缝流转', contractSummary: '章节 ↔ 节拍映射桥、PALETTE_CRYSTAL/EMPIRE 色盘与 Ch.23 开放8人编成', docPath: '/vble/docs/24_SCENE_GENERATION', studioPath: '/vble/story', studioLabel: '场景流转色盘工坊' },
   { vol: 'VOL.25', layer: 'L0', badge: '五层依赖DAG', title: '游戏设计总纲与三大支柱', contractSummary: '27卷主目录矩阵、L0→L4五层依赖DAG、三级优先级裁决铁律与跨卷一致性总账', docPath: '/vble/docs/25_MASTER_GAME_DESIGN_DOCUMENT', studioPath: '/vble/systems', studioLabel: '五层DAG裁决工坊' },
   { vol: 'VOL.26', layer: 'L0', badge: '15线程提交审计', title: '全域研发总规程与分工矩阵', contractSummary: 'D01~D13 / T01~T02 15线程提交台账与 north_cave vs wind_altar_in 空间契约对比', docPath: '/vble/docs/26_LATEST_DEV_SPEC', studioPath: '/vble/roadmap', studioLabel: '15线程研发工坊' },
-  { vol: 'VOL.27', layer: 'L4', badge: '130KB全景大典', title: '跨界首领与全域魔物全景大典', contractSummary: '14章 B0001~B0650 全量主索引、跨界九大首领反击轴与极罕掉落矩阵', docPath: '/vble/docs/27_CROSS_WORLD_BOSSES_AND_MONSTERS_SPEC', studioPath: '/vble/monsters', studioLabel: '跨界大典工坊' }
+  { vol: 'VOL.27', layer: 'L4', badge: '130KB全景大典', title: '跨界首领与全域魔物全景大典', contractSummary: 'B0001~B0650 全量主索引、跨界首领反击轴与极罕掉落矩阵', docPath: '/vble/docs/27_CROSS_WORLD_BOSSES_AND_MONSTERS_SPEC', studioPath: '/vble/monsters', studioLabel: '跨界大典工坊' }
 ]
 
 const filteredPortal27Volumes = computed(() => {
