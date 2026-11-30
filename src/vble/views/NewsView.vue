@@ -2162,7 +2162,7 @@ const patchList = ref<PatchItem[]>([
   },
   {
     version: 'v2.2.247',
-    title: '十二神兽契约大典升级与奥丁60秒斩铁限时试炼双禁术',
+    title: '神兽契约大典升级与奥丁60秒斩铁限时试炼双禁术',
     targetModule: '召唤神殿',
     tagType: 'info',
     deltaSize: '184.2 KB',
@@ -2204,7 +2204,7 @@ const saveLegacyOptions: LegacySaveOption[] = [
     period: '2026年中',
     versionTag: 'v2.0.120-CRYSTAL',
     missingFields: ['chocobo_breeding_genetics', 'twelve_signet_resonance', 'odin_dualcast_meteor'],
-    injectList: ['陆行鸟全色谱基因杂交槽', '十二神兽印绶共鸣槽位', '奥丁斩铁试炼禁术拓展']
+    injectList: ['陆行鸟全色谱基因杂交槽', '神兽印绶共鸣槽位', '奥丁斩铁试炼禁术拓展']
   },
   {
     id: 'ver_220',
