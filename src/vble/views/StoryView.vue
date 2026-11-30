@@ -1983,7 +1983,7 @@ const allEndingsList: EndingData[] = [
   {
     id: 'END-COLLAPSE-05',
     title: '孤星陨落决绝破局 (Fallen Star: Mutual Annihilation)',
-    subtitle: '十二神兵逆序引爆 · 与虚空真祖同归于尽',
+    subtitle: '太古神兵逆序引爆 · 与虚空真祖同归于尽',
     badge: '绝境破局 · 灰烬重生',
     icon: '💥',
     cardBg: 'from-red-950/50 via-slate-950 to-slate-900',
