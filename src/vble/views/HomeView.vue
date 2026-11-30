@@ -1220,6 +1220,12 @@ import {
 import SocialShareBar from '@/components/SocialShareBar.vue'
 import { DOWNLOAD_CHANNELS } from '../config/downloadConfig'
 import { jobsList } from '../config/jobsConfig'
+import { bossTacticsList } from '../config/bossTactics'
+import { mainStoryBeatsList } from '../config/mainStoryBeatsConfig'
+import { teachingsList } from '../config/teachingsConfig'
+import { WORLD_SCENES } from '../config/scenesConfig'
+import { dungeonProgression } from '../config/dungeonProgression'
+import { whitepapersList } from '../config/docsConfig'
 import { GAME_DATABASE } from '../data/gameDatabase'
 
 import { useMessage } from 'naive-ui'
@@ -1227,6 +1233,11 @@ const message = useMessage()
 const router = useRouter()
 const mapArchiveCount = (GAME_DATABASE.maps || []).length
 const summonArchiveCount = (GAME_DATABASE.summons || []).length
+const characterArchiveCount = (GAME_DATABASE.characters || []).length
+const monsterArchiveCount = (GAME_DATABASE.monsters || []).length
+const vehicleArchiveCount = (GAME_DATABASE.vehicles || []).length
+const blueMagicArchiveCount = teachingsList.filter((x) => x.category === 'bluemagic').length
+const chapterArchiveCount = (GAME_DATABASE.chapters || []).length
 
 
 const newsTabs = [
@@ -1284,26 +1295,26 @@ const galleryPreviews = [
 ]
 
 const allSubsystems = [
-  { title: '二十七卷白皮书', icon: '📜', path: '/vble/docs', tag: 'Vol.01~27', desc: '核心规范文库与拓扑' },
-  { title: '全地形载具矩阵', icon: '🛸', path: '/vble/vehicles', tag: '10 Vehicles', desc: '海陆空潜巡航模拟器' },
-  { title: '十二召唤兽契约', icon: '🐉', path: '/vble/summons', tag: '12 Summons', desc: '合体极意与真实伤害' },
-  { title: '世界首领机制', icon: '⚔️', path: '/vble/boss-tactics', tag: '14 Bosses', desc: '神龙海啸与斩铁试炼' },
+  { title: '架构白皮书', icon: '📜', path: '/vble/docs', tag: `${whitepapersList.length} Vols`, desc: '核心规范文库与拓扑' },
+  { title: '全地形载具矩阵', icon: '🛸', path: '/vble/vehicles', tag: `${vehicleArchiveCount} Vehicles`, desc: '海陆空潜巡航模拟器' },
+  { title: '召唤兽契约', icon: '🐉', path: '/vble/summons', tag: `${summonArchiveCount} Summons`, desc: '合体极意与真实伤害' },
+  { title: '世界首领机制', icon: '⚔️', path: '/vble/boss-tactics', tag: `${bossTacticsList.length} Bosses`, desc: '神龙海啸与斩铁试炼' },
   { title: '虚空引力场推演', icon: '🌌', path: '/vble/celestial', tag: '9 Planets', desc: '太阳系行星引力场' },
-  { title: '宏观经济与调合', icon: '⚗️', path: '/vble/economy', tag: 'Mix Lab', desc: '药剂质变与七色尾巴' },
+  { title: '宏观经济与调合', icon: '⚗️', path: '/vble/economy', tag: 'Mix Lab', desc: '药剂质变与尾巴兑换' },
   { title: '着色粒子画廊', icon: '🖼️', path: '/vble/gallery', tag: 'VFX Shader', desc: '着色器调参与显存预估' },
-  { title: '英雄成长六维', icon: '👥', path: '/vble/characters', tag: '8 Heroes', desc: '光暗主角1~99级曲线' },
+  { title: '英雄成长六维', icon: '👥', path: '/vble/characters', tag: `${characterArchiveCount} Heroes`, desc: '光暗主角1~99级曲线' },
   { title: '全域倒排索引', icon: '🔍', path: '/vble/search', tag: 'Omni Search', desc: '跨系统模糊关联图谱' },
   { title: '纪元规划', icon: '🚀', path: '/vble/roadmap', tag: 'Roadmap', desc: '算力排期推演沙盘' },
-  { title: '史诗编年因果', icon: '📖', path: '/vble/story', tag: '30 Chapters', desc: '光暗双线44节拍雷达' },
-  { title: '秘传与青魔法', icon: '✨', path: '/vble/teachings', tag: 'Blue Magic', desc: '12青魔受击拟态捕获' },
+  { title: '史诗编年因果', icon: '📖', path: '/vble/story', tag: `${chapterArchiveCount} Chapters`, desc: `光暗双线${mainStoryBeatsList.length}节拍雷达` },
+  { title: '秘传与青魔法', icon: '✨', path: '/vble/teachings', tag: 'Blue Magic', desc: `${blueMagicArchiveCount}青魔受击拟态捕获` },
   { title: 'GM 属性修改器', icon: '🛠️', path: '/vble/modifier', tag: '1~255 Lv', desc: '内存补丁与金手指' },
-  { title: '神兵与二刀流', icon: '🗡️', path: '/vble/equipment', tag: 'Ragnarok', desc: '双持8连击乱打工坊' },
+  { title: '神兵与二刀流', icon: '🗡️', path: '/vble/equipment', tag: 'Ragnarok', desc: '双持连击乱打工坊' },
   { title: '配装模拟工坊', icon: '🛡️', path: '/vble/armory', tag: 'Armory', desc: '全职业装备战力沙盘' },
-  { title: '底层系统总览', icon: '⚙️', path: '/vble/systems', tag: 'Architecture', desc: '单机架构十维总纲' },
-  { title: '97处风土大典', icon: '🗺️', path: '/vble/scenes', tag: '97 Scenes', desc: '北境拓扑与商铺生态' },
-  { title: '18大深渊地宫', icon: '🏰', path: '/vble/dungeons', tag: '18 Dungeons', desc: '隐藏密室与机关推演' },
-  { title: '147种魔物图鉴', icon: '👾', path: '/vble/monsters', tag: '147 Monsters', desc: '属性弱点与掉落物' },
-  { title: '28大职业矩阵', icon: '⚔️', path: '/vble/jobs', tag: '28 Jobs', desc: '双轨进阶与极意被动' }
+  { title: '底层系统总览', icon: '⚙️', path: '/vble/systems', tag: 'Architecture', desc: '单机架构总纲' },
+  { title: '风土大典', icon: '🗺️', path: '/vble/scenes', tag: `${WORLD_SCENES.length} Scenes`, desc: '北境拓扑与商铺生态' },
+  { title: '深渊地宫', icon: '🏰', path: '/vble/dungeons', tag: `${dungeonProgression.length} Nodes`, desc: '隐藏密室与机关推演' },
+  { title: '魔物图鉴', icon: '👾', path: '/vble/monsters', tag: `${monsterArchiveCount} Monsters`, desc: '属性弱点与掉落物' },
+  { title: '职业矩阵', icon: '⚔️', path: '/vble/jobs', tag: `${jobsList.length} Jobs`, desc: '双轨进阶与极意被动' }
 ]
 
 // ==========================================
@@ -1938,7 +1949,7 @@ const portalDagLayers = [
 const selectedPortalDagLayer = ref('ALL')
 
 const portal27VolumesList = [
-  { vol: 'VOL.01', layer: 'L1', badge: '44节拍真源', title: '世界圣经与叙事世界观', contractSummary: '序章+12章共44节拍追踪矩阵、Safe Landing 平原回弹与 WLD-AC-01~05', docPath: '/vble/docs/01_WORLD_BIBLE', studioPath: '/vble/story', studioLabel: '编年史44节拍工坊' },
+  { vol: 'VOL.01', layer: 'L1', badge: '节拍真源', title: '世界圣经与叙事世界观', contractSummary: '主线节拍追踪矩阵、Safe Landing 平原回弹与 WLD-AC-01~05', docPath: '/vble/docs/01_WORLD_BIBLE', studioPath: '/vble/story', studioLabel: '编年史节拍工坊' },
   { vol: 'VOL.02', layer: 'L2', badge: 'DNG-AC-01~06', title: '迷宫拓扑与特殊地宫状态机', contractSummary: 'Karnak 600s逃脱、Fork Tower双塔隔离、沉没塔420s氧气、大海沟熔岩与冥界魂火', docPath: '/vble/docs/02_DUNGEON_TOPOLOGY', studioPath: '/vble/dungeons', studioLabel: '地宫状态机工坊' },
   { vol: 'VOL.03', layer: 'L4', badge: '16首领总表', title: '首领攻坚全书与反击熔断', contractSummary: 'T1~T4 16首领参数、死神判官天平断头台、3层反击熔断与吉尔伽美什6战源氏偷盗', docPath: '/vble/docs/03_BOSS_TACTICS', studioPath: '/vble/boss-tactics', studioLabel: '16首领攻坚工坊' },
   { vol: 'VOL.04', layer: 'L3', badge: '21职业对齐', title: '职业体系与水晶解锁批次', contractSummary: '1+6+5+4+4+1=21职水晶批次、Lv.8=400 AP、继承池max()与转职HP等比换算', docPath: '/vble/docs/04_JOB_SYSTEM', studioPath: '/vble/jobs', studioLabel: '水晶职业契约工坊' },
@@ -1961,7 +1972,7 @@ const portal27VolumesList = [
   { vol: 'VOL.21', layer: 'L2', badge: '15场景矩阵', title: '王城建筑群、圣墓与天空之城', contractSummary: '天空之城 15 场景交付矩阵 (sky_city_port ~ zenith_throne) 与 30 城镇招牌台账', docPath: '/vble/docs/21_SKY_CITY_TOWNS', studioPath: '/vble/scenes', studioLabel: '天空之城15景工坊' },
   { vol: 'VOL.22', layer: 'L2', badge: 'AMZ-01~10', title: '亚马逊雨林原始生态与巨兽', contractSummary: '10大雨林生物参数、电影误区辟谣 (AMZ-AC-01) 与库鲁皮拉 Eco_Damage 戒律状态机', docPath: '/vble/docs/22_AMAZON_ECOLOGY', studioPath: '/vble/monsters', studioLabel: '亚马逊生态工坊' },
   { vol: 'VOL.23', layer: 'L2', badge: 'RMR-T01~T09', title: '陨星之礁探索区域首版方案', contractSummary: '(2428,320) 航海船靠岸登礁/南侧返海还原船态与 RMR-T01~T09 验收测试集', docPath: '/vble/docs/23_RUIN_METEOR_REEF', studioPath: '/vble/dungeons', studioLabel: '陨星之礁登礁工坊' },
-  { vol: 'VOL.24', layer: 'L0', badge: '切图7步状态机', title: '全域场景生成与无缝流转', contractSummary: 'Ch.01~30 ↔ 44节拍映射桥、PALETTE_CRYSTAL/EMPIRE 色盘与 Ch.23 开放8人编成', docPath: '/vble/docs/24_SCENE_GENERATION', studioPath: '/vble/story', studioLabel: '场景流转色盘工坊' },
+  { vol: 'VOL.24', layer: 'L0', badge: '切图7步状态机', title: '全域场景生成与无缝流转', contractSummary: '章节 ↔ 节拍映射桥、PALETTE_CRYSTAL/EMPIRE 色盘与 Ch.23 开放8人编成', docPath: '/vble/docs/24_SCENE_GENERATION', studioPath: '/vble/story', studioLabel: '场景流转色盘工坊' },
   { vol: 'VOL.25', layer: 'L0', badge: '五层依赖DAG', title: '游戏设计总纲与三大支柱', contractSummary: '27卷主目录矩阵、L0→L4五层依赖DAG、三级优先级裁决铁律与跨卷一致性总账', docPath: '/vble/docs/25_MASTER_GAME_DESIGN_DOCUMENT', studioPath: '/vble/systems', studioLabel: '五层DAG裁决工坊' },
   { vol: 'VOL.26', layer: 'L0', badge: '15线程提交审计', title: '全域研发总规程与分工矩阵', contractSummary: 'D01~D13 / T01~T02 15线程提交台账与 north_cave vs wind_altar_in 空间契约对比', docPath: '/vble/docs/26_LATEST_DEV_SPEC', studioPath: '/vble/roadmap', studioLabel: '15线程研发工坊' },
   { vol: 'VOL.27', layer: 'L4', badge: '130KB全景大典', title: '跨界首领与全域魔物全景大典', contractSummary: '14章 B0001~B0650 全量主索引、跨界九大首领反击轴与极罕掉落矩阵', docPath: '/vble/docs/27_CROSS_WORLD_BOSSES_AND_MONSTERS_SPEC', studioPath: '/vble/monsters', studioLabel: '跨界大典工坊' }
