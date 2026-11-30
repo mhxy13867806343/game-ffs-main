@@ -377,6 +377,14 @@
             <span>目标: {{ m.target }}</span>
           </div>
           <p class="text-gray-300 leading-relaxed">{{ m.effect }}</p>
+
+          <div class="pt-2 mt-1 border-t border-slate-800/80 flex justify-end">
+            <router-link :to="'/vble/magic/' + m.id">
+              <n-button size="tiny" round secondary type="error">
+                独立档案 →
+              </n-button>
+            </router-link>
+          </div>
         </div>
       </n-card>
     </div>
