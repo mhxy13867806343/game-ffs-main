@@ -1109,21 +1109,21 @@ const allIndexedResults = computed(() => {
     }
   })
 
-  // 11. 魔法与秘术
+  // 11. 魔法与咒术（GAME_DATABASE.magic → /vble/magic/:id）
   ;(db.magic || []).forEach((m: any) => {
-    const text = (m.name + (m.type || '') + (m.desc || '') + (m.tier || '')).toLowerCase()
+    const text = (m.name + (m.type || '') + (m.effect || '') + (m.origin || '') + (m.target || '')).toLowerCase()
     if (text.includes(q)) {
       results.push({
         key: `magic-${m.id}`,
         id: m.id,
         name: m.name,
         category: 'magic',
-        categoryName: '魔法秘术',
+        categoryName: '魔法咒术',
         icon: '✨',
         tagType: 'primary',
-        sourcePath: '/vble/teachings',
-        desc: m.desc,
-        extra: `系别: ${m.type} · 阶位: ${m.tier || '高阶'} · MP消耗: ${m.mp_cost || '0'}`,
+        sourcePath: `/vble/magic/${m.id}`,
+        desc: m.effect,
+        extra: `类型: ${m.type || '未标注'} · 消耗: ${m.cost || '未标注'} · 目标: ${m.target || '未标注'}`,
         raw: m
       })
     }
