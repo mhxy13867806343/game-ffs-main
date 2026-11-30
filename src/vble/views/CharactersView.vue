@@ -9,13 +9,13 @@
             <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-mono font-bold text-xs border border-amber-500/30">
               VBLE Heroes, WLD-C02 Canonical IDs &amp; Memorist / Post-255 Growth Studio v2.2.374
             </span>
-            <span class="text-xs text-gray-400">英雄传记、宿命星盘共鸣与八主角命之座觉醒工坊</span>
+            <span class="text-xs text-gray-400">英雄传记、宿命星盘共鸣与 {{ characters.length }} 位主角命之座觉醒工坊</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
             <span>👥</span> 英雄传记：光与暗宿命誓约、以太命座与神威联携工坊
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
-            晨辉骑士黎川、卫珩、白魔导昼隐、以及暗之死囚纳哈特等英雄的核心属性、宿命、官方对话立绘与终极职能。全息实装角色六维潜能成长、四重极限连携与八主角命之座觉醒沙盘。
+            晨辉骑士黎川、卫珩、白魔导昼隐、以及暗之死囚纳哈特等英雄的核心属性、宿命、官方对话立绘与终极职能。全息实装角色六维潜能成长、四重极限连携与 {{ characters.length }} 位主角命之座觉醒沙盘。
           </p>
           <!-- NPC对话功能说明（按Godot实现报告）-->
           <div class="mt-3 p-2.5 rounded-lg bg-slate-900/60 border border-slate-700/50 text-xs text-gray-300 max-w-2xl">
@@ -88,7 +88,7 @@
             @click="scrollToAwakeningStudio"
           >
             <template #icon><span>🌟</span></template>
-            前往八主角命座工坊
+            前往已收录主角命座工坊
           </n-button>
           <n-button
             type="primary"
@@ -731,7 +731,7 @@
       </div>
     </div>
 
-    <!-- 🌟 专区: 全域八主角以太命之座唤醒与双向奥义矩阵推演工坊 (Aether Constellation & Awakening Studio) -->
+    <!-- 🌟 专区: 全域已收录主角以太命之座唤醒与双向奥义矩阵推演工坊 (Aether Constellation & Awakening Studio) -->
     <div id="hero-awakening-studio" class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#1c1208] via-[#22170c] to-[#120a1c] border border-amber-500/40 shadow-[0_0_35px_rgba(245,158,11,0.22)] space-y-6">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-amber-950 pb-5">
         <div>
@@ -742,10 +742,10 @@
             <span class="text-xs text-gray-400 font-mono">v2.2.270 官方实机矩阵</span>
           </div>
           <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2 mt-1">
-            <span>🌟</span> 全域八主角以太命之座唤醒与双向奥义矩阵推演工坊
+            <span>🌟</span> 全域 {{ characters.length }} 位主角以太命之座唤醒与双向奥义矩阵推演工坊
           </h2>
           <p class="text-xs text-gray-300 mt-1 max-w-3xl leading-relaxed">
-            破限唤醒一阶至六阶太古以太命之座！支持全 8 位光暗主角（黎川、卫珩、茜罗、昼隐、纳哈特、澄月、刃歌、夜织）命座被动加成、木桩单轮真伤模拟与 SHA-256 命座方案书离线导出。
+            破限唤醒一阶至六阶太古以太命之座！支持全部已收录光暗主角命座被动加成、木桩单轮真伤模拟与 SHA-256 命座方案书离线导出。
           </p>
         </div>
 
@@ -767,7 +767,7 @@
 
       <!-- 三栏主推演工作台 -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- 栏 1: 八主角命座选定 -->
+        <!-- 栏 1: 已收录主角命座选定 -->
         <div class="p-5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-4 flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
@@ -927,7 +927,7 @@
             <span>💞</span> 全域光暗双队灵魂共鸣羁绊、阵营合体技与神威协同工坊
           </h2>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl leading-relaxed">
-            面向 Godot 4.6 LTS 角色协同系统：实现 8 位光暗主角双生羁绊共振、合体极限神威战技、双人同调吟唱比率微调与全队致命伤害互担结界。
+            面向 Godot 4.6 LTS 角色协同系统：实现已收录光暗主角双生羁绊共振、合体极限神威战技、双人同调吟唱比率微调与全队致命伤害互担结界。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -1482,7 +1482,7 @@
             <span>🌌</span> 全域英雄命座星轨、光暗双宿觉醒与羁绊共振工坊
           </h2>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl">
-            提供八大主角六阶命之座天赋星轨投射、光与暗双宿相生相协、毫秒级羁绊协防反击与超越 9,999,999 极限伤害破限推演沙盘。
+            提供已收录主角六阶命之座天赋星轨投射、光与暗双宿相生相协、毫秒级羁绊协防反击与超越 9,999,999 极限伤害破限推演沙盘。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -2018,7 +2018,7 @@ const triggerLimitBreakCombo = () => {
 }
 
 // ==========================================
-// 🌟 专区: 全域八主角以太命之座唤醒与双向奥义矩阵推演工坊 (v2.2.270)
+// 🌟 专区: 全域已收录主角以太命之座唤醒与双向奥义矩阵推演工坊 (v2.2.270)
 // ==========================================
 interface AwakeningHero {
   id: string
@@ -2176,7 +2176,7 @@ const dummyBurstDescription = computed(() => {
 })
 
 const awakeningLogs = ref<string[]>([
-  '【T+0.0s】八主角以太命之座工坊加载完成：命盘神经元连接正常。',
+  `【T+0.0s】${characters.value.length} 位主角以太命之座工坊加载完成：命盘神经元连接正常。`,
   '【T+0.8s】黎川命之座【天际裂空之座】已激活至第 3 阶 (三重破限)。',
   '【T+1.4s】单轮爆发估算值 88,920 点真伤，已解锁 99,999 破限爆发机制。'
 ])
@@ -2220,7 +2220,7 @@ const exportHeroAwakeningCertificate = () => {
 
   const certContent = `================================================================================
    光之战士：时空裂隙 (Final Fantasy: Void & Crystals)
-   全域八主角以太命之座唤醒与双向奥义矩阵方案书 (v2.2.270)
+   全域 ${characters.value.length} 位主角以太命之座唤醒与双向奥义矩阵方案书 (v2.2.270)
 ================================================================================
 颁发时间: ${timeStr}
 目标英雄: ${h.name} (${h.defaultJob})
@@ -2269,7 +2269,7 @@ ${awakeningLogs.value.slice(0, 5).map(l => `• ${l}`).join('\n')}
 }
 
 const godotConstellationCodeText = `## hero_constellation_awakening_engine.gd
-## Godot 4.6 LTS - 全域八主角以太命之座觉醒、阶数被动加成与奥义破限解算引擎
+## Godot 4.6 LTS - 全域已收录主角以太命之座觉醒、阶数被动加成与奥义破限解算引擎
 extends RefCounted
 class_name HeroConstellationAwakeningEngine
 
@@ -2939,7 +2939,7 @@ const calculatedConstellationMetrics = computed(() => {
 const isSimulatingConstellation = ref(false)
 const currentConstellationSimStage = ref(0)
 const constellationStages = [
-  '八主角灵魂星位天球经纬度捕获...',
+  `${characters.value.length} 位主角灵魂星位天球经纬度捕获...`,
   '光与暗双宿羁绊共振微秒相位校准...',
   '六阶命之座天赋基因锁解除...',
   '超新星极意奥义光环聚能迸发...',
