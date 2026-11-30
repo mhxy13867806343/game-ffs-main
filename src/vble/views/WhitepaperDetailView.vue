@@ -38,7 +38,7 @@
     <div v-if="!doc" class="p-12 text-center rounded-2xl bg-slate-900/90 border border-red-500/30">
       <div class="text-4xl mb-3">⚠️</div>
       <h2 class="text-xl font-bold text-white mb-2">未找到指定白皮书卷册</h2>
-      <p class="text-sm text-slate-300 mb-4">白皮书编号【{{ docCode }}】在当前典籍库中不存在。</p>
+      <p class="text-sm text-slate-300 mb-4">该白皮书编号不在当前网页归档中，请从白皮书目录重新进入。</p>
       <router-link to="/vble/docs">
         <n-button type="primary" round>返回白皮书全景目录</n-button>
       </router-link>
@@ -100,11 +100,11 @@
         </div>
       </div>
 
-      <!-- 27 卷快捷翻阅导航卡片 -->
+      <!-- 白皮书快捷翻阅导航 -->
       <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-700 shadow-md">
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
-            <span>📚</span> 全域 27 卷核心架构白皮书快速检索切卷
+            <span>📚</span> 已收录白皮书快速检索切卷（{{ whitepapersList.length }} 卷）
           </span>
           <span class="text-[10px] text-cyan-400 font-mono">{{ whitepapersList.length }} 卷完整收录</span>
         </div>
