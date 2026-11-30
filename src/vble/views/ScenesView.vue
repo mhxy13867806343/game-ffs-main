@@ -945,22 +945,33 @@
           <span class="text-cyan-400 font-mono text-[11px]">共收录 {{ WORLD_SCENES.length }} 处已收录场景</span>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button
+          <div
             v-for="s in WORLD_SCENES"
             :key="s.id"
-            type="button"
-            :aria-label="`选择场景：${s.name}`"
-            :aria-pressed="activeSceneId === s.id"
-            class="px-3 py-1.5 rounded-xl border text-xs cursor-pointer transition-all flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
-            :class="activeSceneId === s.id ? 'border-cyan-400 bg-cyan-500/20 text-cyan-300 font-bold shadow-[0_0_12px_rgba(6,182,212,0.35)] scale-102' : 'border-slate-800 bg-slate-900/60 text-gray-300 hover:border-slate-700'"
-            @click="activeSceneId = s.id"
+            class="inline-flex items-stretch rounded-xl border text-xs overflow-hidden transition-all"
+            :class="activeSceneId === s.id ? 'border-cyan-400 bg-cyan-500/20 text-cyan-300 font-bold shadow-[0_0_12px_rgba(6,182,212,0.35)]' : 'border-slate-800 bg-slate-900/60 text-gray-300 hover:border-slate-700'"
           >
-            <span>{{ s.isSafeZone ? '🏘️' : '🏰' }}</span>
-            <span>{{ s.name }}</span>
-            <n-tag size="tiny" :type="s.tier === 'T4' ? 'error' : s.tier === 'T3' ? 'warning' : 'info'" round>
-              {{ s.tier }}
-            </n-tag>
-          </button>
+            <button
+              type="button"
+              :aria-label="`选择场景：${s.name}`"
+              :aria-pressed="activeSceneId === s.id"
+              class="px-3 py-1.5 cursor-pointer flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+              @click="activeSceneId = s.id"
+            >
+              <span>{{ s.isSafeZone ? '🏘️' : '🏰' }}</span>
+              <span>{{ s.name }}</span>
+              <n-tag size="tiny" :type="s.tier === 'T4' ? 'error' : s.tier === 'T3' ? 'warning' : 'info'" round>
+                {{ s.tier }}
+              </n-tag>
+            </button>
+            <router-link
+              :to="'/vble/scenes/' + s.id"
+              class="px-2 py-1.5 border-l border-slate-700/80 text-cyan-300/90 hover:bg-cyan-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+              :aria-label="`打开场景档案：${s.name}`"
+            >
+              档案
+            </router-link>
+          </div>
         </div>
       </div>
 
