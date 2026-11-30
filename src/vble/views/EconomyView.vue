@@ -752,11 +752,11 @@
       </div>
     </div>
 
-    <!-- 全境五大商业城邦物价指数与黑市行情 -->
+    <!-- 全境商业城邦物价指数与黑市行情 -->
     <div class="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
       <div class="flex items-center gap-2">
         <span class="text-xl">💰</span>
-        <h3 class="text-lg font-bold text-white">全境五大商业城邦物价指数与黑市行情 (Market Price Index)</h3>
+        <h3 class="text-lg font-bold text-white">全境 {{ marketIndexList.length }} 大商业城邦物价指数与黑市行情 (Market Price Index)</h3>
       </div>
       <p class="text-xs text-gray-400">
         记录不同区域商会物价倍率与珍稀物资流通。泰空王都税率标准，蜃楼小镇黑市提供特供禁忌配方。
@@ -1664,7 +1664,7 @@
             <span>⚗️</span> 跨界时空黑市汇率平抑、吉尔金币熔断与太古拍卖行工坊
           </h2>
           <p class="text-xs text-gray-300 mt-1 max-w-2xl leading-relaxed">
-            基于 Godot 4.6 LTS 实时仿真：驱动五大商业城邦宏观金价对冲、恶性通胀 20% 自动熔断断路器、太古圣遗物暗标竞拍与 999999999 亿级金币解限。
+            基于 Godot 4.6 LTS 实时仿真：驱动 {{ marketIndexList.length }} 大商业城邦宏观金价对冲、恶性通胀 20% 自动熔断断路器、太古圣遗物暗标竞拍与 999999999 亿级金币解限。
           </p>
         </div>
 
@@ -2339,7 +2339,7 @@ const mixResult = computed(() => {
   }
 })
 
-// 五大商业城邦行情
+// 商业城邦行情
 const marketIndexList: Array<{ city: string; index: string; status: string; tagType: 'default' | 'info' | 'warning' | 'error' | 'success'; specialty: string; desc: string }> = [
   { city: '泰空王都', index: '1.0x (基准)', status: '平稳', tagType: 'success', specialty: '皇家宽剑、骑士盾', desc: '王国政治中心，物资储备充足，价格公平透明。' },
   { city: '图尔港口', index: '0.9x (特惠)', status: '繁荣', tagType: 'info', specialty: '海鲜肉干、生锈短剑', desc: '运河贸易枢纽，海员与渔民往来频繁，基础补给实惠。' },
@@ -3852,7 +3852,7 @@ const primalEconomyArchetypes: PrimalEconomyArchetype[] = [
   {
     id: 'cross_realm_gil_arbitrage',
     name: '跨界时空吉尔对冲流',
-    market: '五大城邦 / 零关税对冲',
+    market: '商业城邦 / 零关税对冲',
     tag: '零风险汇兑',
     icon: '🪙',
     tagType: 'info',
@@ -3965,7 +3965,7 @@ const runPrimalAuctionSimulation = () => {
   if (isSimulatingPrimalAuction.value) return
   isSimulatingPrimalAuction.value = true
   primalSimStep.value = 1
-  primalSimCurrentLog.value = '阶段 1/5: 扫描五大商业城邦物价指数，捕获跨界以太汇率基差...'
+  primalSimCurrentLog.value = `阶段 1/5: 扫描 ${marketIndexList.length} 大商业城邦物价指数，捕获跨界以太汇率基差...`
 
   setTimeout(() => {
     primalSimStep.value = 2
