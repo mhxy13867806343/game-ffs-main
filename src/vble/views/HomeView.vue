@@ -769,7 +769,7 @@
           <div class="p-4 rounded-xl bg-slate-900/90 border border-amber-500/30 text-center shadow-lg">
             <div class="text-[11px] text-gray-400">全域枢纽综合能效 (Score)</div>
             <div class="text-2xl font-black text-amber-400 font-mono mt-1">{{ calculatedNexusScore.toLocaleString() }}</div>
-            <div class="text-[10px] text-amber-300/80 mt-0.5">300版本全息评级加权</div>
+            <div class="text-[10px] text-amber-300/80 mt-0.5">版本全息评级加权</div>
           </div>
 
           <div class="p-4 rounded-xl bg-slate-900/90 border border-cyan-500/30 text-center shadow-lg">
@@ -1438,11 +1438,11 @@ interface NexusLogItem {
 const nexusLogs = ref<NexusLogItem[]>([])
 
 const nexusStages = [
-  { id: 1, title: '全域300版本流脉扫描', desc: '检索子系统拓扑与全息依赖' },
+  { id: 1, title: '全域版本流脉扫描', desc: '检索子系统拓扑与全息依赖' },
   { id: 2, title: '因果护盾与热插拔就绪', desc: '启动零停机热重载与防坍缩护盾' },
   { id: 3, title: '零拷贝跨线程调度注能', desc: '微秒级WorkerPool并发管线贯通' },
   { id: 4, title: '以太共鸣多元大收敛', desc: '多元宇宙创世神纪全维调和' },
-  { id: 5, title: '300版本里程碑大典达成', desc: '颁发终极太古神圣认证方案书' }
+  { id: 5, title: '版本里程碑大典达成', desc: '颁发终极太古神圣认证方案书' }
 ]
 
 const runNexusSimulation = async () => {
