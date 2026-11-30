@@ -4559,7 +4559,7 @@ const limitBreakDivineGovernor = ref<boolean>(true)
 
 const isSimulatingPioneer = ref<boolean>(false)
 const pioneerSimStep = ref<number>(5)
-const pioneerSimCurrentLog = ref<string>('全域二十八职业双轨觉醒与万能先驱者矩阵已就绪，等待调控指令。')
+const pioneerSimCurrentLog = ref<string>('全域已收录职业双轨觉醒与万能先驱者矩阵已就绪，等待调控指令。')
 
 const currentPioneerArchetype = computed(() => {
   return pioneerArchetypes.find(a => a.id === selectedPioneerArchetypeId.value) || pioneerArchetypes[3]
