@@ -879,7 +879,7 @@
       <n-card hoverable class="border border-purple-900/60 bg-[#150f24]/90 rounded-xl md:col-span-2" title="🔮 米西迪亚秘术与白魔专属魔导消耗折减架构 (Mysidia Spells & Personal MP Cost Engine)">
         <div class="space-y-4 text-xs leading-relaxed">
           <p class="text-gray-300">
-            对齐 Godot 引擎 <code>mysidia_magic_effects.gd</code> 与 <code>personal_magic_cost.gd</code> 最新实机管线：全息实装米西迪亚全复活、爆炎、爆雪、全域强加速与重力术五大课业，白魔专属圣物 (Item 2121) 友方治疗/复活 50% MP 减半折扣算法，以及非 Boss 战时重力术削减 25% 当前生命的安全门禁。
+            对齐 Godot 引擎 <code>mysidia_magic_effects.gd</code> 与 <code>personal_magic_cost.gd</code> 最新实机管线：全息实装米西迪亚全复活、爆炎、爆雪、全域强加速与重力术等课业，白魔专属圣物 (Item 2121) 友方治疗/复活 50% MP 减半折扣算法，以及非 Boss 战时重力术削减 25% 当前生命的安全门禁。
           </p>
 
           <!-- 核心三大架构设计 -->
