@@ -258,7 +258,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     title: '跨界首领生态与全域魔物全景大典 (Cross-World Bosses & Global Bestiary)',
     category: '首领生态',
     summary: '130KB 全景大典，含 14 章节 B0001-B0650 全量魔物主索引、跨卷映射、抗性序列与极罕掉落矩阵。',
-    keyFeatures: ['B0001-B0650全量主索引', '跨界九大首领矩阵', '反击轴与行动序列', '极罕掉落率与素材表', '门户对照指针：见VOL.17附录D对照'],
+    keyFeatures: ['B0001-B0650全量主索引', '跨界首领矩阵', '反击轴与行动序列', '极罕掉落率与素材表', '门户对照指针：见VOL.17附录D对照'],
     relatedRoute: { label: '全域魔物图鉴库', path: '/vble/monsters', icon: '🐉' }
   }
 ]
