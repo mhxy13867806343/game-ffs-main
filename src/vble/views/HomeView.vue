@@ -885,7 +885,7 @@
     </section>
 
 
-    <!-- 二十大核心子系统与实机推演沙盘全景矩阵导航 -->
+    <!-- 核心子系统与实机推演沙盘全景矩阵导航 -->
     <section class="portal-systems-matrix max-w-7xl mx-auto px-3 sm:px-4 space-y-4">
       <div class="section-header flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
         <div>
@@ -896,7 +896,7 @@
             <span class="text-xs text-gray-400">官方实机架构全景导航</span>
           </div>
           <h2 class="text-xl sm:text-2xl font-black text-white text-glow-cyan mt-1">
-            <span>🏛️</span> 二十大游戏机制沙盘与子系统全矩阵
+            <span>🏛️</span> {{ allSubsystems.length }} 大游戏机制沙盘与子系统全矩阵
           </h2>
         </div>
         <router-link to="/vble/docs">
