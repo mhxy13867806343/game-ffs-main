@@ -26,7 +26,7 @@
           🔮 太古重铸与黑市工坊直达
         </button>
       </div>
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-glow-cyan mb-2">全域道具、防具与四大法系图鉴</h1>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-glow-cyan mb-2">全域道具、防具与魔法图鉴</h1>
       <p class="text-gray-400 max-w-3xl mx-auto text-xs sm:text-sm">
         系统归纳探险补给、稀有防具头盔、白魔法、黑魔法、时空魔法与青魔法全谱系；集成太古神兵残简重铸、遗迹远古炼金合成与时空黑市汇率对冲工坊
       </p>
