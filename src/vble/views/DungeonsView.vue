@@ -3207,9 +3207,9 @@ const sanctuaryList: SanctuaryItem[] = [
     tier: '神兵祭坛 (SSS)',
     dangerLevel: '超维禁地',
     description: '十二太古封印神兵的供奉圣殿，由古代石化盾龙守卫，地下三层拥有绝对反重力深井。',
-    gimmick: '盾龙石化反击 + 十二神兵封印锁柱 + 反物质吸光井',
+    gimmick: '盾龙石化反击 + 太古神兵封印锁柱 + 反物质吸光井',
     clue: '四拉杆必须依照【偶数推下，奇数拉起】解除神兵石化力场',
-    chestName: '太古十二神兵封印石 (Ancient Sealed Stone)',
+    chestName: '太古神兵封印石 (Ancient Sealed Stone)',
     safeLeverSequence: [true, false, true, false]
   },
   {
