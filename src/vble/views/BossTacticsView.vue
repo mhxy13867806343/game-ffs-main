@@ -1674,7 +1674,7 @@
       </div>
     </div>
 
-    <!-- 👹 工坊 5: {{ bossTacticsList.length }} 柱世界首领 AI 状态机、多阶段转相机制与狂暴绝境断路工坊 (World Boss AI State Machine & Despair Overdrive Studio v2.2.304) -->
+    <!-- 👹 工坊 5: 世界首领 AI 状态机、多阶段转相机制与狂暴绝境断路工坊 -->
     <div
       id="world-boss-ai-studio"
       class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-red-950/80 via-slate-900/90 to-purple-950/80 border border-red-500/40 shadow-[0_0_40px_rgba(239,68,68,0.22)] space-y-6 relative overflow-hidden"
@@ -3448,7 +3448,7 @@ const copyExecutionCode = () => {
   }
 }
 
-// ================= 👹 工坊 5: {{ bossTacticsList.length }} 柱世界首领 AI 状态机、多阶段转相机制与狂暴绝境断路工坊 (v2.2.304) =================
+// ================= 👹 工坊 5: 世界首领 AI 状态机、多阶段转相机制与狂暴绝境断路工坊 (v2.2.304) =================
 interface WorldBossArchetype {
   id: string
   name: string
