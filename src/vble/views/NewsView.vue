@@ -812,7 +812,7 @@
               <span>📜</span> 全域编年史与时空世界线演化沙盘
             </h2>
             <p class="text-xs text-gray-300 mt-1 max-w-3xl leading-relaxed">
-              宏观纵览双月万年编年史：推演始源世界、异界重构、虚无坍缩与超越创世四大世界线分支，解算以太稳定度与虚无奇点侵蚀率，记录跨时空大事件并支持一键导出 SHA-256 方案书。
+              宏观纵览双月万年编年史：推演始源世界、异界重构、虚无坍缩与超越创世 {{ worldlinesList.length }} 大世界线分支，解算以太稳定度与虚无奇点侵蚀率，记录跨时空大事件并支持一键导出 SHA-256 方案书。
             </p>
           </div>
 
@@ -831,13 +831,13 @@
 
         <!-- 三栏主推演工作台 -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- 栏 1: 四大时空世界线分支选定与以太奇点解算 -->
+          <!-- 栏 1: {{ worldlinesList.length }} 大时空世界线分支选定与以太奇点解算 -->
           <div class="p-5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-4 flex flex-col justify-between">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
                   <span>🌌</span>
-                  <span>四大时空世界线分支选定</span>
+                  <span>{{ worldlinesList.length }} 大时空世界线分支选定</span>
                 </span>
                 <n-tag size="tiny" :type="currentWorldline.tagType">{{ currentWorldline.era }}</n-tag>
               </div>
@@ -975,7 +975,7 @@
             </div>
 
             <div class="p-2.5 rounded bg-slate-950 border border-slate-800 text-[11px] text-gray-400 leading-relaxed">
-              太古史家箴言：时空并非恒定单行道。四大水晶与虚无奇点的一进一退，决定了凡人纪元的覆灭或永恒超越！
+              太古史家箴言：时空并非恒定单行道。已收录世界线与虚无奇点的一进一退，决定了凡人纪元的覆灭或永恒超越！
             </div>
           </div>
         </div>
@@ -1029,7 +1029,7 @@
           </div>
         </div>
 
-        <!-- 四大频道预设 Channels -->
+        <!-- 频道预设 Channels -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div
             v-for="ch in broadcastChannels"
@@ -1320,7 +1320,7 @@
         </div>
       </div>
 
-      <!-- 四大广播流派原型卡 -->
+      <!-- 广播流派原型卡 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div
           v-for="archetype in newsArchetypes"
@@ -1555,7 +1555,7 @@
         </div>
       </div>
 
-      <!-- 四大活动运营原型 -->
+      <!-- 活动运营原型 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div
           v-for="arch in eventOperationsArchetypes"
