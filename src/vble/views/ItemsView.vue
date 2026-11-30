@@ -585,7 +585,7 @@
                 <n-tag type="warning" size="tiny" round strong>Godot 4.6 LTS 架构标准</n-tag>
               </div>
               <p class="text-xs text-gray-300 mt-0.5">
-                深度解密上古圣战散落之神兵残片与巴比伦遗迹微粒；支持四维连续重铸微调、三大神圣催化保护阀、五阶段重铸仿真推演与防伪方案书导出
+                深度解密上古圣战散落之神兵残片与巴比伦遗迹微粒；支持四维连续重铸微调、神圣催化保护阀、五阶段重铸仿真推演与防伪方案书导出
               </p>
             </div>
           </div>
@@ -729,7 +729,7 @@
           </div>
         </div>
 
-        <!-- 右侧: 3大催化保护开关与动态状态 (5 cols) -->
+        <!-- 右侧: 催化保护开关与动态状态 (5 cols) -->
         <div class="lg:col-span-5 p-4 sm:p-5 rounded-2xl bg-[#111628]/90 border border-slate-800 shadow-xl space-y-4">
           <div class="flex items-center gap-2 pb-3 border-b border-slate-800">
             <span class="text-purple-400 font-bold text-sm">🛡️ 神圣催化保护阀与安全锁</span>
@@ -2210,7 +2210,7 @@ const aetherFluxPurity = ref<number>(88)
 const catalystTemp = ref<number>(2400)
 const blackMarketRate = ref<number>(2.8)
 
-// 3 大催化保护开关
+// 催化保护开关
 const aetherResidueRecovery = ref<boolean>(true)
 const transmutationPurityLock = ref<boolean>(true)
 const voidStealthVeil = ref<boolean>(true)
