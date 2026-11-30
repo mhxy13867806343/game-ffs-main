@@ -885,7 +885,7 @@
     </section>
 
 
-    <!-- 二十大核心子系统与实机推演沙盘全景矩阵导航 -->
+    <!-- 核心子系统与实机推演沙盘全景矩阵导航 -->
     <section class="portal-systems-matrix max-w-7xl mx-auto px-3 sm:px-4 space-y-4">
       <div class="section-header flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
         <div>
@@ -896,7 +896,7 @@
             <span class="text-xs text-gray-400">官方实机架构全景导航</span>
           </div>
           <h2 class="text-xl sm:text-2xl font-black text-white text-glow-cyan mt-1">
-            <span>🏛️</span> 二十大游戏机制沙盘与子系统全矩阵
+            <span>🏛️</span> {{ allSubsystems.length }} 大游戏机制沙盘与子系统全矩阵
           </h2>
         </div>
         <router-link to="/vble/docs">
@@ -1965,7 +1965,7 @@ const portal27VolumesList = [
   { vol: 'VOL.14', layer: 'L3', badge: '已实现合同', title: '密西迪亚高阶课程合同', contractSummary: '首批4门课程 (神圣/核爆/陨石/连续魔) SAVEPOINT 原子扣费与 player_magic 共享表', docPath: '/vble/docs/14_MYSIDIA_ACADEMY', studioPath: '/vble/teachings', studioLabel: '密西迪亚学府工坊' },
   { vol: 'VOL.15', layer: 'L3', badge: '已实现合同', title: '东洋忍者遁术秘传契约', contractSummary: 'v1 双持 4 短剑白名单 (2003/2004/2005/2053) 逐手结算与 5 门永久忍术传授', docPath: '/vble/docs/15_NINJA_TEACHING', studioPath: '/vble/teachings', studioLabel: '忍者双持工坊' },
   { vol: 'VOL.16', layer: 'L3', badge: '已实现合同', title: '极罕尾巴兑换与传奇藏品', contractSummary: 'legendary_acquisition_progress v1 Schema、四石板额度与极罕尾巴兑换', docPath: '/vble/docs/16_TAIL_EXCHANGE', studioPath: '/vble/economy', studioLabel: '29传奇校验工坊' },
-  { vol: 'VOL.17', layer: 'L4', badge: 'B0001~B0650', title: '跨界首领生态与魔物大典', contractSummary: '14主题章 650 跨界魔物编号体系与跨卷映射总表', docPath: '/vble/docs/17_CROSS_WORLD_BOSSES', studioPath: '/vble/monsters', studioLabel: 'B0001-B0650总目' },
+  { vol: 'VOL.17', layer: 'L4', badge: 'B0001~B0650', title: '跨界首领生态与魔物大典', contractSummary: 'B0001~B0650 跨界魔物编号体系与跨卷映射总表', docPath: '/vble/docs/17_CROSS_WORLD_BOSSES', studioPath: '/vble/monsters', studioLabel: 'B0001-B0650总目' },
   { vol: 'VOL.18', layer: 'L4', badge: '复利削减契约', title: '多阶段首领与剧情削减技', contractSummary: 'BattleAttributeDrain 复利衰减 V_next=max(1,floor(V_cur*(1-r))) 与Lv.3破甲附加', docPath: '/vble/docs/18_MULTI_PHASE_BOSS_SKILLS', studioPath: '/vble/boss-tactics', studioLabel: '复利削减模拟器' },
   { vol: 'VOL.19', layer: 'L1', badge: '亡语殉爆公式', title: '冥界骨王与死神系列设计', contractSummary: '死神亡语殉爆 (0.40*HeroHP + 1.20*BossMATK)、护盾×0.6与和解/死战/封印三抉择', docPath: '/vble/docs/19_SKELETON_REAPER_MYTH', studioPath: '/vble/boss-tactics', studioLabel: '死神殉爆工坊' },
   { vol: 'VOL.20', layer: 'L1', badge: '10批次29居民', title: '全域 NPC 交互与抉择分支', contractSummary: '10批次29位核心居民可选回复台账与 modal_lock_token 模态锁状态机', docPath: '/vble/docs/20_NPC_INTERACTIONS', studioPath: '/vble/scenes', studioLabel: '29居民交互工坊' },
@@ -1975,7 +1975,7 @@ const portal27VolumesList = [
   { vol: 'VOL.24', layer: 'L0', badge: '切图7步状态机', title: '全域场景生成与无缝流转', contractSummary: '章节 ↔ 节拍映射桥、PALETTE_CRYSTAL/EMPIRE 色盘与 Ch.23 开放8人编成', docPath: '/vble/docs/24_SCENE_GENERATION', studioPath: '/vble/story', studioLabel: '场景流转色盘工坊' },
   { vol: 'VOL.25', layer: 'L0', badge: '五层依赖DAG', title: '游戏设计总纲与三大支柱', contractSummary: '27卷主目录矩阵、L0→L4五层依赖DAG、三级优先级裁决铁律与跨卷一致性总账', docPath: '/vble/docs/25_MASTER_GAME_DESIGN_DOCUMENT', studioPath: '/vble/systems', studioLabel: '五层DAG裁决工坊' },
   { vol: 'VOL.26', layer: 'L0', badge: '15线程提交审计', title: '全域研发总规程与分工矩阵', contractSummary: 'D01~D13 / T01~T02 15线程提交台账与 north_cave vs wind_altar_in 空间契约对比', docPath: '/vble/docs/26_LATEST_DEV_SPEC', studioPath: '/vble/roadmap', studioLabel: '15线程研发工坊' },
-  { vol: 'VOL.27', layer: 'L4', badge: '130KB全景大典', title: '跨界首领与全域魔物全景大典', contractSummary: '14章 B0001~B0650 全量主索引、跨界九大首领反击轴与极罕掉落矩阵', docPath: '/vble/docs/27_CROSS_WORLD_BOSSES_AND_MONSTERS_SPEC', studioPath: '/vble/monsters', studioLabel: '跨界大典工坊' }
+  { vol: 'VOL.27', layer: 'L4', badge: '130KB全景大典', title: '跨界首领与全域魔物全景大典', contractSummary: 'B0001~B0650 全量主索引、跨界首领反击轴与极罕掉落矩阵', docPath: '/vble/docs/27_CROSS_WORLD_BOSSES_AND_MONSTERS_SPEC', studioPath: '/vble/monsters', studioLabel: '跨界大典工坊' }
 ]
 
 const filteredPortal27Volumes = computed(() => {
