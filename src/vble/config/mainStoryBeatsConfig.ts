@@ -1,5 +1,5 @@
 /**
- * 主线全域目标追踪与44节拍雷达导航配置中心
+ * 主线全域目标追踪与节拍雷达导航配置中心
  * 严格对齐 Godot 引擎端：
  * - main_story_tracking_early.gd (ch00~ch03 13节拍)
  * - main_story_tracking_middle.gd (ch04~ch07 14节拍)
