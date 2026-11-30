@@ -102,7 +102,7 @@ export const whitepapersList: WhitepaperDoc[] = [
   {
     volume: 10,
     code: '10_CRYSTALS_ELEMENTS',
-    title: '三十章编年史与五大元素 (Thirty Chapters & Elements)',
+    title: '编年史与五大元素 (Chronicles & Elements)',
     category: '编年全史',
     summary: '横跨三代世界的三十章节完整流程图景、地月五行倍率矩阵与九大行星战场环境修正。',
     keyFeatures: ['30章主线逐级推进', '地月五行克制倍率表', '九大行星战场修正对齐', '水晶粉碎与时空合并', '门户对照：地月五行乘区推演台'],
