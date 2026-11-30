@@ -13,7 +13,7 @@
             <span class="text-xs text-gray-400">光暗双线叙事、时空因果与创世神纪推演</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            <span>📖</span> 史诗编年史：光与暗双线三十章节与创世神纪工坊
+            <span>📖</span> 史诗编年史：光与暗双线 {{ chapters.length }} 章节与创世神纪工坊
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
             纵览从始源神殿晶石破裂、光暗双线各自探索、到全 {{ mainStoryBeatsList.length }} 节拍主线全域雷达导航、真实居民弱引用标记系统、{{ allEndingsList.length }} 大终焉宿命与太古多元创世神纪推演沙盘。
@@ -29,7 +29,7 @@
             @click="switchToEpicChronicleStudio"
           >
             <template #icon><span>📖</span></template>
-            三十章主线编年史工坊
+            {{ chapters.length }} 章主线编年史工坊
           </n-button>
           <n-button
             type="primary"
@@ -73,7 +73,7 @@
           <router-link to="/vble/docs/10_CRYSTALS_ELEMENTS">
             <n-button type="warning" size="medium" round secondary class="shadow-md">
               <template #icon><span>💎</span></template>
-              三十章编年 (VOL.10)
+              {{ chapters.length }} 章编年 (VOL.10)
             </n-button>
           </router-link>
           <router-link to="/vble/docs/24_SCENE_GENERATION">
@@ -103,7 +103,7 @@
       </div>
     </div>
 
-    <!-- VOL.01 §6-§8 · VOL.10 §6 · VOL.24 §5-§7 三十章↔44节拍映射桥、地月正逆五行乘区与色盘状态机工坊 (v2.2.369) -->
+    <!-- VOL.01 §6-§8 · VOL.10 §6 · VOL.24 §5-§7 已收录章节↔节拍映射桥、地月正逆五行乘区与色盘状态机工坊 (v2.2.369) -->
     <div
       id="vol01-10-24-story-contract-studio"
       class="rounded-2xl border border-cyan-500/30 bg-gradient-to-br from-slate-950 via-cyan-950/15 to-slate-900 p-4 sm:p-5 space-y-4"
@@ -119,7 +119,7 @@
             </span>
           </div>
           <h2 class="text-base sm:text-lg font-extrabold text-white">
-            🧭 VOL.01/24 三十章↔实机 {{ mainStoryBeatsList.length }} 节拍双向映射桥、场景切图状态机与 VOL.10 地月正逆五行乘区推演工坊
+            🧭 VOL.01/24 已收录 {{ chapters.length }} 章↔实机 {{ mainStoryBeatsList.length }} 节拍双向映射桥、场景切图状态机与 VOL.10 地月正逆五行乘区推演工坊
           </h2>
         </div>
         <div class="flex flex-wrap gap-1.5">
@@ -260,7 +260,7 @@
       </button>
     </div>
 
-    <!-- 1. 三十章节史诗编年全览 -->
+    <!-- 1. 主线章节史诗编年全览 -->
     <div v-if="activeMode === 'lore'" class="space-y-6">
       <!-- 篇章阵营过滤 -->
       <div class="flex flex-wrap gap-2 justify-center" role="group" aria-label="按篇章阵营筛选">
@@ -1577,7 +1577,7 @@
       </div>
     </div>
 
-    <!-- 7. 三十章主线剧情编年史、光与暗交汇与终焉坍缩工坊 (v2.2.325 重磅实装) -->
+    <!-- 7. 主线剧情编年史、光与暗交汇与终焉坍缩工坊 (v2.2.325 重磅实装) -->
     <div v-if="activeMode === 'epic_chronicle'" id="epic-chronicle-studio" class="space-y-6">
       <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-slate-900/95 via-purple-950/20 to-slate-900/95 border border-purple-500/40 shadow-[0_0_40px_rgba(168,85,247,0.15)] space-y-6">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-purple-500/30 pb-4">
@@ -1591,10 +1591,10 @@
               </span>
             </div>
             <h2 class="text-xl sm:text-2xl font-black text-white mt-1 flex items-center gap-2">
-              <span>📖</span> 三十章主线剧情编年史、光与暗交汇与终焉坍缩工坊
+              <span>📖</span> {{ chapters.length }} 章主线剧情编年史、光与暗交汇与终焉坍缩工坊
             </h2>
             <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl">
-              贯穿从始源神殿晶石觉醒至时空终焉创世纪的全部三十章节，支持光暗因果交汇、晓之四战士先烈英魂守护与 Godot 4.6 LTS 底层主线状态机。
+              贯穿从始源神殿晶石觉醒至时空终焉创世纪的全部已收录 {{ chapters.length }} 章节，支持光暗因果交汇、晓之四战士先烈英魂守护与 Godot 4.6 LTS 底层主线状态机。
             </p>
           </div>
           <div class="flex items-center gap-2">
@@ -1770,7 +1770,7 @@
         <div v-if="isEpicChronicleSimulating || epicChronicleLogs.length > 0" class="p-5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3">
           <div class="flex items-center justify-between text-xs">
             <span class="text-gray-300 font-bold flex items-center gap-2">
-              <span>🔄</span> 三十章主线与光暗收束沙盘进程: {{ epicChronicleSimStep }}
+              <span>🔄</span> 主线与光暗收束沙盘进程: {{ epicChronicleSimStep }}
             </span>
             <span class="text-purple-400 font-mono font-bold">{{ epicChronicleSimProgress }}%</span>
           </div>
@@ -1794,7 +1794,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
             <div class="flex items-center gap-2">
               <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-xs font-mono font-bold">GODOT 4.6 LTS</span>
-              <h3 class="text-sm font-bold text-white">三十章主线剧情状态机与光暗交汇引擎源码展台</h3>
+              <h3 class="text-sm font-bold text-white">主线剧情状态机与光暗交汇引擎源码展台</h3>
             </div>
             <div class="flex items-center gap-2">
               <div class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
@@ -1849,13 +1849,13 @@ const chapters = computed(() => gameStore.db.chapters || [])
 
 const activeMode = ref('lore')
 const navModes = [
-  { key: 'lore', label: '三十章节史诗编年', icon: '📖' },
+  { key: 'lore', label: '主线章节史诗编年', icon: '📖' },
   { key: 'radar', label: '44节拍雷达导航', icon: '🧭', badge: 'NEW' },
   { key: 'branches', label: '时空因果沙盘', icon: '🔀' },
   { key: 'timeline_convergence', label: '平行世界线收束与因果坍缩工坊', icon: '🌀', badge: 'v2.2.294' },
   { key: 'ending_matrix', label: '已收录终焉宿命归宿与真结局推演沙盘', icon: '👑', badge: 'HOT' },
   { key: 'multiverse_epilogue', label: '太古多元创世神纪推演工坊', icon: '🌌', badge: 'EX' },
-  { key: 'epic_chronicle', label: '三十章主线编年史工坊', icon: '📖', badge: 'v2.2.325' },
+  { key: 'epic_chronicle', label: '主线编年史工坊', icon: '📖', badge: 'v2.2.325' },
   { key: 'engine_code', label: '主线状态机源码', icon: '🛠️' }
 ]
 
@@ -2379,7 +2379,7 @@ const endingPrediction = computed(() => {
 
 // Godot 4.x 代码
 const gdScriptCode = `# ==============================================================================
-# StoryTimelineManager - 主线三十章节状态机推进与时空因果分支控制器
+# StoryTimelineManager - 主线章节状态机推进与时空因果分支控制器
 # 文件路径: res://scripts/core/story_timeline_manager.gd
 # 架构定位: 管理剧情节拍 (Quest Beats)、现场实体弱引用注册与结局因果判定
 # ==============================================================================
@@ -3034,7 +3034,7 @@ const copyConvergenceScript = () => {
 
 
 // ==========================================
-// 三十章主线剧情编年史、光与暗交汇与终焉坍缩工坊 (v2.2.325)
+// 主线剧情编年史、光与暗交汇与终焉坍缩工坊 (v2.2.325)
 // ==========================================
 const selectedEpicChronicleArchetype = ref('wind_awakening')
 const epicChronicleArchetypes = [
@@ -3113,7 +3113,7 @@ const epicChronicleTierBadge = computed(() => {
   if (universeStabilityHealthPct.value > 96 && heroWillBurstBonusPct.value > 100) return 'EX·至高宇宙新创世纪之光'
   if (universeStabilityHealthPct.value > 92) return 'SSS·光暗双界终焉大圆满'
   if (universeStabilityHealthPct.value > 88) return 'SS·高维时空收束先驱'
-  return 'S·标准三十章主线史诗'
+  return `S·标准已收录 ${chapters.value.length} 章主线史诗`
 })
 
 const selectEpicChronicleArchetype = (id: string) => {
@@ -3132,7 +3132,7 @@ const resetEpicChronicleDefaults = () => {
   enableAllChapterCgUnlocked.value = true
   enableDawnWarriorsAegis.value = true
   enablePerfectEndingAttractor.value = true
-  message?.success('已恢复三十章主线编年史出厂基准参数！')
+  message?.success(`已恢复已收录 ${chapters.value.length} 章主线编年史出厂基准参数！`)
 }
 
 const runEpicChronicleSimulation = () => {
@@ -3159,7 +3159,7 @@ const runEpicChronicleSimulation = () => {
     } else {
       clearInterval(interval)
       isEpicChronicleSimulating.value = false
-      message?.success('三十章主线史诗编年史沙盘推演圆满完成！')
+      message?.success(`已收录 ${chapters.value.length} 章主线史诗编年史沙盘推演圆满完成！`)
     }
   }, 250)
 }
@@ -3190,7 +3190,7 @@ const exportEpicChronicleCert = () => {
   a.download = `epic_chronicle_cert_${Date.now()}.json`
   a.click()
   URL.revokeObjectURL(url)
-  message?.success('已导出三十章主线史诗编年史方案认证证书！')
+  message?.success(`已导出已收录 ${chapters.value.length} 章主线史诗编年史方案认证证书！`)
 }
 
 const activeEpicChronicleScriptTab = ref<'orchestrator' | 'convergence' | 'martyr'>('orchestrator')
@@ -3199,7 +3199,7 @@ const epicChronicleScriptCodes = {
   orchestrator: `class_name ThirtyChaptersEpicOrchestrator
 extends Node
 
-## 最终幻想：时空之轮 - 三十章主线剧情流转与状态机编排器
+## 最终幻想：时空之轮 - 已收录 ${chapters.value.length} 章主线剧情流转与状态机编排器
 ## 文件路径: res://scripts/story/thirty_chapters_epic_orchestrator.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3257,7 +3257,7 @@ const copyEpicChronicleScript = () => {
   message?.success('已复制 Godot 4.6 LTS 编年史源码到剪贴板！')
 }
 
-// VOL.01 §6-§8 · VOL.10 §6 · VOL.24 §5-§7 三十章↔44节拍映射桥、地月正逆五行与色盘契约工坊 (v2.2.369)
+// VOL.01 §6-§8 · VOL.10 §6 · VOL.24 §5-§7 章节↔节拍映射桥、地月正逆五行与色盘契约工坊 (v2.2.369)
 const scrollToVol01Vol10Vol24Studio = () => {
   document.getElementById('vol01-10-24-story-contract-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
