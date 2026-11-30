@@ -32,7 +32,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '02_DUNGEON_TOPOLOGY',
     title: '全域地貌拓扑与地下城导览 (Dungeon Topology)',
     category: '空间关卡',
-    summary: '涵盖 18 大核心地下城的空间逻辑、机关锁链、参数总表、特殊机制状态机及越级防线。',
+    summary: '涵盖核心地下城的空间逻辑、机关锁链、参数总表、特殊机制状态机及越级防线。',
     keyFeatures: ['地下城参数总表', '卡尔纳克逃生 10 分钟倒计时', '朗卡浮空遗迹', '双子分歧之塔物理魔法分流', '门户对照：特殊地宫机制卡片'],
     relatedRoute: { label: '地下城秘境拓扑', path: '/vble/dungeons', icon: '🏰' }
   },
@@ -42,7 +42,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     title: '首领攻坚全书与生态大典 (Boss Tactics & Bestiary)',
     category: '首领战斗',
     summary: '阶段式主线与隐藏首领行动序列、血量分段、属性弱点、转阶段与反击栈法则。',
-    keyFeatures: ['16首领参数对账表', '吉尔伽美什六战死斗', '欧米茄波动炮抗性配装', '神龙海啸潮汐吸收', '门户对照：16首领与天平偷盗台'],
+    keyFeatures: ['首领参数对账表', '吉尔伽美什六战死斗', '欧米茄波动炮抗性配装', '神龙海啸潮汐吸收', '门户对照：首领与天平偷盗台'],
     relatedRoute: { label: '首领战术攻坚库', path: '/vble/boss-tactics', icon: '👹' }
   },
   {
@@ -114,7 +114,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     title: '首领宝箱回合限制与惩罚 (Turn Limit Spec)',
     category: '战斗数值',
     summary: '首领基础回合上限表、神龙宝箱边界裁定、ATB/Quick/Jump 边界用例与死之宣告触发线。',
-    keyFeatures: ['16首领回合上限总表', '神龙宝箱边界裁定', 'Quick/Jump时序边界', '狂暴即死倒计时公式', '门户对照：回合递减与神龙硬核台'],
+    keyFeatures: ['首领回合上限总表', '神龙宝箱边界裁定', 'Quick/Jump时序边界', '狂暴即死倒计时公式', '门户对照：回合递减与神龙硬核台'],
     relatedRoute: { label: '战斗法则与回合工坊', path: '/vble/battle-tactics', icon: '⏱️' }
   },
   {
