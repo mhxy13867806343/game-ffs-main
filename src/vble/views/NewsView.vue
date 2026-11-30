@@ -2158,11 +2158,11 @@ const patchList = ref<PatchItem[]>([
     deltaSize: '148.5 KB',
     hash: 'SHA256-7A4DB2FE',
     isLatest: true,
-    featureSummary: '无损补齐库扎12圣兵孔位、八色彩尾、陆行鸟繁育血脉与奥丁试炼旗标。'
+    featureSummary: '无损补齐库扎圣兵孔位、彩尾、陆行鸟繁育血脉与奥丁试炼旗标。'
   },
   {
     version: 'v2.2.247',
-    title: '十二神兽契约大典升级与奥丁60秒斩铁限时试炼双禁术',
+    title: '神兽契约大典升级与奥丁60秒斩铁限时试炼双禁术',
     targetModule: '召唤神殿',
     tagType: 'info',
     deltaSize: '184.2 KB',
@@ -2196,7 +2196,7 @@ const saveLegacyOptions: LegacySaveOption[] = [
     period: '2025初版',
     versionTag: 'v1.0.0-LEGACY',
     missingFields: ['kuzar_sealed_12_weapons', 'rainbow_tails_bag', 'chocobo_stables', 'odin_trial_covenant'],
-    injectList: ['库扎封印城12圣兵孔位', '八色极罕彩尾随身仓储', '马厩六大陆行鸟血统基因', '奥丁60秒斩铁试炼状态']
+    injectList: ['库扎封印城圣兵孔位', '极罕彩尾随身仓储', '马厩陆行鸟血统基因', '奥丁60秒斩铁试炼状态']
   },
   {
     id: 'ver_200',
@@ -2204,7 +2204,7 @@ const saveLegacyOptions: LegacySaveOption[] = [
     period: '2026年中',
     versionTag: 'v2.0.120-CRYSTAL',
     missingFields: ['chocobo_breeding_genetics', 'twelve_signet_resonance', 'odin_dualcast_meteor'],
-    injectList: ['陆行鸟全色谱基因杂交槽', '十二神兽印绶共鸣槽位', '奥丁斩铁试炼禁术拓展']
+    injectList: ['陆行鸟全色谱基因杂交槽', '神兽印绶共鸣槽位', '奥丁斩铁试炼禁术拓展']
   },
   {
     id: 'ver_220',
