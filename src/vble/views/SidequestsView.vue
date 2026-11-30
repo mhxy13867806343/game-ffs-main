@@ -257,7 +257,7 @@
             </div>
           </div>
           <div class="text-[11px] text-gray-400">
-            • <strong>SQ-AC-03 / 04 收集联动：</strong>16 封莫古利信件全送达仅触发 1 次传奇邮差徽章；8 架钢琴必须按 Tier 1→8 顺序提升，跳弹不跳级。
+            • <strong>SQ-AC-03 / 04 收集联动：</strong>莫古利信件全送达仅触发 1 次传奇邮差徽章；8 架钢琴必须按 Tier 1→8 顺序提升，跳弹不跳级。
           </div>
         </div>
       </div>
