@@ -2414,7 +2414,7 @@ const updateList: UpdateRecord[] = [
     ],
     relatedLinks: [
       { label: '秘传绝技研习院', path: '/vble/teachings', icon: '✨' },
-      { label: '28大职业全典', path: '/vble/jobs', icon: '⚔️' },
+      { label: '职业全典', path: '/vble/jobs', icon: '⚔️' },
       { label: '最新开发日志', path: '/vble/updates', icon: '🔄' }
     ]
   },
@@ -2774,7 +2774,7 @@ const updateList: UpdateRecord[] = [
     ],
     relatedLinks: [
       { label: '秘传绝技研习院', path: '/vble/teachings', icon: '✨' },
-      { label: '28大职业全景', path: '/vble/jobs', icon: '⚔️' },
+      { label: '职业全景', path: '/vble/jobs', icon: '⚔️' },
       { label: '最新开发演进记录', path: '/vble/updates', icon: '🔄' }
     ]
   },
