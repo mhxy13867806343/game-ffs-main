@@ -811,6 +811,7 @@ import { jobsList } from '../config/jobsConfig'
 import { whitepapersList } from '../config/docsConfig'
 import { teachingsList } from '../config/teachingsConfig'
 import { WORLD_SCENES } from '../config/scenesConfig'
+import { GODOT_NOTICES } from '../config/godotNoticesConfig'
 
 const route = useRoute()
 const message = useMessage()
@@ -852,7 +853,8 @@ const filterCategories = [
   { id: 'quest', name: '史诗支线', icon: '📜' },
   { id: 'story', name: '剧情纪元', icon: '📖' },
   { id: 'scene', name: '世界场景', icon: '🗺️' },
-  { id: 'teaching', name: '秘传绝技', icon: '🥋' }
+  { id: 'teaching', name: '秘传绝技', icon: '🥋' },
+  { id: 'godot', name: 'Godot 通知', icon: '🛠️' }
 ]
 
 const focalWordOptions = [
@@ -1232,6 +1234,27 @@ const allIndexedResults = computed(() => {
         desc: tech.effect,
         extra: `${tech.categoryName || tech.category} · 导师: ${tech.mentor || '未标注'} · 消耗: ${tech.cost || '未标注'}`,
         raw: tech
+      })
+    }
+  })
+
+
+  // 17. Godot 开发通知（GODOT_NOTICES）
+  GODOT_NOTICES.forEach((n: any) => {
+    const text = (n.id + (n.title || '') + (n.summary || '') + (n.listPath || '') + (n.listLabel || '') + (n.category || '')).toLowerCase()
+    if (text.includes(q)) {
+      results.push({
+        key: `godot-${n.id}`,
+        id: n.id,
+        name: n.title || n.id,
+        category: 'godot',
+        categoryName: 'Godot 通知',
+        icon: n.icon || '🛠️',
+        tagType: 'info',
+        sourcePath: `/vble/godot-notices/${n.id}`,
+        desc: n.summary || '',
+        extra: [n.listLabel, n.listPath].filter(Boolean).join(' · '),
+        raw: n
       })
     }
   })
