@@ -23,8 +23,8 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '01_WORLD_BIBLE',
     title: '世界圣经与叙事世界观 (World Bible & Narrative Design)',
     category: '叙事架构',
-    summary: '奠定泰空、巴尔、第三融合世界以及虚无次元的宇宙观与三大世代历史编年史，含 44 节拍主线追踪矩阵。',
-    keyFeatures: ['四大始源水晶法则', '艾克斯德斯千年起源', '44节拍主线追踪矩阵', '虚空裂隙坍缩原理', '门户对照：WLD-C02 命名台账（未裁定）'],
+    summary: '奠定泰空、巴尔、第三融合世界以及虚无次元的宇宙观与三大世代历史编年史，含主线节拍追踪矩阵。',
+    keyFeatures: ['四大始源水晶法则', '艾克斯德斯千年起源', '主线节拍追踪矩阵', '虚空裂隙坍缩原理', '门户对照：WLD-C02 命名台账（未裁定）'],
     relatedRoute: { label: '史诗剧情编年史', path: '/vble/story', icon: '📜' }
   },
   {
@@ -59,8 +59,8 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '05_EQUIPMENT_ECONOMY',
     title: '神兵矩阵与宏观经济 (Equipment & Macro Economy)',
     category: '装备数值',
-    summary: '十二封印神兵解封、七色尾巴神器兑换、五阶城邦物价价格带、BaseGold 阶梯与掷钱公式。',
-    keyFeatures: ['十二封印神兵解封', '五阶商店价格带矩阵', '回购折算与BaseGold', '钱投Gil Toss伤害公式', '门户对照：禁忌调合双源', '门户对照：神兵圣器与ECO消歧台', '门户对照：掷金击与回购测算台'],
+    summary: '封印神兵解封、极罕尾巴神器兑换、五阶城邦物价价格带、BaseGold 阶梯与掷钱公式。',
+    keyFeatures: ['封印神兵解封', '五阶商店价格带矩阵', '回购折算与BaseGold', '钱投Gil Toss伤害公式', '门户对照：禁忌调合双源', '门户对照：神兵圣器与ECO消歧台', '门户对照：掷金击与回购测算台'],
     relatedRoute: { label: '宏观经济与贸易', path: '/vble/economy', icon: '🪙' }
   },
   {
@@ -95,17 +95,17 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '09_VOID_CASTLE',
     title: '虚空天体与终焉空间 (Void Castle Spec)',
     category: '终焉深渊',
-    summary: '次元之隙四阶段裂隙映射、23 大深渊首领参数总表、九大行星引力修正与终焉虚无核心决战。',
+    summary: '次元之隙四阶段裂隙映射、深渊首领参数总表、行星引力修正与终焉虚无核心决战。',
     keyFeatures: ['四阶裂隙空间折叠', '23深渊首领参数表', '无之力量湮灭奇点', '大十字异常抗性', '门户对照：23首领数值与日核对账台'],
     relatedRoute: { label: '虚空天体星象仪', path: '/vble/celestial', icon: '🪐' }
   },
   {
     volume: 10,
     code: '10_CRYSTALS_ELEMENTS',
-    title: '三十章编年史与五大元素 (Thirty Chapters & Elements)',
+    title: '编年史与五大元素 (Chronicles & Elements)',
     category: '编年全史',
-    summary: '横跨三代世界的三十章节完整流程图景、地月五行倍率矩阵与九大行星战场环境修正。',
-    keyFeatures: ['30章主线逐级推进', '地月五行克制倍率表', '九大行星战场修正对齐', '水晶粉碎与时空合并', '门户对照：地月五行乘区推演台'],
+    summary: '横跨三代世界的主线章节完整流程图景、地月五行倍率矩阵与行星战场环境修正。',
+    keyFeatures: ['主线逐级推进', '地月五行克制倍率表', '行星战场修正对齐', '水晶粉碎与时空合并', '门户对照：地月五行乘区推演台'],
     relatedRoute: { label: '虚空天体与元素', path: '/vble/celestial', icon: '🔮' }
   },
   {
@@ -133,7 +133,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     category: '导师秘传',
     summary: '圣骑士 25% 舍身庇护机制与神圣十字斩净化法则及实机传授契约速查附录。',
     keyFeatures: ['红血舍身绝对援护', '神圣十字斩净化契约', '圣水药水双倍增幅', '骑士誓约光环', 'WLD-C02 命名对照指针', '门户对照：圣所双技说明卡'],
-    relatedRoute: { label: '四大导师秘传馆', path: '/vble/teachings', icon: '🏛️' }
+    relatedRoute: { label: '导师秘传馆', path: '/vble/teachings', icon: '🏛️' }
   },
   {
     volume: 14,
@@ -142,7 +142,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     category: '魔法学院',
     summary: '古代大魔道士传承的陨石召唤术、彗星连续轰击、时空停止禁术与课程交易流转边界。',
     keyFeatures: ['陨石禁咒 4 连击', '时空停止 Quick 连续行动', '课程交易原子流转', '全魔力过载释放', '门户对照：首版四课导师说明卡'],
-    relatedRoute: { label: '四大导师秘传馆', path: '/vble/teachings', icon: '🪄' }
+    relatedRoute: { label: '导师秘传馆', path: '/vble/teachings', icon: '🪄' }
   },
   {
     volume: 15,
@@ -151,14 +151,14 @@ export const whitepapersList: WhitepaperDoc[] = [
     category: '忍术流派',
     summary: '影之刃首领传承的 v1 二刀流与 5 大永久忍术契约、影分身绝对闪避与金蝉脱壳退避。',
     keyFeatures: ['5大永久忍术契约表', '影分身 2 次物理免疫', '手里剑极速投掷', 'v1二刀流双持协议', '门户对照：双持对照（非引擎 v1）'],
-    relatedRoute: { label: '四大导师秘传馆', path: '/vble/teachings', icon: '🥷' }
+    relatedRoute: { label: '导师秘传馆', path: '/vble/teachings', icon: '🥷' }
   },
   {
     volume: 16,
     code: '16_TAIL_EXCHANGE',
     title: '七色尾巴兑换与神兵认证 (Tail Exchange Contract)',
     category: '神装锻造',
-    summary: '隐士洞窟 29 件传奇藏品速查表、v1 进度 Schema、七色尾巴兑换与原子校验规则。',
+    summary: '隐士洞窟传奇藏品速查表、v1 进度 Schema、极罕尾巴兑换与原子校验规则。',
     keyFeatures: ['29件传奇神兵速查表', 'v1兑换进度Schema', '苍蓝龙枪龙属贯穿', '原子级防刷校验规则', '门户对照：29件进度与石板额度台'],
     relatedRoute: { label: '神兵配装模拟器', path: '/vble/armory', icon: '⚔️' }
   },
@@ -230,8 +230,8 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '24_SCENE_GENERATION',
     title: '全域场景生成与无缝时空流转 (Chapter & Scene Generation Spec)',
     category: '系统底层',
-    summary: '30 章节至 44 节拍运行时映射表、场景实例化状态机、补充调色板矩阵与无缝流式加载。',
-    keyFeatures: ['30章至44节拍映射表', '场景实例化状态机', '补充视觉调色板矩阵', '节点对象池零GC回收', '门户对照：30章44节拍映射桥'],
+    summary: '编年史至节拍运行时映射表、场景实例化状态机、补充调色板矩阵与无缝流式加载。',
+    keyFeatures: ['编年史至节拍映射表', '场景实例化状态机', '补充视觉调色板矩阵', '节点对象池零GC回收', '门户对照：编年史节拍映射桥'],
     relatedRoute: { label: '世界区域与风土志', path: '/vble/scenes', icon: '🌌' }
   },
   {
@@ -258,7 +258,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     title: '跨界首领生态与全域魔物全景大典 (Cross-World Bosses & Global Bestiary)',
     category: '首领生态',
     summary: '130KB 全景大典，含 14 章节 B0001-B0650 全量魔物主索引、跨卷映射、抗性序列与极罕掉落矩阵。',
-    keyFeatures: ['B0001-B0650全量主索引', '跨界九大首领矩阵', '反击轴与行动序列', '极罕掉落率与素材表', '门户对照指针：见VOL.17附录D对照'],
+    keyFeatures: ['B0001-B0650全量主索引', '跨界首领矩阵', '反击轴与行动序列', '极罕掉落率与素材表', '门户对照指针：见VOL.17附录D对照'],
     relatedRoute: { label: '全域魔物图鉴库', path: '/vble/monsters', icon: '🐉' }
   }
 ]
