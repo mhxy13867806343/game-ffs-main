@@ -341,6 +341,7 @@ const routes: RouteRecordRaw[] = [
   { path: '/summons', redirect: '/vble/summons' },
   { path: '/equipment', redirect: '/vble/equipment' },
   { path: '/armory', redirect: '/vble/armory' },
+  { path: '/armory-simulator', redirect: '/vble/armory' },
   { path: '/items', redirect: '/vble/items' },
   { path: '/systems', redirect: '/vble/systems' },
   { path: '/gallery', redirect: '/vble/gallery' },

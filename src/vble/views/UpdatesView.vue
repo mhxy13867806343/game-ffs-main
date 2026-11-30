@@ -4959,7 +4959,7 @@ const updateList: UpdateRecord[] = [
       '底层架构大典（SystemsView）同步收录只读守卫、副手逐手结算与弱引用快照票据防御规范'
     ],
     relatedLinks: [
-      { label: '神兵矩阵与配装模拟', path: '/armory-simulator', icon: '⚔️' },
+      { label: '神兵矩阵与配装模拟', path: '/vble/armory', icon: '⚔️' },
       { label: '系统底层架构体系', path: '/systems', icon: '⚙️' },
       { label: '悬赏与探索资料', path: '/sidequests', icon: '📜' }
     ]
@@ -5139,7 +5139,7 @@ const updateList: UpdateRecord[] = [
       '底层架构大典（SystemsView）新增两项核心组件的纯读门禁、差值演算与无状态泄漏安全规范'
     ],
     relatedLinks: [
-      { label: '神兵配装模拟器', path: '/armory-simulator', icon: '⚔️' },
+      { label: '神兵配装模拟器', path: '/vble/armory', icon: '⚔️' },
       { label: '系统底层架构体系', path: '/systems', icon: '⚙️' },
       { label: '魔法与技能图鉴', path: '/teachings', icon: '✨' }
     ]
@@ -5163,7 +5163,7 @@ const updateList: UpdateRecord[] = [
     ],
     relatedLinks: [
       { label: '系统底层架构体系', path: '/systems', icon: '⚙️' },
-      { label: '神兵配装模拟器', path: '/armory-simulator', icon: '⚔️' },
+      { label: '神兵配装模拟器', path: '/vble/armory', icon: '⚔️' },
       { label: '魔物与高阶悬赏图鉴', path: '/monsters', icon: '👾' }
     ]
   },
