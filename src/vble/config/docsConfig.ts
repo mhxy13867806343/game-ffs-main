@@ -167,7 +167,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '17_CROSS_WORLD_BOSSES',
     title: '跨界首领生态与全域魔物大典 (Cross-World Bosses & Bestiary Spec)',
     category: '首领生态',
-    summary: '跨越次元的 14 章节 B0001-B0650 全量 650 魔物主索引、跨卷映射表与抗性/掉落数据库。',
+    summary: '跨越次元的 B0001-B0650 魔物主索引、跨卷映射表与抗性/掉落数据库。',
     keyFeatures: ['B0001-B0650索引', '跨次元首领抗性表', '跨卷生态映射矩阵', '掉落率与稀有素材掉率', '门户对照：编号区间索引卡'],
     relatedRoute: { label: '全域魔物图鉴库', path: '/vble/monsters', icon: '🐉' }
   },
