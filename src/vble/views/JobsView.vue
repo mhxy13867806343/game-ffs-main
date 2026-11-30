@@ -821,14 +821,14 @@
         </div>
       </div>
 
-      <!-- 八大职业战时特技裁决与战术辅助工坊 (基于 job_technique_resolver.gd) -->
+      <!-- 职业战时特技裁决与战术辅助工坊 (基于 job_technique_resolver.gd) -->
       <div class="p-5 bg-gradient-to-br from-slate-950 via-cyan-950/20 to-slate-950 border border-cyan-500/40 rounded-xl space-y-4 shadow-xl mt-4">
         <div class="border-b border-cyan-900/40 pb-3 flex items-center justify-between flex-wrap gap-2">
           <div class="flex items-center gap-2">
             <span class="text-xl">⚔️</span>
             <div>
               <h3 class="text-base font-bold text-cyan-300">
-                八大职业战时特技裁决与战术收益工坊 (Job Technique Resolver Studio)
+                {{ techniqueSelectOptions.length }} 大职业战时特技裁决与战术收益工坊 (Job Technique Resolver Studio)
               </h3>
               <span class="text-xs text-gray-400">
                 对齐 Godot 引擎 <code>job_technique_resolver.gd</code>：盗贼防虚报偷盗、学者大解析破甲、猎人夹具减速、舞者迷目混乱与魔剑士双重附魔
@@ -953,7 +953,7 @@
           </div>
         </div>
 
-        <!-- 四大官方大师经典流派快捷导入 -->
+        <!-- 官方大师经典流派快捷导入 -->
         <div class="space-y-1.5">
           <div class="text-xs font-bold text-gray-400 flex items-center gap-1.5">
             <span>✨</span> 官方预设巅峰流派快速套用 (Pre-tuned Archetypes):
@@ -1057,7 +1057,7 @@
               </div>
             </div>
 
-            <!-- 四大战斗效能指标 -->
+            <!-- 战斗效能指标 -->
             <div class="grid grid-cols-2 gap-2 text-xs">
               <div class="p-2.5 rounded bg-slate-900 border border-slate-800">
                 <div class="text-gray-400 text-[10px]">一回合爆发峰值倍率</div>
@@ -1449,7 +1449,7 @@ static func resolve_battle_commands(hero: HeroData) -> Array[BattleAction]:
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
               <div class="text-sm font-bold text-amber-300 flex items-center gap-1.5">
-                <span>⏳</span> 四大经典挂机刷点与效率推演沙盘 (ABP Farm Studio)
+                <span>⏳</span> {{ farmSpots.length }} 大经典挂机刷点与效率推演沙盘 (ABP Farm Studio)
               </div>
               <div class="text-xs text-gray-400 mt-0.5">
                 模拟离线与实机挂机战斗收益，根据怪物 ABP 期望、击杀耗时与辅助护符计算练级周期
@@ -1927,7 +1927,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
           </div>
         </div>
 
-        <!-- 四大极限命座星图流派 (4 Constellations) -->
+        <!-- 极限命座星图流派 ({{ hyperConstellations.length }}) -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 relative z-10">
           <div
             v-for="constell in hyperConstellations"
@@ -2245,7 +2245,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
           </div>
         </div>
 
-        <!-- 四大先驱者双轨原型 -->
+        <!-- 先驱者双轨原型 ({{ pioneerArchetypes.length }}) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10">
           <div
             v-for="archetype in pioneerArchetypes"
@@ -2510,7 +2510,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
           </div>
         </div>
 
-        <!-- 四大水晶转生原型 -->
+        <!-- 水晶转生原型 ({{ crystalRebirthArchetypes.length }}) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div
             v-for="arch in crystalRebirthArchetypes"
@@ -3135,7 +3135,7 @@ const resetMasteryStudio = () => {
   masteredJobIds.value = ['knight', 'ninja', 'black_mage']
 }
 
-// ================= 八大职业战时特技裁决与战术收益工坊 (job_technique_resolver.gd) =================
+// ================= 职业战时特技裁决与战术收益工坊 (job_technique_resolver.gd) =================
 const selectedTechniqueId = ref('steal')
 const techCasterCounterReady = ref(false)
 const techCasterElementBonus = ref(0)
@@ -3893,7 +3893,7 @@ const transcendenceJobsList: TranscendenceJobDef[] = [
     icon: '🔮',
     role: '全系大魔导 / 虚空创生',
     category: '远古元素极意',
-    description: '融汇黑白时召四大魔法体系，驱动创世星辰以太奇点。',
+    description: '融汇黑白时召魔法体系，驱动创世星辰以太奇点。',
     secretArtName: '创世星辰坍缩 (Genesis Star Collapse)',
     secretArtDesc: '造成 99,999 点四元素湮灭核爆，敌方 MP 彻底清零，我方全队 MP 瞬间恢复至 999 满额。',
     baseDamage: 99999
@@ -3945,7 +3945,7 @@ const transcendenceNodes = ref<TranscendenceNodeDef[]>([
     name: '以太本源同调',
     icon: '💧',
     cost: 50,
-    effectDesc: '与四大水晶源石产生灵魂共振，四维全属性 (力量/敏捷/体力/魔力) 永久 +25 点。',
+    effectDesc: '与水晶源石产生灵魂共振，四维全属性 (力量/敏捷/体力/魔力) 永久 +25 点。',
     unlocked: true
   },
   {
@@ -4141,7 +4141,7 @@ const exportTranscendenceCertificate = () => {
     '------------------------------------------------------------------------',
     '【四、太古诸神祭司传承箴言】',
     '------------------------------------------------------------------------',
-    '“职业无尊卑，转生达造极。当四大水晶之光化为以太本源，',
+    '“职业无尊卑，转生达造极。当水晶之光化为以太本源，',
     ' 凡人之躯亦可引动创世星辰，执掌时空因果之律！”',
     '========================================================================'
   ]
@@ -4530,7 +4530,7 @@ const pioneerArchetypes: PioneerArchetype[] = [
     role: '以太湮灭 / 因果禁咒',
     icon: '🔮',
     tagType: 'error',
-    desc: '融合水火风地四大元素本源，禁忌多重咏唱无需消耗 MP，可瞬间引爆全域次元塌陷。',
+    desc: '融合水火风地元素本源，禁忌多重咏唱无需消耗 MP，可瞬间引爆全域次元塌陷。',
     baseCp: 82000,
     burstDmg: 96000
   },
