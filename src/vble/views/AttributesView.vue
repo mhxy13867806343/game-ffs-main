@@ -855,9 +855,9 @@
         </div>
       </n-card>
 
-      <!-- 五大属性加点调节器与派生换算矩阵 -->
+      <!-- 属性加点调节器与派生换算矩阵 -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- 左侧 7 栏：5 大属性增减器 -->
+        <!-- 左侧属性增减器 ({{ allocStatDefinitions.length }}) -->
         <div class="lg:col-span-7 space-y-3">
           <div
             v-for="stat in allocStatDefinitions"
