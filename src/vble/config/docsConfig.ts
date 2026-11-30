@@ -1,5 +1,5 @@
 /**
- * 16 卷核心架构白皮书配置清单
+ * 核心架构白皮书配置清单（卷数以 whitepapersList.length 为准）
  * 对应 news-world/new-world/ 及 news-world/agent-work/ 的完整白皮书索引。
  */
 
@@ -24,7 +24,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     title: '世界圣经与叙事世界观 (World Bible & Narrative Design)',
     category: '叙事架构',
     summary: '奠定泰空、巴尔、第三融合世界以及虚无次元的宇宙观与三大世代历史编年史，含主线节拍追踪矩阵。',
-    keyFeatures: ['四大始源水晶法则', '艾克斯德斯千年起源', '主线节拍追踪矩阵', '虚空裂隙坍缩原理', '门户对照：WLD-C02 命名台账（未裁定）'],
+    keyFeatures: ['始源水晶法则', '艾克斯德斯千年起源', '主线节拍追踪矩阵', '虚空裂隙坍缩原理', '门户对照：WLD-C02 命名台账（未裁定）'],
     relatedRoute: { label: '史诗剧情编年史', path: '/vble/story', icon: '📜' }
   },
   {
@@ -77,7 +77,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '07_SIDEQUESTS_SECRETS',
     title: '十大支线、迷你游戏与秘宝 (Sidequests & Secrets)',
     category: '隐藏探索',
-    summary: '莫古利网络、八大名琴试炼、蜃气楼幻村、支线状态机与金碟赌场/斗技场数值法则。',
+    summary: '莫古利网络、名琴试炼、蜃气楼幻村、支线状态机与金碟赌场/斗技场数值法则。',
     keyFeatures: ['十大支线完整数据表', '支线推进状态机', '斗技场与金碟赌场公式', '奥丁 1 分钟限时斩铁', '门户对照：SQ-01 只读资料卡', '门户对照：支线总表与赛鸟赔率台'],
     relatedRoute: { label: '支线寻宝与秘闻', path: '/vble/sidequests', icon: '🧭' }
   },
@@ -167,8 +167,8 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '17_CROSS_WORLD_BOSSES',
     title: '跨界首领生态与全域魔物大典 (Cross-World Bosses & Bestiary Spec)',
     category: '首领生态',
-    summary: '跨越次元的 14 章节 B0001-B0650 全量 650 魔物主索引、跨卷映射表与抗性/掉落数据库。',
-    keyFeatures: ['B0001-B0650十四章索引', '跨次元首领抗性表', '跨卷生态映射矩阵', '掉落率与稀有素材掉率', '门户对照：14章编号区间索引卡'],
+    summary: '跨越次元的 B0001-B0650 魔物主索引、跨卷映射表与抗性/掉落数据库。',
+    keyFeatures: ['B0001-B0650索引', '跨次元首领抗性表', '跨卷生态映射矩阵', '掉落率与稀有素材掉率', '门户对照：编号区间索引卡'],
     relatedRoute: { label: '全域魔物图鉴库', path: '/vble/monsters', icon: '🐉' }
   },
   {
@@ -221,8 +221,8 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '23_RUIN_METEOR_REEF',
     title: '陨星之礁与远古失落遗迹 (Ruin Meteor Reef Design)',
     category: '空间关卡',
-    summary: '天外陨石星礁迷宫、四大礁区布局、勘探数据草案、着陆/返航状态流转与测试用例附录。',
-    keyFeatures: ['四大星礁分区布局表', '着陆与返航流转协议', '水下遗迹氧气倒计时', '边界验收测试用例集', '门户对照：登礁返海模拟与用例差异'],
+    summary: '天外陨石星礁迷宫、礁区布局、勘探数据草案、着陆/返航状态流转与测试用例附录。',
+    keyFeatures: ['星礁分区布局表', '着陆与返航流转协议', '水下遗迹氧气倒计时', '边界验收测试用例集', '门户对照：登礁返海模拟与用例差异'],
     relatedRoute: { label: '地下城秘境拓扑', path: '/vble/dungeons', icon: '☄️' }
   },
   {
@@ -257,7 +257,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '27_CROSS_WORLD_BOSSES_AND_MONSTERS_SPEC',
     title: '跨界首领生态与全域魔物全景大典 (Cross-World Bosses & Global Bestiary)',
     category: '首领生态',
-    summary: '130KB 全景大典，含 14 章节 B0001-B0650 全量魔物主索引、跨卷映射、抗性序列与极罕掉落矩阵。',
+    summary: '130KB 全景大典，含 B0001-B0650 魔物主索引、跨卷映射、抗性序列与极罕掉落矩阵。',
     keyFeatures: ['B0001-B0650全量主索引', '跨界首领矩阵', '反击轴与行动序列', '极罕掉落率与素材表', '门户对照指针：见VOL.17附录D对照'],
     relatedRoute: { label: '全域魔物图鉴库', path: '/vble/monsters', icon: '🐉' }
   }
