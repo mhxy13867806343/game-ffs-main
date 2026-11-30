@@ -879,7 +879,7 @@
       <n-card hoverable class="border border-purple-900/60 bg-[#150f24]/90 rounded-xl md:col-span-2" title="🔮 米西迪亚秘术与白魔专属魔导消耗折减架构 (Mysidia Spells & Personal MP Cost Engine)">
         <div class="space-y-4 text-xs leading-relaxed">
           <p class="text-gray-300">
-            对齐 Godot 引擎 <code>mysidia_magic_effects.gd</code> 与 <code>personal_magic_cost.gd</code> 最新实机管线：全息实装米西迪亚全复活、爆炎、爆雪、全域强加速与重力术五大课业，白魔专属圣物 (Item 2121) 友方治疗/复活 50% MP 减半折扣算法，以及非 Boss 战时重力术削减 25% 当前生命的安全门禁。
+            对齐 Godot 引擎 <code>mysidia_magic_effects.gd</code> 与 <code>personal_magic_cost.gd</code> 最新实机管线：全息实装米西迪亚全复活、爆炎、爆雪、全域强加速与重力术等课业，白魔专属圣物 (Item 2121) 友方治疗/复活 50% MP 减半折扣算法，以及非 Boss 战时重力术削减 25% 当前生命的安全门禁。
           </p>
 
           <!-- 核心三大架构设计 -->
@@ -1516,7 +1516,7 @@
               <div class="text-orange-300 font-bold">⭐ 方案契约与六槽规范:</div>
               <ul class="list-disc list-inside text-gray-400 space-y-1">
                 <li><strong>固定 3 份方案容量:</strong> 每位角色（nahart, sera, aegis, grave, sol）固定分配 3 份方案槽位。</li>
-                <li><strong>六大合法槽位绑定:</strong> 覆盖 weapon, offhand_weapon, shield, head, armor, accessory。</li>
+                <li><strong>合法槽位绑定:</strong> 覆盖 weapon, offhand_weapon, shield, head, armor, accessory。</li>
                 <li><strong>快照捕获 (Capture):</strong> 仅捕获当前真实穿戴装备 ID，不根据高亮候选或显示总值倒推。</li>
                 <li><strong>缺件容错与校验:</strong> 允许方案中保留当前背包暂时缺席的合法 ID，应用时显式提示缺件并拒绝违规穿戴。</li>
               </ul>
