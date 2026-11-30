@@ -1399,7 +1399,7 @@ export const WORLD_SCENES: WorldScene[] = [
         title: '天象观星监',
         role: 'story',
         roleText: '占星学者',
-        dialogue: '“天顶双月的轨道正在发生逆旋！次元之隙即将撕裂，必须赶在时钟停摆前解封十二神兵！”',
+        dialogue: '“天顶双月的轨道正在发生逆旋！次元之隙即将撕裂，必须赶在时钟停摆前解封太古神兵！”',
         locationDetail: '天文台悬空星轨仪前'
       },
       {
@@ -1698,7 +1698,7 @@ export const WORLD_SCENES: WorldScene[] = [
         title: '传说兵刃私藏者',
         role: 'merchant',
         roleText: '黑市神兵',
-        dialogue: '“世人以为十二神兵就是极限了……瞧瞧这把【盗贼之匕】和【大地之锤】，只要金币给够，都是你的。”',
+        dialogue: '“世人以为太古神兵就是极限了……瞧瞧这把【盗贼之匕】和【大地之锤】，只要金币给够，都是你的。”',
         locationDetail: '酒馆地下黑市秘密储藏室'
       },
       {
