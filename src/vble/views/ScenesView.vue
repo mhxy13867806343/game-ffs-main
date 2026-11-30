@@ -2801,7 +2801,7 @@ const runWeatherRoamingSimulation = () => {
   weatherLogs.value = []
 
   const steps = [
-    { p: 20, step: '扫描全域 97 处大世界场景经纬度与海拔地形基底...', log: '世界场景拓扑握手完成，涵盖大陆城镇、深海航道与浮空圣城。' },
+    { p: 20, step: `扫描全域 ${WORLD_SCENES.length} 处大世界场景经纬度与海拔地形基底...`, log: '世界场景拓扑握手完成，涵盖大陆城镇、深海航道与浮空圣城。' },
     { p: 45, step: '编译昼夜循环着色器并接入太阳天穹光影系统...', log: '太阳方位角计算正常，光照流逝倍率 1.0x，色温平滑过渡。' },
     { p: 70, step: '启动 1200 粒子体积天气系统与瑞利散射吸光矩阵...', log: '天气粒子系统平稳渲染，环境拟真度达成 ' + weatherImmersionFidelityPct.value + '%。' },
     { p: 90, step: '激活全场景气候与战斗属性动态共振光环...', log: '战斗属性共振加成生效 (+' + weatherElementBonusPct.value + '%)，无缝流式预载就绪。' },
