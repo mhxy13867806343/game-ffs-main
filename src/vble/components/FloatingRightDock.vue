@@ -50,7 +50,7 @@
         to="/vble/download"
         class="flex flex-col items-center justify-center w-full py-2 px-1 text-slate-700 hover:(bg-slate-50 text-amber-600) transition-colors relative no-underline cursor-pointer group"
         :class="{ 'text-amber-600 bg-amber-50 font-bold': route.path === '/vble/download' }"
-        :title="`点击获取百度/123/阿里/夸克${DOWNLOAD_CHANNELS.length}大网盘完整单机包`"
+        :title="`点击获取${DOWNLOAD_CHANNELS.length}大网盘完整单机包`"
       >
         <div class="relative flex items-center justify-center w-7 h-7">
           <svg class="w-5.5 h-5.5 transition-transform duration-200 group-hover:scale-112 max-sm:(w-4.5 h-4.5) text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
