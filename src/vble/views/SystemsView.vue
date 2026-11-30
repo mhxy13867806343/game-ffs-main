@@ -875,8 +875,8 @@
         </div>
       </n-card>
 
-      <!-- 米西迪亚五大秘术与白魔专属魔导消耗折减架构 (Mysidia Spells & Personal MP Cost Engine) -->
-      <n-card hoverable class="border border-purple-900/60 bg-[#150f24]/90 rounded-xl md:col-span-2" title="🔮 米西迪亚五大秘术与白魔专属魔导消耗折减架构 (Mysidia Spells & Personal MP Cost Engine)">
+      <!-- 米西迪亚秘术与白魔专属魔导消耗折减架构 (Mysidia Spells & Personal MP Cost Engine) -->
+      <n-card hoverable class="border border-purple-900/60 bg-[#150f24]/90 rounded-xl md:col-span-2" title="🔮 米西迪亚秘术与白魔专属魔导消耗折减架构 (Mysidia Spells & Personal MP Cost Engine)">
         <div class="space-y-4 text-xs leading-relaxed">
           <p class="text-gray-300">
             对齐 Godot 引擎 <code>mysidia_magic_effects.gd</code> 与 <code>personal_magic_cost.gd</code> 最新实机管线：全息实装米西迪亚全复活、爆炎、爆雪、全域强加速与重力术五大课业，白魔专属圣物 (Item 2121) 友方治疗/复活 50% MP 减半折扣算法，以及非 Boss 战时重力术削减 25% 当前生命的安全门禁。
@@ -885,7 +885,7 @@
           <!-- 核心三大架构设计 -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div class="p-3 bg-slate-900/80 rounded border border-purple-900/30 space-y-1">
-              <div class="text-purple-300 font-bold">⭐ 米西迪亚五大秘术规约:</div>
+              <div class="text-purple-300 font-bold">⭐ 米西迪亚秘术规约 ({{ mysidiaSpellOptions.length }}):</div>
               <ul class="list-disc list-inside text-gray-400 space-y-1">
                 <li><strong>mysidia_arise:</strong> 白魔法 Lv.6, 60 MP, 友方单体 100% 满生命复活。</li>
                 <li><strong>mysidia_firaga:</strong> 黑魔法 Lv.5, 40 MP, 威力 240, 火属性单体 (支持全域分摊)。</li>
@@ -1753,7 +1753,7 @@
             <div class="p-3 bg-slate-900/80 rounded border border-sky-900/30 space-y-1">
               <div class="text-sky-300 font-bold">⭐ 9大白名单地图与等级准入:</div>
               <ul class="list-disc list-inside text-gray-400 space-y-1">
-                <li><strong>九大白名单区域 (IDS):</strong> 严格限定 <code>glacial_cave (1~3)</code>、<code>ridge_tunnel (1~2)</code>、<code>north_pass</code> 与 <code>north_cave (1~3)</code>，拒绝非白名单候选房间。</li>
+                <li><strong>白名单区域 (IDS):</strong> 严格限定 <code>glacial_cave (1~3)</code>、<code>ridge_tunnel (1~2)</code>、<code>north_pass</code> 与 <code>north_cave (1~3)</code>，拒绝非白名单候选房间。</li>
                 <li><strong>队伍等级准入过滤:</strong> 提取前五人等级 <code>party_projection()</code> 配合 <code>POLICY.evaluate(level_range)</code> 严格审查，未满足开放或等级条件的区域静默隐藏。</li>
                 <li><strong>现场物理 Area 验证:</strong> 大陆入口必须具有可见、启用的碰撞体并匹配 <code>click_move_portal</code> 标记；东口严格匹配 <code>RidgeTunnelSites</code> 实例。</li>
               </ul>
@@ -1935,12 +1935,12 @@
         </div>
       </div>
 
-      <!-- 四大并发调度架构选择 -->
+      <!-- 并发调度架构选择 -->
       <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="text-lg">🔀</span>
-            <h3 class="text-sm font-bold text-white uppercase tracking-wider">四大引擎并发拓扑模式 (Engine Architectures)</h3>
+            <h3 class="text-sm font-bold text-white uppercase tracking-wider">{{ engineArchList.length }} 大引擎并发拓扑模式 (Engine Architectures)</h3>
           </div>
           <span class="text-xs text-gray-400">选择不同底层调度模型以校验跨线程吞吐量与内存边界</span>
         </div>
@@ -2291,7 +2291,7 @@
         </div>
       </div>
 
-      <!-- 四大底层系统架构原型 -->
+      <!-- 底层系统架构原型 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10">
         <div
           v-for="archetype in ecsArchetypes"
@@ -2557,7 +2557,7 @@
         </div>
       </div>
 
-      <!-- 四大系统架构原型 -->
+      <!-- 系统架构原型 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div
           v-for="arch in systemArchitectureArchetypes"
@@ -2911,7 +2911,7 @@ const leaveTavern = () => {
   if (buzzLog.value.length > 6) buzzLog.value.pop()
 }
 
-// ================= 米西迪亚五大秘术与白魔专属魔导消耗折减架构 (mysidia_magic_effects.gd / personal_magic_cost.gd) =================
+// ================= 米西迪亚秘术与白魔专属魔导消耗折减架构 (mysidia_magic_effects.gd / personal_magic_cost.gd) =================
 const selectedMysidiaSpell = ref('mysidia_arise')
 const mysidiaTargetIsFriend = ref(true)
 const mysidiaIsBossEncounter = ref(false)
