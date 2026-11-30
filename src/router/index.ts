@@ -374,6 +374,7 @@ const routes: RouteRecordRaw[] = [
   { path: '/roadmap', redirect: '/vble/roadmap' },
   { path: '/news', redirect: '/vble/news' },
   { path: '/news/:id', redirect: to => `/vble/news/${to.params.id}` },
+  { path: '/godot-notices/:id', redirect: to => `/vble/godot-notices/${to.params.id}` },
   { path: '/download', redirect: '/vble/download' },
   { path: '/:pathMatch(.*)*', redirect: '/' }
 ]
