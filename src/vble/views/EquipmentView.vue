@@ -143,7 +143,7 @@
               VOL.05 §1 / §5 / §7 EQUIPMENT CONTRACT
             </span>
             <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-xs font-mono font-bold">
-              5大超越神兵 · 5大主角专属神兵 · WLD-C02 / ECO-C01~05 对齐
+              {{ vol05SuperbossRelics.length }}大超越神兵 · {{ vol05ProtagonistWeapons.length }}大主角专属神兵 · WLD-C02 / ECO-C01~05 对齐
             </span>
           </div>
           <h2 class="text-base sm:text-lg font-extrabold text-white">
