@@ -166,7 +166,7 @@
     <div v-else class="text-center py-12 p-8 rounded-2xl bg-slate-900/40 border border-slate-800/60 space-y-2">
       <div class="text-3xl">💡</div>
       <div class="text-sm font-semibold text-gray-300">请输入关键字开启全景检索</div>
-      <p class="text-xs text-gray-500">已建立全域子系统超 300+ 核心条目倒排索引缓存</p>
+      <p class="text-xs text-gray-500">已建立全域子系统核心条目倒排索引缓存</p>
     </div>
 
     <!-- 核心实机推演沙盘：三级深度关联图谱演算工坊 -->
