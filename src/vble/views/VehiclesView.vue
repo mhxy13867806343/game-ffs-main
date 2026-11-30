@@ -2378,12 +2378,12 @@ const isLunarOrbit = ref(false)
 
 const vehiclesList = computed(() => gameStore.db.vehicles || [])
 
-const vehicleCategories = [
-  { id: 'all', name: '全部载具', icon: '🚀', desc: '全维度 10 大探索坐骑与飞空母舰' },
+const vehicleCategories = computed(() => [
+  { id: 'all', name: '全部载具', icon: '🚀', desc: `全维度 ${vehiclesList.value.length} 大探索坐骑与飞空母舰` },
   { id: 'land', name: '陆地走禽', icon: '🐥', desc: '黄/白/黑/胖陆行鸟族群' },
   { id: 'sea', name: '海洋潜渊', icon: '⚓', desc: '龙首帆船、火力船、深海潜水艇' },
   { id: 'sky', name: '苍穹星际', icon: '🛸', desc: '魔导飞空艇、双月星际改造舰' }
-]
+])
 
 const vehicleSelectOptions = computed(() => {
   return vehiclesList.value.map((v: { id: string; name: string }) => ({
