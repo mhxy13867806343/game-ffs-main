@@ -225,14 +225,14 @@
       </div>
     </div>
 
-    <!-- ================= 核心工作台：左侧当前角色五大配装槽位 VS 右侧实时属性演算看板 ================= -->
+    <!-- ================= 核心工作台：左侧当前角色配装槽位 VS 右侧实时属性演算看板 ================= -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <!-- 左侧：五大配装槽位 -->
+      <!-- 左侧：配装槽位 -->
       <div class="lg:col-span-6 space-y-4">
         <div class="flex items-center justify-between">
           <h3 class="text-base font-bold text-cyan-300 flex items-center gap-2">
             <span>🛡️</span>
-            <span>【{{ activeHero.name }}】当前搭载的五大装备槽位</span>
+            <span>【{{ activeHero.name }}】当前搭载的 {{ EQUIP_SLOT_TYPES.length }} 大装备槽位</span>
           </h3>
           <span class="text-[11px] text-gray-400">点击槽位挑选，或在下方图鉴中选人配装</span>
         </div>
@@ -1343,7 +1343,7 @@
             <span>🔮</span> 太古全域神兵附魔符文锻造、词缀洗练与太古共鸣升阶工坊
           </h2>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl leading-relaxed">
-            面向 Godot 4.6 LTS 神兵附魔深度系统：融汇四大太古附魔流派、以太高压淬火纯度微调、词缀相干性多角色谐波共鸣与防爆防碎裂安全契约。
+            面向 Godot 4.6 LTS 神兵附魔深度系统：融汇 {{ runeSchoolsList.length }} 大太古附魔流派、以太高压淬火纯度微调、词缀相干性多角色谐波共鸣与防爆防碎裂安全契约。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -1356,12 +1356,12 @@
         </div>
       </div>
 
-      <!-- 四大符文附魔流派选择 -->
+      <!-- 符文附魔流派选择 -->
       <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="text-lg">✨</span>
-            <h3 class="text-sm font-bold text-white uppercase tracking-wider">四大太古神兵附魔流派 (Enchantment Schools)</h3>
+            <h3 class="text-sm font-bold text-white uppercase tracking-wider">{{ runeSchoolsList.length }} 大太古神兵附魔流派 (Enchantment Schools)</h3>
           </div>
           <span class="text-xs text-gray-400">选择附魔符印以激活专属战时元素共鸣与追击特效</span>
         </div>
@@ -2947,6 +2947,8 @@ const hasEquippedItems = (hero: HeroModel) => {
 const showOnlyCompatible = ref(false)
 const activeCatalogSlot = ref<string>('all')
 
+const EQUIP_SLOT_TYPES: EquipSlotType[] = ['weapon', 'offhand', 'head', 'body', 'accessory']
+
 const slotCategoryFilters = [
   { label: '全部装备', value: 'all' },
   { label: '主手神兵', value: 'weapon' },
@@ -3097,7 +3099,7 @@ const handlePopselectEquip = (heroId: string, item: ArmoryItem) => {
 // 切换角色职业时校验现有配装是否合法
 const handleActiveHeroJobChange = () => {
   const hero = activeHero.value
-  const slots: EquipSlotType[] = ['weapon', 'offhand', 'head', 'body', 'accessory']
+  const slots: EquipSlotType[] = [...EQUIP_SLOT_TYPES]
   slots.forEach(slot => {
     const item = hero.loadout[slot]
     if (item && !canJobEquipItem(hero.jobId, item)) {
