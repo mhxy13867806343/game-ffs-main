@@ -206,10 +206,10 @@
               <p class="text-[11px] text-gray-400 mt-1">版本 v2.2.241 · 离线单机桌面运行端</p>
             </div>
 
-            <!-- 巨型下载客户端启动按钮 (直通四大网盘下载中心) -->
+            <!-- 巨型下载客户端启动按钮 (直通网盘下载中心) -->
             <button
               class="w-full py-3.5 sm:py-4 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 text-slate-950 font-black text-base sm:text-lg shadow-[0_0_25px_rgba(245,158,11,0.5)] hover:brightness-110 active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer mb-2 group"
-              title="点击进入客户端下载中心，获取百度/123/阿里/夸克四大网盘资源"
+              :title="`点击进入客户端下载中心，获取已收录 ${DOWNLOAD_CHANNELS.length} 大网盘资源`"
               @click="router.push('/vble/download')"
             >
               <span class="text-xl sm:text-2xl group-hover:scale-110 transition-transform">📥</span>
@@ -1218,6 +1218,7 @@ import {
   homeGuideShortcuts
 } from '../config/homePortalConfig'
 import SocialShareBar from '@/components/SocialShareBar.vue'
+import { DOWNLOAD_CHANNELS } from '../config/downloadConfig'
 import { GAME_DATABASE } from '../data/gameDatabase'
 
 import { useMessage } from 'naive-ui'
