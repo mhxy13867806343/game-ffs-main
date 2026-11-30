@@ -62,7 +62,7 @@
             @click="scrollToVol01Vol10Vol24Studio"
           >
             <template #icon><span>🧭</span></template>
-            30章↔44节拍与五行色盘契约
+            章节↔节拍与五行色盘契约
           </n-button>
           <router-link to="/vble/docs/01_WORLD_BIBLE">
             <n-button type="info" size="medium" round secondary class="shadow-md">
@@ -115,7 +115,7 @@
               VOL.01 §6-§8 · VOL.10 §6 · VOL.24 §5-§7
             </span>
             <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-mono font-bold">
-              30章↔12章44节拍桥接 · 地月正逆五行 1.5x/0.75x · PALETTE_CONFIGS
+              章节↔节拍桥接 · 地月正逆五行 1.5x/0.75x · PALETTE_CONFIGS
             </span>
           </div>
           <h2 class="text-base sm:text-lg font-extrabold text-white">
@@ -129,7 +129,7 @@
             :class="volStoryContractTab === 'bridge' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
             @click="volStoryContractTab = 'bridge'"
           >
-            🔗 30章 ↔ 实机12章44节拍映射桥 (VOL.01/24)
+            🔗 已收录章节 ↔ 实机节拍映射桥 (VOL.01/24)
           </button>
           <button
             type="button"
@@ -146,7 +146,7 @@
       <div v-if="volStoryContractTab === 'bridge'" class="space-y-3 text-xs">
         <div class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2 overflow-x-auto">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-bold text-cyan-300 text-sm">🔗 VOL.24 §五 · 30 章光暗编号与实机 12 章 {{ mainStoryBeatsList.length }} 节拍 (mainStoryBeatsConfig.ts) 双向映射总表</span>
+            <span class="font-bold text-cyan-300 text-sm">🔗 VOL.24 §五 · 已收录 {{ chapters.length }} 章光暗编号与实机 {{ mainStoryBeatsList.length }} 节拍 (mainStoryBeatsConfig.ts) 双向映射总表</span>
             <span class="font-mono text-[11px] text-amber-300">WLD-AC-01~03 · SCN-AC-01/02/05</span>
           </div>
           <table class="w-full text-left border-collapse text-[11px]">
@@ -1319,7 +1319,7 @@
               <h4 class="text-xs font-bold text-gray-300 flex items-center gap-1.5">
                 <span>🗂️</span> {{ allEndingsList.length }} 大终焉宿命图鉴归档矩阵（点击卡片查看达成细则）
               </h4>
-              <span class="text-[10px] text-gray-500 font-mono">7 DESTINY CODICES</span>
+              <span class="text-[10px] text-gray-500 font-mono">{{ allEndingsList.length }} DESTINY CODICES</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
               <div
@@ -1655,7 +1655,7 @@
                 <span class="text-gray-300">主线推演推进节拍 (Beat):</span>
                 <span class="text-cyan-400 font-mono font-bold">第 {{ storyProgressionBeat }} / {{ mainStoryBeatsList.length }} 节拍 (全息推进)</span>
               </div>
-              <n-slider v-model:value="storyProgressionBeat" :min="1" :max="44" :step="1" />
+              <n-slider v-model:value="storyProgressionBeat" :min="1" :max="mainStoryBeatsList.length" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500">
                 <span>Beat 1 风殿碎裂</span>
                 <span>Beat 24 艾克斯迪斯现世</span>
@@ -1850,7 +1850,7 @@ const chapters = computed(() => gameStore.db.chapters || [])
 const activeMode = ref('lore')
 const navModes = [
   { key: 'lore', label: '主线章节史诗编年', icon: '📖' },
-  { key: 'radar', label: '44节拍雷达导航', icon: '🧭', badge: 'NEW' },
+  { key: 'radar', label: '节拍雷达导航', icon: '🧭', badge: 'NEW' },
   { key: 'branches', label: '时空因果沙盘', icon: '🔀' },
   { key: 'timeline_convergence', label: '平行世界线收束与因果坍缩工坊', icon: '🌀', badge: 'v2.2.294' },
   { key: 'ending_matrix', label: '已收录终焉宿命归宿与真结局推演沙盘', icon: '👑', badge: 'HOT' },
