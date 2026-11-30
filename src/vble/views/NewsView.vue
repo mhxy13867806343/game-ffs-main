@@ -454,7 +454,7 @@
               <span>📡</span> 离线单机周期活动与版本发布雷达 (Event Radar Studio)
             </h3>
             <p class="text-xs text-gray-400 mt-1">
-              模拟无需实时联网的本地周期性日历活动（根据系统时钟自适应解锁深渊狂欢、七色尾巴双倍产出与大魔道经验节）。
+              模拟无需实时联网的本地周期性日历活动（根据系统时钟自适应解锁深渊狂欢、极罕尾巴双倍产出与大魔道经验节）。
             </p>
           </div>
           <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
@@ -1995,7 +1995,7 @@ const scheduledEvents = ref<ScheduledEvent[]>([
     status: 'active',
     statusLabel: '进行中',
     statusType: 'success',
-    desc: '各隐藏洞窟（隐士洞窟、熔岩深渊）稀有七色尾巴遭遇概率提升。',
+    desc: '各隐藏洞窟（隐士洞窟、熔岩深渊）稀有极罕尾巴遭遇概率提升。',
     bonus: '粉色/红之尾巴掉落率 ×200%',
     map: '全域大地图洞窟',
     reminded: false
@@ -2515,7 +2515,7 @@ const worldlinesList: WorldlineDef[] = [
     icon: '🌟',
     era: '永恒星辰',
     epochRange: '纪元 +1000 年及以后',
-    summary: '光之战士携太古十二神兵共鸣羁绊与全神明契约，斩断因果轮回，虚无归于平静，四水晶化作守护永恒宇宙的星空基盘。',
+    summary: '光之战士携太古神兵共鸣羁绊与全神明契约，斩断因果轮回，虚无归于平静，四水晶化作守护永恒宇宙的星空基盘。',
     dominantFaction: '光之战士超越者同盟 / 太古诸神圣殿',
     tagType: 'success',
     stateBadge: 'IV 阶 · 终焉超越态'
@@ -2582,7 +2582,7 @@ interface MilestoneDef {
 }
 
 const timelineMilestonesList: MilestoneDef[] = [
-  { id: 'm1', title: '太古库扎圣战 (Holy War of Kuza)', year: '纪元 -800 年', description: '十二古代圣者联手以生命铸成封印，将虚无大军锁闭于次元裂隙，遗留十二神兵。' },
+  { id: 'm1', title: '太古库扎圣战 (Holy War of Kuza)', year: '纪元 -800 年', description: '古代圣者联手以生命铸成封印，将虚无大军锁闭于次元裂隙，遗留太古神兵。' },
   { id: 'm2', title: '风之水晶崩裂 (Wind Crystal Shattered)', year: '纪元 0 年', description: '泰空王前往风之神殿调查风之停滞，陨石坠落，四位光之战士命运首次交织。' },
   { id: 'm3', title: '双界大陆重合 (Bifrost Rift Merger)', year: '纪元 +280 年', description: '第一世界与第二世界空间发生几何坍缩，被撕裂的双界归一，封印之城再度浮现。' },
   { id: 'm4', title: '深渊神龙与欧米茄觉醒', year: '纪元 +650 年', description: '次元裂隙封印动摇，上古机械巨神欧米茄与星空守护神龙撕裂空间，降临次元之隙。' },
@@ -2598,7 +2598,7 @@ const triggerRandomHistoryEvent = () => {
   const events = [
     '🌪️【时空异动】风之神殿以太涌流突发暴跌 15%！水晶发生微细共振。',
     '☄️【陨石侵彻】卡尔纳克外海检测到古代陨石坠落反应，次元裂缝扩张！',
-    '🏰【遗迹共鸣】封印之城库扎十二神兵石碑显现圣光，地脉以太暴涨 20%！',
+    '🏰【遗迹共鸣】封印之城库扎太古神兵石碑显现圣光，地脉以太暴涨 20%！',
     '🌌【虚无反扑】新·艾克斯迪斯意志掠过次元边缘，虚无奇点指数上升 +10%！'
   ]
   const ev = events[Math.floor(Math.random() * events.length)]
@@ -2621,7 +2621,7 @@ const maxTranscendenceWorldline = () => {
   voidSingularityIndex.value = 0
   aetherStability.value = 100
   currentEpochYear.value = 1000
-  evolutionLogs.value.unshift('🌟【创世极境】光之战士携十二神兵与神明契约完成终焉超越！虚无奇点完全湮灭！')
+  evolutionLogs.value.unshift('🌟【创世极境】光之战士携太古神兵与神明契约完成终焉超越！虚无奇点完全湮灭！')
   message.success('⚡ 已一键推演至【超越创世线】！虚无奇点彻底归零！')
 }
 
