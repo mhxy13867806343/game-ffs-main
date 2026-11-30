@@ -124,7 +124,7 @@ graph TD
 
 ---
 
-## 7. 全域 16 大首领数值总表（对齐站点 `bossTactics.ts`）
+## 7. 全域首领数值总表（对齐站点 `bossTactics.ts`）
 
 > 门户数据源 `src/vble/config/bossTactics.ts` 共收录 **16 位核心首领**（含主线、隐藏超神、酒馆悬赏与跨界首领）：
 

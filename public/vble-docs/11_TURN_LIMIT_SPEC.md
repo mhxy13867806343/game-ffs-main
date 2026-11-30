@@ -212,7 +212,7 @@ static func check_turn_limit_exceeded(current_round: int, max_turns: int, has_al
 
 ---
 
-## 8. 全域 16 大首领基准回合与推荐等级配置表（联动 VOL.03）
+## 8. 全域首领基准回合与推荐等级配置表（联动 VOL.03）
 
 > 对齐 VOL.03 §7 与 `src/vble/config/bossTactics.ts` 的 16 位首领，下表规定各场首领战的推荐等级 $\text{RecommendedLevel}$、初始基准回合 $T_{\text{base}}$、阶梯步长 $k_{\text{step}}=3$ 与每阶扣减 $C_{\text{reduce}}=2$：
 
