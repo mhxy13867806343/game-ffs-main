@@ -32,7 +32,7 @@
               class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-900/60 text-cyan-200 border border-cyan-500/40 hover:bg-cyan-800/80 hover:text-white transition-all shadow-sm group"
             >
               <span>🔮</span>
-              <span>三十章水晶与地月正逆五行 (VOL.10)</span>
+              <span>水晶与地月正逆五行 (VOL.10)</span>
               <span class="text-[10px] opacity-70 group-hover:translate-x-0.5 transition-transform">→</span>
             </router-link>
           </div>
