@@ -1763,60 +1763,18 @@
           <span>🚀</span> Godot功能更新（据开发通知）
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2.5">
-          <div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 space-y-1">
-            <div class="font-semibold text-amber-300">🏟️ 斗技场心支路</div>
-            <div class="text-[11px] leading-relaxed text-gray-400">开发通知报告从世界地图进入，场内可见冠军桂冠战旗界桩，从西口退出回安全落点</div>
-          </div>
-          <div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 space-y-1">
-            <div class="font-semibold text-cyan-300">⚙️ 蒸汽机舱支路</div>
-            <div class="text-[11px] leading-relaxed text-gray-400">开发通知报告从世界地图进入，上方检修长廊有黄铜压力检修界标，从西口回安全落点</div>
-          </div>
-          <div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 space-y-1">
-            <div class="font-semibold text-blue-300">⚓ 海角湾清剿场景</div>
-            <div class="text-[11px] leading-relaxed text-gray-400">开发通知报告在船上按E开始清剿后，缺少探索快照时显示专属甲板背景；覆盖登船、战后回原船位、胜利清除标记和旧档重新开战</div>
-          </div>
-          <div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 space-y-1">
-            <div class="font-semibold text-purple-300">⚔️ 深渊竞技场训练</div>
-            <div class="text-[11px] leading-relaxed text-gray-400">开发通知报告接待处发起训练单挑时，缺少探索快照时显示封闭石厅；退出和胜利均回到接待点，训练保持无奖励</div>
-          </div>
-          <div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 space-y-1">
-            <div class="font-semibold text-orange-300">🔥 蒸汽动力核心支路</div>
-            <div class="text-[11px] leading-relaxed text-gray-400">开发通知报告已接入世界地图入口和安全返回，新增重型蒸汽动力熔炉界标桩</div>
-          </div>
-          <div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 space-y-1">
-            <div class="font-semibold text-emerald-300">🌊 沃水之塔支路</div>
-            <div class="text-[11px] leading-relaxed text-gray-400">开发通知报告已接入世界地图进出和安全返回，新增碧海潮泉界标桩</div>
-          </div>
-          <div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 space-y-1">
-            <div class="font-semibold text-amber-300">⚓ 沉舟滩南跳板返船</div>
-            <div class="text-[11px] leading-relaxed text-gray-400">开发通知报告南跳板现显示返船木标，沿原路线按E仍返回同一船位</div>
-          </div>
-          <div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 space-y-1">
-            <div class="font-semibold text-indigo-300">🌫️ 面纱之塔支路</div>
-            <div class="text-[11px] leading-relaxed text-gray-400">开发通知报告已接通世界地图入口和安全返回，新增幻影障光秘银界标桩</div>
-          </div>
-          <div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 space-y-1">
-            <div class="font-semibold text-cyan-300">🏛️ 海底神殿支路</div>
-            <div class="text-[11px] leading-relaxed text-gray-400">开发通知报告已接入世界地图进出与安全返回，新增深海潮汐神殿界标桩</div>
-          </div>
-          <div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 space-y-1">
-            <div class="font-semibold text-teal-300">🌊 露莎排洪口支路</div>
-            <div class="text-[11px] leading-relaxed text-gray-400">开发通知报告已接通世界地图出入与安全返回，新增潮位水文标尺桩</div>
-          </div>
-          <div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 space-y-1">
-            <div class="font-semibold text-rose-300">☄️ 泰昆陨石支路</div>
-            <div class="text-[11px] leading-relaxed text-gray-400">开发通知报告已接入世界地图进出和安全返回，并新增原创界标石碑</div>
-          </div>
-          <div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 space-y-1">
-            <div class="font-semibold text-sky-300">💧 沃水陨石支路</div>
-            <div class="text-[11px] leading-relaxed text-gray-400">开发通知报告已接通世界地图进出和安全返回，并新增水镜石碑</div>
-          </div>
-          <div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 space-y-1">
-            <div class="font-semibold text-blue-300">🌀 露莎地下潮沟支路</div>
-            <div class="text-[11px] leading-relaxed text-gray-400">开发通知报告已接通露莎排洪口一侧的路线和安全返回，新增潮位导流阀水标</div>
-          </div>
+          <router-link
+            v-for="notice in sceneRouteNotices"
+            :key="notice.id"
+            :to="'/vble/godot-notices/' + notice.id"
+            class="godot-notice-link block p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 space-y-1 transition-colors hover:border-teal-500/50 hover:bg-slate-900/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400/80"
+          >
+            <div class="font-semibold" :class="notice.titleClass">{{ notice.icon }} {{ notice.title }}</div>
+            <div class="text-[11px] leading-relaxed text-gray-400">{{ notice.summary }}</div>
+            <div class="text-[10px] text-teal-400/80">查看详情 →</div>
+          </router-link>
         </div>
-        <div class="text-[10px] text-gray-500 italic">注：开发通知先后报告海底神殿时点32条（e0c8bdb30）、露莎排洪口时点33条（71be8e046）、泰昆陨石时点34条（44faebba4）、沃水陨石时点35条（31edb1e4d）、露莎地下潮沟时点36条（8d59d4d1d）支路无头集成回归测试通过；具体坐标、解锁条件、敌人配置等细节以游戏实际实装为准</div>
+        <div class="text-[10px] text-gray-500 italic">{{ sceneRouteRegressionFootnote }}</div>
       </div>
 
       <!-- 小游戏与场景确认交互说明 -->
@@ -1825,10 +1783,15 @@
           <span>🎲</span> Godot小游戏与场景确认（据开发通知）
         </div>
         <div class="space-y-1.5 leading-relaxed">
-          <div>• <strong class="text-yellow-300">金牙猜拳收手确认</strong>：开发通知报告支持项目取消键和手柄B</div>
-          <div>• <strong class="text-cyan-300">暴风绝壁校准和天空接驳确认</strong>：开发通知报告支持项目取消键和手柄B</div>
-          <div>• <strong class="text-orange-300">金牙双骰底注编辑</strong>：开发通知报告保留改绑为取消的数字</div>
-          <div>• <strong class="text-pink-300">金牙猜拳底注</strong>：开发通知报告同样保留数字</div>
+          <router-link
+            v-for="notice in sceneMinigameNotices"
+            :key="notice.id"
+            :to="'/vble/godot-notices/' + notice.id"
+            class="godot-notice-link block rounded-md px-1 py-0.5 -mx-1 transition-colors hover:bg-slate-800/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/80"
+          >
+            • <strong :class="notice.titleClass">{{ notice.title }}</strong>：{{ notice.summary }}
+            <span class="text-amber-400/80 text-[10px] ml-1">详情 →</span>
+          </router-link>
         </div>
       </div>
 
@@ -2063,9 +2026,17 @@
 
 <script setup lang="ts">
 import { WORLD_SCENES, WorldScene, TownShopItem, OFFICIAL_GEOGRAPHY_NOTES } from '../config/scenesConfig'
+import {
+  getGodotNoticesByCategory,
+  SCENE_ROUTE_REGRESSION_FOOTNOTE
+} from '../config/godotNoticesConfig'
 import { useRouter } from 'vue-router'
 
 import { useMessage } from 'naive-ui'
+
+const sceneRouteNotices = getGodotNoticesByCategory('scene-route')
+const sceneMinigameNotices = getGodotNoticesByCategory('scene-minigame')
+const sceneRouteRegressionFootnote = SCENE_ROUTE_REGRESSION_FOOTNOTE
 const message = useMessage()
 const router = useRouter()
 

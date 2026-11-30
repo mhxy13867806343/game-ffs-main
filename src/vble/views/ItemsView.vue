@@ -36,9 +36,15 @@
           <span>⌨️</span> Godot功能更新（据开发通知）
         </div>
         <div class="space-y-1.5 leading-relaxed">
-          <div>• <strong class="text-cyan-300">调合配方窗口</strong>：开发通知报告左右方向键焦点保持在当前配方选项窗口内移动，不跳转至背后战斗菜单；配方阅读与战斗调合取消操作焦点守卫通过</div>
-          <div>• <strong class="text-amber-300">商店数量编辑</strong>：开发通知报告保留改绑为取消的数字，编辑框外仍可取消</div>
-          <div>• <strong class="text-purple-300">云上海市装备对比</strong>：开发通知报告跳过禁用购买和切换队员按钮</div>
+          <router-link
+            v-for="notice in itemsGodotNotices"
+            :key="notice.id"
+            :to="'/vble/godot-notices/' + notice.id"
+            class="godot-notice-link block rounded-md px-1 py-0.5 -mx-1 transition-colors hover:bg-slate-800/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/80"
+          >
+            • <strong :class="notice.titleClass">{{ notice.title }}</strong>：{{ notice.summary }}
+            <span class="text-emerald-400/80 text-[10px] ml-1">详情 →</span>
+          </router-link>
         </div>
       </div>
     </div>
@@ -1676,8 +1682,11 @@
 import type { Directive } from 'vue'
 import { useGameStore } from '../stores/gameStore'
 import { usePagination } from '@/composables/usePagination'
+import { getGodotNoticesByListPath } from '../config/godotNoticesConfig'
 
 import { useMessage } from 'naive-ui'
+
+const itemsGodotNotices = getGodotNoticesByListPath('/vble/items')
 const message = useMessage()
 
 const gameStore = useGameStore()

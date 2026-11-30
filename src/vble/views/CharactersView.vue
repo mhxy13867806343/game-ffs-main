@@ -23,8 +23,15 @@
               <span>💬</span> Godot功能更新（据开发通知）
             </div>
             <div class="space-y-1.5 leading-relaxed">
-              <div>• 阿鲁诺在原村庄复谈时显示专属肖像；开发通知报告复谈与序章原首谈回归通过</div>
-              <div>• 疏散书记使用新生成的专属透明站姿，保留原肖像；开发通知报告42项检查覆盖原入口进城、两次选答和排水道回城，画面待人工确认</div>
+              <router-link
+                v-for="notice in charactersGodotNotices"
+                :key="notice.id"
+                :to="'/vble/godot-notices/' + notice.id"
+                class="godot-notice-link block rounded-md px-1 py-0.5 -mx-1 transition-colors hover:bg-slate-800/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80"
+              >
+                • <strong :class="notice.titleClass">{{ notice.title }}</strong>：{{ notice.summary }}
+                <span class="text-cyan-400/80 text-[10px] ml-1">详情 →</span>
+              </router-link>
             </div>
           </div>
         </div>
@@ -1667,6 +1674,9 @@ import { useMessage } from 'naive-ui'
 import { useWindowSize } from '@vueuse/core'
 import { useGameStore } from '../stores/gameStore'
 import { usePagination } from '@/composables/usePagination'
+import { getGodotNoticesByListPath } from '../config/godotNoticesConfig'
+
+const charactersGodotNotices = getGodotNoticesByListPath('/vble/characters')
 
 const message = useMessage()
 const gameStore = useGameStore()

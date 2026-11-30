@@ -37,8 +37,16 @@
         <div class="font-bold text-amber-300 mb-1.5 flex items-center gap-1.5">
           <span>⌨️</span> Godot功能更新（据开发通知）
         </div>
-        <div class="leading-relaxed">
-          怪物图鉴详情窗口按取消键（尊重用户改绑）时，先返回图鉴列表并恢复原怪物卡片焦点，再次按取消键才退出图鉴；开发通知报告800×900窗口及F6改绑检查通过
+        <div class="space-y-1.5 leading-relaxed">
+          <router-link
+            v-for="notice in monstersGodotNotices"
+            :key="notice.id"
+            :to="'/vble/godot-notices/' + notice.id"
+            class="godot-notice-link block rounded-md px-1 py-0.5 -mx-1 transition-colors hover:bg-slate-800/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/80"
+          >
+            • <strong :class="notice.titleClass">{{ notice.title }}</strong>：{{ notice.summary }}
+            <span class="text-amber-400/80 text-[10px] ml-1">详情 →</span>
+          </router-link>
         </div>
       </div>
     </div>
@@ -2238,6 +2246,9 @@
 import { ref, computed, watch, onUnmounted, type Directive } from 'vue'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
+import { getGodotNoticesByListPath } from '../config/godotNoticesConfig'
+
+const monstersGodotNotices = getGodotNoticesByListPath('/vble/monsters')
 
 const message = useMessage()
 const gameStore = useGameStore()

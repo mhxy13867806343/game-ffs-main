@@ -1,0 +1,119 @@
+<template>
+  <div class="godot-notice-detail-page p-3 sm:p-6 max-w-6xl mx-auto space-y-6 text-slate-100">
+    <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-slate-900/90 border border-slate-700 shadow-lg">
+      <div class="flex flex-wrap items-center gap-3 min-w-0">
+        <router-link :to="backPath">
+          <n-button type="info" round secondary size="medium">
+            <template #icon><span>←</span></template>
+            {{ backLabel }}
+          </n-button>
+        </router-link>
+        <span class="text-slate-500">/</span>
+        <span class="text-sm font-bold text-teal-300">Godot 开发通知详单</span>
+        <span class="text-slate-500">/</span>
+        <span class="text-sm font-mono text-amber-300 font-bold truncate">{{ notice?.title || '未知条目' }}</span>
+      </div>
+      <span class="px-2.5 py-1 rounded bg-teal-500/20 text-teal-300 text-xs font-mono font-bold border border-teal-500/40">
+        DEV NOTICE ARCHIVE
+      </span>
+    </div>
+
+    <div v-if="!notice" class="p-12 text-center rounded-2xl bg-slate-900/90 border border-red-500/30">
+      <div class="text-4xl mb-3">⚠️</div>
+      <h2 class="text-xl font-bold text-white mb-2">未找到指定开发通知</h2>
+      <p class="text-sm text-slate-300 mb-4">该条目不在当前网页归档中，请从列表重新进入。</p>
+      <router-link to="/vble/scenes">
+        <n-button type="primary" round>返回场景页</n-button>
+      </router-link>
+    </div>
+
+    <template v-else>
+      <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-slate-900 via-teal-950/50 to-slate-900 border border-teal-500/40 shadow-[0_0_30px_rgba(20,184,166,0.15)] relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-48 h-48 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+        <div class="relative z-10 space-y-4 max-w-3xl min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-500/20 text-teal-300 border border-teal-500/40">
+              开发通知报告
+            </span>
+            <span class="px-2.5 py-0.5 rounded bg-slate-800 text-slate-300 text-xs border border-slate-700">
+              {{ categoryLabel }}
+            </span>
+            <span
+              v-if="notice.regressionCount != null && notice.sourceCommit"
+              class="px-2.5 py-0.5 rounded bg-slate-800 text-amber-300 text-xs font-mono border border-slate-700"
+            >
+              时点 {{ notice.regressionCount }} 条（{{ notice.sourceCommit }}）
+            </span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight flex items-center gap-3 min-w-0">
+            <span aria-hidden="true">{{ notice.icon }}</span>
+            <span :class="notice.titleClass">{{ notice.title }}</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed border-l-2 border-teal-400 pl-3">
+            {{ notice.summary }}
+          </p>
+
+          <p class="text-[11px] text-slate-500 italic">
+            本页仅展示仓库已收录的开发通知原文；具体坐标、解锁条件、敌人配置等细节以游戏实际实装为准。
+          </p>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/95 border border-slate-700 space-y-3">
+        <h2 class="text-lg font-bold text-white flex items-center gap-2 border-b border-slate-800 pb-2">
+          <span>🗂️</span> 同组通知索引
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          <router-link
+            v-for="item in siblingNotices"
+            :key="item.id"
+            :to="'/vble/godot-notices/' + item.id"
+            class="godot-notice-link p-3 rounded-xl border text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400/80"
+            :class="item.id === notice.id
+              ? 'bg-teal-950/50 border-teal-500/40'
+              : 'bg-slate-950 border-slate-800 hover:border-slate-600 hover:bg-slate-900/80'"
+          >
+            <div class="text-xs font-bold truncate" :class="item.titleClass">
+              <span aria-hidden="true">{{ item.icon }}</span> {{ item.title }}
+            </div>
+            <div class="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">{{ item.summary }}</div>
+          </router-link>
+        </div>
+      </div>
+    </template>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+import {
+  getGodotNoticeById,
+  getGodotNoticesByCategory,
+  type GodotNoticeCategory
+} from '../config/godotNoticesConfig'
+
+const route = useRoute()
+
+const noticeId = computed(() => String(route.params.id || ''))
+const notice = computed(() => getGodotNoticeById(noticeId.value))
+
+const backPath = computed(() => notice.value?.listPath || '/vble/scenes')
+const backLabel = computed(() => notice.value?.listLabel || '返回列表')
+
+const categoryLabel = computed(() => {
+  const map: Record<GodotNoticeCategory, string> = {
+    'scene-route': '场景支路说明',
+    'scene-minigame': '小游戏与场景确认',
+    interaction: '交互与焦点说明'
+  }
+  return notice.value ? map[notice.value.category] : '开发通知'
+})
+
+const siblingNotices = computed(() => {
+  if (!notice.value) return []
+  return getGodotNoticesByCategory(notice.value.category)
+})
+</script>
