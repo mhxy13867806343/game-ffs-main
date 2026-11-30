@@ -15,7 +15,7 @@
             <span>🗺️</span> 支线全域考据：时空寻宝与隐藏秘境沙盘工坊
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
-            涵盖西方王城王冠之托、星界缎带传承、大陆十六环陆行鸟巡礼，乃至四方神殿远古石板与七色彩尾神兵。全新实装全域时空寻宝与隐秘藏宝库推演沙盘。
+            涵盖西方王城王冠之托、星界缎带传承、大陆十六环陆行鸟巡礼，乃至四方神殿远古石板与极罕彩尾神兵。全新实装全域时空寻宝与隐秘藏宝库推演沙盘。
           </p>
           <div class="mt-3 flex flex-wrap items-center gap-2">
             <span class="text-xs text-amber-300/80 font-medium">相关权威白皮书：</span>
@@ -692,22 +692,22 @@
       </div>
     </div>
 
-    <!-- 四大远古石板解封额度与七色彩尾兑换工坊 (基于 legendary_acquisition_transaction.gd / registry.gd / progress.gd) -->
+    <!-- 四大远古石板解封额度与极罕彩尾兑换工坊 (基于 legendary_acquisition_transaction.gd / registry.gd / progress.gd) -->
     <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900/90 to-purple-950/40 border border-amber-500/40 shadow-xl space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-800/40 pb-2.5">
         <div class="flex items-center gap-2">
           <span class="text-xl">🏛️</span>
-          <h3 class="text-base sm:text-lg font-bold text-amber-300">四大远古石板解封额度与七色彩尾兑换工坊 (Ancient Tablets & Tail Exchange)</h3>
+          <h3 class="text-base sm:text-lg font-bold text-amber-300">四大远古石板解封额度与极罕彩尾兑换工坊 (Ancient Tablets & Tail Exchange)</h3>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap">
           <n-tag type="warning" size="small" round>四大石板 11 额度</n-tag>
-          <n-tag type="success" size="small" round>七色彩尾 1:1 兑换</n-tag>
+          <n-tag type="success" size="small" round>极罕彩尾 1:1 兑换</n-tag>
           <n-tag type="info" size="small" round>来源票事务防重放</n-tag>
         </div>
       </div>
 
       <p class="text-xs text-gray-300 leading-relaxed">
-        对齐 Godot 引擎 <code>legendary_acquisition_transaction.gd</code> 与 <code>legendary_acquisition_registry.gd</code> 传奇第二阶段实机规约：四大远古石板严格产出 11 点解封额度 (3+3+3+2)，七色彩尾 (147~153) 消耗 1 尾巴 1:1 兑换七大终极武器 (2113~2119)，全程执行内存事务副本试算与签发票即刻到期熔断。
+        对齐 Godot 引擎 <code>legendary_acquisition_transaction.gd</code> 与 <code>legendary_acquisition_registry.gd</code> 传奇第二阶段实机规约：四大远古石板严格产出 11 点解封额度 (3+3+3+2)，极罕彩尾 (147~153) 消耗 1 尾巴 1:1 兑换终极武器 (2113~2119)，全程执行内存事务副本试算与签发票即刻到期熔断。
       </p>
 
       <!-- 核心规约卡 -->
@@ -727,7 +727,7 @@
 
         <div class="p-3 bg-slate-900/80 rounded-xl border border-emerald-800/30 space-y-1.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-emerald-300">🌈 七色彩尾 1:1 契约 (147~153)</span>
+            <span class="text-xs font-bold text-emerald-300">🌈 极罕彩尾 1:1 契约 (147~153)</span>
             <n-tag size="tiny" type="success">TAILS</n-tag>
           </div>
           <ul class="text-[10px] text-gray-400 space-y-1 list-disc list-inside">
@@ -815,9 +815,9 @@
           </div>
         </div>
 
-        <!-- 七色彩尾兑换交易区 -->
+        <!-- 极罕彩尾兑换交易区 -->
         <div class="space-y-1.5 pt-2 border-t border-slate-800">
-          <div class="text-[10px] text-gray-400 font-bold">七色彩尾 1:1 兑换交易 (Tail Recipes):</div>
+          <div class="text-[10px] text-gray-400 font-bold">极罕彩尾 1:1 兑换交易 (Tail Recipes):</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
             <div v-for="tail in tailRecipeList" :key="tail.color" class="p-2 bg-slate-900/60 rounded border border-slate-800 space-y-1">
               <div class="flex items-center justify-between text-xs font-bold text-gray-200">
@@ -2530,7 +2530,7 @@ const simulateManuscriptNGPlus = () => {
   if (manuscriptLog.value.length > 6) manuscriptLog.value.pop()
 }
 
-// ================= 四大远古石板解封额度与七色彩尾兑换工坊 (legendary_acquisition_transaction.gd) =================
+// ================= 四大远古石板解封额度与极罕彩尾兑换工坊 (legendary_acquisition_transaction.gd) =================
 const tabletObtained = ref({
   pyramid: true, // +3
   island_shrine: true, // +3
@@ -2591,7 +2591,7 @@ const claimUnsealedWeapon = () => {
   if (legendaryLog.value.length > 6) legendaryLog.value.pop()
 }
 
-// 七色彩尾 1:1 配方
+// 极罕彩尾 1:1 配方
 const tailRecipeList = [
   { color: 'pink', colorLabel: '粉红尾巴 (147)', currencyId: 147, rewardId: '2113', rewardName: '阿克塞尔之旋' },
   { color: 'grey', colorLabel: '灰色尾巴 (148)', currencyId: 148, rewardId: '2114', rewardName: '瓦尔哈拉圣剑' },
@@ -2649,7 +2649,7 @@ const tradeTail = (color: string, currencyId: number, rewardId: string, rewardNa
 
 const legendaryLog = ref<string[]>([
   '系统就绪: legendary_acquisition_transaction.gd 与 registry.gd 契约完成加载',
-  '契约守卫: 四大石板产出精确 11 额度，七色彩尾 1:1 兑换防重复'
+  '契约守卫: 四大石板产出精确 11 额度，极罕彩尾 1:1 兑换防重复'
 ])
 
 const resetLegendaryStudio = () => {
