@@ -3364,7 +3364,7 @@ const vol05ShopTiers = [
 const vol05Disambiguations = [
   { code: 'ECO-C01', topic: '诸神之黄昏通用版 vs 纳哈特专属版', resolution: '拆分为次元神龙掉落的通用版 Ragnarok (ATK+180) 与 49 层深渊奖励的纳哈特专属「终焉诸神之黄昏·改 (ATK+200)」。' },
   { code: 'ECO-C02', topic: '纳哈特暗黑战技加成 40% vs 50%', resolution: '深渊初始试炼态为 +40%，完成 49 层倒序深渊突破为「·改」后升格为 +50%。' },
-  { code: 'ECO-C03', topic: '药师调合配方表与 mixRecipes.ts 同源', resolution: '合并 VOL.05 §2 六大禁忌灵药（生体龙之灵药、龙之力 Lv+20、生命祝福 Reraise 等）与站点配方库。' },
+  { code: 'ECO-C03', topic: '药师调合配方表与 mixRecipes.ts 同源', resolution: '合并 VOL.05 §2 禁忌灵药（生体龙之灵药、龙之力 Lv+20、生命祝福 Reraise 等）与站点配方库。' },
   { code: 'ECO-C04', topic: '万灵药 (Elixir) 获取渠道限制', resolution: 'T4 常规商店不直接售卖万灵药，统一收口于首领掉落、斗技场 1→3 置换与娱乐城 500 代币兑换。' },
   { code: 'ECO-C05', topic: '防火之盾 Aegis Shield 与主角艾吉斯命名区分', resolution: '库扎 W11 封印盾使用 Flame/Aegis Ward 标识，卫珩专属巨盾定名「泰空神盾 (Aegis Bastion)」，主角龙骑定名「艾吉斯 (aigis)」。' }
 ]
