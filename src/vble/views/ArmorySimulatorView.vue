@@ -1712,7 +1712,7 @@
         </div>
       </div>
 
-      <!-- 四大流派战队协同原型 -->
+      <!-- 流派战队协同原型 ({{ partyArchetypes.length }}) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10">
         <div
           v-for="archetype in partyArchetypes"
@@ -2426,7 +2426,7 @@
         </div>
       </div>
 
-      <!-- 四大配装极值原型 -->
+      <!-- 配装极值原型 ({{ affixEquilibriumArchetypes.length }}) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div
           v-for="arch in affixEquilibriumArchetypes"
@@ -4295,7 +4295,7 @@ const gdResonanceHarmonicsControllerCode = `# ==================================
 # ResonanceHarmonicsController - 全队多主角配装谐波共鸣控制器
 # 文件路径: res://scripts/armory/resonance_harmonics_controller.gd
 # 架构规范: Godot 4.6 LTS / VBLE Armory Matrix v2.2.290
-# 核心职责: 联动 8 大角色配装槽位、跨角色谐波增益计算与本命契约核验
+# 核心职责: 联动角色配装槽位、跨角色谐波增益计算与本命契约核验
 # ==============================================================================
 class_name ResonanceHarmonicsController
 extends RefCounted
