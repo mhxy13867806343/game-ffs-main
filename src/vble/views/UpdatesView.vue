@@ -560,7 +560,7 @@ const updateList: UpdateRecord[] = [
     ],
     relatedLinks: [
       { label: '迷宫与远古遗迹', path: '/vble/dungeons', icon: '🏛️' },
-      { label: '迷宫白皮书 (VOL.02)', path: '/vble/docs/02_DUNGEONS_AND_RUINS', icon: '📜' },
+      { label: '迷宫白皮书 (VOL.02)', path: '/vble/docs/02_DUNGEON_TOPOLOGY', icon: '📜' },
       { label: '破灭陨石礁 (VOL.23)', path: '/vble/docs/23_RUIN_METEOR_REEF', icon: '☄️' }
     ]
   },
