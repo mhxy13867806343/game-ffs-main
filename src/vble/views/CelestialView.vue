@@ -20,7 +20,7 @@
           <div class="mt-3 flex flex-wrap items-center gap-2">
             <span class="text-xs text-purple-300/80 font-medium">相关权威白皮书：</span>
             <router-link
-              to="/vble/docs/VOID_CASTLE"
+              to="/vble/docs/09_VOID_CASTLE"
               class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-900/60 text-purple-200 border border-purple-500/40 hover:bg-purple-800/80 hover:text-white transition-all shadow-sm group"
             >
               <span>🌌</span>
