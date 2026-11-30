@@ -426,10 +426,10 @@
         <div>
           <div class="flex items-center gap-2">
             <span class="text-2xl">✨</span>
-            <h3 class="text-lg sm:text-xl font-black text-white text-glow-cyan">十二柱神印契约觉醒与多重共鸣工坊 (Covenant Resonance Studio)</h3>
+            <h3 class="text-lg sm:text-xl font-black text-white text-glow-cyan">{{ summonsList.length }} 柱神印契约觉醒与多重共鸣工坊 (Covenant Resonance Studio)</h3>
           </div>
           <p class="text-xs text-gray-400 mt-1">
-            将十二柱神兽的本源印绶（Signet Crests）镶嵌至契约法阵中。最多同时激活 3 柱神印共鸣，唤醒破界伤害上限、预言重生与天灾全屏控场。
+            将 {{ summonsList.length }} 柱神兽的本源印绶（Signet Crests）镶嵌至契约法阵中。最多同时激活 3 柱神印共鸣，唤醒破界伤害上限、预言重生与天灾全屏控场。
           </p>
         </div>
         <div class="flex items-center gap-2">
@@ -693,14 +693,14 @@
         <div>
           <div class="flex items-center gap-2">
             <span class="text-2xl">✨</span>
-            <h3 class="text-lg sm:text-xl font-black text-white text-glow-cyan">太古十二柱神明契约共鸣与全息幻兽降临推演工坊 (Astral Descent Studio)</h3>
+            <h3 class="text-lg sm:text-xl font-black text-white text-glow-cyan">太古 {{ summonsList.length }} 柱神明契约共鸣与全息幻兽降临推演工坊 (Astral Descent Studio)</h3>
           </div>
           <p class="text-xs text-gray-300 mt-1 max-w-3xl leading-relaxed">
             基于晶石纪元 {{ summonsList.length }} 柱太古神明契约，模拟全息神兽召唤阵法绘制、双连续魔共鸣爆发、以太同步率解算与团队神圣庇护。可自由配置主副神兽、法杖神印、偏振受击目标与连锁仪式。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <n-tag type="info" round size="small">十二柱全神明</n-tag>
+          <n-tag type="info" round size="small">{{ summonsList.length }} 柱全神明</n-tag>
           <n-tag type="warning" round size="small">连续魔双降临</n-tag>
           <n-tag type="success" round size="small">v2.2.258 规范</n-tag>
         </div>
@@ -1260,7 +1260,7 @@
             <span class="px-2.5 py-0.5 rounded text-[11px] font-black font-mono bg-blue-500/20 text-blue-300 border border-blue-500/40">
               HIGH-DIMENSIONAL SUMMONS v2.2.305
             </span>
-            <span class="text-xs text-blue-300/80 font-mono">十二柱幻兽高维神威契约矩阵</span>
+            <span class="text-xs text-blue-300/80 font-mono">{{ summonsList.length }} 柱幻兽高维神威契约矩阵</span>
           </div>
           <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2 tracking-wide">
             <span>🐉</span> 全域太古 {{ summonsList.length }} 柱幻兽高维召唤契约、以太逆流祈愿与神威降临工坊
@@ -2292,7 +2292,7 @@ const copyGodotCode = async () => {
 const exportSummonCert = () => {
   const lines: string[] = [
     '========================================================================',
-    '    《光之战士：时空裂隙》十二柱神明契约认证与奥丁斩铁试炼通关凭证',
+    `    《光之战士：时空裂隙》${summonsList.value.length} 柱神明契约认证与奥丁斩铁试炼通关凭证`,
     '========================================================================',
     '签发引擎: Godot 4.6 LTS / odin_trial_engine.gd & summon_system.gd',
     `安全哈希: SHA256-SUMMON-${Date.now().toString(16).toUpperCase()}`,
@@ -2310,7 +2310,7 @@ const exportSummonCert = () => {
     `  - 全元素增伤: +${resonanceElemBonus.value}%`,
     `  - 全队流速加成: +${resonanceAtbBonus.value}%`,
     '------------------------------------------------------------------------',
-    '【十二柱神兽契约大典收录一览】:'
+    `【${summonsList.value.length} 柱神兽契约大典收录一览】:`
   ]
 
   summonsList.value.forEach(s => {
@@ -2792,7 +2792,7 @@ const exportAstralDescentCert = () => {
   const dateStr = now.toISOString().replace('T', ' ').substring(0, 19)
 
   const content = `================================================================================
-《光之战士：时空裂隙》太古十二柱神明契约共鸣与全息降临认证方案书
+《光之战士：时空裂隙》太古 ${summonsList.value.length} 柱神明契约共鸣与全息降临认证方案书
 ================================================================================
 推演方案: Ancient Celestial Summoning & Astral Descent Certificate
 颁发机构: VBLE Celestial Summons Matrix / 召唤神殿圣事司
@@ -3226,7 +3226,7 @@ const godhoodLimitBreakSeal = ref<boolean>(true)
 
 const isSimulatingHighDimensional = ref<boolean>(false)
 const highDimSimStep = ref<number>(5)
-const highDimSimCurrentLog = ref<string>('太古十二柱高维召唤神威矩阵已就绪，等待祈愿指令。')
+const highDimSimCurrentLog = ref<string>(`太古 ${summonsList.value?.length ?? 0} 柱高维召唤神威矩阵已就绪，等待祈愿指令。`)
 
 const currentHighDimensionalArchetype = computed(() => {
   return highDimensionalArchetypes.find(a => a.id === selectedHighDimensionalArchetypeId.value) || highDimensionalArchetypes[0]
@@ -3311,7 +3311,7 @@ const runHighDimensionalSimulation = () => {
 const exportHighDimensionalCertificate = () => {
   const arch = currentHighDimensionalArchetype.value
   const certContent = `================================================================================
-  《光之战士：时空裂隙》太古十二柱幻兽高维召唤契约方案证书 (v2.2.305)
+  《光之战士：时空裂隙》太古 ${summonsList.value.length} 柱幻兽高维召唤契约方案证书 (v2.2.305)
   生成时间: ${new Date().toISOString()}
   原型构架: ${arch.name} (${arch.pact})
   神阶契约: ${calculatedSummonPactTier.value}
