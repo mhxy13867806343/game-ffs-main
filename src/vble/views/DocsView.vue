@@ -9,10 +9,10 @@
             <span class="px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 font-mono font-bold text-xs border border-teal-500/30">
               VBLE Whitepaper Semantic Traceability, Contract Validation & Spec Evolution Studio v2.2.355
             </span>
-            <span class="text-xs text-gray-400">二十七卷核心架构白皮书语义溯源、规范契约强校验与架构演进工坊</span>
+            <span class="text-xs text-gray-400">{{ whitepapersList.length }} 卷核心架构白皮书语义溯源、规范契约强校验与架构演进工坊</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            <span>📚</span> 二十七卷核心架构白皮书：语义溯源、契约强校验与架构演进工坊
+            <span>📚</span> {{ whitepapersList.length }} 卷核心架构白皮书：语义溯源、契约强校验与架构演进工坊
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
             系统归纳叙事圣经、地貌拓扑、首领攻坚、职业成长、宏观经济、载具矩阵、设计总纲、研发规程与跨界魔物等 27 部核心白皮书。全息实装白皮书交叉依赖拓扑、语义溯源有向无环图与契约校验沙盘。
@@ -225,7 +225,7 @@
               SPEC DEPENDENCY TOPOLOGY STUDIO
             </span>
             <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-              <span>📐</span> 二十七卷核心架构白皮书依赖拓扑与规范校验沙盘
+              <span>📐</span> {{ whitepapersList.length }} 卷核心架构白皮书依赖拓扑与规范校验沙盘
             </h2>
           </div>
           <p class="text-xs text-gray-400 mt-1">
@@ -354,7 +354,7 @@
               LAYERED SPEC MATRIX
             </span>
             <h3 class="text-lg font-bold text-white flex items-center gap-2">
-              <span>🏛️</span> 二十七卷架构五层依赖模型与实机导航
+              <span>🏛️</span> {{ whitepapersList.length }} 卷架构五层依赖模型与实机导航
             </h3>
           </div>
           <p class="text-xs text-gray-400 mt-1">
@@ -734,7 +734,7 @@
             <span>📚</span> 全域开发者文档全息检索、多维 API 交互演练与架构白皮书工坊
           </h2>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl">
-            深度集成二十七卷时空白皮书规范契约、实时 API 交互沙盒演练、离线 WebAssembly 倒排向量索引与 Godot 4.6 LTS 实机驱动无缝映射，为开发者提供工业级架构查验基座。
+            深度集成 {{ whitepapersList.length }} 卷时空白皮书规范契约、实时 API 交互沙盒演练、离线 WebAssembly 倒排向量索引与 Godot 4.6 LTS 实机驱动无缝映射，为开发者提供工业级架构查验基座。
           </p>
         </div>
         <div class="flex items-center gap-2">
@@ -939,7 +939,7 @@
       </div>
     </div>
 
-    <!-- 全域二十七卷技术白皮书语义溯源、规范契约强校验与架构演进工坊 (v2.2.352 重磅升级) -->
+    <!-- 全域 {{ whitepapersList.length }} 卷技术白皮书语义溯源、规范契约强校验与架构演进工坊 (v2.2.352 重磅升级) -->
     <div id="whitepaper-traceability-studio" class="whitepaper-traceability-studio p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-slate-900/95 via-teal-950/20 to-slate-900/95 border border-teal-500/40 shadow-[0_0_40px_rgba(20,184,166,0.15)] space-y-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-teal-500/30 pb-4">
         <div>
@@ -952,10 +952,10 @@
             </span>
           </div>
           <h2 class="text-xl sm:text-2xl font-black text-white tracking-wide mt-2 flex items-center gap-2">
-            <span>🔬</span> 全域二十七卷技术白皮书语义溯源、规范契约强校验与架构演进工坊
+            <span>🔬</span> 全域 {{ whitepapersList.length }} 卷技术白皮书语义溯源、规范契约强校验与架构演进工坊
           </h2>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl leading-relaxed">
-            打通 Vol.01 至 Vol.27 全域二十七卷核心架构白皮书的有向无环语义溯源网络（DAG）。严格校验跨领域规范强类型调用契约，智能消除循环死锁，支持端到端自动化单元测试桩生成与 SHA-256 架构演进数字证书颁发。
+            打通已收录卷册全域 {{ whitepapersList.length }} 卷核心架构白皮书的有向无环语义溯源网络（DAG）。严格校验跨领域规范强类型调用契约，智能消除循环死锁，支持端到端自动化单元测试桩生成与 SHA-256 架构演进数字证书颁发。
           </p>
         </div>
         <div class="flex items-center gap-2">
@@ -1289,11 +1289,11 @@ const architectureLayers = computed(() => [
 const exportArchitectureCatalog = async () => {
   const lines = [
     '================================================================================',
-    '《光之战士：时空裂隙》二十七卷核心架构白皮书全景目录与实机映射规范',
+    `《光之战士：时空裂隙》${whitepapersList.length} 卷核心架构白皮书全景目录与实机映射规范`,
     '================================================================================',
     '规范版本: vble spec v2.2.352 官方正式版',
     '引擎环境: Godot Engine 4.6 LTS Standalone (Forward+ / Mobile)',
-    `收录总卷数: ${whitepapersList.length} 卷全部完备 (VOL.01 至 VOL.27)`,
+    `收录总卷数: ${whitepapersList.length} 卷全部完备`,
     ''
   ]
 
@@ -1307,7 +1307,7 @@ const exportArchitectureCatalog = async () => {
 
   try {
     await navigator.clipboard.writeText(lines.join('\n'))
-    message.success('已复制二十七卷白皮书架构全景目录至剪贴板！')
+    message.success(`已复制 ${whitepapersList.length} 卷白皮书架构全景目录至剪贴板！`)
   } catch {
     message.info('目录已生成，请在拓扑面板查阅')
   }
@@ -1510,7 +1510,7 @@ async function openDocReader(doc: WhitepaperDoc) {
 
 // Godot 核心代码
 const godotCodeText = `## whitepaper_registry.gd
-## 《光之战士：时空裂隙》二十七卷白皮书架构规范与依赖注册引擎
+## 《光之战士：时空裂隙》已收录白皮书架构规范与依赖注册引擎
 extends Node
 class_name WhitepaperRegistry
 
@@ -1641,14 +1641,14 @@ const calculatedCodexScore = computed(() => {
 })
 
 const codexAuditSummary = computed(() => {
-  if (calculatedCodexScore.value >= 98) return '🌟 架构完备度极高：二十七卷核心规范与实机代码无缝双向映射'
+  if (calculatedCodexScore.value >= 98) return `🌟 架构完备度极高：${whitepapersList.length} 卷核心规范与实机代码无缝双向映射`
   if (calculatedCodexScore.value >= 95) return '🛡️ 架构稳健：规范覆盖率超标准，上下游依赖链条清晰'
   return '⚠️ 架构良好：跨卷依赖已建立，建议进一步校验代码契约'
 })
 
 const codexAuditLogs = ref<string[]>([
   '【T+0.0s】白皮书典籍架构推演台加载完毕：全卷依赖模型就绪。',
-  '【T+0.8s】自动化审计核验：二十七卷规范元数据与 Godot 4.6 LTS 契约对齐率 100%。',
+  `【T+0.8s】自动化审计核验：${whitepapersList.length} 卷规范元数据与 Godot 4.6 LTS 契约对齐率 100%。`,
   '【T+1.4s】当前领域已对齐【叙事编年与三界始源】，四层依赖流水线运转顺畅。'
 ])
 
@@ -1666,7 +1666,7 @@ const optimizeCodexTopology = () => {
 }
 
 const runFullCodexAudit = () => {
-  codexAuditLogs.value.unshift(`【⚡ 自动化审计】二十七卷白皮书 100% 规则合规，无循环死锁，当前评分: ${calculatedCodexScore.value} Pt！`)
+  codexAuditLogs.value.unshift(`【⚡ 自动化审计】${whitepapersList.length} 卷白皮书 100% 规则合规，无循环死锁，当前评分: ${calculatedCodexScore.value} Pt！`)
   message.success(`全卷自动化规范审计通过！评分: ${calculatedCodexScore.value} Pt！`)
 }
 
@@ -1738,7 +1738,7 @@ ${codexAuditLogs.value.slice(0, 5).map(l => `• ${l}`).join('\n')}
 }
 
 const godotOrchestratorCodeText = `## architecture_codex_orchestrator.gd
-## 《光之战士：时空裂隙》二十七卷核心架构依赖拓扑与实时契约校验总线
+## 《光之战士：时空裂隙》已收录卷册核心架构依赖拓扑与实时契约校验总线
 extends RefCounted
 class_name ArchitectureCodexOrchestrator
 
@@ -1825,7 +1825,7 @@ const docArchetypes: DocArchetype[] = [
     name: '二进制严格契约流',
     icon: '🏛️',
     badge: '严格校验',
-    desc: '二十七卷规范全覆盖，严格字节对齐与字段越界拦截，零契约违约容忍。',
+    desc: '已收录卷册规范全覆盖，严格字节对齐与字段越界拦截，零契约违约容忍。',
     latency: '2.4 ms',
     strictness: '99.8%',
     tokenDepth: 6,
@@ -1935,7 +1935,7 @@ const runDocApiSimulation = () => {
   isDocSimulating.value = true
   docSimStage.value = 1
   docSimProgress.value = 15
-  docSimStageName.value = '二十七卷白皮书交叉拓扑构建与循环引用检测'
+  docSimStageName.value = '已收录卷册白皮书交叉拓扑构建与循环引用检测'
   docLogs.value = [
     { time: new Date().toLocaleTimeString(), text: '[SpecGraph] 开始解析 27 部白皮书交叉契约图谱...', color: 'text-cyan-400' }
   ]
@@ -2292,7 +2292,7 @@ const scrollToWhitepaperTraceabilityStudio = () => {
   const el = document.getElementById('whitepaper-traceability-studio')
   if (el) {
     el.scrollIntoView({ behavior: 'smooth' })
-    message.info('已定位至全域二十七卷技术白皮书语义溯源工坊')
+    message.info('已定位至全域已收录卷册技术白皮书语义溯源工坊')
   }
 }
 
@@ -2367,7 +2367,7 @@ const runSimulatedSpecAudit = () => {
 const exportSpecCert = () => {
   const content = `================================================================================
    光之战士：时空裂隙 (Final Fantasy: Void & Crystals)
-   全域二十七卷技术白皮书语义溯源与规范契约校验架构报告 (v2.2.352)
+   全域已收录卷册技术白皮书语义溯源与规范契约校验架构报告 (v2.2.352)
 ================================================================================
 报告编号: ${specCertHash.value}
 生成时间: ${new Date().toISOString()}
@@ -2413,7 +2413,7 @@ const activeSpecCodeTab = ref<SpecCodeTabType>('validator')
 
 const specSourceCodes: Record<SpecCodeTabType, string> = {
   validator: `## whitepaper_spec_contract_validator.gd
-## 《光之战士：时空裂隙》二十七卷白皮书静态与动态规范契约强校验器
+## 《光之战士：时空裂隙》已收录卷册白皮书静态与动态规范契约强校验器
 ## 架构版本: Godot 4.6 LTS / Architecture Governance Subsystem
 
 class_name WhitepaperSpecContractValidator
