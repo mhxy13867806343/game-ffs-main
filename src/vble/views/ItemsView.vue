@@ -395,7 +395,7 @@
               </p>
             </div>
           </div>
-          <n-tag type="success" size="small" round strong>18大太古神方收录</n-tag>
+          <n-tag type="success" size="small" round strong>已收录 {{ alchemyRecipes.length }} 种调合配方</n-tag>
         </div>
       </div>
 
