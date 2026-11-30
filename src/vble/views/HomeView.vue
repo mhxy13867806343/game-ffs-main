@@ -225,7 +225,7 @@
               <span class="text-purple-400 font-semibold">🌀 夸克</span>
             </div>
 
-            <!-- 经典运营快捷功能磁贴 (更新/规划/礼包/七色尾巴/白皮书/图鉴) -->
+            <!-- 经典运营快捷功能磁贴 (更新/规划/礼包/极罕尾巴/白皮书/图鉴) -->
             <div class="grid grid-cols-2 gap-2 text-xs">
               <div
                 class="p-2.5 bg-blue-950/40 rounded-lg border border-cyan-500/30 hover:border-cyan-400 cursor-pointer transition-all flex items-center gap-2"
@@ -266,7 +266,7 @@
               >
                 <span class="text-base">🦊</span>
                 <div class="text-left">
-                  <div class="font-bold text-gray-200">七色尾巴</div>
+                  <div class="font-bold text-gray-200">极罕尾巴</div>
                   <div class="text-[10px] text-gray-500">神器兑换</div>
                 </div>
               </div>
@@ -478,7 +478,7 @@
           <div class="text-3xl mb-3">⚗️</div>
           <h4 class="text-base font-bold text-gray-100 mb-1">宏观经济与调合</h4>
           <p class="text-xs text-gray-400 leading-relaxed mb-3">
-            药剂师质变两两调合、隐士洞窟七色尾巴兑换、五阶城邦商业贸易网络。
+            药剂师质变两两调合、隐士洞窟极罕尾巴兑换、五阶城邦商业贸易网络。
           </p>
           <span class="text-xs text-cyan-400 font-medium">进入调合工坊 &rarr;</span>
         </n-card>
@@ -902,7 +902,7 @@
         <router-link to="/vble/docs">
           <n-button size="small" round secondary type="warning">
             <template #icon><span>📜</span></template>
-            二十七卷架构白皮书
+            {{ whitepapersList.length }} 卷架构白皮书
           </n-button>
         </router-link>
       </div>
@@ -1964,7 +1964,7 @@ const portal27VolumesList = [
   { vol: 'VOL.13', layer: 'L3', badge: '已实现合同', title: '英灵圣所：Cover 与圣光斩', contractSummary: '古王陵 B3F 英灵导师、Cover (掩护) 与圣光斩 (1.45x 圣属性物理) 传授契约', docPath: '/vble/docs/13_HERO_SANCTUARY', studioPath: '/vble/teachings', studioLabel: '名师传道工坊' },
   { vol: 'VOL.14', layer: 'L3', badge: '已实现合同', title: '密西迪亚高阶课程合同', contractSummary: '首批4门课程 (神圣/核爆/陨石/连续魔) SAVEPOINT 原子扣费与 player_magic 共享表', docPath: '/vble/docs/14_MYSIDIA_ACADEMY', studioPath: '/vble/teachings', studioLabel: '密西迪亚学府工坊' },
   { vol: 'VOL.15', layer: 'L3', badge: '已实现合同', title: '东洋忍者遁术秘传契约', contractSummary: 'v1 双持 4 短剑白名单 (2003/2004/2005/2053) 逐手结算与 5 门永久忍术传授', docPath: '/vble/docs/15_NINJA_TEACHING', studioPath: '/vble/teachings', studioLabel: '忍者双持工坊' },
-  { vol: 'VOL.16', layer: 'L3', badge: '已实现合同', title: '七色尾巴兑换与29传奇藏品', contractSummary: 'legendary_acquisition_progress v1 Schema、四石板 3/3/3/2=11 额度与7色尾巴兑换', docPath: '/vble/docs/16_TAIL_EXCHANGE', studioPath: '/vble/economy', studioLabel: '29传奇校验工坊' },
+  { vol: 'VOL.16', layer: 'L3', badge: '已实现合同', title: '极罕尾巴兑换与传奇藏品', contractSummary: 'legendary_acquisition_progress v1 Schema、四石板额度与极罕尾巴兑换', docPath: '/vble/docs/16_TAIL_EXCHANGE', studioPath: '/vble/economy', studioLabel: '29传奇校验工坊' },
   { vol: 'VOL.17', layer: 'L4', badge: 'B0001~B0650', title: '跨界首领生态与魔物大典', contractSummary: '14主题章 650 跨界魔物编号体系与跨卷映射总表', docPath: '/vble/docs/17_CROSS_WORLD_BOSSES', studioPath: '/vble/monsters', studioLabel: 'B0001-B0650总目' },
   { vol: 'VOL.18', layer: 'L4', badge: '复利削减契约', title: '多阶段首领与剧情削减技', contractSummary: 'BattleAttributeDrain 复利衰减 V_next=max(1,floor(V_cur*(1-r))) 与Lv.3破甲附加', docPath: '/vble/docs/18_MULTI_PHASE_BOSS_SKILLS', studioPath: '/vble/boss-tactics', studioLabel: '复利削减模拟器' },
   { vol: 'VOL.19', layer: 'L1', badge: '亡语殉爆公式', title: '冥界骨王与死神系列设计', contractSummary: '死神亡语殉爆 (0.40*HeroHP + 1.20*BossMATK)、护盾×0.6与和解/死战/封印三抉择', docPath: '/vble/docs/19_SKELETON_REAPER_MYTH', studioPath: '/vble/boss-tactics', studioLabel: '死神殉爆工坊' },
