@@ -15,7 +15,7 @@
             <span>🛸</span> 全地形神话载具、动力拓扑引擎与空天巡航工坊
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
-            从黄色平原走兽、黑陆行鸟林间破空，到跨海蒸汽机船、潜水艇深渊下潜，乃至突破世界卡门线飞向红月的月之巨鲸。收录全部 10 项载具全貌与实机航行推演工坊。
+            从黄色平原走兽、黑陆行鸟林间破空，到跨海蒸汽机船、潜水艇深渊下潜，乃至突破世界卡门线飞向红月的月之巨鲸。收录全部 {{ vehiclesList.length }} 项载具全貌与实机航行推演工坊。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
@@ -127,7 +127,7 @@
             </span>
           </div>
           <h2 class="text-base sm:text-lg font-extrabold text-white">
-            🧭 VOL.06 七大载具参数总表、9×7 地形停靠判定 (LandingCheck) 与乘降状态机验算工坊
+            🧭 VOL.06 {{ vol06VehicleSheet.length }} 项载具参数总表、9×7 地形停靠判定 (LandingCheck) 与乘降状态机验算工坊
           </h2>
         </div>
         <div class="flex flex-wrap gap-1.5">
@@ -137,7 +137,7 @@
             :class="vol06StudioTab === 'matrix' ? 'bg-amber-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
             @click="vol06StudioTab = 'matrix'"
           >
-            🗺️ 七大载具参数与 9×7 地形矩阵 (§5)
+            🗺️ {{ vol06VehicleSheet.length }} 项载具参数与 9×7 地形矩阵 (§5)
           </button>
           <button
             type="button"
