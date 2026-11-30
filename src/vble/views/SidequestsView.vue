@@ -96,7 +96,7 @@
       </div>
     </div>
 
-    <!-- VOL.07 §5-§7 十大史诗支线 (SQ-01~10)、可错过截止状态机与斗技场/赛鸟赔率契约工坊 (v2.2.367) -->
+    <!-- VOL.07 §5-§7 史诗支线 (SQ-01~10)、可错过截止状态机与斗技场/赛鸟赔率契约工坊 (v2.2.367) -->
     <div
       id="vol07-sidequest-contract-studio"
       class="rounded-2xl border border-amber-500/30 bg-gradient-to-br from-slate-950 via-amber-950/15 to-slate-900 p-4 sm:p-5 space-y-4"
@@ -112,7 +112,7 @@
             </span>
           </div>
           <h2 class="text-base sm:text-lg font-extrabold text-white">
-            🏇 VOL.07 十大史诗支线总表 (SQ-01~10)、斗技场下注置换表与陆行鸟赛跑赔率 (0.9 抽水) 验算工坊
+            🏇 VOL.07 {{ vol07QuestSheet.length }} 大史诗支线总表 (SQ-01~10)、斗技场下注置换表与陆行鸟赛跑赔率 (0.9 抽水) 验算工坊
           </h2>
         </div>
         <div class="flex flex-wrap gap-1.5">
@@ -139,7 +139,7 @@
       <div v-if="vol07StudioTab === 'quests'" class="space-y-4 text-xs">
         <div class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2 overflow-x-auto">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-bold text-amber-300 text-sm">📜 §5 十大史诗支线数据总表 (SQ-01 ~ SQ-10)</span>
+            <span class="font-bold text-amber-300 text-sm">📜 §5 {{ vol07QuestSheet.length }} 大史诗支线数据总表 (SQ-01 ~ SQ-10)</span>
             <div class="flex items-center gap-2">
               <span class="text-gray-400">测试主线章节进度 (验证 SQ-AC-02 第18章截止):</span>
               <span class="font-mono font-bold text-cyan-300">第 {{ simCurrentChapter }} 章</span>
@@ -3912,7 +3912,7 @@ const copyEpochQuestScript = () => {
   message?.success('已复制 Godot 4.6 LTS 支线任务源码到剪贴板！')
 }
 
-// VOL.07 §5-§7 十大史诗支线总表、斗技场置换与陆行鸟赛跑赔率契约工坊 (v2.2.367)
+// VOL.07 §5-§7 史诗支线总表、斗技场置换与陆行鸟赛跑赔率契约工坊 (v2.2.367)
 const scrollToVol07ContractStudio = () => {
   document.getElementById('vol07-sidequest-contract-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
