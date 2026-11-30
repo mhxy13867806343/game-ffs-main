@@ -1423,13 +1423,13 @@ const topologyResult = computed(() => {
   } else if (curCode === '05_EQUIPMENT_ECONOMY') {
     return {
       score: 98,
-      summary: '十二太古封印神兵与宏观商业物价指数完备',
+      summary: '太古封印神兵与宏观商业物价指数',
       gdscript: 'economy_system.gd',
-      bindingDesc: '金字塔封印神兵解禁额度、五大商业城邦物价供求曲线与极罕尾巴传承兑换双向绑定。',
+      bindingDesc: '金字塔封印神兵解禁额度、商业城邦物价供求曲线与极罕尾巴传承兑换双向绑定。',
       nodes: [
         { name: 'Vol.02 地下城密宝', type: '上游前置', icon: '🏰', role: '四大远古石板产出秘境', tagType: 'info' as const },
         { name: 'Vol.05 神兵与宏观经济', type: '当前核心', icon: '🗡️', role: '诸神黄昏、石中剑与正宗解封', tagType: 'success' as const },
-        { name: 'Vol.16 七色尾巴兑换', type: '衍生拓展', icon: '🦚', role: '隐士洞窟专属神器淬炼', tagType: 'warning' as const },
+        { name: 'Vol.16 尾巴兑换契约', type: '衍生拓展', icon: '🦚', role: '隐士洞窟专属神器淬炼', tagType: 'warning' as const },
         { name: 'economy_system.gd', type: '代码映射', icon: '📜', role: 'Godot 商店物价与金币守恒流', tagType: 'default' as const }
       ]
     }
