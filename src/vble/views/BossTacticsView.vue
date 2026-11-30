@@ -161,7 +161,7 @@
             </span>
           </div>
           <h2 class="text-base sm:text-lg font-extrabold text-white">
-            🛡️ VOL.03 全域 16 大首领数值总表、死神判官天平裁决 (`ΔHP/MP > 30%`) 与吉尔伽美什 6 战源氏偷盗矩阵
+            🛡️ VOL.03 全域 {{ bossList.length }} 大首领数值总表、死神判官天平裁决 (`ΔHP/MP > 30%`) 与吉尔伽美什 6 战源氏偷盗矩阵
           </h2>
         </div>
         <div class="flex flex-wrap gap-1.5">
@@ -171,7 +171,7 @@
             :class="vol03StudioTab === 'sheet' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
             @click="vol03StudioTab = 'sheet'"
           >
-            📋 全域 16 大首领参数总表 (§7)
+            📋 全域 {{ bossList.length }} 大首领参数总表 (§7)
           </button>
           <button
             type="button"
@@ -184,7 +184,7 @@
         </div>
       </div>
 
-      <!-- Tab 1: 全域 16 大首领数值总表 -->
+      <!-- Tab 1: 全域 bossList 首领数值总表 -->
       <div v-if="vol03StudioTab === 'sheet'" class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 overflow-x-auto text-xs">
         <table class="w-full text-left border-collapse text-[11px]">
           <thead>
