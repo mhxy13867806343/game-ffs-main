@@ -237,7 +237,7 @@
             </div>
             <n-slider v-model:value="shopSamplePrice" :min="15" :max="60000" :step="15" />
             <div class="text-[11px] text-gray-400">
-              • <strong>ECO-AC-02 禁售保护</strong>：关键道具、十二封印神兵 (2100..2110)、五大主角专属神兵 (2120..2124) 严禁出现在出售列表中；★4 以上稀有道具出售需二次弹窗确认。
+              • <strong>ECO-AC-02 禁售保护</strong>：关键道具、封印神兵 (2100..2110)、主角专属神兵 (2120..2124) 严禁出现在出售列表中；★4 以上稀有道具出售需二次弹窗确认。
             </div>
           </div>
         </div>
