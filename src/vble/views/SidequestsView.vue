@@ -856,29 +856,29 @@
       </div>
     </div>
 
-    <!-- 酒馆 S 级【死亡之眼】绝密悬赏令与十二前置契约工坊 (基于 tavern_bounty_s_save.gd) -->
+    <!-- 酒馆 S 级【死亡之眼】绝密悬赏令与前置契约工坊 (基于 tavern_bounty_s_save.gd) -->
     <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-rose-950/40 via-slate-900/90 to-purple-950/40 border border-rose-500/40 shadow-xl space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rose-800/40 pb-2.5">
         <div class="flex items-center gap-2">
           <span class="text-xl">👁️</span>
-          <h3 class="text-base sm:text-lg font-bold text-rose-300">酒馆 S 级【死亡之眼】绝密悬赏令与十二前置契约工坊 (Tavern S-Rank Bounty Studio)</h3>
+          <h3 class="text-base sm:text-lg font-bold text-rose-300">酒馆 S 级【死亡之眼】绝密悬赏令与前置契约工坊 (Tavern S-Rank Bounty Studio)</h3>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap">
           <n-tag type="error" size="small" round>S 级最高绝密</n-tag>
           <n-tag type="warning" size="small" round>通关星标守卫</n-tag>
-          <n-tag type="info" size="small" round>十二前置强约束</n-tag>
+          <n-tag type="info" size="small" round>{{ bountySPrereqTotal }} 前置强约束</n-tag>
         </div>
       </div>
 
       <p class="text-xs text-gray-300 leading-relaxed">
-        对齐 Godot 引擎 <code>tavern_bounty_s_save.gd</code> 最新实机规约：S 级绝密首领【死亡之眼】(Death Eye) 严格遵守十二项前置悬赏全达成契约 (D/C/B/A 四阶各 3 阶段)，本周目必须持有 <code>clear_star == true</code> 通关凭据，三项核心旗标严格遵循“接取 ➔ 讨伐 ➔ 交付”不可逆推进。
+        对齐 Godot 引擎 <code>tavern_bounty_s_save.gd</code> 最新实机规约：S 级绝密首领【死亡之眼】(Death Eye) 严格遵守 {{ bountySPrereqTotal }} 项前置悬赏全达成契约 (D/C/B/A 四阶各 3 阶段)，本周目必须持有 <code>clear_star == true</code> 通关凭据，三项核心旗标严格遵循“接取 ➔ 讨伐 ➔ 交付”不可逆推进。
       </p>
 
       <!-- 核心三大规约卡 -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
         <div class="p-3 bg-slate-900/80 rounded-xl border border-rose-800/30 space-y-1.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-rose-300">📜 十二前置全真契约 (PREREQUISITES)</span>
+            <span class="text-xs font-bold text-rose-300">📜 {{ bountySPrereqTotal }} 前置全真契约 (PREREQUISITES)</span>
             <n-tag size="tiny" type="error">DCBA 12 FLAGS</n-tag>
           </div>
           <ul class="text-[10px] text-gray-400 space-y-0.5 list-disc list-inside">
@@ -942,7 +942,7 @@
           </div>
 
           <div class="space-y-1">
-            <div class="text-[10px] text-gray-400 font-bold">十二前置达成控制:</div>
+            <div class="text-[10px] text-gray-400 font-bold">前置达成控制:</div>
             <div class="flex items-center gap-1.5">
               <n-button size="tiny" secondary type="success" @click="setAllPrerequisites(true)">
                 ✅ 一键全部达成
@@ -1227,12 +1227,12 @@
           </div>
         </div>
 
-        <!-- 栏 2: 远古金字塔十二圣兵封印解禁殿堂 (6 cols) -->
+        <!-- 栏 2: 远古金字塔圣兵封印解禁殿堂 (6 cols) -->
         <div class="lg:col-span-6 p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3.5 flex flex-col justify-between">
           <div class="space-y-3.5">
             <div class="flex items-center justify-between text-xs font-bold border-b border-slate-800 pb-2">
               <span class="text-amber-300 flex items-center gap-1.5">
-                <span>🗡️</span> 十二远古圣兵封印阵列 (12 Sealed Weapons)
+                <span>🗡️</span> 远古圣兵封印阵列 (Sealed Weapons)
               </span>
               <div class="flex items-center gap-1 font-mono text-xs">
                 <span class="text-gray-400">已解禁:</span>
@@ -1261,7 +1261,7 @@
               </div>
             </div>
 
-            <!-- 十二圣兵卡片列表 (紧凑 3 列) -->
+            <!-- 圣兵卡片列表 (紧凑 3 列) -->
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
               <div
                 v-for="weapon in legendaryWeapons"
@@ -2680,7 +2680,7 @@ const resetLegendaryStudio = () => {
   ]
 }
 
-// ================= 酒馆 S 级【死亡之眼】绝密悬赏令与十二前置契约工坊 (tavern_bounty_s_save.gd) =================
+// ================= 酒馆 S 级【死亡之眼】绝密悬赏令与前置契约工坊 (tavern_bounty_s_save.gd) =================
 const bountySHasClearStar = ref(true)
 const bountySClearCount = ref(1)
 
@@ -2699,16 +2699,18 @@ const bountySPrereqs = ref<Record<string, boolean>>({
   bounty_a_king_chimera_delivered: true
 })
 
+const bountySPrereqTotal = computed(() => Object.keys(bountySPrereqs.value).length)
+
 const completedPrereqCount = computed(() => {
   return Object.values(bountySPrereqs.value).filter(Boolean).length
 })
 
 const isAllPrereqMet = computed(() => {
-  return completedPrereqCount.value === 12
+  return completedPrereqCount.value === bountySPrereqTotal.value
 })
 
 const isBountySEligible = computed(() => {
-  // 必须满足: 通关星标 + clear_count >= 1 + 12项前置全部达成
+  // 必须满足: 通关星标 + clear_count >= 1 + 全部前置达成
   return bountySHasClearStar.value && bountySClearCount.value >= 1 && isAllPrereqMet.value
 })
 
@@ -2718,20 +2720,20 @@ const bountySDelivered = ref(false)
 
 const bountySLog = ref<string[]>([
   '系统就绪: tavern_bounty_s_save.gd 契约规则载入完成',
-  '契约守卫: 十二项DCBA前置严格链式依赖，未通关者酒馆暗格不予揭榜'
+  `契约守卫: ${Object.keys(bountySPrereqs.value).length}项DCBA前置严格链式依赖，未通关者酒馆暗格不予揭榜`
 ])
 
 const setAllPrerequisites = (val: boolean) => {
   for (const k of Object.keys(bountySPrereqs.value)) {
     bountySPrereqs.value[k] = val
   }
-  bountySLog.value.unshift(`🔧 操作: 十二前置旗标已全部设为 ${val ? 'true (达成)' : 'false (清空)'}。`)
+  bountySLog.value.unshift(`🔧 操作: 前置旗标已全部设为 ${val ? 'true (达成)' : 'false (清空)'}。`)
   if (bountySLog.value.length > 6) bountySLog.value.pop()
 }
 
 const acceptBountyS = () => {
   if (!isBountySEligible.value) {
-    bountySLog.value.unshift('❌ 揭榜失败：缺少通关星标凭证或十二项前置悬赏尚未全数结清！')
+    bountySLog.value.unshift(`❌ 揭榜失败：缺少通关星标凭证或 ${bountySPrereqTotal.value} 项前置悬赏尚未全数结清！`)
     if (bountySLog.value.length > 6) bountySLog.value.pop()
     return
   }
@@ -2771,7 +2773,7 @@ const resetBountySStudio = () => {
   bountySDelivered.value = false
   bountySLog.value = [
     '重置完成: S级悬赏演练台回到初始状态',
-    '默认状态: 拥有通关星标，十二前置已达成，等待玩家揭榜'
+    '默认状态: 拥有通关星标，前置已达成，等待玩家揭榜'
   ]
 }
 
