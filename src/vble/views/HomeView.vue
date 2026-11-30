@@ -225,7 +225,7 @@
               <span class="text-purple-400 font-semibold">🌀 夸克</span>
             </div>
 
-            <!-- 经典运营快捷功能磁贴 (更新/规划/礼包/七色尾巴/白皮书/图鉴) -->
+            <!-- 经典运营快捷功能磁贴 (更新/规划/礼包/极罕尾巴/白皮书/图鉴) -->
             <div class="grid grid-cols-2 gap-2 text-xs">
               <div
                 class="p-2.5 bg-blue-950/40 rounded-lg border border-cyan-500/30 hover:border-cyan-400 cursor-pointer transition-all flex items-center gap-2"
@@ -266,7 +266,7 @@
               >
                 <span class="text-base">🦊</span>
                 <div class="text-left">
-                  <div class="font-bold text-gray-200">七色尾巴</div>
+                  <div class="font-bold text-gray-200">极罕尾巴</div>
                   <div class="text-[10px] text-gray-500">神器兑换</div>
                 </div>
               </div>
@@ -478,7 +478,7 @@
           <div class="text-3xl mb-3">⚗️</div>
           <h4 class="text-base font-bold text-gray-100 mb-1">宏观经济与调合</h4>
           <p class="text-xs text-gray-400 leading-relaxed mb-3">
-            药剂师质变两两调合、隐士洞窟七色尾巴兑换、五阶城邦商业贸易网络。
+            药剂师质变两两调合、隐士洞窟极罕尾巴兑换、五阶城邦商业贸易网络。
           </p>
           <span class="text-xs text-cyan-400 font-medium">进入调合工坊 &rarr;</span>
         </n-card>
@@ -902,7 +902,7 @@
         <router-link to="/vble/docs">
           <n-button size="small" round secondary type="warning">
             <template #icon><span>📜</span></template>
-            二十七卷架构白皮书
+            {{ whitepapersList.length }} 卷架构白皮书
           </n-button>
         </router-link>
       </div>
@@ -1220,6 +1220,12 @@ import {
 import SocialShareBar from '@/components/SocialShareBar.vue'
 import { DOWNLOAD_CHANNELS } from '../config/downloadConfig'
 import { jobsList } from '../config/jobsConfig'
+import { bossTacticsList } from '../config/bossTactics'
+import { mainStoryBeatsList } from '../config/mainStoryBeatsConfig'
+import { teachingsList } from '../config/teachingsConfig'
+import { WORLD_SCENES } from '../config/scenesConfig'
+import { dungeonProgression } from '../config/dungeonProgression'
+import { whitepapersList } from '../config/docsConfig'
 import { GAME_DATABASE } from '../data/gameDatabase'
 
 import { useMessage } from 'naive-ui'
@@ -1227,6 +1233,11 @@ const message = useMessage()
 const router = useRouter()
 const mapArchiveCount = (GAME_DATABASE.maps || []).length
 const summonArchiveCount = (GAME_DATABASE.summons || []).length
+const characterArchiveCount = (GAME_DATABASE.characters || []).length
+const monsterArchiveCount = (GAME_DATABASE.monsters || []).length
+const vehicleArchiveCount = (GAME_DATABASE.vehicles || []).length
+const blueMagicArchiveCount = teachingsList.filter((x) => x.category === 'bluemagic').length
+const chapterArchiveCount = (GAME_DATABASE.chapters || []).length
 
 
 const newsTabs = [
@@ -1284,26 +1295,26 @@ const galleryPreviews = [
 ]
 
 const allSubsystems = [
-  { title: '二十七卷白皮书', icon: '📜', path: '/vble/docs', tag: 'Vol.01~27', desc: '核心规范文库与拓扑' },
-  { title: '全地形载具矩阵', icon: '🛸', path: '/vble/vehicles', tag: '10 Vehicles', desc: '海陆空潜巡航模拟器' },
-  { title: '十二召唤兽契约', icon: '🐉', path: '/vble/summons', tag: '12 Summons', desc: '合体极意与真实伤害' },
-  { title: '世界首领机制', icon: '⚔️', path: '/vble/boss-tactics', tag: '14 Bosses', desc: '神龙海啸与斩铁试炼' },
+  { title: '架构白皮书', icon: '📜', path: '/vble/docs', tag: `${whitepapersList.length} Vols`, desc: '核心规范文库与拓扑' },
+  { title: '全地形载具矩阵', icon: '🛸', path: '/vble/vehicles', tag: `${vehicleArchiveCount} Vehicles`, desc: '海陆空潜巡航模拟器' },
+  { title: '召唤兽契约', icon: '🐉', path: '/vble/summons', tag: `${summonArchiveCount} Summons`, desc: '合体极意与真实伤害' },
+  { title: '世界首领机制', icon: '⚔️', path: '/vble/boss-tactics', tag: `${bossTacticsList.length} Bosses`, desc: '神龙海啸与斩铁试炼' },
   { title: '虚空引力场推演', icon: '🌌', path: '/vble/celestial', tag: '9 Planets', desc: '太阳系行星引力场' },
-  { title: '宏观经济与调合', icon: '⚗️', path: '/vble/economy', tag: 'Mix Lab', desc: '药剂质变与七色尾巴' },
+  { title: '宏观经济与调合', icon: '⚗️', path: '/vble/economy', tag: 'Mix Lab', desc: '药剂质变与尾巴兑换' },
   { title: '着色粒子画廊', icon: '🖼️', path: '/vble/gallery', tag: 'VFX Shader', desc: '着色器调参与显存预估' },
-  { title: '英雄成长六维', icon: '👥', path: '/vble/characters', tag: '8 Heroes', desc: '光暗主角1~99级曲线' },
+  { title: '英雄成长六维', icon: '👥', path: '/vble/characters', tag: `${characterArchiveCount} Heroes`, desc: '光暗主角1~99级曲线' },
   { title: '全域倒排索引', icon: '🔍', path: '/vble/search', tag: 'Omni Search', desc: '跨系统模糊关联图谱' },
   { title: '纪元规划', icon: '🚀', path: '/vble/roadmap', tag: 'Roadmap', desc: '算力排期推演沙盘' },
-  { title: '史诗编年因果', icon: '📖', path: '/vble/story', tag: '30 Chapters', desc: '光暗双线44节拍雷达' },
-  { title: '秘传与青魔法', icon: '✨', path: '/vble/teachings', tag: 'Blue Magic', desc: '12青魔受击拟态捕获' },
+  { title: '史诗编年因果', icon: '📖', path: '/vble/story', tag: `${chapterArchiveCount} Chapters`, desc: `光暗双线${mainStoryBeatsList.length}节拍雷达` },
+  { title: '秘传与青魔法', icon: '✨', path: '/vble/teachings', tag: 'Blue Magic', desc: `${blueMagicArchiveCount}青魔受击拟态捕获` },
   { title: 'GM 属性修改器', icon: '🛠️', path: '/vble/modifier', tag: '1~255 Lv', desc: '内存补丁与金手指' },
-  { title: '神兵与二刀流', icon: '🗡️', path: '/vble/equipment', tag: 'Ragnarok', desc: '双持8连击乱打工坊' },
+  { title: '神兵与二刀流', icon: '🗡️', path: '/vble/equipment', tag: 'Ragnarok', desc: '双持连击乱打工坊' },
   { title: '配装模拟工坊', icon: '🛡️', path: '/vble/armory', tag: 'Armory', desc: '全职业装备战力沙盘' },
-  { title: '底层系统总览', icon: '⚙️', path: '/vble/systems', tag: 'Architecture', desc: '单机架构十维总纲' },
-  { title: '97处风土大典', icon: '🗺️', path: '/vble/scenes', tag: '97 Scenes', desc: '北境拓扑与商铺生态' },
-  { title: '18大深渊地宫', icon: '🏰', path: '/vble/dungeons', tag: '18 Dungeons', desc: '隐藏密室与机关推演' },
-  { title: '147种魔物图鉴', icon: '👾', path: '/vble/monsters', tag: '147 Monsters', desc: '属性弱点与掉落物' },
-  { title: '28大职业矩阵', icon: '⚔️', path: '/vble/jobs', tag: '28 Jobs', desc: '双轨进阶与极意被动' }
+  { title: '底层系统总览', icon: '⚙️', path: '/vble/systems', tag: 'Architecture', desc: '单机架构总纲' },
+  { title: '风土大典', icon: '🗺️', path: '/vble/scenes', tag: `${WORLD_SCENES.length} Scenes`, desc: '北境拓扑与商铺生态' },
+  { title: '深渊地宫', icon: '🏰', path: '/vble/dungeons', tag: `${dungeonProgression.length} Nodes`, desc: '隐藏密室与机关推演' },
+  { title: '魔物图鉴', icon: '👾', path: '/vble/monsters', tag: `${monsterArchiveCount} Monsters`, desc: '属性弱点与掉落物' },
+  { title: '职业矩阵', icon: '⚔️', path: '/vble/jobs', tag: `${jobsList.length} Jobs`, desc: '双轨进阶与极意被动' }
 ]
 
 // ==========================================
@@ -1938,7 +1949,7 @@ const portalDagLayers = [
 const selectedPortalDagLayer = ref('ALL')
 
 const portal27VolumesList = [
-  { vol: 'VOL.01', layer: 'L1', badge: '44节拍真源', title: '世界圣经与叙事世界观', contractSummary: '序章+12章共44节拍追踪矩阵、Safe Landing 平原回弹与 WLD-AC-01~05', docPath: '/vble/docs/01_WORLD_BIBLE', studioPath: '/vble/story', studioLabel: '编年史44节拍工坊' },
+  { vol: 'VOL.01', layer: 'L1', badge: '节拍真源', title: '世界圣经与叙事世界观', contractSummary: '主线节拍追踪矩阵、Safe Landing 平原回弹与 WLD-AC-01~05', docPath: '/vble/docs/01_WORLD_BIBLE', studioPath: '/vble/story', studioLabel: '编年史节拍工坊' },
   { vol: 'VOL.02', layer: 'L2', badge: 'DNG-AC-01~06', title: '迷宫拓扑与特殊地宫状态机', contractSummary: 'Karnak 600s逃脱、Fork Tower双塔隔离、沉没塔420s氧气、大海沟熔岩与冥界魂火', docPath: '/vble/docs/02_DUNGEON_TOPOLOGY', studioPath: '/vble/dungeons', studioLabel: '地宫状态机工坊' },
   { vol: 'VOL.03', layer: 'L4', badge: '16首领总表', title: '首领攻坚全书与反击熔断', contractSummary: 'T1~T4 16首领参数、死神判官天平断头台、3层反击熔断与吉尔伽美什6战源氏偷盗', docPath: '/vble/docs/03_BOSS_TACTICS', studioPath: '/vble/boss-tactics', studioLabel: '16首领攻坚工坊' },
   { vol: 'VOL.04', layer: 'L3', badge: '21职业对齐', title: '职业体系与水晶解锁批次', contractSummary: '1+6+5+4+4+1=21职水晶批次、Lv.8=400 AP、继承池max()与转职HP等比换算', docPath: '/vble/docs/04_JOB_SYSTEM', studioPath: '/vble/jobs', studioLabel: '水晶职业契约工坊' },
@@ -1953,7 +1964,7 @@ const portal27VolumesList = [
   { vol: 'VOL.13', layer: 'L3', badge: '已实现合同', title: '英灵圣所：Cover 与圣光斩', contractSummary: '古王陵 B3F 英灵导师、Cover (掩护) 与圣光斩 (1.45x 圣属性物理) 传授契约', docPath: '/vble/docs/13_HERO_SANCTUARY', studioPath: '/vble/teachings', studioLabel: '名师传道工坊' },
   { vol: 'VOL.14', layer: 'L3', badge: '已实现合同', title: '密西迪亚高阶课程合同', contractSummary: '首批4门课程 (神圣/核爆/陨石/连续魔) SAVEPOINT 原子扣费与 player_magic 共享表', docPath: '/vble/docs/14_MYSIDIA_ACADEMY', studioPath: '/vble/teachings', studioLabel: '密西迪亚学府工坊' },
   { vol: 'VOL.15', layer: 'L3', badge: '已实现合同', title: '东洋忍者遁术秘传契约', contractSummary: 'v1 双持 4 短剑白名单 (2003/2004/2005/2053) 逐手结算与 5 门永久忍术传授', docPath: '/vble/docs/15_NINJA_TEACHING', studioPath: '/vble/teachings', studioLabel: '忍者双持工坊' },
-  { vol: 'VOL.16', layer: 'L3', badge: '已实现合同', title: '七色尾巴兑换与29传奇藏品', contractSummary: 'legendary_acquisition_progress v1 Schema、四石板 3/3/3/2=11 额度与7色尾巴兑换', docPath: '/vble/docs/16_TAIL_EXCHANGE', studioPath: '/vble/economy', studioLabel: '29传奇校验工坊' },
+  { vol: 'VOL.16', layer: 'L3', badge: '已实现合同', title: '极罕尾巴兑换与传奇藏品', contractSummary: 'legendary_acquisition_progress v1 Schema、四石板额度与极罕尾巴兑换', docPath: '/vble/docs/16_TAIL_EXCHANGE', studioPath: '/vble/economy', studioLabel: '29传奇校验工坊' },
   { vol: 'VOL.17', layer: 'L4', badge: 'B0001~B0650', title: '跨界首领生态与魔物大典', contractSummary: '14主题章 650 跨界魔物编号体系与跨卷映射总表', docPath: '/vble/docs/17_CROSS_WORLD_BOSSES', studioPath: '/vble/monsters', studioLabel: 'B0001-B0650总目' },
   { vol: 'VOL.18', layer: 'L4', badge: '复利削减契约', title: '多阶段首领与剧情削减技', contractSummary: 'BattleAttributeDrain 复利衰减 V_next=max(1,floor(V_cur*(1-r))) 与Lv.3破甲附加', docPath: '/vble/docs/18_MULTI_PHASE_BOSS_SKILLS', studioPath: '/vble/boss-tactics', studioLabel: '复利削减模拟器' },
   { vol: 'VOL.19', layer: 'L1', badge: '亡语殉爆公式', title: '冥界骨王与死神系列设计', contractSummary: '死神亡语殉爆 (0.40*HeroHP + 1.20*BossMATK)、护盾×0.6与和解/死战/封印三抉择', docPath: '/vble/docs/19_SKELETON_REAPER_MYTH', studioPath: '/vble/boss-tactics', studioLabel: '死神殉爆工坊' },
@@ -1961,7 +1972,7 @@ const portal27VolumesList = [
   { vol: 'VOL.21', layer: 'L2', badge: '15场景矩阵', title: '王城建筑群、圣墓与天空之城', contractSummary: '天空之城 15 场景交付矩阵 (sky_city_port ~ zenith_throne) 与 30 城镇招牌台账', docPath: '/vble/docs/21_SKY_CITY_TOWNS', studioPath: '/vble/scenes', studioLabel: '天空之城15景工坊' },
   { vol: 'VOL.22', layer: 'L2', badge: 'AMZ-01~10', title: '亚马逊雨林原始生态与巨兽', contractSummary: '10大雨林生物参数、电影误区辟谣 (AMZ-AC-01) 与库鲁皮拉 Eco_Damage 戒律状态机', docPath: '/vble/docs/22_AMAZON_ECOLOGY', studioPath: '/vble/monsters', studioLabel: '亚马逊生态工坊' },
   { vol: 'VOL.23', layer: 'L2', badge: 'RMR-T01~T09', title: '陨星之礁探索区域首版方案', contractSummary: '(2428,320) 航海船靠岸登礁/南侧返海还原船态与 RMR-T01~T09 验收测试集', docPath: '/vble/docs/23_RUIN_METEOR_REEF', studioPath: '/vble/dungeons', studioLabel: '陨星之礁登礁工坊' },
-  { vol: 'VOL.24', layer: 'L0', badge: '切图7步状态机', title: '全域场景生成与无缝流转', contractSummary: 'Ch.01~30 ↔ 44节拍映射桥、PALETTE_CRYSTAL/EMPIRE 色盘与 Ch.23 开放8人编成', docPath: '/vble/docs/24_SCENE_GENERATION', studioPath: '/vble/story', studioLabel: '场景流转色盘工坊' },
+  { vol: 'VOL.24', layer: 'L0', badge: '切图7步状态机', title: '全域场景生成与无缝流转', contractSummary: '章节 ↔ 节拍映射桥、PALETTE_CRYSTAL/EMPIRE 色盘与 Ch.23 开放8人编成', docPath: '/vble/docs/24_SCENE_GENERATION', studioPath: '/vble/story', studioLabel: '场景流转色盘工坊' },
   { vol: 'VOL.25', layer: 'L0', badge: '五层依赖DAG', title: '游戏设计总纲与三大支柱', contractSummary: '27卷主目录矩阵、L0→L4五层依赖DAG、三级优先级裁决铁律与跨卷一致性总账', docPath: '/vble/docs/25_MASTER_GAME_DESIGN_DOCUMENT', studioPath: '/vble/systems', studioLabel: '五层DAG裁决工坊' },
   { vol: 'VOL.26', layer: 'L0', badge: '15线程提交审计', title: '全域研发总规程与分工矩阵', contractSummary: 'D01~D13 / T01~T02 15线程提交台账与 north_cave vs wind_altar_in 空间契约对比', docPath: '/vble/docs/26_LATEST_DEV_SPEC', studioPath: '/vble/roadmap', studioLabel: '15线程研发工坊' },
   { vol: 'VOL.27', layer: 'L4', badge: '130KB全景大典', title: '跨界首领与全域魔物全景大典', contractSummary: '14章 B0001~B0650 全量主索引、跨界九大首领反击轴与极罕掉落矩阵', docPath: '/vble/docs/27_CROSS_WORLD_BOSSES_AND_MONSTERS_SPEC', studioPath: '/vble/monsters', studioLabel: '跨界大典工坊' }
