@@ -211,7 +211,7 @@
       </div>
     </div>
 
-    <!-- 核心推演工坊：十二柱神明契约实机沙盘 -->
+    <!-- 核心推演工坊：已收录神明契约实机沙盘 -->
     <div id="summon-studio" class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#0c101d] via-[#101626] to-[#0a0e1a] border border-cyan-500/40 shadow-[0_0_30px_rgba(6,182,212,0.15)] space-y-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
         <div>
@@ -420,7 +420,7 @@
       </div>
     </div>
 
-    <!-- 专区 4: 十二柱神印契约觉醒与共鸣工坊 (Covenant Resonance & Awakening Studio) -->
+    <!-- 专区 4: 神印契约觉醒与共鸣工坊 (Covenant Resonance & Awakening Studio) -->
     <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#12162a] via-[#101426] to-[#0c1020] border border-purple-500/40 shadow-2xl space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
         <div>
@@ -687,7 +687,7 @@
       </div>
     </div>
 
-    <!-- 专区 6: 太古十二柱神明契约共鸣与全息幻兽降临推演工坊 (v2.2.258) -->
+    <!-- 专区 6: 太古神明契约共鸣与全息幻兽降临推演工坊 (v2.2.258) -->
     <div id="celestial-descent-studio" class="p-6 rounded-2xl bg-gradient-to-br from-indigo-950/70 via-slate-900/90 to-purple-950/70 border border-purple-500/30 shadow-[0_0_35px_rgba(168,85,247,0.15)] space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-purple-500/20 pb-4">
         <div>
@@ -706,7 +706,7 @@
         </div>
       </div>
 
-      <!-- 十二柱远古神明契约选择矩阵 -->
+      <!-- 远古神明契约选择矩阵 -->
       <div class="space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-purple-300 flex items-center gap-1.5">
@@ -2162,7 +2162,7 @@ const fusionArtes = [
 
 // Godot 代码
 const godotCodeText = `## summon_system.gd
-## 《光之战士：时空裂隙》十二柱神明契约实机战斗结算引擎
+## 《光之战士：时空裂隙》已收录 ${summonsList.value.length} 柱神明契约实机战斗结算引擎
 extends Node
 class_name SummonSystem
 
@@ -2324,7 +2324,7 @@ const exportSummonCert = () => {
 
   try {
     navigator.clipboard.writeText(report)
-    message.success('已复制《十二神兽全契约认证与奥丁斩铁试炼通关凭证》至剪贴板！')
+    message.success(`已复制《已收录 ${summonsList.value.length} 神兽全契约认证与奥丁斩铁试炼通关凭证》至剪贴板！`)
   } catch {
     // ignore
   }
@@ -2338,7 +2338,7 @@ const exportSummonCert = () => {
   URL.revokeObjectURL(url)
 }
 
-// ================= 专区 4: 十二柱神印契约觉醒与共鸣系统 =================
+// ================= 专区 4: 神印契约觉醒与共鸣系统 =================
 interface SignetItem {
   id: string
   name: string
@@ -2577,7 +2577,7 @@ const scrollToTranscendenceStudio = () => {
   }
 }
 
-// ================= 专区 6: 太古十二柱神明契约共鸣与全息幻兽降临推演工坊 =================
+// ================= 专区 6: 太古神明契约共鸣与全息幻兽降临推演工坊 =================
 interface CelestialEntity {
   id: string
   name: string
@@ -2836,10 +2836,10 @@ const exportAstralDescentCert = () => {
 }
 
 const gdCelestialDescentCode = `# ==============================================================================
-# CelestialDescentEngine - 太古十二柱神明契约共鸣与全息降临解算引擎
+# CelestialDescentEngine - 太古已收录神明契约共鸣与全息降临解算引擎
 # 文件路径: res://scripts/summons/celestial_descent_engine.gd
 # 架构规范: Godot 4.6 LTS / VBLE Celestial Summons Matrix v2.2.258
-# 核心职责: 管理十二柱太古神明共鸣、双连续魔仪式状态机、以太纯度增幅与团队神力结界
+# 核心职责: 管理已收录太古神明共鸣、双连续魔仪式状态机、以太纯度增幅与团队神力结界
 # ==============================================================================
 class_name CelestialDescentEngine
 extends Node
@@ -3356,7 +3356,7 @@ const exportHighDimensionalCertificate = () => {
 const activeHighDimCodeTab = ref<'contract' | 'prayer' | 'synergy'>('contract')
 
 const gdHighDimContractCode = `## high_dimensional_summon_contract.gd
-## Godot 4.6 LTS - 太古十二柱高维幻兽降临与伤害解算器
+## Godot 4.6 LTS - 太古已收录高维幻兽降临与伤害解算器
 extends RefCounted
 class_name HighDimensionalSummonContract
 
