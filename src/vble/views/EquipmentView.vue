@@ -41,8 +41,16 @@
             <div class="font-bold text-amber-300 mb-1.5 flex items-center gap-1.5">
               <span>⌨️</span> Godot功能更新（据开发通知）
             </div>
-            <div class="leading-relaxed">
-              空装备方案Tab跳过禁用操作，回已保存方案恢复编辑入口；开发通知报告焦点守卫与方案切换通过
+            <div class="space-y-1.5 leading-relaxed">
+              <router-link
+                v-for="notice in equipmentGodotNotices"
+                :key="notice.id"
+                :to="'/vble/godot-notices/' + notice.id"
+                class="godot-notice-link block rounded-md px-1 py-0.5 -mx-1 transition-colors hover:bg-slate-800/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/80"
+              >
+                • <strong :class="notice.titleClass">{{ notice.title }}</strong>：{{ notice.summary }}
+                <span class="text-amber-400/80 text-[10px] ml-1">详情 →</span>
+              </router-link>
             </div>
           </div>
         </div>
@@ -1784,6 +1792,9 @@
 import { ref, computed, reactive } from 'vue'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
+import { getGodotNoticesByListPath } from '../config/godotNoticesConfig'
+
+const equipmentGodotNotices = getGodotNoticesByListPath('/vble/equipment')
 
 const message = useMessage()
 const gameStore = useGameStore()

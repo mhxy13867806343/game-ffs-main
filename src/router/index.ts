@@ -111,6 +111,12 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '场景档案 - 最终幻想：时空之轮' }
       },
       {
+        path: 'godot-notices/:id',
+        name: 'VbleGodotNoticeDetail',
+        component: () => import('@/vble/views/GodotNoticeDetailView.vue'),
+        meta: { title: 'Godot开发通知详单 - 最终幻想：时空之轮' }
+      },
+      {
         path: 'vehicles',
         name: 'VbleVehicles',
         component: () => import('@/vble/views/VehiclesView.vue'),

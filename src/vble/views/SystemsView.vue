@@ -44,11 +44,15 @@
         <span>⌨️</span> Godot功能更新（据开发通知）
       </div>
       <div class="space-y-1.5 leading-relaxed">
-        <div>• <strong class="text-amber-300">存档重命名</strong>：开发通知报告保留改绑为取消的可打印字符</div>
-        <div>• <strong class="text-blue-300">标题读档导出邮箱框</strong>：开发通知报告保留可打印的取消改绑键</div>
-        <div>• <strong class="text-purple-300">标题读档和大陆保存搜索框</strong>：开发通知报告保留可打印取消改绑键</div>
-        <div>• <strong class="text-emerald-300">机关记录和练习选择器搜索</strong>：开发通知报告保留可打印取消改绑键</div>
-        <div>• <strong class="text-pink-300">标题中断存档确认窗</strong>：开发通知报告将焦点留在当前两个按钮</div>
+        <router-link
+          v-for="notice in systemsGodotNotices"
+          :key="notice.id"
+          :to="'/vble/godot-notices/' + notice.id"
+          class="godot-notice-link block rounded-md px-1 py-0.5 -mx-1 transition-colors hover:bg-slate-800/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80"
+        >
+          • <strong :class="notice.titleClass">{{ notice.title }}</strong>：{{ notice.summary }}
+          <span class="text-cyan-400/80 text-[10px] ml-1">详情 →</span>
+        </router-link>
       </div>
     </div>
 
@@ -2714,6 +2718,9 @@
 
 <script setup lang="ts">
 import { useMessage } from 'naive-ui'
+import { getGodotNoticesByListPath } from '../config/godotNoticesConfig'
+
+const systemsGodotNotices = getGodotNoticesByListPath('/vble/systems')
 
 const message = useMessage()
 // ================= 冒险情报手册会话模拟器 (Adventure Intel Session & Reading Model) =================
