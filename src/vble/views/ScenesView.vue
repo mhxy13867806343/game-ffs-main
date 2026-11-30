@@ -35,7 +35,7 @@
       </div>
       <h1 class="text-2xl sm:text-3xl font-extrabold text-glow-cyan mb-2">🗺️ 全域世界场景、城镇与商铺生态名录</h1>
       <p class="text-gray-400 max-w-3xl mx-auto text-xs sm:text-sm">
-        深度展示各大王国都城、避风海港、机械工坊与隐世黑市；集成四大多元位面拓扑、生态雷达变异抑制与两界商贸平抑工坊
+        深度展示各大王国都城、避风海港、机械工坊与隐世黑市；集成多元位面拓扑、生态雷达变异抑制与两界商贸平抑工坊
       </p>
       <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
         <span class="text-xs text-teal-300/80 font-medium">相关权威白皮书：</span>
@@ -341,7 +341,7 @@
                 <n-tag size="tiny" type="info" round strong>v2.2.296 官方实机矩阵</n-tag>
               </div>
               <p class="text-xs text-gray-400 mt-1">
-                对齐 Godot 4.6 LTS 大地图与场景拓扑规范：深度整合四大世界位面、四维连续参数、三大时空护盾、五阶段穿梭推演与防伪证书导出
+                对齐 Godot 4.6 LTS 大地图与场景拓扑规范：深度整合 {{ planarArchetypes.length }} 大世界位面、四维连续参数、三大时空护盾、五阶段穿梭推演与防伪证书导出
               </p>
             </div>
           </div>
@@ -356,7 +356,7 @@
         </div>
       </div>
 
-      <!-- 四大世界位面选择卡 -->
+      <!-- 世界位面选择卡 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div
           v-for="plane in planarArchetypes"
@@ -1496,7 +1496,7 @@
             <span>🌤️</span> 九十七张全域场景生态、光影天气系统与世界漫游工坊
           </h2>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl">
-            覆盖雷暴极光、荒漠沙暴、霜冻暴雪与幽冥以太雨四大气候，支持 24 小时昼夜光影烘焙、气候属性动态共振与 Godot 4.6 LTS 底层漫游摄像机。
+            覆盖雷暴极光、荒漠沙暴、霜冻暴雪与幽冥以太雨等 {{ weatherArchetypes.length }} 种气候，支持 24 小时昼夜光影烘焙、气候属性动态共振与 Godot 4.6 LTS 底层漫游摄像机。
           </p>
         </div>
         <div class="flex items-center gap-2">
@@ -1515,7 +1515,7 @@
         </div>
       </div>
 
-      <!-- 四大场景生态气候原型 -->
+      <!-- 场景生态气候原型 ({{ weatherArchetypes.length }}) -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div
           v-for="archetype in weatherArchetypes"
@@ -1751,7 +1751,7 @@
             <span>🌌</span> 全域大地图世界拓扑流、场景碰撞体积热重载与时空传送航标工坊
           </h2>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl leading-relaxed">
-            打通大陆原野、深渊地宫、深海以太与终焉裂隙四大拓扑场景。支持场景分块无缝流式双缓冲加载、BVH 层次包围盒碰撞实时重构、视锥体遮挡剔除与航标有向图防死锁折跃。
+            打通大陆原野、深渊地宫、深海以太与终焉裂隙等 {{ topologyArchetypes.length }} 大拓扑场景。支持场景分块无缝流式双缓冲加载、BVH 层次包围盒碰撞实时重构、视锥体遮挡剔除与航标有向图防死锁折跃。
           </p>
         </div>
         <div class="flex items-center gap-2">
@@ -2354,7 +2354,7 @@ const townNpcPool: TownNpcRecord[] = [
     avatar: '🧙‍♂️',
     dialogue: '光之战士，风之水晶的以太波长在最近几日发生了剧烈逆转，世界各大活火山与洋流都在躁动不安。',
     choices: [
-      { text: '详细请教以太逆转的源头与古代文献记载', rewardHint: '+30 声望 / 古代石板线索', reply: '很好！这卷古羊皮纸记录着四大封印结界与时空裂隙的对应相位，请妥善保存！', repGain: 30 },
+      { text: '详细请教以太逆转的源头与古代文献记载', rewardHint: '+30 声望 / 古代石板线索', reply: '很好！这卷古羊皮纸记录着封印结界与时空裂隙的对应相位，请妥善保存！', repGain: 30 },
       { text: '询问能否提供强化防具的魔导附魔配方', rewardHint: '+15 声望 / 附魔指引', reply: '只要将以太精粹注入大马士革钢，便能锻造出抵御地狱黑炎的魔导盾！', repGain: 15 },
       { text: '提醒学者注意王城内潜伏的帝国谍影', rewardHint: '+20 声望 / 结成同盟', reply: '多亏你的警示！我立刻让城防禁卫军暗中排查地下排污渠！', repGain: 20 }
     ]
