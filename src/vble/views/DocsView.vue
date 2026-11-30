@@ -1249,7 +1249,7 @@ const architectureLayers = computed(() => [
     title: '叙事与编年层',
     icon: '📖',
     tagType: 'info' as const,
-    desc: '三大世界宇宙观、水晶演进、NPC交互网与光暗三十章节流程总谱',
+    desc: '三大世界宇宙观、水晶演进、NPC交互网与光暗主线章节流程总谱',
     docs: whitepapersList.filter(d => ['01_WORLD_BIBLE', '10_CRYSTALS_ELEMENTS', '20_NPC_INTERACTIONS'].includes(d.code))
   },
   {
@@ -1402,7 +1402,7 @@ const topologyResult = computed(() => {
       bindingDesc: '泰空、巴尔与第三融合世界宇宙观，艾克斯德斯千年起源与虚空裂隙坍缩主线对齐。',
       nodes: [
         { name: 'Vol.01 世界圣经 (水晶法则)', type: '当前核心', icon: '💎', role: '四水晶始源与时空演进全景母典', tagType: 'success' as const },
-        { name: 'Vol.10 三十章编年史', type: '下游依赖', icon: '📖', role: '逐章推进主线光暗交汇节拍', tagType: 'info' as const },
+        { name: 'Vol.10 编年史', type: '下游依赖', icon: '📖', role: '逐章推进主线光暗交汇节拍', tagType: 'info' as const },
         { name: 'Vol.09 虚空天体终焉空间', type: '因果终局', icon: '🌌', role: '次元之隙虚无引力坍缩终局', tagType: 'warning' as const },
         { name: 'world_manager.gd', type: '代码映射', icon: '📜', role: 'Godot 世界状态与纪元切换引擎', tagType: 'default' as const }
       ]
@@ -1564,13 +1564,13 @@ const codexDomains: CodexDomain[] = [
     tag: '宏观宇宙观',
     volumeBadge: 'Vol.01, Vol.09, Vol.10',
     description: '涵盖第一始源泰空世界、第二分裂重构世界与第三次元狭缝融合，规制水晶四属性与艾克斯德斯千年起源。',
-    coreModules: '四大水晶碎片始源 · 光暗三十章节流程总谱 · 虚空奇点坍缩模型',
+    coreModules: '四大水晶碎片始源 · 光暗主线章节流程总谱 · 虚空奇点坍缩模型',
     gdscript: 'world_manager.gd & celestial_gravity.gd',
     upstream: '始源水晶四象法则',
     downstream: '大地图三十章主线与时空事件流',
     pipelineNodes: [
       { name: '太古始源水晶碎片 (Vol.01)', role: '世界演化元法则', type: '元前置', tagType: 'info' },
-      { name: '光暗三十章节编年史 (Vol.10)', role: '主线推进节拍器', type: '核心主干', tagType: 'success' },
+      { name: '光暗主线章节编年史 (Vol.10)', role: '主线推进节拍器', type: '核心主干', tagType: 'success' },
       { name: '虚空深渊引力坍缩 (Vol.09)', role: '终焉湮灭奇点判定', type: '因果终局', tagType: 'error' },
       { name: 'world_manager.gd', role: '实机纪元与世界状态树', type: '引擎映射', tagType: 'default' }
     ]
