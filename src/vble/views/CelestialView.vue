@@ -12,7 +12,7 @@
             <span class="text-xs text-gray-400">虚空城堡23首领参数总表与终焉星体引力矩阵</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            <span>🪐</span> 虚空天体：次元之隙四阶与九大星体引力工坊
+            <span>🪐</span> 虚空天体：次元之隙 {{ voidStagesList.length }} 阶与 {{ solarPlanetsList.length }} 大星体引力工坊
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
             探索虚空城堡四层湮灭空间、已收录始源元素共鸣，以及已收录行星对战场环境的星体引力修正。全息实装引力场动态演算沙盘与奇点坍缩机制。
@@ -232,11 +232,11 @@
       </div>
     </div>
 
-    <!-- 次元之隙四大阶层全景展台 -->
+    <!-- 次元之隙阶层全景展台 -->
     <div class="space-y-4">
       <div class="flex items-center justify-between">
         <h2 class="text-xl font-bold text-cyan-300 flex items-center gap-2">
-          <span>🌀</span> 次元之隙四大阶层湮灭空间
+          <span>🌀</span> 次元之隙 {{ voidStagesList.length }} 大阶层湮灭空间
         </h2>
         <span class="text-xs text-gray-400">各层盘踞专属首领与法则扭曲</span>
       </div>
@@ -280,14 +280,14 @@
       </div>
     </div>
 
-    <!-- 五大始源元素共鸣展台 -->
+    <!-- 始源元素共鸣展台 -->
     <div class="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
       <div class="flex items-center gap-2">
         <span class="text-xl">💎</span>
-        <h3 class="text-lg font-bold text-amber-300">五大始源水晶元素共鸣矩阵 (Elemental Resonance)</h3>
+        <h3 class="text-lg font-bold text-amber-300">{{ fiveElementsList.length }} 大始源水晶元素共鸣矩阵 (Elemental Resonance)</h3>
       </div>
       <p class="text-xs text-gray-400">
-        维持行星运转与晶石纪元秩序的五大基石能量，虚空奇点超越全属性生克。
+        维持行星运转与晶石纪元秩序的基石能量，虚空奇点超越全属性生克。
       </p>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3.5 pt-2">
@@ -670,7 +670,7 @@
             <n-tag size="small" type="warning" round strong>VBLE Engine 4.6 LTS</n-tag>
           </div>
           <p class="text-xs text-gray-400 mt-1">
-            推演虚空城堡核心终焉奇点的四阶段坍缩进程；通过四大元素水晶引力对冲锚进行微频调谐，实时解算裂隙封印稳定度与视界寿命！
+            推演虚空城堡核心终焉奇点的 {{ singularityTiers.length }} 阶段坍缩进程；通过元素水晶引力对冲锚进行微频调谐，实时解算裂隙封印稳定度与视界寿命！
           </p>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
@@ -709,7 +709,7 @@
         </button>
       </div>
 
-      <!-- 四大坍缩阶段选择器 -->
+      <!-- 坍缩阶段选择器 -->
       <div class="space-y-2">
         <div class="text-xs font-bold text-cyan-300 flex items-center justify-between">
           <span>🌀 终焉奇点坍缩进化阶段 (Singularity Collapse Tiers):</span>
@@ -742,13 +742,13 @@
         </div>
       </div>
 
-      <!-- 核心解算看板与四大元素锚定调谐 -->
+      <!-- 核心解算看板与元素锚定调谐 -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- 左侧：四大元素水晶引力对冲锚调节 -->
+        <!-- 左侧：元素水晶引力对冲锚调节 -->
         <div class="lg:col-span-7 p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-4">
           <div class="flex items-center justify-between">
             <div class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
-              <span>🎛️</span> 四大始源水晶引力对冲锚 (Elemental Seal Anchors):
+              <span>🎛️</span> 始源水晶引力对冲锚 (Elemental Seal Anchors):
             </div>
             <span class="text-[10px] text-gray-400">平均调谐度: {{ averageAnchorTuning }}%</span>
           </div>
@@ -871,7 +871,7 @@
           </div>
 
           <div class="p-2.5 rounded bg-black/40 border border-slate-800 text-[10px] text-gray-400 italic">
-            ※ 战术要诀：在第4阶段坍缩下，必须将风/水/火/土四大晶核调谐度均提升至 85% 以上，方可抵消引力撕裂并激活【神圣次元锁闭】！
+            ※ 战术要诀：在第4阶段坍缩下，必须将风/水/火/土晶核调谐度均提升至 85% 以上，方可抵消引力撕裂并激活【神圣次元锁闭】！
           </div>
         </div>
       </div>
@@ -1187,12 +1187,12 @@
         </div>
       </div>
 
-      <!-- 四大宇宙学演化相选择 -->
+      <!-- 宇宙学演化相选择 -->
       <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="text-lg">⚛️</span>
-            <h3 class="text-sm font-bold text-white uppercase tracking-wider">四大宇宙学演化本征相 (Cosmic Regimes)</h3>
+            <h3 class="text-sm font-bold text-white uppercase tracking-wider">{{ cosmicRegimesList.length }} 大宇宙学演化本征相 (Cosmic Regimes)</h3>
           </div>
           <span class="text-xs text-gray-400">选择天体演化相以激活跨维负能量与超弦修正</span>
         </div>
@@ -1515,7 +1515,7 @@
             <span>🪐</span> 太古天体黑洞奇点、以太引力波共鸣与终焉时空反应堆工坊
           </h2>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl">
-            提供九大天体潮汐锁定、视界时间膨胀超慢速减速、霍金辐射负能量逆流汲取与 Godot 4.6 LTS 底层实机黑洞奇点反应堆仿真控制流。
+            提供 {{ solarPlanetsList.length }} 大天体潮汐锁定、视界时间膨胀超慢速减速、霍金辐射负能量逆流汲取与 Godot 4.6 LTS 底层实机黑洞奇点反应堆仿真控制流。
           </p>
         </div>
         <div class="flex items-center gap-2">
@@ -1530,7 +1530,7 @@
         </div>
       </div>
 
-      <!-- 四大奇点天体流派原型卡 -->
+      <!-- 奇点天体流派原型卡 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div
           v-for="archetype in singularityArchetypes"
@@ -1618,7 +1618,7 @@
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
               <div>
                 <div class="text-gray-200 font-semibold">跨星系零延迟量子纠缠以太中继</div>
-                <div class="text-[10px] text-gray-400">在四大虚空层级间建立超光速双向以太能量回流管道</div>
+                <div class="text-[10px] text-gray-400">在 {{ voidStagesList.length }} 大虚空层级间建立超光速双向以太能量回流管道</div>
               </div>
               <n-switch v-model:value="enableQuantumEntanglement" />
             </div>
@@ -1765,7 +1765,7 @@
         </div>
       </div>
 
-      <!-- 四大天体折跃原型 -->
+      <!-- 天体折跃原型 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div
           v-for="arch in celestialSlingshotArchetypes"
@@ -2706,7 +2706,7 @@ const exportSingularityCert = () => {
 当前坍缩阶段: 第 ${tier.stage} 阶段 · 【${tier.title}】
 阶段危险威胁度: ${tier.threat}%
 
-【四大始源水晶引力对冲锚参数】
+【始源水晶引力对冲锚参数】
 - 🌪️ 风之水晶锚 (抗风涡流对冲): ${anchorWindTune.value}%
 - 💧 水之水晶锚 (空间浮力缓冲): ${anchorWaterTune.value}%
 - 🔥 火之水晶锚 (伽马喷流消散): ${anchorFireTune.value}%
