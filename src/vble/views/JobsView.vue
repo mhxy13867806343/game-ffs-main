@@ -269,7 +269,7 @@
           @click="activeMainTab = 'crystal_passive_rebirth'"
         >
           <span>🔮</span>
-          <span>三十职业水晶转职树、被动融合与奥义转生工坊</span>
+          <span>{{ jobsList.length }} 职业水晶转职树、被动融合与奥义转生工坊</span>
           <n-badge value="v2.2.332" type="success" />
         </button>
       </div>
@@ -2467,7 +2467,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
       </div>
     </div>
 
-    <!-- ================= 视图 8: 三十全职业水晶转职树、被动融合与奥义转生工坊 (Crystal Passive Rebirth v2.2.332) ================= -->
+    <!-- ================= 视图 8: 已收录职业水晶转职树、被动融合与奥义转生工坊 (Crystal Passive Rebirth v2.2.332) ================= -->
     <div v-else-if="activeMainTab === 'crystal_passive_rebirth'" class="space-y-6">
       <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-cyan-950/80 via-slate-900/95 to-indigo-950/80 border border-cyan-500/40 shadow-[0_0_40px_rgba(6,182,212,0.2)] space-y-6 relative overflow-hidden">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-cyan-500/20 pb-5">
@@ -2479,10 +2479,10 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
               <span class="text-xs text-cyan-400 font-mono">Thirty Jobs Transcendence Matrix Pipeline</span>
             </div>
             <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
-              <span>🔮</span> 三十全职业水晶转职树、被动技能融合与奥义转生工坊
+              <span>🔮</span> {{ jobsList.length }} 全职业水晶转职树、被动技能融合与奥义转生工坊
             </h2>
             <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl">
-              提供三十大职业水晶星盘拓扑、无限制跨职业被动技能熔铸插槽、转生全属性继承倍率与超越 999,999 极限奥义破限推演沙盘。
+              提供已收录 {{ jobsList.length }} 大职业水晶星盘拓扑、无限制跨职业被动技能熔铸插槽、转生全属性继承倍率与超越 999,999 极限奥义破限推演沙盘。
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -4771,7 +4771,7 @@ const copyPioneerCode = () => {
 }
 
 // ==========================================
-// v2.2.332: 三十职业水晶转职树与被动融合工坊逻辑
+// v2.2.332: 已收录职业水晶转职树与被动融合工坊逻辑
 // ==========================================
 interface CrystalRebirthArchetype {
   id: string
@@ -4890,7 +4890,7 @@ const runCrystalRebirthSimulation = () => {
 
 const exportCrystalRebirthCertificate = () => {
   const hash = Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join('')
-  const cert = `=== 《光之战士：时空裂隙》三十全职业水晶转生认证证书 ===
+  const cert = `=== 《光之战士：时空裂隙》已收录 ${jobsList.length} 职业水晶转生认证证书 ===
 证书编号: CRYSTAL-REBIRTH-${hash.substring(0, 12).toUpperCase()}
 核心原型: ${selectedRebirthArchetypeId.value}
 共振同调谐波: ${crystalResonanceHarmonyRatio.value}%
@@ -4914,7 +4914,7 @@ const rebirthScriptCodes = {
   tree_orchestrator: `class_name CrystalJobTreeOrchestrator
 extends Node
 
-## 最终幻想：时空之轮 - 三十职业水晶转职树与命座仲裁器
+## 最终幻想：时空之轮 - 已收录 ${jobsList.length} 职业水晶转职树与命座仲裁器
 ## 文件路径: res://scripts/combat/jobs/crystal_job_tree_orchestrator.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
