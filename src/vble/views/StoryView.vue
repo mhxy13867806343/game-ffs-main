@@ -16,7 +16,7 @@
             <span>📖</span> 史诗编年史：光与暗双线三十章节与创世神纪工坊
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
-            纵览从始源神殿晶石破裂、光暗双线各自探索、到全 44 节拍主线全域雷达导航、真实居民弱引用标记系统、七大终焉宿命与太古多元创世神纪推演沙盘。
+            纵览从始源神殿晶石破裂、光暗双线各自探索、到全 {{ mainStoryBeatsList.length }} 节拍主线全域雷达导航、真实居民弱引用标记系统、{{ allEndingsList.length }} 大终焉宿命与太古多元创世神纪推演沙盘。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
@@ -119,7 +119,7 @@
             </span>
           </div>
           <h2 class="text-base sm:text-lg font-extrabold text-white">
-            🧭 VOL.01/24 三十章↔实机 44 节拍双向映射桥、场景切图状态机与 VOL.10 地月正逆五行乘区推演工坊
+            🧭 VOL.01/24 三十章↔实机 {{ mainStoryBeatsList.length }} 节拍双向映射桥、场景切图状态机与 VOL.10 地月正逆五行乘区推演工坊
           </h2>
         </div>
         <div class="flex flex-wrap gap-1.5">
@@ -142,11 +142,11 @@
         </div>
       </div>
 
-      <!-- Tab 1: 30 章与实机 12 章 44 节拍追踪器映射总表 -->
+      <!-- Tab 1: 章节与实机节拍追踪器映射总表 -->
       <div v-if="volStoryContractTab === 'bridge'" class="space-y-3 text-xs">
         <div class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2 overflow-x-auto">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-bold text-cyan-300 text-sm">🔗 VOL.24 §五 · 30 章光暗编号与实机 12 章 44 节拍 (mainStoryBeatsConfig.ts) 双向映射总表</span>
+            <span class="font-bold text-cyan-300 text-sm">🔗 VOL.24 §五 · 30 章光暗编号与实机 12 章 {{ mainStoryBeatsList.length }} 节拍 (mainStoryBeatsConfig.ts) 双向映射总表</span>
             <span class="font-mono text-[11px] text-amber-300">WLD-AC-01~03 · SCN-AC-01/02/05</span>
           </div>
           <table class="w-full text-left border-collapse text-[11px]">
@@ -322,13 +322,13 @@
       </div>
     </div>
 
-    <!-- 2. 实装 44 节拍主线目标雷达导航 -->
+    <!-- 2. 实装主线目标雷达导航 -->
     <div v-if="activeMode === 'radar'" class="space-y-6">
       <!-- 概览指标卡 -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
         <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
           <div class="text-xs text-gray-400">主线节拍覆盖</div>
-          <div class="text-2xl font-black text-cyan-400 font-mono mt-1">44 节拍</div>
+          <div class="text-2xl font-black text-cyan-400 font-mono mt-1">{{ mainStoryBeatsList.length }} 节拍</div>
           <div class="text-[10px] text-gray-500 mt-0.5">ch00 ~ ch12 全域联动</div>
         </div>
         <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
@@ -377,7 +377,7 @@
         </div>
       </div>
 
-      <!-- 44 节拍卡片列表 -->
+      <!-- 节拍卡片列表 -->
       <div v-if="filteredBeats.length > 0" class="space-y-4">
         <n-card
           v-for="beat in filteredBeats"
@@ -1038,7 +1038,7 @@
       </div>
     </div>
 
-    <!-- 5. 七大终焉宿命归宿与真结局推演沙盘 -->
+    <!-- 5. 终焉宿命归宿与真结局推演沙盘 -->
     <div v-if="activeMode === 'ending_matrix'" class="space-y-6">
       <!-- 快捷预设与全局操作栏 -->
       <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/80 border border-slate-800 flex flex-wrap items-center justify-between gap-3 shadow-lg">
@@ -1046,7 +1046,7 @@
           <span class="text-xl">👑</span>
           <div>
             <h3 class="text-sm font-bold text-white flex items-center gap-2">
-              七大终焉宿命归宿与真结局推演矩阵
+              {{ allEndingsList.length }} 大终焉宿命归宿与真结局推演矩阵
               <span class="px-2 py-0.5 rounded text-[10px] bg-amber-500/20 text-amber-300 font-mono font-semibold border border-amber-500/30">
                 FINAL CAUSALITY MATRIX
               </span>
@@ -1313,11 +1313,11 @@
             </div>
           </div>
 
-          <!-- 七大终焉归宿图鉴概览矩阵 -->
+          <!-- 终焉归宿图鉴概览矩阵 -->
           <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
             <div class="flex items-center justify-between">
               <h4 class="text-xs font-bold text-gray-300 flex items-center gap-1.5">
-                <span>🗂️</span> 七大终焉宿命图鉴归档矩阵（点击卡片查看达成细则）
+                <span>🗂️</span> {{ allEndingsList.length }} 大终焉宿命图鉴归档矩阵（点击卡片查看达成细则）
               </h4>
               <span class="text-[10px] text-gray-500 font-mono">7 DESTINY CODICES</span>
             </div>
@@ -1653,7 +1653,7 @@
             <div class="space-y-2">
               <div class="flex justify-between text-xs">
                 <span class="text-gray-300">主线推演推进节拍 (Beat):</span>
-                <span class="text-cyan-400 font-mono font-bold">第 {{ storyProgressionBeat }} / 44 节拍 (全息推进)</span>
+                <span class="text-cyan-400 font-mono font-bold">第 {{ storyProgressionBeat }} / {{ mainStoryBeatsList.length }} 节拍 (全息推进)</span>
               </div>
               <n-slider v-model:value="storyProgressionBeat" :min="1" :max="44" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500">
@@ -1853,7 +1853,7 @@ const navModes = [
   { key: 'radar', label: '44节拍雷达导航', icon: '🧭', badge: 'NEW' },
   { key: 'branches', label: '时空因果沙盘', icon: '🔀' },
   { key: 'timeline_convergence', label: '平行世界线收束与因果坍缩工坊', icon: '🌀', badge: 'v2.2.294' },
-  { key: 'ending_matrix', label: '七大终焉宿命归宿与真结局推演沙盘', icon: '👑', badge: 'HOT' },
+  { key: 'ending_matrix', label: '已收录终焉宿命归宿与真结局推演沙盘', icon: '👑', badge: 'HOT' },
   { key: 'multiverse_epilogue', label: '太古多元创世神纪推演工坊', icon: '🌌', badge: 'EX' },
   { key: 'epic_chronicle', label: '三十章主线编年史工坊', icon: '📖', badge: 'v2.2.325' },
   { key: 'engine_code', label: '主线状态机源码', icon: '🛠️' }
@@ -2227,12 +2227,12 @@ const getPartyTag = (party: string) => {
   return 'error'
 }
 
-// 44 节拍雷达导航
+// 主线节拍雷达导航
 const activeStageFilter = ref('all')
 const beatSearchKeyword = ref('')
 
 const beatStageFilters = [
-  { key: 'all', label: '全部 44 节拍' },
+  { key: 'all', label: `全部 ${mainStoryBeatsList.length} 节拍` },
   { key: 'early', label: '前期 (ch00-03)' },
   { key: 'middle', label: '中段 (ch04-07)' },
   { key: 'late', label: '晚期 (ch08-12)' },
@@ -2460,7 +2460,7 @@ func evaluate_ending() -> String:
 `
 
 const gdScriptEndingCode = `# ==============================================================================
-# EndingDestinyResolver - 七大终焉宿命归宿算法与因果加权解算器
+# EndingDestinyResolver - 终焉宿命归宿算法与因果加权解算器
 # 文件路径: res://scripts/core/ending_destiny_resolver.gd
 # 架构定位: 根据全域因果状态、同伴生存率与神兵解封数解算最终世界收敛态
 # ==============================================================================
@@ -3142,7 +3142,7 @@ const runEpicChronicleSimulation = () => {
   epicChronicleLogs.value = []
 
   const steps = [
-    { p: 20, step: '溯源全 44 节拍光暗双线编年史与陨石分歧点...', log: '主线节拍扫描通过，当前演化至第 ' + storyProgressionBeat.value + ' 节拍，因果交汇契合度 88%。' },
+    { p: 20, step: `溯源全 ${mainStoryBeatsList.length} 节拍光暗双线编年史与陨石分歧点...`, log: '主线节拍扫描通过，当前演化至第 ' + storyProgressionBeat.value + ' 节拍，因果交汇契合度 88%。' },
     { p: 45, step: '注入晓之四战士先烈英魂以太守护结界 (850点)...', log: '先烈英灵守护阵列生效，濒死锁血免伤与全队 MP 回充就绪。' },
     { p: 70, step: '抵御艾克斯迪斯虚无引力场坍缩 (阻尼 0.82)...', log: '时空奇点吸收被遏制，残余熵增开销降至 ' + remainingVoidEntropyS.value + ' S。' },
     { p: 90, step: '解锁全 30 章节全息 CG 与完美大圆满世界线...', log: '世界线吸引子精准收束，破除宿命牺牲，达成全员大团圆。' },
