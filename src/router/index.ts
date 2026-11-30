@@ -239,6 +239,12 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '道具独立档案 - 最终幻想：时空之轮' }
       },
       {
+        path: 'armors/:id',
+        name: 'VbleArmorDetail',
+        component: () => import('@/vble/views/ArmorDetailView.vue'),
+        meta: { title: '防具独立档案 - 最终幻想：时空之轮' }
+      },
+      {
         path: 'magic/:id',
         name: 'VbleMagicDetail',
         component: () => import('@/vble/views/MagicDetailView.vue'),
@@ -357,6 +363,9 @@ const routes: RouteRecordRaw[] = [
   { path: '/armory-simulator', redirect: '/vble/armory' },
   { path: '/items', redirect: '/vble/items' },
   { path: '/magic/:id', redirect: to => `/vble/magic/${to.params.id}` },
+
+  { path: '/armors/:id', redirect: to => `/vble/armors/${to.params.id}` },
+
   { path: '/systems', redirect: '/vble/systems' },
 
   { path: '/gallery', redirect: '/vble/gallery' },
