@@ -15,7 +15,7 @@
             <span>🏛️</span> 全域地貌拓扑与地宫导览：秘境机制、隐秘通道与多维裂隙坍缩工坊
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
-            纵览苍穹、地表、深海、地狱冥界与终局虚无；收录全域 {{ dungeons.length }} 处地宫与探索地点。实装六大维度全域空间行进拓扑轴、实景走格子动态战争迷雾与多维裂隙重力坍缩逃逸推演沙盘。
+            纵览苍穹、地表、深海、地狱冥界与终局虚无；收录全域 {{ dungeons.length }} 处地宫与探索地点。实装 {{ dungeonProgression.length }} 大维度全域空间行进拓扑轴、实景走格子动态战争迷雾与多维裂隙重力坍缩逃逸推演沙盘。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
@@ -229,7 +229,7 @@
     </div>
 
     <!-- 拓扑演进流 -->
-    <n-card class="mb-4 bg-slate-900/80 border-slate-800" title="🌐 六大维度全域空间行进拓扑轴 (配置化数据驱动)">
+    <n-card class="mb-4 bg-slate-900/80 border-slate-800" :title="`🌐 ${dungeonProgression.length} 大维度全域空间行进拓扑轴 (配置化数据驱动)`">
       <div class="flex flex-wrap items-center gap-2">
         <template v-for="(node, index) in dungeonProgression" :key="node.id">
           <router-link
