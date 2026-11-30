@@ -1249,7 +1249,7 @@ static func resolve_battle_commands(hero: HeroData) -> Array[BattleAction]:
         <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
             <div class="flex items-center gap-2">
-              <span class="text-sm font-bold text-gray-200">🏆 十二大核心水晶职业精通名录 (Mastery Matrix)</span>
+              <span class="text-sm font-bold text-gray-200">🏆 {{ registryMasterJobs.length }} 大核心水晶职业精通名录 (Mastery Matrix)</span>
               <n-tag size="tiny" type="info">已精通: {{ selectedMasteredJobIds.length }} / {{ registryMasterJobs.length }}</n-tag>
             </div>
             <!-- 预设套用按键组 -->
@@ -1898,7 +1898,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
               <n-tag size="small" type="error" round strong>v2.2.282 重磅实装</n-tag>
             </div>
             <p class="text-xs text-gray-400 mt-1 max-w-3xl leading-relaxed">
-              基于十二宫命座星图与太古宿命潜能觉醒系统，推演职业全属性破限解禁、双手互搏伤害倍率、急速战技减CD与极限星核过载。
+              基于命座星图与太古宿命潜能觉醒系统，推演职业全属性破限解禁、双手互搏伤害倍率、急速战技减CD与极限星核过载。
             </p>
           </div>
 
@@ -4317,7 +4317,7 @@ const hyperSimLogs = ref<string[]>([
 const runHyperMasterySimulation = () => {
   if (isSimulatingHyperMastery.value) return
   isSimulatingHyperMastery.value = true
-  hyperSimLogs.value = ['[0.00s] 调谐十二宫星核共鸣能级至 ' + astralEnergyLevel.value + ' AU...']
+  hyperSimLogs.value = ['[0.00s] 调谐命座星核共鸣能级至 ' + astralEnergyLevel.value + ' AU...']
 
   setTimeout(() => {
     hyperSimLogs.value.unshift(`[0.45s] 解锁 ${unlockedNodes.value}/12 处命座星环节点，转化率 ${statConversionRatio.value}%`)
