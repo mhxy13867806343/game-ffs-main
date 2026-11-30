@@ -915,7 +915,7 @@ const allIndexedResults = computed(() => {
     }
   })
 
-  // 3. 神兵装备与七色尾巴
+  // 3. 神兵装备与极罕尾巴
   ;(db.equipment || []).forEach((eq: any) => {
     const text = (eq.name + (eq.job || '') + (eq.type || '') + (eq.effect || '')).toLowerCase()
     if (text.includes(q)) {
