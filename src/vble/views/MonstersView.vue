@@ -3,13 +3,13 @@
     <!-- 头部横幅 -->
     <div class="text-center">
       <n-tag type="warning" size="small" round class="mb-2">VBLE Bestiary, B0001-B0650 Cross-World Index &amp; VOL.22 Amazon Ecology Studio v2.2.370</n-tag>
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-glow-amber mb-2">👾 全域魔物大图鉴、B0001-B0650 跨界 14 章总目与世界首领狂暴破限工坊</h1>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-glow-amber mb-2">👾 全域魔物大图鉴、B0001-B0650 跨界 {{ bestiary14Chapters.length }} 章总目与世界首领狂暴破限工坊</h1>
       <p class="text-gray-400 max-w-3xl mx-auto text-xs sm:text-sm mb-2">
-        门户目录收录 {{ normalCount }} 种原野常规怪、{{ bossCount }} 种剧情守关首领、{{ coliseumCount }} 种斗技场霸主，并全量对齐《VOL.17/27》14 章 B0001~B0650 跨界魔物总目索引
+        门户目录收录 {{ normalCount }} 种原野常规怪、{{ bossCount }} 种剧情守关首领、{{ coliseumCount }} 种斗技场霸主，并全量对齐《VOL.17/27》{{ bestiary14Chapters.length }} 章 B0001~B0650 跨界魔物总目索引
       </p>
       <div class="flex justify-center flex-wrap gap-2">
         <n-button size="tiny" type="info" @click="scrollToCrossWorldIndexStudio">
-          🐉 B0001-B0650 跨界14章总目沙盘
+          🐉 B0001-B0650 跨界{{ bestiary14Chapters.length }}章总目沙盘
         </n-button>
         <n-button size="tiny" type="success" @click="scrollToVol22AmazonStudio">
           🌴 VOL.22 亚马逊10生物与库鲁皮拉戒律工坊
@@ -51,7 +51,7 @@
       </div>
     </div>
 
-    <!-- 🐉 B0001~B0650 跨界 650 全量魔物 14 主题章总目索引与跨卷映射沙盘 -->
+    <!-- 🐉 B0001~B0650 跨界魔物主题章总目索引与跨卷映射沙盘 -->
     <div id="cross-world-index-studio" class="bg-gradient-to-br from-[#0e1726]/95 via-[#131d33]/95 to-[#0b1120]/95 border border-cyan-500/40 p-4 sm:p-6 rounded-2xl shadow-2xl space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-cyan-500/20 pb-3">
         <div class="flex items-center gap-2.5">
@@ -59,12 +59,12 @@
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <h2 class="text-base sm:text-lg font-extrabold text-cyan-300">
-                B0001~B0650 跨界 650 全量魔物 14 主题章总目索引与跨卷映射沙盘
+                B0001~B0650 跨界魔物 {{ bestiary14Chapters.length }} 主题章总目索引与跨卷映射沙盘
               </h2>
               <n-tag size="tiny" type="info" round>VOL.17 / VOL.27 附录D对齐</n-tag>
             </div>
             <p class="text-xs text-gray-400 mt-0.5">
-              精确检索 14 大主题章、650 条跨界魔物与首领编号区间（B0001~B0650），支持一键定位编号所属章节及《VOL.03 / 10 / 19 / 21 / 22》跨卷映射契约
+              精确检索 {{ bestiary14Chapters.length }} 大主题章与跨界魔物/首领编号区间（B0001~B0650），支持一键定位编号所属章节及《VOL.03 / 10 / 19 / 21 / 22》跨卷映射契约
             </p>
           </div>
         </div>
