@@ -1281,7 +1281,7 @@ const architectureLayers = computed(() => [
     title: '神兵底层与总纲层',
     icon: '⚙️',
     tagType: 'default' as const,
-    desc: '七色尾巴兑换、神兵矩阵、场景流转、设计总纲大纲与全域研发总规程',
+    desc: '极罕尾巴兑换、神兵矩阵、场景流转、设计总纲大纲与全域研发总规程',
     docs: whitepapersList.filter(d => ['05_EQUIPMENT_ECONOMY', '07_SIDEQUESTS_SECRETS', '08_SYSTEM_ARCHITECTURE', '16_TAIL_EXCHANGE', '24_SCENE_GENERATION', '25_MASTER_GAME_DESIGN_DOCUMENT', '26_LATEST_DEV_SPEC'].includes(d.code))
   }
 ])
@@ -1425,7 +1425,7 @@ const topologyResult = computed(() => {
       score: 98,
       summary: '十二太古封印神兵与宏观商业物价指数完备',
       gdscript: 'economy_system.gd',
-      bindingDesc: '金字塔封印神兵解禁额度、五大商业城邦物价供求曲线与七色尾巴传承兑换双向绑定。',
+      bindingDesc: '金字塔封印神兵解禁额度、五大商业城邦物价供求曲线与极罕尾巴传承兑换双向绑定。',
       nodes: [
         { name: 'Vol.02 地下城密宝', type: '上游前置', icon: '🏰', role: '四大远古石板产出秘境', tagType: 'info' as const },
         { name: 'Vol.05 神兵与宏观经济', type: '当前核心', icon: '🗡️', role: '诸神黄昏、石中剑与正宗解封', tagType: 'success' as const },
@@ -1618,7 +1618,7 @@ const codexDomains: CodexDomain[] = [
     tag: '系统基座',
     volumeBadge: 'Vol.05, Vol.06, Vol.07, Vol.08, Vol.16',
     description: '掌控五大城邦商业物价指数、黑市跨次元秘宝拍卖、海陆空星全域载具动力与 60FPS 帧预算削峰音频 DSP 调度总线。',
-    coreModules: '七色尾巴兑换 · 诸神黄昏十二神兵 · 反重力飞空艇 · 60FPS削峰引擎',
+    coreModules: '极罕尾巴兑换 · 诸神黄昏太古神兵 · 反重力飞空艇 · 60FPS削峰引擎',
     gdscript: 'economy_system.gd & engine_subsystem_orchestrator.gd',
     upstream: '关卡宝箱掉落与金币守恒流',
     downstream: '大世界载具航路碰撞与全局持久化存盘',
