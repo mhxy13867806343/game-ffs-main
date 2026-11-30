@@ -41,7 +41,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '03_BOSS_TACTICS',
     title: '首领攻坚全书与生态大典 (Boss Tactics & Bestiary)',
     category: '首领战斗',
-    summary: '全 16 大阶段式主线与隐藏首领行动序列、血量分段、属性弱点、转阶段与反击栈法则。',
+    summary: '阶段式主线与隐藏首领行动序列、血量分段、属性弱点、转阶段与反击栈法则。',
     keyFeatures: ['16首领参数对账表', '吉尔伽美什六战死斗', '欧米茄波动炮抗性配装', '神龙海啸潮汐吸收', '门户对照：16首领与天平偷盗台'],
     relatedRoute: { label: '首领战术攻坚库', path: '/vble/boss-tactics', icon: '👹' }
   },
