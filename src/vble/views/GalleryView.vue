@@ -92,8 +92,8 @@
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">魔导特效管线</div>
-        <div class="text-2xl font-black text-amber-400 font-mono mt-1">5 大类型</div>
-        <div class="text-[10px] text-gray-500 mt-0.5">雷光 / 虚空 / 极光 / 烈焰 / 圣愈</div>
+        <div class="text-2xl font-black text-amber-400 font-mono mt-1">{{ categories.filter(c => c.id !== 'all').length }} 大类型</div>
+        <div class="text-[10px] text-gray-500 mt-0.5">战斗 / 地貌 / UI / 特效</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">目标渲染性能</div>
