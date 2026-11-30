@@ -1803,8 +1803,20 @@
             <div class="font-semibold text-teal-300">🌊 露莎排洪口支路</div>
             <div class="text-[11px] leading-relaxed text-gray-400">开发通知报告已接通世界地图出入与安全返回，新增潮位水文标尺桩</div>
           </div>
+          <div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 space-y-1">
+            <div class="font-semibold text-rose-300">☄️ 泰昆陨石支路</div>
+            <div class="text-[11px] leading-relaxed text-gray-400">开发通知报告已接入世界地图进出和安全返回，并新增原创界标石碑</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 space-y-1">
+            <div class="font-semibold text-sky-300">💧 沃水陨石支路</div>
+            <div class="text-[11px] leading-relaxed text-gray-400">开发通知报告已接通世界地图进出和安全返回，并新增水镜石碑</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 space-y-1">
+            <div class="font-semibold text-blue-300">🌀 露莎地下潮沟支路</div>
+            <div class="text-[11px] leading-relaxed text-gray-400">开发通知报告已接通露莎排洪口一侧的路线和安全返回，新增潮位导流阀水标</div>
+          </div>
         </div>
-        <div class="text-[10px] text-gray-500 italic">注：开发通知先后报告海底神殿时点32条（e0c8bdb30）、露莎排洪口时点33条（71be8e046）支路无头集成回归测试通过；具体坐标、解锁条件、敌人配置等细节以游戏实际实装为准</div>
+        <div class="text-[10px] text-gray-500 italic">注：开发通知先后报告海底神殿时点32条（e0c8bdb30）、露莎排洪口时点33条（71be8e046）、泰昆陨石时点34条（44faebba4）、沃水陨石时点35条（31edb1e4d）、露莎地下潮沟时点36条（8d59d4d1d）支路无头集成回归测试通过；具体坐标、解锁条件、敌人配置等细节以游戏实际实装为准</div>
       </div>
 
       <!-- 小游戏与场景确认交互说明 -->
