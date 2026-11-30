@@ -21,7 +21,7 @@
     <div v-if="!scene" class="p-12 text-center rounded-2xl bg-slate-900/90 border border-red-500/30">
       <div class="text-4xl mb-3" aria-hidden="true">⚠️</div>
       <h2 class="text-xl font-bold text-white mb-2">未找到指定场景档案</h2>
-      <p class="text-sm text-slate-300 mb-4">该场景不在当前网页收录的 8 大核心场景域中，请从场景列表重新进入。</p>
+      <p class="text-sm text-slate-300 mb-4">该场景 ID 不在当前网页归档中，请从场景列表重新进入。</p>
       <router-link to="/vble/scenes">
         <n-button type="primary" round>返回场景城镇总览</n-button>
       </router-link>
@@ -182,7 +182,7 @@
       </div>
 
       <div class="p-5 rounded-2xl bg-slate-900/95 border border-slate-700 space-y-3">
-        <h2 class="text-base font-bold text-white border-b border-slate-800 pb-2">🗂️ 其他核心场景</h2>
+        <h2 class="text-base font-bold text-white border-b border-slate-800 pb-2">🗂️ 其他已收录场景</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
           <router-link
             v-for="item in siblingScenes"
