@@ -695,7 +695,7 @@
         </div>
       </div>
 
-      <!-- 城镇五大核心设施交互区 -->
+      <!-- 城镇核心设施交互区 -->
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
         <button
           v-for="fac in townFacilities"
