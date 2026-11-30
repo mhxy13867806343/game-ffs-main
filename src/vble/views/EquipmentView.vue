@@ -147,7 +147,7 @@
             </span>
           </div>
           <h2 class="text-base sm:text-lg font-extrabold text-white">
-            🗡️ VOL.05 终焉超越神兵、五大主角专属传说圣器与 T1~T5 商店价格带 / ECO-C01~05 消歧工坊
+            🗡️ VOL.05 终焉超越神兵、主角专属传说圣器与 T1~T5 商店价格带 / ECO-C01~05 消歧工坊
           </h2>
         </div>
         <div class="flex flex-wrap gap-1.5">
@@ -157,7 +157,7 @@
             :class="vol05EquipTab === 'relics' ? 'bg-amber-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
             @click="vol05EquipTab = 'relics'"
           >
-            ⚔️ 五大超越神兵 &amp; 五大主角专属圣器 (§1.1-§1.2)
+            ⚔️ 超越神兵 &amp; 主角专属圣器 (§1.1-§1.2)
           </button>
           <button
             type="button"
@@ -191,7 +191,7 @@
         </div>
 
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2.5">
-          <div class="font-bold text-cyan-300 text-sm">🌟 §1.2 五大主角个人专属传说神兵 (对齐 WLD-C02 角色 ID)</div>
+          <div class="font-bold text-cyan-300 text-sm">🌟 §1.2 主角个人专属传说神兵 (对齐 WLD-C02 角色 ID)</div>
           <div class="space-y-2">
             <div
               v-for="pw in vol05ProtagonistWeapons"
