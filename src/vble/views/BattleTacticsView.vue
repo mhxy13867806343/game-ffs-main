@@ -445,7 +445,7 @@
       </div>
     </div>
 
-    <!-- ⚡ 实机八元元素连锁共鸣与爆发极意推演工坊 (Elemental Resonance & Burst Chain Studio) -->
+    <!-- ⚡ 实机元素连锁共鸣与爆发极意推演工坊 (Elemental Resonance & Burst Chain Studio) -->
     <div id="elemental-combo-studio" class="bg-gradient-to-br from-[#0c1628]/95 via-[#181332]/90 to-[#0e172a]/95 border border-cyan-500/50 p-4 sm:p-6 rounded-2xl shadow-2xl space-y-5 relative overflow-hidden">
       <!-- 头部与操作栏 -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-cyan-900/40 pb-3">
@@ -453,12 +453,12 @@
           <div class="flex items-center gap-2">
             <span class="text-2xl">🔮</span>
             <h2 class="text-lg sm:text-xl font-black text-cyan-300">
-              全息八元元素连锁共鸣与爆发极意推演沙盘 (Elemental Resonance Matrix)
+              全息 {{ elementOptions.length }} 元元素连锁共鸣与爆发极意推演沙盘 (Elemental Resonance Matrix)
             </h2>
-            <n-tag size="small" type="success" round strong>八元相克内核</n-tag>
+            <n-tag size="small" type="success" round strong>{{ elementOptions.length }} 元相克内核</n-tag>
           </div>
           <p class="text-xs text-gray-400 mt-1">
-            推演火、冰、雷、水、风、土、圣、暗八大自然元素连续打击时的共鸣爆发倍率、WEAK弱点穿透与破防易伤机制！
+            推演火、冰、雷、水、风、土、圣、暗 {{ elementOptions.length }} 大自然元素连续打击时的共鸣爆发倍率、WEAK弱点穿透与破防易伤机制！
           </p>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
@@ -928,11 +928,11 @@
           </div>
           <div class="p-3 bg-slate-900/80 rounded-lg border border-amber-500/30 space-y-1.5">
             <div class="flex items-center justify-between">
-              <span class="font-bold text-amber-300 text-sm">⚡ 八大元素四象归类</span>
+              <span class="font-bold text-amber-300 text-sm">⚡ 已收录元素四象归类</span>
               <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-950 text-amber-300 font-mono">弱/免/吸/抗</span>
             </div>
             <p class="text-gray-400">
-              精确归类火/冰/雷/水/土/风/光/暗八大元素：倍率 &gt; 1 归为弱点、0 为免疫、&lt; 0 为吸收、&lt; 1 为抗性，无项显式标明 <code>—</code>。
+              精确归类火/冰/雷/水/土/风/圣/暗已收录元素：倍率 &gt; 1 归为弱点、0 为免疫、&lt; 0 为吸收、&lt; 1 为抗性，无项显式标明 <code>—</code>。
             </p>
           </div>
           <div class="p-3 bg-slate-900/80 rounded-lg border border-emerald-500/30 space-y-1.5">
@@ -968,7 +968,7 @@
               <span class="text-[10px] px-1.5 py-0.5 rounded bg-teal-950 text-teal-300 font-mono">侦察时情报</span>
             </div>
             <p class="text-gray-400">
-              盗贼 JLV 14 特技【弱点侦察】成功结算后，同样唤起 <code>AnalysisInfoCard</code> 非模态情报卡，标题呈现【侦察时情报】；采用独立最小披露格式器（<code>analysis_snapshot_text.gd scout</code>），严格按火/冰/雷/水/土/风/光/暗八大元素标准顺序，仅披露首个有限倍率 &gt; 1 的元素弱点（如“元素弱点：火”），未探明时显示“未发现元素弱点”；严守最小披露原则，绝不泄露敌方 HP 或其它全套抗性，单页 206px 独立展示，不激活翻页控件且完全不抢占战斗菜单键盘焦点。
+              盗贼 JLV 14 特技【弱点侦察】成功结算后，同样唤起 <code>AnalysisInfoCard</code> 非模态情报卡，标题呈现【侦察时情报】；采用独立最小披露格式器（<code>analysis_snapshot_text.gd scout</code>），严格按火/冰/雷/水/土/风/圣/暗已收录元素标准顺序，仅披露首个有限倍率 &gt; 1 的元素弱点（如“元素弱点：火”），未探明时显示“未发现元素弱点”；严守最小披露原则，绝不泄露敌方 HP 或其它全套抗性，单页 206px 独立展示，不激活翻页控件且完全不抢占战斗菜单键盘焦点。
             </p>
           </div>
         </div>
@@ -3112,7 +3112,7 @@ const executeComboSimulation = () => {
   atbAuditLog.value = `[连招爆发] 施放【${c.name}】！轰出 ${c.hits} 段连击，造成 ${res.totalDamage} 伤害（${c.specialEffect}）！`
 }
 
-// ================= 实机八元元素连锁共鸣与爆发极意推演沙盘 =================
+// ================= 实机元素连锁共鸣与爆发极意推演沙盘 =================
 const bossWeakElement = ref('fire')
 const chainStacks = ref(3)
 
@@ -3203,7 +3203,7 @@ const heroAttackers = ref<HeroAttacker[]>([
 ])
 
 const tacticsCombatLogs = ref<string[]>([
-  '战斗法则全息沙盘已载入：八元相克共鸣调度器已就绪。',
+  `战斗法则全息沙盘已载入：${elementOptions.length} 元相克共鸣调度器已就绪。`,
   '底层引擎: elemental_combo_chain.gd 与 battle_atb_clock.gd 运行正常。'
 ])
 
@@ -3311,7 +3311,7 @@ const resetElementalStudio = () => {
   bossWeakElement.value = 'fire'
   chainStacks.value = 3
   tacticsCombatLogs.value = [
-    '战斗法则全息沙盘已载入：八元相克共鸣调度器已就绪。',
+    `战斗法则全息沙盘已载入：${elementOptions.length} 元相克共鸣调度器已就绪。`,
     '底层引擎: elemental_combo_chain.gd 与 battle_atb_clock.gd 运行正常。'
   ]
   message.info('已重置元素共鸣推演沙盘至基准配置')
@@ -3321,7 +3321,7 @@ const exportTacticsChainCert = () => {
   const ts = new Date().toISOString()
   const certId = `CERT-TACTICS-${Date.now().toString(36).toUpperCase()}`
   const content = `================================================================================
-《光之战士：时空裂隙》(VBLE) 战斗法则全鉴·八元元素连锁共鸣方案书
+《光之战士：时空裂隙》(VBLE) 战斗法则全鉴·${elementOptions.length} 元元素连锁共鸣方案书
 ================================================================================
 凭证编号: ${certId}
 时间截记: ${ts}
@@ -3366,7 +3366,7 @@ const copyTacticsChain = () => {
 }
 
 const gdElementalComboCode = `# ==============================================================================
-# ElementalComboChain - 八元元素连锁共鸣与爆发极意解算器
+# ElementalComboChain - 元素连锁共鸣与爆发极意解算器
 # 文件路径: res://scripts/core/elemental_combo_chain.gd
 # 架构定位: 处理多属性连续命中增幅、元素过载/蒸发反应与暴击跳字徽标生成
 # ==============================================================================
