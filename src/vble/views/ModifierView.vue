@@ -1375,7 +1375,7 @@ const cheatCodes = [
   { id: 'cc-hp', name: '无限生命全员锁死', category: 'Action Replay', code: '01007FFF 0000270F', desc: '全队四人 HP 强制锁定 9999', icon: '❤️' },
   { id: 'cc-mp', name: '无限 MP 魔法零耗', category: 'Action Replay', code: '01007FFF 000003E7', desc: 'MP 强制锁定 999', icon: '💧' },
   { id: 'cc-gil', name: '最高持有金币', category: 'Action Replay', code: '02007FF8 05F5E0FF', desc: '持有 99,999,999 Gil', icon: '💰' },
-  { id: 'cc-item', name: '七色稀有尾巴各99个', category: 'Godot CLI', code: 'give_tail_relics --all --count 99', desc: '注入所有太古封印交换材料', icon: '🦚' },
+  { id: 'cc-item', name: '极罕稀有尾巴各99个', category: 'Godot CLI', code: 'give_tail_relics --all --count 99', desc: '注入所有太古封印交换材料', icon: '🦚' },
   { id: 'cc-kill', name: '全屏敌怪即刻斩杀', category: 'Godot CLI', code: 'battle.kill_all_enemies()', desc: '直接触发胜利结算', icon: '⚔️' },
   { id: 'cc-tp', name: '传送至终焉虚无核心', category: 'Godot CLI', code: 'teleport_to_map("void-core")', desc: '无视门禁直接到达最终决战', icon: '🌌' }
 ]
