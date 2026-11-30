@@ -13,10 +13,10 @@
             <span class="text-xs text-gray-400">至高超越神兵、太古十二圣器、符文熔铸与多维词缀萃取</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            <span>🗡️</span> 神兵矩阵：诸神之黄昏、太古十二神兵共鸣与破限精炼工坊
+            <span>🗡️</span> 神兵矩阵：诸神之黄昏、太古 {{ twelveRelicsList.length }} 神兵共鸣与破限精炼工坊
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-3xl leading-relaxed">
-            收录次元神龙守护的至高超越神兵【诸神之黄昏 (Ragnarok)】、库扎封印城十二太古神兵契约共鸣羁绊、太古符文熔铸与多维词缀萃取工坊、二刀流伤害沙盘与 Godot 4.6 LTS 核心实机引擎。
+            收录次元神龙守护的至高超越神兵【诸神之黄昏 (Ragnarok)】、库扎封印城 {{ twelveRelicsList.length }} 太古神兵契约共鸣羁绊、太古符文熔铸与多维词缀萃取工坊、二刀流伤害沙盘与 Godot 4.6 LTS 核心实机引擎。
           </p>
           <div class="mt-3 flex flex-wrap items-center gap-2">
             <span class="text-xs text-amber-300/80 font-medium">相关权威白皮书：</span>
@@ -618,11 +618,11 @@
               <span>⚗️</span> 封印之城太古神兵二次开光与符石镶嵌工坊
             </h3>
             <p class="text-xs text-gray-400 mt-1">
-              封印之城库扎的 12 件太古神兵可通过镶嵌太古符石与稀有尾巴进行三阶孔位开光，觉醒第二专属被动神技。
+              封印之城库扎的 {{ twelveRelicsList.length }} 件太古神兵可通过镶嵌太古符石与稀有尾巴进行三阶孔位开光，觉醒第二专属被动神技。
             </p>
           </div>
           <span class="text-xs font-mono text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 px-2.5 py-1 rounded-full">
-            12 件太古神兵全域收录
+            {{ twelveRelicsList.length }} 件太古神兵全域收录
           </span>
         </div>
 
@@ -663,7 +663,7 @@
       </div>
     </div>
 
-    <!-- 4. 太古十二神兵共鸣与破限精炼工坊 (Ancient Twelve Relics Resonance & Overlimit Forge Studio) -->
+    <!-- 4. 太古神兵共鸣与破限精炼工坊 (Ancient Relics Resonance & Overlimit Forge Studio) -->
     <div v-if="activeTab === 'relic_forge'" class="space-y-6">
       <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#1c1308] via-[#141824] to-[#0c101a] border border-amber-500/40 shadow-[0_0_35px_rgba(245,158,11,0.22)] space-y-6">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-amber-950 pb-5">
@@ -675,10 +675,10 @@
               <span class="text-xs text-gray-400 font-mono">v2.2.262 官方实机矩阵</span>
             </div>
             <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 mt-1">
-              <span>✨</span> 太古十二神兵共鸣与破限精炼工坊
+              <span>✨</span> 太古 {{ twelveRelicsList.length }} 神兵共鸣与破限精炼工坊
             </h2>
             <p class="text-xs text-gray-400 mt-1 max-w-3xl leading-relaxed">
-              封印之城库扎十二太古神兵终极觉醒：支持多神兵契约共鸣羁绊（光圣双辉、疾风修罗、天地万象、宿命斩灭）、+10 极境破限锻造与属性附魔、动态对战神龙与欧米茄伤害测算及 SHA-256 方案书一键导出。
+              封印之城库扎 {{ twelveRelicsList.length }} 太古神兵终极觉醒：支持多神兵契约共鸣羁绊（光圣双辉、疾风修罗、天地万象、宿命斩灭）、+10 极境破限锻造与属性附魔、动态对战神龙与欧米茄伤害测算及 SHA-256 方案书一键导出。
             </p>
           </div>
 
@@ -1499,7 +1499,7 @@
               <span>⚡</span> 十二太古封印神兵谱系、套装共鸣与精炼突破工坊
             </h2>
             <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl">
-              深度解析库扎封印城太古十二神兵真名觉醒、四件套跨界共鸣光环、二刀流零衰减副手破限与 Godot 4.6 LTS 实机驱动。
+              深度解析库扎封印城太古 {{ twelveRelicsList.length }} 神兵真名觉醒、四件套跨界共鸣光环、二刀流零衰减副手破限与 Godot 4.6 LTS 实机驱动。
             </p>
           </div>
           <div class="flex items-center gap-2">
@@ -2265,7 +2265,7 @@ const copyGdScript = async () => {
   }
 }
 
-// ================= 太古十二神兵共鸣与破限精炼工坊状态 =================
+// ================= 太古神兵共鸣与破限精炼工坊状态 =================
 interface AncientRelicDef {
   id: string
   name: string
