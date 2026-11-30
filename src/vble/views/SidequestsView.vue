@@ -362,11 +362,11 @@
         <!-- 异常免疫边界明晰 -->
         <div class="p-3.5 rounded-xl bg-slate-950/80 border border-indigo-800/40 space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-indigo-300">🛡️ 缎带九大异常免疫矩阵</span>
+            <span class="text-xs font-bold text-indigo-300">🛡️ 缎带 {{ ribbonImmunityStatuses.length }} 项异常免疫矩阵</span>
             <n-tag size="tiny" type="error">严格底线</n-tag>
           </div>
           <div class="text-[11px] text-gray-300 leading-relaxed">
-            <strong>有效免疫 9 项：</strong>中毒、致盲、沉默、石化、混乱、睡眠、减速、停止、死之宣告。
+            <strong>有效免疫 {{ ribbonImmunityStatuses.length }} 项：</strong>{{ ribbonImmunityStatuses.join('、') }}。
           </div>
           <div class="p-2 rounded bg-rose-950/40 border border-rose-900/40 text-[10px] text-rose-300">
             ⚠️ <strong>重要设计底线：</strong>实机缎带<strong>明确不免疫即死 (Instant Death)</strong>，杜绝破坏 Boss 战核心致死机制！
@@ -2359,6 +2359,10 @@
 import { ref, computed, onUnmounted } from 'vue'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
+
+const ribbonImmunityStatuses = ['中毒', '致盲', '沉默', '石化', '混乱', '睡眠', '减速', '停止', '死之宣告'] as const
+
+
 
 const message = useMessage()
 const gameStore = useGameStore()
