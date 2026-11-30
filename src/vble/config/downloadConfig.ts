@@ -122,7 +122,7 @@ ${GAME_DOWNLOAD_INFO.releaseStatus}
 原页面版本记录：${GAME_DOWNLOAD_INFO.version}
 原页面大小记录：${GAME_DOWNLOAD_INFO.packageSize}
 
-📥 四个网盘下载渠道（请先核对文件信息）：
+📥 ${DOWNLOAD_CHANNELS.length} 个网盘下载渠道（请先核对文件信息）：
 
 1. 【123云盘】:
 链接：https://1813374361.share.123pan.cn/123pan/N2SUVv-H7zHd?pwd=MV4y#
