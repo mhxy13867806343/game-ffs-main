@@ -7,7 +7,7 @@
           <router-link to="/vble" class="hover:text-cyan-400 transition-colors">首页</router-link>
           <span>/</span>
           <button
-            v-if="currentArticle"
+            v-if="currentArticle || missingArticleId"
             type="button"
             class="news-action hover:text-cyan-400 transition-colors cursor-pointer"
             @click="clearArticleSelection"
@@ -18,6 +18,10 @@
           <template v-if="currentArticle">
             <span>/</span>
             <span class="text-cyan-400 truncate max-w-xs">{{ currentArticle.typeLabel }}</span>
+          </template>
+          <template v-else-if="missingArticleId">
+            <span>/</span>
+            <span class="text-amber-300 truncate max-w-xs">未找到档案</span>
           </template>
         </div>
         <div class="flex items-center gap-2 mb-1">
@@ -96,7 +100,7 @@
     </div>
 
     <!-- 顶部工作模式切换标签 (当不在文章详情页时展示) -->
-    <div v-if="!currentArticle" class="flex items-center gap-2 border-b border-slate-800 pb-2 overflow-x-auto scrollbar-none">
+    <div v-if="!currentArticle && !missingArticleId" class="flex items-center gap-2 border-b border-slate-800 pb-2 overflow-x-auto scrollbar-none">
       <button
         v-for="mode in viewModes"
         :key="mode.key"
@@ -118,8 +122,28 @@
       </button>
     </div>
 
+    <!-- 深链文章不存在 -->
+    <div
+      v-if="missingArticleId"
+      class="p-10 sm:p-12 text-center rounded-2xl bg-slate-900/90 border border-red-500/30 space-y-4"
+    >
+      <div class="text-4xl" aria-hidden="true">⚠️</div>
+      <h2 class="text-xl font-bold text-white">未找到指定资讯档案</h2>
+      <p class="text-sm text-slate-300">
+        链接中的档案 ID <code class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 font-mono text-xs">{{ missingArticleId }}</code>
+        不在当前列表中，请从资讯中心重新进入。
+      </p>
+      <button
+        type="button"
+        class="inline-flex items-center gap-1 text-sm text-cyan-300 bg-cyan-950/50 hover:bg-cyan-950/80 border border-cyan-800/50 px-4 py-2 rounded-lg transition-colors cursor-pointer"
+        @click="clearArticleSelection"
+      >
+        ← 返回资讯列表
+      </button>
+    </div>
+
     <!-- 模式 A：文章详情页面 -->
-    <article v-if="currentArticle" class="article-detail-container space-y-6">
+    <article v-else-if="currentArticle" class="article-detail-container space-y-6">
       <div class="bg-[#121626]/95 border border-slate-700/70 rounded-2xl p-4 sm:p-8 shadow-2xl backdrop-blur-md">
         <!-- 顶部返回与元数据行 -->
         <div class="flex items-center justify-between border-b border-slate-800/80 pb-4 mb-6">
@@ -1691,11 +1715,15 @@
 
 <script setup lang="ts">
 import { ref, computed, reactive, watch, nextTick } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { useMessage } from 'naive-ui'
 import { useWindowSize } from '@vueuse/core'
 import { usePagination } from '@/composables/usePagination'
 import { homeNewsList } from '../config/homePortalConfig'
 import type { NewsArticle } from '../config/homePortalConfig'
+
+const route = useRoute()
+const router = useRouter()
 
 const message = useMessage()
 const { width: windowWidth } = useWindowSize()
@@ -1822,10 +1850,48 @@ const currentArticle = computed<NewsArticle | null>(() => {
   return homeNewsList.find(a => a.id === selectedArticleId.value) || null
 })
 
+const missingArticleId = computed(() => {
+  if (!selectedArticleId.value || currentArticle.value) return null
+  return selectedArticleId.value
+})
+
+const applyCategoryFromQuery = () => {
+  const raw = route.query.category
+  const category = typeof raw === 'string' ? raw : Array.isArray(raw) ? raw[0] : ''
+  if (!category) return
+  if (categoryList.some(cat => cat.id === category)) {
+    activeCategory.value = category
+    activeMode.value = 'articles'
+    resetPage()
+  }
+}
+
+watch(
+  () => route.params.id,
+  (id) => {
+    const articleId = typeof id === 'string' ? id : Array.isArray(id) ? id[0] : ''
+    if (articleId) {
+      selectedArticleId.value = articleId
+      activeMode.value = 'articles'
+      return
+    }
+    selectedArticleId.value = null
+  },
+  { immediate: true }
+)
+
+watch(
+  () => route.query.category,
+  () => {
+    applyCategoryFromQuery()
+  },
+  { immediate: true }
+)
+
 watch(currentArticle, (article) => {
   if (article) {
     articleHeading.value?.focus({ preventScroll: true })
-  } else {
+  } else if (!missingArticleId.value) {
     const trigger = lastArticleTriggerId ? document.getElementById(lastArticleTriggerId) : null
     const focusTarget = trigger || newsList.value
     focusTarget?.focus({ preventScroll: true })
@@ -1862,11 +1928,18 @@ const handleCategoryChange = (catId: string) => {
 const selectArticle = (articleId: string, event?: MouseEvent | KeyboardEvent) => {
   const trigger = event?.currentTarget instanceof Element ? event.currentTarget.id : null
   lastArticleTriggerId = trigger || null
+  activeMode.value = 'articles'
   selectedArticleId.value = articleId
+  if (route.params.id !== articleId) {
+    router.push(`/vble/news/${articleId}`)
+  }
 }
 
 const clearArticleSelection = () => {
   selectedArticleId.value = null
+  if (route.params.id) {
+    router.push({ path: '/vble/news', query: route.query.category ? { category: route.query.category } : undefined })
+  }
 }
 
 const resetFilters = () => {
@@ -1876,7 +1949,11 @@ const resetFilters = () => {
 }
 
 const copyArticleLink = () => {
-  navigator.clipboard.writeText(window.location.href).then(() => {
+  const id = currentArticle.value?.id
+  const href = id
+    ? `${window.location.origin}${window.location.pathname}${window.location.search}#/vble/news/${id}`
+    : window.location.href
+  navigator.clipboard.writeText(href).then(() => {
     message.success('文章链接已复制到剪贴板！')
   })
 }
