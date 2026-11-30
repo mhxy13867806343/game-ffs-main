@@ -1101,6 +1101,8 @@
 import { ref, computed, reactive } from 'vue'
 import { useMessage } from 'naive-ui'
 import { whitepapersList } from '../config/docsConfig'
+import { GAME_DATABASE } from '../data/gameDatabase'
+import { jobsList } from '../config/jobsConfig'
 
 const message = useMessage()
 
@@ -1479,7 +1481,7 @@ const features = ref<FeaturePlan[]>([
     statusLabel: '已列入规划',
     statusType: 'info',
     targetVersion: 'v2.4.0',
-    description: '在野外搭建野营帐篷或小木屋休整时，触发队伍 8 位主角之间的专属对话剧情与心路历程，提升伙伴羁绊等级。',
+    description: `在野外搭建野营帐篷或小木屋休整时，触发队伍 ${GAME_DATABASE.characters.length} 位主角之间的专属对话剧情与心路历程，提升伙伴羁绊等级。`,
     specs: [
       '光暗双队领袖（索尔与纳哈特）跨越立场的理念碰撞小剧场',
       '羁绊满级后解锁双人合体技（如圣光烈斩、暗影治愈）',
@@ -2322,10 +2324,10 @@ const epochMilestoneArchetypes: EpochMilestoneArchetype[] = [
   {
     id: 'epoch3_astral_ascension_overdrive',
     name: '第三纪元·星天维度升维',
-    subtitle: '三十全职业水晶转生、高维天体引力弹弓',
+    subtitle: `已收录 ${jobsList.length} 职业水晶转生、高维天体引力弹弓`,
     icon: '🪐',
     tag: '深度极意',
-    desc: '实现角色六维穿透衰减与战力解算、太古奥术导师法典全相元素反应与八主角超新星觉醒。',
+    desc: `实现角色六维穿透衰减与战力解算、太古奥术导师法典全相元素反应与已收录 ${GAME_DATABASE.characters.length} 主角超新星觉醒。`,
     completionPct: 95
   },
   {
