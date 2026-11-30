@@ -1147,8 +1147,8 @@
       </div>
     </n-card>
 
-    <!-- 全域六大隐藏秘境地下城勘探大典 (基于桌面 Godot 2026-10 最新实机实装规范) -->
-    <n-card class="mb-5 bg-gradient-to-br from-slate-900/95 via-indigo-950/40 to-slate-900/95 border-indigo-800/60 shadow-xl" title="🗺️ 全域六大高阶探索秘境：地宫机关、实机坐标与拓扑解谜指南">
+    <!-- 全域隐藏秘境地下城勘探大典 (基于桌面 Godot 2026-10 最新实机实装规范) -->
+    <n-card class="mb-5 bg-gradient-to-br from-slate-900/95 via-indigo-950/40 to-slate-900/95 border-indigo-800/60 shadow-xl" title="🗺️ 全域高阶探索秘境：地宫机关、实机坐标与拓扑解谜指南">
       <template #header-extra>
         <n-tag type="warning" size="small" round strong>实机引擎静态场景真实验证</n-tag>
       </template>
