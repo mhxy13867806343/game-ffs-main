@@ -945,14 +945,14 @@
       </div>
     </div>
 
-    <!-- ================= 七色彩虹尾巴终极神兵契约与换装投影工坊 (基于 tail_weapon_rules.gd / tail_weapon_projection.gd) ================= -->
+    <!-- ================= 极罕彩虹尾巴终极神兵契约与换装投影工坊 (基于 tail_weapon_rules.gd / tail_weapon_projection.gd) ================= -->
     <div class="bg-[#10192a]/95 border border-indigo-500/50 p-4 sm:p-5 rounded-2xl shadow-xl space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-indigo-900/40 pb-3">
         <div class="flex items-center gap-2">
           <span class="text-xl">🌈</span>
           <div>
             <h3 class="text-base font-bold text-gray-100 flex items-center gap-2">
-              <span>七色彩虹尾巴终极神兵契约与换装投影工坊 (Rainbow Tail Weapons Studio)</span>
+              <span>极罕彩虹尾巴终极神兵契约与换装投影工坊 (Rainbow Tail Weapons Studio)</span>
               <n-tag size="tiny" type="info" round>tail_weapon_rules.gd</n-tag>
             </h3>
             <span class="text-xs text-gray-400">
@@ -3701,7 +3701,7 @@ const resetSealedStudio = () => {
   ]
 }
 
-// ================= 七色彩虹尾巴终极神兵契约与换装投影工坊 (tail_weapon_rules.gd / tail_weapon_projection.gd) =================
+// ================= 极罕彩虹尾巴终极神兵契约与换装投影工坊 (tail_weapon_rules.gd / tail_weapon_projection.gd) =================
 const selectedTailWeaponId = ref('2116') // 默认创世之刃
 const tailHasOffhandWeapon = ref(false)
 const tailHasShield = ref(false)
