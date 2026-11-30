@@ -15,7 +15,7 @@
             <span>⚔️</span> 全域 ATB 动态时间流逝、连携技帧数对齐与极限破防战术工坊
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
-            解析越级宝箱挑战的严苛回合惩罚公式、史莱姆绝对闪避机制、ATB动态微秒时滞时钟调度、以及八大属性元素连锁爆发、四相连续魔与时钟倍频过载推演沙盘。
+            解析越级宝箱挑战的严苛回合惩罚公式、史莱姆绝对闪避机制、ATB动态微秒时滞时钟调度、以及 {{ elementOptions.length }} 大属性元素连锁爆发、四相连续魔与时钟倍频过载推演沙盘。
           </p>
           <div class="mt-3 flex flex-wrap items-center gap-2">
             <span class="text-xs text-cyan-300/80 font-medium">相关权威白皮书：</span>
