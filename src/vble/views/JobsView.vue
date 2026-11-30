@@ -259,7 +259,7 @@
           @click="activeMainTab = 'omni_pioneer_matrix'"
         >
           <span>🌌</span>
-          <span>二十八大职业双轨觉醒与万能先驱者矩阵工坊</span>
+          <span>已收录职业双轨觉醒与万能先驱者矩阵工坊</span>
           <n-badge value="v2.2.302" type="error" />
         </button>
         <button
@@ -2188,7 +2188,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
       </div>
     </div>
 
-    <!-- ================= 视图 7: 二十八大职业双轨觉醒与万能先驱者矩阵工坊 (Omni Pioneer Studio v2.2.302) ================= -->
+    <!-- ================= 视图 7: 已收录职业双轨觉醒与万能先驱者矩阵工坊 (Omni Pioneer Studio v2.2.302) ================= -->
     <div v-else-if="activeMainTab === 'omni_pioneer_matrix'" class="space-y-6">
       <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-cyan-950/80 via-slate-900/90 to-purple-950/80 border border-cyan-500/40 shadow-[0_0_40px_rgba(6,182,212,0.22)] space-y-6 relative overflow-hidden">
         <div class="absolute -right-24 -top-24 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -2201,13 +2201,13 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
               <span class="px-2.5 py-0.5 rounded text-[11px] font-black font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
                 OMNI PIONEER DUAL-AWAKENING v2.2.302
               </span>
-              <span class="text-xs text-cyan-300/80 font-mono">二十八大职业双轨觉醒矩阵</span>
+              <span class="text-xs text-cyan-300/80 font-mono">已收录职业双轨觉醒矩阵</span>
             </div>
             <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2 tracking-wide">
-              <span>🌌</span> 全域二十八大职业双轨觉醒、天梯极意流转与万能先驱者矩阵工坊
+              <span>🌌</span> 全域已收录职业双轨觉醒、天梯极意流转与万能先驱者矩阵工坊
             </h2>
             <p class="text-xs text-gray-300 mt-1 max-w-2xl leading-relaxed">
-              基于 Godot 4.6 LTS 实时仿真：驱动 28 大水晶职业光暗双轨觉醒、天梯极意被动无损贯通至自由人身、ABP 秒速注入与 999999 破限暴击神威解算。
+              基于 Godot 4.6 LTS 实时仿真：驱动已收录水晶职业光暗双轨觉醒、天梯极意被动无损贯通至自由人身、ABP 秒速注入与 999999 破限暴击神威解算。
             </p>
           </div>
 
@@ -2340,7 +2340,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
               <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-950/60 border border-slate-800">
                 <div class="space-y-0.5">
                   <div class="text-xs font-bold text-gray-200">自由人全职业被动无损贯通锁 (Lossless Passive Bridge)</div>
-                  <div class="text-[11px] text-gray-400">28 大职业所有进阶被动特权 100% 贯通至自由人，零属性损耗衰减</div>
+                  <div class="text-[11px] text-gray-400">已收录职业所有进阶被动特权 100% 贯通至自由人，零属性损耗衰减</div>
                 </div>
                 <n-switch v-model:value="freemanLosslessPassiveLock" size="small" />
               </div>
@@ -4487,7 +4487,7 @@ const copyHyperCode = () => {
   }
 }
 
-// ================= 🌌 视图 7: 二十八大职业双轨觉醒与万能先驱者矩阵工坊 (v2.2.302) =================
+// ================= 🌌 视图 7: 已收录职业双轨觉醒与万能先驱者矩阵工坊 (v2.2.302) =================
 interface PioneerArchetype {
   id: string
   name: string
