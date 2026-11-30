@@ -145,7 +145,7 @@
       </div>
     </div>
 
-    <!-- 🛡️ VOL.03 §7-§10 全域 16 首领参数总表、天平断头台/3层反击熔断与吉尔伽美什源氏四件套偷盗工坊 (v2.2.371) -->
+    <!-- 🛡️ VOL.03 §7-§10 全域首领参数总表、天平断头台/3层反击熔断与吉尔伽美什源氏四件套偷盗工坊 (v2.2.371) -->
     <div
       id="vol03-boss-contract-studio"
       class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-slate-950 via-red-950/15 to-slate-900 border border-cyan-500/35 shadow-xl space-y-4"
@@ -157,7 +157,7 @@
               VOL.03 §7-§10 BOSS CONTRACT STUDIO
             </span>
             <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-mono font-bold">
-              bossTactics.ts 16 首领对齐 · 3层反击熔断 · 源氏四件套偷盗 (BOS-AC-01~06)
+              bossTactics.ts {{ bossTacticsList.length }} 首领对齐 · 3层反击熔断 · 源氏四件套偷盗 (BOS-AC-01~06)
             </span>
           </div>
           <h2 class="text-base sm:text-lg font-extrabold text-white">
@@ -4029,7 +4029,7 @@ const reaperExplosionDamage = computed(() => {
   return dmg
 })
 
-// VOL.03 §7-§10 全域 16 首领参数总表、天平断头台与吉尔伽美什源氏四件套偷盗工坊 (v2.2.371)
+// VOL.03 §7-§10 全域首领参数总表、天平断头台与吉尔伽美什源氏四件套偷盗工坊 (v2.2.371)
 const scrollToVol03BossContractStudio = () => {
   document.getElementById('vol03-boss-contract-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
