@@ -606,7 +606,7 @@
           <n-card title="1. 选取目标怪物 / 首领" size="small" class="border border-slate-700/60 bg-[#121626]/90 rounded-xl">
             <template #header-extra>
               <n-button size="tiny" type="warning" secondary @click="$router.push('/vble/monsters')">
-                📖 查看 147 种全域魔物图鉴
+                📖 查看 {{ monsters.length }} 种全域魔物图鉴
               </n-button>
             </template>
             <div class="space-y-3">
