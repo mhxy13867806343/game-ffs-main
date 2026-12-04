@@ -281,7 +281,7 @@
               <div v-if="selectedEpoch.id === 'epoch-2'" class="pt-2 border-t border-slate-800">
                 <router-link to="/vble/docs">
                   <n-button size="tiny" type="success" secondary round class="w-full">
-                    📖 研读 27 卷核心架构白皮书 →
+                    📖 研读 {{ whitepapersList.length }} 卷核心架构白皮书 →
                   </n-button>
                 </router-link>
               </div>
@@ -1101,6 +1101,7 @@
 import { ref, computed, reactive } from 'vue'
 import { useMessage } from 'naive-ui'
 import { whitepapersList } from '../config/docsConfig'
+import { mainStoryBeatsList } from '../config/mainStoryBeatsConfig'
 import { GAME_DATABASE } from '../data/gameDatabase'
 import { jobsList } from '../config/jobsConfig'
 import { WORLD_SCENES, OFFICIAL_GEOGRAPHY_NOTES } from '../config/scenesConfig'
@@ -1363,9 +1364,9 @@ const features = ref<FeaturePlan[]>([
     statusLabel: '已实装交付',
     statusType: 'success',
     targetVersion: 'v2.2.165',
-    description: '主线全章节44个节拍目标与大地图HUD雷达全域打通，接入单宿主真实居民弱引用登记架构，支持对白、转场等多维门禁状态下的纯读安全投影。',
+    description: `主线全章节${mainStoryBeatsList.length}个节拍目标与大地图HUD雷达全域打通，接入单宿主真实居民弱引用登记架构，支持对白、转场等多维门禁状态下的纯读安全投影。`,
     specs: [
-      '主线 44 个节拍任务方位 HUD 与地图 Marker 实时联动',
+      `主线 ${mainStoryBeatsList.length} 个节拍任务方位 HUD 与地图 Marker 实时联动`,
       'ResidentSourceRegistry 单宿主弱引用生命周期管理与墓碑判定',
       '过场、对白锁、菜单与机关覆盖下纯读阻断与自动恢复'
     ],
@@ -1397,9 +1398,9 @@ const features = ref<FeaturePlan[]>([
     statusLabel: '已实装交付',
     statusType: 'success',
     targetVersion: 'v2.2.352',
-    description: '收纳 27 卷核心架构白皮书，涵盖游戏设计总纲、全域研发规程、全域魔物大典、战斗数值闭环、职业双轨矩阵、宏观经济与时空裂隙全域导航，集成 GDScript 代码与依赖拓扑。',
+    description: `收纳 ${whitepapersList.length} 卷核心架构白皮书，涵盖游戏设计总纲、全域研发规程、全域魔物大典、战斗数值闭环、职业双轨矩阵、宏观经济与时空裂隙全域导航，集成 GDScript 代码与依赖拓扑。`,
     specs: [
-      '27 卷完整白皮书规范抽屉与独立阅览室双轨浏览，五层依赖拓扑推演',
+      `${whitepapersList.length} 卷完整白皮书规范抽屉与独立阅览室双轨浏览，五层依赖拓扑推演`,
       '覆盖 12 大核心技术领域与 70+ 技术指标约束',
       '配套 whitepaper_registry.gd 底层单例引擎对接'
     ],
