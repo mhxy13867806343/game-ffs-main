@@ -3682,10 +3682,10 @@ const updateList: UpdateRecord[] = [
     categoryName: '实机演进',
     icon: '🏛️',
     tagType: 'success',
-    description: '深度重构升级 ScenesView 全域世界场景与城镇名录：全新实装【世界城镇全景漫游与分支剧情对白派遣工坊】（Settlement Dialogue Studio）。集成城镇五大核心设施交互沙盘（喧嚣酒馆古典钢琴试炼、旅馆投宿夜宿长谈回忆、商会军械库神装检视、陆行鸟厩舍黄/黑陆行鸟大地图无遇敌高速巡航、王座大殿呈报水晶异常与申领藏宝阁通行批文）；全方位模拟 8 大乐章古典钢琴大师晋级之路与终极乐章【英雄之歌 (Hero Song)】领悟机制；实装具有声望成长（Reputation）与分支奖励回响的多分支 NPC 对白决策模型；并严谨对齐 Godot 4.6 LTS settlement_dialogue_dispatcher.gd 城镇对白与任务状态机内核。',
+    description: '深度重构升级 ScenesView 全域世界场景与城镇名录：全新实装【世界城镇全景漫游与分支剧情对白派遣工坊】（Settlement Dialogue Studio）。集成城镇五大核心设施交互沙盘（喧嚣酒馆古典钢琴试炼、旅馆投宿夜宿长谈回忆、商会军械库神装检视、陆行鸟厩舍黄/黑陆行鸟大地图无遇敌高速巡航、王座大殿呈报水晶异常与申领藏宝阁通行批文）；全方位模拟古典钢琴大师晋级之路与终极乐章【英雄之歌 (Hero Song)】领悟机制；实装具有声望成长（Reputation）与分支奖励回响的多分支 NPC 对白决策模型；并严谨对齐 Godot 4.6 LTS settlement_dialogue_dispatcher.gd 城镇对白与任务状态机内核。',
     highlights: [
       '五大核心设施交互沙盘：酒馆抚琴、旅馆长夜眠息、商会检视、陆行鸟双骑与王殿呈递报告',
-      '古典钢琴 8 级大师晋级之路：逐级弹奏图尔村、卡纳克港口至终焉幻影小镇，领悟究极神曲【英雄之歌】',
+      '古典钢琴大师晋级之路：逐级弹奏图尔村、卡纳克港口至终焉幻影小镇，领悟究极神曲【英雄之歌】',
       '声望驱动多分支 NPC 对白系统：与学者、吟游诗人、城防卫队长对话博弈，触发不同态度与奖励回响',
       '陆行鸟巡航体验：支持普通黄陆行鸟与飞翔黑陆行鸟自由调遣，大地图探索免除魔物袭扰',
       'Godot 4.6 底层对白内核对齐：无缝衔接 settlement_dialogue_dispatcher.gd 对白树与事件分发'
@@ -5470,7 +5470,7 @@ const updateList: UpdateRecord[] = [
     categoryName: 'NPC与室内',
     icon: '🏜️',
     tagType: 'success',
-    description: '第十批主线与旅途人物对白在 exploration_residents.json 正式补入宁静村村长阿鲁诺（1 条）、海角镇海盗首领博卡（初始+航路开放 2 条）、焦土烬堡拾荒者独眼（初始+火将战后 2 条）、织造城劳工（初始+松门闩+核心停机 3 条）、沙月城情报掮客（初始+屠戮后+反攻后 3 条）、摩陀雅（返城反攻前/后 2 条 + 贫民区 1 条）及贫民区幸存者（初始+屠戮后 2 条）共 8 处地图节点、16 个阶段对白数组的个人情绪与习惯尾句（6c1d020dd，连续十批累计达 99 个地图节点 / 132 条新尾句，连同宁静村首批共 103 处 / 136 条，story-road-sand16-static-proof.json）；同时战斗条目弹窗（item_dialog_entries.gd，d9c322e78）在 _on_tab_pressed(tab_index) 重建页签与条目后，将直接调用 _selected_button.grab_focus() 改为 call_deferred("_focus_selected_button")，当所选魔法页签因 MP 不足导致条目全禁用或为空时自动回退至返回按钮并保留关闭后焦点守卫（10 项检查零诊断）。',
+    description: '第十批主线与旅途人物对白在 exploration_residents.json 正式补入宁静村村长阿鲁诺（1 条）、海角镇海盗首领博卡（初始+航路开放 2 条）、焦土烬堡拾荒者独眼（初始+火将战后 2 条）、织造城劳工（初始+松门闩+核心停机 3 条）、沙月城情报掮客（初始+屠戮后+反攻后 3 条）、摩陀雅（返城反攻前/后 2 条 + 贫民区 1 条）及贫民区幸存者（初始+屠戮后 2 条）共 8 处地图节点、阶段对白数组的个人情绪与习惯尾句（6c1d020dd，连续十批累计达 99 个地图节点 / 132 条新尾句，连同宁静村首批共 103 处 / 136 条，story-road-sand16-static-proof.json）；同时战斗条目弹窗（item_dialog_entries.gd，d9c322e78）在 _on_tab_pressed(tab_index) 重建页签与条目后，将直接调用 _selected_button.grab_focus() 改为 call_deferred("_focus_selected_button")，当所选魔法页签因 MP 不足导致条目全禁用或为空时自动回退至返回按钮并保留关闭后焦点守卫（10 项检查零诊断）。',
     highlights: [
       '第十批村长与旅途 8 条尾句：村长阿鲁诺（1）、海盗首领博卡（2）、烬堡独眼（2）、织造城劳工（3），保留全部主线节拍、船只开放与门闩逻辑',
       '沙月主线 8 条尾句：情报掮客（3）、摩陀雅（返城 2 + 贫民区 1，跳过被 until_beat 隐藏的数组）、贫民区幸存者（2），连续十批达 99 处节点 / 132 条新尾句（总计 103 处 / 136 条）',
