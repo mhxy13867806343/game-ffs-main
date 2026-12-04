@@ -909,7 +909,7 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
 
 ## 十五、全机制数值公式汇总矩阵与验收标准（Acceptance Criteria）
 
-### 15.1 骷髅与死神九大核心战斗/结算子系统公式速查表
+### 15.1 骷髅与死神八大核心战斗/结算子系统公式速查表
 
 | 子系统模块 | 触发条件 / 阶段阈值 | 核心数学公式与数值常量 | 护栏与边界约束 |
 | :--- | :--- | :--- | :--- |
