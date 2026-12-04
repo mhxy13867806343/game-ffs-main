@@ -1296,10 +1296,10 @@ const activeHero = computed(() => {
 })
 
 const galleryPreviews = [
-  { name: '实机回合制战斗', src: '/images/battle-preview.png' },
-  { name: '世界大地图航图', src: '/images/world-map.png' },
-  { name: '洞窟火把解谜', src: '/images/cave-explore.png' },
-  { name: '魔导雷光粒子', src: '/images/vfx-magitek.png' }
+  { name: '实机回合制战斗', src: './images/battle-preview.png' },
+  { name: '世界大地图航图', src: './images/world-map.png' },
+  { name: '洞窟火把解谜', src: './images/cave-explore.png' },
+  { name: '魔导雷光粒子', src: './images/vfx-magitek.png' }
 ]
 
 const allSubsystems = [

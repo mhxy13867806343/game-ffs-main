@@ -23,7 +23,7 @@ export const homeCarouselBanners: CarouselBanner[] = [
     id: 'b-1',
     title: '全新史诗篇章：双月宇宙与光暗主线单机全剧情开放！',
     tag: '版本巨献',
-    image: '/images/title-banner.png',
+    image: './images/title-banner.png',
     link: '/vble/story',
     desc: '历经始源神殿裂变，光之战士与暗之死囚双线并行，迎战终焉虚无核心！'
   },
@@ -31,7 +31,7 @@ export const homeCarouselBanners: CarouselBanner[] = [
     id: 'b-2',
     title: '49层倒序无限深渊竞技场：单机全域Roguelike攀登挑战！',
     tag: '极限爬塔',
-    image: '/images/battle-preview.png',
+    image: './images/battle-preview.png',
     link: '/vble/systems',
     desc: '遭遇每5层首领守关，收集深渊黑金代币，解锁诸神之黄昏·改！'
   },
@@ -39,7 +39,7 @@ export const homeCarouselBanners: CarouselBanner[] = [
     id: 'b-3',
     title: `全域地貌拓扑大典：${(GAME_DATABASE.maps || []).length}处已收录秘境与深海海沟空间展开！`,
     tag: '秘境探索',
-    image: '/images/world-map.png',
+    image: './images/world-map.png',
     link: '/vble/dungeons',
     desc: '纵贯苍穹浮空遗迹、沉没沃鲁斯塔、卡尔纳克10分钟逃生倒计时！'
   },
@@ -47,7 +47,7 @@ export const homeCarouselBanners: CarouselBanner[] = [
     id: 'b-4',
     title: '封印神兵解封与极罕尾巴兑换商：远古神器全矩阵登场！',
     tag: '神兵现世',
-    image: '/images/shop-preview.png',
+    image: './images/shop-preview.png',
     link: '/vble/economy',
     desc: '收集世界各地极罕尾巴，于隐士洞窟兑换烈火圣剑与苍蓝龙枪！'
   }
@@ -1051,7 +1051,7 @@ export const homeHeroShowcase: HeroShowcase[] = [
     weapon: '单手圣剑 · 晨辉天翔',
     skill: '天翔闪光斩 (三连斩破甲物理极意)',
     desc: '生于晨辉王都的孤毅少年，接受边境守护导师卫珩严格淬炼。晶石撕裂后被推选为光之战士领袖，背负双月众生记忆与宿命。',
-    image: '/images/battle-preview.png'
+    image: './images/battle-preview.png'
   },
   {
     id: 'wei_heng',
@@ -1063,7 +1063,7 @@ export const homeHeroShowcase: HeroShowcase[] = [
     weapon: '巨神之盾 · 泰空壁垒',
     skill: '圣盾庇佑 (全队分摊承伤与50%减伤光环)',
     desc: '沉着老练的晨辉禁卫队长，以身化盾守护年轻一代光之战士，是全队不可逾越的绝对防御中流砥柱。',
-    image: '/images/party-menu.png'
+    image: './images/party-menu.png'
   },
   {
     id: 'nahart',
@@ -1075,7 +1075,7 @@ export const homeHeroShowcase: HeroShowcase[] = [
     weapon: '双持太刀 · 鬼彻与村雨',
     skill: '暗黑灭却斩 (牺牲血量换取无视防御必暴)',
     desc: '永曜帝国重刑死囚，身负奴役铭文被迫执行夺石指令。在晶石碎裂世界两极分化后，率领暗之队探索背叛真相。',
-    image: '/images/cave-explore.png'
+    image: './images/cave-explore.png'
   },
   {
     id: 'zhou_yin',
@@ -1087,7 +1087,7 @@ export const homeHeroShowcase: HeroShowcase[] = [
     weapon: '治愈之杖 · 始源水晶核',
     skill: '奇迹圣咏 (全员起死回生与异常全净化)',
     desc: '秘法都最高神官，掌握远古失传的白魔法与时空加速禁术，在乱世中抚平大地创伤与同伴心灵。',
-    image: '/images/vfx-magitek.png'
+    image: './images/vfx-magitek.png'
   }
 ]
 
