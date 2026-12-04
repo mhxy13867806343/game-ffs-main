@@ -148,7 +148,18 @@
 
         <div class="mt-3 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-gray-500">
           <span>标识: {{ res.key }}</span>
-          <span class="text-cyan-400 font-medium group-hover:underline">点击展开详情 ➔</span>
+          <span class="flex items-center gap-2">
+            <span class="text-cyan-400 font-medium group-hover:underline">点击展开详情 ➔</span>
+            <router-link
+              v-if="res.sourcePath"
+              :to="res.sourcePath"
+              class="text-cyan-300/90 hover:text-cyan-200 hover:bg-cyan-500/10 px-1.5 py-0.5 rounded font-semibold"
+              :aria-label="`打开独立档案：${res.name}`"
+              @click.stop
+            >
+              独立档案 →
+            </router-link>
+          </span>
         </div>
       </div>
     </div>
