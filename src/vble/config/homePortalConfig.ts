@@ -1066,7 +1066,7 @@ export const homeHeroShowcase: HeroShowcase[] = [
     image: '/images/party-menu.png'
   },
   {
-    id: 'nahat',
+    id: 'nahart',
     name: '纳哈特',
     title: '深渊黑刃 · 暗月破誓死囚',
     party: '暗之阵营',
@@ -1078,7 +1078,7 @@ export const homeHeroShowcase: HeroShowcase[] = [
     image: '/images/cave-explore.png'
   },
   {
-    id: 'diana',
+    id: 'zhou_yin',
     name: '昼隐',
     title: '秘法神官 · 晨星祈愿司',
     party: '光之阵营',
@@ -1093,7 +1093,7 @@ export const homeHeroShowcase: HeroShowcase[] = [
 
 export const homeGuideShortcuts = [
   { title: '场景城镇与商铺', tag: '生态', desc: '全域王国都城、常驻NPC名录、商铺所售道具装备与栖息魔物', link: '/vble/scenes' },
-  { title: '全域魔物图鉴', tag: '图鉴', desc: '147种野外魔物、神殿守关Boss与斗技场霸主弱点掉落全览', link: '/vble/monsters' },
+  { title: '全域魔物图鉴', tag: '图鉴', desc: `${(GAME_DATABASE.monsters || []).length}种已收录野外魔物、神殿守关Boss与斗技场霸主弱点掉落全览`, link: '/vble/monsters' },
   { title: '萌新启航指南', tag: '入门', desc: '1~30级快速升级路线与主线开荒队伍编成推荐', link: '/vble/story' },
   { title: '全职业精通树', tag: '核心', desc: `${jobsList.length}个已收录职业被动继承规则与连续魔/二刀流搭配`, link: '/vble/jobs' },
   { title: '首领机制逃课', tag: '高难', desc: `${bossTacticsList.length}份已收录首领战术破阵法则，吉尔伽美什六战与欧米茄攻略`, link: '/vble/boss-tactics' },
