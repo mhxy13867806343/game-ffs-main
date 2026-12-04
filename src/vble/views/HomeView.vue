@@ -1945,15 +1945,6 @@ const scrollToPortal27VolHub = () => {
   document.getElementById('portal-27vol-contract-hub')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
-const portalDagLayers = [
-  { id: 'ALL', label: `全部 ${whitepapersList.length} 卷` },
-  { id: 'L0', label: 'L0 顶层总纲 (4卷)' },
-  { id: 'L1', label: 'L1 叙事编年 (5卷)' },
-  { id: 'L2', label: 'L2 关卡地貌 (6卷)' },
-  { id: 'L3', label: 'L3 职业神装 (6卷)' },
-  { id: 'L4', label: 'L4 战斗生态 (6卷)' }
-]
-
 const selectedPortalDagLayer = ref('ALL')
 
 const portal27VolumesList = [
@@ -1985,6 +1976,18 @@ const portal27VolumesList = [
   { vol: 'VOL.26', layer: 'L0', badge: '15线程提交审计', title: '全域研发总规程与分工矩阵', contractSummary: 'D01~D13 / T01~T02 15线程提交台账与 north_cave vs wind_altar_in 空间契约对比', docPath: '/vble/docs/26_LATEST_DEV_SPEC', studioPath: '/vble/roadmap', studioLabel: '15线程研发工坊' },
   { vol: 'VOL.27', layer: 'L4', badge: '130KB全景大典', title: '跨界首领与全域魔物全景大典', contractSummary: 'B0001~B0650 全量主索引、跨界首领反击轴与极罕掉落矩阵', docPath: '/vble/docs/27_CROSS_WORLD_BOSSES_AND_MONSTERS_SPEC', studioPath: '/vble/monsters', studioLabel: '跨界大典工坊' }
 ]
+
+const portalDagLayerCount = (layer: string) =>
+  portal27VolumesList.filter(v => v.layer === layer).length
+
+const portalDagLayers = computed(() => [
+  { id: 'ALL', label: `全部 ${whitepapersList.length} 卷` },
+  { id: 'L0', label: `L0 顶层总纲 (${portalDagLayerCount('L0')}卷)` },
+  { id: 'L1', label: `L1 叙事编年 (${portalDagLayerCount('L1')}卷)` },
+  { id: 'L2', label: `L2 关卡地貌 (${portalDagLayerCount('L2')}卷)` },
+  { id: 'L3', label: `L3 职业神装 (${portalDagLayerCount('L3')}卷)` },
+  { id: 'L4', label: `L4 战斗生态 (${portalDagLayerCount('L4')}卷)` }
+])
 
 const filteredPortal27Volumes = computed(() => {
   if (selectedPortalDagLayer.value === 'ALL') return portal27VolumesList

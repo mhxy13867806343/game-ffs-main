@@ -48,7 +48,7 @@
               VOL.04 §7-§10 JOB CONTRACT
             </span>
             <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-mono font-bold">
-              jobsConfig 21 职业对齐 · Lv.8=400 AP · JOB-AC-01~07
+              jobsConfig {{ jobsList.length }} 职业对齐 · Lv.8=400 AP · JOB-AC-01~07
             </span>
           </div>
           <h2 class="text-base sm:text-lg font-extrabold text-white">
@@ -78,7 +78,7 @@
       <!-- Tab 1: 水晶解锁批次与 Lv.1~8 AP 阈值表 -->
       <div v-if="vol04StudioTab === 'batches'" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2.5">
-          <div class="font-bold text-cyan-300 text-sm">🔮 §7 四水晶解锁批次与 jobsConfig.ts 21 职业严格对齐表</div>
+          <div class="font-bold text-cyan-300 text-sm">🔮 §7 四水晶解锁批次与 jobsConfig.ts {{ jobsList.length }} 职业严格对齐表</div>
           <div class="space-y-2">
             <div
               v-for="batch in vol04CrystalBatches"
