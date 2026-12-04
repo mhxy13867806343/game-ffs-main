@@ -517,7 +517,7 @@
       <n-card hoverable class="border border-indigo-900/60 bg-[#0e132c]/90 rounded-xl md:col-span-2" title="🧭 主线目标雷达追踪与真实居民来源登记架构 (ResidentSourceRegistry)">
         <div class="space-y-3 text-xs leading-relaxed">
           <p class="text-gray-300">
-            全新设计的全域主线导航与探索居民来源安全管理体系。为 44 个主线剧情节拍与正式地图探索 NPC 建立弱引用生命周期管理与纯读雷达 Marker 投影。
+            全新设计的全域主线导航与探索居民来源安全管理体系。为 {{ mainStoryBeatsList.length }} 个主线剧情节拍与正式地图探索 NPC 建立弱引用生命周期管理与纯读雷达 Marker 投影。
           </p>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div class="p-3 bg-slate-900/80 rounded border border-indigo-900/30 space-y-1">
@@ -537,10 +537,10 @@
               </ul>
             </div>
             <div class="p-3 bg-slate-900/80 rounded border border-indigo-900/30 space-y-1">
-              <div class="text-amber-300 font-bold">⭐ 墓碑机制与全域 44 节拍:</div>
+              <div class="text-amber-300 font-bold">⭐ 墓碑机制与全域 {{ mainStoryBeatsList.length }} 节拍:</div>
               <ul class="list-disc list-inside text-gray-400 space-y-1">
                 <li><strong>安全退役墓碑:</strong> 节点离树、场景切换或周目变更彻底注销凭据，杜绝复活与跨图伪冒。</li>
-                <li><strong>44 节拍全域覆盖:</strong> ch01～ch12 全主线方位无缝分派，大地图 HUD 雷达精准标定。</li>
+                <li><strong>{{ mainStoryBeatsList.length }} 节拍全域覆盖:</strong> ch01～ch12 全主线方位无缝分派，大地图 HUD 雷达精准标定。</li>
                 <li><strong>实体级像素对齐:</strong> 居民雷达 Marker 与 NPC 实体坐标像素级实时对齐。</li>
               </ul>
             </div>
@@ -2719,6 +2719,8 @@
 <script setup lang="ts">
 import { useMessage } from 'naive-ui'
 import { getGodotNoticesByListPath } from '../config/godotNoticesConfig'
+import { mainStoryBeatsList } from '../config/mainStoryBeatsConfig'
+import { jobsList } from '../config/jobsConfig'
 
 const statusElementKeys = ['fire', 'ice', 'thunder', 'water', 'earth', 'wind', 'holy', 'dark'] as const
 
@@ -4088,9 +4090,9 @@ const vol25ArchitectureLayers = [
 ]
 
 const vol25ConsistencyLedger = [
-  { code: 'WLD-C01', vols: 'VOL.01 / VOL.10 / VOL.24', domain: '叙事节拍', diff: '12章96节拍 (初稿) vs 30章编年 (VOL.10) vs 实机 12章44节拍 (mainStoryBeatsConfig.ts)', fallback: '实机门禁与推进以 44 节拍为唯一真源' },
+  { code: 'WLD-C01', vols: 'VOL.01 / VOL.10 / VOL.24', domain: '叙事节拍', diff: `12章96节拍 (初稿) vs 30章编年 (VOL.10) vs 实机 12章${mainStoryBeatsList.length}节拍 (mainStoryBeatsConfig.ts)`, fallback: `实机门禁与推进以 ${mainStoryBeatsList.length} 节拍为唯一真源` },
   { code: 'WLD-C02', vols: 'VOL.01 / VOL.05 / VOL.13', domain: '角色命名', diff: 'Sol/黎川、Nacht/纳哈特、Sarah/塞拉/昼隐、Aigis/艾吉斯中英混用', fallback: '底层统一映射内部角色 ID (nahart / serah / aigis)' },
-  { code: 'JOB-C01', vols: 'VOL.04 / VOL.14', domain: '职业总数', diff: '文档中存在 48 类、49 职、26 大注释与 jobsConfig.ts 21 职实录差异', fallback: '以 jobsConfig.ts 21 职业及四水晶 1+6+5+4+4+1 批次为准' },
+  { code: 'JOB-C01', vols: 'VOL.04 / VOL.14', domain: '职业总数', diff: `文档中存在 48 类、49 职、26 大注释与 jobsConfig.ts ${jobsList.length} 职实录差异`, fallback: `以 jobsConfig.ts ${jobsList.length} 职业及四水晶 1+6+5+4+4+1 批次为准` },
   { code: 'ECO-C01~05', vols: 'VOL.05 / VOL.07 / VOL.16', domain: '神兵经济', diff: '诸神之黄昏通用/专属同名、纳哈特 50% vs 40% 加成、万灵药商店与赌场双渠道', fallback: '遵循 VOL.16 二十九件传奇藏品 v1 Schema 与 VOL.05 §7 裁定' },
   { code: 'BOS-C01~03', vols: 'VOL.03 / VOL.23', domain: '首领与坠星礁', diff: '吉尔伽美什 8 战 vs 6 战；克拉肯水下大殿属远期规划', fallback: 'VOL.23 首版严格维持 (2428,320) 航海船登礁陆地探索方案' }
 ]
