@@ -403,7 +403,7 @@
       </div>
 
       <p class="text-xs text-gray-300 leading-relaxed">
-        实机大地图巡礼核心玩法（<code>chocobo_circuit_route.gd</code> / <code>chocobo_circuit_service.gd</code>）：骑乘陆行鸟从后山西林起点出发，按<strong>严格单调升序</strong>依次穿越遍布大陆的 16 个地脉打卡圈（每个光环判定半径 <code>RADIUS = 24.0px</code>）。无物理阻挡，完成闭环后即可向后山饲养员领取附带【幻影物理免伤分身】的神兵级防具<strong>【幻影背心】</strong>（<code>2095</code>）。
+        实机大地图巡礼核心玩法（<code>chocobo_circuit_route.gd</code> / <code>chocobo_circuit_service.gd</code>）：骑乘陆行鸟从后山西林起点出发，按<strong>严格单调升序</strong>依次穿越遍布大陆的 {{ chocoboCheckpoints.length }} 个地脉打卡圈（每个光环判定半径 <code>RADIUS = 24.0px</code>）。无物理阻挡，完成闭环后即可向后山饲养员领取附带【幻影物理免伤分身】的神兵级防具<strong>【幻影背心】</strong>（<code>2095</code>）。
       </p>
 
       <!-- 架构三柱石 -->
