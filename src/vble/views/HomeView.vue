@@ -322,23 +322,23 @@
             </div>
           </n-card>
 
-          <!-- 4 大核心数据统计柱 -->
+          <!-- 核心数据统计柱：职业/地城绑已收录列表长度；30 为 VOL.24 官方篇章架构；49 为竞技场官方层数 -->
           <div class="grid grid-cols-2 gap-3">
             <div class="p-3 bg-slate-900/80 border border-slate-800 rounded-xl text-center">
               <div class="text-2xl font-black text-amber-400">30</div>
               <div class="text-[11px] text-gray-400">单机战役篇章</div>
             </div>
             <div class="p-3 bg-slate-900/80 border border-slate-800 rounded-xl text-center">
-              <div class="text-2xl font-black text-cyan-400">26</div>
-              <div class="text-[11px] text-gray-400">水晶经典职业</div>
+              <div class="text-2xl font-black text-cyan-400">{{ jobsList.length }}</div>
+              <div class="text-[11px] text-gray-400">已收录经典职业</div>
             </div>
             <div class="p-3 bg-slate-900/80 border border-slate-800 rounded-xl text-center">
-              <div class="text-2xl font-black text-green-400">18</div>
-              <div class="text-[11px] text-gray-400">核心秘境地城</div>
+              <div class="text-2xl font-black text-green-400">{{ archivedMapCount }}</div>
+              <div class="text-[11px] text-gray-400">已收录秘境地城</div>
             </div>
             <div class="p-3 bg-slate-900/80 border border-slate-800 rounded-xl text-center">
               <div class="text-2xl font-black text-purple-400">49</div>
-              <div class="text-[11px] text-gray-400">深渊竞技场</div>
+              <div class="text-[11px] text-gray-400">层深渊竞技场</div>
             </div>
           </div>
         </div>
@@ -409,13 +409,19 @@
               {{ activeHero.desc }}
             </p>
 
-            <div class="flex gap-3 pt-2">
+            <div class="flex flex-wrap gap-3 pt-2">
               <n-button type="primary" size="small" @click="router.push('/vble/characters')">
                 查看全英雄属性盘 ↗
               </n-button>
               <n-button type="default" size="small" secondary @click="router.push('/vble/jobs')">
                 转职继承树
               </n-button>
+              <router-link :to="'/vble/characters/' + activeHero.id">
+                <n-button type="warning" size="small" secondary>
+                  <template #icon><span>📖</span></template>
+                  查看独立档案 →
+                </n-button>
+              </router-link>
             </div>
           </div>
         </div>
@@ -1280,6 +1286,8 @@ const filteredNews = computed(() => {
     return false
   }).slice(0, 6)
 })
+
+const archivedMapCount = (GAME_DATABASE.maps || []).length
 
 const selectedHeroId = ref('li_chuan')
 

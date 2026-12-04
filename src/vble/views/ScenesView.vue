@@ -100,7 +100,7 @@
               : 'bg-slate-900 text-gray-300 border-slate-700 hover:text-white'"
             @click="skyNpcStudioTab = 'sky15'"
           >
-            🏰 天空之城 15 景交付矩阵 (15)
+            🏰 天空之城 {{ skyCity15Scenes.length }} 景交付矩阵 ({{ skyCity15Scenes.length }})
           </button>
           <button
             type="button"
@@ -110,7 +110,7 @@
               : 'bg-slate-900 text-gray-300 border-slate-700 hover:text-white'"
             @click="skyNpcStudioTab = 'npc29'"
           >
-            🏘️ 10 批次 29 居民双选台账 (29)
+            🏘️ 10 批次 {{ resident29Ledger.length }} 居民双选台账 ({{ resident29Ledger.length }})
           </button>
           <n-input
             v-model:value="skyNpcSearch"
@@ -1258,7 +1258,7 @@
             <span>{{ currentScene.name }} · 出没生态魔物与首领名单</span>
           </h3>
           <n-button size="tiny" type="warning" secondary @click="$router.push('/vble/monsters')">
-            📖 前往 147 种全域魔物图鉴 &rarr;
+            📖 前往 {{ archivedMonsterCount }} 种全域魔物图鉴 &rarr;
           </n-button>
         </div>
 
@@ -1376,42 +1376,56 @@
           <span>🌐</span>
           <span>全域世界场景全景总览</span>
         </h3>
-        <span class="text-xs text-gray-400">点击任意场景卡片即可切换详情透视</span>
+        <span class="text-xs text-gray-400">点击任意场景卡片即可切换详情透视，点「独立档案」打开已收录档案页</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <button
+        <div
           v-for="s in filteredScenes"
           :key="s.id"
-          type="button"
-          :aria-label="`查看场景：${s.name}`"
-          :aria-pressed="activeSceneId === s.id"
-          class="block w-full text-left bg-[#121626]/90 border rounded-xl p-4 shadow-lg cursor-pointer transition-all hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+          class="bg-[#121626]/90 border rounded-xl p-4 shadow-lg transition-all hover:-translate-y-0.5"
           :class="activeSceneId === s.id ? 'border-cyan-400 bg-cyan-950/20 shadow-[0_0_15px_rgba(6,182,212,0.25)]' : 'border-slate-800 hover:border-slate-700'"
-          @click="activeSceneId = s.id"
         >
-          <span class="flex items-start justify-between mb-2">
-            <span class="block">
-              <span class="font-bold text-gray-100 text-sm sm:text-base flex items-center gap-1.5">
-                <span>{{ s.isSafeZone ? '🏘️' : '🏰' }}</span>
-                <span>{{ s.name }}</span>
+          <button
+            type="button"
+            :aria-label="`查看场景：${s.name}`"
+            :aria-pressed="activeSceneId === s.id"
+            class="block w-full text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+            @click="activeSceneId = s.id"
+          >
+            <span class="flex items-start justify-between mb-2">
+              <span class="block">
+                <span class="font-bold text-gray-100 text-sm sm:text-base flex items-center gap-1.5">
+                  <span>{{ s.isSafeZone ? '🏘️' : '🏰' }}</span>
+                  <span>{{ s.name }}</span>
+                </span>
+                <span class="block text-[11px] text-gray-400">{{ s.region }}</span>
               </span>
-              <span class="block text-[11px] text-gray-400">{{ s.region }}</span>
+              <n-tag size="tiny" :type="s.tier === 'T4' ? 'error' : s.tier === 'T3' ? 'warning' : 'info'">
+                {{ s.tierName }}
+              </n-tag>
             </span>
-            <n-tag size="tiny" :type="s.tier === 'T4' ? 'error' : s.tier === 'T3' ? 'warning' : 'info'">
-              {{ s.tierName }}
-            </n-tag>
-          </span>
 
-          <span class="block text-xs text-gray-400 line-clamp-2 mb-3">
-            {{ s.description }}
-          </span>
+            <span class="block text-xs text-gray-400 line-clamp-2 mb-3">
+              {{ s.description }}
+            </span>
+          </button>
 
-          <span class="flex items-center justify-between text-[11px] border-t border-slate-800/80 pt-2 text-gray-400">
+          <div class="flex items-center justify-between text-[11px] border-t border-slate-800/80 pt-2 text-gray-400">
             <span>👥 {{ s.npcs.length }}位居民 · 🏪 {{ s.shops.length }}家商铺</span>
-            <span class="text-amber-400 font-mono">推荐 Lv.{{ s.recommendedLevel }}</span>
-          </span>
-        </button>
+            <span class="flex items-center gap-2">
+              <span class="text-amber-400 font-mono">推荐 Lv.{{ s.recommendedLevel }}</span>
+              <router-link
+                :to="'/vble/scenes/' + s.id"
+                class="text-cyan-300/90 hover:text-cyan-200 hover:bg-cyan-500/10 px-1.5 py-0.5 rounded font-semibold"
+                :aria-label="`打开场景档案：${s.name}`"
+                @click.stop
+              >
+                独立档案 →
+              </router-link>
+            </span>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -2042,6 +2056,7 @@
 
 <script setup lang="ts">
 import { WORLD_SCENES, WorldScene, TownShopItem, OFFICIAL_GEOGRAPHY_NOTES } from '../config/scenesConfig'
+import { GAME_DATABASE } from '../data/gameDatabase'
 import {
   getGodotNoticesByCategory,
   SCENE_ROUTE_REGRESSION_FOOTNOTE
@@ -2110,6 +2125,8 @@ const isMemberEligible = (member: QuickMember, _item: TownShopItem) => {
 }
 
 // 当前选中的场景 ID
+const archivedMonsterCount = (GAME_DATABASE.monsters || []).length
+
 const activeSceneId = ref<string>(WORLD_SCENES[0].id)
 
 // 当前选中的内容 Tab ('npcs' | 'shops' | 'monsters' | 'geography')
