@@ -34,7 +34,7 @@
               </span>
             </div>
             <h2 class="text-base sm:text-xl font-extrabold text-white">
-              🏛️ 全域 27 卷权威白皮书 × 15 大实机契约交互沙盘双向领航中枢
+              🏛️ 全域 {{ whitepapersList.length }} 卷权威白皮书 × 15 大实机契约交互沙盘双向领航中枢
             </h2>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
@@ -1946,7 +1946,7 @@ const scrollToPortal27VolHub = () => {
 }
 
 const portalDagLayers = [
-  { id: 'ALL', label: '全部 27 卷' },
+  { id: 'ALL', label: `全部 ${whitepapersList.length} 卷` },
   { id: 'L0', label: 'L0 顶层总纲 (4卷)' },
   { id: 'L1', label: 'L1 叙事编年 (5卷)' },
   { id: 'L2', label: 'L2 关卡地貌 (6卷)' },

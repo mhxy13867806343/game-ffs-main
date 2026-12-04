@@ -2285,7 +2285,7 @@ const specCertHash = ref('SPEC-SHA256-7D8E2A91F03C')
 
 const specAuditLogs = ref<Array<{ time: string; text: string; color: string }>>([
   { time: 'INIT', text: '白皮书语义溯源与契约强校验引擎已就绪。', color: 'text-teal-400' },
-  { time: 'STANDBY', text: '27 卷白皮书规范 AST 解析器待命中，输入通道畅通。', color: 'text-gray-400' }
+  { time: 'STANDBY', text: `${whitepapersList.length} 卷白皮书规范 AST 解析器待命中，输入通道畅通。`, color: 'text-gray-400' }
 ])
 
 const scrollToWhitepaperTraceabilityStudio = () => {
