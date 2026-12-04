@@ -6,7 +6,7 @@
         <span class="px-2 py-0.5 rounded bg-red-600 text-white font-bold text-[10px] md:text-[11px] animate-pulse flex-shrink-0">RELEASE</span>
         <span class="text-amber-300 font-semibold flex-shrink-0">【v2.2.372 全域{{ whitepapersList.length }}卷契约总成版】</span>
         <span class="text-gray-300 truncate text-[11px] md:text-xs">
-          【{{ whitepapersList.length }}卷权威白皮书 (VOL.01~VOL.27) × 15大交互契约沙盘工坊全量打通！五层架构 DAG (L0~L4) 一键双向直达】
+          【{{ whitepapersList.length }}卷权威白皮书 (VOL.01~VOL.27) × 交互契约沙盘工坊全量打通！五层架构 DAG (L0~L4) 一键双向直达】
         </span>
       </div>
       <div class="hidden lg:flex items-center gap-4 text-gray-400 flex-shrink-0">
@@ -34,7 +34,7 @@
               </span>
             </div>
             <h2 class="text-base sm:text-xl font-extrabold text-white">
-              🏛️ 全域 {{ whitepapersList.length }} 卷权威白皮书 × 15 大实机契约交互沙盘双向领航中枢
+              🏛️ 全域 {{ whitepapersList.length }} 卷权威白皮书 × 实机契约交互沙盘双向领航中枢
             </h2>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
