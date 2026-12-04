@@ -3,13 +3,13 @@
     <!-- 头部横幅 -->
     <div class="text-center">
       <div class="flex items-center justify-center gap-2 mb-2 flex-wrap">
-        <n-tag type="info" size="small" round class="shadow-sm">VBLE World Topology, Sky City 15-Scene Matrix &amp; 29-Resident Ledger Studio v2.2.358</n-tag>
+        <n-tag type="info" size="small" round class="shadow-sm">VBLE World Topology, Sky City 15-Scene Matrix &amp; {{ resident29Ledger.length }}-Resident Ledger Studio v2.2.358</n-tag>
         <button
           type="button"
           class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 transition-all cursor-pointer shadow-sm"
           @click="scrollToSkyCityNpcStudio"
         >
-          ☁️ 天空城15景与29居民台账直达
+          ☁️ 天空城15景与{{ resident29Ledger.length }}居民台账直达
         </button>
         <button
           type="button"
@@ -44,7 +44,7 @@
           class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-900/60 text-amber-200 border border-amber-500/40 hover:bg-amber-800/80 hover:text-white transition-all shadow-sm group"
         >
           <span>🏘️</span>
-          <span>全域NPC双选与29居民台账 (VOL.20)</span>
+          <span>全域NPC双选与{{ resident29Ledger.length }}居民台账 (VOL.20)</span>
           <span class="text-[10px] opacity-70 group-hover:translate-x-0.5 transition-transform">→</span>
         </router-link>
         <router-link
@@ -83,11 +83,11 @@
               VOL.20 &amp; VOL.21 AUTHORIZED DELIVERY LEDGER
             </span>
             <h2 class="text-base sm:text-lg font-extrabold text-white">
-              ☁️ 天空之城 15 景拓扑交付矩阵 &amp; 全域 10 批次 29 居民双选交互台账
+              ☁️ 天空之城 15 景拓扑交付矩阵 &amp; 全域 10 批次 {{ resident29Ledger.length }} 居民双选交互台账
             </h2>
           </div>
           <p class="text-xs text-gray-400 mt-1">
-            对齐《VOL.21》天空之城 15 景 14 双向边（30/30、110,923 断言通过）与《VOL.20》10 批次 29 位居民 <code>modal_lock_token</code> 模态锁双选回复台账
+            对齐《VOL.21》天空之城 15 景 14 双向边（30/30、110,923 断言通过）与《VOL.20》10 批次 {{ resident29Ledger.length }} 位居民 <code>modal_lock_token</code> 模态锁双选回复台账
           </p>
         </div>
 
