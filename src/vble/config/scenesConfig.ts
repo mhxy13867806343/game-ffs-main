@@ -104,7 +104,7 @@ export const WORLD_SCENES: WorldScene[] = [
       '驿道凉亭商业标牌实装：【晨辉郊外·路旁商亭 (ChenHui Road Pavilion)】全域第 28 处原生“道具店”矢量招牌 (shop_sign: item，偏移 -72, -168)！流浪商人胡老板草丘茶亭顶部正式挂载统一标识，保持 1.25 倍荒野金针与凤凰尾羽补给',
       '76 处独立静态场景组件与天空之城 15 景私宿主互连/全城保存恢复互操作 26/26 归档（未注册世界入口）：【天空之城 15 景静态组件、14 双向边私宿主互连原型、B 策略返航来源契约 6/6、私加载异常恢复适配器 12/12 及全城 15 景私自动档/中断档恢复回港互操作 26/26（累计 43 次跨门回港）验证归档 (sky_city_static_environment.gd / SKY_CITY_FORMAL_ENTRY_PLAN_2026-10-23.md)】、【海下神殿三层外廊/潮柱厅/沉晶坛 + 沃水塔沉塔内廊 4 景】、【通岭洞西口与通岭中腹 2 景】、【冰棱窟三层窟口/冰柱廊/静冰湖岸 3 景】、【北窟三层风口/回廊/晶腔 3 景】、【潮窟三层潮窟口/海贼藏/潮闸厅 3 景】、【雷鸣窟三层雷鸣窟口/鸣室/雷核 3 景】、【巨窟三层巨窟风门/回声厅/深渊台 3 景】、【露莎下水道三层下水道口/潮沟/泵房 3 景】、【铁矿窟三层铁矿窟口/锤厅/炉心 3 景】、【石纹窟三层石纹窟口/骨廊/牙厅 3 景】、【沃水塔地上三层地面入口/中层晶簇厅/塔顶水晶外坛 3 景】、【双叉塔四景双叉塔庭/左叉/右叉/共享双顶 4 景】、【沙脊金字塔四景沙脊入口/东阶/中宫/墓室 4 景】、【四元素祀台内室风/水/火/地四祀台 4 景】、【再生塔三层内室一层/中层/顶层 3 景】、【孤屿神殿第一层·孤屿外殿 1 景 (isle_shrine)】、【巴勒城厅与伯特城厅 2 景 (bal_hall + burt_hall)】、【萨给特议事厅 1 景 (surgate_hall)】、【园月馆独立静态布景 1 景 (gardenia_in)】、【火矶城两层室内 2 景 (karnak_keep_1 / karnak_keep_2)】、【原城镇旅店与商铺 5 景 (harmonia_inn / harmonia_shop / rusalka_inn / walz_shop / karnak_shop)】及【古卷西翼独立静态 1 景 (archive_west / archive_west_static_environment.gd，14 实体含四座 152×72 书架与两根 52×28 宫柱、书架前景遮挡 alpha 0.42/1.0 复原及 16 条公开精确路径验证)】均完成独立碰撞与 Circle16 连续寻路验证，暂未计入 StoryMapCatalog 正式开放地图'
     ],
-    image: '/images/world-map.png',
+    image: './images/world-map.png',
     npcs: [
       {
         id: 'npc_p_maid',
@@ -548,7 +548,7 @@ export const WORLD_SCENES: WorldScene[] = [
       '人鱼海湾与海底肖像全量实装：【吟游诗人·流歌 (LiuGe / npc_m_bard)】与【人鱼公主·艾莉娜 (PrincessElina / npc_m_mermaid)】正式接入海潮紫发与海绿长发金冠官方 64×64 中性肖像 (mermaid-service-neutral-v1/)，夜歌支线、人鱼鳞片赠礼与潮汐对话全景出脸',
       '人鱼信物转交三段式解耦：【吟游诗人·流歌 (LiuGe)】转交人鱼鳞片反馈正式拆分为三事件，流歌原回话全景展现肖像，交付信物与获得3枚深海珍珠系统回执精准清空肖像'
     ],
-    image: '/images/cave-explore.png',
+    image: './images/cave-explore.png',
     npcs: [
       {
         id: 'npc_boka_pirate',
@@ -770,7 +770,7 @@ export const WORLD_SCENES: WorldScene[] = [
       '赠礼暗哨肖像实装：【叛军暗哨 (RebelGuard)】帝都暗巷赠礼对话接入帝国重铠守军中性立绘 (graham-armor-neutral.png)',
       '良心工匠肖像实装：【良心工匠哈兰 (Harlan)】接入橙工作帽额镜浅绿工装官方专属中性立绘 (harlan-neutral.png)，以太赠礼对话全景出脸'
     ],
-    image: '/images/shop-preview.png',
+    image: './images/shop-preview.png',
     npcs: [
       {
         id: 'npc_f_conscience',
@@ -1081,7 +1081,7 @@ export const WORLD_SCENES: WorldScene[] = [
       '剧场伴舞线索肖像实装：【剧场伴舞 (StageDancer)】沙月大剧场后台对白正式接入官方中性肖像 (stage-dancer-neutral.png)',
       '沙漠乞丐线索肖像实装：【装瞎的老乞丐 (Beggar / npc_s_beggar)】沙月集市100G施舍与暗门线索对白正式接入官方中性肖像 (beggar-neutral.png)，收据分相展示与系统付款提示精准清脸'
     ],
-    image: '/images/party-menu.png',
+    image: './images/party-menu.png',
     npcs: [
       {
         id: 'npc_s_beggar',
@@ -1337,7 +1337,7 @@ export const WORLD_SCENES: WorldScene[] = [
       '遗迹机械人肖像实装：【自律保洁机械人 / 维护机械人 (Automaton / npc_lu_automaton)】古魔道遗迹接入金铜机壳与蓝光眼窗官方 64×64 中性肖像 (automaton-neutral.png)，免费全队复苏与全状态充能恢复对话全景出脸',
       '驻守着传奇大魔道士与贤者长老'
     ],
-    image: '/images/vfx-magitek.png',
+    image: './images/vfx-magitek.png',
     npcs: [
       {
         id: 'npc_my_scholar_medic',
@@ -1591,7 +1591,7 @@ export const WORLD_SCENES: WorldScene[] = [
       '主线九名正式 NPC 肖像复用实装：【刃无 / 半面 / 影枫 / 忆纱 / 摩陀雅 / 瓦达 / 博卡 / 苍岚 / 阿扎尔】显式白名单绑定各自原 NPC ID 正式肖像（dialogue_story_portrait_data.gd），生前瓦达使用生前稿，严核主线上下文与原目录 ID/节点/姓名/立绘四重一致',
       '主线分阶段角色与身份肖像实装：【索菲 (npc_my_sophie)】、【言昭分阶段 (旅行者 / 皇帝)】、【晨辉王 (ch00_king_order)】与【纳哈特 (nahart)】正式绑定主线节拍肖像（dialogue_story_portrait_data.gd / BEAT_RESIDENT_IDENTITIES），言昭按 beat|phase 精确区分旅行者与皇帝稿，纳哈特改名后主线正式名仍显示本人肖像'
     ],
-    image: '/images/vfx-void.png',
+    image: './images/vfx-void.png',
     npcs: [
       {
         id: 'npc_rifts_water_vendor',
@@ -2045,7 +2045,7 @@ export const WORLD_SCENES: WorldScene[] = [
       '老猎人神射手肖像实装：【神射手·枯枝 (Withered / npc_w_withered)】迷雾林枯枝树屋接入银白发眼部覆布绿披肩官方 64×64 中性肖像 (withered-neutral.png)，女王信物授予与乱打神技传承对白全景出脸',
       '精灵王子苏醒肖像实装：【精灵城·精灵王子 (ElfPrince)】接入金发金饰绿肩官方 64×64 中性肖像 (elf-prince-neutral.png)，解咒苏醒后致意对白全景出脸（沉睡状态保持旁白脱敏）'
     ],
-    image: '/images/cave-explore.png',
+    image: './images/cave-explore.png',
     npcs: [
       {
         id: 'npc_w_queen',
@@ -2278,7 +2278,7 @@ export const WORLD_SCENES: WorldScene[] = [
       '烬卫遗物交付回执三段解耦：【格寒 / 空甲 (Hollow)】交付烬卫双遗物正式拆分为三事件，格寒本人台词全景展现肖像，获得烬卫遗剑与烬卫旧甲系统回执精准清空肖像',
       '焦土孤女肖像实装：【小琳 (XiaoLin / npc_a_survivor)】焦土烬堡废墟枯井旁接入官方 64×64 中性肖像 (xiaolin-neutral.png)，两句枯井守望与石缝白花对白全景出脸'
     ],
-    image: '/images/world-map.png',
+    image: './images/world-map.png',
     npcs: [
       {
         id: 'npc_o_knight_a',
