@@ -315,7 +315,17 @@
 
           <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-gray-500">
             <span>稀有度: {{ weapon.rarity }}</span>
-            <span class="text-amber-400">禁止副手</span>
+            <span class="flex items-center gap-2">
+              <span class="text-amber-400">禁止副手</span>
+              <router-link
+                :to="'/vble/equipment/' + weapon.id"
+                class="text-cyan-300/90 hover:text-cyan-200 hover:bg-cyan-500/10 px-1.5 py-0.5 rounded font-semibold"
+                :aria-label="`打开独立档案：${weapon.name}`"
+                @click.stop
+              >
+                独立档案 →
+              </router-link>
+            </span>
           </div>
         </div>
       </div>

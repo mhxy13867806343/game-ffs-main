@@ -58,6 +58,7 @@
             <div class="flex flex-wrap gap-3 text-xs text-slate-300">
               <span>装配权限：<strong class="text-cyan-300">{{ equip.jobText }}</strong></span>
               <span>产出途径：<strong class="text-emerald-300">{{ equip.origin }}</strong></span>
+              <span v-if="equip.tailSource">兑换素材：<strong class="text-amber-300">{{ equip.tailSource }}</strong></span>
             </div>
 
             <p class="text-[11px] text-slate-500 italic">
@@ -106,6 +107,9 @@
           <router-link to="/vble/equipment">
             <n-button size="small" round secondary type="info">返回神兵图鉴</n-button>
           </router-link>
+          <router-link v-if="equip.tailSource" to="/vble/economy">
+            <n-button size="small" round secondary type="warning">返回隐士洞窟兑换</n-button>
+          </router-link>
           <router-link to="/vble/armory">
             <n-button size="small" round secondary type="warning">前往配装模拟器</n-button>
           </router-link>
@@ -134,6 +138,7 @@ interface EquipmentDetailModel {
   lore?: string
   specialPassives?: string[]
   numericStats: { label: string; value: string }[]
+  tailSource?: string
 }
 
 const route = useRoute()
@@ -178,6 +183,24 @@ const equip = computed<EquipmentDetailModel | null>(() => {
       effect: catalogItem.effect || '未收录特效说明',
       statsText: catalogItem.stats || '未收录属性面板原文',
       sourceLabel: '神兵图鉴',
+      numericStats: []
+    }
+  }
+
+  // 与经济页彩尾神器列表同源：GAME_DATABASE.tail_weapons
+  const tailItem = (GAME_DATABASE.tail_weapons || []).find((e: any) => e.id === id)
+  if (tailItem) {
+    return {
+      id: tailItem.id,
+      name: tailItem.name,
+      typeName: tailItem.type || '未标注槽位',
+      rarityText: tailItem.rarity || '未标注稀有度',
+      jobText: tailItem.job || '未标注职业权限',
+      origin: tailItem.origin || '未标注产出途径',
+      effect: tailItem.effect || '未收录特效说明',
+      statsText: tailItem.stats || '未收录属性面板原文',
+      sourceLabel: '彩尾神器图鉴',
+      tailSource: tailItem.tail_source || undefined,
       numericStats: []
     }
   }

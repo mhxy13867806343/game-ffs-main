@@ -956,7 +956,7 @@ const allIndexedResults = computed(() => {
         categoryName: '彩尾神器',
         icon: '🦊',
         tagType: 'warning',
-        sourcePath: '/vble/economy',
+        sourcePath: `/vble/equipment/${tw.id}`,
         desc: tw.effect,
         extra: `兑换素材: ${tw.tail_source} · ${tw.stats}`,
         raw: tw
