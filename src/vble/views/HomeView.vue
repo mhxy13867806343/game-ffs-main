@@ -1233,6 +1233,8 @@ import { WORLD_SCENES } from '../config/scenesConfig'
 import { dungeonProgression } from '../config/dungeonProgression'
 import { whitepapersList } from '../config/docsConfig'
 import { resident29Ledger } from '../config/residentLedgerConfig'
+import { voidCastleBossesList, voidCastleBossStageCount, voidCastleSolBoss } from '../config/voidCastleBossesConfig'
+import { solarPlanets } from '../config/celestialConfig'
 import { GAME_DATABASE } from '../data/gameDatabase'
 
 import { useMessage } from 'naive-ui'
@@ -1308,7 +1310,7 @@ const allSubsystems = [
   { title: '全地形载具矩阵', icon: '🛸', path: '/vble/vehicles', tag: `${vehicleArchiveCount} Vehicles`, desc: '海陆空潜巡航模拟器' },
   { title: '召唤兽契约', icon: '🐉', path: '/vble/summons', tag: `${summonArchiveCount} Summons`, desc: '合体极意与真实伤害' },
   { title: '世界首领机制', icon: '⚔️', path: '/vble/boss-tactics', tag: `${bossTacticsList.length} Bosses`, desc: '神龙海啸与斩铁试炼' },
-  { title: '虚空引力场推演', icon: '🌌', path: '/vble/celestial', tag: '9 Planets', desc: '太阳系行星引力场' },
+  { title: '虚空引力场推演', icon: '🌌', path: '/vble/celestial', tag: `${solarPlanets.length} Planets`, desc: '太阳系行星引力场' },
   { title: '宏观经济与调合', icon: '⚗️', path: '/vble/economy', tag: 'Mix Lab', desc: '药剂质变与尾巴兑换' },
   { title: '着色粒子画廊', icon: '🖼️', path: '/vble/gallery', tag: 'VFX Shader', desc: '着色器调参与显存预估' },
   { title: '英雄成长六维', icon: '👥', path: '/vble/characters', tag: `${characterArchiveCount} Heroes`, desc: '光暗主角1~99级曲线' },
@@ -1957,7 +1959,7 @@ const portal27VolumesList = [
   { vol: 'VOL.06', layer: 'L2', badge: '9×7地形矩阵', title: '多维载具与乘降状态机', contractSummary: '7大载具参数、9×7地形停靠矩阵 (LandingCheck)、黑鸟密林降落与3秒返巢', docPath: '/vble/docs/06_TRAVEL_VEHICLES', studioPath: '/vble/vehicles', studioLabel: '全地形载具工坊' },
   { vol: 'VOL.07', layer: 'L1', badge: 'SQ-01~10', title: '十大史诗支线与娱乐设施', contractSummary: 'SQ-01~10支线总表、SQ-04第18章截止状态机、斗技场置换与赛鸟赔率 (≥1.2x)', docPath: '/vble/docs/07_SIDEQUESTS_SECRETS', studioPath: '/vble/sidequests', studioLabel: '支线与赛鸟工坊' },
   { vol: 'VOL.08', layer: 'L0', badge: 'v1→v5迁移', title: '系统架构与三层持久化', contractSummary: 'schema_version v1→v5逐级迁移、Slot 0 30s节流、SAVE-E01~05与通关S级计分器', docPath: '/vble/docs/08_SYSTEM_ARCHITECTURE', studioPath: '/vble/systems', studioLabel: '系统架构工坊' },
-  { vol: 'VOL.09', layer: 'L2', badge: '23首领SQLite', title: '虚空天体与终焉空间', contractSummary: '虚空城4阶段23首领SQLite参数表（8水晶+5五行灵神+9行星守护者+太阳神360,000 HP）', docPath: '/vble/docs/09_VOID_CASTLE', studioPath: '/vble/celestial', studioLabel: '虚空23首领工坊' },
+  { vol: 'VOL.09', layer: 'L2', badge: `${voidCastleBossesList.length}首领台账`, title: '虚空天体与终焉空间', contractSummary: `虚空城四阶段${voidCastleBossesList.length}首领参数表（${voidCastleBossStageCount('crystals')}水晶+${voidCastleBossStageCount('elements')}五行灵神+${voidCastleBossStageCount('planets')}行星守护者+${voidCastleSolBoss?.name ?? '未收录'}）`, docPath: '/vble/docs/09_VOID_CASTLE', studioPath: '/vble/celestial', studioLabel: `虚空${voidCastleBossesList.length}首领工坊` },
   { vol: 'VOL.10', layer: 'L1', badge: '地月正逆五行', title: '编年史与五大元素 (VOL.10)', contractSummary: '地面/地下八水晶分布、地球正五行 vs 月球逆五行 (1.50x克制/0.75x相生) 矩阵', docPath: '/vble/docs/10_CRYSTALS_ELEMENTS', studioPath: '/vble/story', studioLabel: '地月五行工坊' },
   { vol: 'VOL.11', layer: 'L4', badge: '限回合公式', title: '首领与宝箱怪回合限制专规', contractSummary: 'T_limit = max(2, T_base - floor(max(0,AvgLv-RecLv)/3)*2) 与神龙20/3回合双档', docPath: '/vble/docs/11_TURN_LIMIT_SPEC', studioPath: '/vble/battle-tactics', studioLabel: '限回合战术工坊' },
   { vol: 'VOL.12', layer: 'L4', badge: '320穿透/猜拳', title: '突发抉择、猜拳与史莱姆克制', contractSummary: '首批3只史莱姆 (ff1_pr_027/029/044) >=320物穿破防、古王陵与神将三局两胜猜拳', docPath: '/vble/docs/12_BATTLE_EVENTS_RPS', studioPath: '/vble/battle-tactics', studioLabel: '猜拳与史莱姆工坊' },
@@ -1969,7 +1971,7 @@ const portal27VolumesList = [
   { vol: 'VOL.18', layer: 'L4', badge: '复利削减契约', title: '多阶段首领与剧情削减技', contractSummary: 'BattleAttributeDrain 复利衰减 V_next=max(1,floor(V_cur*(1-r))) 与Lv.3破甲附加', docPath: '/vble/docs/18_MULTI_PHASE_BOSS_SKILLS', studioPath: '/vble/boss-tactics', studioLabel: '复利削减模拟器' },
   { vol: 'VOL.19', layer: 'L1', badge: '亡语殉爆公式', title: '冥界骨王与死神系列设计', contractSummary: '死神亡语殉爆 (0.40*HeroHP + 1.20*BossMATK)、护盾×0.6与和解/死战/封印三抉择', docPath: '/vble/docs/19_SKELETON_REAPER_MYTH', studioPath: '/vble/boss-tactics', studioLabel: '死神殉爆工坊' },
   { vol: 'VOL.20', layer: 'L1', badge: `10批次${resident29Ledger.length}居民`, title: '全域 NPC 交互与抉择分支', contractSummary: `10批次${resident29Ledger.length}位核心居民可选回复台账与 modal_lock_token 模态锁状态机`, docPath: '/vble/docs/20_NPC_INTERACTIONS', studioPath: '/vble/scenes', studioLabel: `${resident29Ledger.length}居民交互工坊` },
-  { vol: 'VOL.21', layer: 'L2', badge: '15场景矩阵', title: '王城建筑群、圣墓与天空之城', contractSummary: '天空之城 15 场景交付矩阵 (sky_city_port ~ zenith_throne) 与 30 城镇招牌台账', docPath: '/vble/docs/21_SKY_CITY_TOWNS', studioPath: '/vble/scenes', studioLabel: '天空之城15景工坊' },
+  { vol: 'VOL.21', layer: 'L2', badge: '15场景矩阵', title: '王城建筑群、圣墓与天空之城', contractSummary: '天空之城 15 场景交付矩阵 (sky_city_port ~ zenith_throne)', docPath: '/vble/docs/21_SKY_CITY_TOWNS', studioPath: '/vble/scenes', studioLabel: '天空之城15景工坊' },
   { vol: 'VOL.22', layer: 'L2', badge: 'AMZ-01~10', title: '亚马逊雨林原始生态与巨兽', contractSummary: '10大雨林生物参数、电影误区辟谣 (AMZ-AC-01) 与库鲁皮拉 Eco_Damage 戒律状态机', docPath: '/vble/docs/22_AMAZON_ECOLOGY', studioPath: '/vble/monsters', studioLabel: '亚马逊生态工坊' },
   { vol: 'VOL.23', layer: 'L2', badge: 'RMR-T01~T09', title: '陨星之礁探索区域首版方案', contractSummary: '(2428,320) 航海船靠岸登礁/南侧返海还原船态与 RMR-T01~T09 验收测试集', docPath: '/vble/docs/23_RUIN_METEOR_REEF', studioPath: '/vble/dungeons', studioLabel: '陨星之礁登礁工坊' },
   { vol: 'VOL.24', layer: 'L0', badge: '切图7步状态机', title: '全域场景生成与无缝流转', contractSummary: '章节 ↔ 节拍映射桥、PALETTE_CRYSTAL/EMPIRE 色盘与 Ch.23 开放8人编成', docPath: '/vble/docs/24_SCENE_GENERATION', studioPath: '/vble/story', studioLabel: '场景流转色盘工坊' },

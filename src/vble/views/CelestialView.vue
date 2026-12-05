@@ -7,7 +7,7 @@
         <div>
           <div class="flex items-center gap-2 mb-2">
             <span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 font-mono font-bold text-xs border border-purple-500/30">
-              VBLE Celestial Singularity, 23 Void Castle Bosses &amp; Sol Invictus Studio v2.2.360
+              VBLE Celestial Singularity, {{ voidCastleBossesList.length }} Void Castle Bosses &amp; Sol Invictus Studio v2.2.360
             </span>
             <span class="text-xs text-gray-400">虚空城堡{{ void23BossesList.length }}首领参数总表与终焉星体引力矩阵</span>
           </div>
@@ -148,7 +148,7 @@
             </h2>
           </div>
           <p class="text-xs text-gray-400 mt-1">
-            完整收录《VOL.09》已收录水晶、圣所、行星守卫与真终局根源首领「太阳·终焉神威 (`boss_sol_invictus`, HP 360,000, 25形态5动)」SQLite 注册参数
+            完整收录《VOL.09》已收录水晶、圣所、行星守卫与真终局根源首领「{{ voidCastleSolBoss?.name ?? '未收录' }} (`{{ voidCastleSolBoss?.id ?? '未收录' }}`{{ voidCastleSolBoss ? ', HP ' + voidCastleSolBoss.hp.toLocaleString() : '' }})」已收录参数。形态轮换与动作数未收录。
           </p>
         </div>
 
@@ -228,7 +228,7 @@
       <div class="p-3 rounded-xl bg-purple-950/25 border border-purple-500/30 text-[11px] text-gray-300 space-y-1">
         <div class="font-bold text-purple-300">📌 VOL.09 §9.3 跨卷与跨配置一致性口径说明 (VOID-C01 / VOID-C02)：</div>
         <div>• <strong>VOID-C01（五行 vs 四元虚空）</strong>：虚空城第二阶段 SQLite 阵眼群战严格采用东方五行 <code>element_metal / wood / water / fire / earth</code> 五灵同台；门户星象仪则展示西方四元素加虚空（风/水/火/土/虚）。</div>
-        <div>• <strong>VOID-C02（双层终局首领）</strong>：第 4 阶表层终局为 <code>neo_exdeath</code>（HP 500,000），击败虚空法则后的日核真终局根源首领为 <code>boss_sol_invictus</code>（太阳·终焉神威，HP 360,000，25 形态轮换 + 拟态心控）。</div>
+        <div>• <strong>VOID-C02（双层终局首领）</strong>：第 4 阶表层终局为 <code>neo_exdeath</code>（HP 未收录），击败虚空法则后的日核真终局根源首领为 <code>{{ voidCastleSolBoss?.id ?? '未收录' }}</code>（{{ voidCastleSolBoss?.name ?? '未收录' }}{{ voidCastleSolBoss ? '，HP ' + voidCastleSolBoss.hp.toLocaleString() : '' }}；形态轮换与拟态心控未收录）。</div>
       </div>
     </div>
 
@@ -1927,6 +1927,7 @@
 import { ref, computed, watch, onUnmounted } from 'vue'
 import { useMessage } from 'naive-ui'
 import { voidStages, solarPlanets, fiveElements, type VoidStage } from '../config/celestialConfig'
+import { voidCastleBossesList, voidCastleSolBoss } from '../config/voidCastleBossesConfig'
 
 const message = useMessage()
 
@@ -3528,31 +3529,7 @@ const scrollToVoid23BossStudio = () => {
 const selectedVoid23Stage = ref<'all' | 'crystals' | 'elements' | 'planets' | 'sol'>('all')
 const void23Filter = ref('')
 
-const void23BossesList = [
-  { stage: 'crystals', stageName: '第一阶段：已收录水晶', id: 'crystal_water', name: '水之水晶', hp: 72000, atk: 160, def: 65, mdef: 80, spd: 55, rewards: '5,000 / 8,000 / 30', ai: 'ai_crystal_omni' },
-  { stage: 'crystals', stageName: '第一阶段：已收录水晶', id: 'crystal_fire', name: '火之水晶', hp: 75000, atk: 175, def: 60, mdef: 75, spd: 58, rewards: '5,000 / 8,000 / 30', ai: 'ai_crystal_omni' },
-  { stage: 'crystals', stageName: '第一阶段：已收录水晶', id: 'crystal_earth', name: '土之水晶', hp: 88000, atk: 190, def: 90, mdef: 60, spd: 42, rewards: '5,000 / 8,000 / 30', ai: 'ai_crystal_omni' },
-  { stage: 'crystals', stageName: '第一阶段：已收录水晶', id: 'crystal_wood', name: '木之水晶', hp: 70000, atk: 150, def: 55, mdef: 85, spd: 50, rewards: '5,000 / 8,000 / 30', ai: 'ai_crystal_omni' },
-  { stage: 'crystals', stageName: '第一阶段：已收录水晶', id: 'crystal_light', name: '光明水晶', hp: 80000, atk: 165, def: 75, mdef: 95, spd: 60, rewards: '5,000 / 8,000 / 30', ai: 'ai_crystal_omni' },
-  { stage: 'crystals', stageName: '第一阶段：已收录水晶', id: 'crystal_dark', name: '黑暗水晶', hp: 82000, atk: 185, def: 70, mdef: 70, spd: 62, rewards: '5,000 / 8,000 / 30', ai: 'ai_crystal_omni' },
-  { stage: 'crystals', stageName: '第一阶段：已收录水晶', id: 'crystal_wind', name: '风之水晶', hp: 68000, atk: 155, def: 50, mdef: 65, spd: 75, rewards: '5,000 / 8,000 / 30', ai: 'ai_crystal_omni' },
-  { stage: 'crystals', stageName: '第一阶段：已收录水晶', id: 'crystal_thunder', name: '雷之水晶', hp: 76000, atk: 180, def: 62, mdef: 70, spd: 65, rewards: '5,000 / 8,000 / 30', ai: 'ai_crystal_omni' },
-  { stage: 'elements', stageName: '第二阶段：五行圣所', id: 'element_metal', name: '金行灵神', hp: 95000, atk: 200, def: 120, mdef: 60, spd: 48, rewards: '6,000 / 10,000 / 35', ai: 'ai_element_metal' },
-  { stage: 'elements', stageName: '第二阶段：五行圣所', id: 'element_wood', name: '木行灵神', hp: 85000, atk: 150, def: 70, mdef: 110, spd: 52, rewards: '6,000 / 10,000 / 35', ai: 'ai_element_wood' },
-  { stage: 'elements', stageName: '第二阶段：五行圣所', id: 'element_water', name: '水行灵神', hp: 90000, atk: 165, def: 80, mdef: 100, spd: 56, rewards: '6,000 / 10,000 / 35', ai: 'ai_element_water' },
-  { stage: 'elements', stageName: '第二阶段：五行圣所', id: 'element_fire', name: '火行灵神', hp: 92000, atk: 220, def: 75, mdef: 75, spd: 64, rewards: '6,000 / 10,000 / 35', ai: 'ai_element_fire' },
-  { stage: 'elements', stageName: '第二阶段：五行圣所', id: 'element_earth', name: '土行灵神', hp: 105000, atk: 210, def: 110, mdef: 70, spd: 40, rewards: '6,000 / 10,000 / 35', ai: 'ai_element_earth' },
-  { stage: 'planets', stageName: '第三阶段：已收录行星', id: 'planet_mercury', name: '水星守卫·墨丘利', hp: 95000, atk: 205, def: 75, mdef: 85, spd: 95, rewards: '12,000 / 15,000 / 50', ai: 'ai_planet_mercury' },
-  { stage: 'planets', stageName: '第三阶段：已收录行星', id: 'planet_venus', name: '金星守卫·维纳斯', hp: 102000, atk: 185, def: 80, mdef: 110, spd: 72, rewards: '12,000 / 15,000 / 50', ai: 'ai_planet_venus' },
-  { stage: 'planets', stageName: '第三阶段：已收录行星', id: 'planet_earth', name: '地球守卫·盖亚', hp: 120000, atk: 215, def: 115, mdef: 95, spd: 60, rewards: '12,000 / 15,000 / 50', ai: 'ai_planet_earth' },
-  { stage: 'planets', stageName: '第三阶段：已收录行星', id: 'planet_mars', name: '火星守卫·阿瑞斯', hp: 115000, atk: 245, def: 85, mdef: 70, spd: 78, rewards: '12,000 / 15,000 / 50', ai: 'ai_planet_mars' },
-  { stage: 'planets', stageName: '第三阶段：已收录行星', id: 'planet_jupiter', name: '木星守卫·朱庇特', hp: 135000, atk: 225, def: 95, mdef: 115, spd: 68, rewards: '15,000 / 20,000 / 60', ai: 'ai_planet_jupiter' },
-  { stage: 'planets', stageName: '第三阶段：已收录行星', id: 'planet_saturn', name: '土星守卫·萨图恩', hp: 128000, atk: 210, def: 125, mdef: 100, spd: 55, rewards: '15,000 / 20,000 / 60', ai: 'ai_planet_saturn' },
-  { stage: 'planets', stageName: '第三阶段：已收录行星', id: 'planet_uranus', name: '天王星守卫·乌拉诺斯', hp: 122000, atk: 195, def: 90, mdef: 120, spd: 74, rewards: '15,000 / 20,000 / 60', ai: 'ai_planet_uranus' },
-  { stage: 'planets', stageName: '第三阶段：已收录行星', id: 'planet_neptune', name: '海王星守卫·涅普顿', hp: 130000, atk: 200, def: 95, mdef: 125, spd: 76, rewards: '15,000 / 20,000 / 60', ai: 'ai_planet_neptune' },
-  { stage: 'planets', stageName: '第三阶段：已收录行星', id: 'planet_pluto', name: '冥王星守卫·普路托', hp: 140000, atk: 230, def: 105, mdef: 130, spd: 70, rewards: '18,000 / 25,000 / 75', ai: 'ai_planet_pluto' },
-  { stage: 'sol', stageName: '第四阶段：终焉日核', id: 'boss_sol_invictus', name: '太阳·终焉神威', hp: 360000, atk: 260, def: 130, mdef: 130, spd: 88, rewards: '50,000 / 99,999 / 100', ai: 'ai_sol_invictus' }
-]
+const void23BossesList = voidCastleBossesList
 
 const void23StageCount = (stage: 'crystals' | 'elements' | 'planets' | 'sol') =>
   void23BossesList.filter(b => b.stage === stage).length
