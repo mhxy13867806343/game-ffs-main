@@ -3,6 +3,7 @@
  * 对应 news-world/new-world/ 及 news-world/agent-work/ 的完整白皮书索引。
  */
 
+import { jobsList } from './jobsConfig'
 import { resident29Ledger } from './residentLedgerConfig'
 import { voidCastleBossesList } from './voidCastleBossesConfig'
 
@@ -53,7 +54,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '04_JOB_SYSTEM',
     title: '职业体系与转职成长 (Job System & Growth)',
     category: '角色成长',
-    summary: '26 大职业矩阵、四水晶解锁批次、熟练度 AP 递增模型、自由人/模仿士全能力继承协议。',
+    summary: `已收录 ${jobsList.length} 职业矩阵、四水晶解锁批次、熟练度 AP 递增模型、自由人/模仿士全能力继承协议。`,
     keyFeatures: ['四水晶碎片解锁批次', 'AP职业等级成长表', '二刀流与乱打双持', '自由人/模仿士继承法则', '门户对照：双持/融合/回忆士超限', '门户对照：水晶批次与AP验算'],
     relatedRoute: { label: '职业转职矩阵', path: '/vble/jobs', icon: '🛡️' }
   },
