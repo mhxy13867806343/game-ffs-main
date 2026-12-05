@@ -167,11 +167,11 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sky-900/40 pb-2.5">
         <div class="flex items-center gap-2">
           <span class="text-xl">🌐</span>
-          <h3 class="text-base sm:text-lg font-bold text-sky-300">大陆 · 北境通路九图互联拓扑与查询系统 (NorthernRouteQueryModel)</h3>
+          <h3 class="text-base sm:text-lg font-bold text-sky-300">大陆 · 北境通路互联拓扑与查询系统 (NorthernRouteQueryModel)</h3>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap">
-          <n-tag type="info" size="small" round>9 大白名单地图</n-tag>
-          <n-tag type="success" size="small" round>4 大大陆根入口</n-tag>
+          <n-tag type="info" size="small" round>已收录白名单地图</n-tag>
+          <n-tag type="success" size="small" round>已收录大陆根入口</n-tag>
           <n-tag type="warning" size="small" round>纯投影只读安全</n-tag>
         </div>
       </div>

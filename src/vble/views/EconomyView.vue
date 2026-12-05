@@ -974,7 +974,7 @@
             <span>🏛️</span> 全域黑市跨次元秘宝拍卖行与动态通胀汇率推演工坊
           </h2>
           <p class="text-xs text-gray-300 mt-1 max-w-3xl leading-relaxed">
-            穿梭于次元裂隙的黑市神秘会所：实时模拟 4 大极罕拍品动态竞价落槌、4 位个性 NPC 豪客实时举牌、多币种动态通胀汇率联动折算与 SHA-256 交易凭证一键导出。
+            穿梭于次元裂隙的黑市神秘会所：实时模拟 {{ marketLotsList.length }} 件极罕拍品动态竞价落槌、{{ npcBidders.length }} 位个性 NPC 豪客实时举牌、多币种动态通胀汇率联动折算与 SHA-256 交易凭证一键导出。
           </p>
         </div>
 
