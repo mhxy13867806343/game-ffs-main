@@ -85,7 +85,7 @@
           <router-link to="/vble/scenes">
             <n-button type="info" size="medium" round secondary class="shadow-md">
               <template #icon><span>🗺️</span></template>
-              97处全域风土
+              {{ OFFICIAL_GEOGRAPHY_NOTES.length }} 处全域风土
             </n-button>
           </router-link>
           <router-link to="/vble/docs">
@@ -1842,6 +1842,7 @@ import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
 import { mainStoryBeatsList } from '../config/mainStoryBeatsConfig'
 import { twelveRelicsList } from '../config/twelveRelicsConfig'
+import { OFFICIAL_GEOGRAPHY_NOTES } from '../config/scenesConfig'
 import type { MainStoryBeat } from '../config/mainStoryBeatsConfig'
 
 const message = useMessage()

@@ -1494,7 +1494,7 @@
         </div>
       </div>
     </n-modal>
-    <!-- 九十七张全域场景生态、光影天气系统与世界漫游工坊 (v2.2.323 重磅实装) -->
+    <!-- 已收录场景生态、光影天气系统与世界漫游工坊 (v2.2.323 重磅实装) -->
     <div id="scenes-weather-roaming-studio" class="scenes-weather-roaming-studio p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-slate-900/95 via-emerald-950/20 to-slate-900/95 border border-emerald-500/40 shadow-[0_0_40px_rgba(16,185,129,0.15)] space-y-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-emerald-500/30 pb-4">
         <div>
@@ -1507,7 +1507,7 @@
             </span>
           </div>
           <h2 class="text-xl sm:text-2xl font-black text-white mt-1 flex items-center gap-2">
-            <span>🌤️</span> 九十七张全域场景生态、光影天气系统与世界漫游工坊
+            <span>🌤️</span> 已收录场景生态、光影天气系统与世界漫游工坊
           </h2>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl">
             覆盖雷暴极光、荒漠沙暴、霜冻暴雪与幽冥以太雨等 {{ weatherArchetypes.length }} 种气候，支持 24 小时昼夜光影烘焙、气候属性动态共振与 Godot 4.6 LTS 底层漫游摄像机。
@@ -1640,7 +1640,7 @@
 
         <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between">
           <div>
-            <div class="text-xs font-bold text-white">九十七张场景无缝热流式预载</div>
+            <div class="text-xs font-bold text-white">已收录场景无缝热流式预载</div>
             <div class="text-[10px] text-gray-400 mt-0.5">进出建筑与城镇无黑屏加载转场</div>
           </div>
           <n-switch v-model:value="enableSeamlessSceneStreamPreload" size="small" />
@@ -2705,7 +2705,7 @@ const copyPlanarScript = () => {
 
 
 // ==========================================
-// 九十七张全域场景生态、光影天气系统与世界漫游工坊 (v2.2.323)
+// 已收录场景生态、光影天气系统与世界漫游工坊 (v2.2.323)
 // ==========================================
 const scrollToWeatherRoamingStudio = () => {
   document.getElementById('scenes-weather-roaming-studio')?.scrollIntoView({ behavior: 'smooth' })
@@ -2787,7 +2787,7 @@ const roamingFrameLatencyMs = computed(() => {
 })
 
 const weatherTierBadge = computed(() => {
-  if (weatherImmersionFidelityPct.value > 97 && roamingFrameLatencyMs.value <= 3.8) return 'EX·全域九十七张无缝生态神话'
+  if (weatherImmersionFidelityPct.value > 97 && roamingFrameLatencyMs.value <= 3.8) return 'EX·全域已收录场景无缝生态神话'
   if (weatherImmersionFidelityPct.value > 94) return 'SSS·次世代动态光影气候殿堂'
   if (weatherImmersionFidelityPct.value > 90) return 'SS·高拟真环境光影漫游'
   return 'S·标准世界天气生态'
@@ -2876,7 +2876,7 @@ const weatherScriptCodes = {
   controller: `class_name ScenesWeatherCycleController
 extends Node
 
-## 最终幻想：时空之轮 - 九十七张场景昼夜光影与气候周期控制器
+## 最终幻想：时空之轮 - 已收录场景昼夜光影与气候周期控制器
 ## 文件路径: res://scripts/scenes/scenes_weather_cycle_controller.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
