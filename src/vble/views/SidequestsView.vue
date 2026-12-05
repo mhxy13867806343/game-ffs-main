@@ -794,7 +794,7 @@
         <div class="space-y-1.5 pt-1 border-t border-slate-800">
           <div class="flex items-center justify-between text-[10px] text-gray-400 font-bold">
             <span>消耗石板额度解封 {{ sealedWeaponOptionsToUnseal.length }} 件法定武器 (选一件解封 -1 额度):</span>
-            <span class="text-amber-400 font-mono">已解封: {{ unsealedWeaponsList.length }} / 11 件</span>
+            <span class="text-amber-400 font-mono">已解封: {{ unsealedWeaponsList.length }} / {{ sealedAltarWeaponIds.length }} 件</span>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <n-select
@@ -2359,6 +2359,7 @@
 import { ref, computed, onUnmounted } from 'vue'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
+import { sealedAltarWeaponIds } from '../config/legendaryWeaponIdsConfig'
 
 const ribbonImmunityStatuses = ['中毒', '致盲', '沉默', '石化', '混乱', '睡眠', '减速', '停止', '死之宣告'] as const
 
