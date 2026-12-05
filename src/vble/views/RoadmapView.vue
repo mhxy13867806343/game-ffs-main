@@ -1250,7 +1250,7 @@ const epochList: Epoch[] = [
       'Web 门户配装器与实机存档无缝双向双端同步',
       '高难首领攻坚回放分析仪与 ATB 轴时间戳导出',
       '魔兽使魔物牧场捕获饲养与寻宝派遣系统',
-      '全域 97 图探索 100% 成就勋章与社区 MOD SDK'
+      `全域 ${WORLD_SCENES.length} 图与 ${OFFICIAL_GEOGRAPHY_NOTES.length} 篇风土志探索 100% 成就勋章与社区 MOD SDK`
     ],
     techPrereqs: [
       'WebSocket / WebRTC 低延迟端云协同与加密双工',
@@ -1494,7 +1494,7 @@ const features = ref<FeaturePlan[]>([
   },
   {
     id: 'feat-exploration-master',
-    title: '全域 97 图探索 100% 收集成就与专属坐骑',
+    title: `全域 ${WORLD_SCENES.length} 图与 ${OFFICIAL_GEOGRAPHY_NOTES.length} 篇风土志探索 100% 收集成就与专属坐骑`,
     icon: '🏆',
     status: 'planned',
     statusLabel: '已列入规划',

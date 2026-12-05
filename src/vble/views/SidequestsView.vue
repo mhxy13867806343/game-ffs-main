@@ -3727,7 +3727,7 @@ const epochQuestArchetypes = [
     tagClass: 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30',
     desc: '游走于各时代次元裂隙黑市商会，激活跨时空随身以太仓库与绝版道具暗拍权。',
     inheritanceReward: '跨时空以太无限仓 / 9折暗拍',
-    epochSpan: '全域 97 场景黑市暗巷流窜'
+    epochSpan: '全域已收录场景黑市暗巷流窜'
   }
 ]
 
