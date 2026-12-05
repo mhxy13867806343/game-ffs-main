@@ -1052,7 +1052,7 @@
               </span>
             </h3>
             <p class="text-xs text-gray-400 mt-0.5">
-              联动同伴存活、12神兵封印、虚空稳定度、欧米茄神龙讨伐与圣典智慧，解算最终世界收敛态与隐藏真结局。
+              联动同伴存活、{{ twelveRelicsList.length }}神兵封印、虚空稳定度、欧米茄神龙讨伐与圣典智慧，解算最终世界收敛态与隐藏真结局。
             </p>
           </div>
         </div>
@@ -1107,20 +1107,20 @@
               </div>
             </div>
 
-            <!-- 参数 2：12太古封印神兵解封数 -->
+            <!-- 参数 2：已收录太古封印神兵解封数 -->
             <div class="space-y-1.5">
               <div class="flex items-center justify-between text-xs">
                 <span class="text-gray-300 font-semibold flex items-center gap-1.5">
-                  <span>⚔️</span> 库扎封印城12神兵解封数
+                  <span>⚔️</span> 库扎封印城{{ twelveRelicsList.length }}神兵解封数
                 </span>
-                <span class="font-mono font-bold text-cyan-300">{{ unsealedWeaponsCount }} / 12 把</span>
+                <span class="font-mono font-bold text-cyan-300">{{ unsealedWeaponsCount }} / {{ twelveRelicsList.length }} 把</span>
               </div>
-              <n-slider v-model:value="unsealedWeaponsCount" :step="1" :min="0" :max="12" />
+              <n-slider v-model:value="unsealedWeaponsCount" :step="1" :min="0" :max="twelveRelicsList.length" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono">
                 <span>0把 (纯肉身抗衡)</span>
                 <span>4把 (基础觉醒)</span>
                 <span>8把 (中枢贯通)</span>
-                <span>12把 (太古圆满)</span>
+                <span>{{ twelveRelicsList.length }}把 (太古圆满)</span>
               </div>
             </div>
 
@@ -1297,7 +1297,7 @@
               </div>
               <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/80 text-center">
                 <div class="text-[10px] text-gray-400">神兵解封完整度</div>
-                <div class="text-base font-bold text-amber-400 font-mono mt-0.5">{{ Math.round(unsealedWeaponsCount / 12 * 100) }}%</div>
+                <div class="text-base font-bold text-amber-400 font-mono mt-0.5">{{ Math.round(unsealedWeaponsCount / twelveRelicsList.length * 100) }}%</div>
                 <div class="text-[9px] text-gray-500">太古武装矩阵</div>
               </div>
               <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/80 text-center">
@@ -1841,6 +1841,7 @@ import { ref, computed, reactive } from 'vue'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
 import { mainStoryBeatsList } from '../config/mainStoryBeatsConfig'
+import { twelveRelicsList } from '../config/twelveRelicsConfig'
 import type { MainStoryBeat } from '../config/mainStoryBeatsConfig'
 
 const message = useMessage()
@@ -1873,7 +1874,7 @@ const switchToEpicChronicleStudio = () => {
 
 // 宿命结局推演沙盘状态
 const heroSurvivalRate = ref(100)
-const unsealedWeaponsCount = ref(12)
+const unsealedWeaponsCount = ref(twelveRelicsList.length)
 const singularityStability = ref(95)
 const omegaShinryuDefeated = ref(true)
 const sacredKnowledgeRate = ref(90)
@@ -2019,7 +2020,7 @@ const allEndingsList: EndingData[] = [
 const applyEndingPreset = (presetKey: string) => {
   if (presetKey === 'true_canon') {
     heroSurvivalRate.value = 100
-    unsealedWeaponsCount.value = 12
+    unsealedWeaponsCount.value = twelveRelicsList.length
     singularityStability.value = 98
     omegaShinryuDefeated.value = true
     sacredKnowledgeRate.value = 95
@@ -2051,7 +2052,7 @@ const applyEndingPreset = (presetKey: string) => {
     message.info('已装载预设：贤者隐世传承 (卡纳克传世法典)')
   } else if (presetKey === 'cosmic_transcend') {
     heroSurvivalRate.value = 100
-    unsealedWeaponsCount.value = 12
+    unsealedWeaponsCount.value = twelveRelicsList.length
     singularityStability.value = 100
     omegaShinryuDefeated.value = true
     sacredKnowledgeRate.value = 100
@@ -2059,7 +2060,7 @@ const applyEndingPreset = (presetKey: string) => {
     message.success('已装载预设：太古逆熵终极超越 (破界弑神)')
   } else {
     heroSurvivalRate.value = 100
-    unsealedWeaponsCount.value = 12
+    unsealedWeaponsCount.value = twelveRelicsList.length
     singularityStability.value = 95
     omegaShinryuDefeated.value = true
     sacredKnowledgeRate.value = 90
@@ -2071,7 +2072,7 @@ const applyEndingPreset = (presetKey: string) => {
 const destinyRating = computed(() => {
   let score = 0
   score += heroSurvivalRate.value * 3.5
-  score += (unsealedWeaponsCount.value / 12) * 200
+  score += (unsealedWeaponsCount.value / twelveRelicsList.length) * 200
   score += singularityStability.value * 2.5
   if (omegaShinryuDefeated.value) score += 100
   score += sacredKnowledgeRate.value * 1.0
@@ -2086,11 +2087,11 @@ const calculateEndingMatch = (endingId: string) => {
   const sac = selfSacrificeChoice.value
 
   if (endingId === 'END-TRANSCEND-07') {
-    let score = (weapons / 12) * 30 + (survival / 100) * 20 + (stab / 100) * 20 + (boss ? 20 : 0) + (sac === 'galuf_spirit' ? 10 : 0)
+    let score = (weapons / twelveRelicsList.length) * 30 + (survival / 100) * 20 + (stab / 100) * 20 + (boss ? 20 : 0) + (sac === 'galuf_spirit' ? 10 : 0)
     return Math.min(100, Math.round(score))
   }
   if (endingId === 'END-TRUE-01') {
-    let score = (weapons / 12) * 35 + (survival / 100) * 25 + (stab / 100) * 20 + (boss ? 20 : 0)
+    let score = (weapons / twelveRelicsList.length) * 35 + (survival / 100) * 25 + (stab / 100) * 20 + (boss ? 20 : 0)
     return Math.min(100, Math.round(score))
   }
   if (endingId === 'END-SACRIFICE-02') {
@@ -2102,7 +2103,7 @@ const calculateEndingMatch = (endingId: string) => {
     return Math.min(100, Math.round(score))
   }
   if (endingId === 'END-HERITAGE-04') {
-    let score = (sacredKnowledgeRate.value / 100) * 50 + (weapons / 12) * 30 + (survival / 100) * 20
+    let score = (sacredKnowledgeRate.value / 100) * 50 + (weapons / twelveRelicsList.length) * 30 + (survival / 100) * 20
     return Math.min(100, Math.round(score))
   }
   if (endingId === 'END-COLLAPSE-05') {
@@ -2122,10 +2123,10 @@ const activeEnding = computed(() => {
   const boss = omegaShinryuDefeated.value
   const sac = selfSacrificeChoice.value
 
-  if (weapons === 12 && survival === 100 && stab >= 95 && boss && sac === 'galuf_spirit') {
+  if (weapons === twelveRelicsList.length && survival === 100 && stab >= 95 && boss && sac === 'galuf_spirit') {
     return allEndingsList.find(e => e.id === 'END-TRANSCEND-07')!
   }
-  if (weapons === 12 && survival === 100 && stab >= 90 && boss && sac === 'none') {
+  if (weapons === twelveRelicsList.length && survival === 100 && stab >= 90 && boss && sac === 'none') {
     return allEndingsList.find(e => e.id === 'END-TRUE-01')!
   }
   if (sac === 'bartz_lenna' || (stab < 70 && survival < 75)) {
@@ -2157,7 +2158,7 @@ const exportEndingCertificate = () => {
 
 【核心因果推演参数输入】
 - 契约同伴生还率: ${heroSurvivalRate.value}%
-- 太古12神兵解封数: ${unsealedWeaponsCount.value} / 12 把
+- 太古${twelveRelicsList.length}神兵解封数: ${unsealedWeaponsCount.value} / ${twelveRelicsList.length} 把
 - 虚空奇点封印稳定度: ${singularityStability.value}%
 - 欧米茄 & 神龙双神讨伐: ${omegaShinryuDefeated.value ? '已破除' : '未破除'}
 - 始源白皮书智慧解锁度: ${sacredKnowledgeRate.value}%
@@ -2188,7 +2189,7 @@ ${ending.rewards.map((r, i) => `  ${i + 1}. ${r}`).join('\n')}
 }
 
 const copyCausalityChain = () => {
-  const chainText = `[因果推演链] 同伴生还:${heroSurvivalRate.value}% | 12神兵:${unsealedWeaponsCount.value}/12 | 虚空稳定:${singularityStability.value}% | 双神讨伐:${omegaShinryuDefeated.value} | 智慧:${sacredKnowledgeRate.value}% => 结局:${activeEnding.value.title}`
+  const chainText = `[因果推演链] 同伴生还:${heroSurvivalRate.value}% | ${twelveRelicsList.length}神兵:${unsealedWeaponsCount.value}/${twelveRelicsList.length} | 虚空稳定:${singularityStability.value}% | 双神讨伐:${omegaShinryuDefeated.value} | 智慧:${sacredKnowledgeRate.value}% => 结局:${activeEnding.value.title}`
   navigator.clipboard.writeText(chainText).then(() => {
     message.success('因果推演链已复制到剪贴板！')
   }).catch(() => {
@@ -2482,7 +2483,7 @@ enum EndingType {
 ## 评估宿命收敛态
 static func resolve_destiny(params: Dictionary) -> Dictionary:
 	var hero_survival: float = params.get("hero_survival_rate", 1.0)
-	var unsealed_weapons: int = params.get("unsealed_weapons_count", 12)
+	var unsealed_weapons: int = params.get("unsealed_weapons_count", ${twelveRelicsList.length})
 	var singularity_stability: float = params.get("singularity_stability", 0.95)
 	var omega_shinryu_defeated: bool = params.get("omega_shinryu_defeated", true)
 	var sacred_knowledge: float = params.get("sacred_knowledge_rate", 0.90)
@@ -2490,7 +2491,7 @@ static func resolve_destiny(params: Dictionary) -> Dictionary:
 
 	var score: int = int(
 		hero_survival * 350.0 +
-		(float(unsealed_weapons) / 12.0) * 200.0 +
+		(float(unsealed_weapons) / ${twelveRelicsList.length}.0) * 200.0 +
 		singularity_stability * 250.0 +
 		(100.0 if omega_shinryu_defeated else 0.0) +
 		sacred_knowledge * 100.0
@@ -2499,10 +2500,10 @@ static func resolve_destiny(params: Dictionary) -> Dictionary:
 	var ending_id: String = "END-TRUE-01"
 	var ending_enum: int = EndingType.TRUE_CANON
 
-	if unsealed_weapons == 12 and hero_survival >= 0.99 and singularity_stability >= 0.95 and omega_shinryu_defeated and sacrifice_choice == "galuf_spirit":
+	if unsealed_weapons == ${twelveRelicsList.length} and hero_survival >= 0.99 and singularity_stability >= 0.95 and omega_shinryu_defeated and sacrifice_choice == "galuf_spirit":
 		ending_id = "END-TRANSCEND-07"
 		ending_enum = EndingType.COSMIC_TRANSCEND
-	elif unsealed_weapons == 12 and hero_survival >= 0.99 and singularity_stability >= 0.90 and omega_shinryu_defeated and sacrifice_choice == "none":
+	elif unsealed_weapons == ${twelveRelicsList.length} and hero_survival >= 0.99 and singularity_stability >= 0.90 and omega_shinryu_defeated and sacrifice_choice == "none":
 		ending_id = "END-TRUE-01"
 		ending_enum = EndingType.TRUE_CANON
 	elif sacrifice_choice == "bartz_lenna" or (singularity_stability < 0.70 and hero_survival < 0.75):
