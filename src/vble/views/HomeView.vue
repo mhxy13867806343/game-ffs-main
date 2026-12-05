@@ -1232,6 +1232,7 @@ import { teachingsList } from '../config/teachingsConfig'
 import { WORLD_SCENES } from '../config/scenesConfig'
 import { dungeonProgression } from '../config/dungeonProgression'
 import { whitepapersList } from '../config/docsConfig'
+import { resident29Ledger } from '../config/residentLedgerConfig'
 import { GAME_DATABASE } from '../data/gameDatabase'
 
 import { useMessage } from 'naive-ui'
@@ -1963,11 +1964,11 @@ const portal27VolumesList = [
   { vol: 'VOL.13', layer: 'L3', badge: '已实现合同', title: '英灵圣所：Cover 与圣光斩', contractSummary: '古王陵 B3F 英灵导师、Cover (掩护) 与圣光斩 (1.45x 圣属性物理) 传授契约', docPath: '/vble/docs/13_HERO_SANCTUARY', studioPath: '/vble/teachings', studioLabel: '名师传道工坊' },
   { vol: 'VOL.14', layer: 'L3', badge: '已实现合同', title: '密西迪亚高阶课程合同', contractSummary: '首批4门课程 (神圣/核爆/陨石/连续魔) SAVEPOINT 原子扣费与 player_magic 共享表', docPath: '/vble/docs/14_MYSIDIA_ACADEMY', studioPath: '/vble/teachings', studioLabel: '密西迪亚学府工坊' },
   { vol: 'VOL.15', layer: 'L3', badge: '已实现合同', title: '东洋忍者遁术秘传契约', contractSummary: 'v1 双持 4 短剑白名单 (2003/2004/2005/2053) 逐手结算与 5 门永久忍术传授', docPath: '/vble/docs/15_NINJA_TEACHING', studioPath: '/vble/teachings', studioLabel: '忍者双持工坊' },
-  { vol: 'VOL.16', layer: 'L3', badge: '已实现合同', title: '极罕尾巴兑换与传奇藏品', contractSummary: 'legendary_acquisition_progress v1 Schema、四石板额度与极罕尾巴兑换', docPath: '/vble/docs/16_TAIL_EXCHANGE', studioPath: '/vble/economy', studioLabel: '29传奇校验工坊' },
+  { vol: 'VOL.16', layer: 'L3', badge: '已实现合同', title: '极罕尾巴兑换与传奇藏品', contractSummary: 'legendary_acquisition_progress v1 Schema、四石板额度与极罕尾巴兑换', docPath: '/vble/docs/16_TAIL_EXCHANGE', studioPath: '/vble/economy', studioLabel: '传奇校验工坊' },
   { vol: 'VOL.17', layer: 'L4', badge: 'B0001~B0650', title: '跨界首领生态与魔物大典', contractSummary: 'B0001~B0650 跨界魔物编号体系与跨卷映射总表', docPath: '/vble/docs/17_CROSS_WORLD_BOSSES', studioPath: '/vble/monsters', studioLabel: 'B0001-B0650总目' },
   { vol: 'VOL.18', layer: 'L4', badge: '复利削减契约', title: '多阶段首领与剧情削减技', contractSummary: 'BattleAttributeDrain 复利衰减 V_next=max(1,floor(V_cur*(1-r))) 与Lv.3破甲附加', docPath: '/vble/docs/18_MULTI_PHASE_BOSS_SKILLS', studioPath: '/vble/boss-tactics', studioLabel: '复利削减模拟器' },
   { vol: 'VOL.19', layer: 'L1', badge: '亡语殉爆公式', title: '冥界骨王与死神系列设计', contractSummary: '死神亡语殉爆 (0.40*HeroHP + 1.20*BossMATK)、护盾×0.6与和解/死战/封印三抉择', docPath: '/vble/docs/19_SKELETON_REAPER_MYTH', studioPath: '/vble/boss-tactics', studioLabel: '死神殉爆工坊' },
-  { vol: 'VOL.20', layer: 'L1', badge: '10批次29居民', title: '全域 NPC 交互与抉择分支', contractSummary: '10批次29位核心居民可选回复台账与 modal_lock_token 模态锁状态机', docPath: '/vble/docs/20_NPC_INTERACTIONS', studioPath: '/vble/scenes', studioLabel: '29居民交互工坊' },
+  { vol: 'VOL.20', layer: 'L1', badge: `10批次${resident29Ledger.length}居民`, title: '全域 NPC 交互与抉择分支', contractSummary: `10批次${resident29Ledger.length}位核心居民可选回复台账与 modal_lock_token 模态锁状态机`, docPath: '/vble/docs/20_NPC_INTERACTIONS', studioPath: '/vble/scenes', studioLabel: `${resident29Ledger.length}居民交互工坊` },
   { vol: 'VOL.21', layer: 'L2', badge: '15场景矩阵', title: '王城建筑群、圣墓与天空之城', contractSummary: '天空之城 15 场景交付矩阵 (sky_city_port ~ zenith_throne) 与 30 城镇招牌台账', docPath: '/vble/docs/21_SKY_CITY_TOWNS', studioPath: '/vble/scenes', studioLabel: '天空之城15景工坊' },
   { vol: 'VOL.22', layer: 'L2', badge: 'AMZ-01~10', title: '亚马逊雨林原始生态与巨兽', contractSummary: '10大雨林生物参数、电影误区辟谣 (AMZ-AC-01) 与库鲁皮拉 Eco_Damage 戒律状态机', docPath: '/vble/docs/22_AMAZON_ECOLOGY', studioPath: '/vble/monsters', studioLabel: '亚马逊生态工坊' },
   { vol: 'VOL.23', layer: 'L2', badge: 'RMR-T01~T09', title: '陨星之礁探索区域首版方案', contractSummary: '(2428,320) 航海船靠岸登礁/南侧返海还原船态与 RMR-T01~T09 验收测试集', docPath: '/vble/docs/23_RUIN_METEOR_REEF', studioPath: '/vble/dungeons', studioLabel: '陨星之礁登礁工坊' },
