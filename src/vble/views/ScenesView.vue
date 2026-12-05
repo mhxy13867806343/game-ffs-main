@@ -2548,7 +2548,7 @@ interface PlanarLogItem {
 const planarLogs = ref<PlanarLogItem[]>([])
 
 const planarStages = [
-  { id: 1, title: '97场景地脉扫描', desc: '检索位面节点拓扑与地脉频谱' },
+  { id: 1, title: '已收录场景地脉扫描', desc: '检索位面节点拓扑与地脉频谱' },
   { id: 2, title: '时空锚桩锁相就绪', desc: '启动防漂移防止场景撕裂' },
   { id: 3, title: '变异激增阻尼抑制', desc: '压制周边魔物异化暴走' },
   { id: 4, title: '两界反倾销关税结算', desc: '商会物价平抑网络达成' },
@@ -2590,7 +2590,7 @@ const runPlanarSimulation = async () => {
 
   // Step 5
   planarSimulationStep.value = 5
-  appendLog(`[SUCCESS] 位面拓扑穿梭完成！认证位阶: 【${planarExplorerRank.value}】，全域 97 场景连通无阻！`, 'text-emerald-300 font-bold')
+  appendLog(`[SUCCESS] 位面拓扑穿梭完成！认证位阶: 【${planarExplorerRank.value}】，已收录场景连通无阻！`, 'text-emerald-300 font-bold')
   isSimulatingPlanar.value = false
   message?.success('位面穿梭推演圆满成功！')
 }
