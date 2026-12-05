@@ -4093,7 +4093,7 @@ const vol25ConsistencyLedger = [
   { code: 'WLD-C01', vols: 'VOL.01 / VOL.10 / VOL.24', domain: '叙事节拍', diff: `12章96节拍 (初稿) vs 30章编年 (VOL.10) vs 实机 12章${mainStoryBeatsList.length}节拍 (mainStoryBeatsConfig.ts)`, fallback: `实机门禁与推进以 ${mainStoryBeatsList.length} 节拍为唯一真源` },
   { code: 'WLD-C02', vols: 'VOL.01 / VOL.05 / VOL.13', domain: '角色命名', diff: 'Sol/黎川、Nacht/纳哈特、Sarah/塞拉/昼隐、Aigis/艾吉斯中英混用', fallback: '底层统一映射内部角色 ID (nahart / serah / aigis)' },
   { code: 'JOB-C01', vols: 'VOL.04 / VOL.14', domain: '职业总数', diff: `文档中存在 48 类、49 职、26 大注释与 jobsConfig.ts ${jobsList.length} 职实录差异`, fallback: `以 jobsConfig.ts ${jobsList.length} 职业及四水晶 1+6+5+4+4+1 批次为准` },
-  { code: 'ECO-C01~05', vols: 'VOL.05 / VOL.07 / VOL.16', domain: '神兵经济', diff: '诸神之黄昏通用/专属同名、纳哈特 50% vs 40% 加成、万灵药商店与赌场双渠道', fallback: '遵循 VOL.16 二十九件传奇藏品 v1 Schema 与 VOL.05 §7 裁定' },
+  { code: 'ECO-C01~05', vols: 'VOL.05 / VOL.07 / VOL.16', domain: '神兵经济', diff: '诸神之黄昏通用/专属同名、纳哈特 50% vs 40% 加成、万灵药商店与赌场双渠道', fallback: '遵循 VOL.16 传奇藏品 v1 Schema 与 VOL.05 §7 裁定' },
   { code: 'BOS-C01~03', vols: 'VOL.03 / VOL.23', domain: '首领与坠星礁', diff: '吉尔伽美什 8 战 vs 6 战；克拉肯水下大殿属远期规划', fallback: 'VOL.23 首版严格维持 (2428,320) 航海船登礁陆地探索方案' }
 ]
 

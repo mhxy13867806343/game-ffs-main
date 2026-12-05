@@ -3,6 +3,8 @@
  * 对应 news-world/new-world/ 及 news-world/agent-work/ 的完整白皮书索引。
  */
 
+import { resident29Ledger } from './residentLedgerConfig'
+
 export interface WhitepaperDoc {
   volume: number
   code: string
@@ -159,7 +161,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     title: '七色尾巴兑换与神兵认证 (Tail Exchange Contract)',
     category: '神装锻造',
     summary: '隐士洞窟传奇藏品速查表、v1 进度 Schema、极罕尾巴兑换与原子校验规则。',
-    keyFeatures: ['29件传奇神兵速查表', 'v1兑换进度Schema', '苍蓝龙枪龙属贯穿', '原子级防刷校验规则', '门户对照：29件进度与石板额度台'],
+    keyFeatures: ['传奇神兵速查表', 'v1兑换进度Schema', '苍蓝龙枪龙属贯穿', '原子级防刷校验规则', '门户对照：进度与石板额度台'],
     relatedRoute: { label: '神兵配装模拟器', path: '/vble/armory', icon: '⚔️' }
   },
   {
@@ -194,8 +196,8 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '20_NPC_INTERACTIONS',
     title: '全域 NPC 深度交互与抉择分支 (NPC Interactions & Branching)',
     category: '叙事架构',
-    summary: '覆盖 10 批次 29 位核心居民台账、modal_lock_token 模态锁状态机、好感度进阶与分支抉择。',
-    keyFeatures: ['10批次29居民交互台账', 'modal_lock_token状态机', '善恶倾斜分支剧情', '昼夜作息与行商动线', '门户对照：双选台账说明卡'],
+    summary: `覆盖 10 批次 ${resident29Ledger.length} 位核心居民台账、modal_lock_token 模态锁状态机、好感度进阶与分支抉择。`,
+    keyFeatures: [`10批次${resident29Ledger.length}居民交互台账`, 'modal_lock_token状态机', '善恶倾斜分支剧情', '昼夜作息与行商动线', '门户对照：双选台账说明卡'],
     relatedRoute: { label: '世界区域与风土志', path: '/vble/scenes', icon: '🏘️' }
   },
   {
@@ -262,3 +264,11 @@ export const whitepapersList: WhitepaperDoc[] = [
     relatedRoute: { label: '全域魔物图鉴库', path: '/vble/monsters', icon: '🐉' }
   }
 ]
+
+const vol25Doc = whitepapersList.find((doc) => doc.volume === 25)
+if (vol25Doc) {
+  vol25Doc.summary = `汇聚 ${whitepapersList.length} 卷主目录总表、5 层架构有向无环图 (DAG)、裁决优先级法则与全域一致性台账。`
+  vol25Doc.keyFeatures = vol25Doc.keyFeatures.map((feature) =>
+    feature === '27卷主目录全景矩阵' ? `${whitepapersList.length}卷主目录全景矩阵` : feature
+  )
+}
