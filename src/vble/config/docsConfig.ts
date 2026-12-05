@@ -4,6 +4,7 @@
  */
 
 import { resident29Ledger } from './residentLedgerConfig'
+import { voidCastleBossesList } from './voidCastleBossesConfig'
 
 export interface WhitepaperDoc {
   volume: number
@@ -98,7 +99,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     title: '虚空天体与终焉空间 (Void Castle Spec)',
     category: '终焉深渊',
     summary: '次元之隙四阶段裂隙映射、深渊首领参数总表、行星引力修正与终焉虚无核心决战。',
-    keyFeatures: ['四阶裂隙空间折叠', '23深渊首领参数表', '无之力量湮灭奇点', '大十字异常抗性', '门户对照：23首领数值与日核对账台'],
+    keyFeatures: ['四阶裂隙空间折叠', `${voidCastleBossesList.length}深渊首领参数表`, '无之力量湮灭奇点', '大十字异常抗性', `门户对照：${voidCastleBossesList.length}首领数值与日核对账台`],
     relatedRoute: { label: '虚空天体星象仪', path: '/vble/celestial', icon: '🪐' }
   },
   {
@@ -205,8 +206,8 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '21_SKY_CITY_TOWNS',
     title: '王城建筑群、圣墓秘境与天空之城 (Town Buildings & Sky City Spec)',
     category: '空间关卡',
-    summary: '详细阐述 30 块城镇招牌台账、15 场景交付矩阵、「天空之城」反重力锚点与皇家圣墓机关。',
-    keyFeatures: ['30城镇店招全量台账', '15核心场景交付矩阵', '皇家圣墓地底三层机关', '空艇停泊码头防空防线', '门户对照：天空城15景交付矩阵'],
+    summary: '详细阐述天空之城 15 场景交付矩阵、反重力锚点与皇家圣墓机关。',
+    keyFeatures: ['天空之城15景交付矩阵', '皇家圣墓地底三层机关', '空艇停泊码头防空防线', '门户对照：天空城15景交付矩阵'],
     relatedRoute: { label: '世界区域与风土志', path: '/vble/scenes', icon: '🏙️' }
   },
   {

@@ -114,7 +114,7 @@
               VOL.05 §6 &amp; VOL.16 APPENDIX A AUTHORIZED CONTRACTS
             </span>
             <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
-              <span>🦊</span> {{ legendaryCatalogTotal }} 件传奇神兵 v1 进度 Schema 原子校验器 &amp; 武士掷金击 (Gil Toss) 伤害推演工坊
+              <span>🦊</span> 传奇神兵 v1 进度 Schema 原子校验器 &amp; 武士掷金击 (Gil Toss) 伤害推演工坊
             </h2>
           </div>
           <p class="text-xs text-gray-400 mt-1">
@@ -160,15 +160,15 @@
 
           <div>
             <div class="flex justify-between mb-1">
-              <span class="text-gray-400">当前存档 unsealed 已领神兵数 (2100..2110 共11件):</span>
+              <span class="text-gray-400">当前存档 unsealed 已领神兵数 ({{ sealedAltarCategory.range }} 共{{ sealedAltarCategory.count }}件):</span>
               <span class="font-mono font-bold text-cyan-300">{{ unsealedClaimedCount }} 件</span>
             </div>
-            <n-slider v-model:value="unsealedClaimedCount" :min="0" :max="11" :step="1" />
+            <n-slider v-model:value="unsealedClaimedCount" :min="0" :max="sealedAltarCategory.count" :step="1" />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
             <div
-              v-for="cat in legendary29Categories"
+              v-for="cat in legendaryCategories"
               :key="cat.title"
               class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-0.5"
             >
@@ -4392,14 +4392,27 @@ const isUnsealSchemaValid = computed(() => {
   return unsealedClaimedCount.value <= earnedTabletCredits.value
 })
 
-const legendary29Categories = [
-  { title: '已确认旧来源保留', range: '2077 / 2079 / 2086', count: 3, rule: '阿波罗之琴(琴圣)、赫尔墨斯靴(30,000G+鬼宫)、村正(鬼宫5F单次宝箱)' },
-  { title: '封印祭坛新神兵', range: '2100 .. 2110', count: 11, rule: '四石板额度 3/3/3/2 (总11)；阿波罗石台仅作琴圣说明不扣点' },
-  { title: '极罕尾巴专属兑换', range: '2113 .. 2119', count: 7, rule: '粉/灰/红/金/蓝/黄/绿 1尾→1件；银尾仅显示村正鬼宫5F只读线索' },
-  { title: '主角专属与终极遗物', range: '2111..2112 / 2120..2124', count: 8, rule: 'Ribbon/Genji 2件 + 五主角试炼专属5件 + 英雄护身符1件(暂缓)' }
-]
+const idRange = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i)
 
-const legendaryCatalogTotal = computed(() => legendary29Categories.reduce((sum, cat) => sum + cat.count, 0))
+const legendaryCategories = [
+  { title: '已确认旧来源保留', ids: [2077, 2079, 2086], rule: '阿波罗之琴(琴圣)、赫尔墨斯靴(30,000G+鬼宫)、村正(鬼宫5F单次宝箱)' },
+  { title: '封印祭坛新神兵', ids: idRange(2100, 2110), rule: '四石板额度 3/3/3/2；阿波罗石台仅作琴圣说明不扣点' },
+  { title: '极罕尾巴专属兑换', ids: idRange(2113, 2119), rule: '粉/灰/红/金/蓝/黄/绿 1尾→1件；银尾仅显示村正鬼宫5F只读线索' },
+  { title: '主角专属与终极遗物', ids: [...idRange(2111, 2112), ...idRange(2120, 2124)], rule: 'Ribbon/Genji 与五主角试炼专属（按已收录编号计件）；英雄护身符暂缓、未收录编号' }
+].map((cat) => {
+  const runs: number[][] = []
+  for (const id of cat.ids) {
+    const last = runs[runs.length - 1]
+    if (last && id === last[last.length - 1] + 1) last.push(id)
+    else runs.push([id])
+  }
+  const range = runs
+    .map((run) => (run.length === 1 ? String(run[0]) : run[0] + ' .. ' + run[run.length - 1]))
+    .join(' / ')
+  return { ...cat, count: cat.ids.length, range }
+})
+
+const sealedAltarCategory = legendaryCategories[1]
 
 const gilTossLevel = ref(80)
 const gilTossTargets = ref(3)
