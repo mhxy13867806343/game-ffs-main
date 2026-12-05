@@ -173,7 +173,7 @@
       <n-drawer-content title="🔮 最终幻想：时空之轮 · 全景矩阵导航大典" closable class="bg-[#0b101d]">
         <div class="space-y-6 text-xs text-gray-300">
           <p class="text-gray-400">
-            涵盖全单机 JRPG 18卷架构白皮书、全域场景、{{ monsterCount }}种魔物大图鉴、255级属性修改器及战斗深度法则：
+            涵盖全单机 JRPG {{ whitepapersList.length }}卷架构白皮书、全域场景、{{ monsterCount }}种魔物大图鉴、255级属性修改器及战斗深度法则：
           </p>
 
           <!-- 分组 1: 核心与世界探索 -->
@@ -253,6 +253,7 @@
 <script setup lang="ts">
 import { useGameStore } from '../stores/gameStore'
 import { navItems } from '../config/navigation'
+import { whitepapersList } from '../config/docsConfig'
 
 const router = useRouter()
 const route = useRoute()
