@@ -3,7 +3,7 @@
     <!-- 头部横幅 -->
     <div class="text-center">
       <n-tag type="info" size="small" round class="mb-2">VBLE Crystal Batches, AP Thresholds &amp; Job-Switch Contract Studio v2.2.365</n-tag>
-      <h1 class="text-3xl font-extrabold text-glow-cyan mb-2">二十一职业水晶批次、AP 阈值继承与转职契约矩阵工坊</h1>
+      <h1 class="text-3xl font-extrabold text-glow-cyan mb-2">{{ jobsList.length }} 职业水晶批次、AP 阈值继承与转职契约矩阵工坊</h1>
       <p class="text-gray-400 max-w-2xl mx-auto text-sm">
         当前目录收录 {{ jobsList.length }} 个职业，其中水晶职业 {{ jobsList.filter(j => j.crystal !== 'special').length }} 个；支持多维分类查阅、双职业构筑连锁、自由人全被动继承、进阶转生太古奥义与极限命座星图推演。
       </p>

@@ -1212,6 +1212,7 @@ import { marked } from 'marked'
 import { useMessage } from 'naive-ui'
 import SocialShareBar from '@/components/SocialShareBar.vue'
 import { whitepapersList, type WhitepaperDoc } from '../config/docsConfig'
+import { jobsList } from '../config/jobsConfig'
 
 const message = useMessage()
 
@@ -1605,7 +1606,7 @@ const codexDomains: CodexDomain[] = [
     upstream: '四水晶碎片职业解锁机制',
     downstream: '队伍四主角属性注入与技能槽出栈',
     pipelineNodes: [
-      { name: '职业体系与能力继承 (Vol.04)', role: '26职业AP熟练度模型', type: '基础模型', tagType: 'info' },
+      { name: '职业体系与能力继承 (Vol.04)', role: `${jobsList.length}职业AP熟练度模型`, type: '基础模型', tagType: 'info' },
       { name: '勇者圣所导师传承 (Vol.13)', role: '四大主角专属转生进阶', type: '进阶奥义', tagType: 'success' },
       { name: '米西迪亚双修禁术 (Vol.14)', role: '白黑连续魔极化融合', type: '法系破限', tagType: 'warning' },
       { name: 'job_system.gd', role: '技能字典与熟练度结算引擎', type: '引擎映射', tagType: 'default' }

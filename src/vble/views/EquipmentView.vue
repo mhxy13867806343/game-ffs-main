@@ -705,7 +705,7 @@
                   <span>🗡️</span>
                   <span>主副手太古神兵契约装配</span>
                 </span>
-                <n-tag size="tiny" type="warning">12 神兵自由组装</n-tag>
+                <n-tag size="tiny" type="warning">{{ twelveRelicsList.length }} 神兵自由组装</n-tag>
               </div>
 
               <!-- 主手选择 -->
