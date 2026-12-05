@@ -765,7 +765,7 @@
           <span class="text-xl">🏛️</span>
           <div>
             <h3 class="text-base font-bold text-gray-100 flex items-center gap-2">
-              <span>十一大封印神兵解封契约与战时追加追击验算工坊 (Sealed Weapons Studio)</span>
+              <span>{{ sealedAltarWeaponIds.length }}大封印神兵解封契约与战时追加追击验算工坊 (Sealed Weapons Studio)</span>
               <n-tag size="tiny" type="warning" round>sealed_weapon_rules.gd</n-tag>
             </h3>
             <span class="text-xs text-gray-400">
@@ -2711,6 +2711,7 @@ import {
   canJobEquipItem
 } from '../config/armoryEquipmentConfig'
 import EquipmentIllustration from '../components/EquipmentIllustration.vue'
+import { sealedAltarWeaponIds } from '../config/legendaryWeaponIdsConfig'
 
 const message = useMessage()
 
@@ -3508,9 +3509,8 @@ const sealedAttackKindOptions = [
 ]
 
 const isSealedWeaponEligible = computed(() => {
-  // 规则 1: 必须为封印武器
-  const SEALED_IDS = ['2100', '2101', '2102', '2103', '2104', '2105', '2106', '2107', '2108', '2109', '2110']
-  if (!SEALED_IDS.includes(selectedSealedWeaponId.value)) return false
+  // 规则 1: 必须为已收录封印祭坛数字身份
+  if (!sealedAltarWeaponIds.includes(selectedSealedWeaponId.value)) return false
   // 规则 2: 不在二刀流白名单，若佩戴副手武器直接失效
   if (hasOffhandWeaponEquipped.value) return false
   // 规则 3: 双手持弓 (2105) 互斥盾牌

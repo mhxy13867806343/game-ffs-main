@@ -59,8 +59,8 @@
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">神装与专属神兵</div>
-        <div class="text-2xl font-black text-emerald-400 font-mono mt-1">25+ 件</div>
-        <div class="text-[10px] text-gray-500 mt-0.5">封印11件+彩尾7件+专属5件</div>
+        <div class="text-lg sm:text-xl font-black text-emerald-400 font-mono mt-1 leading-tight">{{ sealedAltarWeaponIds.length }} / {{ rareTailWeaponIds.length }} / {{ protagonistPersonalWeaponIds.length }}</div>
+        <div class="text-[10px] text-gray-500 mt-0.5">封印 / 彩尾兑换 / 主角专属（按已收录编号分项计件，不加总）</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">最近更新记录</div>
@@ -172,6 +172,7 @@
 
 <script setup lang="ts">
 import { WORLD_SCENES, OFFICIAL_GEOGRAPHY_NOTES } from '../config/scenesConfig'
+import { sealedAltarWeaponIds, rareTailWeaponIds, protagonistPersonalWeaponIds } from '../config/legendaryWeaponIdsConfig'
 import { useMessage } from 'naive-ui'
 
 const message = useMessage()
