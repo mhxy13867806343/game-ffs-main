@@ -1401,7 +1401,7 @@ const features = ref<FeaturePlan[]>([
     description: `收纳 ${whitepapersList.length} 卷核心架构白皮书，涵盖游戏设计总纲、全域研发规程、全域魔物大典、战斗数值闭环、职业双轨矩阵、宏观经济与时空裂隙全域导航，集成 GDScript 代码与依赖拓扑。`,
     specs: [
       `${whitepapersList.length} 卷完整白皮书规范抽屉与独立阅览室双轨浏览，五层依赖拓扑推演`,
-      '覆盖 12 大核心技术领域与 70+ 技术指标约束',
+      '覆盖已收录核心技术领域与技术指标约束',
       '配套 whitepaper_registry.gd 底层单例引擎对接'
     ],
     votes: 218,

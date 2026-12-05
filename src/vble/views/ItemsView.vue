@@ -1552,7 +1552,7 @@
           <div class="flex items-center justify-between gap-2">
             <div>
               <h3 class="text-sm sm:text-base font-bold text-cyan-300 flex items-center gap-2">
-                <span>📘</span> VOL.04 §4.1 青魔法研习三大金科玉律验证器（§4.2 精选 5 门）
+                <span>📘</span> VOL.04 §4.1 青魔法研习三大金科玉律验证器（§4.2 精选 {{ blueMagicCoreSpells.length }} 门）
               </h3>
               <p class="text-xs text-gray-400 mt-0.5">
                 验证「装备学习的队员亲身受击 + 当前行动结算后存活 + 辅助类须魔兽使【操纵】诱导」三条规则。

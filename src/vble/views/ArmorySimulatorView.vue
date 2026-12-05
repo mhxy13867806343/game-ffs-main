@@ -2874,12 +2874,12 @@ const activeHero = computed<HeroModel>(() => {
 
 // 角色筛选器
 const heroFilterParty = ref<string>('all')
-const partyFilters = [
-  { label: '全员 (9人)', value: 'all' },
+const partyFilters = computed(() => [
+  { label: `全员 (${heroes.value.length}人)`, value: 'all' },
   { label: '晨辉光队', value: 'light' },
   { label: '永曜暗队', value: 'dark' },
   { label: '自由人', value: 'free' }
-]
+])
 
 const filteredHeroes = computed(() => {
   if (heroFilterParty.value === 'all') return heroes.value
@@ -3149,7 +3149,7 @@ const clearHeroLoadout = (hero: HeroModel) => {
 // 全队一键神装配置
 const applyOptimalLoadoutForAll = () => {
   heroes.value.forEach(h => applyOptimalLoadoutForHero(h))
-  message.success('已完成光暗全队 9 大同伴的一键最强神兵搭载配置！')
+  message.success(`已完成全队 ${heroes.value.length} 位同伴的一键最强神兵搭载配置！`)
 }
 
 // ================= 立绘与全息规格检查弹窗 =================

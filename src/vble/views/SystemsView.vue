@@ -1747,11 +1747,11 @@
       <n-card hoverable class="border border-sky-900/60 bg-[#071326]/90 rounded-xl md:col-span-2" title="🌐 大陆·北境通路查询模型与动态准入投影架构 (NorthernRouteQueryModel / northern_route_query_model.gd)">
         <div class="space-y-3 text-xs leading-relaxed">
           <p class="text-gray-300">
-            实机大地图引入 <code>NorthernRouteQueryModel</code>，负责统一查询并向玩家呈现北境 9 大开放通路与 4 大大陆根入口（冰河洞窟、山脊坑道、北脊关与北窟）的实时门户连接与返回向导。
+            实机大地图引入 <code>NorthernRouteQueryModel</code>，负责统一查询并向玩家呈现北境已收录开放通路与大陆根入口（冰河洞窟、山脊坑道、北脊关与北窟）的实时门户连接与返回向导。
           </p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div class="p-3 bg-slate-900/80 rounded border border-sky-900/30 space-y-1">
-              <div class="text-sky-300 font-bold">⭐ 9大白名单地图与等级准入:</div>
+              <div class="text-sky-300 font-bold">⭐ 白名单地图与等级准入:</div>
               <ul class="list-disc list-inside text-gray-400 space-y-1">
                 <li><strong>白名单区域 (IDS):</strong> 严格限定 <code>glacial_cave (1~3)</code>、<code>ridge_tunnel (1~2)</code>、<code>north_pass</code> 与 <code>north_cave (1~3)</code>，拒绝非白名单候选房间。</li>
                 <li><strong>队伍等级准入过滤:</strong> 提取前五人等级 <code>party_projection()</code> 配合 <code>POLICY.evaluate(level_range)</code> 严格审查，未满足开放或等级条件的区域静默隐藏。</li>
