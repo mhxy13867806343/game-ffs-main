@@ -1708,7 +1708,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between">
             <div>
-              <div class="text-xs font-bold text-white">全 30 章节 CG 与回忆画卷免锁</div>
+              <div class="text-xs font-bold text-white">已收录章节 CG 与回忆画卷免锁</div>
               <div class="text-[10px] text-gray-400 mt-0.5">随时回顾所有关键过场与声优台本</div>
             </div>
             <n-switch v-model:value="enableAllChapterCgUnlocked" size="small" />
@@ -3145,7 +3145,7 @@ const runEpicChronicleSimulation = () => {
     { p: 20, step: `溯源全 ${mainStoryBeatsList.length} 节拍光暗双线编年史与陨石分歧点...`, log: '主线节拍扫描通过，当前演化至第 ' + storyProgressionBeat.value + ' 节拍，因果交汇契合度 88%。' },
     { p: 45, step: '注入晓之四战士先烈英魂以太守护结界 (850点)...', log: '先烈英灵守护阵列生效，濒死锁血免伤与全队 MP 回充就绪。' },
     { p: 70, step: '抵御艾克斯迪斯虚无引力场坍缩 (阻尼 0.82)...', log: '时空奇点吸收被遏制，残余熵增开销降至 ' + remainingVoidEntropyS.value + ' S。' },
-    { p: 90, step: '解锁全 30 章节全息 CG 与完美大圆满世界线...', log: '世界线吸引子精准收束，破除宿命牺牲，达成全员大团圆。' },
+    { p: 90, step: '解锁已收录章节全息 CG 与完美大圆满世界线...', log: '世界线吸引子精准收束，破除宿命牺牲，达成全员大团圆。' },
     { p: 100, step: '史诗编年史推演圆满收敛，终焉创世认证签发！', log: `宇宙稳态率: ${universeStabilityHealthPct.value}%，极意爆发: +${heroWillBurstBonusPct.value}%，评级: ${epicChronicleTierBadge.value}。` }
   ]
 
