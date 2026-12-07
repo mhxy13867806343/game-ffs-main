@@ -3244,7 +3244,7 @@ const runMentorshipSimulation = () => {
     mentorSimStageName.value = '青魔法魔物基因烙印与免挨打传授通道开启'
     mentorLogs.value.push({
       time: new Date().toLocaleTimeString(),
-      text: `[GeneImprint] 免伤基因传授烙印率 ${geneImprintRate.value}%，完成 32 种魔物拟态技能注入`,
+      text: `[GeneImprint] 免伤基因传授烙印率 ${geneImprintRate.value}%，完成 ${blueMagicDatabase.length} 种魔物拟态技能注入`,
       color: 'text-cyan-400'
     })
   }, 800)

@@ -6,6 +6,7 @@
 import { jobsList } from './jobsConfig'
 import { resident29Ledger } from './residentLedgerConfig'
 import { voidCastleBossesList } from './voidCastleBossesConfig'
+import { vol22AmazonCreatures } from './amazonEcologyConfig'
 
 export interface WhitepaperDoc {
   volume: number
@@ -216,8 +217,8 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '22_AMAZON_ECOLOGY',
     title: '热带雨林原始生态与远古巨兽 (Amazon Creatures & Legends)',
     category: '生态世界',
-    summary: '亚马逊秘境 10 大雨林生物战斗参数表、VOL.17 图鉴映射、Curupira 守护神状态机与瘴气机制。',
-    keyFeatures: ['10大雨林生物参数表', 'Curupira三阶段状态机', 'VOL.17图鉴编号映射', '瘴气沼泽净化机制', '门户对照：雨林十生境与戒律台'],
+    summary: `亚马逊秘境 ${vol22AmazonCreatures.length} 大雨林生物战斗参数表、VOL.17 图鉴映射、Curupira 守护神状态机与瘴气机制。`,
+    keyFeatures: [`${vol22AmazonCreatures.length}大雨林生物参数表`, 'Curupira三阶段状态机', 'VOL.17图鉴编号映射', '瘴气沼泽净化机制', '门户对照：雨林十生境与戒律台'],
     relatedRoute: { label: '全域魔物图鉴库', path: '/vble/monsters', icon: '🌴' }
   },
   {

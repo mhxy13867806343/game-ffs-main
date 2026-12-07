@@ -1245,7 +1245,7 @@
                 {{ totalNetWorthGil.toLocaleString() }} <span class="text-xs text-amber-300">G</span>
               </div>
               <div class="text-[10px] text-gray-400 mt-0.5">
-                实时联运四种跨界通货加权解算
+                实时联运{{ vaultCurrencyDefs.length }}种跨界通货加权解算
               </div>
             </div>
 
@@ -3145,7 +3145,14 @@ const auctionLogs = ref<string[]>([
 
 const wonLotsList = ref<{ id: string; name: string; icon: string; finalPrice: number }[]>([])
 
-// 玩家随身金库
+// 玩家随身金库（通货种类以 vaultCurrencyDefs 为准，勿与拍品或尾巴通货混绑）
+const vaultCurrencyDefs = [
+  { key: 'gil' as const, label: '随身金币', unit: 'G' },
+  { key: 'abp' as const, label: '职业点代币', unit: 'ABP' },
+  { key: 'shard' as const, label: '星之碎片', unit: '枚' },
+  { key: 'crystal' as const, label: '虚空以太晶', unit: '晶' }
+]
+
 const playerVault = ref({
   gil: 500000,
   abp: 350,

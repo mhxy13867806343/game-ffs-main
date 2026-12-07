@@ -157,11 +157,11 @@
               VOL.03 §7-§10 BOSS CONTRACT STUDIO
             </span>
             <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-mono font-bold">
-              bossTactics.ts {{ bossTacticsList.length }} 首领对齐 · 3层反击熔断 · 源氏四件套偷盗 (BOS-AC-01~06)
+              bossTactics.ts {{ bossTacticsList.length }} 首领对齐 · 3层反击熔断 · 源氏{{ vol03GenjiSetItems.length }}件套偷盗 (BOS-AC-01~06)
             </span>
           </div>
           <h2 class="text-base sm:text-lg font-extrabold text-white">
-            🛡️ VOL.03 全域 {{ bossList.length }} 大首领数值总表、死神判官天平裁决 (`ΔHP/MP > 30%`) 与吉尔伽美什 6 战源氏偷盗矩阵
+            🛡️ VOL.03 全域 {{ bossList.length }} 大首领数值总表、死神判官天平裁决 (`ΔHP/MP > 30%`) 与吉尔伽美什 {{ vol03GilgameshBattles.length }} 战源氏偷盗矩阵
           </h2>
         </div>
         <div class="flex flex-wrap gap-1.5">
@@ -249,7 +249,7 @@
         </div>
 
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2.5">
-          <div class="font-bold text-amber-300 text-sm">🗡️ BOS-AC-06：吉尔伽美什 6 战进程与源氏四件套偷盗矩阵</div>
+          <div class="font-bold text-amber-300 text-sm">🗡️ BOS-AC-06：吉尔伽美什 {{ vol03GilgameshBattles.length }} 战进程与源氏{{ vol03GenjiSetItems.length }}件套偷盗矩阵</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div
               v-for="enc in vol03GilgameshBattles"
@@ -2162,6 +2162,7 @@ import { ref, computed, onUnmounted } from 'vue'
 import { useMessage } from 'naive-ui'
 import { bossTacticsList, type BossTacticItem } from '../config/bossTactics'
 import { ribbonImmunityStatuses } from '../config/ribbonImmunityConfig'
+import { vol03GilgameshBattles, vol03GenjiSetItems } from '../config/vol03GilgameshContractConfig'
 
 const message = useMessage()
 
@@ -4044,7 +4045,7 @@ const vol03BossSheet = [
   { tier: 'T1', id: 'liquid-flame', name: '液态火焰 (Liquid Flame)', location: '卡尔纳克火力船 动力核心', hp: '3,000', phases: '3', weakness: '弱冰 / 吸火 (BOS-AC-02)', loot: '炎之水晶残片、炎之戒' },
   { tier: 'T2', id: 'archaeoavis', name: '古代始祖龙 (Archaeoavis)', location: '朗卡浮空遗迹 核心中枢', hp: '6,400 + 2,500', phases: '5', weakness: '四形态轮换 + 亡灵第5形态 (BOS-AC-03)', loot: '飞空艇部件、金发饰' },
   { tier: 'T2', id: 'amazon-leviathan-drake', name: '远古翠绿羽蛇神', location: '亚马逊丛林 雨林古树冠', hp: '28,000', phases: '2', weakness: '弱冰、弱风', loot: '翠羽长弓、蛇神鳞甲、24,000G' },
-  { tier: 'T2~T4', id: 'gilgamesh', name: '吉尔伽美什', location: '大桥 / 舰队 / 要塞 / 次元之隙', hp: '2,000 ~ 55,000', phases: '6 (6战)', weakness: '无元素弱点 / 4战可偷源氏套', loot: '源氏护手/盔/盾/铠、伪石中剑' },
+  { tier: 'T2~T4', id: 'gilgamesh', name: '吉尔伽美什', location: '大桥 / 舰队 / 要塞 / 次元之隙', hp: '2,000 ~ 55,000', phases: `${vol03GilgameshBattles.length} (${vol03GilgameshBattles.length}战)`, weakness: `无元素弱点 / ${vol03GenjiSetItems.length}战可偷源氏套`, loot: '源氏护手/盔/盾/铠、伪石中剑' },
   { tier: 'T3', id: 'bounty-a-king-chimera', name: '强化奇美拉', location: '混沌神殿 南侧中央通道', hp: '18,500', phases: '2', weakness: '弱水、弱冰', loot: '耐火斗篷、护盾指环、35,000G' },
   { tier: 'T3', id: 'exdeath', name: '艾克斯德斯 (Exdeath)', location: '艾克斯德斯要塞 虚空王座', hp: '32,768', phases: '3', weakness: '弱圣 (神圣属性)', loot: '次元之隙传送门开启' },
   { tier: 'T3', id: 'abyssal-kraken-cthulhu', name: '深渊海怪·克拉肯', location: '陨星之礁 水下大殿 (远期)', hp: '52,000', phases: '3', weakness: '极弱雷、弱冰 (BOS-C03)', loot: '海皇三叉戟、克拉肯墨囊、42,000G' },
@@ -4063,14 +4064,6 @@ const simReaperJudgeTriggered = computed(() => {
   return Math.max(simDeltaHpPct.value, simDeltaMpPct.value) > 30
 })
 
-const vol03GilgameshBattles = [
-  { battle: '第 1 战', place: '艾克斯德斯城地牢', hp: '2,000 HP', steal: '★ 源氏护手 (Genji Gloves)' },
-  { battle: '第 2 战', place: '大桥死斗 (Big Bridge)', hp: '6,500 HP', steal: '英雄药 (Hero Drink)' },
-  { battle: '第 3 战', place: '泽扎船队甲板 (与恩奇都)', hp: '12,000 HP', steal: '★ 源氏之盔 (Genji Helm)' },
-  { battle: '第 4 战', place: '艾克斯德斯要塞顶层', hp: '24,000 HP', steal: '伪石中剑 (Excalipoor)' },
-  { battle: '第 5 战', place: '次元之隙·幻影回廊', hp: '38,000 HP', steal: '★ 源氏之盾 (Genji Shield)' },
-  { battle: '第 6 战', place: '次元之隙·死灵法师战协战', hp: '55,000 HP', steal: '★ 源氏之铠 (Genji Armor)' }
-]
 
 </script>
 

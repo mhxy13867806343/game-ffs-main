@@ -1237,6 +1237,8 @@ import { voidCastleBossesList, voidCastleBossStageCount, voidCastleSolBoss } fro
 import { solarPlanets } from '../config/celestialConfig'
 import { GAME_DATABASE } from '../data/gameDatabase'
 import { ninjaAllowedDaggers, ninjaFivePermanentArts } from '../config/ninjaTeachingContractConfig'
+import { vol03GilgameshBattles } from '../config/vol03GilgameshContractConfig'
+import { vol22AmazonCreatures } from '../config/amazonEcologyConfig'
 
 import { useMessage } from 'naive-ui'
 const message = useMessage()
@@ -1954,7 +1956,7 @@ const selectedPortalDagLayer = ref('ALL')
 const portal27VolumesList = [
   { vol: 'VOL.01', layer: 'L1', badge: '节拍真源', title: '世界圣经与叙事世界观', contractSummary: '主线节拍追踪矩阵、Safe Landing 平原回弹与 WLD-AC-01~05', docPath: '/vble/docs/01_WORLD_BIBLE', studioPath: '/vble/story', studioLabel: '编年史节拍工坊' },
   { vol: 'VOL.02', layer: 'L2', badge: 'DNG-AC-01~06', title: '迷宫拓扑与特殊地宫状态机', contractSummary: 'Karnak 600s逃脱、Fork Tower双塔隔离、沉没塔420s氧气、大海沟熔岩与冥界魂火', docPath: '/vble/docs/02_DUNGEON_TOPOLOGY', studioPath: '/vble/dungeons', studioLabel: '地宫状态机工坊' },
-  { vol: 'VOL.03', layer: 'L4', badge: '首领总表', title: '首领攻坚全书与反击熔断', contractSummary: 'T1~T4 首领参数、死神判官天平断头台、3层反击熔断与吉尔伽美什6战源氏偷盗', docPath: '/vble/docs/03_BOSS_TACTICS', studioPath: '/vble/boss-tactics', studioLabel: '首领攻坚工坊' },
+  { vol: 'VOL.03', layer: 'L4', badge: '首领总表', title: '首领攻坚全书与反击熔断', contractSummary: `T1~T4 首领参数、死神判官天平断头台、3层反击熔断与吉尔伽美什${vol03GilgameshBattles.length}战源氏偷盗`, docPath: '/vble/docs/03_BOSS_TACTICS', studioPath: '/vble/boss-tactics', studioLabel: '首领攻坚工坊' },
   { vol: 'VOL.04', layer: 'L3', badge: `${jobsList.length}职业对齐`, title: '职业体系与水晶解锁批次', contractSummary: '1+6+5+4+4+1=21职水晶批次、Lv.8=400 AP、继承池max()与转职HP等比换算', docPath: '/vble/docs/04_JOB_SYSTEM', studioPath: '/vble/jobs', studioLabel: '水晶职业契约工坊' },
   { vol: 'VOL.05', layer: 'L3', badge: '掷金击/50%回购', title: '神兵矩阵与宏观经济', contractSummary: '武士掷金击 (GilSpent=Lv×50) 分摊算式、50%向下取整回购与关键神兵禁售保护', docPath: '/vble/docs/05_EQUIPMENT_ECONOMY', studioPath: '/vble/economy', studioLabel: '宏观经济工坊' },
   { vol: 'VOL.06', layer: 'L2', badge: '9×7地形矩阵', title: '多维载具与乘降状态机', contractSummary: `已收录 ${vehicleArchiveCount} 项载具参数、9×7地形停靠矩阵 (LandingCheck)、黑鸟密林降落与3秒返巢`, docPath: '/vble/docs/06_TRAVEL_VEHICLES', studioPath: '/vble/vehicles', studioLabel: '全地形载具工坊' },
@@ -1973,7 +1975,7 @@ const portal27VolumesList = [
   { vol: 'VOL.19', layer: 'L1', badge: '亡语殉爆公式', title: '冥界骨王与死神系列设计', contractSummary: '死神亡语殉爆 (0.40*HeroHP + 1.20*BossMATK)、护盾×0.6与和解/死战/封印三抉择', docPath: '/vble/docs/19_SKELETON_REAPER_MYTH', studioPath: '/vble/boss-tactics', studioLabel: '死神殉爆工坊' },
   { vol: 'VOL.20', layer: 'L1', badge: `10批次${resident29Ledger.length}居民`, title: '全域 NPC 交互与抉择分支', contractSummary: `10批次${resident29Ledger.length}位核心居民可选回复台账与 modal_lock_token 模态锁状态机`, docPath: '/vble/docs/20_NPC_INTERACTIONS', studioPath: '/vble/scenes', studioLabel: `${resident29Ledger.length}居民交互工坊` },
   { vol: 'VOL.21', layer: 'L2', badge: '15场景矩阵', title: '王城建筑群、圣墓与天空之城', contractSummary: '天空之城 15 场景交付矩阵 (sky_city_port ~ zenith_throne)', docPath: '/vble/docs/21_SKY_CITY_TOWNS', studioPath: '/vble/scenes', studioLabel: '天空之城15景工坊' },
-  { vol: 'VOL.22', layer: 'L2', badge: 'AMZ-01~10', title: '亚马逊雨林原始生态与巨兽', contractSummary: '10大雨林生物参数、电影误区辟谣 (AMZ-AC-01) 与库鲁皮拉 Eco_Damage 戒律状态机', docPath: '/vble/docs/22_AMAZON_ECOLOGY', studioPath: '/vble/monsters', studioLabel: '亚马逊生态工坊' },
+  { vol: 'VOL.22', layer: 'L2', badge: 'AMZ-01~10', title: '亚马逊雨林原始生态与巨兽', contractSummary: `${vol22AmazonCreatures.length}大雨林生物参数、电影误区辟谣 (AMZ-AC-01) 与库鲁皮拉 Eco_Damage 戒律状态机`, docPath: '/vble/docs/22_AMAZON_ECOLOGY', studioPath: '/vble/monsters', studioLabel: '亚马逊生态工坊' },
   { vol: 'VOL.23', layer: 'L2', badge: 'RMR-T01~T09', title: '陨星之礁探索区域首版方案', contractSummary: '(2428,320) 航海船靠岸登礁/南侧返海还原船态与 RMR-T01~T09 验收测试集', docPath: '/vble/docs/23_RUIN_METEOR_REEF', studioPath: '/vble/dungeons', studioLabel: '陨星之礁登礁工坊' },
   { vol: 'VOL.24', layer: 'L0', badge: '切图7步状态机', title: '全域场景生成与无缝流转', contractSummary: '章节 ↔ 节拍映射桥、PALETTE_CRYSTAL/EMPIRE 色盘与 Ch.23 开放8人编成', docPath: '/vble/docs/24_SCENE_GENERATION', studioPath: '/vble/story', studioLabel: '场景流转色盘工坊' },
   { vol: 'VOL.25', layer: 'L0', badge: '五层依赖DAG', title: '游戏设计总纲与三大支柱', contractSummary: `${whitepapersList.length}卷主目录矩阵、L0→L4五层依赖DAG、三级优先级裁决铁律与跨卷一致性总账`, docPath: '/vble/docs/25_MASTER_GAME_DESIGN_DOCUMENT', studioPath: '/vble/systems', studioLabel: '五层DAG裁决工坊' },
