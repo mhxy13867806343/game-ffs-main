@@ -334,7 +334,7 @@
           <h3 class="text-base sm:text-lg font-bold text-purple-300">SQ-10 古魔道封印挑战与星界缎带传承物语 (Ribbon Lore & Ancient Golem)</h3>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap">
-          <n-tag type="error" size="small" round>九项异常免疫 (不免即死)</n-tag>
+          <n-tag type="error" size="small" round>{{ ribbonImmunityStatuses.length }} 项异常免疫 (不免即死)</n-tag>
           <n-tag type="info" size="small" round>米西迪亚观星台问答</n-tag>
           <n-tag type="warning" size="small" round>双世界合流解禁</n-tag>
         </div>
@@ -541,8 +541,8 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div class="p-3.5 rounded-xl bg-slate-950/80 border border-cyan-800/40 space-y-1.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-cyan-400">🏛️ 三大残卷精确地脉散落</span>
-            <n-tag size="tiny" type="info">POINTS (3)</n-tag>
+            <span class="text-xs font-bold text-cyan-400">🏛️ {{ hasManuscriptPage.length }} 处残卷精确地脉散落</span>
+            <n-tag size="tiny" type="info">POINTS ({{ hasManuscriptPage.length }})</n-tag>
           </div>
           <div class="text-[11px] text-gray-400">
             <strong>西石柱旁：</strong><code>(360, 560)</code> (Item 155)<br />
