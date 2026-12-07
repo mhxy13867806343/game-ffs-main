@@ -134,7 +134,7 @@
             </h2>
           </div>
           <p class="text-xs text-gray-400 mt-1">
-            严格对齐《VOL.13》圣光斩 1.45x / 舍身掩护、《VOL.14》首版四课全队共享 SAVEPOINT 事务与《VOL.15》真双持四匕首白名单及五门 90 威力 18 MP 永久忍术合同
+            严格对齐《VOL.13》圣光斩 1.45x / 舍身掩护、《VOL.14》首版四课全队共享 SAVEPOINT 事务与《VOL.15》真双持 {{ ninjaAllowedDaggers.length }} 匕首白名单及 {{ ninjaFivePermanentArts.length }} 门 90 威力 18 MP 永久忍术合同
           </p>
         </div>
 
@@ -176,7 +176,7 @@
       <div v-if="teachingContractTab === 'vol15'" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="font-bold text-teal-300 text-sm">🗡️ 真双持首版四匕首白名单逐手独立结算模拟器</span>
+            <span class="font-bold text-teal-300 text-sm">🗡️ 真双持首版 {{ ninjaAllowedDaggers.length }} 匕首白名单逐手独立结算模拟器</span>
             <span class="font-mono text-[11px] text-amber-300">与盾槽严格互斥 · 绝不两手相加打两次</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -230,7 +230,7 @@
 
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2.5">
           <div class="font-bold text-amber-300 text-sm flex items-center justify-between">
-            <span>🔥 五门永久忍术合同表 (独立于卷轴 item 31/32)</span>
+            <span>🔥 {{ ninjaFivePermanentArts.length }} 门永久忍术合同表 (独立于卷轴 item 31/32)</span>
             <span class="font-mono text-[11px] text-teal-300">威力 90 · 18 MP · 单体存活敌方</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">

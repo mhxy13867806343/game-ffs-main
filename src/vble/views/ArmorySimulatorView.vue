@@ -1011,7 +1011,7 @@
             <strong>严苛槽位守卫门禁：</strong>
           </div>
           <ul class="text-[10px] text-gray-400 space-y-1 list-disc list-inside">
-            <li><strong>副手双武零容忍：</strong>彩尾七件绝不配副手武器，<code>offhand_weapon != ""</code> 直接失效。</li>
+            <li><strong>副手双武零容忍：</strong>彩尾 {{ rareTailWeaponIds.length }} 件绝不配副手武器，<code>offhand_weapon != ""</code> 直接失效。</li>
             <li><strong>自动连弩双手互斥：</strong>自动连弩 (2119) 若配副手盾牌，整套神兵特权即刻熔断。</li>
             <li><strong>纯净存档保全：</strong>入档严格清理瞬时元标记，严防脏数据污染持久层。</li>
           </ul>
@@ -2711,7 +2711,7 @@ import {
   canJobEquipItem
 } from '../config/armoryEquipmentConfig'
 import EquipmentIllustration from '../components/EquipmentIllustration.vue'
-import { sealedAltarWeaponIds } from '../config/legendaryWeaponIdsConfig'
+import { sealedAltarWeaponIds, rareTailWeaponIds } from '../config/legendaryWeaponIdsConfig'
 
 const message = useMessage()
 
