@@ -212,7 +212,7 @@
       <!-- Tab 2: T1~T5 商店价格带 & ECO-C01~05 跨文档消歧 -->
       <div v-else class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2 overflow-x-auto">
-          <div class="font-bold text-cyan-300 text-sm">🏪 §5.1 五阶城镇商店价格带 (T1 宁静村 ~ T5 幻影之村黑市)</div>
+          <div class="font-bold text-cyan-300 text-sm">🏪 §5.1 {{ vol05ShopTiers.length }}阶城镇商店价格带 (T1 宁静村 ~ T5 幻影之村黑市)</div>
           <table class="w-full text-left border-collapse text-[11px]">
             <thead>
               <tr class="border-b border-slate-800 text-gray-400">
@@ -1794,6 +1794,7 @@ import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
 import { getGodotNoticesByListPath } from '../config/godotNoticesConfig'
 import { twelveRelicsList } from '../config/twelveRelicsConfig'
+import { vol05ShopTiers } from '../config/vol05ShopTierConfig'
 
 const equipmentGodotNotices = getGodotNoticesByListPath('/vble/equipment')
 
@@ -3329,14 +3330,6 @@ const vol05ProtagonistWeapons = [
   { hero: '卫珩 / Glaive', heroId: 'glaive', weapon: '泰空神盾 (Aegis Bastion)', type: '巨神之盾', dungeon: '泰空古陵墓守关战', effect: '舍身守护 (Cover) 触发时自身减伤 70%，并反弹 30% 伤害给攻击者。' },
   { hero: '昼隐 / 塞拉 / Sarah', heroId: 'serah', weapon: '全知贤者之杖 (Sage Staff)', type: '祭祀长杖', dungeon: '密西迪亚大魔道院', effect: '施展治疗魔法时自动向全队施加【神圣护盾】；复活术变为 100% 满血复生。' },
   { hero: '艾吉斯 / Aigis', heroId: 'aigis', weapon: '龙王极枪 (Dragon Whisker)', type: '双手长枪', dungeon: '龙栖岭天界之巅', effect: '跳跃滞空时间减半，下坠落枪造成 400% 龙属贯穿暴击。' }
-]
-
-const vol05ShopTiers = [
-  { tier: 'T1', town: '宁静村 (新手村)', weaponRange: '50 ~ 300 Gil', armorRange: '30 ~ 250 Gil', consumables: '回复药 30G · 解毒草 20G' },
-  { tier: 'T2', town: '沃鲁斯城 / 海港', weaponRange: '400 ~ 1,500 Gil', armorRange: '300 ~ 1,200 Gil', consumables: '以太 300G · 凤凰尾羽 500G' },
-  { tier: 'T3', town: '卡尔纳克 (蒸汽城)', weaponRange: '1,800 ~ 5,000 Gil', armorRange: '1,500 ~ 4,500 Gil', consumables: '高级回复药 360G · 3阶魔法' },
-  { tier: 'T4', town: '穆亚森林 / 帝国都市', weaponRange: '6,000 ~ 15,000 Gil', armorRange: '5,000 ~ 12,000 Gil', consumables: '万灵药 ✘ (不售卖，仅掉落/赌场 500代币)' },
-  { tier: 'T5', town: '幻影之村禁忌黑市', weaponRange: '20,000 ~ 60,000 Gil', armorRange: '18,000 ~ 50,000 Gil', consumables: '高级以太 1,500G · 5~6阶至高黑白魔法' }
 ]
 
 const vol05Disambiguations = [
