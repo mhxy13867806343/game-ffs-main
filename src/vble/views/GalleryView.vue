@@ -344,7 +344,7 @@
     <div class="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
       <div class="flex items-center gap-2">
         <span class="text-xl">📐</span>
-        <h3 class="text-lg font-bold text-white">三大渲染管线架构对比图谱 (Rendering Pipeline Matrix)</h3>
+        <h3 class="text-lg font-bold text-white">{{ pipelineMatrix.length }} 大渲染管线架构对比图谱 (Rendering Pipeline Matrix)</h3>
       </div>
       <p class="text-xs text-gray-400">
         《光之战士：时空裂隙》基于 Godot 4.x 现代渲染架构，自适应切换 Forward+、Mobile 与 Compatibility 管线。
@@ -1070,7 +1070,7 @@
             <span>🌈</span> 全域超光速着色器管线、全息折射光栅与虚空全光谱渲染工坊
           </h2>
           <p class="text-xs text-gray-300 mt-1 max-w-2xl leading-relaxed">
-            对齐 Godot 4.6 LTS Compute Shader 光栅渲染与视觉管线规范：深度覆盖 {{ spectrumArchetypes.length }} 大光谱着色器流派、四维连续光栅渲染参数、三大光栅防护断路器、五阶段光谱渲染推演与防伪证书导出。
+            对齐 Godot 4.6 LTS Compute Shader 光栅渲染与视觉管线规范：深度覆盖 {{ spectrumArchetypes.length }} 大光谱着色器流派、四维连续光栅渲染参数、三大光栅防护断路器、{{ spectrumStages.length }} 阶段光谱渲染推演与防伪证书导出。
           </p>
         </div>
 
@@ -1307,7 +1307,7 @@
       <div class="p-5 sm:p-6 rounded-2xl bg-[#0f1422] border border-amber-500/30 shadow-2xl space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
           <div class="flex items-center gap-2">
-            <span class="text-amber-400 font-bold text-sm">⚡ 全域超光速着色器与全光谱渲染五阶段推演终端</span>
+            <span class="text-amber-400 font-bold text-sm">⚡ 全域超光速着色器与全光谱渲染 {{ spectrumStages.length }} 阶段推演终端</span>
             <n-tag type="warning" size="tiny" round>Live Compute Pipeline</n-tag>
           </div>
           <div class="flex items-center gap-2">

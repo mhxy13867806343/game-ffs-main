@@ -548,7 +548,7 @@
     <div class="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
       <div class="flex items-center gap-2">
         <span class="text-xl">🌌</span>
-        <h3 class="text-lg font-bold text-white">三大空间维度探索图谱 (3-Tier Space Matrix)</h3>
+        <h3 class="text-lg font-bold text-white">{{ dimensionMatrix.length }} 大空间维度探索图谱 (Space Matrix)</h3>
       </div>
       <p class="text-xs text-gray-400">
         《光之战士：时空裂隙》世界划分为地表、深渊海沟与星空月之环三个垂直空间层，不同载具拥有独占的穿梭特权。
