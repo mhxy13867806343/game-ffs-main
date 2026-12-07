@@ -12,7 +12,7 @@
           🐉 B0001-B0650 跨界{{ bestiary14Chapters.length }}章总目沙盘
         </n-button>
         <n-button size="tiny" type="success" @click="scrollToVol22AmazonStudio">
-          🌴 VOL.22 亚马逊10生物与库鲁皮拉戒律工坊
+          🌴 VOL.22 亚马逊{{ vol22AmazonCreatures.length }}生物与库鲁皮拉戒律工坊
         </n-button>
         <n-button size="tiny" type="success" secondary @click="scrollToWeaknessDropStudio">
           🎯 前往弱点雷达与稀有掉落工坊
@@ -4140,7 +4140,7 @@ const bestiary14Chapters = [
     range: 'B0083 ~ B0112',
     count: 30,
     highlights: '含 B0085 美洲豹、B0100 绿森蚺、B0102 电鳗；严格区分现实动物习性与影视夸张误区',
-    crossVolumeTag: '联动 VOL.22 10生物参数表',
+    crossVolumeTag: `联动 VOL.22 ${vol22AmazonCreatures.length}生物参数表`,
     docLabel: 'VOL.22 亚马逊',
     docPath: '/vble/docs/22_AMAZON_ECOLOGY'
   },
