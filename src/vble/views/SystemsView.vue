@@ -1882,14 +1882,14 @@
       <n-card hoverable class="border border-amber-900/60 bg-[#1a1208]/90 rounded-xl md:col-span-2" title="👑 王冠之托史诗任务链与会话票据安全核验架构 (FF1CrownQuest & ExplorationObjectives)">
         <div class="space-y-3 text-xs leading-relaxed">
           <p class="text-gray-300">
-            实机任务管线（<code>ff1_crown_quest.gd</code>）负责推进西方王城「王冠之托与神秘钥匙」史诗支线（<code>exploration_objectives.json:143–160</code>），横跨八张地图实现四阶实物交换闭环与异步对白生命周期安全守卫。
+            实机任务管线（<code>ff1_crown_quest.gd</code>）负责推进西方王城「王冠之托与神秘钥匙」史诗支线（<code>exploration_objectives.json:143–160</code>），贯穿已点名的关联地图，实现四阶实物交换闭环与异步对白生命周期安全守卫。
           </p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div class="p-3 bg-slate-900/80 rounded border border-amber-900/30 space-y-1">
-              <div class="text-amber-300 font-bold">⭐ 四阶实物链条与八图物语:</div>
+              <div class="text-amber-300 font-bold">⭐ 四阶实物链条与关联地图:</div>
               <ul class="list-disc list-inside text-gray-400 space-y-1">
                 <li><strong>四阶闭环交换:</strong> 111 王冠（沼泽洞窟拾回）➔ 112 水晶眼（归还玛托雅女巫）➔ 113 苏醒药（唤醒沉睡精灵王子）➔ 114 神秘钥匙（<code>ff1_mystic_key</code>）。</li>
-                <li><strong>八张关联地图联动:</strong> 覆盖西方王城、沼泽洞窟地下一层、玛托雅洞窟、精灵城堡与全域封印宝库。</li>
+                <li><strong>关联地图联动:</strong> 覆盖西方王城、沼泽洞窟地下一层、玛托雅洞窟、精灵城堡与全域封印宝库。</li>
                 <li><strong>单次发放严格守卫:</strong> 严查背包容量，无容量保留待领，绝不重复发放钥匙或替换既有装备。</li>
               </ul>
             </div>
