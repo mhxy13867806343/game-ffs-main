@@ -1186,7 +1186,7 @@ const epochList: Epoch[] = [
     detailedDesc: '重塑深度战斗与探索机制，引入已收录进阶职业、太古神兵、召唤兽合体技、载具海陆空潜行与已收录卷册全域架构白皮书。',
     deliverables: [
       '已收录召唤兽圣痕契约与极意融合技 (Fusion Artes)',
-      '10 维全域载具驾驶矩阵（陆行鸟、飞空艇、黑魔导潜水艇）',
+      `已收录 ${GAME_DATABASE.vehicles.length} 项载具参数（陆行鸟、飞空艇、深海潜水艇）`,
       '深渊首领高难机制相克矩阵（神龙海啸、欧米茄反伤）',
       `${whitepapersList.length} 卷核心架构白皮书规范文库与五层依赖拓扑沙盘`
     ],

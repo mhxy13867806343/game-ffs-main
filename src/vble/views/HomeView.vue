@@ -484,7 +484,7 @@
           <div class="text-3xl mb-3">⚗️</div>
           <h4 class="text-base font-bold text-gray-100 mb-1">宏观经济与调合</h4>
           <p class="text-xs text-gray-400 leading-relaxed mb-3">
-            药剂师质变两两调合、隐士洞窟极罕尾巴兑换、五阶城邦商业贸易网络。
+            药剂师质变两两调合、隐士洞窟极罕尾巴兑换、{{ vol05ShopTiers.length }}阶城镇商店价格带。
           </p>
           <span class="text-xs text-cyan-400 font-medium">进入调合工坊 &rarr;</span>
         </n-card>
@@ -1239,6 +1239,7 @@ import { GAME_DATABASE } from '../data/gameDatabase'
 import { ninjaAllowedDaggers, ninjaFivePermanentArts } from '../config/ninjaTeachingContractConfig'
 import { vol03GilgameshBattles } from '../config/vol03GilgameshContractConfig'
 import { vol22AmazonCreatures } from '../config/amazonEcologyConfig'
+import { vol05ShopTiers } from '../config/vol05ShopTierConfig'
 
 import { useMessage } from 'naive-ui'
 const message = useMessage()

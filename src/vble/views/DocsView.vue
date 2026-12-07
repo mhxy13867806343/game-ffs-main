@@ -1213,6 +1213,7 @@ import { useMessage } from 'naive-ui'
 import SocialShareBar from '@/components/SocialShareBar.vue'
 import { whitepapersList, type WhitepaperDoc } from '../config/docsConfig'
 import { jobsList } from '../config/jobsConfig'
+import { vol05ShopTiers } from '../config/vol05ShopTierConfig'
 
 const message = useMessage()
 
@@ -1607,7 +1608,7 @@ const codexDomains: CodexDomain[] = [
     downstream: '队伍四主角属性注入与技能槽出栈',
     pipelineNodes: [
       { name: '职业体系与能力继承 (Vol.04)', role: `${jobsList.length}职业AP熟练度模型`, type: '基础模型', tagType: 'info' },
-      { name: '勇者圣所导师传承 (Vol.13)', role: '四大主角专属转生进阶', type: '进阶奥义', tagType: 'success' },
+      { name: '勇者圣所导师传承 (Vol.13)', role: '已收录主角专属转生进阶', type: '进阶奥义', tagType: 'success' },
       { name: '米西迪亚双修禁术 (Vol.14)', role: '白黑连续魔极化融合', type: '法系破限', tagType: 'warning' },
       { name: 'job_system.gd', role: '技能字典与熟练度结算引擎', type: '引擎映射', tagType: 'default' }
     ]
@@ -1618,7 +1619,7 @@ const codexDomains: CodexDomain[] = [
     icon: '⚙️',
     tag: '系统基座',
     volumeBadge: 'Vol.05, Vol.06, Vol.07, Vol.08, Vol.16',
-    description: '掌控五大城邦商业物价指数、黑市跨次元秘宝拍卖、海陆空星全域载具动力与 60FPS 帧预算削峰音频 DSP 调度总线。',
+    description: `掌控已收录 ${vol05ShopTiers.length} 阶城镇商店价格带、黑市跨次元秘宝拍卖、海陆空星全域载具动力与 60FPS 帧预算削峰音频 DSP 调度总线。`,
     coreModules: '极罕尾巴兑换 · 诸神黄昏太古神兵 · 反重力飞空艇 · 60FPS削峰引擎',
     gdscript: 'economy_system.gd & engine_subsystem_orchestrator.gd',
     upstream: '关卡宝箱掉落与金币守恒流',
