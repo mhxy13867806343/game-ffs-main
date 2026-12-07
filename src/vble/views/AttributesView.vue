@@ -1163,7 +1163,7 @@
             <h2 class="text-lg sm:text-xl font-black text-white text-glow-amber">满破 255 巅峰神话极境突破与诸神战力评估工坊 (Transcendence Studio)</h2>
           </div>
           <p class="text-xs text-gray-300 max-w-3xl leading-relaxed">
-            解构角色突破传统 99 级限制、晋升至 255 级满破巅峰的指数级属性膨胀曲线。支持六维极意潜能加点 (99~255)、三大神话星格回路共鸣与多维巅峰诸神战力 (Combat Power) 综合评定！
+            解构角色突破传统 99 级限制、晋升至 255 级满破巅峰的指数级属性膨胀曲线。支持六维极意潜能加点 (99~255)、{{ mythicGlyphs.length }}大神话星格回路共鸣与多维巅峰诸神战力 (Combat Power) 综合评定！
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">

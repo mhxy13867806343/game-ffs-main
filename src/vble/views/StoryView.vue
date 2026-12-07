@@ -1843,6 +1843,7 @@ import { useGameStore } from '../stores/gameStore'
 import { mainStoryBeatsList } from '../config/mainStoryBeatsConfig'
 import { twelveRelicsList } from '../config/twelveRelicsConfig'
 import { OFFICIAL_GEOGRAPHY_NOTES } from '../config/scenesConfig'
+import { voidCastleBossesList } from '../config/voidCastleBossesConfig'
 import type { MainStoryBeat } from '../config/mainStoryBeatsConfig'
 
 const message = useMessage()
@@ -3276,7 +3277,7 @@ const vol24ChapterBeatBridge = [
   { ch30: 'Ch.13~18', palette: '光/暗交替', badgeClass: 'bg-cyan-500/20 text-cyan-300', act: '第六~七章·机械城与沙海', beats: 'ch06_factory_city ~ ch07_counterattack (7拍)', maps: 'factory_city, heliogabalus, sand_moon', gateNote: '地球·金之阵眼与沙月大剧院反扑' },
   { ch30: 'Ch.19~20', palette: 'DARK (2暗)', badgeClass: 'bg-purple-500/20 text-purple-300', act: '第八章·故国废墟', beats: 'ch08_ruined_kingdom ~ ch08_knight_returns (3拍)', maps: 'old_kingdom, old_kingdom_tomb', gateNote: '联动 VOL.13 古王陵 ToTomb 与 Cover/圣光斩 (WLD-AC-03)' },
   { ch30: 'Ch.21~25', palette: 'TWILIGHT 合流', badgeClass: 'bg-emerald-500/20 text-emerald-300', act: '第九~十章·暗影岛与秘法都', beats: 'ch09_shadow_isle ~ ch10_twilight_reunion (6拍)', maps: 'shadow_isle, mysidia_city, mysidia_tower', gateNote: '联动 VOL.14 密西迪亚 4 课 & 开放 8 人自由编队 (SCN-AC-02)' },
-  { ch30: 'Ch.26~30', palette: 'CRYSTAL/VOID', badgeClass: 'bg-rose-500/20 text-rose-300', act: '第十一~十二章·裂隙与终焉', beats: 'ch11_eight_rifts ~ ch12_epilogue (8拍)', maps: 'void_rift, void_core, world_rebirth', gateNote: '联动 VOL.09 虚空城 23 首领与双月新生尾声' }
+  { ch30: 'Ch.26~30', palette: 'CRYSTAL/VOID', badgeClass: 'bg-rose-500/20 text-rose-300', act: '第十一~十二章·裂隙与终焉', beats: 'ch11_eight_rifts ~ ch12_epilogue (8拍)', maps: 'void_rift, void_core, world_rebirth', gateNote: `联动 VOL.09 虚空城${voidCastleBossesList.length}首领与双月新生尾声` }
 ]
 
 const wuxingElements = [
