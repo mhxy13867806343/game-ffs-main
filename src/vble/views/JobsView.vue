@@ -372,7 +372,7 @@
                 </span>
               </div>
               <div class="text-[11px] text-gray-300">
-                {{ job.id === 'freelancer' ? '始源特权：JLV 0 恒定封顶，所有满级职业被动与六维直接无损继承' : 'JLV 1→4 (10~30 AP) · JLV 4→8 (50~100 AP) · JLV 14→20 极意精通 (200~500 AP)；支持原生矢量成本曲线推演' }}
+                {{ job.id === 'freelancer' ? `始源特权：JLV 0 恒定封顶，所有满级职业被动与 ${masteryPeakStatDefs.length} 维直接无损继承` : 'JLV 1→4 (10~30 AP) · JLV 4→8 (50~100 AP) · JLV 14→20 极意精通 (200~500 AP)；支持原生矢量成本曲线推演' }}
               </div>
             </div>
 
@@ -516,7 +516,7 @@
           <div>
             <h2 class="text-xl font-bold text-cyan-300">⚡ 职业特技可用性与转职推演工作台 (D08 Studio)</h2>
             <p class="text-xs text-gray-400 mt-1">
-              基于 Godot 4.3 引擎 <code>job_skill_description_eligibility.gd</code> 与 <code>job_page.gd</code>，模拟队员转职六维加成与特技入列守卫
+              基于 Godot 4.3 引擎 <code>job_skill_description_eligibility.gd</code> 与 <code>job_page.gd</code>，模拟队员转职 {{ d08JobStatDefs.length }} 维加成与特技入列守卫
             </p>
           </div>
           <n-button size="small" secondary @click="resetStudioState">重置推演参数</n-button>
@@ -593,48 +593,22 @@
             </div>
           </div>
 
-          <!-- 步骤 3: 转职六维增益与战力结算屏 -->
+          <!-- 步骤 3: 转职结算与战力屏（维数绑定 d08JobStatDefs.length） -->
           <div class="space-y-3 bg-slate-900/60 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
             <div class="space-y-2.5">
               <div class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
-                <span>3️⃣</span> 转职后六维结算与属性增益
+                <span>3️⃣</span> 转职后 {{ d08JobStatDefs.length }} 维结算与属性增益
               </div>
 
               <div class="grid grid-cols-2 gap-2 text-xs">
-                <div class="p-2 rounded bg-slate-950 border border-slate-800 text-center">
-                  <div class="text-[10px] text-gray-400">生命 HP</div>
-                  <div class="font-bold text-emerald-400 font-mono text-sm">
-                    {{ evaluatedHeroStats.hp }} <span class="text-[10px] text-emerald-300">({{ currentJobModifier.hpPct > 0 ? '+' : '' }}{{ currentJobModifier.hpPct }}%)</span>
-                  </div>
-                </div>
-                <div class="p-2 rounded bg-slate-950 border border-slate-800 text-center">
-                  <div class="text-[10px] text-gray-400">魔力 MP</div>
-                  <div class="font-bold text-cyan-400 font-mono text-sm">
-                    {{ evaluatedHeroStats.mp }} <span class="text-[10px] text-cyan-300">({{ currentJobModifier.mpPct > 0 ? '+' : '' }}{{ currentJobModifier.mpPct }}%)</span>
-                  </div>
-                </div>
-                <div class="p-2 rounded bg-slate-950 border border-slate-800 text-center">
-                  <div class="text-[10px] text-gray-400">力量 STR</div>
-                  <div class="font-bold text-amber-400 font-mono text-sm">
-                    {{ evaluatedHeroStats.str }} <span class="text-[10px] text-amber-300">({{ currentJobModifier.str > 0 ? '+' : '' }}{{ currentJobModifier.str }})</span>
-                  </div>
-                </div>
-                <div class="p-2 rounded bg-slate-950 border border-slate-800 text-center">
-                  <div class="text-[10px] text-gray-400">敏捷 AGI</div>
-                  <div class="font-bold text-sky-400 font-mono text-sm">
-                    {{ evaluatedHeroStats.agi }} <span class="text-[10px] text-sky-300">({{ currentJobModifier.agi > 0 ? '+' : '' }}{{ currentJobModifier.agi }})</span>
-                  </div>
-                </div>
-                <div class="p-2 rounded bg-slate-950 border border-slate-800 text-center">
-                  <div class="text-[10px] text-gray-400">体质 VIT</div>
-                  <div class="font-bold text-blue-400 font-mono text-sm">
-                    {{ evaluatedHeroStats.vit }} <span class="text-[10px] text-blue-300">({{ currentJobModifier.vit > 0 ? '+' : '' }}{{ currentJobModifier.vit }})</span>
-                  </div>
-                </div>
-                <div class="p-2 rounded bg-slate-950 border border-slate-800 text-center">
-                  <div class="text-[10px] text-gray-400">魔力 MAG</div>
-                  <div class="font-bold text-purple-400 font-mono text-sm">
-                    {{ evaluatedHeroStats.mag }} <span class="text-[10px] text-purple-300">({{ currentJobModifier.mag > 0 ? '+' : '' }}{{ currentJobModifier.mag }})</span>
+                <div
+                  v-for="stat in d08JobStatDefs"
+                  :key="stat.key"
+                  class="p-2 rounded bg-slate-950 border border-slate-800 text-center"
+                >
+                  <div class="text-[10px] text-gray-400">{{ stat.label }}</div>
+                  <div class="font-bold font-mono text-sm" :class="stat.valueClass">
+                    {{ evaluatedHeroStats[stat.key] }} <span class="text-[10px]" :class="stat.deltaClass">({{ formatD08Modifier(stat) }})</span>
                   </div>
                 </div>
               </div>
@@ -726,7 +700,7 @@
           <div class="p-3 bg-slate-900/80 rounded-lg border border-purple-900/30 space-y-1">
             <div class="text-cyan-300 font-bold text-xs">⭐ 峰值属性汇聚算法 (peak_bonus):</div>
             <ul class="text-[10px] text-gray-400 space-y-0.5 list-disc list-inside">
-              <li><strong>跨职业取最大值：</strong><code>peak = base + 19 &times; growth</code>，八维各自取已精通职业中的历史最大值。</li>
+              <li><strong>跨职业取最大值：</strong><code>peak = base + 19 &times; growth</code>，{{ masteryPeakStatDefs.length }} 维各自取已精通职业中的历史最大值。</li>
               <li><strong>机器精度保护：</strong><code>snappedf(raw, 1e-9)</code> 消除浮点尾差，杜绝取整缺失。</li>
             </ul>
           </div>
@@ -774,7 +748,7 @@
         <div class="p-3 bg-slate-900/90 rounded-lg border border-slate-800 space-y-2">
           <div class="flex items-center justify-between border-b border-slate-800 pb-2">
             <span class="text-xs font-bold text-gray-200">
-              八维属性汇聚矩阵 (Peak Stat Matrix) · 【{{ activeMasteryActorName }}】就任【{{ activeMasteryJobName }}】
+              {{ masteryPeakStatDefs.length }} 维属性汇聚矩阵 (Peak Stat Matrix) · 【{{ activeMasteryActorName }}】就任【{{ activeMasteryJobName }}】
             </span>
             <span class="text-[11px] font-mono" :class="isMasteryInheritTarget ? 'text-emerald-400' : 'text-amber-400'">
               {{ isMasteryInheritTarget ? '✨ 自由人/模仿士全峰值汇聚已激活' : '⚠️ 常规职业：仅使用本职基础成长' }}
@@ -1149,7 +1123,7 @@ static func resolve_battle_commands(hero: HeroData) -> Array[BattleAction]:
               <n-tag size="small" type="success" round strong>VBLE Engine 4.6 LTS</n-tag>
             </div>
             <p class="text-xs text-gray-400 mt-1">
-              解算最终幻想5代自由人(Freelancer)与模仿士(Mime)的核心极意法则：自动汇集已精通职业的最高六维属性峰值，无损汇聚忍者二刀流、武士白刃抓箭、盗贼警戒等全系固有特权；并提供全息挂机刷点实测收益推演！
+              解算最终幻想5代自由人(Freelancer)与模仿士(Mime)的核心极意法则：自动汇集已精通职业的最高 {{ freelancerPeakStatDefs.length }} 维属性峰值，无损汇聚忍者二刀流、武士白刃抓箭、盗贼警戒等全系固有特权；并提供全息挂机刷点实测收益推演！
             </p>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
@@ -1170,7 +1144,7 @@ static func resolve_battle_commands(hero: HeroData) -> Array[BattleAction]:
               <div class="text-xs font-bold text-cyan-400 flex items-center gap-1.5">
                 <span>👤</span> 契约英雄选择 (Hero Persona):
               </div>
-              <span class="text-[11px] text-gray-500">不同英雄拥有初始微差六维倾向</span>
+              <span class="text-[11px] text-gray-500">不同英雄拥有初始微差 {{ freelancerPeakStatDefs.length }} 维倾向</span>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
               <button
@@ -1192,7 +1166,7 @@ static func resolve_battle_commands(hero: HeroData) -> Array[BattleAction]:
             <div class="p-2.5 bg-black/40 rounded border border-slate-800 text-xs text-gray-400 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
               <span>{{ currentMasterHero.name }}：{{ currentMasterHero.description }}</span>
               <span class="font-mono text-[11px] text-cyan-400 shrink-0">
-                初始四维: 力{{ currentMasterHero.baseStats.str }} / 敏{{ currentMasterHero.baseStats.agi }} / 体{{ currentMasterHero.baseStats.sta }} / 魔{{ currentMasterHero.baseStats.mag }}
+                初始{{ freelancerPeakStatDefs.length }}维: {{ freelancerPeakStatDefs.map(s => s.short + currentMasterHero.baseStats[s.key]).join(' / ') }}
               </span>
             </div>
           </div>
@@ -1219,7 +1193,7 @@ static func resolve_battle_commands(hero: HeroData) -> Array[BattleAction]:
                   <n-tag size="tiny" type="warning" round>全装备适应</n-tag>
                 </div>
                 <div class="text-[10px] text-gray-400 mt-1">
-                  2个自由能力槽，任意重甲武器皆可佩戴，极意四维无损映射。
+                  2个自由能力槽，任意重甲武器皆可佩戴，极意{{ freelancerPeakStatDefs.length }}维无损映射。
                 </div>
               </button>
               <button
@@ -1235,7 +1209,7 @@ static func resolve_battle_commands(hero: HeroData) -> Array[BattleAction]:
                   <n-tag size="tiny" type="info" round>3自选槽+模仿</n-tag>
                 </div>
                 <div class="text-[10px] text-gray-400 mt-1">
-                  3个自由指令槽，0蓝耗复刻队友指令，继承全系峰值四维。
+                  3个自由指令槽，0蓝耗复刻队友指令，继承全系峰值{{ freelancerPeakStatDefs.length }}维。
                 </div>
               </button>
             </div>
@@ -1327,9 +1301,9 @@ static func resolve_battle_commands(hero: HeroData) -> Array[BattleAction]:
           </div>
         </div>
 
-        <!-- 维度三：实时四维峰值继承与被动叠加矩阵 -->
+        <!-- 维度三：实时峰值继承与被动叠加矩阵（维数绑定 freelancerPeakStatDefs.length） -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- 四维看板 -->
+          <!-- 峰值看板（维数绑定 freelancerPeakStatDefs.length） -->
           <div class="lg:col-span-6 p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-3">
             <div class="flex items-center justify-between">
               <div class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
@@ -1339,59 +1313,23 @@ static func resolve_battle_commands(hero: HeroData) -> Array[BattleAction]:
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <div class="p-3 bg-slate-950 rounded-lg border border-slate-800 text-center">
-                <div class="text-[11px] text-red-400 font-bold">力量 (STR)</div>
-                <div class="text-xl font-black font-mono text-red-300 my-0.5">
-                  {{ finalMasteryStats.str }}
+              <div
+                v-for="stat in freelancerPeakStatDefs"
+                :key="stat.key"
+                class="p-3 bg-slate-950 rounded-lg border border-slate-800 text-center"
+              >
+                <div class="text-[11px] font-bold" :class="stat.nameClass">{{ stat.label }} ({{ stat.abbr }})</div>
+                <div class="text-xl font-black font-mono my-0.5" :class="stat.valueClass">
+                  {{ finalMasteryStats[stat.key] }}
                 </div>
                 <div class="text-[10px] text-gray-400">
-                  基{{ currentMasterHero.baseStats.str }} + <span class="text-emerald-400 font-bold">+{{ highestInheritedStats.str.bonus }}</span>
+                  基{{ currentMasterHero.baseStats[stat.key] }} + <span class="text-emerald-400 font-bold">+{{ highestInheritedStats[stat.key].bonus }}</span>
                 </div>
-                <div class="text-[9px] text-gray-500 truncate mt-0.5" :title="highestInheritedStats.str.source">
-                  {{ highestInheritedStats.str.source }}
-                </div>
-              </div>
-
-              <div class="p-3 bg-slate-950 rounded-lg border border-slate-800 text-center">
-                <div class="text-[11px] text-cyan-400 font-bold">敏捷 (AGI)</div>
-                <div class="text-xl font-black font-mono text-cyan-300 my-0.5">
-                  {{ finalMasteryStats.agi }}
-                </div>
-                <div class="text-[10px] text-gray-400">
-                  基{{ currentMasterHero.baseStats.agi }} + <span class="text-emerald-400 font-bold">+{{ highestInheritedStats.agi.bonus }}</span>
-                </div>
-                <div class="text-[9px] text-gray-500 truncate mt-0.5" :title="highestInheritedStats.agi.source">
-                  {{ highestInheritedStats.agi.source }}
-                </div>
-              </div>
-
-              <div class="p-3 bg-slate-950 rounded-lg border border-slate-800 text-center">
-                <div class="text-[11px] text-amber-400 font-bold">体力 (STA)</div>
-                <div class="text-xl font-black font-mono text-amber-300 my-0.5">
-                  {{ finalMasteryStats.sta }}
-                </div>
-                <div class="text-[10px] text-gray-400">
-                  基{{ currentMasterHero.baseStats.sta }} + <span class="text-emerald-400 font-bold">+{{ highestInheritedStats.sta.bonus }}</span>
-                </div>
-                <div class="text-[9px] text-gray-500 truncate mt-0.5" :title="highestInheritedStats.sta.source">
-                  {{ highestInheritedStats.sta.source }}
-                </div>
-              </div>
-
-              <div class="p-3 bg-slate-950 rounded-lg border border-slate-800 text-center">
-                <div class="text-[11px] text-purple-400 font-bold">魔力 (MAG)</div>
-                <div class="text-xl font-black font-mono text-purple-300 my-0.5">
-                  {{ finalMasteryStats.mag }}
-                </div>
-                <div class="text-[10px] text-gray-400">
-                  基{{ currentMasterHero.baseStats.mag }} + <span class="text-emerald-400 font-bold">+{{ highestInheritedStats.mag.bonus }}</span>
-                </div>
-                <div class="text-[9px] text-gray-500 truncate mt-0.5" :title="highestInheritedStats.mag.source">
-                  {{ highestInheritedStats.mag.source }}
+                <div class="text-[9px] text-gray-500 truncate mt-0.5" :title="highestInheritedStats[stat.key].source">
+                  {{ highestInheritedStats[stat.key].source }}
                 </div>
               </div>
             </div>
-
             <!-- 综合战力指数评级卡 -->
             <div class="p-3 rounded-lg bg-gradient-to-r from-cyan-950/40 via-purple-950/30 to-slate-950 border border-cyan-800/50 flex items-center justify-between">
               <div>
@@ -2675,6 +2613,7 @@ import type { Directive } from 'vue'
 import { useMessage } from 'naive-ui'
 import { jobsList } from '../config/jobsConfig'
 import { getGodotNoticesByListPath } from '../config/godotNoticesConfig'
+import { masteryPeakStatDefs, d08JobStatDefs, freelancerPeakStatDefs } from '../config/jobMasteryStatConfig'
 import { usePagination } from '@/composables/usePagination'
 
 const jobsGodotNotices = getGodotNoticesByListPath('/vble/jobs')
@@ -2963,6 +2902,12 @@ const evaluatedHeroStats = computed(() => {
   return { hp, mp, str, agi, vit, mag, combatScore }
 })
 
+const formatD08Modifier = (stat: typeof d08JobStatDefs[number]) => {
+  const raw = currentJobModifier.value[stat.modifierKey]
+  const sign = raw > 0 ? '+' : ''
+  return stat.kind === 'percent' ? `${sign}${raw}%` : `${sign}${raw}`
+}
+
 interface EvaluatedSkill extends JobSkillEntry {
   isAvailable: boolean
   lockReason: string
@@ -3058,20 +3003,9 @@ const toggleMasteredJob = (id: string) => {
 }
 
 const masteryStatResults = computed(() => {
-  const statsDef = [
-    { key: 'max_hp', label: '生命最大值 (HP)' },
-    { key: 'max_mp', label: '魔力最大值 (MP)' },
-    { key: 'attack', label: '物理攻击 (ATK)' },
-    { key: 'defense', label: '物理防御 (DEF)' },
-    { key: 'magic_attack', label: '魔法威力 (MATK)' },
-    { key: 'magic_defense', label: '魔法防御 (MDEF)' },
-    { key: 'speed', label: '行动先攻 (SPD)' },
-    { key: 'spirit', label: '精神抗性 (SPI)' }
-  ]
-
   if (!isMasteryInheritTarget.value) {
     const targetJob = candidateMasteryJobs.find(j => j.id === selectedMasteryCurrentJob.value)
-    return statsDef.map(sd => ({
+    return masteryPeakStatDefs.map(sd => ({
       key: sd.key,
       label: sd.label,
       bonus: targetJob ? (targetJob.peak as any)[sd.key] : 0,
@@ -3079,7 +3013,7 @@ const masteryStatResults = computed(() => {
     }))
   }
 
-  return statsDef.map(sd => {
+  return masteryPeakStatDefs.map(sd => {
     let maxBonus = 0
     let bestSource = '无精通'
     for (const jid of masteredJobIds.value) {
@@ -3773,6 +3707,9 @@ const exportJobMasteryCert = () => {
   const passivesText = activeInheritedPassives.value.map(p => `  * 【${p.name}】(${p.job}): ${p.desc}`).join('\n') || '  * 无'
   const sim = farmSimulationResult.value
   const spot = currentFarmSpot.value
+  const peakStatLines = freelancerPeakStatDefs.map(s =>
+    `- ${s.certLabel}: ${stats[s.key]} (基础 ${hero.baseStats[s.key]} + 继承峰值 +${highest[s.key].bonus} 来自: ${highest[s.key].source})`
+  ).join('\n')
 
   const certContent = `================================================================================
    光之战士：时空裂隙 (Final Fantasy: Void & Crystals)
@@ -3783,11 +3720,8 @@ const exportJobMasteryCert = () => {
 基底姿态: ${baseClass}
 精通职业总计: ${selectedMasteredJobIds.value.length} / ${registryMasterJobs.length} 门核心职业
 
-【极意四维峰值继承数据】
-- 最终力量 (STR): ${stats.str} (基础 ${hero.baseStats.str} + 继承峰值 +${highest.str.bonus} 来自: ${highest.str.source})
-- 最终敏捷 (AGI): ${stats.agi} (基础 ${hero.baseStats.agi} + 继承峰值 +${highest.agi.bonus} 来自: ${highest.agi.source})
-- 最终体力 (STA): ${stats.sta} (基础 ${hero.baseStats.sta} + 继承峰值 +${highest.sta.bonus} 来自: ${highest.sta.source})
-- 最终魔力 (MAG): ${stats.mag} (基础 ${hero.baseStats.mag} + 继承峰值 +${highest.mag.bonus} 来自: ${highest.mag.source})
+【极意${freelancerPeakStatDefs.length}维峰值继承数据】
+${peakStatLines}
 - 综合实战威能指数: ${masteryCombatPower.value.score.toLocaleString()} PTS (${masteryCombatPower.value.rank})
 
 【已激活常驻继承被动特权】
