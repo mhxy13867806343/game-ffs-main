@@ -8,6 +8,7 @@ import { OFFICIAL_GEOGRAPHY_NOTES, WORLD_SCENES } from './scenesConfig'
 import { GAME_DATABASE } from '../data/gameDatabase'
 import { jobsList } from './jobsConfig'
 import { bossTacticsList } from './bossTactics'
+import { vol03GilgameshBattles } from './vol03GilgameshContractConfig'
 
 export interface CarouselBanner {
   id: string
@@ -1096,7 +1097,7 @@ export const homeGuideShortcuts = [
   { title: '全域魔物图鉴', tag: '图鉴', desc: `${(GAME_DATABASE.monsters || []).length}种已收录野外魔物、神殿守关Boss与斗技场霸主弱点掉落全览`, link: '/vble/monsters' },
   { title: '萌新启航指南', tag: '入门', desc: '1~30级快速升级路线与主线开荒队伍编成推荐', link: '/vble/story' },
   { title: '全职业精通树', tag: '核心', desc: `${jobsList.length}个已收录职业被动继承规则与连续魔/二刀流搭配`, link: '/vble/jobs' },
-  { title: '首领机制逃课', tag: '高难', desc: `${bossTacticsList.length}份已收录首领战术破阵法则，吉尔伽美什六战与欧米茄攻略`, link: '/vble/boss-tactics' },
+  { title: '首领机制逃课', tag: '高难', desc: `${bossTacticsList.length}份已收录首领战术破阵法则，吉尔伽美什${vol03GilgameshBattles.length}战与欧米茄攻略`, link: '/vble/boss-tactics' },
   { title: '药剂师调合录', tag: '秘技', desc: '两两融合超强神药配方全览，9999贯穿圣水炸弹', link: '/vble/economy' },
   { title: '太古神兵解封', tag: '装备', desc: '封印之城库扎太古救世神器与极罕尾巴交换', link: '/vble/equipment' },
   { title: '全域载具全谱', tag: '探索', desc: '陆行鸟生态、跨海蒸汽船、深海潜水艇与月之巨鲸', link: '/vble/vehicles' }

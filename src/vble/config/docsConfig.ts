@@ -4,8 +4,10 @@
  */
 
 import { jobsList } from './jobsConfig'
+import { ninjaFivePermanentArts } from './ninjaTeachingContractConfig'
 import { resident29Ledger } from './residentLedgerConfig'
 import { voidCastleBossesList } from './voidCastleBossesConfig'
+import { vol03GilgameshBattles } from './vol03GilgameshContractConfig'
 import { vol22AmazonCreatures } from './amazonEcologyConfig'
 
 export interface WhitepaperDoc {
@@ -47,7 +49,7 @@ export const whitepapersList: WhitepaperDoc[] = [
     title: '首领攻坚全书与生态大典 (Boss Tactics & Bestiary)',
     category: '首领战斗',
     summary: '阶段式主线与隐藏首领行动序列、血量分段、属性弱点、转阶段与反击栈法则。',
-    keyFeatures: ['首领参数对账表', '吉尔伽美什六战死斗', '欧米茄波动炮抗性配装', '神龙海啸潮汐吸收', '门户对照：首领与天平偷盗台'],
+    keyFeatures: ['首领参数对账表', `吉尔伽美什${vol03GilgameshBattles.length}战死斗`, '欧米茄波动炮抗性配装', '神龙海啸潮汐吸收', '门户对照：首领与天平偷盗台'],
     relatedRoute: { label: '首领战术攻坚库', path: '/vble/boss-tactics', icon: '👹' }
   },
   {
@@ -154,8 +156,8 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '15_NINJA_TEACHING',
     title: '东洋忍者遁术秘传契约 (Ninja Teaching Contract)',
     category: '忍术流派',
-    summary: '影之刃首领传承的 v1 二刀流与 5 大永久忍术契约、影分身绝对闪避与金蝉脱壳退避。',
-    keyFeatures: ['5大永久忍术契约表', '影分身 2 次物理免疫', '手里剑极速投掷', 'v1二刀流双持协议', '门户对照：双持对照（非引擎 v1）'],
+    summary: `影之刃首领传承的 v1 二刀流与 ${ninjaFivePermanentArts.length} 大永久忍术契约、影分身绝对闪避与金蝉脱壳退避。`,
+    keyFeatures: [`${ninjaFivePermanentArts.length}大永久忍术契约表`, '影分身 2 次物理免疫', '手里剑极速投掷', 'v1二刀流双持协议', '门户对照：双持对照（非引擎 v1）'],
     relatedRoute: { label: '导师秘传馆', path: '/vble/teachings', icon: '🥷' }
   },
   {
