@@ -2722,6 +2722,7 @@
 <script setup lang="ts">
 import { ref, computed, onUnmounted } from 'vue'
 import { useMessage } from 'naive-ui'
+import { vol03GilgameshBattles } from '../config/vol03GilgameshContractConfig'
 
 const message = useMessage()
 
@@ -4696,7 +4697,7 @@ const boss16BaseTable = [
   { id: 'siren', name: '塞壬', recLevel: 8, baseTurn: 14, note: '生死形态切换不重置回合' },
   { id: 'magissa-forza', name: '玛吉莎 & 弗鲁扎', recLevel: 11, baseTurn: 15, note: '弗鲁扎入场共享同一回合池' },
   { id: 'liquid-flame', name: '液态火焰', recLevel: 18, baseTurn: 15, note: '受卡尔纳克 10 分钟实表双重约束' },
-  { id: 'gilgamesh', name: '吉尔伽美什(6战)', recLevel: 22, baseTurn: 14, note: '偷取源氏装备需在限回合内完成' },
+  { id: 'gilgamesh', name: `吉尔伽美什(${vol03GilgameshBattles.length}战)`, recLevel: 22, baseTurn: 14, note: '偷取源氏装备需在限回合内完成' },
   { id: 'archaeoavis', name: '古代始祖龙', recLevel: 28, baseTurn: 22, note: '5 形态(含复活)共享 22 回合总池' },
   { id: 'amazon-leviathan-drake', name: '远古翠绿羽蛇神', recLevel: 34, baseTurn: 18, note: '高空盘旋回合正常计次' },
   { id: 'exdeath', name: '艾克斯德斯', recLevel: 42, baseTurn: 24, note: '二阶段切换不重置回合' },
