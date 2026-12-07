@@ -1273,7 +1273,7 @@
             <div class="p-3 bg-slate-950/80 rounded-lg border border-slate-800 space-y-2">
               <div class="text-xs font-bold text-amber-300 flex justify-between items-center">
                 <span>🏆 已拍得跨次元秘宝</span>
-                <span class="font-mono text-cyan-400">{{ wonLotsList.length }} / 4 件</span>
+                <span class="font-mono text-cyan-400">{{ wonLotsList.length }} / {{ marketLotsList.length }} 件</span>
               </div>
               <div v-if="wonLotsList.length === 0" class="text-[11px] text-gray-500 text-center py-2">
                 暂未竞得拍品，点击左侧加价并落槌成交！
@@ -3455,7 +3455,7 @@ const exportAuctionCertificate = () => {
     `当前最高出价: ${marketHighestBid.value.toLocaleString()} Gil`,
     `目前领标身份: ${marketLeadingBidder.value.name}`,
     `法槌成交阶段: ${gavelPhaseText.value}`,
-    `已斩获跨次元秘宝数: ${wonLotsList.value.length} / 4 件`,
+    `已斩获跨次元秘宝数: ${wonLotsList.value.length} / ${marketLotsList.length} 件`,
     ...wonLotsList.value.map((item, idx) => `  ${idx + 1}. ${item.icon} ${item.name} —— 成交价: ${item.finalPrice.toLocaleString()} Gil`),
     '',
     '------------------------------------------------------------------------',

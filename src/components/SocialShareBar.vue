@@ -158,7 +158,7 @@
         <div class="flex items-center justify-between pb-2 border-b border-white/10 text-xs">
           <span class="font-bold text-cyan-300 flex items-center gap-1.5">
             <span>📢</span>
-            <span>一键社交分享 (11个平台)</span>
+            <span>一键社交分享 ({{ allSites.length }}个平台)</span>
           </span>
           <button
             class="text-gray-400 hover:text-white text-xs p-0.5 rounded cursor-pointer"
@@ -230,11 +230,11 @@
       class="flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600 hover:from-cyan-500 hover:to-blue-500 text-white shadow-[0_4px_20px_rgba(6,182,212,0.4)] border border-cyan-300/40 cursor-pointer transition-all hover:scale-105 active:scale-95 group"
       :class="{ '!bg-slate-800 !border-slate-600': isOpen }"
       @click="toggleShare"
-      title="点击展开一键分享到微博、QQ、微信、豆瓣、Twitter等11个社交平台"
+      title="点击展开一键分享到微博、QQ、微信、豆瓣、Twitter等{{ allSites.length }}个社交平台"
     >
       <span class="text-base group-hover:rotate-12 transition-transform">📢</span>
       <span class="text-xs font-bold tracking-wider">一键分享</span>
-      <span class="text-[10px] bg-white/20 px-1.5 py-0.5 rounded-full font-mono">11</span>
+      <span class="text-[10px] bg-white/20 px-1.5 py-0.5 rounded-full font-mono">{{ allSites.length }}</span>
     </button>
   </aside>
 </template>
