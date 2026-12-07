@@ -1760,7 +1760,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                 <span>🌱</span>
                 <span>四阶以太转生树节点点亮台</span>
               </span>
-              <span class="font-mono text-xs text-purple-400 font-bold">已点亮 {{ unlockedNodesCount }} / 4 节点</span>
+              <span class="font-mono text-xs text-purple-400 font-bold">已点亮 {{ unlockedNodesCount }} / {{ transcendenceNodes.length }} 节点</span>
             </div>
 
             <!-- 节点清单 -->
@@ -4126,7 +4126,7 @@ const exportTranscendenceCertificate = () => {
     '------------------------------------------------------------------------',
     '【二、四阶以太转生树点亮明细】',
     '------------------------------------------------------------------------',
-    `已点亮节点数: ${unlockedNodesCount.value} / 4 节点`,
+    `已点亮节点数: ${unlockedNodesCount.value} / ${transcendenceNodes.value.length} 节点`,
     `累计消耗以太碎片: ${totalAetherCost.value} 碎片`,
     ...transcendenceNodes.value.map(n => `  • [${n.unlocked ? '已觉醒' : '封印中'}] ${n.tierName} (${n.name}) - ${n.effectDesc}`),
     '',

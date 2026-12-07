@@ -534,7 +534,7 @@
       </div>
 
       <p class="text-xs text-gray-300 leading-relaxed">
-        实机始源神殿重要支线（<code>temple_manuscript_quest.gd</code> / <code>temple_manuscript_field.gd</code>）：主线第一章基础职业解锁（<code>ch01_basic_jobs</code>）后，向始源神殿西侧侍童甲（<code>npc_t_acolyte_1</code>）接取典籍委托，在神殿石柱两侧与石径旁调查并拾取散落的 3 页晶石典籍残卷，交付后将白魔法【中回复】（<code>cura</code>）原子写入全队公共魔法数据库。
+        实机始源神殿重要支线（<code>temple_manuscript_quest.gd</code> / <code>temple_manuscript_field.gd</code>）：主线第一章基础职业解锁（<code>ch01_basic_jobs</code>）后，向始源神殿西侧侍童甲（<code>npc_t_acolyte_1</code>）接取典籍委托，在神殿石柱两侧与石径旁调查并拾取散落的 {{ hasManuscriptPage.length }} 页晶石典籍残卷，交付后将白魔法【中回复】（<code>cura</code>）原子写入全队公共魔法数据库。
       </p>
 
       <!-- 架构三柱石 -->
@@ -560,10 +560,10 @@
             <n-tag size="tiny" type="success">PLAYER_MAGIC</n-tag>
           </div>
           <div class="text-[11px] text-gray-400">
-            <strong>交付条件：</strong><code>ready_to_deliver()</code> 持有全部 3 页
+            <strong>交付条件：</strong><code>ready_to_deliver()</code> 持有全部 {{ hasManuscriptPage.length }} 页
           </div>
           <p class="text-[10px] text-gray-400 leading-relaxed">
-            原子事务先写入 <code>player_magic (magic_id='cura', purchased=1)</code>，成功后再同帧扣除 3 页残卷，并发放完成旗标。
+            原子事务先写入 <code>player_magic (magic_id='cura', purchased=1)</code>，成功后再同帧扣除 {{ hasManuscriptPage.length }} 页残卷，并发放完成旗标。
           </p>
         </div>
 
@@ -619,14 +619,14 @@
           </div>
 
           <div class="space-y-1">
-            <span class="text-gray-400 text-[10px] block">残卷持有情况 (3 页):</span>
+            <span class="text-gray-400 text-[10px] block">残卷持有情况 ({{ hasManuscriptPage.length }} 页):</span>
             <div class="flex items-center gap-1">
               <n-tag size="tiny" :type="hasManuscriptPage[0] ? 'success' : 'error'">页1 (360,560)</n-tag>
               <n-tag size="tiny" :type="hasManuscriptPage[1] ? 'success' : 'error'">页2 (920,560)</n-tag>
               <n-tag size="tiny" :type="hasManuscriptPage[2] ? 'success' : 'error'">页3 (640,560)</n-tag>
             </div>
             <div class="text-[10px] text-gray-500 pt-0.5">
-              持有: {{ collectedPagesCount }} / 3 页 · {{ isReadyToDeliver ? '满足交付条件！' : '尚未集齐' }}
+              持有: {{ collectedPagesCount }} / {{ hasManuscriptPage.length }} 页 · {{ isReadyToDeliver ? '满足交付条件！' : '尚未集齐' }}
             </div>
           </div>
 
@@ -879,7 +879,7 @@
         <div class="p-3 bg-slate-900/80 rounded-xl border border-rose-800/30 space-y-1.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-rose-300">📜 {{ bountySPrereqTotal }} 前置全真契约 (PREREQUISITES)</span>
-            <n-tag size="tiny" type="error">DCBA 12 FLAGS</n-tag>
+            <n-tag size="tiny" type="error">DCBA {{ bountySPrereqTotal }} FLAGS</n-tag>
           </div>
           <ul class="text-[10px] text-gray-400 space-y-0.5 list-disc list-inside">
             <li><strong>D级杀手蜂:</strong> 接取(accepted) ➔ 击败(defeated) ➔ 领赏(claimed)</li>
@@ -952,7 +952,7 @@
               </n-button>
             </div>
             <div class="text-[10px] font-mono text-cyan-400">
-              已达成: {{ completedPrereqCount }} / 12 个前置旗标
+              已达成: {{ completedPrereqCount }} / {{ bountySPrereqTotal }} 个前置旗标
             </div>
           </div>
 
@@ -1237,7 +1237,7 @@
               <div class="flex items-center gap-1 font-mono text-xs">
                 <span class="text-gray-400">已解禁:</span>
                 <span class="text-amber-400 font-bold">{{ unlockedWeaponsCount }}</span>
-                <span class="text-gray-500">/ 12</span>
+                <span class="text-gray-500">/ {{ legendaryWeapons.length }}</span>
               </div>
             </div>
 
