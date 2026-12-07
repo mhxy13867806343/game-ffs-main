@@ -271,7 +271,7 @@
           <h3 class="text-base sm:text-lg font-bold text-amber-300">史诗任务特别呈现：西方王城王冠之托与神秘钥匙物语 (ff1_crown_chain)</h3>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap">
-          <n-tag type="warning" size="small" round>八图连通物语</n-tag>
+          <n-tag type="warning" size="small" round>关联地图物语</n-tag>
           <n-tag type="success" size="small" round>四阶实物交换</n-tag>
           <n-tag type="info" size="small" round>对白代次锁</n-tag>
         </div>
@@ -2360,10 +2360,7 @@ import { ref, computed, onUnmounted } from 'vue'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
 import { sealedAltarWeaponIds } from '../config/legendaryWeaponIdsConfig'
-
-const ribbonImmunityStatuses = ['中毒', '致盲', '沉默', '石化', '混乱', '睡眠', '减速', '停止', '死之宣告'] as const
-
-
+import { ribbonImmunityStatuses } from '../config/ribbonImmunityConfig'
 
 const message = useMessage()
 const gameStore = useGameStore()
