@@ -1839,6 +1839,7 @@
 import { ref, computed, reactive } from 'vue'
 import { useMessage } from 'naive-ui'
 import { teachingsList, type TeachingItem } from '../config/teachingsConfig'
+import { ninjaAllowedDaggers, ninjaFivePermanentArts } from '../config/ninjaTeachingContractConfig'
 
 const message = useMessage()
 
@@ -3639,13 +3640,6 @@ const ninjaBaseNonWeaponAtk = ref(85)
 const ninjaMainHandId = ref('2004')
 const ninjaOffHandId = ref('2005')
 
-const ninjaAllowedDaggers = [
-  { id: '2003', name: '秘银匕首', atk: 10, elem: '无属性', evasion: 0 },
-  { id: '2004', name: '波刃匕首', atk: 24, elem: '水属性', evasion: 10 },
-  { id: '2005', name: '空气匕首', atk: 26, elem: '风属性', evasion: 0 },
-  { id: '2053', name: '短剑', atk: 7, elem: '无属性', evasion: 0 }
-]
-
 const ninjaDualCalc = computed(() => {
   const mainW = ninjaAllowedDaggers.find(w => w.id === ninjaMainHandId.value) || ninjaAllowedDaggers[0]
   const offW = ninjaAllowedDaggers.find(w => w.id === ninjaOffHandId.value) || ninjaAllowedDaggers[1]
@@ -3658,14 +3652,6 @@ const ninjaDualCalc = computed(() => {
     evasionBonus: hasWaveDagger ? 10 : 0
   }
 })
-
-const ninjaFivePermanentArts = [
-  { id: 'tech_ninja_fire_art', name: '火遁术', element: 'fire', flag: 'ninja_teaching_v1_fire' },
-  { id: 'tech_ninja_water_art', name: '水遁术', element: 'water', flag: 'ninja_teaching_v1_water' },
-  { id: 'tech_ninja_wind_art', name: '风遁术', element: 'wind', flag: 'ninja_teaching_v1_wind' },
-  { id: 'tech_ninja_earth_art', name: '土遁术', element: 'earth', flag: 'ninja_teaching_v1_earth' },
-  { id: 'tech_ninja_thunder_art', name: '雷遁术', element: 'thunder', flag: 'ninja_teaching_v1_thunder' }
-]
 
 const mysidiaFourCourses = [
   {

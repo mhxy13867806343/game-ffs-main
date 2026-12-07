@@ -1236,6 +1236,7 @@ import { resident29Ledger } from '../config/residentLedgerConfig'
 import { voidCastleBossesList, voidCastleBossStageCount, voidCastleSolBoss } from '../config/voidCastleBossesConfig'
 import { solarPlanets } from '../config/celestialConfig'
 import { GAME_DATABASE } from '../data/gameDatabase'
+import { ninjaAllowedDaggers, ninjaFivePermanentArts } from '../config/ninjaTeachingContractConfig'
 
 import { useMessage } from 'naive-ui'
 const message = useMessage()
@@ -1964,8 +1965,8 @@ const portal27VolumesList = [
   { vol: 'VOL.11', layer: 'L4', badge: '限回合公式', title: '首领与宝箱怪回合限制专规', contractSummary: 'T_limit = max(2, T_base - floor(max(0,AvgLv-RecLv)/3)*2) 与神龙20/3回合双档', docPath: '/vble/docs/11_TURN_LIMIT_SPEC', studioPath: '/vble/battle-tactics', studioLabel: '限回合战术工坊' },
   { vol: 'VOL.12', layer: 'L4', badge: '320穿透/猜拳', title: '突发抉择、猜拳与史莱姆克制', contractSummary: '首批3只史莱姆 (ff1_pr_027/029/044) >=320物穿破防、古王陵与神将三局两胜猜拳', docPath: '/vble/docs/12_BATTLE_EVENTS_RPS', studioPath: '/vble/battle-tactics', studioLabel: '猜拳与史莱姆工坊' },
   { vol: 'VOL.13', layer: 'L3', badge: '已实现合同', title: '英灵圣所：Cover 与圣光斩', contractSummary: '古王陵 B3F 英灵导师、Cover (掩护) 与圣光斩 (1.45x 圣属性物理) 传授契约', docPath: '/vble/docs/13_HERO_SANCTUARY', studioPath: '/vble/teachings', studioLabel: '名师传道工坊' },
-  { vol: 'VOL.14', layer: 'L3', badge: '已实现合同', title: '密西迪亚高阶课程合同', contractSummary: '首批4门课程 (神圣/核爆/陨石/连续魔) SAVEPOINT 原子扣费与 player_magic 共享表', docPath: '/vble/docs/14_MYSIDIA_ACADEMY', studioPath: '/vble/teachings', studioLabel: '密西迪亚学府工坊' },
-  { vol: 'VOL.15', layer: 'L3', badge: '已实现合同', title: '东洋忍者遁术秘传契约', contractSummary: 'v1 双持 4 短剑白名单 (2003/2004/2005/2053) 逐手结算与 5 门永久忍术传授', docPath: '/vble/docs/15_NINJA_TEACHING', studioPath: '/vble/teachings', studioLabel: '忍者双持工坊' },
+  { vol: 'VOL.14', layer: 'L3', badge: '已实现合同', title: '密西迪亚高阶课程合同', contractSummary: '首版四课（大回复/神圣/核爆/陨石）SAVEPOINT 原子扣费与 player_magic 共享表', docPath: '/vble/docs/14_MYSIDIA_ACADEMY', studioPath: '/vble/teachings', studioLabel: '密西迪亚学府工坊' },
+  { vol: 'VOL.15', layer: 'L3', badge: '已实现合同', title: '东洋忍者遁术秘传契约', contractSummary: `v1 双持 ${ninjaAllowedDaggers.length} 匕首白名单 (${ninjaAllowedDaggers.map(d => d.id).join('/')}) 逐手结算与 ${ninjaFivePermanentArts.length} 门永久忍术传授`, docPath: '/vble/docs/15_NINJA_TEACHING', studioPath: '/vble/teachings', studioLabel: '忍者双持工坊' },
   { vol: 'VOL.16', layer: 'L3', badge: '已实现合同', title: '极罕尾巴兑换与传奇藏品', contractSummary: 'legendary_acquisition_progress v1 Schema、四石板额度与极罕尾巴兑换', docPath: '/vble/docs/16_TAIL_EXCHANGE', studioPath: '/vble/economy', studioLabel: '传奇校验工坊' },
   { vol: 'VOL.17', layer: 'L4', badge: 'B0001~B0650', title: '跨界首领生态与魔物大典', contractSummary: 'B0001~B0650 跨界魔物编号体系与跨卷映射总表', docPath: '/vble/docs/17_CROSS_WORLD_BOSSES', studioPath: '/vble/monsters', studioLabel: 'B0001-B0650总目' },
   { vol: 'VOL.18', layer: 'L4', badge: '复利削减契约', title: '多阶段首领与剧情削减技', contractSummary: 'BattleAttributeDrain 复利衰减 V_next=max(1,floor(V_cur*(1-r))) 与Lv.3破甲附加', docPath: '/vble/docs/18_MULTI_PHASE_BOSS_SKILLS', studioPath: '/vble/boss-tactics', studioLabel: '复利削减模拟器' },
