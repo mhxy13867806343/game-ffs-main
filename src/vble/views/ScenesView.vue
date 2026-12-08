@@ -341,7 +341,7 @@
                 <n-tag size="tiny" type="info" round strong>v2.2.296 官方实机矩阵</n-tag>
               </div>
               <p class="text-xs text-gray-400 mt-1">
-                对齐 Godot 4.6 LTS 大地图与场景拓扑规范：深度整合 {{ planarArchetypes.length }} 大世界位面、四维连续参数、三大时空护盾、五阶段穿梭推演与防伪证书导出
+                对齐 Godot 4.6 LTS 大地图与场景拓扑规范：深度整合 {{ planarArchetypes.length }} 大世界位面、四维连续参数、三大时空护盾、{{ planarStages.length }} 阶段穿梭推演与防伪证书导出
               </p>
             </div>
           </div>
@@ -579,7 +579,7 @@
       <div class="p-5 sm:p-6 rounded-2xl bg-[#0f1422] border border-cyan-500/30 shadow-2xl space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
           <div class="flex items-center gap-2">
-            <span class="text-cyan-400 font-bold text-sm">⚡ 全域大地图位面拓扑与时空跃迁五阶段推演终端</span>
+            <span class="text-cyan-400 font-bold text-sm">⚡ 全域大地图位面拓扑与时空跃迁 {{ planarStages.length }} 阶段推演终端</span>
             <n-tag type="info" size="tiny" round>Live Warp Pipeline</n-tag>
           </div>
           <div class="flex items-center gap-2">

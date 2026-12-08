@@ -585,7 +585,7 @@
                 <n-tag type="warning" size="tiny" round strong>Godot 4.6 LTS 架构标准</n-tag>
               </div>
               <p class="text-xs text-gray-300 mt-0.5">
-                深度解密上古圣战散落之神兵残片与巴比伦遗迹微粒；支持四维连续重铸微调、神圣催化保护阀、五阶段重铸仿真推演与防伪方案书导出
+                深度解密上古圣战散落之神兵残片与巴比伦遗迹微粒；支持四维连续重铸微调、神圣催化保护阀、{{ reforgeStages.length }} 阶段重铸仿真推演与防伪方案书导出
               </p>
             </div>
           </div>
@@ -819,7 +819,7 @@
       <div class="p-5 sm:p-6 rounded-2xl bg-[#0f1422] border border-amber-500/30 shadow-2xl space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
           <div class="flex items-center gap-2">
-            <span class="text-amber-400 font-bold text-sm">⚡ 太古重铸与炼金合成五阶段推演终端</span>
+            <span class="text-amber-400 font-bold text-sm">⚡ 太古重铸与炼金合成 {{ reforgeStages.length }} 阶段推演终端</span>
             <n-tag type="warning" size="tiny" round>Live Simulation Pipeline</n-tag>
           </div>
           <div class="flex items-center gap-2">

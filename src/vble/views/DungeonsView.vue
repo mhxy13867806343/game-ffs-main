@@ -1896,7 +1896,7 @@
             <span>⚔️</span> 全域高难地宫迷宫探险、机关陷阱解密与守护领主狂暴破限工坊
           </h2>
           <p class="text-xs text-gray-300 mt-1 max-w-2xl leading-relaxed">
-            对齐 Godot 4.6 LTS 高阶地宫与守门 BOSS 狂暴状态机规范：深度解密 {{ guardianArchetypes.length }} 大地宫守门领主、四维连续地宫参数、三大绝境断路器、五阶段地宫攻坚仿真推演与防伪证书导出。
+            对齐 Godot 4.6 LTS 高阶地宫与守门 BOSS 狂暴状态机规范：深度解密 {{ guardianArchetypes.length }} 大地宫守门领主、四维连续地宫参数、三大绝境断路器、{{ guardianStages.length }} 阶段地宫攻坚仿真推演与防伪证书导出。
           </p>
         </div>
 
@@ -2133,7 +2133,7 @@
       <div class="p-5 sm:p-6 rounded-2xl bg-[#0f1422] border border-rose-500/30 shadow-2xl space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
           <div class="flex items-center gap-2">
-            <span class="text-rose-400 font-bold text-sm">⚡ 全域高难地宫迷宫攻坚与狂暴破限五阶段推演终端</span>
+            <span class="text-rose-400 font-bold text-sm">⚡ 全域高难地宫迷宫攻坚与狂暴破限 {{ guardianStages.length }} 阶段推演终端</span>
             <n-tag type="warning" size="tiny" round>Live Raid Pipeline</n-tag>
           </div>
           <div class="flex items-center gap-2">
