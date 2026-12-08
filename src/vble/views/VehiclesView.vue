@@ -268,7 +268,7 @@
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">空间维度层级</div>
-        <div class="text-2xl font-black text-cyan-400 font-mono mt-1">3 级维度</div>
+        <div class="text-2xl font-black text-cyan-400 font-mono mt-1">{{ dimensionMatrix.length }} 级维度</div>
         <div class="text-[10px] text-gray-500 mt-0.5">地表 · 深海 · 月轨星隙</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
