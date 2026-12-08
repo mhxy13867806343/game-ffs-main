@@ -1679,7 +1679,7 @@
                 <n-tag size="tiny" type="warning" round strong>v2.2.295 官方实机矩阵</n-tag>
               </div>
               <p class="text-xs text-gray-400 mt-1">
-                对齐 Godot 4.6 LTS 支线与委托调度标准：深度覆盖 {{ bountyArchetypes.length }} 大委托流派、四维连续悬赏参数、三大公会特权保障、五阶段委托仿真推演与防伪证书导出
+                对齐 Godot 4.6 LTS 支线与委托调度标准：深度覆盖 {{ bountyArchetypes.length }} 大委托流派、四维连续悬赏参数、三大公会特权保障、{{ bountyStages.length }} 阶段委托仿真推演与防伪证书导出
               </p>
             </div>
           </div>
@@ -1917,7 +1917,7 @@
       <div class="p-5 sm:p-6 rounded-2xl bg-[#0f1422] border border-amber-500/30 shadow-2xl space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
           <div class="flex items-center gap-2">
-            <span class="text-amber-400 font-bold text-sm">⚡ 悬赏委托派遣与信赖演化五阶段推演终端</span>
+            <span class="text-amber-400 font-bold text-sm">⚡ 悬赏委托派遣与信赖演化 {{ bountyStages.length }} 阶段推演终端</span>
             <n-tag type="warning" size="tiny" round>Live Expedition Pipeline</n-tag>
           </div>
           <div class="flex items-center gap-2">

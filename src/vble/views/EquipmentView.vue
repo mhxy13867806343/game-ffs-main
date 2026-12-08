@@ -1156,7 +1156,7 @@
               <span>👑</span> 全域太古神兵圣遗物灵髓注能、永恒传世精炼与神格觉醒工坊
             </h2>
             <p class="text-xs text-gray-300 mt-1 max-w-3xl leading-relaxed">
-              对齐 Godot 4.6 LTS 圣遗物灵髓注能与神性破限标准：深度覆盖 {{ essenceArchetypes.length }} 大圣遗物神格流派、四维连续注能参数、三大传世神兵保护断路器、五阶段神格觉醒仿真推演与防伪证书导出。
+              对齐 Godot 4.6 LTS 圣遗物灵髓注能与神性破限标准：深度覆盖 {{ essenceArchetypes.length }} 大圣遗物神格流派、四维连续注能参数、三大传世神兵保护断路器、{{ essenceStages.length }} 阶段神格觉醒仿真推演与防伪证书导出。
             </p>
           </div>
 
@@ -1393,7 +1393,7 @@
         <div class="p-5 sm:p-6 rounded-2xl bg-[#0f1422] border border-amber-500/30 shadow-2xl space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
             <div class="flex items-center gap-2">
-              <span class="text-amber-400 font-bold text-sm">⚡ 圣遗物灵髓注能与神格觉醒五阶段推演终端</span>
+              <span class="text-amber-400 font-bold text-sm">⚡ 圣遗物灵髓注能与神格觉醒 {{ essenceStages.length }} 阶段推演终端</span>
               <n-tag type="warning" size="tiny" round>Live Forge Pipeline</n-tag>
             </div>
             <div class="flex items-center gap-2">

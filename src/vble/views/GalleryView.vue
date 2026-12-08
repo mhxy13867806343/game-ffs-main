@@ -1853,9 +1853,9 @@
       <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-3">
         <div class="flex items-center justify-between border-b border-slate-800 pb-2">
           <h3 class="text-sm font-bold text-white flex items-center gap-2">
-            <span>🔬</span> 全息原画渲染与世界线视觉归档五阶段推演沙盘
+            <span>🔬</span> 全息原画渲染与世界线视觉归档 {{ archivePipelineSteps.length }} 阶段推演沙盘
           </h3>
-          <span class="text-xs text-gray-400 font-mono">Phase {{ archiveSimulationStep }} / 5</span>
+          <span class="text-xs text-gray-400 font-mono">Phase {{ archiveSimulationStep }} / {{ archivePipelineSteps.length }}</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">

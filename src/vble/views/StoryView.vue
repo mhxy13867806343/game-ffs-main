@@ -709,7 +709,7 @@
               <span>🌀</span> 全域平行世界线因果坍缩、量子抉择分歧与时空收束工坊
             </h2>
             <p class="text-xs text-gray-300 mt-1 max-w-3xl leading-relaxed">
-              对齐 Godot 4.6 LTS 架构标准：深度解算 {{ timelineArchetypes.length }} 大平行世界线分支、四维连续时空因果微调、三大时空因果安全护盾、五阶段世界线收束仿真推演与防伪方案书离线导出。
+              对齐 Godot 4.6 LTS 架构标准：深度解算 {{ timelineArchetypes.length }} 大平行世界线分支、四维连续时空因果微调、三大时空因果安全护盾、{{ convergenceStages.length }} 阶段世界线收束仿真推演与防伪方案书离线导出。
             </p>
           </div>
 
@@ -950,7 +950,7 @@
       <div class="p-5 sm:p-6 rounded-2xl bg-[#0f1422] border border-indigo-500/30 shadow-2xl space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
           <div class="flex items-center gap-2">
-            <span class="text-indigo-400 font-bold text-sm">⚡ 平行世界线收束与量子因果五阶段推演终端</span>
+            <span class="text-indigo-400 font-bold text-sm">⚡ 平行世界线收束与量子因果 {{ convergenceStages.length }} 阶段推演终端</span>
             <n-tag type="info" size="tiny" round>Live Simulation Pipeline</n-tag>
           </div>
           <div class="flex items-center gap-2">

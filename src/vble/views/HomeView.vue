@@ -564,7 +564,7 @@
               <span>🏛️</span> 全域时空裂隙核心门户、全息矩阵与太古创世终极枢纽工坊
             </h2>
             <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl leading-relaxed">
-              对齐 Godot 4.6 LTS 终极架构标准：深度集成 {{ nexusArchetypes.length }} 大终极枢纽维度、四维连续全息微调滑块、三大神圣因果保护断路器、五阶段创世仿真推演与 v2.2.300 终极防伪方案书离线导出。
+              对齐 Godot 4.6 LTS 终极架构标准：深度集成 {{ nexusArchetypes.length }} 大终极枢纽维度、四维连续全息微调滑块、三大神圣因果保护断路器、{{ nexusStages.length }} 阶段创世仿真推演与 v2.2.300 终极防伪方案书离线导出。
             </p>
           </div>
 
@@ -801,7 +801,7 @@
         <div class="p-5 sm:p-6 rounded-2xl bg-[#0f1422] border border-amber-500/30 shadow-2xl space-y-4 relative z-10">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
             <div class="flex items-center gap-2">
-              <span class="text-amber-400 font-bold text-sm">⚡ 全域时空裂隙核心门户与全息矩阵五阶段推演终端</span>
+              <span class="text-amber-400 font-bold text-sm">⚡ 全域时空裂隙核心门户与全息矩阵 {{ nexusStages.length }} 阶段推演终端</span>
               <n-tag type="warning" size="tiny" round>Live Jubilee Pipeline</n-tag>
             </div>
             <div class="flex items-center gap-2">
