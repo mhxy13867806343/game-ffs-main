@@ -541,7 +541,7 @@
 
           <!-- 动态依赖流展示 -->
           <div class="space-y-2 text-xs">
-            <span class="text-[11px] font-bold text-gray-400 block">四层依赖穿透流水线:</span>
+            <span class="text-[11px] font-bold text-gray-400 block">{{ currentCodexDomain.pipelineNodes.length }} 层依赖穿透流水线:</span>
             <div
               v-for="(node, idx) in currentCodexDomain.pipelineNodes"
               :key="idx"
@@ -1651,7 +1651,7 @@ const codexAuditSummary = computed(() => {
 const codexAuditLogs = ref<string[]>([
   '【T+0.0s】白皮书典籍架构推演台加载完毕：全卷依赖模型就绪。',
   `【T+0.8s】自动化审计核验：${whitepapersList.length} 卷规范元数据与 Godot 4.6 LTS 契约对齐率 100%。`,
-  '【T+1.4s】当前领域已对齐【叙事编年与三界始源】，四层依赖流水线运转顺畅。'
+  `【T+1.4s】当前领域已对齐【叙事编年与三界始源】，${codexDomains[0].pipelineNodes.length} 层依赖流水线运转顺畅。`
 ])
 
 const onCodexDomainChanged = () => {
@@ -1704,7 +1704,7 @@ const exportCodexAuditCertificate = () => {
 - 跨卷交叉依赖完备度: ${codexDependencyRate.value}%
 - 架构诊断结论: ${codexAuditSummary.value}
 
-【四层依赖穿透流水线】
+【${d.pipelineNodes.length} 层依赖穿透流水线】
 ${d.pipelineNodes.map((n, i) => `${i + 1}. [${n.type}] ${n.name} -> ${n.role}`).join('\n')}
 
 【最新架构审计日志记录】

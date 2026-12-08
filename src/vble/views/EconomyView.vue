@@ -497,7 +497,7 @@
               <span>⚙️</span>
               <span>契约突破位阶 (Awakening Tier)</span>
             </span>
-            <n-tag size="tiny" type="info">3 阶质变</n-tag>
+            <n-tag size="tiny" type="info">{{ currentTailDef.tiers.length }} 阶质变</n-tag>
           </div>
 
           <div class="space-y-3">

@@ -125,7 +125,7 @@
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">始源水晶元素</div>
-        <div class="text-2xl font-black text-cyan-400 font-mono mt-1">5 重共鸣</div>
+        <div class="text-2xl font-black text-cyan-400 font-mono mt-1">{{ fiveElementsList.length }} 重共鸣</div>
         <div class="text-[10px] text-gray-500 mt-0.5">风 · 水 · 火 · 土 · 虚</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
