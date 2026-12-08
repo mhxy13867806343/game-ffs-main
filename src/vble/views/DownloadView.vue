@@ -1577,7 +1577,7 @@
     <section class="p-6 sm:p-8 rounded-2xl bg-[#121626]/80 border border-slate-800 space-y-6">
       <div class="flex items-center gap-2">
         <span class="text-2xl">🕹️</span>
-        <h3 class="text-lg sm:text-xl font-bold text-white">客户端解压与运行 4 步指引</h3>
+        <h3 class="text-lg sm:text-xl font-bold text-white">客户端解压与运行 {{ installSteps.length }} 步指引</h3>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
