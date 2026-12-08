@@ -97,7 +97,7 @@
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">职业隐藏融合技</div>
-        <div class="text-2xl font-black text-purple-400 font-mono mt-1">4 项</div>
+        <div class="text-2xl font-black text-purple-400 font-mono mt-1">{{ fusionArtes.length }} 项</div>
         <div class="text-[10px] text-gray-500 mt-0.5">跨职业羁绊奥义</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
@@ -1736,7 +1736,7 @@
             </span>
           </div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            <span>🌀</span> 跨职业融合技 6 式觉醒条件推演台 & 海龙西尔多拉支线卡
+            <span>🌀</span> 跨职业融合技 {{ vol04FusionAbilities.length }} 式觉醒条件推演台 & 海龙西尔多拉支线卡
           </h2>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 leading-relaxed">
             对齐 <code class="text-violet-300 font-mono">04_JOB_SYSTEM.md §3</code>：特定职业达到指定等级并在战斗中同时触发特定技能时，自动觉醒终极融合技。勾选两侧前置并输入可用资源，实时判定能否觉醒；含倍率的融合技可推演伤害。
