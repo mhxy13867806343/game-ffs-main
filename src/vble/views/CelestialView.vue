@@ -15,7 +15,7 @@
             <span>🪐</span> 虚空天体：次元之隙 {{ voidStagesList.length }} 阶与 {{ solarPlanetsList.length }} 大星体引力工坊
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
-            探索虚空城堡四层湮灭空间、已收录始源元素共鸣，以及已收录行星对战场环境的星体引力修正。全息实装引力场动态演算沙盘与奇点坍缩机制。
+            探索虚空城堡{{ voidStagesList.length }}层湮灭空间、已收录始源元素共鸣，以及已收录行星对战场环境的星体引力修正。全息实装引力场动态演算沙盘与奇点坍缩机制。
           </p>
           <div class="mt-3 flex flex-wrap items-center gap-2">
             <span class="text-xs text-purple-300/80 font-medium">相关权威白皮书：</span>
@@ -665,7 +665,7 @@
           <div class="flex items-center gap-2 flex-wrap">
             <span class="text-2xl">🌌</span>
             <h2 class="text-xl sm:text-2xl font-black text-purple-300">
-              四阶引力奇点坍缩推演与次元裂隙封印沙盘
+              {{ singularityTiers.length }}阶引力奇点坍缩推演与次元裂隙封印沙盘
             </h2>
             <n-tag size="small" type="warning" round strong>VBLE Engine 4.6 LTS</n-tag>
           </div>
@@ -2700,7 +2700,7 @@ const exportSingularityCert = () => {
 
   const certContent = `================================================================================
    光之战士：时空裂隙 (Final Fantasy: Void & Crystals)
-   四阶引力奇点坍缩推演与次元裂隙封印方案书 (v2.2.250)
+   ${singularityTiers.length}阶引力奇点坍缩推演与次元裂隙封印方案书 (v2.2.250)
 ================================================================================
 颁发时间: ${timeStr}
 空间锚点: 虚空城堡 (Void Castle) · 核心终焉奇点
