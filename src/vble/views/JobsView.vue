@@ -1696,7 +1696,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
                 <span>🌱</span>
-                <span>四阶以太转生树节点点亮台</span>
+                <span>{{ transcendenceNodes.length }}阶以太转生树节点点亮台</span>
               </span>
               <span class="font-mono text-xs text-purple-400 font-bold">已点亮 {{ unlockedNodesCount }} / {{ transcendenceNodes.length }} 节点</span>
             </div>
@@ -3934,7 +3934,7 @@ const maxAllTranscendenceNodes = () => {
   transcendenceNodes.value.forEach(n => {
     n.unlocked = true
   })
-  message.success('⚡ 四阶以太转生树已全域点亮！太古奥义与 99,999 破限全面就绪！')
+  message.success(`⚡ ${transcendenceNodes.value.length}阶以太转生树已全域点亮！太古奥义与 99,999 破限全面就绪！`)
 }
 
 const unlockedNodesCount = computed(() => {
@@ -4013,7 +4013,7 @@ const simulationRatingTagType = computed(() => {
 
 const secretArtLogs = ref<string[]>([
   '【系统】太古奥义传承工坊待机中，已锁定靶场目标：太古神龙。',
-  '【提示】四阶以太转生树点亮后可引爆 99,999 破限奥义！'
+  `【提示】${transcendenceNodes.value.length}阶以太转生树点亮后可引爆 99,999 破限奥义！`
 ])
 
 const triggerSecretArtExecution = () => {
@@ -4058,7 +4058,7 @@ const exportTranscendenceCertificate = () => {
     `奥义神技威能: ${currentTranscendenceJob.value.secretArtDesc}`,
     '',
     '------------------------------------------------------------------------',
-    '【二、四阶以太转生树点亮明细】',
+    `【二、${transcendenceNodes.value.length}阶以太转生树点亮明细】`,
     '------------------------------------------------------------------------',
     `已点亮节点数: ${unlockedNodesCount.value} / ${transcendenceNodes.value.length} 节点`,
     `累计消耗以太碎片: ${totalAetherCost.value} 碎片`,
