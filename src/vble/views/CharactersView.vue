@@ -829,7 +829,7 @@
               <span>以太命座觉醒层级</span>
             </span>
             <span class="font-mono text-xs text-amber-400 font-bold">
-              {{ constellationRank }} / 6 阶 ({{ constellationRankTitle }})
+              {{ constellationRank }} / {{ constellationNodes.length }} 阶 ({{ constellationRankTitle }})
             </span>
           </div>
 
@@ -838,7 +838,7 @@
             <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
               <div
                 class="h-full bg-gradient-to-r from-amber-500 via-cyan-500 to-amber-500 rounded-full transition-all duration-300"
-                :style="{ width: `${(constellationRank / 6) * 100}%` }"
+                :style="{ width: `${(constellationRank / constellationNodes.length) * 100}%` }"
               ></div>
             </div>
           </div>
@@ -905,7 +905,7 @@
               class="w-full py-2.5 rounded-lg bg-gradient-to-r from-amber-600 via-cyan-600 to-amber-600 hover:from-amber-500 hover:to-cyan-500 text-slate-950 font-black text-xs transition-all shadow-lg cursor-pointer"
               @click="upgradeConstellationRank"
             >
-              ⭐ 突破激活下一阶以太命座 (Rank {{ constellationRank }} &rarr; {{ Math.min(6, constellationRank + 1) }})
+              ⭐ 突破激活下一阶以太命座 (Rank {{ constellationRank }} &rarr; {{ Math.min(constellationNodes.length, constellationRank + 1) }})
             </button>
           </div>
         </div>
@@ -2188,8 +2188,8 @@ const onAwakeningHeroChanged = () => {
 }
 
 const upgradeConstellationRank = () => {
-  if (constellationRank.value >= 6) {
-    message.warning('该英雄以太命之座已达第 6 阶超维巅峰！')
+  if (constellationRank.value >= constellationNodes.length) {
+    message.warning(`该英雄以太命之座已达第 ${constellationNodes.length} 阶超维巅峰！`)
     return
   }
   constellationRank.value += 1
@@ -2226,7 +2226,7 @@ const exportHeroAwakeningCertificate = () => {
 目标英雄: ${h.name} (${h.defaultJob})
 阵营归属: ${h.party === 'light' ? '晨辉光之阵营' : '永曜暗之阵营'}
 专属命座: ${h.constellationName}
-命座层级: Rank ${constellationRank.value} / 6 (${constellationRankTitle.value})
+命座层级: Rank ${constellationRank.value} / ${constellationNodes.length} (${constellationRankTitle.value})
 核心命座神技: ${h.signatureAwakeningSkill}
 觉醒核心特性: ${h.awakeningPerk}
 
