@@ -10,6 +10,7 @@ import { voidCastleBossesList } from './voidCastleBossesConfig'
 import { vol03GilgameshBattles } from './vol03GilgameshContractConfig'
 import { vol22AmazonCreatures } from './amazonEcologyConfig'
 import { vol05ShopTiers } from './vol05ShopTierConfig'
+import { voidStages } from './celestialConfig'
 
 export interface WhitepaperDoc {
   volume: number
@@ -103,8 +104,8 @@ export const whitepapersList: WhitepaperDoc[] = [
     code: '09_VOID_CASTLE',
     title: '虚空天体与终焉空间 (Void Castle Spec)',
     category: '终焉深渊',
-    summary: '次元之隙四阶段裂隙映射、深渊首领参数总表、行星引力修正与终焉虚无核心决战。',
-    keyFeatures: ['四阶裂隙空间折叠', `${voidCastleBossesList.length}深渊首领参数表`, '无之力量湮灭奇点', '大十字异常抗性', `门户对照：${voidCastleBossesList.length}首领数值与日核对账台`],
+    summary: `次元之隙${voidStages.length}阶段裂隙映射、深渊首领参数总表、行星引力修正与终焉虚无核心决战。`,
+    keyFeatures: [`${voidStages.length}阶裂隙空间折叠`, `${voidCastleBossesList.length}深渊首领参数表`, '无之力量湮灭奇点', '大十字异常抗性', `门户对照：${voidCastleBossesList.length}首领数值与日核对账台`],
     relatedRoute: { label: '虚空天体星象仪', path: '/vble/celestial', icon: '🪐' }
   },
   {
