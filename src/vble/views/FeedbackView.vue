@@ -54,10 +54,46 @@
         </div>
       </a>
     </div>
+
+    <section class="p-5 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
+      <h2 class="text-lg font-bold text-white flex items-center gap-2">
+        <span>💬</span> 站内评论
+      </h2>
+      <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+        用 GitHub 账号登录后即可在这里留言。评论会保存到本仓库的 Discussions。
+      </p>
+      <div ref="giscusHost" class="giscus-host min-h-[120px]"></div>
+    </section>
   </div>
 </template>
 
 <script setup lang="ts">
+import { onMounted, ref } from "vue"
+
+const giscusHost = ref<HTMLElement | null>(null)
+
+onMounted(() => {
+  const host = giscusHost.value
+  if (!host || host.querySelector("script[src=\"https://giscus.app/client.js\"]")) return
+  const script = document.createElement("script")
+  script.src = "https://giscus.app/client.js"
+  script.async = true
+  script.crossOrigin = "anonymous"
+  script.setAttribute("data-repo", "mhxy13867806343/game-ffs-main")
+  script.setAttribute("data-repo-id", "R_kgDOVYsKvg")
+  script.setAttribute("data-category", "Announcements")
+  script.setAttribute("data-category-id", "DIC_kwDOVYsKvs4DNHws")
+  script.setAttribute("data-mapping", "specific")
+  script.setAttribute("data-term", "vble-feedback")
+  script.setAttribute("data-strict", "1")
+  script.setAttribute("data-reactions-enabled", "1")
+  script.setAttribute("data-emit-metadata", "0")
+  script.setAttribute("data-input-position", "bottom")
+  script.setAttribute("data-theme", "dark")
+  script.setAttribute("data-lang", "zh-CN")
+  script.setAttribute("data-loading", "lazy")
+  host.appendChild(script)
+})
 interface FeedbackChannel {
   id: string
   title: string
