@@ -234,37 +234,151 @@ html {
     background-color: rgba(15, 23, 42, 0.08) !important;
   }
 
-  /* Gradient stops used in headers / banners */
-  .from-slate-900,
-  .from-slate-900\/80,
-  .from-slate-950,
-  .from-slate-950\/60,
-  .from-blue-950,
-  .from-blue-950\/60,
-  .from-purple-950,
-  .from-purple-950\/60 {
-    --un-gradient-from: #e0f2fe !important;
-    --un-gradient-from-position: 0%;
-    --un-gradient-to: rgb(224 242 254 / 0) !important;
-    --un-gradient-stops: var(--un-gradient-from), var(--un-gradient-to) !important;
+  /* Dark gradient stops (including /opacity variants and arbitrary dark hex).
+     Uno inlines the via color inside --un-gradient-stops, so via must rewrite that list.
+     Do not reset --un-gradient-to here: that would wipe a later/earlier to-* color. */
+  [class*="from-slate-8"],
+  [class*="from-slate-9"],
+  [class*="from-stone-8"],
+  [class*="from-stone-9"] {
+    --un-gradient-from: #f1f5f9 var(--un-gradient-from-position) !important;
   }
 
-  .via-slate-900,
-  .via-slate-900\/80,
-  .via-slate-950 {
-    --un-gradient-via: #f8fafc !important;
-    --un-gradient-via-position: 50%;
-    --un-gradient-to: rgb(248 250 252 / 0) !important;
-    --un-gradient-stops: var(--un-gradient-from), var(--un-gradient-via), var(--un-gradient-to) !important;
+  [class*="from-amber-9"],
+  [class*="from-yellow-9"],
+  [class*="from-orange-9"] {
+    --un-gradient-from: #fef3c7 var(--un-gradient-from-position) !important;
   }
 
-  .to-slate-900,
-  .to-slate-950,
-  .to-purple-950,
-  .to-purple-950\/60,
-  .to-blue-950 {
-    --un-gradient-to: #f3e8ff !important;
-    --un-gradient-to-position: 100%;
+  [class*="from-purple-7"],
+  [class*="from-purple-9"],
+  [class*="from-violet-9"],
+  [class*="from-fuchsia-9"],
+  [class*="from-indigo-9"] {
+    --un-gradient-from: #f3e8ff var(--un-gradient-from-position) !important;
+  }
+
+  [class*="from-cyan-9"],
+  [class*="from-sky-9"],
+  [class*="from-teal-9"] {
+    --un-gradient-from: #cffafe var(--un-gradient-from-position) !important;
+  }
+
+  [class*="from-blue-9"] {
+    --un-gradient-from: #dbeafe var(--un-gradient-from-position) !important;
+  }
+
+  [class*="from-emerald-9"],
+  [class*="from-green-9"] {
+    --un-gradient-from: #d1fae5 var(--un-gradient-from-position) !important;
+  }
+
+  [class*="from-rose-9"],
+  [class*="from-red-9"],
+  [class*="from-pink-9"] {
+    --un-gradient-from: #ffe4e6 var(--un-gradient-from-position) !important;
+  }
+
+  [class*="from-[#"] {
+    --un-gradient-from: #f8fafc var(--un-gradient-from-position) !important;
+  }
+
+  [class*="via-slate-8"],
+  [class*="via-slate-9"],
+  [class*="via-stone-8"],
+  [class*="via-stone-9"],
+  [class*="via-[#"] {
+    --un-gradient-stops: var(--un-gradient-from), #f8fafc var(--un-gradient-via-position), var(--un-gradient-to) !important;
+  }
+
+  [class*="via-amber-9"],
+  [class*="via-yellow-9"],
+  [class*="via-orange-9"] {
+    --un-gradient-stops: var(--un-gradient-from), #fef3c7 var(--un-gradient-via-position), var(--un-gradient-to) !important;
+  }
+
+  [class*="via-purple-9"],
+  [class*="via-violet-9"],
+  [class*="via-fuchsia-9"],
+  [class*="via-indigo-9"] {
+    --un-gradient-stops: var(--un-gradient-from), #f3e8ff var(--un-gradient-via-position), var(--un-gradient-to) !important;
+  }
+
+  [class*="via-cyan-9"],
+  [class*="via-sky-9"],
+  [class*="via-teal-9"] {
+    --un-gradient-stops: var(--un-gradient-from), #cffafe var(--un-gradient-via-position), var(--un-gradient-to) !important;
+  }
+
+  [class*="via-blue-9"] {
+    --un-gradient-stops: var(--un-gradient-from), #dbeafe var(--un-gradient-via-position), var(--un-gradient-to) !important;
+  }
+
+  [class*="via-emerald-9"],
+  [class*="via-green-9"] {
+    --un-gradient-stops: var(--un-gradient-from), #d1fae5 var(--un-gradient-via-position), var(--un-gradient-to) !important;
+  }
+
+  [class*="via-rose-9"],
+  [class*="via-red-9"],
+  [class*="via-pink-9"] {
+    --un-gradient-stops: var(--un-gradient-from), #ffe4e6 var(--un-gradient-via-position), var(--un-gradient-to) !important;
+  }
+
+  [class*="to-slate-8"],
+  [class*="to-slate-9"],
+  [class*="to-stone-8"],
+  [class*="to-stone-9"],
+  [class*="to-[#"] {
+    --un-gradient-to: #f1f5f9 var(--un-gradient-to-position) !important;
+  }
+
+  [class*="to-amber-9"],
+  [class*="to-yellow-9"],
+  [class*="to-orange-9"] {
+    --un-gradient-to: #fef3c7 var(--un-gradient-to-position) !important;
+  }
+
+  [class*="to-purple-9"],
+  [class*="to-violet-9"],
+  [class*="to-fuchsia-9"],
+  [class*="to-indigo-7"],
+  [class*="to-indigo-9"] {
+    --un-gradient-to: #f3e8ff var(--un-gradient-to-position) !important;
+  }
+
+  [class*="to-cyan-9"],
+  [class*="to-sky-9"],
+  [class*="to-teal-9"] {
+    --un-gradient-to: #cffafe var(--un-gradient-to-position) !important;
+  }
+
+  [class*="to-blue-9"] {
+    --un-gradient-to: #dbeafe var(--un-gradient-to-position) !important;
+  }
+
+  [class*="to-emerald-9"],
+  [class*="to-green-9"] {
+    --un-gradient-to: #d1fae5 var(--un-gradient-to-position) !important;
+  }
+
+  [class*="to-rose-9"],
+  [class*="to-red-9"],
+  [class*="to-pink-9"] {
+    --un-gradient-to: #ffe4e6 var(--un-gradient-to-position) !important;
+  }
+
+  /* /vble 首页 RELEASE 广播条：浅色系统下条变浅，条上的浅金/浅青字改成深色才看得清 */
+  .portal-marquee .text-amber-300,
+  .portal-marquee .text-amber-400 {
+    color: #92400e !important;
+  }
+
+  .portal-marquee .text-cyan-300,
+  .portal-marquee .text-cyan-400,
+  .portal-marquee .hover\:text-cyan-200:hover,
+  .portal-marquee .hover\:text-amber-300:hover {
+    color: #155e75 !important;
   }
 
   /* vble design-system pieces */
