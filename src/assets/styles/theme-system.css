@@ -1123,3 +1123,14 @@ html {
     background-color: #f8fafc !important;
   }
 }
+
+/* Uno preflight (button,[type=button]) sets background-color: transparent and
+   background-image: none. The bundled stylesheet is linked after Naive UI's
+   injected styles, and [type=button] has the same specificity as .n-button,
+   so the later preflight wipes the filled Naive button color in both system
+   schemes. Restore the component's own color variable. button.n-button is
+   (0, 1, 1), above the preflight attribute selector (0, 1, 0). Hover, focus,
+   pressed and disabled Naive rules are more specific and still win. */
+button.n-button {
+  background-color: var(--n-color);
+}
