@@ -1134,3 +1134,51 @@ html {
 button.n-button {
   background-color: var(--n-color);
 }
+
+/* Light system: pale red / pink / fuchsia / lime / green-300 text and the
+   white-opacity hologram slogans (text-white/90, text-white/95) were not in
+   the earlier 100/200/300 accent pass, so they stayed pale on the lightened
+   panels (e.g. ModifierView header pill, the gene-radar slogan, feather
+   "遭遇首领"). Same token rule: class starts the attribute or follows a space,
+   so hover: variants are untouched. The one dark lime badge (bg-lime-950)
+   is lightened too so its lime text stays readable. */
+@media (prefers-color-scheme: light) {
+  [class^="text-red-2"],
+  [class*=" text-red-2"],
+  [class^="text-red-3"],
+  [class*=" text-red-3"],
+  [class^="text-pink-2"],
+  [class*=" text-pink-2"],
+  [class^="text-pink-3"],
+  [class*=" text-pink-3"] {
+    color: #9f1239 !important;
+  }
+
+  [class^="text-fuchsia-2"],
+  [class*=" text-fuchsia-2"],
+  [class^="text-fuchsia-3"],
+  [class*=" text-fuchsia-3"] {
+    color: #86198f !important;
+  }
+
+  [class^="text-lime-2"],
+  [class*=" text-lime-2"],
+  [class^="text-lime-3"],
+  [class*=" text-lime-3"],
+  [class^="text-green-2"],
+  [class*=" text-green-2"],
+  [class^="text-green-3"],
+  [class*=" text-green-3"] {
+    color: #3f6212 !important;
+  }
+
+  [class^="bg-lime-9"],
+  [class*=" bg-lime-9"] {
+    background-color: #ecfccb !important;
+  }
+
+  [class^="text-white/"],
+  [class*=" text-white/"] {
+    color: #0f172a !important;
+  }
+}
