@@ -876,3 +876,106 @@ html {
     color: #9f1239 !important;
   }
 }
+
+/* Light system: pale accent text (100/200/300) is hard to read on surfaces
+   that are already light, including slate cards and low-opacity tinted chips
+   such as bg-cyan-500/20 and bg-amber-500/15.
+   Token selectors require the class to start the attribute or follow a space,
+   so hover:text-* is not recolored until :hover. */
+@media (prefers-color-scheme: light) {
+  [class^="text-cyan-1"],
+  [class*=" text-cyan-1"],
+  [class^="text-cyan-2"],
+  [class*=" text-cyan-2"],
+  [class^="text-cyan-3"],
+  [class*=" text-cyan-3"],
+  [class^="text-sky-2"],
+  [class*=" text-sky-2"],
+  [class^="text-sky-3"],
+  [class*=" text-sky-3"],
+  [class^="text-teal-2"],
+  [class*=" text-teal-2"],
+  [class^="text-teal-3"],
+  [class*=" text-teal-3"] {
+    color: #155e75 !important;
+  }
+
+  [class^="text-amber-1"],
+  [class*=" text-amber-1"],
+  [class^="text-amber-2"],
+  [class*=" text-amber-2"],
+  [class^="text-amber-3"],
+  [class*=" text-amber-3"],
+  [class^="text-yellow-2"],
+  [class*=" text-yellow-2"],
+  [class^="text-yellow-3"],
+  [class*=" text-yellow-3"],
+  [class^="text-orange-3"],
+  [class*=" text-orange-3"] {
+    color: #92400e !important;
+  }
+
+  [class^="text-blue-2"],
+  [class*=" text-blue-2"],
+  [class^="text-blue-3"],
+  [class*=" text-blue-3"] {
+    color: #1e3a8a !important;
+  }
+
+  [class^="text-emerald-2"],
+  [class*=" text-emerald-2"],
+  [class^="text-emerald-3"],
+  [class*=" text-emerald-3"] {
+    color: #065f46 !important;
+  }
+
+  [class^="text-purple-2"],
+  [class*=" text-purple-2"],
+  [class^="text-purple-3"],
+  [class*=" text-purple-3"],
+  [class^="text-violet-3"],
+  [class*=" text-violet-3"],
+  [class^="text-indigo-2"],
+  [class*=" text-indigo-2"],
+  [class^="text-indigo-3"],
+  [class*=" text-indigo-3"] {
+    color: #6b21a8 !important;
+  }
+
+  [class^="text-rose-2"],
+  [class*=" text-rose-2"],
+  [class^="text-rose-3"],
+  [class*=" text-rose-3"] {
+    color: #9f1239 !important;
+  }
+
+  .hover\:text-cyan-100:hover,
+  .hover\:text-cyan-200:hover,
+  .hover\:text-cyan-300:hover,
+  .group:hover .group-hover\:text-cyan-300 {
+    color: #155e75 !important;
+  }
+
+  .hover\:text-amber-200:hover,
+  .hover\:text-amber-300:hover,
+  .group:hover .group-hover\:text-amber-300 {
+    color: #92400e !important;
+  }
+
+  .hover\:text-blue-300:hover {
+    color: #1e3a8a !important;
+  }
+
+  .hover\:text-emerald-300:hover {
+    color: #065f46 !important;
+  }
+
+  .hover\:text-purple-300:hover,
+  .hover\:text-indigo-300:hover {
+    color: #6b21a8 !important;
+  }
+
+  .hover\:text-rose-300:hover {
+    color: #9f1239 !important;
+  }
+}
