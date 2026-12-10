@@ -8,7 +8,7 @@
       </div>
       <h1 class="text-3xl font-black text-white">苍鹞空战编队与装备养成</h1>
       <p class="text-sm text-gray-400 mt-2 max-w-2xl">
-        通关 1-6、5-6、7-6 依次解锁全部四大职业。所有职业共享玩家等级与云晶，可在机库随时免费重置天赋树切换出击！
+        通关 1-6、5-6、7-6 依次解锁全部{{ HERO_CLASSES.length }}大职业。所有职业共享玩家等级与云晶，可在机库随时免费重置天赋树切换出击！
       </p>
     </div>
 
