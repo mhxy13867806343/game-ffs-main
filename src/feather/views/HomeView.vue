@@ -128,7 +128,7 @@
             <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-2xl mb-4">
               ⚔️
             </div>
-            <h3 class="text-lg font-bold text-white mb-2">4 大专属战机职业</h3>
+            <h3 class="text-lg font-bold text-white mb-2">{{ HERO_CLASSES.length }} 大专属战机职业</h3>
             <p class="text-xs text-gray-400 leading-relaxed mb-4">
               风行者（高机动近身）、铁壁炮手（双联重炮护壁）、秘术师（追踪以太飞弹）、机巧师（哨戒无人机）。
             </p>
@@ -179,7 +179,7 @@
               CHAPTER BOSSES · 章节主首领速览
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
-              守卫虹棱的八大巅峰强敌
+              守卫虹棱的{{ BOSS_LIST.length }}大巅峰强敌
             </h2>
           </div>
           <router-link to="/feather/stages" class="text-xs text-amber-400 hover:text-amber-300 flex items-center gap-1 font-semibold">
@@ -227,5 +227,5 @@
 <script setup lang="ts">
 import GameCanvas from '../components/GameCanvas.vue'
 import SocialShareBar from '@/components/SocialShareBar.vue'
-import { CHAPTERS_DATA, BOSS_LIST } from '../data/gameData'
+import { CHAPTERS_DATA, BOSS_LIST, HERO_CLASSES } from '../data/gameData'
 </script>
