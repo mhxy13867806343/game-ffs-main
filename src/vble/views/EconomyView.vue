@@ -344,7 +344,7 @@
             </h2>
           </div>
           <p class="text-xs text-gray-400 mt-1">
-            太古隐士的古老契约：以极罕尾巴唤醒沉睡神兵。支持掉落概率推演、尾巴随身背包模拟、三阶契约突破（始祖/灵魂/太古超越）与一键凭证导出。
+            太古隐士的古老契约：以极罕尾巴唤醒沉睡神兵。支持掉落概率推演、尾巴随身背包模拟、{{ currentTailDef.tiers.length }}阶契约突破（始祖/灵魂/太古超越）与一键凭证导出。
           </p>
         </div>
 
@@ -596,7 +596,7 @@
           </div>
 
           <div class="p-2.5 rounded bg-slate-950 border border-slate-800 text-[11px] text-gray-400 leading-relaxed">
-            太古隐士箴言：收集全套 {{ tailDefinitions.length }} 种极罕尾巴并完成三阶觉醒，可激活全队终极超越共鸣【时空圣痕】，物理与魔法伤害恒定提升 30%！
+            太古隐士箴言：收集全套 {{ tailDefinitions.length }} 种极罕尾巴并完成{{ currentTailDef.tiers.length }}阶觉醒，可激活全队终极超越共鸣【时空圣痕】，物理与魔法伤害恒定提升 30%！
           </div>
         </div>
       </div>
