@@ -3556,7 +3556,7 @@ const runVisualArchiveSimulation = () => {
       `[${new Date().toLocaleTimeString()}] ✨ 阶段 5: 视觉归档历史快照封包完成 (留存深度: ${archiveSnapshotDepth.value} 份，色准: ${calculatedArchiveDeltaE.value} ΔE)`
     )
     isSimulatingArchive.value = false
-    message?.success('全息原画色彩渲染与世界线视觉归档五阶段推演圆满成功！')
+    message?.success(`全息原画色彩渲染与世界线视觉归档${archivePipelineSteps.length}阶段推演圆满成功！`)
   }, 1000)
 }
 

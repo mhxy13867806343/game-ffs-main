@@ -796,7 +796,7 @@
         </template>
 
         <p class="text-xs text-gray-300 leading-relaxed mb-4">
-          严格依循实机规划规范（<code>ATTRIBUTE_POINT_ALLOCATION.md</code>）：角色初始获得 <strong>10 属性点</strong>，随后每次升级固定获得 <strong>5 属性点</strong>。玩家可自由投入 5 大核心基础维度（力量、速度、MP、HP、精神力），并支持一键职业自适应均摊与无限洗点重构。
+          严格依循实机规划规范（<code>ATTRIBUTE_POINT_ALLOCATION.md</code>）：角色初始获得 <strong>10 属性点</strong>，随后每次升级固定获得 <strong>5 属性点</strong>。玩家可自由投入 {{ allocStatDefinitions.length }} 大核心基础维度（力量、速度、MP、HP、精神力），并支持一键职业自适应均摊与无限洗点重构。
         </p>
 
         <!-- 角色与等级快速调节 -->
