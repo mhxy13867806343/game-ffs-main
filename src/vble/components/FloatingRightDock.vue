@@ -102,6 +102,25 @@
 
       <div class="w-9 h-px bg-slate-100 my-0.5"></div>
 
+      <!-- 问题反馈 -->
+      <router-link
+        to="/vble/feedback"
+        class="flex flex-col items-center justify-center w-full py-2 px-1 text-slate-700 hover:(bg-slate-50 text-sky-600) transition-colors relative no-underline cursor-pointer group"
+        :class="{ 'text-sky-600 bg-sky-50 font-bold': route.path === '/vble/feedback' }"
+        title="点击进入问题反馈页面"
+      >
+        <div class="relative flex items-center justify-center w-7 h-7">
+          <svg class="w-5.5 h-5.5 transition-transform duration-200 group-hover:scale-112 max-sm:(w-4.5 h-4.5)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            <line x1="12" y1="7" x2="12" y2="11" />
+            <line x1="12" y1="14" x2="12.01" y2="14" />
+          </svg>
+        </div>
+        <span class="text-[11px] leading-tight mt-0.75 text-center tracking-tight max-sm:text-[9px]">问题反馈</span>
+      </router-link>
+
+      <div class="w-9 h-px bg-slate-100 my-0.5"></div>
+
       <!-- 6. 回到顶部 -->
       <button
         type="button"
