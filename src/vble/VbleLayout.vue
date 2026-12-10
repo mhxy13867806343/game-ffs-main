@@ -31,8 +31,8 @@ const { isCrtFilterActive } = useCrtFilter()
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: #0b101d;
-  color: #e5e7eb;
+  background-color: var(--bg-base, #0b101d);
+  color: var(--text-primary, #e5e7eb);
 }
 
 .vble-main-content {

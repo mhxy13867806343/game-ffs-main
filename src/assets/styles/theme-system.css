@@ -1,0 +1,484 @@
+/* System light/dark via prefers-color-scheme.
+   Dark keeps existing look. Light remaps CSS vars + common dark utilities
+   so cards/text stay readable without rewriting every Vue class. */
+
+html {
+  color-scheme: dark light;
+}
+
+@media (prefers-color-scheme: light) {
+  html {
+    color-scheme: light;
+  }
+
+  :root {
+    --bg-primary: #f1f5f9;
+    --bg-secondary: #ffffff;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --accent-gold: #d97706;
+    --accent-blue: #2563eb;
+
+    --bg-base: #f1f5f9;
+    --bg-surface: rgba(255, 255, 255, 0.92);
+    --bg-surface-hover: rgba(248, 250, 252, 0.98);
+    --bg-surface-elevated: #ffffff;
+    --border-subtle: rgba(15, 23, 42, 0.1);
+    --border-glow: rgba(2, 132, 199, 0.35);
+    --border-gold: rgba(217, 119, 6, 0.4);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+  }
+
+  html,
+  body {
+    background-color: var(--bg-primary) !important;
+    color: var(--text-main) !important;
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 85% 25%, rgba(168, 85, 247, 0.06) 0%, transparent 45%),
+      radial-gradient(circle at 50% 80%, rgba(14, 165, 233, 0.07) 0%, transparent 50%) !important;
+  }
+
+  body::before {
+    background-image:
+      linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px) !important;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #e2e8f0;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+  }
+
+  /* App shell + index.html body utilities */
+  .bg-\[\#0a0d14\],
+  .bg-\[\#0b0e14\],
+  .bg-\[\#0a0d14\]\/90,
+  .bg-\[\#0b0e14\]\/90 {
+    background-color: #f1f5f9 !important;
+  }
+
+  .text-\[\#f3f4f6\],
+  .text-\[\#e5e7eb\] {
+    color: #0f172a !important;
+  }
+
+  /* Page / card surfaces (Uno slate scale used site-wide) */
+  .bg-slate-950,
+  .bg-slate-950\/40,
+  .bg-slate-950\/50,
+  .bg-slate-950\/60,
+  .bg-slate-950\/70,
+  .bg-slate-950\/80,
+  .bg-slate-950\/85,
+  .bg-slate-950\/90 {
+    background-color: #e2e8f0 !important;
+  }
+
+  .bg-slate-900,
+  .bg-slate-900\/40,
+  .bg-slate-900\/50,
+  .bg-slate-900\/60,
+  .bg-slate-900\/70,
+  .bg-slate-900\/80,
+  .bg-slate-900\/90,
+  .bg-slate-900\/95 {
+    background-color: #ffffff !important;
+  }
+
+  .bg-slate-800,
+  .bg-slate-800\/40,
+  .bg-slate-800\/60,
+  .bg-slate-800\/80,
+  .bg-slate-800\/90 {
+    background-color: #f1f5f9 !important;
+  }
+
+  .bg-slate-700 {
+    background-color: #e2e8f0 !important;
+  }
+
+  .bg-gray-800 {
+    background-color: #e2e8f0 !important;
+  }
+
+  /* Frequent arbitrary dark hex cards */
+  .bg-\[\#121626\],
+  .bg-\[\#121626\]\/60,
+  .bg-\[\#121626\]\/70,
+  .bg-\[\#121626\]\/80,
+  .bg-\[\#121626\]\/90,
+  .bg-\[\#121626\]\/95,
+  .bg-\[\#111628\],
+  .bg-\[\#111628\]\/90,
+  .bg-\[\#0d1117\],
+  .bg-\[\#0f1422\],
+  .bg-\[\#0f1422\]\/90,
+  .bg-\[\#090d16\],
+  .bg-\[\#101726\],
+  .bg-\[\#121824\],
+  .bg-\[\#0e1625\],
+  .bg-\[\#121c2e\],
+  .bg-\[\#0e1524\],
+  .bg-\[\#253554\],
+  .bg-\[\#182338\],
+  .bg-\[\#111929\],
+  .bg-\[\#0b101c\],
+  .bg-\[\#1a253c\],
+  .bg-\[\#141e30\],
+  .bg-\[\#0b101d\],
+  .bg-\[\#1e2d48\],
+  .bg-\[\#1e293b\],
+  .bg-\[\#1b273e\],
+  .bg-\[\#152035\],
+  .bg-\[\#150f24\]\/90,
+  .bg-\[\#141d2f\],
+  .bg-\[\#131b2c\],
+  .bg-\[\#0c1017\],
+  .bg-\[\#070a10\] {
+    background-color: #ffffff !important;
+  }
+
+  /* Text */
+  .text-white {
+    color: #0f172a !important;
+  }
+
+  .hover\:text-white:hover,
+  .group:hover .group-hover\:text-white {
+    color: #0f172a !important;
+  }
+
+  .text-gray-100,
+  .text-gray-200,
+  .text-slate-100,
+  .text-slate-200 {
+    color: #1e293b !important;
+  }
+
+  .text-gray-300,
+  .text-slate-300 {
+    color: #334155 !important;
+  }
+
+  .text-gray-400,
+  .text-slate-400 {
+    color: #475569 !important;
+  }
+
+  .text-gray-500,
+  .text-slate-500 {
+    color: #64748b !important;
+  }
+
+  /* Borders */
+  .border-slate-900,
+  .border-slate-900\/80,
+  .border-slate-800,
+  .border-slate-800\/60,
+  .border-slate-800\/80,
+  .border-slate-800\/90,
+  .border-slate-700,
+  .border-slate-700\/40,
+  .border-slate-700\/50,
+  .border-slate-700\/60,
+  .border-slate-700\/70,
+  .border-slate-700\/80 {
+    border-color: #cbd5e1 !important;
+  }
+
+  .border-\[\#1e2a42\],
+  .border-\[\#22314a\],
+  .border-\[\#182335\],
+  .border-\[\#202d45\],
+  .border-\[\#2a3854\],
+  .border-\[\#1d2a40\],
+  .border-\[\#1b273e\],
+  .border-\[\#263753\],
+  .border-\[\#1e273a\],
+  .border-\[\#26354f\],
+  .border-\[\#24334f\],
+  .border-\[\#1f2b42\],
+  .border-\[\#1f293d\],
+  .border-\[\#1f283c\],
+  .border-\[\#1c2538\],
+  .border-\[\#1a2334\],
+  .border-\[\#1b2333\],
+  .border-\[\#2a344a\] {
+    border-color: #cbd5e1 !important;
+  }
+
+  .border-white\/5,
+  .border-white\/6,
+  .border-white\/8,
+  .border-white\/10 {
+    border-color: rgba(15, 23, 42, 0.12) !important;
+  }
+
+  .bg-white\/5,
+  .bg-white\/10 {
+    background-color: rgba(15, 23, 42, 0.04) !important;
+  }
+
+  .hover\:bg-white\/10:hover,
+  .hover\:bg-white\/5:hover {
+    background-color: rgba(15, 23, 42, 0.08) !important;
+  }
+
+  /* Gradient stops used in headers / banners */
+  .from-slate-900,
+  .from-slate-900\/80,
+  .from-slate-950,
+  .from-slate-950\/60,
+  .from-blue-950,
+  .from-blue-950\/60,
+  .from-purple-950,
+  .from-purple-950\/60 {
+    --un-gradient-from: #e0f2fe !important;
+    --un-gradient-from-position: 0%;
+    --un-gradient-to: rgb(224 242 254 / 0) !important;
+    --un-gradient-stops: var(--un-gradient-from), var(--un-gradient-to) !important;
+  }
+
+  .via-slate-900,
+  .via-slate-900\/80,
+  .via-slate-950 {
+    --un-gradient-via: #f8fafc !important;
+    --un-gradient-via-position: 50%;
+    --un-gradient-to: rgb(248 250 252 / 0) !important;
+    --un-gradient-stops: var(--un-gradient-from), var(--un-gradient-via), var(--un-gradient-to) !important;
+  }
+
+  .to-slate-900,
+  .to-slate-950,
+  .to-purple-950,
+  .to-purple-950\/60,
+  .to-blue-950 {
+    --un-gradient-to: #f3e8ff !important;
+    --un-gradient-to-position: 100%;
+  }
+
+  /* vble design-system pieces */
+  .custom-navbar {
+    background: rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08), 0 0 20px rgba(99, 102, 241, 0.08) !important;
+  }
+
+  .custom-navbar:hover {
+    border-color: rgba(15, 23, 42, 0.16) !important;
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.12), 0 0 25px rgba(14, 165, 233, 0.12) !important;
+  }
+
+  .nav-link:hover {
+    color: #0f172a !important;
+    background: rgba(15, 23, 42, 0.06) !important;
+  }
+
+  .nav-link.active {
+    color: #0f172a !important;
+  }
+
+  .rpg-card {
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08) !important;
+  }
+
+  .rpg-card:hover {
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12), 0 0 30px rgba(14, 165, 233, 0.1) !important;
+  }
+
+  .hero-banner {
+    background: linear-gradient(135deg, rgba(224, 242, 254, 0.95) 0%, rgba(237, 233, 254, 0.9) 60%, rgba(255, 255, 255, 0.95) 100%),
+      url('../images/title-banner.png') center/cover no-repeat !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+    box-shadow: 0 25px 60px rgba(15, 23, 42, 0.12), inset 0 0 100px rgba(255, 255, 255, 0.35) !important;
+  }
+
+  .hero-subtitle {
+    color: #475569 !important;
+  }
+
+  .btn-glass {
+    background: rgba(15, 23, 42, 0.04) !important;
+    color: #0f172a !important;
+    border-color: rgba(15, 23, 42, 0.14) !important;
+  }
+
+  .btn-glass:hover {
+    background: rgba(15, 23, 42, 0.08) !important;
+    border-color: rgba(15, 23, 42, 0.22) !important;
+  }
+
+  .stat-pill {
+    background: rgba(15, 23, 42, 0.04) !important;
+    border-color: rgba(15, 23, 42, 0.1) !important;
+  }
+
+  .filter-tabs {
+    background: rgba(15, 23, 42, 0.05) !important;
+  }
+
+  .filter-tab-btn:hover {
+    color: #0f172a !important;
+    background: rgba(15, 23, 42, 0.06) !important;
+  }
+
+  .modal-content.rpg-modal {
+    background: rgba(255, 255, 255, 0.96) !important;
+    box-shadow: 0 0 50px rgba(15, 23, 42, 0.15), 0 0 30px rgba(14, 165, 233, 0.12) !important;
+  }
+
+  .modal-header,
+  .modal-footer {
+    border-color: rgba(15, 23, 42, 0.1) !important;
+  }
+
+  /* Markdown body */
+  .markdown-body {
+    color: #1e293b;
+  }
+
+  .markdown-body h1 {
+    color: #0f172a;
+    border-bottom-color: #cbd5e1;
+  }
+
+  .markdown-body blockquote {
+    color: #475569;
+  }
+
+  .markdown-body table {
+    background: #ffffff;
+  }
+
+  .markdown-body th,
+  .markdown-body td {
+    border-color: #e2e8f0;
+  }
+
+  .markdown-body th {
+    background-color: #f1f5f9;
+    color: #0f172a;
+  }
+
+  .markdown-body tr:nth-child(even) {
+    background-color: #f8fafc;
+  }
+
+  .markdown-body tr:hover {
+    background-color: #f1f5f9;
+  }
+
+  .markdown-body code {
+    background-color: #e2e8f0;
+    color: #0369a1;
+  }
+
+  .markdown-body pre {
+    background-color: #f8fafc;
+    border-color: #e2e8f0;
+  }
+
+  .markdown-body pre code {
+    color: #1e293b;
+  }
+
+  .game-gradient-hero {
+    background: radial-gradient(circle at 50% 20%, rgba(37, 99, 235, 0.12) 0%, rgba(241, 245, 249, 0) 70%);
+  }
+
+  .panel-glass {
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    border-color: rgba(148, 163, 184, 0.45) !important;
+  }
+
+  .cyber-card {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  /* Keep accent-filled chips/buttons readable: white text on solid cyan/blue/etc.
+     Re-assert after .text-white remap when paired with strong fills. */
+  .bg-cyan-500.text-white,
+  .bg-cyan-600.text-white,
+  .bg-blue-500.text-white,
+  .bg-blue-600.text-white,
+  .bg-indigo-500.text-white,
+  .bg-indigo-600.text-white,
+  .bg-purple-500.text-white,
+  .bg-purple-600.text-white,
+  .bg-emerald-500.text-white,
+  .bg-emerald-600.text-white,
+  .bg-amber-500.text-white,
+  .bg-amber-600.text-white,
+  .bg-red-500.text-white,
+  .bg-red-600.text-white,
+  .bg-rose-500.text-white,
+  .bg-orange-500.text-white,
+  .bg-sky-500.text-white,
+  .bg-sky-600.text-white {
+    color: #ffffff !important;
+  }
+
+  /* Logo mark on blue gradient */
+  .bg-gradient-to-br.from-blue-500 .text-white,
+  .from-blue-500.to-indigo-600 .text-white {
+    color: #ffffff !important;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  /* Page header banners that stack dark gradient utilities */
+  .header-card {
+    background-image: linear-gradient(to right, rgba(224, 242, 254, 0.95), rgba(248, 250, 252, 0.98), rgba(243, 232, 255, 0.95)) !important;
+    background-color: #f8fafc !important;
+    box-shadow: 0 0 30px rgba(37, 99, 235, 0.08) !important;
+  }
+
+  /* Soften heavy dark drop shadows on light page */
+  .shadow-\[0_0_30px_rgba\(59\,130\,246\,0\.15\)\] {
+    --un-shadow: 0 0 30px rgba(37, 99, 235, 0.1) !important;
+  }
+
+  .shadow-\[0_0_25px_rgba\(0\,243\,255\,0\.18\)\]:hover,
+  .hover\:shadow-\[0_0_25px_rgba\(0\,243\,255\,0\.18\)\]:hover {
+    --un-shadow: 0 0 25px rgba(8, 145, 178, 0.15) !important;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .vble-layout {
+    background-color: var(--bg-base) !important;
+    color: var(--text-primary) !important;
+  }
+
+  .bg-\[\#070b12\] {
+    background-color: #f1f5f9 !important;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .bg-\[\#0b101d\],
+  .bg-\[\#0b101d\]\/95,
+  .bg-\[\#080c16\],
+  .bg-\[\#080c16\]\/95 {
+    background-color: #f8fafc !important;
+  }
+
+  /* Nested "core progress" / code-ish panels often use near-black fills */
+  .bg-black\/20,
+  .bg-black\/30,
+  .bg-black\/40,
+  .bg-black\/50,
+  .bg-black\/60 {
+    background-color: rgba(15, 23, 42, 0.05) !important;
+  }
+}
