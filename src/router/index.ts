@@ -298,6 +298,12 @@ const routes: RouteRecordRaw[] = [
         name: 'VbleDownload',
         component: () => import('@/vble/views/DownloadView.vue'),
         meta: { title: '游戏下载 - 最终幻想：时空之轮' }
+      },
+      {
+        path: 'feedback',
+        name: 'VbleFeedback',
+        component: () => import('@/vble/views/FeedbackView.vue'),
+        meta: { title: '问题反馈 - 最终幻想：时空之轮' }
       }
     ]
   },
