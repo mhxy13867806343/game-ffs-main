@@ -9,6 +9,7 @@ import './assets/styles/global.css'
 import 'virtual:uno.css'
 import './assets/styles/vble.css'
 import './assets/styles/feather.css'
+import './assets/styles/theme-system.css'
 
 // 引入 overtrue share.js 社交分享样式
 import 'social-share.js/dist/css/share.min.css'

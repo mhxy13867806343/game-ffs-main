@@ -1,5 +1,5 @@
 <template>
-  <n-config-provider :theme="darkTheme" :theme-overrides="themeOverrides">
+  <n-config-provider :theme="naiveTheme" :theme-overrides="themeOverrides">
     <n-loading-bar-provider>
       <n-dialog-provider>
         <n-notification-provider>
@@ -32,6 +32,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
+import { usePreferredDark } from '@vueuse/core'
 import { darkTheme, type GlobalThemeOverrides } from 'naive-ui'
 import AppHeader from '@/components/AppHeader.vue'
 import SocialShareBar from '@/components/SocialShareBar.vue'
@@ -39,17 +40,20 @@ import { gameList, docList } from '@/data/games'
 
 const route = useRoute()
 const searchKeyword = ref('')
+const prefersDark = usePreferredDark()
 
 const isRootPortal = computed(() => {
   return route.path === '/'
 })
 
-const themeOverrides: GlobalThemeOverrides = {
+const naiveTheme = computed(() => (prefersDark.value ? darkTheme : null))
+
+const themeOverrides = computed<GlobalThemeOverrides>(() => ({
   common: {
     primaryColor: '#3b82f6',
     primaryColorHover: '#60a5fa',
     primaryColorPressed: '#2563eb',
-    baseColor: '#0b0e14'
+    baseColor: prefersDark.value ? '#0b0e14' : '#f1f5f9'
   }
-}
+}))
 </script>
