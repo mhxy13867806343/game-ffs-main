@@ -200,10 +200,10 @@
       <!-- 装备预设方案控制栏 (对应实机 equipment_presets.gd) -->
       <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-700/60 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div class="flex items-center gap-2">
-          <span class="text-amber-400 font-bold">📋 装备方案快照 (每角色 3 份独立预设)：</span>
+          <span class="text-amber-400 font-bold">📋 装备方案快照 (每角色 {{ equipmentPresetSlots.length }} 份独立预设)：</span>
           <div class="flex items-center gap-1.5">
             <n-button
-              v-for="pIdx in [1, 2, 3]"
+              v-for="pIdx in equipmentPresetSlots"
               :key="pIdx"
               size="tiny"
               :type="activePresetIndex === pIdx ? 'warning' : 'default'"
@@ -2712,6 +2712,7 @@ import {
 } from '../config/armoryEquipmentConfig'
 import EquipmentIllustration from '../components/EquipmentIllustration.vue'
 import { sealedAltarWeaponIds, rareTailWeaponIds } from '../config/legendaryWeaponIdsConfig'
+import { equipmentPresetSlots } from '../config/equipmentPresetSlotsConfig'
 
 const message = useMessage()
 
