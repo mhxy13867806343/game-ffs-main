@@ -7,6 +7,8 @@
       class="flex flex-col items-center bg-white rounded-l-2xl shadow-[-4px_6px_24px_rgba(0,0,0,0.28),0_2px_8px_rgba(0,0,0,0.15)] hover:shadow-[-6px_8px_32px_rgba(0,0,0,0.38)] border border-r-0 border-slate-200/90 py-2 w-[58px] max-sm:(w-12 py-1.5 rounded-l-xl) transition-all duration-250"
     >
       <!-- 1. 最新更新页面 (带红点提醒，对齐用户图片 2 样式) -->
+      <!-- 当前就是更新页时隐藏本项及其下方分隔线 -->
+      <template v-if="!isUpdatesPage">
       <router-link
         to="/vble/updates"
         class="flex flex-col items-center justify-center w-full py-2 px-1 text-slate-700 hover:(bg-slate-50 text-sky-600) transition-colors relative no-underline cursor-pointer group"
@@ -24,6 +26,7 @@
       </router-link>
 
       <div class="w-9 h-px bg-slate-100 my-0.5"></div>
+      </template>
 
       <!-- 2. 后面要加的功能页面 -->
       <router-link
@@ -144,6 +147,9 @@ import { DOWNLOAD_CHANNELS } from '../config/downloadConfig'
 import { whitepapersList } from '../config/docsConfig'
 
 const route = useRoute()
+
+// 仅当路径本身就是更新页 /vble/updates（/updates 会重定向到它）时为 true
+const isUpdatesPage = computed(() => route.path.replace(/\/+$/, '') === '/vble/updates')
 
 const scrollToTop = () => {
   window.scrollTo({
