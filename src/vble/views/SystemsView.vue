@@ -1509,13 +1509,13 @@
       <n-card hoverable class="border border-orange-900/60 bg-[#1e1509]/90 rounded-xl md:col-span-2" title="🎽 全队装备预设方案与快照切换体系 (EquipmentPresets / equipment_presets.gd)">
         <div class="space-y-3 text-xs leading-relaxed">
           <p class="text-gray-300">
-            实机队伍菜单与装备管理正式实装多预设方案架构（<code>equipment_presets.gd</code> 与 <code>equipment_preset_panel.gd</code>），每位在控角色拥有 3 份独立配装方案，实现一键捕获、差值对比与安全应用。
+            实机队伍菜单与装备管理正式实装多预设方案架构（<code>equipment_presets.gd</code> 与 <code>equipment_preset_panel.gd</code>），每位在控角色拥有 {{ equipmentPresetSlots.length }} 份独立配装方案，实现一键捕获、差值对比与安全应用。
           </p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div class="p-3 bg-slate-900/80 rounded border border-orange-900/30 space-y-1">
               <div class="text-orange-300 font-bold">⭐ 方案契约与六槽规范:</div>
               <ul class="list-disc list-inside text-gray-400 space-y-1">
-                <li><strong>固定 3 份方案容量:</strong> 每位角色（nahart, sera, aegis, grave, sol）固定分配 3 份方案槽位。</li>
+                <li><strong>固定 {{ equipmentPresetSlots.length }} 份方案容量:</strong> 每位角色（nahart, sera, aegis, grave, sol）固定分配 {{ equipmentPresetSlots.length }} 份方案槽位。</li>
                 <li><strong>合法槽位绑定:</strong> 覆盖 weapon, offhand_weapon, shield, head, armor, accessory。</li>
                 <li><strong>快照捕获 (Capture):</strong> 仅捕获当前真实穿戴装备 ID，不根据高亮候选或显示总值倒推。</li>
                 <li><strong>缺件容错与校验:</strong> 允许方案中保留当前背包暂时缺席的合法 ID，应用时显式提示缺件并拒绝违规穿戴。</li>
@@ -2721,6 +2721,7 @@ import { useMessage } from 'naive-ui'
 import { getGodotNoticesByListPath } from '../config/godotNoticesConfig'
 import { mainStoryBeatsList } from '../config/mainStoryBeatsConfig'
 import { jobsList } from '../config/jobsConfig'
+import { equipmentPresetSlots } from '../config/equipmentPresetSlotsConfig'
 
 const statusElementKeys = ['fire', 'ice', 'thunder', 'water', 'earth', 'wind', 'holy', 'dark'] as const
 
