@@ -1182,3 +1182,23 @@ button.n-button {
     color: #0f172a !important;
   }
 }
+
+
+/* Custom <button> focus / press visibility (non-Naive).
+   Uno preflight strips default outlines; keep a visible ring for keyboard
+   focus and a brief press darken so click feedback stays readable in both
+   system color schemes. Naive .n-button keeps its own focus/pressed rules. */
+button:not(.n-button):focus-visible {
+  outline: 2px solid rgba(34, 211, 238, 0.85);
+  outline-offset: 2px;
+}
+
+button:not(.n-button):active:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+@media (prefers-color-scheme: light) {
+  button:not(.n-button):focus-visible {
+    outline-color: rgba(3, 105, 161, 0.9);
+  }
+}

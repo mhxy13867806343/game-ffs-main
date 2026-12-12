@@ -1802,7 +1802,7 @@
                   type="button"
                   class="px-2.5 py-1 rounded text-xs transition-colors"
                   :class="activeEpicChronicleScriptTab === 'orchestrator' ? 'bg-purple-500/20 text-purple-300 font-bold' : 'text-gray-400 hover:text-white'"
-                  @click="activeEpicChronicleScriptTab === 'orchestrator'"
+                  @click="activeEpicChronicleScriptTab = 'orchestrator'"
                 >
                   主线状态编排器
                 </button>
@@ -1810,7 +1810,7 @@
                   type="button"
                   class="px-2.5 py-1 rounded text-xs transition-colors"
                   :class="activeEpicChronicleScriptTab === 'convergence' ? 'bg-purple-500/20 text-purple-300 font-bold' : 'text-gray-400 hover:text-white'"
-                  @click="activeEpicChronicleScriptTab === 'convergence'"
+                  @click="activeEpicChronicleScriptTab = 'convergence'"
                 >
                   光暗因果交汇管线
                 </button>
@@ -1818,7 +1818,7 @@
                   type="button"
                   class="px-2.5 py-1 rounded text-xs transition-colors"
                   :class="activeEpicChronicleScriptTab === 'martyr' ? 'bg-purple-500/20 text-purple-300 font-bold' : 'text-gray-400 hover:text-white'"
-                  @click="activeEpicChronicleScriptTab === 'martyr'"
+                  @click="activeEpicChronicleScriptTab = 'martyr'"
                 >
                   晓之四战士先烈契约
                 </button>

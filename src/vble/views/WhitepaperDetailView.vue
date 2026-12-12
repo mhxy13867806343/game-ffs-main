@@ -144,7 +144,7 @@
                 : 'bg-slate-950 text-amber-300 border-amber-500/40 hover:bg-slate-800'"
               @click="showOnlyAppendix = !showOnlyAppendix"
             >
-              {{ showOnlyAppendix ? '⚡ 显示全部章节' : '⚡ 仅看附录/参数表/验收' }}
+              {{ showOnlyAppendix ? '⚡ 显示全部章节' : '⚡ 仅看附录/门户对照/验收' }}
             </button>
             <button
               type="button"
@@ -335,7 +335,9 @@ interface TocHeading {
 }
 
 const isAppendixHeading = (text: string) => {
-  return /(附录|速查|状态机|参数|对账|验收|映射|契约|公式|一致性|矩阵|台账)/.test(text)
+  // VOL.25 §8: 「门户站点对照」 headings omit 附录/验收/台账 and were hidden by
+  // the "只看附录" filter; keep 门户 / 门户展示 so those对照 sections stay visible.
+  return /(附录|速查|状态机|参数|对账|验收|映射|契约|公式|一致性|矩阵|台账|门户)/.test(text)
 }
 
 const tocHeadings = computed<TocHeading[]>(() => {
