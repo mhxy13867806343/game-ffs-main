@@ -2,6 +2,7 @@ import { createRouter, createWebHashHistory, type RouteRecordRaw } from 'vue-rou
 import HomeView from '@/views/HomeView.vue'
 import VbleLayout from '@/vble/VbleLayout.vue'
 import FeatherLayout from '@/feather/FeatherLayout.vue'
+import { extractStudioAnchorFromHash, scrollToStudioAnchor, stripStudioAnchorFromPath } from '../vble/utils/studioAnchor'
 
 const routes: RouteRecordRaw[] = [
   {
@@ -402,7 +403,12 @@ const router = createRouter({
   // Hash 模式（URL 带 #），适配 GitHub Pages 静态部署
   history: createWebHashHistory(),
   routes,
-  scrollBehavior(_to, _from, savedPosition) {
+  scrollBehavior(to, _from, savedPosition) {
+    // Doc / updates links use "#/vble/…#studio-id". Prefer that studio over top-of-page.
+    const studio = extractStudioAnchorFromHash() || (to.hash ? to.hash.slice(1) : null)
+    if (studio) {
+      return false
+    }
     if (savedPosition) {
       return savedPosition
     }
@@ -410,9 +416,28 @@ const router = createRouter({
   }
 })
 
+// Dual-hash deep links can leak "#studio-id" into the matched path on some
+// browsers; normalize before the route table rejects the navigation.
+router.beforeEach((to) => {
+  if (!to.path.includes('#')) return true
+  const { path, anchor } = stripStudioAnchorFromPath(to.path)
+  if (!anchor || path === to.path) return true
+  return {
+    path,
+    query: to.query,
+    hash: '#' + anchor,
+    replace: true
+  }
+})
+
 router.afterEach((to) => {
   if (to.meta.title) {
     document.title = to.meta.title as string
+  }
+  const studio = extractStudioAnchorFromHash() || (to.hash ? to.hash.replace(/^#/, '') : null)
+  if (studio) {
+    // Defer until the destination view mounts its studio section.
+    window.setTimeout(() => scrollToStudioAnchor(studio), 0)
   }
 })
 

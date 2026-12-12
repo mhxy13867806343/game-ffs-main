@@ -655,10 +655,14 @@
                 v-for="hero in heroPool"
                 :key="hero.id"
                 type="button"
-                class="px-2.5 py-1 rounded-lg border text-[11px] cursor-pointer transition-all flex items-center gap-1"
-                :class="isHeroInFormation(hero.id)
-                  ? 'bg-cyan-900/50 border-cyan-400 text-cyan-200 font-bold'
-                  : 'bg-slate-900 border-slate-800 text-gray-400 hover:border-slate-700 hover:text-white'"
+                class="px-2.5 py-1 rounded-lg border text-[11px] cursor-pointer transition-all flex items-center gap-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                :aria-pressed="isHeroInFormation(hero.id)"
+                :class="[
+                  isHeroInFormation(hero.id)
+                    ? 'bg-cyan-900/50 border-cyan-400 text-cyan-200 font-bold'
+                    : 'bg-slate-900 border-slate-800 text-gray-400 hover:border-slate-700 hover:text-white',
+                  lastSwappedHeroId === hero.id ? 'ring-2 ring-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.45)]' : ''
+                ]"
                 @click="swapHeroIntoFourthSlot(hero)"
               >
                 <span>{{ hero.avatar }}</span>
@@ -1942,12 +1946,16 @@ const isHeroInFormation = (id: string) => {
   return activeFormationHeroIds.value.includes(id)
 }
 
+const lastSwappedHeroId = ref<string | null>(null)
+
 const swapHeroIntoFourthSlot = (hero: FormationHero) => {
   if (activeFormationHeroIds.value.includes(hero.id)) {
+    lastSwappedHeroId.value = hero.id
     message.warning(`【${hero.name}】已在出战编队中`)
     return
   }
   activeFormationHeroIds.value[3] = hero.id
+  lastSwappedHeroId.value = hero.id
   message.success(`已派遣【${hero.name}】加入第四战位！`)
 }
 
@@ -1957,11 +1965,13 @@ const cycleSlotHero = (slotIdx: number) => {
   const curIdx = available.findIndex(h => h.id === currentId)
   const nextHero = available[(curIdx + 1) % available.length]
   activeFormationHeroIds.value[slotIdx] = nextHero.id
+  lastSwappedHeroId.value = nextHero.id
   message.info(`战位 #${slotIdx + 1} 切换为【${nextHero.name}】`)
 }
 
 const resetFormation = () => {
   activeFormationHeroIds.value = ['li_chuan', 'wei_heng', 'qian_luo', 'zhou_yin']
+  lastSwappedHeroId.value = null
   message.success('已恢复经典光之四战士出征编制')
 }
 

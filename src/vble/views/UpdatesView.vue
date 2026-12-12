@@ -211,6 +211,31 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-portal-studio-scroll-appendix-btn-2026-12-12',
+    version: 'portal-2026-12-12',
+    date: '2026-12-12',
+    title: '门户阅览室：工坊深链自动滚动、只看附录含门户对照，并修复源码页签点击无选中态',
+    category: 'ui',
+    categoryName: '门户阅览与交互',
+    icon: '🧭',
+    tagType: 'success',
+    description:
+      '对齐《25_MASTER_GAME_DESIGN_DOCUMENT.md》§8 已写明的阅览室能力缺口：文档入口链接形如 #/vble/{页}#{studio-id} 时，进入页面后会尝试滚到对应工坊；白皮书「只看附录」过滤现把标题含「门户」的对照节一并保留。另修复战斗页 / 故事页两处 Godot 源码页签把 @click 误写成比较、点击后选中样式不出现的问题；角色页编队备选胶囊补充最近替换高亮与 aria-pressed。',
+    highlights: [
+      '哈希双段深链：#/vble/celestial#void-castle-23boss-studio 等入口在挂载后滚动到工坊',
+      '阅览室「仅看附录/门户对照/验收」可保留「门户站点对照」二级标题',
+      '修复 BattleTacticsView 全息 ATB 源码三页签、StoryView 编年史源码三页签点击无选中',
+      '角色页编队库点击替换第 4 席时，最近操作角色显示琥珀色 ring'
+    ],
+    relatedLinks: [
+      { label: 'VOL.25 总纲（阅览说明）', path: '/vble/docs/25_MASTER_GAME_DESIGN_DOCUMENT', icon: '📖' },
+      { label: '虚空 23 首领工坊', path: '/vble/celestial#void-castle-23boss-studio', icon: '🌌' },
+      { label: '天空城/NPC 工坊', path: '/vble/scenes#sky-city-npc-studio', icon: '🏙️' },
+      { label: '限回合/软泥工坊', path: '/vble/battle-tactics#vol11-vol12-contract-studio', icon: '⏱️' },
+      { label: '角色编队与命座', path: '/vble/characters', icon: '👥' }
+    ]
+  },
+  {
     id: 'up-docs-portal-crosswalk-2026-11-18',
     version: 'docs-2026-11-18',
     date: '2026-11-18',

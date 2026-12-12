@@ -2685,7 +2685,7 @@
                 type="button"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeOmniAtbScriptTab === 'coordinator' ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'text-gray-400 hover:text-white'"
-                @click="activeOmniAtbScriptTab === 'coordinator'"
+                @click="activeOmniAtbScriptTab = 'coordinator'"
               >
                 ATB 协处理器
               </button>
@@ -2693,7 +2693,7 @@
                 type="button"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeOmniAtbScriptTab === 'formation_bus' ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'text-gray-400 hover:text-white'"
-                @click="activeOmniAtbScriptTab === 'formation_bus'"
+                @click="activeOmniAtbScriptTab = 'formation_bus'"
               >
                 阵形光环总线
               </button>
@@ -2701,7 +2701,7 @@
                 type="button"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeOmniAtbScriptTab === 'damage_uncap' ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'text-gray-400 hover:text-white'"
-                @click="activeOmniAtbScriptTab === 'damage_uncap'"
+                @click="activeOmniAtbScriptTab = 'damage_uncap'"
               >
                 伤害解限仲裁器
               </button>
