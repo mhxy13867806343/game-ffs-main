@@ -16,6 +16,7 @@ export const STUDIO_ROUTE_BY_ID: Record<string, string> = {
   'bounty-trust-studio': '/vble/sidequests',
   'celestial-descent-studio': '/vble/summons',
   'celestial-studio': '/vble/celestial',
+  'vol10-planetary-mods-studio': '/vble/celestial',
   'celestial-transcendence-studio': '/vble/summons',
   'codex-studio': '/vble/docs',
   'color-grading-studio': '/vble/gallery',

@@ -482,8 +482,8 @@
       </div>
     </div>
 
-    <!-- 已收录行星引力矩阵详细列表 -->
-    <div class="space-y-4">
+    <!-- VOL.10 §6.2 九大行星战场环境修正矩阵 -->
+    <div id="vol10-planetary-mods-studio" class="space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-bold text-yellow-300 flex items-center gap-2">
           <span>🪐</span> 已收录行星战场引力修正全息矩阵
