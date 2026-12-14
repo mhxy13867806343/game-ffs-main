@@ -155,6 +155,14 @@
             <div>本场首领战 (+20 AP) 实得: <strong :class="simIsKO ? 'text-rose-400' : 'text-emerald-300'">{{ simIsKO ? '0 AP (JOB-AC-03 K.O.不获AP)' : '+20 AP' }}</strong></div>
           </div>
           <div class="p-2.5 rounded-lg bg-slate-900/90 border border-violet-500/30 space-y-1.5">
+            <div class="font-bold text-violet-200">§8.1 按来源发放 AP 档位推演</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button v-for="s in ap04Sources" :key="s.label" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="ap04Pick === s.label ? 'bg-violet-300 text-slate-950 border-violet-200 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="ap04Pick = s.label">{{ s.label }}</button>
+            </div>
+            <div class="font-mono text-violet-100" data-ap04-msg>{{ ap04Msg }}</div>
+            <div class="text-[10px] text-gray-500">§8.1：普通杂兵战 1～3（按区域档位）、迷宫深层杂兵战 4～6、首领战 10～30；逃跑 / 团灭为 0；战斗不能（K.O.）的角色为 0。区间内的具体点数文档未逐场给出，本台只显示档位区间。沿用上方 K.O. 开关。不改写累计 AP。</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-900/90 border border-violet-500/30 space-y-1.5">
             <div class="font-bold text-violet-200">§8.2 模仿士 Lv.8 门槛 999 AP（单独滑杆）</div>
             <div class="flex justify-between"><span class="text-gray-400">模仿士累计 AP</span><span class="font-mono text-violet-300" data-mime-ap>{{ mime04Ap }} AP</span></div>
             <n-slider v-model:value="mime04Ap" :min="0" :max="1200" :step="1" />
@@ -4984,6 +4992,19 @@ const vol04ApThresholds = [
 ]
 
 const simJobAp = ref(399)
+const ap04Sources = [
+  { label: '普通杂兵战', text: '1～3 AP（按区域档位）' },
+  { label: '迷宫深层杂兵战', text: '4～6 AP' },
+  { label: '首领战', text: '10～30 AP' },
+  { label: '逃跑 / 团灭', text: '0 AP' },
+  { label: '战斗不能（K.O.）的角色', text: '0 AP' }
+]
+const ap04Pick = ref('普通杂兵战')
+const ap04Msg = computed(() => {
+  if (simIsKO.value) return ap04Pick.value + '：战斗不能（K.O.）的角色，结算 AP = 0（JOB-AC-03）'
+  const s = ap04Sources.find(x => x.label === ap04Pick.value) || ap04Sources[0]
+  return s.label + '：' + s.text
+})
 const mime04Ap = ref(400)
 const simIsKO = ref(false)
 
