@@ -4695,7 +4695,7 @@ const vol02SpecialDungeonRules = [
   {
     code: 'DNG-AC-05',
     title: '大海沟 (Great Trench) 熔岩地形与正宗封印',
-    mechanic: '持有正统石板碎片潜入海底海沟，全图熔岩地板在无浮空状态下每走 1 步全员扣除 50 HP（最低保留 1 HP 不致死）；全图杂兵均为 Undead 死灵系。',
+    mechanic: '迷宫全域覆盖熔岩流，未装备风水师特性「轻步（Light Step）」时，全队走一步扣减 50 点 HP 并附加灼烧异常。',
     acceptance: '施放 Float（浮空术）或装备被动 Light Step（轻步）可 100% 免疫熔岩步数伤害。'
   },
   {
