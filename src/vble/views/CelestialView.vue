@@ -271,6 +271,27 @@
           </ul>
           <div class="text-[10px] text-gray-500">本卡为条文摘录，不是开战或协同 AI 推演。</div>
         </div>
+         <div class="p-3.5 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs">
+           <div class="font-bold text-lime-300 text-sm">五行 §4.1 / §4.2 五体同台开战与 5 Boss AI 推演</div>
+           <div class="flex flex-wrap gap-1.5 items-center">
+             <span class="text-gray-400">§4.1 对话选项：</span>
+             <button v-for="o in fiveDialogOptions" :key="o" type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/30 text-lime-100 cursor-pointer" @click="fiveDialogMsg = '选择「' + o + '」：对话终结后无条件百分之百直接触发切入战斗，5 个 Boss 同时出现在敌方战斗序列中'">{{ o }}</button>
+           </div>
+           <div v-if="fiveDialogMsg" class="font-mono text-lime-200">{{ fiveDialogMsg }}</div>
+           <div class="flex flex-wrap gap-1.5">
+             <button v-for="s in fiveSpirits" :key="s.key" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="fiveSel === s.key ? 'bg-lime-500 text-slate-950 border-lime-400 font-bold' : (fiveAlive[s.key] ? 'bg-slate-950 text-gray-300 border-slate-700' : 'bg-slate-950 text-gray-500 border-slate-800 line-through')" @click="fiveSel = s.key">{{ s.name }}</button>
+           </div>
+           <div class="font-mono text-gray-200">{{ fiveCurrent.name }} · 定位：{{ fiveCurrent.role }} · 特性：{{ fiveCurrent.trait }} · {{ fiveAlive[fiveSel] ? '在场' : '已减员' }}</div>
+           <div class="flex flex-wrap gap-1.5">
+             <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="fiveAct">让所选守护行动</button>
+             <button type="button" class="px-2 py-0.5 rounded border border-rose-500/50 bg-rose-900/40 text-rose-100 cursor-pointer" @click="fiveToggleDown">切换所选守护在场 / 减员</button>
+             <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="fiveReset">重置</button>
+           </div>
+           <div v-if="fiveLog.length" class="font-mono text-gray-200 space-y-0.5 max-h-44 overflow-auto">
+             <div v-for="(l, i) in fiveLog" :key="i">{{ l }}</div>
+           </div>
+           <div class="text-[10px] text-gray-500">相生循环：木 →(生命滋养) 火 → 土 → 金 → 水 → 木。木灵回复的固定百分比、火灵递增幅度、净化的间隔文档未给出数值，本台不补数字。展示台不是战斗 AI 运行时。</div>
+         </div>
       </div>
 
       <!-- VOL.09 §6.2 / §6.3 太阳 25 形态 / 每回合 5 动 / 拟态心控推演 -->
@@ -2102,6 +2123,47 @@ const voidHitSkill = ref(1000)
 const voidHitHighDef = ref(false)
 const voidHitBlock = ref(false)
 const voidHitDone = ref(false)
+const fiveDialogOptions = ['迎战', '探究', '谈判', '保持沉默']
+const fiveDialogMsg = ref('')
+const fiveSpirits = [
+  { key: 'metal', name: '金之守护 (Metal)', role: '重甲盾卫 / 反击之壁', trait: '常驻高额物理减伤与物理反弹；为全队提供钢铁护盾' },
+  { key: 'wood', name: '木之守护 (Wood)', role: '阵眼核心治疗 / 解除负面', trait: '每回合为全体五行回复固定百分比生命，并定期净化全场负面状态（优先集火击杀目标）' },
+  { key: 'water', name: '水之守护 (Water)', role: '法术屏障 / 寒冰控制', trait: '为全队提供魔法反射与护盾，释放群体冰冻与降速迟缓 (Slow)' },
+  { key: 'fire', name: '火之守护 (Fire)', role: '极意狂暴炮台', trait: '随着队伍减员或木灵滋养，法术爆发伤害递增，施展全屏地狱业火' },
+  { key: 'earth', name: '土之守护 (Earth)', role: '重力控制 / 破阵强攻', trait: '强制嘲讽我方单体攻击，释放大地震与单体濒死重力压制' }
+]
+const fiveSel = ref('wood')
+const fiveAlive = ref<Record<string, boolean>>({ metal: true, wood: true, water: true, fire: true, earth: true })
+const fiveNurtured = ref(false)
+const fiveLog = ref<string[]>([])
+const fiveCurrent = computed(() => fiveSpirits.find(s => s.key === fiveSel.value) || fiveSpirits[0])
+function fiveNote(m: string) { fiveLog.value = [m, ...fiveLog.value].slice(0, 10) }
+function fiveDownCount() { return fiveSpirits.filter(s => !fiveAlive.value[s.key]).length }
+function fiveAct() {
+  const s = fiveCurrent.value
+  if (!fiveAlive.value[s.key]) { fiveNote(s.name + ' 已减员，不行动'); return }
+  if (s.key === 'wood') {
+    fiveNurtured.value = true
+    fiveNote(s.name + '：每回合为全体五行回复固定百分比生命（生命滋养 → 火灵）；并定期净化全场负面状态')
+    return
+  }
+  if (s.key === 'fire') {
+    const down = fiveDownCount()
+    fiveNote(s.name + '：施展全屏地狱业火；队伍减员 ' + down + ' 名' + (fiveNurtured.value ? '，已受木灵滋养' : '，尚未受木灵滋养') + ((down > 0 || fiveNurtured.value) ? ' → 法术爆发伤害递增' : ' → 未见递增条件'))
+    return
+  }
+  fiveNote(s.name + '：' + s.trait)
+}
+function fiveToggleDown() {
+  fiveAlive.value = { ...fiveAlive.value, [fiveSel.value]: !fiveAlive.value[fiveSel.value] }
+  fiveNote(fiveCurrent.value.name + (fiveAlive.value[fiveSel.value] ? ' 回到在场' : ' 标记为减员') + '；当前队伍减员 ' + fiveDownCount() + ' 名')
+}
+function fiveReset() {
+  fiveAlive.value = { metal: true, wood: true, water: true, fire: true, earth: true }
+  fiveNurtured.value = false
+  fiveLog.value = []
+  fiveDialogMsg.value = ''
+}
 const selectedPlanet = ref('冥王星 (Pluto)')
 const selectedElementResonance = ref('虚 (Void)')
 const gravityIntensity = ref(100)
