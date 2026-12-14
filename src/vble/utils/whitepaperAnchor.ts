@@ -87,6 +87,9 @@ function parseHeading(level: 2 | 3, rawText: string): ParsedHeading {
   const text = rawText.replace(/[`*_~]/g, '').trim()
   const app = text.match(APPENDIX_LETTER_RE)
   if (app) return { level, text, base: appendixIdFromLetter(app[1]), chinese: false }
+  // e.g.「9. 附录 A：…」/「6. 附录 A：…」— appendix letter is the stable identity
+  const numberedApp = text.match(/^(\d+(?:\.\d+)*)\.\s*附录\s*([A-Za-z])/)
+  if (numberedApp) return { level, text, base: appendixIdFromLetter(numberedApp[2]), chinese: false }
   const appSub = text.match(APPENDIX_SUB_RE)
   if (appSub) {
     return {
@@ -159,12 +162,27 @@ export function headingIdSet(markdown: string): Set<string> {
 }
 
 /**
+ * Resolve「附录 X」to a heading id in one volume.
+ * Prefers wp-appendix-x; if the volume numbers the appendix as「N. 附录 X」,
+ * falls back to that heading's stable id (e.g. wp-appendix-a).
+ */
+export function resolveAppendixLetterId(markdown: string, letter: string): string | null {
+  const anchors = collectHeadingAnchors(markdown)
+  const want = appendixIdFromLetter(letter)
+  if (anchors.some((h) => h.id === want)) return want
+  const safe = letter.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const re = new RegExp('附录\\s*' + safe + '(?![A-Za-z])', 'i')
+  const hit = anchors.find((h) => re.test(h.text))
+  return hit ? hit.id : null
+}
+/**
  * Id of the first level-2「门户站点对照」heading that appears after「附录 X」.
  * Used for phrases like「附录 D 之后的「门户站点对照」」.
  */
 export function portalHeadingIdAfterAppendix(markdown: string, letter = 'd'): string | null {
   const anchors = collectHeadingAnchors(markdown)
-  const want = appendixIdFromLetter(letter)
+  const want = resolveAppendixLetterId(markdown, letter)
+  if (!want) return null
   const idx = anchors.findIndex((h) => h.id === want || h.id.startsWith(want + '-'))
   if (idx < 0) return null
   for (let i = idx + 1; i < anchors.length; i++) {
@@ -205,6 +223,8 @@ export interface LinkifyOptions {
   resolveCode?: (code: string) => string | null
   /** Map a VOL.N number (e.g. 5 from VOL.05) to the canonical doc code. */
   resolveVolumeNumber?: (n: number) => string | null
+  /** Resolve「附录 X」to the real heading id (handles「N. 附录 X」hybrids). */
+  resolveAppendixLetter?: (code: string, letter: string) => string | null | undefined
   /** Portal-section id after 附录 X in a volume (same or cross). */
   getPortalAfterAppendix?: (code: string, letter: string) => string | null | undefined
 }
@@ -752,6 +772,31 @@ export function linkifySectionRefs(html: string, docCode: string, knownIds: Set<
     if (!knownIds.has(id)) return full
     const sp = full.match(/^本卷(\s*)/)?.[1] ?? ' '
     return park('本卷' + sp + open + mkSame(docCode, id, num) + close)
+  })
+
+  // ---- 4c) 附录 A（9.1 / 9.2） ----
+  // 附录 A（9.1 / 9.2）— letter via appendix id; paren decimals as section ids
+  work = work.replace(/附录\s*([A-Za-z])\s*[（(]([^）)]+)[）)]/g, (full, letter, inner) => {
+    const appId =
+      opts.resolveAppendixLetter?.(docCode, letter) ??
+      (knownIds.has(appendixIdFromLetter(letter)) ? appendixIdFromLetter(letter) : null)
+    let linkedApp = false
+    let out = full
+    if (appId && knownIds.has(appId)) {
+      const label = full.match(/^附录\s*[A-Za-z]/)?.[0] ?? ('附录 ' + letter)
+      out = full.replace(label, mkSame(docCode, appId, label))
+      linkedApp = true
+    }
+    const linkedInner = inner.replace(/\d+(?:\.\d+)*/g, (num: string) => {
+      const id = sectionIdFromNumber(num)
+      if (!knownIds.has(id)) return num
+      return mkSame(docCode, id, num)
+    })
+    if (linkedInner === inner && !linkedApp) return full
+    if (linkedInner !== inner) {
+      out = out.replace(inner, linkedInner)
+    }
+    return park(out)
   })
 
   // ---- 5) Same-volume individual refs ----
