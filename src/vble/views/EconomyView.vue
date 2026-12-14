@@ -239,6 +239,30 @@
             <div class="text-[11px] text-gray-400">
               • <strong>ECO-AC-02 禁售保护</strong>：关键道具、封印神兵 (2100..2110)、主角专属神兵 (2120..2124) 严禁出现在出售列表中；★4 以上稀有道具出售需二次弹窗确认。
             </div>
+            <div class="mt-2 p-2.5 rounded-lg bg-slate-950/80 border border-cyan-500/25 space-y-2 text-[11px]">
+              <div class="font-bold text-cyan-200">ECO-AC-02 / §5.3 出售闸门与非卖品均价回购推演</div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-gray-400">尝试出售</span>
+                <select v-model="ecoSellSample" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono cursor-pointer">
+                  <option v-for="opt in ecoSellSamples" :key="opt.key" :value="opt.key">{{ opt.label }}</option>
+                </select>
+                <button type="button" class="px-2 py-1 rounded border text-[11px] cursor-pointer bg-slate-900 text-gray-200 border-slate-700" @click="ecoSellConfirmOpen = ecoSellVerdict.needsConfirm">模拟点出售</button>
+              </div>
+              <div class="font-mono" :class="ecoSellVerdict.ok ? 'text-emerald-300' : 'text-rose-300'">{{ ecoSellVerdict.msg }}</div>
+              <div v-if="ecoSellConfirmOpen" class="p-2 rounded bg-amber-950/40 border border-amber-500/40 space-y-1">
+                <div class="text-amber-200 font-bold">★4+ 二次确认弹窗（演示）</div>
+                <div class="text-gray-300">确认出售该稀有度道具？回购将按 floor(购入价 × 0.5)。</div>
+                <div class="flex gap-2">
+                  <button type="button" class="px-2 py-1 rounded bg-emerald-600 text-slate-950 text-[11px] font-bold cursor-pointer" @click="ecoSellConfirmOpen = false">确认出售</button>
+                  <button type="button" class="px-2 py-1 rounded bg-slate-800 text-gray-300 text-[11px] cursor-pointer" @click="ecoSellConfirmOpen = false">取消</button>
+                </div>
+              </div>
+              <div class="pt-1 border-t border-slate-800 space-y-1">
+                <div class="flex justify-between"><span class="text-gray-400">非卖品：同阶同类武器均价</span><span class="font-mono text-amber-300">{{ ecoUnpricedAvg.toLocaleString() }} G</span></div>
+                <input v-model.number="ecoUnpricedAvg" type="range" min="100" max="60000" step="100" class="w-full accent-amber-400 cursor-pointer" />
+                <div class="font-mono text-cyan-300">非卖品回购 = floor(均价 × 0.5) = {{ Math.floor(ecoUnpricedAvg * 0.5).toLocaleString() }} G（§5.3）</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -4473,6 +4497,26 @@ const gilTossLevel = ref(80)
 const gilTossTargets = ref(3)
 const gilTossWallet = ref(5000)
 const shopSamplePrice = ref(45000)
+
+// VOL.05 §5.3 / ECO-AC-02 sell gate + unpriced avg buyback (portal only)
+const ecoSellSamples = [
+  { key: 'normal', label: '普通可售装备 (标价品)' },
+  { key: 'star4', label: '★4 稀有可售装备' },
+  { key: 'key', label: '关键道具' },
+  { key: 'sealed', label: '封印神兵 2105' },
+  { key: 'exclusive', label: '主角专属 2121' }
+]
+const ecoSellSample = ref('normal')
+const ecoSellConfirmOpen = ref(false)
+const ecoUnpricedAvg = ref(8000)
+const ecoSellVerdict = computed(() => {
+  const k = ecoSellSample.value
+  if (k === 'key') return { ok: false, needsConfirm: false, msg: '禁售：关键道具不得出现在出售列表' }
+  if (k === 'sealed') return { ok: false, needsConfirm: false, msg: '禁售：十二封印神兵区间 2100..2110' }
+  if (k === 'exclusive') return { ok: false, needsConfirm: false, msg: '禁售：五大专属神兵区间 2120..2124' }
+  if (k === 'star4') return { ok: true, needsConfirm: true, msg: '可售，但 ★4 以上需二次弹窗确认' }
+  return { ok: true, needsConfirm: false, msg: '可售：按 floor(购入价 × 0.5) 回购，无需 ★4 弹窗' }
+})
 
 const gilTossSpent = computed(() => gilTossLevel.value * 50)
 const gilTossCanCast = computed(() => gilTossWallet.value >= gilTossSpent.value)
