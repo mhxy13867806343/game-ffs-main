@@ -245,6 +245,23 @@
           <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1 text-[11px] text-gray-300">
             <div>• <strong>天平判定 (`turn % 5 == 0`)：</strong><code>max(ΔHP={{ simDeltaHpPct }}%, ΔMP={{ simDeltaMpPct }}%) = {{ Math.max(simDeltaHpPct, simDeltaMpPct) }}%</code> {{ simReaperJudgeTriggered ? '> 30% → 立即对差值偏离最大者降下【灵魂断头台】！' : '<= 30% → 全队血魔比例均衡，跳过断头台处决。' }}</div>
             <div>• <strong>BOS-AC-04 反击堆栈熔断：</strong>单次主动行动初始化 <code>counter_depth = 0</code>，双方互反达到 <code>counter_depth == 3</code> 时强制输出 <code>COUNTER_STACK_CAP_REACHED</code> 终止死锁。</div>
+            <div class="mt-2 pt-2 border-t border-slate-800 space-y-2">
+              <div class="font-bold text-rose-200">§8.1 回合计数 × 天平裁决推演</div>
+              <div class="flex justify-between"><span class="text-gray-400">当前回合 turn</span><span class="font-mono text-amber-300">{{ bosTurn }}</span></div>
+              <input v-model.number="bosTurn" type="range" min="1" max="20" step="1" class="w-full accent-rose-400 cursor-pointer" />
+              <div class="font-mono" :class="bosTurn % 5 === 0 ? (simReaperJudgeTriggered ? 'text-rose-300' : 'text-emerald-300') : 'text-gray-400'">
+                {{ bosTurn % 5 === 0 ? ('turn % 5 == 0：回合初比对，' + (simReaperJudgeTriggered ? 'max(ΔHP, ΔMP) > 30% → 立即对差值最大者施放【灵魂断头台】' : 'max(ΔHP, ΔMP) ≤ 30% → 不施放')) : ('turn % 5 = ' + (bosTurn % 5) + '：非每满 5 回合，不进行天平裁决') }}
+              </div>
+            </div>
+            <div class="mt-2 pt-2 border-t border-slate-800 space-y-2">
+              <div class="font-bold text-cyan-200">§8.2 反击堆栈推演（BOS-AC-04）</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="px-2 py-1 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="bosCounterDepth = 0; bosCounterLog = ['主动行动：counter_depth = 0']">新的主动行动</button>
+                <button type="button" class="px-2 py-1 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="bosTriggerCounter">受击触发反击</button>
+              </div>
+              <div class="font-mono text-gray-200">counter_depth = {{ bosCounterDepth }}</div>
+              <div v-for="(l, i) in bosCounterLog" :key="i" class="font-mono text-[10px]" :class="l.includes('COUNTER_STACK_CAP_REACHED') ? 'text-rose-300' : 'text-gray-300'">{{ l }}</div>
+            </div>
           </div>
         </div>
 
@@ -261,8 +278,13 @@
                 <span class="font-mono text-rose-300">{{ enc.hp }}</span>
               </div>
               <div class="font-mono text-emerald-300">🎁 偷盗: {{ enc.steal }}</div>
+              <div v-if="bosGenjiBattles.includes(enc.battle)" class="flex items-center gap-2 pt-1">
+                <button type="button" class="px-2 py-0.5 rounded border border-emerald-500/50 bg-emerald-900/40 text-emerald-100 cursor-pointer" @click="bosSteal(enc.battle)">100% 偷盗测试</button>
+                <span class="font-mono text-[10px]" :class="bosStolen[enc.battle] ? 'text-emerald-300' : 'text-gray-500'">{{ bosStealMsg[enc.battle] || '未偷盗' }}</span>
+              </div>
             </div>
           </div>
+          <div class="text-[10px] text-gray-500">BOS-AC-06：第 1/3/5/6 战各执行 100% 偷盗测试，每场限偷 1 次。展示台不是偷盗运行时。</div>
         </div>
       </div>
     </div>
@@ -4059,6 +4081,31 @@ const vol03BossSheet = [
 
 const simDeltaHpPct = ref(35)
 const simDeltaMpPct = ref(20)
+
+// VOL.03 §8.1 / §8.2 / BOS-AC-06 demos (portal only)
+const bosTurn = ref(5)
+const bosCounterDepth = ref(0)
+const bosCounterLog = ref<string[]>(['主动行动：counter_depth = 0'])
+const bosTriggerCounter = () => {
+  if (bosCounterDepth.value >= 3) {
+    bosCounterLog.value = [...bosCounterLog.value, 'counter_depth >= 3：跳过后续反击判定，COUNTER_STACK_CAP_REACHED']
+    return
+  }
+  bosCounterDepth.value += 1
+  bosCounterLog.value = [...bosCounterLog.value, '反击触发：counter_depth += 1 → ' + bosCounterDepth.value + (bosCounterDepth.value >= 3 ? '（已达 3，后续反击将跳过）' : '')]
+}
+const bosGenjiBattles = ['第 1 战', '第 3 战', '第 5 战', '第 6 战']
+const bosStolen = ref<Record<string, boolean>>({})
+const bosStealMsg = ref<Record<string, string>>({})
+const bosSteal = (battle: string) => {
+  const enc = vol03GilgameshBattles.find(e => e.battle === battle)
+  if (bosStolen.value[battle]) {
+    bosStealMsg.value = { ...bosStealMsg.value, [battle]: '每场限偷 1 次：本场已偷过' }
+    return
+  }
+  bosStolen.value = { ...bosStolen.value, [battle]: true }
+  bosStealMsg.value = { ...bosStealMsg.value, [battle]: '100% 偷盗成功：' + (enc ? enc.steal : '') }
+}
 
 const simReaperJudgeTriggered = computed(() => {
   return Math.max(simDeltaHpPct.value, simDeltaMpPct.value) > 30
