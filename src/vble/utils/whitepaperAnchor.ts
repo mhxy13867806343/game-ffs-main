@@ -233,8 +233,8 @@ const SLOT_OPEN = '\u0001'
 const SLOT_CLOSE = '\u0002'
 const SLOT_RE = /\u0001(\d+)\u0002/g
 
-// Section reference token: §9 / §9.1 / §五 ; 第九节 / 第五节 / 第 7 节
-const SEC_TOKEN = '(?:§\\s*(\\d+(?:\\.\\d+)*|[' + CN_CHARS + ']+)|第\\s*(\\d+|[' + CN_CHARS + ']+)\\s*节)'
+// Section reference token: §9 / §9.1 / §五 ; 第九节 / 第 7 节 / 第 6.3 节 ; see also pass 5a
+const SEC_TOKEN = '(?:§\\s*(\\d+(?:\\.\\d+)*|[' + CN_CHARS + ']+)|第\\s*(\\d+(?:\\.\\d+)*|[' + CN_CHARS + ']+)\\s*节)'
 const SEC_TOKEN_RE = new RegExp(SEC_TOKEN, 'g')
 // Plain「附录 X」(letter only). Subsections use SHORT_APP_SUB / LIST_REF.
 const APP_TOKEN_RE = /附录\s*([A-Za-z])(?![A-Za-z.])/g
@@ -242,7 +242,7 @@ const APP_TOKEN_RE = /附录\s*([A-Za-z])(?![A-Za-z.])/g
 const SHORT_APP_SUB_RE = /\b([A-Za-z])\.(\d+)\b/g
 // One ref in a slash list: §N, 第N节, 附录 X / 附录 A.2, or short A.2
 const LIST_REF_RE = new RegExp(
-  '(?:§\\s*(\\d+(?:\\.\\d+)*|[' + CN_CHARS + ']+)|第\\s*(\\d+|[' + CN_CHARS + ']+)\\s*节|附录\\s*([A-Za-z])(\\.\\d+)?|\\b([A-Za-z])\\.(\\d+)\\b)',
+  '(?:§\\s*(\\d+(?:\\.\\d+)*|[' + CN_CHARS + ']+)|第\\s*(\\d+(?:\\.\\d+)*|[' + CN_CHARS + ']+)\\s*节|附录\\s*([A-Za-z])(\\.\\d+)?|\\b([A-Za-z])\\.(\\d+)\\b)',
   'g'
 )
 const AFTER_PORTAL_RE = /^附录\s*([A-Za-z])\s*之后的「门户站点对照」/
@@ -797,6 +797,13 @@ export function linkifySectionRefs(html: string, docCode: string, knownIds: Set<
       out = out.replace(inner, linkedInner)
     }
     return park(out)
+  })
+
+  // ---- 5a) Same-volume「见 6.3 节」(no 第/§ prefix) ----
+  work = work.replace(/见(\s*)(\d+(?:\.\d+)*)(\s*节)/g, (full, sp, num, jie) => {
+    const id = sectionIdFromNumber(num)
+    if (!knownIds.has(id)) return full
+    return park('见' + sp + mkSame(docCode, id, num + jie))
   })
 
   // ---- 5) Same-volume individual refs ----
