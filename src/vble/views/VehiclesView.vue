@@ -240,6 +240,17 @@
             <div><strong>状态机流转：</strong>{{ simLandingResult.fsmTransition }}</div>
             <div><strong>下车后载具行为 (§6.1)：</strong>{{ simLandingResult.afterDisembark }}</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-amber-500/30 space-y-2">
+            <div class="font-bold text-amber-200">VH-06 下车后 3 秒返巢计时推演</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="nestDisembark">在当前地形下车</button>
+              <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="nestTick">推进 1 秒</button>
+              <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="nestReset">重置</button>
+            </div>
+            <div class="font-mono text-gray-200">下车后经过：{{ nestSec }} 秒 · 原坐标载具：{{ nestAtSpot }}</div>
+            <div v-if="nestMsg" class="font-mono text-amber-100">{{ nestMsg }}</div>
+            <div class="text-[10px] text-gray-500">沿用上方载具与地形选择。「推进 1 秒」是手动步进，不是真实时钟。展示台不读写存档。</div>
+          </div>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2">
@@ -4538,6 +4549,36 @@ const vol06TerrainMatrix = [
 ]
 
 const simVehicleIdx = ref(3) // 黑色陆行鸟
+const nestSec = ref(0)
+const nestDone = ref(false)
+const nestStarted = ref(false)
+const nestMsg = ref('')
+const nestIsChocobo = computed(() => simVehicleIdx.value === 1 || simVehicleIdx.value === 3)
+const nestAtSpot = computed(() => {
+  if (!nestStarted.value) return '尚未下车'
+  if (nestIsChocobo.value) return nestSec.value >= 3 ? '已返巢，原坐标无载具' : '仍在原坐标'
+  return '留在下车坐标'
+})
+function nestDisembark() {
+  nestSec.value = 0
+  nestDone.value = false
+  if (simLandingResult.value.status !== '●') {
+    nestStarted.value = false
+    nestMsg.value = '当前地形不可停靠：保持 Riding，不进入下车'
+    return
+  }
+  nestStarted.value = true
+  const vName = vol06VehicleCols[simVehicleIdx.value] || vol06VehicleCols[0]
+  nestMsg.value = nestIsChocobo.value ? vName + ' 下车：主角落地，3 秒后自动返巢' : vName + ' 下车：留在下车坐标，并在世界地图标记'
+}
+function nestTick() {
+  if (!nestStarted.value) { nestMsg.value = '需先下车'; return }
+  if (!nestIsChocobo.value) { nestMsg.value = '非陆行鸟：留在下车坐标，没有 3 秒返巢'; return }
+  if (nestSec.value >= 3) { nestMsg.value = '已满 3 秒：原坐标无载具，森林中可重新捕捉'; return }
+  nestSec.value += 1
+  nestMsg.value = nestSec.value >= 3 ? '下车后 3 秒：自动跑回 / 飞回出生森林（返巢），原坐标无载具，森林中可重新捕捉' : '下车后 ' + nestSec.value + ' 秒：尚未满 3 秒，仍在原坐标'
+}
+function nestReset() { nestSec.value = 0; nestStarted.value = false; nestDone.value = false; nestMsg.value = '' }
 const simTerrainIdx = ref(2) // 密林
 
 const simLandingResult = computed(() => {
