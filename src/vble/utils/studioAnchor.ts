@@ -30,12 +30,39 @@ export function stripStudioAnchorFromPath(path: string): { path: string; anchor:
   return { path: clean || '/', anchor }
 }
 
+const STUDIO_SCROLL_MARGIN_PX = 96
+
+function ensureStudioScrollMargin(el: HTMLElement): void {
+  const current = parseFloat(getComputedStyle(el).scrollMarginTop || '0') || 0
+  if (current >= STUDIO_SCROLL_MARGIN_PX - 1) return
+  el.style.scrollMarginTop = STUDIO_SCROLL_MARGIN_PX + 'px'
+}
+
+function realignStudioAnchor(anchor: string, token: number, rounds = 0): void {
+  window.setTimeout(() => {
+    if (token !== studioScrollToken) return
+    if (extractStudioAnchorFromHash() !== anchor) return
+    const el = document.getElementById(anchor)
+    if (!el) return
+    ensureStudioScrollMargin(el)
+    const top = el.getBoundingClientRect().top
+    const margin = parseFloat(getComputedStyle(el).scrollMarginTop || '0') || 0
+    if (Math.abs(top - margin) > 4) el.scrollIntoView({ behavior: 'auto', block: 'start' })
+    if (rounds < 2) realignStudioAnchor(anchor, token, rounds + 1)
+  }, rounds === 0 ? 600 : 400)
+}
+
+let studioScrollToken = 0
+
 export function scrollToStudioAnchor(anchor: string | null = extractStudioAnchorFromHash(), attempts = 0): void {
   if (!anchor || typeof document === 'undefined') return
   const el = document.getElementById(anchor)
   if (el) {
+    ensureStudioScrollMargin(el)
     el.scrollIntoView({ behavior: 'smooth', block: 'start' })
     el.setAttribute('data-studio-scrolled', '1')
+    const token = ++studioScrollToken
+    realignStudioAnchor(anchor, token)
     return
   }
   if (attempts < 24) {
