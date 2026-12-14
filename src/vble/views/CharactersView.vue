@@ -217,6 +217,28 @@
             <div>• <strong>五维分配预览 (按均衡/极限流自动折算)：</strong>STR <strong class="text-amber-300">+{{ Math.floor(simMemoristFreePoints * 0.35) }}</strong> · AGI <strong class="text-cyan-300">+{{ Math.floor(simMemoristFreePoints * 0.30) }}</strong> · VIT/SPR/MAG <strong class="text-emerald-300">+{{ simMemoristFreePoints - Math.floor(simMemoristFreePoints * 0.35) - Math.floor(simMemoristFreePoints * 0.30) }}</strong></div>
             <div>• <strong>二周目继承 (VOL.08 §4.3)：</strong>已收集的记忆碎片在 New Game+ 中 100% 完整继承，无需重复搜寻。</div>
           </div>
+          <div class="p-2.5 rounded-lg bg-slate-900/90 border border-amber-500/30 space-y-2 text-[11px] text-gray-300">
+            <div class="flex items-center justify-between">
+              <div class="font-bold text-amber-200">§5 五维自由分配手调（Strength / Agility / Stamina / Spirit / Magic）</div>
+              <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="memResetManual">清零</button>
+            </div>
+            <div v-for="d in memManualDims" :key="d.key" class="flex items-center gap-2">
+              <span class="w-20 text-gray-300">{{ d.label }}</span>
+              <button type="button" class="px-2 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="memAdjust(d.key, -1)">−</button>
+              <input type="range" min="0" :max="simMemoristFreePoints" step="1" :value="memManual[d.key]" class="flex-1 accent-amber-400 cursor-pointer" @input="memSet(d.key, ($event.target as HTMLInputElement).value)" />
+              <button type="button" class="px-2 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="memAdjust(d.key, 1)">+</button>
+              <span class="w-12 text-right font-mono text-amber-300">+{{ memManual[d.key] }}</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button v-for="d in memManualDims" :key="'all-' + d.key" type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="memAllTo(d.key)">全部投入 {{ d.label }}</button>
+            </div>
+            <div class="font-mono" :class="memManualUsed > simMemoristFreePoints ? 'text-rose-300' : 'text-emerald-300'">
+              已分配 {{ memManualUsed }} / 可用 {{ simMemoristFreePoints }} pts · 未分配 {{ Math.max(0, simMemoristFreePoints - memManualUsed) }}
+              <span v-if="memManualUsed > simMemoristFreePoints"> · 已分配超过可用自由点（碎片减少后请自行调低）</span>
+            </div>
+            <div v-if="memManualMsg" class="font-mono text-rose-300">{{ memManualMsg }}</div>
+            <div class="text-[10px] text-gray-500">按 §5 维度名称照录：Strength / Agility / Stamina / Spirit / Magic。Stamina 与预览中的 VIT 是否同一维，文档未裁定。</div>
+          </div>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-3">
@@ -3093,6 +3115,40 @@ const wldC02HeroMappings = [
 
 const simCollectedFragments = ref(128)
 const simMemoristFreePoints = computed(() => simCollectedFragments.value * 5)
+type MemDim = 'strength' | 'agility' | 'stamina' | 'spirit' | 'magic'
+const memManualDims: { key: MemDim; label: string }[] = [
+  { key: 'strength', label: 'Strength' },
+  { key: 'agility', label: 'Agility' },
+  { key: 'stamina', label: 'Stamina' },
+  { key: 'spirit', label: 'Spirit' },
+  { key: 'magic', label: 'Magic' },
+]
+const memManual = ref<Record<MemDim, number>>({ strength: 0, agility: 0, stamina: 0, spirit: 0, magic: 0 })
+const memManualMsg = ref('')
+const memManualUsed = computed(() => memManualDims.reduce((a, d) => a + memManual.value[d.key], 0))
+function memResetManual() {
+  memManual.value = { strength: 0, agility: 0, stamina: 0, spirit: 0, magic: 0 }
+  memManualMsg.value = ''
+}
+function memSet(key: MemDim, raw: string) {
+  const want = Math.max(0, Math.floor(Number(raw) || 0))
+  const others = memManualUsed.value - memManual.value[key]
+  const room = Math.max(0, simMemoristFreePoints.value - others)
+  if (want > room) {
+    memManual.value[key] = room
+    memManualMsg.value = '超出可用自由点：' + key + ' 最多可分 ' + room
+  } else {
+    memManual.value[key] = want
+    memManualMsg.value = ''
+  }
+}
+function memAdjust(key: MemDim, delta: number) {
+  memSet(key, String(memManual.value[key] + delta))
+}
+function memAllTo(key: MemDim) {
+  memResetManual()
+  memManual.value[key] = simMemoristFreePoints.value
+}
 
 const simPost255Level = ref(320)
 const simDeltaLast = ref(42)
