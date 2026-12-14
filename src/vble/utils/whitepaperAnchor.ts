@@ -665,7 +665,7 @@ export function linkifySectionRefs(html: string, docCode: string, knownIds: Set<
     work = out
   }
 
-  // ---- 2c) 「VOL.15 §3 / 附录 A」 → named volume (same or cross) ----
+  // ---- 2c) 「VOL.15 §3 / 附录 A」and bare VOL.N → named volume (same or cross) ----
   {
     let out = ''
     let pos = 0
@@ -679,13 +679,14 @@ export function linkifySectionRefs(html: string, docCode: string, knownIds: Set<
       const after = work.slice(vm.index + volLabel.length)
       const refMatch = matchLeadAndRefList(after)
       const bareCn = !refMatch ? matchLeadAndBareCn(after) : null
-      if (!targetCode || (!refMatch && !bareCn)) {
+      if (!targetCode) {
         out += volLabel
         pos = vm.index + volLabel.length
         continue
       }
       const targetIds = targetCode === docCode ? knownIds : opts.getTargetIds?.(targetCode) ?? null
       const cross = targetCode !== docCode
+      const volLink = park(mkVol(targetCode, volLabel))
       if (refMatch) {
         let body = refMatch.list
         if (targetIds) {
@@ -694,7 +695,7 @@ export function linkifySectionRefs(html: string, docCode: string, knownIds: Set<
         }
         // Always park following refs for a resolved VOL.N so a later same-volume
         // pass cannot steal a foreign volume's § list.
-        out += park(volLabel + refMatch.lead + body)
+        out += volLink + park(refMatch.lead + body)
         pos = vm.index + volLabel.length + refMatch.len
         VOL_NUM_RE.lastIndex = pos
         continue
@@ -702,15 +703,16 @@ export function linkifySectionRefs(html: string, docCode: string, knownIds: Set<
       if (bareCn) {
         if (targetIds && targetIds.has(bareCn.id)) {
           const mk = cross ? mkCross : mkSame
-          out += park(volLabel + bareCn.lead + mk(targetCode, bareCn.id, bareCn.num) + bareCn.close)
+          out += volLink + park(bareCn.lead + mk(targetCode, bareCn.id, bareCn.num) + bareCn.close)
         } else {
-          out += park(volLabel + bareCn.lead + bareCn.num + bareCn.close)
+          out += volLink + park(bareCn.lead + bareCn.num + bareCn.close)
         }
         pos = vm.index + volLabel.length + bareCn.len
         VOL_NUM_RE.lastIndex = pos
         continue
       }
-      out += volLabel
+      // Bare VOL.N with no following §/附录 — volume doc link (VOL.25 §8 cross-volume path).
+      out += volLink
       pos = vm.index + volLabel.length
     }
     out += work.slice(pos)
