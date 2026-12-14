@@ -254,6 +254,19 @@
           <div v-if="chest11Msg" class="font-mono" :class="chest11Msg.includes('Game Over') ? 'text-rose-300' : 'text-emerald-300'">{{ chest11Msg }}</div>
           <div class="text-[10px] text-gray-500">§3：宝箱怪物不适用等级递减公式，T_chest = 3；进入第 4 回合初仍存活则触发无法打断的【宝箱合拢·时空吞噬】，跳过普通濒死与结算，直接 Game Over。§4.1：最后一回合最后一动击杀判压哨胜利。展示台不是战斗运行时。</div>
         </div>
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs">
+          <div class="font-bold text-orange-300 text-sm">🏰 §8.1 卡尔纳克 15 处宝箱怪：3 回合吞噬 + 10 分钟全局倒计时双重锁</div>
+          <div class="font-mono text-gray-200" data-dual-state>宝箱怪回合：第 {{ dual11Round }} 回合（上限 3） · 卡尔纳克倒计时剩余 {{ dual11Sec }} 秒 · {{ dual11Over ? '已结束' : '进行中' }}</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="px-2 py-0.5 rounded border border-orange-500/50 bg-orange-900/40 text-orange-100 cursor-pointer" @click="dual11Kill">本回合击杀宝箱怪</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-orange-500/50 bg-orange-900/40 text-orange-100 cursor-pointer" @click="dual11Next">进入下一回合</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-orange-500/50 bg-orange-900/40 text-orange-100 cursor-pointer" @click="dual11Tick(10)">倒计时经过 10 秒</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-orange-500/50 bg-orange-900/40 text-orange-100 cursor-pointer" @click="dual11Tick(dual11Sec)">倒计时走完剩余秒数</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="dual11Reset">重置</button>
+          </div>
+          <div v-if="dual11Msg" class="font-mono" data-dual-msg :class="dual11Msg.includes('Game Over') ? 'text-rose-300' : 'text-emerald-300'">{{ dual11Msg }}</div>
+          <div class="text-[10px] text-gray-500">§8.1：卡尔纳克逃生战中的 15 处宝箱怪同时受 3 回合宝箱吞噬上限与卡尔纳克 10 分钟全局倒计时（VOL.02 §2.2）双重约束，任一归零即刻触发 Game Over。倒计时按手动秒数推进，不是真实时钟；宝箱怪战斗期间倒计时继续（VOL.02 §5.1）。展示台不是战斗运行时。</div>
+        </div>
         </div>
       </div>
 
@@ -4848,6 +4861,36 @@ function chest11Flee() {
   chest11Msg.value = '宝箱怪战斗中，全员指令菜单的「逃跑」被全局灰色禁用，无法逃避时限惩罚'
 }
 function chest11Reset() { chest11Round.value = 1; chest11Alive.value = true; chest11Msg.value = '' }
+const dual11Round = ref(1)
+const dual11Sec = ref(600)
+const dual11Over = ref(false)
+const dual11Msg = ref('')
+function dual11Kill() {
+  if (dual11Over.value) { dual11Msg.value = '本场已结束，请重置'; return }
+  dual11Over.value = true
+  dual11Msg.value = '第 ' + dual11Round.value + ' 回合击杀宝箱怪：卡尔纳克倒计时仍剩 ' + dual11Sec.value + ' 秒，两项约束都未归零'
+}
+function dual11Next() {
+  if (dual11Over.value) { dual11Msg.value = '本场已结束，请重置'; return }
+  dual11Round.value += 1
+  if (dual11Round.value >= 4) {
+    dual11Over.value = true
+    dual11Msg.value = '进入第 4 回合初宝箱怪仍存活：3 回合宝箱吞噬上限归零，即刻 Game Over'
+  } else {
+    dual11Msg.value = '进入第 ' + dual11Round.value + ' 回合，倒计时剩余 ' + dual11Sec.value + ' 秒'
+  }
+}
+function dual11Tick(sec: number) {
+  if (dual11Over.value) { dual11Msg.value = '本场已结束，请重置'; return }
+  dual11Sec.value = Math.max(0, dual11Sec.value - sec)
+  if (dual11Sec.value <= 0) {
+    dual11Over.value = true
+    dual11Msg.value = '卡尔纳克 10 分钟全局倒计时归零：即刻 Game Over（宝箱怪回合仍为第 ' + dual11Round.value + ' 回合）'
+  } else {
+    dual11Msg.value = '倒计时经过 ' + sec + ' 秒：剩余 ' + dual11Sec.value + ' 秒'
+  }
+}
+function dual11Reset() { dual11Round.value = 1; dual11Sec.value = 600; dual11Over.value = false; dual11Msg.value = '' }
 
 watch(tlHudLimit, (y) => {
   if (tlHudRemaining.value > y) tlHudRemaining.value = y
