@@ -61,7 +61,7 @@ interface ParsedHeading {
 }
 
 function parseHeading(level: 2 | 3, rawText: string): ParsedHeading {
-  const text = rawText.replace(/[\`*_~]/g, '').trim()
+  const text = rawText.replace(/[`*_~]/g, '').trim()
   const app = text.match(APPENDIX_LETTER_RE)
   if (app) return { level, text, base: appendixIdFromLetter(app[1]), chinese: false }
   const cn = text.match(CN_HEADING_RE)
@@ -78,7 +78,7 @@ function parseHeadings(markdown: string): ParsedHeading[] {
   const list: ParsedHeading[] = []
   let inCode = false
   for (const line of markdown.split('\n')) {
-    if (line.trim().startsWith('\`\`\`')) {
+    if (line.trim().startsWith('```')) {
       inCode = !inCode
       continue
     }
@@ -112,19 +112,33 @@ export function collectHeadingAnchors(markdown: string): HeadingAnchor[] {
   })
 
   const used = new Set<string>()
-  const out: HeadingAnchor[] = parsed.map((h, i) => {
-    let base = h.base && owner.get(h.base) === i ? h.base : titleHashId(h.text)
+  return parsed.map((h, i) => {
+    const base = h.base && owner.get(h.base) === i ? h.base : titleHashId(h.text)
     let id = base
     let n = 2
     while (used.has(id)) id = base + '-' + n++
     used.add(id)
     return { id, level: h.level, text: h.text }
   })
-  return out
 }
 
 export function headingIdSet(markdown: string): Set<string> {
   return new Set(collectHeadingAnchors(markdown).map((h) => h.id))
+}
+
+/**
+ * Id of the first level-2「门户站点对照」heading that appears after「附录 X」.
+ * Used for phrases like「附录 D 之后的「门户站点对照」」.
+ */
+export function portalHeadingIdAfterAppendix(markdown: string, letter = 'd'): string | null {
+  const anchors = collectHeadingAnchors(markdown)
+  const want = appendixIdFromLetter(letter)
+  const idx = anchors.findIndex((h) => h.id === want || h.id.startsWith(want + '-'))
+  if (idx < 0) return null
+  for (let i = idx + 1; i < anchors.length; i++) {
+    if (anchors[i].level === 2 && /门户站点对照/.test(anchors[i].text)) return anchors[i].id
+  }
+  return null
 }
 
 /** Resolve a whitepaper doc code from a link href, or null if not a docs link. */
@@ -138,11 +152,27 @@ export function docCodeFromHref(href: string): string | null {
   }
 }
 
+/** Doc codes named by plain 《CODE.md》 citations (without the .md suffix). */
+export function discoverBookTitleCodes(markdown: string): string[] {
+  const out: string[] = []
+  const seen = new Set<string>()
+  for (const m of markdown.matchAll(/《([A-Za-z0-9_]+(?:\.md)?)》/g)) {
+    const code = m[1].replace(/\.md$/i, '')
+    if (!seen.has(code)) {
+      seen.add(code)
+      out.push(code)
+    }
+  }
+  return out
+}
+
 export interface LinkifyOptions {
   /** Heading ids of another volume, if already loaded. */
   getTargetIds?: (code: string) => Set<string> | null | undefined
   /** Map a link code (maybe without numeric prefix) to the canonical doc code. */
   resolveCode?: (code: string) => string | null
+  /** Portal-section id after 附录 X in a volume (same or cross). */
+  getPortalAfterAppendix?: (code: string, letter: string) => string | null | undefined
 }
 
 const SLOT_OPEN = '\u0001'
@@ -152,7 +182,24 @@ const SLOT_RE = /\u0001(\d+)\u0002/g
 // Section reference token: §9 / §9.1 / §五 ; 第九节 / 第五节 / 第 7 节
 const SEC_TOKEN = '(?:§\\s*(\\d+(?:\\.\\d+)*|[' + CN_CHARS + ']+)|第\\s*(\\d+|[' + CN_CHARS + ']+)\\s*节)'
 const SEC_TOKEN_RE = new RegExp(SEC_TOKEN, 'g')
-const APP_TOKEN_RE = /附录\s*([A-Za-z])/g
+// Plain appendix letter only (not A.2 subsections — those lack stable appendix ids).
+const APP_TOKEN_RE = /附录\s*([A-Za-z])(?![A-Za-z.])/g
+// One ref in a slash list may be §N, 第N节, or 附录 X / 附录 A.2
+const LIST_REF_RE = new RegExp(
+  '(?:§\\s*(\\d+(?:\\.\\d+)*|[' + CN_CHARS + ']+)|第\\s*(\\d+|[' + CN_CHARS + ']+)\\s*节|附录\\s*([A-Za-z])(\\.\\d+)?)',
+  'g'
+)
+const AFTER_PORTAL_RE = /^附录\s*([A-Za-z])\s*之后的「门户站点对照」/
+const BOOK_TITLE_RE = /《([A-Za-z0-9_]+(?:\.md)?)》/g
+const PARALLEL_LIST_RE = new RegExp(
+  '第\\s*([' + CN_CHARS + ']+)\\s*[、，,]\\s*([' + CN_CHARS + ']+)\\s*节',
+  'g'
+)
+const PARALLEL_RANGE_RE = new RegExp(
+  '第\\s*([' + CN_CHARS + ']+)\\s*[～~到至]\\s*([' + CN_CHARS + ']+)\\s*节',
+  'g'
+)
+const LEAD_FMT = /^(?:\s|<(?:strong|em|b)>|\*\*)*/
 
 function tokenToSectionId(arabic: string | undefined, cn: string | undefined): string | null {
   const raw = arabic ?? cn
@@ -177,16 +224,101 @@ function firstRefIdInText(text: string): string | null {
   return cands[0].id
 }
 
+function crossHref(code: string, id: string): string {
+  return '#/vble/docs/' + code + '#' + id
+}
+
+function mkCross(code: string, id: string, label: string): string {
+  return (
+    '<a class="wp-sec-link" href="' +
+    crossHref(code, id) +
+    '" data-wp-cross="1" data-wp-anchor="' +
+    id +
+    '">' +
+    label +
+    '</a>'
+  )
+}
+
+function mkSame(docCode: string, id: string, label: string): string {
+  return (
+    '<a class="wp-sec-link" href="#/vble/docs/' +
+    docCode +
+    '#' +
+    id +
+    '" data-wp-anchor="' +
+    id +
+    '">' +
+    label +
+    '</a>'
+  )
+}
+
+/** Resolve a list-ref match to a heading id, or null if it should stay plain. */
+function listRefToId(m: RegExpExecArray): string | null {
+  if (m[3]) {
+    // 附录 X or 附录 A.2 — subsection suffixes have no stable appendix id.
+    if (m[4]) return null
+    return appendixIdFromLetter(m[3])
+  }
+  return tokenToSectionId(m[1], m[2])
+}
+
+/**
+ * Rewrite a slash-separated ref list against knownIds.
+ * Returns null when nothing was linked.
+ */
+function linkifyRefList(listText: string, targetCode: string, knownIds: Set<string>, cross: boolean): string | null {
+  let out = ''
+  let pos = 0
+  let linked = false
+  LIST_REF_RE.lastIndex = 0
+  let m: RegExpExecArray | null
+  while ((m = LIST_REF_RE.exec(listText))) {
+    out += listText.slice(pos, m.index)
+    const id = listRefToId(m)
+    if (id && knownIds.has(id)) {
+      out += cross ? mkCross(targetCode, id, m[0]) : mkSame(targetCode, id, m[0])
+      linked = true
+    } else {
+      out += m[0]
+    }
+    pos = m.index + m[0].length
+  }
+  out += listText.slice(pos)
+  return linked ? out : null
+}
+
+/** Leading format wrappers + a ref list (one or more § / 附录 / 第N节, slash-separated). */
+function matchLeadAndRefList(after: string): { lead: string; list: string; len: number } | null {
+  const lead = after.match(LEAD_FMT)?.[0] ?? ''
+  const rest = after.slice(lead.length)
+  LIST_REF_RE.lastIndex = 0
+  const first = LIST_REF_RE.exec(rest)
+  if (!first || first.index !== 0) return null
+  let end = first[0].length
+  // Consume " / §N" tails
+  while (true) {
+    const tail = rest.slice(end)
+    const sep = tail.match(/^(\s*[／/]\s*)/)
+    if (!sep) break
+    LIST_REF_RE.lastIndex = 0
+    const next = LIST_REF_RE.exec(tail.slice(sep[1].length))
+    if (!next || next.index !== 0) break
+    end += sep[1].length + next[0].length
+  }
+  return { lead, list: rest.slice(0, end), len: lead.length + end }
+}
+
 /**
  * Linkify §N / §五 / 第N节 / 附录 X inside one volume, and turn cross-volume
- * references (a docs link followed by §N / 附录 X, or a docs link whose text
- * names §N / 附录 X) into links that open the target volume at that section.
- * Target volume without the matching heading: left unchanged.
+ * references (docs links, or plain 《CODE.md》 titles) into links that open the
+ * named volume at that section. Target volume without the matching heading:
+ * left unchanged — never fall back to the current volume.
  */
 export function linkifySectionRefs(html: string, docCode: string, knownIds: Set<string>, opts: LinkifyOptions = {}): string {
   if (!html || !docCode) return html
 
-  // Protected chunks (code / pre / headings / anchors) are parked behind markers.
   const blocks: string[] = []
   const park = (s: string) => {
     const i = blocks.length
@@ -195,87 +327,215 @@ export function linkifySectionRefs(html: string, docCode: string, knownIds: Set<
   }
   let work = html.replace(/<(pre|code|h[1-6])\b[\s\S]*?<\/\1>/gi, (block) => park(block))
 
-  const anchorRe = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi
-  let out = ''
-  let pos = 0
-  let m: RegExpExecArray | null
-  while ((m = anchorRe.exec(work))) {
-    out += work.slice(pos, m.index)
-    pos = m.index + m[0].length
-    const full = m[0]
-    const attrs = m[1]
-    const inner = m[2]
-
-    const hrefM = attrs.match(/href\s*=\s*(["'])(.*?)\1/i)
-    const href = hrefM ? hrefM[2].replace(/&amp;/g, '&') : ''
-    const rawCode = href ? docCodeFromHref(href) : null
-    const targetCode = rawCode ? (opts.resolveCode ? opts.resolveCode(rawCode) : rawCode) : null
-    // Already has its own fragment after the route?
-    const hasFragment = /#/.test(href.replace(/#\//g, ''))
-    const targetIds = targetCode ? (targetCode === docCode ? knownIds : opts.getTargetIds?.(targetCode)) : null
-
-    if (!targetCode || hasFragment || !targetIds) {
-      out += park(full)
-      continue
-    }
-
-    const crossHref = (id: string) => '#/vble/docs/' + targetCode + '#' + id
-
-    // (a) §N / 附录 X written inside the link text
-    const inText = firstRefIdInText(inner)
-    if (inText && targetIds.has(inText)) {
-      const newAttrs = attrs.replace(/href\s*=\s*(["']).*?\1/i, 'href="' + crossHref(inText) + '"')
-      out += park('<a' + newAttrs + ' data-wp-cross="1" data-wp-anchor="' + inText + '">' + inner + '</a>')
-      continue
-    }
-
-    // (b) §N / 附录 X immediately after the link, optionally inside ** ** / <strong>
-    const after = work.slice(pos)
-    const lead = after.match(/^(?:\s|<(?:strong|em|b)>|\*\*)*/)?.[0] ?? ''
-    const rest = after.slice(lead.length)
-    let refId: string | null = null
-    let refLen = 0
-    const sm = rest.match(new RegExp('^' + SEC_TOKEN))
-    if (sm) {
-      refId = tokenToSectionId(sm[1], sm[2])
-      refLen = sm[0].length
-    } else {
-      const am = rest.match(/^附录\s*([A-Za-z])(?![A-Za-z])/)
-      if (am) {
-        refId = appendixIdFromLetter(am[1])
-        refLen = am[0].length
-      }
-    }
-    if (refId && targetIds.has(refId)) {
-      const refText = rest.slice(0, refLen)
-      const refLink = '<a class="wp-sec-link" href="' + crossHref(refId) + '" data-wp-cross="1" data-wp-anchor="' + refId + '">' + refText + '</a>'
-      out += park(full) + park(lead + refLink)
-      pos += lead.length + refLen
-      anchorRe.lastIndex = pos
-      continue
-    }
-
-    out += park(full)
+  const resolve = (raw: string | null | undefined): string | null => {
+    if (!raw) return null
+    const code = raw.replace(/\.md$/i, '')
+    return opts.resolveCode ? opts.resolveCode(code) : code
   }
-  out += work.slice(pos)
-  work = out
 
-  // Same-volume refs.
-  const mk = (id: string, label: string) =>
-    '<a class="wp-sec-link" href="#/vble/docs/' + docCode + '#' + id + '" data-wp-anchor="' + id + '">' + label + '</a>'
+  // ---- 1) Existing <a> docs links: fragment-less links + following refs ----
+  {
+    const anchorRe = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi
+    let out = ''
+    let pos = 0
+    let m: RegExpExecArray | null
+    while ((m = anchorRe.exec(work))) {
+      out += work.slice(pos, m.index)
+      pos = m.index + m[0].length
+      const full = m[0]
+      const attrs = m[1]
+      const inner = m[2]
 
+      const hrefM = attrs.match(/href\s*=\s*(["'])(.*?)\1/i)
+      const href = hrefM ? hrefM[2].replace(/&amp;/g, '&') : ''
+      const targetCode = resolve(href ? docCodeFromHref(href) : null)
+      const hasFragment = /#/.test(href.replace(/#\//g, ''))
+      const targetIds = targetCode ? (targetCode === docCode ? knownIds : opts.getTargetIds?.(targetCode)) : null
+
+      if (!targetCode || hasFragment || !targetIds) {
+        out += park(full)
+        continue
+      }
+
+      // (a) §N / 附录 X written inside the link text
+      const inText = firstRefIdInText(inner)
+      if (inText && targetIds.has(inText)) {
+        const newAttrs = attrs.replace(/href\s*=\s*(["']).*?\1/i, 'href="' + crossHref(targetCode, inText) + '"')
+        out += park('<a' + newAttrs + ' data-wp-cross="1" data-wp-anchor="' + inText + '">' + inner + '</a>')
+        continue
+      }
+
+      // (b/c) Refs right after the link: portal-after phrase, or § / 附录 / slash list
+      const after = work.slice(pos)
+      const lead0 = after.match(LEAD_FMT)?.[0] ?? ''
+      const portalPhrase = after.slice(lead0.length).match(AFTER_PORTAL_RE)
+      if (portalPhrase) {
+        const id = opts.getPortalAfterAppendix?.(targetCode, portalPhrase[1]) ?? null
+        if (id) {
+          out += park(full) + park(lead0 + mkCross(targetCode, id, portalPhrase[0]))
+          pos += lead0.length + portalPhrase[0].length
+          anchorRe.lastIndex = pos
+          continue
+        }
+      }
+
+      const refMatch = matchLeadAndRefList(after)
+      if (refMatch) {
+        const afterList = after.slice(refMatch.len)
+        if (/^\s*之后的「门户站点对照」/.test(afterList) && /^附录\s*[A-Za-z]$/.test(refMatch.list.trim())) {
+          const letter = refMatch.list.match(/附录\s*([A-Za-z])/)?.[1]
+          const id = letter ? opts.getPortalAfterAppendix?.(targetCode, letter) ?? null : null
+          const phrase = after.slice(refMatch.lead.length).match(AFTER_PORTAL_RE)?.[0]
+          if (id && phrase) {
+            out += park(full) + park(refMatch.lead + mkCross(targetCode, id, phrase))
+            pos += refMatch.lead.length + phrase.length
+            anchorRe.lastIndex = pos
+            continue
+          }
+        }
+        const linked = linkifyRefList(refMatch.list, targetCode, targetIds, true)
+        if (linked) {
+          out += park(full) + park(refMatch.lead + linked)
+          pos += refMatch.len
+          anchorRe.lastIndex = pos
+          continue
+        }
+      }
+
+      out += park(full)
+    }
+    out += work.slice(pos)
+    work = out
+  }
+
+  // ---- 2) Plain 《CODE.md》 + following refs (never fall back to current vol) ----
+  {
+    let out = ''
+    let pos = 0
+    BOOK_TITLE_RE.lastIndex = 0
+    let m: RegExpExecArray | null
+    while ((m = BOOK_TITLE_RE.exec(work))) {
+      // Skip if this title sits inside an already-parked slot marker area — titles
+      // inside parked <a> were removed from work. Still skip if immediately after '['
+      // leftovers (shouldn't happen post-marked for linked titles).
+      out += work.slice(pos, m.index)
+      const title = m[0]
+      const targetCode = resolve(m[1])
+      const after = work.slice(m.index + title.length)
+      if (!targetCode || targetCode === docCode) {
+        // Same-volume book title: leave title plain; refs handled later as same-vol
+        // only when not claimed here. If same volume, still allow following refs as
+        // same-volume via later pass — do not treat as cross.
+        out += title
+        pos = m.index + title.length
+        continue
+      }
+      const targetIds = opts.getTargetIds?.(targetCode) ?? null
+      // targetIds may be null when the volume is known but not yet loaded; still
+      // park following refs below so same-volume cannot claim them.
+
+      // 「附录 D 之后的「门户站点对照」」
+      const lead0 = after.match(LEAD_FMT)?.[0] ?? ''
+      const portalPhrase = after.slice(lead0.length).match(AFTER_PORTAL_RE)
+      if (portalPhrase) {
+        const id = opts.getPortalAfterAppendix?.(targetCode, portalPhrase[1]) ?? null
+        if (id) {
+          out += title + park(lead0 + mkCross(targetCode, id, portalPhrase[0]))
+          pos = m.index + title.length + lead0.length + portalPhrase[0].length
+          BOOK_TITLE_RE.lastIndex = pos
+          continue
+        }
+      }
+
+      const refMatch = matchLeadAndRefList(after)
+      if (refMatch) {
+        const afterList = after.slice(refMatch.len)
+        if (/^\s*之后的「门户站点对照」/.test(afterList) && /^附录\s*[A-Za-z]$/.test(refMatch.list.trim())) {
+          const letter = refMatch.list.match(/附录\s*([A-Za-z])/)?.[1]
+          const id = letter ? opts.getPortalAfterAppendix?.(targetCode, letter) ?? null : null
+          const phrase = after.slice(refMatch.lead.length).match(AFTER_PORTAL_RE)?.[0]
+          if (id && phrase) {
+            out += title + park(refMatch.lead + mkCross(targetCode, id, phrase))
+            pos = m.index + title.length + refMatch.lead.length + phrase.length
+            BOOK_TITLE_RE.lastIndex = pos
+            continue
+          }
+        }
+        // Always park the following ref list for a resolved foreign volume so the
+        // same-volume pass cannot claim it (no current-volume fallback).
+        let body = refMatch.list
+        if (targetIds) {
+          const linked = linkifyRefList(refMatch.list, targetCode, targetIds, true)
+          if (linked) body = linked
+        }
+        out += title + park(refMatch.lead + body)
+        pos = m.index + title.length + refMatch.len
+        BOOK_TITLE_RE.lastIndex = pos
+        continue
+      }
+
+
+      out += title
+      pos = m.index + title.length
+    }
+    out += work.slice(pos)
+    work = out
+  }
+
+  // ---- 3) Same-volume「附录 D 之后的「门户站点对照」」 ----
+  {
+    const AFTER_PORTAL_G = /附录\s*([A-Za-z])\s*之后的「门户站点对照」/g
+    work = work.replace(AFTER_PORTAL_G, (full, letter) => {
+      const id = opts.getPortalAfterAppendix?.(docCode, letter) ?? null
+      if (!id) return full
+      return park(mkSame(docCode, id, full))
+    })
+  }
+
+  // ---- 4) Same-volume parallel「第X、Y节」「第X～Y节」 ----
+  work = work.replace(PARALLEL_LIST_RE, (full, a, b) => {
+    const n1 = chineseNumeralToNumber(a)
+    const n2 = chineseNumeralToNumber(b)
+    if (n1 == null || n2 == null) return full
+    const id1 = sectionIdFromNumber(String(n1))
+    const id2 = sectionIdFromNumber(String(n2))
+    const p1 = knownIds.has(id1) ? mkSame(docCode, id1, a) : a
+    const p2 = knownIds.has(id2) ? mkSame(docCode, id2, b) : b
+    if (p1 === a && p2 === b) return full
+    const sep = full.includes('、') ? '、' : full.includes('，') ? '，' : ','
+    return park('第' + p1 + sep + p2 + '节')
+  })
+  work = work.replace(PARALLEL_RANGE_RE, (full, a, b) => {
+    const n1 = chineseNumeralToNumber(a)
+    const n2 = chineseNumeralToNumber(b)
+    if (n1 == null || n2 == null) return full
+    const id1 = sectionIdFromNumber(String(n1))
+    const id2 = sectionIdFromNumber(String(n2))
+    const p1 = knownIds.has(id1) ? mkSame(docCode, id1, a) : a
+    const p2 = knownIds.has(id2) ? mkSame(docCode, id2, b) : b
+    if (p1 === a && p2 === b) return full
+    const sep = full.match(/[～~到至]/)?.[0] || '～'
+    return park('第' + p1 + sep + p2 + '节')
+  })
+
+  // ---- 5) Same-volume individual refs ----
   work = work.replace(SEC_TOKEN_RE, (full, a, c) => {
     const id = tokenToSectionId(a, c)
     if (!id || !knownIds.has(id)) return full
-    return mk(id, full)
+    return mkSame(docCode, id, full)
   })
   work = work.replace(APP_TOKEN_RE, (full, letter) => {
     const id = appendixIdFromLetter(letter)
     if (!knownIds.has(id)) return full
-    return mk(id, full)
+    return mkSame(docCode, id, full)
   })
 
-  return work.replace(SLOT_RE, (_, i) => blocks[Number(i)] ?? '')
+  // Nested parks happen when <code> inside <a> is parked first, then the <a>
+  // (still containing a slot marker) is parked — expand until stable.
+  for (let guard = 0; guard < 16 && work.includes(SLOT_OPEN); guard++) {
+    work = work.replace(SLOT_RE, (_, i) => blocks[Number(i)] ?? '')
+  }
+  return work
 }
 
 /** Second-# fragment when it looks like a whitepaper section / appendix / title-hash id. */
