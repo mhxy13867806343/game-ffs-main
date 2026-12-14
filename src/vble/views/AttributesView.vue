@@ -2001,6 +2001,33 @@
             {{ badgeVerdict.lifecycle }}
           </div>
         </div>
+        <div class="lg:col-span-5 p-4 rounded-xl bg-slate-950/85 border border-emerald-500/30 space-y-2 text-xs">
+          <div class="font-bold text-emerald-300 text-sm">💚 §1.2 吸收伤害向上浮动与血条 1.5s 阻尼推演</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="px-2 py-0.5 rounded border border-emerald-500/50 bg-emerald-900/30 text-emerald-100 cursor-pointer" @click="float08Play">播放吸收 / 回复跳字</button>
+              </div>
+              <div class="relative h-24 rounded-lg bg-slate-900 border border-slate-800 overflow-hidden flex items-end justify-center pb-3">
+                <span :key="float08Key" class="text-2xl font-black font-mono text-emerald-400" :class="float08Key ? 'float08-up' : ''" data-float08>{{ float08Key ? badgeVerdict.text : '尚未播放' }}</span>
+              </div>
+              <div class="text-[10px] text-gray-500">沿用上方 HP 变化值。仅当该值为负（吸收/回复）时，绿色「+绝对值」向上浮动。浮动距离与时长文档未给出，动画只表现向上方向。</div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex justify-between"><span class="text-gray-400">受创前 HP（展示用）</span><span class="font-mono text-amber-300">{{ damp08Before }}%</span></div>
+              <input v-model.number="damp08Before" type="range" min="0" max="100" step="1" class="w-full accent-amber-400 cursor-pointer" />
+              <div class="flex justify-between"><span class="text-gray-400">受创后真实 HP（展示用）</span><span class="font-mono text-amber-300">{{ damp08After }}%</span></div>
+              <input v-model.number="damp08After" type="range" min="0" max="100" step="1" class="w-full accent-amber-400 cursor-pointer" />
+              <button type="button" class="px-2 py-0.5 rounded border border-emerald-500/50 bg-emerald-900/30 text-emerald-100 cursor-pointer" @click="damp08Play">受到伤害</button>
+              <div class="relative h-5 rounded bg-slate-800 overflow-hidden" data-damp08>
+                <div class="absolute inset-y-0 left-0 bg-rose-200/80" :style="{ width: damp08Buffer + '%', transition: damp08Animate ? 'width 1.5s linear' : 'none' }"></div>
+                <div class="absolute inset-y-0 left-0 bg-emerald-500" :style="{ width: damp08Top + '%' }"></div>
+              </div>
+              <div class="font-mono text-gray-300" data-damp-msg>{{ damp08Msg }}</div>
+              <div class="text-[10px] text-gray-500">§1.2：顶层瞬间掉落至真实生命值（绿色/黄色）；底层红白警示缓冲条以 1.5s 线性阻尼缓动回退。百分比只是展示用输入。展示台不是战斗渲染运行时。</div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- 范围边界 & 验证证据 -->
@@ -3700,6 +3727,29 @@ const badgeHitPresets: BadgeHitPreset[] = [
 const badgeActivePreset = ref('crit-weak')
 const badgeHitSource = ref<'hit' | 'calculated'>('hit')
 const badgeHitValue = ref(4820)
+const float08Key = ref(0)
+function float08Play() {
+  const value = Number(badgeHitValue.value) || 0
+  if (value >= 0) { float08Key.value = 0; return }
+  float08Key.value += 1
+}
+const damp08Before = ref(100)
+const damp08After = ref(60)
+const damp08Top = ref(100)
+const damp08Buffer = ref(100)
+const damp08Animate = ref(false)
+const damp08Msg = ref('尚未受创')
+function damp08Play() {
+  damp08Animate.value = false
+  damp08Top.value = damp08Before.value
+  damp08Buffer.value = damp08Before.value
+  requestAnimationFrame(() => {
+    damp08Top.value = damp08After.value
+    damp08Animate.value = true
+    window.setTimeout(() => { damp08Buffer.value = damp08After.value }, 50)
+  })
+  damp08Msg.value = '顶层瞬间掉落至真实生命值 ' + damp08After.value + '%；底层缓冲条以 1.5s 线性阻尼回退到 ' + damp08After.value + '%'
+}
 const badgeStrictCritical = ref(true)
 const badgeElementMode = ref<BadgeElementMode>('finite')
 const badgeElementValue = ref(1.5)
@@ -3786,3 +3836,13 @@ const badgeContractEvidence = [
 ]
 
 </script>
+
+<style scoped>
+.float08-up {
+  animation: float08Up 1.2s ease-out forwards;
+}
+@keyframes float08Up {
+  from { transform: translateY(18px); opacity: 1; }
+  to { transform: translateY(-28px); opacity: 0.2; }
+}
+</style>
