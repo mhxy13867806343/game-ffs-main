@@ -279,6 +279,18 @@
           <div class="font-bold text-cyan-300 text-sm">⚔️ 圣光斩 (Holy Slash) · 圣属性物理斩 (`hero_teaching_v1_holy_slash`)</div>
           <div class="text-slate-300">• <strong>倍率与属性</strong>：单个敌人，0 MP，倍率 <strong>1.45x</strong>，本次攻击属性固定为「圣」（不与武器元素叠算，无额外必中/暴击/对不死加成）。</div>
           <div class="text-slate-300">• <strong>严格真值表</strong>：仅 <code>Story.flags[flag] === true</code>（布尔真）视为已掌握，字符串 <code>"true"</code> 或数字 <code>1</code> 均视为未学。</div>
+          <div class="mt-2 p-2.5 rounded-lg bg-slate-900/90 border border-cyan-500/25 space-y-2">
+            <div class="font-bold text-cyan-200 text-[11px]">A.3 旗值推演（hero_teaching_v1_holy_slash）</div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-gray-400">Story.flags 样本</span>
+              <select v-model="hroFlagSample" class="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-[11px] text-gray-200 font-mono cursor-pointer">
+                <option v-for="opt in hroFlagSamples" :key="opt.key" :value="opt.key">{{ opt.label }}</option>
+              </select>
+            </div>
+            <div class="font-mono text-[11px]" :class="hroFlagMastered ? 'text-emerald-300' : 'text-rose-300'">
+              {{ hroFlagMastered ? '已掌握（布尔真）' : '未学 / 空表' }} — {{ hroFlagReason }}
+            </div>
+          </div>
         </div>
         <div class="md:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-amber-500/25 space-y-2">
           <div class="font-bold text-amber-200 text-sm">📌 A.1 来源保留 · A.5 明确不在范围内</div>
@@ -3642,6 +3654,35 @@ const scrollToVol13To15ContractStudio = () => {
 }
 
 const teachingContractTab = ref<'vol15' | 'vol14' | 'vol13'>('vol15')
+
+// VOL.13 A.3 Story.flags strict-true demo (portal only)
+const hroFlagSamples = [
+  { key: 'bool-true', label: 'flags[flag] = true (boolean)' },
+  { key: 'str-true', label: 'flags[flag] = "true" (string)' },
+  { key: 'num-1', label: 'flags[flag] = 1 (number)' },
+  { key: 'bool-false', label: 'flags[flag] = false' },
+  { key: 'missing', label: 'flags 无该键（缺失）' },
+  { key: 'null', label: 'flags[flag] = null' },
+  { key: 'array', label: 'flags[flag] = []' },
+  { key: 'object', label: 'flags[flag] = {}' },
+  { key: 'flags-not-dict', label: '整份 Story.flags 非字典' }
+]
+const hroFlagSample = ref('bool-true')
+const hroFlagMastered = computed(() => hroFlagSample.value === 'bool-true')
+const hroFlagReason = computed(() => {
+  switch (hroFlagSample.value) {
+    case 'bool-true': return '仅 === true 通过 A.3'
+    case 'str-true': return '字符串 "true" 视为未学'
+    case 'num-1': return '数字 1 视为未学'
+    case 'bool-false': return 'false 视为未学'
+    case 'missing': return '缺失键视为空表/未学'
+    case 'null': return 'null 视为未学'
+    case 'array': return '数组视为未学'
+    case 'object': return '对象视为未学'
+    case 'flags-not-dict': return '整份 flags 非字典 → 空表'
+    default: return ''
+  }
+})
 
 const applyTeachingStudioTab = (anchor: string | null) => {
   if (anchor === 'vol13-sanctuary-contract-studio') teachingContractTab.value = 'vol13'
