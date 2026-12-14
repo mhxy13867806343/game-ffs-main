@@ -292,6 +292,39 @@
             </div>
           </div>
         </div>
+        <div class="md:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-emerald-500/25 space-y-3">
+          <div class="font-bold text-emerald-200 text-sm">🧭 §4 / A.2 / A.4 授课资格 · 徽章赠礼独立 · 全队共享与周目重置（展示台）</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="space-y-1.5">
+              <div class="text-gray-400">A.2 授课资格条件</div>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="hroRealNpc" class="accent-emerald-400" /><span>真实 NPC + old_kingdom_tomb + 近距</span></label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="hroKnightReturnsDone" class="accent-emerald-400" /><span>ch08_knight_returns 已 COMPLETED</span></label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="hroBagHasSpace" class="accent-amber-400" /><span>背包有空位（仅影响徽章）</span></label>
+              <div class="text-[11px] text-gray-500">不可作为授课依据：caller 字典、读档残余票据、持有道具 2045、npc_o_knight_crest_received 旗、旧战斗胜利或旧目标完成。</div>
+              <button type="button" class="px-2 py-1 rounded border border-emerald-500/50 bg-emerald-900/40 text-emerald-100 cursor-pointer" @click="hroTeachInteract">与 npc_o_ghost_hero 交互</button>
+            </div>
+            <div class="space-y-1.5">
+              <div class="text-gray-400">授课结果</div>
+              <div class="font-mono" :class="hroTeachMsg.ok ? 'text-emerald-300' : 'text-rose-300'">{{ hroTeachMsg.text }}</div>
+              <div class="font-mono text-gray-300">hero_teaching_v1_cover = {{ hroLearned }}</div>
+              <div class="font-mono text-gray-300">hero_teaching_v1_holy_slash = {{ hroLearned }}</div>
+              <div class="text-gray-400 pt-1">旧徽章赠礼（独立）</div>
+              <div class="font-mono" :class="hroBadgeReceived ? 'text-emerald-300' : 'text-amber-300'">{{ hroBadgeMsg }}</div>
+              <div class="text-gray-400 pt-1">A.4 存档与周目</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-gray-200 cursor-pointer" @click="hroPartyJoin">后加入 / 重返队伍角色读取</button>
+                <button type="button" class="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-gray-200 cursor-pointer" @click="hroLoadOtherSlot">读档 A → 读档 B</button>
+                <button type="button" class="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-gray-200 cursor-pointer" @click="hroNewCycle">新游戏 / 新周目</button>
+                <button type="button" class="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-gray-200 cursor-pointer" @click="hroBadgeOnlyOldSave">旧档：只持有徽章、无学习旗</button>
+              </div>
+              <div class="font-mono text-cyan-200">{{ hroArchiveMsg }}</div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="text-gray-400">§4 归属</div>
+              <div class="text-slate-300">当前存档/周目全队共享、免费 0G、跨职业可用的两项战技；未来加入/重返队伍的角色也读取同一当前档资格，无账号或跨周目池。</div>
+            </div>
+          </div>
+        </div>
         <div class="md:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-amber-500/25 space-y-2">
           <div class="font-bold text-amber-200 text-sm">📌 A.1 来源保留 · A.5 明确不在范围内</div>
           <div class="text-slate-300">• <strong>原职业 / JLV</strong>：Cover 仍沿用骑士 <code>tech_knight_cover_ally</code>（JLV1）与「守护换位」原结算；英灵教学只补授该 ID，不另开第二掩护技能，也不成为其他骑士技能通行证。</div>
@@ -3668,6 +3701,55 @@ const hroFlagSamples = [
   { key: 'flags-not-dict', label: '整份 Story.flags 非字典' }
 ]
 const hroFlagSample = ref('bool-true')
+// VOL.13 §4 / A.2 / A.4 teaching eligibility & archive boundary demo (portal only)
+const hroRealNpc = ref(true)
+const hroKnightReturnsDone = ref(true)
+const hroBagHasSpace = ref(true)
+const hroLearned = ref(false)
+const hroBadgeReceived = ref(false)
+const hroTeachCount = ref(0)
+const hroTeachMsg = ref({ ok: false, text: '尚未交互' })
+const hroBadgeMsg = ref('徽章尚未领取')
+const hroArchiveMsg = ref('')
+const hroTeachInteract = () => {
+  if (!hroRealNpc.value) {
+    hroTeachMsg.value = { ok: false, text: '拒绝：不是真实 NPC / 非 old_kingdom_tomb / 过远，不授课' }
+  } else if (!hroKnightReturnsDone.value) {
+    hroTeachMsg.value = { ok: false, text: '拒绝：ch08_knight_returns 前置未满足，不授课' }
+  } else {
+    const again = hroLearned.value
+    hroLearned.value = true
+    hroTeachCount.value += 1
+    hroTeachMsg.value = { ok: true, text: again ? '原子写入两旗 = true（幂等：重复交谈不扣钱 / 不复制 / 不加 AP）' : '原子写入两个 bool 旗 = true（免费 0G）' }
+  }
+  if (hroRealNpc.value) {
+    if (hroBagHasSpace.value) {
+      hroBadgeReceived.value = true
+      hroBadgeMsg.value = '发放 item 2045 并写 npc_o_knight_crest_received'
+    } else {
+      hroBadgeMsg.value = hroBadgeReceived.value ? '已领取徽章；背包满不回收徽章' : '背包满：保留补领机会（不影响授课）'
+    }
+  }
+}
+const hroPartyJoin = () => {
+  hroArchiveMsg.value = hroLearned.value ? '后加入 / 重返队伍的角色读取同一资格，可用' : '当前档未授课：后加入角色同样读取未学'
+}
+const hroLoadOtherSlot = () => {
+  hroLearned.value = false
+  hroArchiveMsg.value = '完整替换为 B 档旗：B 档未学，A 档权限不残留（演示 B 档为未学）'
+}
+const hroNewCycle = () => {
+  hroLearned.value = false
+  hroBadgeReceived.value = false
+  hroBadgeMsg.value = '徽章尚未领取'
+  hroArchiveMsg.value = '新游戏 / 新周目：按 Story 重置，不继承'
+}
+const hroBadgeOnlyOldSave = () => {
+  hroLearned.value = false
+  hroBadgeReceived.value = true
+  hroBadgeMsg.value = '持有徽章 / npc_o_knight_crest_received'
+  hroArchiveMsg.value = '只持有徽章、无学习旗的旧档：不补造学习记录'
+}
 const hroFlagMastered = computed(() => hroFlagSample.value === 'bool-true')
 const hroFlagReason = computed(() => {
   switch (hroFlagSample.value) {
