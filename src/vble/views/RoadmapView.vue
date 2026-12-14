@@ -176,6 +176,27 @@
             </div>
           </div>
         </div>
+        <div class="md:col-span-2 p-3.5 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2">
+          <div class="font-bold text-amber-300">🚪 VOL.26 A.2 进场门禁 · 六门往返 · 调查 / 冷读闭门撤离推演</div>
+          <div class="flex flex-wrap gap-3">
+            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="nc26Trust" class="accent-emerald-400" /><span>ch02_restore_trust 已完成（北窟 Gate）</span></label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="nc26Temple" class="accent-cyan-400" /><span>ch00_arrive_temple 已完成（风祀台 Gate）</span></label>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="nc26Reset">回到大陆</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="px-2 py-0.5 rounded border border-emerald-500/50 bg-emerald-900/30 text-emerald-100 cursor-pointer" @click="nc26Enter('cave')">从世界门 loc_north_cave (1200, 180) 进入北窟</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/30 text-cyan-100 cursor-pointer" @click="nc26Enter('wind')">从世界门 loc_wind_altar (720, 200) 进入风祀台</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="nc26ColdRead">冷读恢复合法在场档</button>
+          </div>
+          <div class="font-mono text-white">当前位置：{{ nc26PlaceLabel }}{{ nc26Pos ? ' ' + nc26Pos : '' }}</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button v-for="d in nc26Doors" :key="d.label" type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="nc26UseDoor(d)">{{ d.label }}</button>
+            <button v-if="nc26Place !== 'world'" type="button" class="px-2 py-0.5 rounded border border-purple-500/50 bg-purple-900/30 text-purple-100 cursor-pointer" @click="nc26Investigate">调查此处景物</button>
+          </div>
+          <div v-if="nc26Msg" class="font-mono text-cyan-200 whitespace-pre-line">{{ nc26Msg }}</div>
+          <div v-if="nc26Visited.length" class="font-mono text-[10px] text-gray-400">已到访旗：{{ nc26Visited.join('、') }}</div>
+          <div class="text-[10px] text-gray-500">北窟三层各 1 处纯文本调查的具体文本 A.2 未给出，只显示写入的已到访旗。冷读按钮模拟「恢复合法在场档不借当前旧 Story Gate 否决」。风祀台仍为下一阶段独立实施中，候选返大陆坐标 (800, 180)。展示台不是进场或存档运行时。</div>
+        </div>
       </div>
     </div>
 
@@ -1098,6 +1119,59 @@
 </template>
 
 <script setup lang="ts">
+type Nc26Place = 'world' | 'north_cave' | 'north_cave_2' | 'north_cave_3' | 'wind_altar_in'
+interface Nc26Door { from: Nc26Place; label: string; to: Nc26Place; pos: string }
+const nc26Trust = ref(false)
+const nc26Temple = ref(false)
+const nc26Place = ref<Nc26Place>('world')
+const nc26Pos = ref('')
+const nc26Msg = ref('')
+const nc26Visited = ref<string[]>([])
+const nc26Doors = computed<Nc26Door[]>(() => {
+  const all: Nc26Door[] = [
+    { from: 'north_cave', label: '1F 下行 (1080, 360) → 2F', to: 'north_cave_2', pos: '(272, 520)' },
+    { from: 'north_cave', label: '1F 南口 (640, 880) 返大陆', to: 'world', pos: 'WORLD_RETURN (1232, 268)' },
+    { from: 'north_cave_2', label: '2F 西口 (200, 520) → 1F', to: 'north_cave', pos: '(1008, 360)' },
+    { from: 'north_cave_2', label: '2F 东北口 (1080, 280) → 3F', to: 'north_cave_3', pos: '(640, 800)' },
+    { from: 'north_cave_3', label: '3F 南口 (640, 880) → 2F', to: 'north_cave_2', pos: '(1008, 280)' },
+    { from: 'wind_altar_in', label: '室内南口 (640, 880) 返大陆', to: 'world', pos: '候选 (800, 180)' },
+  ]
+  return all.filter(d => d.from === nc26Place.value)
+})
+const nc26PlaceLabel = computed(() => ({ world: '大陆', north_cave: 'north_cave（1F）', north_cave_2: 'north_cave_2（2F）', north_cave_3: 'north_cave_3（3F）', wind_altar_in: 'wind_altar_in（风祀台室内）' } as Record<Nc26Place, string>)[nc26Place.value])
+function nc26Enter(which: 'cave' | 'wind') {
+  if (nc26Place.value !== 'world') { nc26Msg.value = '当前已在场内，请先返回大陆'; return }
+  if (which === 'cave') {
+    if (!nc26Trust.value) { nc26Msg.value = '北窟 Gate 关闭：ch02_restore_trust 未完成，不进入'; return }
+    nc26Place.value = 'north_cave'; nc26Pos.value = '出生 (640, 800)'; nc26Msg.value = '北窟 Gate 开放：进入 north_cave 1F'
+  } else {
+    if (!nc26Temple.value) { nc26Msg.value = '风祀台 Gate 关闭：ch00_arrive_temple 未完成，不进入'; return }
+    nc26Place.value = 'wind_altar_in'; nc26Pos.value = '出生 (640, 780)'; nc26Msg.value = '风祀台 Gate 开放：进入 wind_altar_in'
+  }
+}
+function nc26UseDoor(d: Nc26Door) {
+  const closed = d.from === 'wind_altar_in' ? !nc26Temple.value : !nc26Trust.value
+  nc26Place.value = d.to
+  nc26Pos.value = d.pos
+  nc26Msg.value = d.label + '：到达 ' + nc26PlaceLabel.value + ' ' + d.pos + (closed && d.to === 'world' ? '（Gate 已关闭，合法在场仍可由出口撤离）' : (closed ? '（Gate 已关闭，闭门仍可向出口方向撤离）' : ''))
+}
+function nc26ColdRead() {
+  if (nc26Place.value === 'world') { nc26Msg.value = '当前在大陆，无在场档可恢复'; return }
+  const closed = nc26Place.value === 'wind_altar_in' ? !nc26Temple.value : !nc26Trust.value
+  nc26Msg.value = '冷读恢复合法在场档：位置保持在 ' + nc26PlaceLabel.value + (closed ? '；Gate 当前关闭，也不借旧 Story Gate 否决，仍可撤离' : '；Gate 开放')
+}
+function nc26Investigate() {
+  if (nc26Place.value === 'wind_altar_in') {
+    nc26Msg.value = '(640, 512) 调查晶石台：「风声从石柱间穿过，在晶石台旁回荡。\n南口可返回大陆。」局部 draft1.ogg（SFX bus、-20dB、关 loop、最长 2 秒）'
+    return
+  }
+  const flag = 'encyclopedia_place_' + nc26Place.value
+  if (!nc26Visited.value.includes(flag)) nc26Visited.value = [...nc26Visited.value, flag]
+  nc26Msg.value = nc26PlaceLabel.value + ' 纯文本调查：写入已到访旗 ' + flag + '，无战斗/奖励推进'
+}
+function nc26Reset() {
+  nc26Place.value = 'world'; nc26Pos.value = ''; nc26Msg.value = ''
+}
 import { ref, computed, reactive } from 'vue'
 import { useMessage } from 'naive-ui'
 import { whitepapersList } from '../config/docsConfig'
