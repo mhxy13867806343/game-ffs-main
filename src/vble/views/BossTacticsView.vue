@@ -287,6 +287,75 @@
           <div class="text-[10px] text-gray-500">BOS-AC-06：第 1/3/5/6 战各执行 100% 偷盗测试，每场限偷 1 次。展示台不是偷盗运行时。</div>
         </div>
       </div>
+      <div v-if="vol03StudioTab === 'mechanics'" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-sky-500/25 space-y-2">
+          <div class="font-bold text-sky-200 text-sm">🪽 BOS-AC-01 翼手龙：闭翼受击 100% 爪击反击</div>
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-gray-400">翼手龙形态：</span>
+            <button v-for="f in bosAcWingForms" :key="f" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="bosAcWingForm === f ? 'bg-sky-500 text-slate-950 border-sky-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="bosAcSetWing(f)">{{ f }}</button>
+          </div>
+          <div class="text-gray-300">{{ bosAcWingForm === '闭翼形态' ? '闭翼形态：展开双翼包裹躯体，物理/魔法防御提升 1000%，任何受到攻击均会触发必杀反击「爪击风暴」（Claw Storm）。' : '开翼形态：物理防御低，受到攻击正常受创。' }}</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="bosAcWingAttack">对翼手龙执行普攻</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="bosAcWingTwenty">闭翼期执行普攻 20 次</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="bosAcSetWing(bosAcWingForm)">重置计数</button>
+          </div>
+          <div class="font-mono text-gray-200">普攻 {{ bosAcWingHits }} 次 · 爪击反击 {{ bosAcWingCounters }} 次</div>
+          <div v-if="bosAcWingMsg" class="font-mono text-cyan-200">{{ bosAcWingMsg }}</div>
+          <div class="text-[10px] text-gray-500">§1.1 / BOS-AC-01：闭翼期执行普攻 20 次，反击触发 20 次。「爪击风暴」的伤害数值文档未给出，不取数；§1.1 与总表的弱点属性差异（BOS-C02）仍待裁定，此处不涉及。展示台不是战斗运行时。</div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-orange-500/25 space-y-2">
+          <div class="font-bold text-orange-300 text-sm">🔥 BOS-AC-02 液态火焰：三形态受击切换与冰属性克制</div>
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-gray-400">当前形态：</span>
+            <button v-for="(f, i) in bosAcLfForms" :key="f" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="bosAcLfForm === i ? 'bg-orange-500 text-slate-950 border-orange-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="bosAcLfForm = i">{{ f }}</button>
+          </div>
+          <div class="text-gray-300">{{ bosAcLfDesc[bosAcLfForm] }}</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="px-2 py-0.5 rounded border border-amber-500/50 bg-amber-900/40 text-amber-100 cursor-pointer" @click="bosAcLfHit('物理攻击')">物理攻击</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="bosAcLfHit('冰属性攻击')">冰属性攻击</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-rose-500/50 bg-rose-900/40 text-rose-100 cursor-pointer" @click="bosAcLfHit('火属性攻击')">火属性攻击</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="bosAcLfHit('其他攻击')">其他攻击</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="bosAcLfForm = 0; bosAcLfLog = []">重置为人形</button>
+          </div>
+          <div v-if="bosAcLfLog.length" class="font-mono text-gray-200 space-y-0.5">
+            <div v-for="(l, i) in bosAcLfLog" :key="i">{{ l }}</div>
+          </div>
+          <div class="text-[10px] text-gray-500">§1.3：人形受物理攻击后「概率」变为手掌形，概率文档未给出，台上不自动切换；龙卷形受冰属性攻击必定切回人形；火属性伤害被吸收（§7 弱点/吸收：弱冰 / 吸火）。「或」连接的反击不在此随机选取。展示台不是战斗运行时。</div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/25 space-y-2">
+          <div class="font-bold text-violet-300 text-sm">🐉 BOS-AC-03 古代始祖龙：四形态击败后无缝进入亡灵第 5 形态</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button v-for="(f, i) in bosAcAaForms" :key="f" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="bosAcAaForm === i ? 'bg-violet-500 text-white border-violet-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="bosAcAaForm = i; bosAcAaMsg = ''">{{ f }}</button>
+          </div>
+          <div class="font-mono text-gray-200">当前：{{ bosAcAaForms[bosAcAaForm] }}</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="px-2 py-0.5 rounded border border-purple-500/50 bg-purple-900/40 text-purple-200 cursor-pointer" @click="bosAcAaDefeat">当前形态 HP 归零</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="bosAcAaForm = 0; bosAcAaMsg = ''">重置为 Form 1</button>
+          </div>
+          <div v-if="bosAcAaMsg" class="font-mono text-violet-300">{{ bosAcAaMsg }}</div>
+          <div class="text-[10px] text-gray-500">§1.4 / §8.1 第 2 条 / BOS-AC-03：前四形态总 HP 6,400；第 4 形态 HP 归零不触发胜利界面，锁血 1 并切换至独立 HP 池 2,500 HP，不死系标签生效，第 5 形态吃不死系克制。各形态弱点与吸收属性、圣属性伤害数值文档未逐项给出，此处不列。展示台不是战斗运行时。</div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-blue-500/25 space-y-2">
+          <div class="font-bold text-blue-200 text-sm">🌊 BOS-AC-05 神龙：开局必定先制施放「大海啸」</div>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="bosAcShAgi" class="accent-blue-400" /><span>我方角色敏捷 9999</span></label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="bosAcShMasamune" class="accent-blue-400" /><span>该角色持有正宗（先攻特权）</span></label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <label v-for="(m, i) in bosAcShParty" :key="i" class="flex items-center gap-1.5 cursor-pointer p-1.5 rounded bg-slate-900 border border-slate-800"><input type="checkbox" v-model="m.coral" class="accent-cyan-400" /><span>队员 {{ i + 1 }} 佩戴珊瑚之戒</span></label>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="bosAcShStart">入场 · 开局</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="bosAcShLog = []">清空记录</button>
+          </div>
+          <div v-if="bosAcShLog.length" class="font-mono text-gray-200 space-y-0.5">
+            <div v-for="(l, i) in bosAcShLog" :key="i">{{ l }}</div>
+          </div>
+          <div class="text-[10px] text-gray-500">§3.2 / BOS-AC-05：开局先制行动（无论玩家速度多高），必定打出全屏「大海啸」，造成 7000~8000 水属性伤害；敏捷 9999 角色入场仍在神龙之后行动（正宗先攻特权除外）；佩戴珊瑚之戒可吸收为治疗。队员 HP 与珊瑚之戒回血量文档未在此给出，不取数。正宗先攻时我方先于神龙的具体行动，本卷未展开。展示台不是战斗运行时。</div>
+        </div>
+      </div>
     </div>
 
     <!-- 💀 VOL.18 剧情技能【削减 (BattleAttributeDrain)】复利衰减 & VOL.19 冥界骨王/死神亡语殉爆与三向抉择联合测算工坊 -->
@@ -4324,6 +4393,88 @@ const bosSteal = (battle: string) => {
 const simReaperJudgeTriggered = computed(() => {
   return Math.max(simDeltaHpPct.value, simDeltaMpPct.value) > 30
 })
+
+// VOL.03 BOS-AC-01 / 02 / 03 / 05 mechanic demos (portal only)
+const bosAcWingForms = ['开翼形态', '闭翼形态']
+const bosAcWingForm = ref('闭翼形态')
+const bosAcWingHits = ref(0)
+const bosAcWingCounters = ref(0)
+const bosAcWingMsg = ref('')
+function bosAcSetWing(f: string) { bosAcWingForm.value = f; bosAcWingHits.value = 0; bosAcWingCounters.value = 0; bosAcWingMsg.value = '' }
+function bosAcWingStrike(): string {
+  bosAcWingHits.value += 1
+  if (bosAcWingForm.value === '闭翼形态') {
+    bosAcWingCounters.value += 1
+    return '闭翼受击：100% 触发必杀反击「爪击风暴」（Claw Storm）'
+  }
+  return '开翼受击：正常受创，不触发闭翼必杀反击'
+}
+function bosAcWingAttack() { bosAcWingMsg.value = bosAcWingStrike() }
+function bosAcWingTwenty() {
+  bosAcWingHits.value = 0; bosAcWingCounters.value = 0
+  let last = ''
+  for (let k = 0; k < 20; k++) last = bosAcWingStrike()
+  bosAcWingMsg.value = last + '；共普攻 ' + bosAcWingHits.value + ' 次，反击 ' + bosAcWingCounters.value + ' 次'
+}
+
+const bosAcLfForms = ['人形（Human Form）', '手掌形（Hand Form）', '龙卷形（Tornado Form）']
+const bosAcLfDesc = [
+  '人形：施展单体强力火拳；受到物理攻击后概率变为手掌形。',
+  '手掌形：物理防御极高，常驻反射魔法（Reflect）；受到攻击后变为龙卷形。',
+  '龙卷形：防御归零，但受到攻击必反击「吸血」或全体火炎风暴；受到冰属性攻击必定切换回人形。',
+]
+const bosAcLfForm = ref(0)
+const bosAcLfLog = ref<string[]>([])
+function bosAcLfHit(kind: string) {
+  const before = bosAcLfForm.value
+  const out: string[] = [bosAcLfForms[before] + ' 受到' + kind]
+  if (kind === '火属性攻击') out.push('火属性伤害被吸收')
+  if (before === 0) {
+    if (kind === '物理攻击') out.push('受到物理攻击后「概率」变为手掌形：概率文档未给出，台上保持人形，可手动选择「手掌形」')
+    else out.push('§1.3 只写人形受物理攻击后概率变为手掌形，此处形态不变')
+  } else if (before === 1) {
+    bosAcLfForm.value = 2
+    out.push('手掌形受到攻击后变为龙卷形')
+  } else {
+    out.push('龙卷形受到攻击必反击「吸血」或全体火炎风暴')
+    if (kind === '冰属性攻击') { bosAcLfForm.value = 0; out.push('龙卷形受到冰属性攻击，必定切换回人形') }
+  }
+  bosAcLfLog.value = [...bosAcLfLog.value.slice(-5), out.join('；')]
+}
+
+const bosAcAaForms = ['Form 1 (风属性)', 'Form 2 (黄沙地属性)', 'Form 3 (火属性)', 'Form 4 (冰属性)', 'Form 5 (不死复活形态)']
+const bosAcAaForm = ref(0)
+const bosAcAaMsg = ref('')
+function bosAcAaDefeat() {
+  const f = bosAcAaForm.value
+  if (f < 3) {
+    bosAcAaForm.value = f + 1
+    bosAcAaMsg.value = bosAcAaForms[f] + ' HP 归零 → ' + bosAcAaForms[f + 1] + '：清除所有弱化 Debuff，并改变弱点与吸收属性'
+  } else if (f === 3) {
+    bosAcAaForm.value = 4
+    bosAcAaMsg.value = 'Form 4 (冰属性) HP 归零：前四形态总 HP 6,400 归零，不进入战斗胜利结算，锁血 1 并切换至独立 HP 池（2,500 HP，不死系标签生效）→ Form 5 (不死复活形态)；第 5 形态吃不死系克制'
+  } else {
+    bosAcAaMsg.value = 'Form 5 (不死复活形态) 独立 HP 池 2,500 归零 → 进入战斗胜利结算'
+  }
+}
+
+const bosAcShAgi = ref(true)
+const bosAcShMasamune = ref(false)
+const bosAcShParty = ref([{ coral: true }, { coral: true }, { coral: false }, { coral: false }])
+const bosAcShLog = ref<string[]>([])
+function bosAcShStart() {
+  const out: string[] = []
+  if (bosAcShMasamune.value) {
+    out.push('该角色持有正宗先攻特权：属于 BOS-AC-05 的「正宗先攻特权除外」，不适用「仍在神龙之后行动」')
+  } else {
+    out.push((bosAcShAgi.value ? '敏捷 9999 角色' : '我方角色') + '入场仍在神龙之后行动')
+  }
+  out.push('神龙开局先制行动，必定施放全屏「大海啸」（Tidal Wave），造成 7000~8000 水属性灭顶伤害')
+  bosAcShParty.value.forEach((m, i) => {
+    out.push('队员 ' + (i + 1) + '：' + (m.coral ? '佩戴珊瑚之戒，大海啸被吸收为治疗（受击回血）' : '未佩戴珊瑚之戒，承受大海啸水属性伤害'))
+  })
+  bosAcShLog.value = out
+}
 
 
 </script>
