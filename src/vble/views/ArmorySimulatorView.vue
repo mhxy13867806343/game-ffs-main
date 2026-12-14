@@ -2786,6 +2786,22 @@
         </div>
         <div class="text-[10px] text-gray-500">active 由该档二刀流严格 bool 动态派生，不保存可自签的 active 缓存，所以切换旗值后状态立即随之变化。回避 / 附效与攻击、属性、元素一样在封存态不提供。展示台不是存档加载运行时。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-3 text-xs">
+        <h3 class="text-sm font-bold text-amber-300">⏱️ VOL.15 §3 / A.2 普攻逐手时序与中途停止推演（主手 → 副手）</h3>
+        <div class="flex flex-wrap gap-1.5">
+          <button v-for="c in seqCommands" :key="c" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="seqCommand === c ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="seqCommand = c">{{ c }}</button>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button v-for="o in seqOutcomes" :key="o.key" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="seqOutcome === o.key ? 'bg-orange-500 text-slate-950 border-orange-400 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="seqOutcome = o.key">主手结果：{{ o.label }}</button>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" class="px-2 py-0.5 rounded border border-amber-500/50 bg-amber-900/40 text-amber-100 cursor-pointer" @click="seqRun">执行一次行动</button>
+        </div>
+        <div v-if="seqLog.length" class="font-mono text-gray-200 space-y-0.5">
+          <div v-for="(l, i) in seqLog" :key="i">{{ l }}</div>
+        </div>
+        <div class="text-[10px] text-gray-500">主手与副手 ATK 沿用上方双持校验的分开展示（默认主手 2005 为 26、副手 2004 为 24），不加总。伤害数值、命中判定不在本推演计算。展示台不是战斗运行时。</div>
+      </div>
     </div>
 
 
@@ -5065,6 +5081,42 @@ function sealTryNew() {
   if (!sealFlag.value) { sealNote('新穿戴副手要本档二刀流严格 true 资格：拒绝'); return }
   if (sealShield.value) { sealNote('盾槽已装备盾牌：先正常卸下盾才能装副手'); return }
   sealNote('二刀流严格 true：新穿戴按库存记账推演从背包实扣 1')
+}
+const seqCommands = ['普通「攻击」', '非普攻命令（英灵技 / 双刃 / 忍术）', '反击', '混乱攻击']
+const seqCommand = ref('普通「攻击」')
+const seqOutcomes = [
+  { key: 'hit', label: '命中，双方仍有效' },
+  { key: 'miss', label: 'MISS，双方仍有效' },
+  { key: 'dead', label: '命中，目标首击已死' },
+  { key: 'reflect', label: '施术者反弹 / 死亡被动倒地' },
+  { key: 'unable', label: '施术者不能行动' },
+  { key: 'invalid', label: '资格或装备计划失效' }
+]
+const seqOutcome = ref('hit')
+const seqLog = ref<string[]>([])
+function seqRun() {
+  const out: string[] = []
+  if (seqCommand.value !== '普通「攻击」') {
+    out.push(seqCommand.value + '：不自动双击，仅沿原主手主动效果，副手不提供第二套技能攻击或元素')
+    seqLog.value = out
+    return
+  }
+  out.push('普通「攻击」：主手一击，1.0 普通攻击倍率，0 MP，固定同一原目标')
+  const o = seqOutcome.value
+  if (o === 'dead') {
+    out.push('主手命中：目标首击已死 → 胜负 / 死亡回调先正常处理；停止副手，不换另一敌人，不伪造 0 伤 hit 凑两击')
+  } else if (o === 'reflect') {
+    out.push('施术者反弹 / 死亡被动倒地 → 停止副手，不换另一敌人，不伪造 0 伤 hit 凑两击')
+  } else if (o === 'unable') {
+    out.push('施术者不能行动 → 停止副手')
+  } else if (o === 'invalid') {
+    out.push('资格或装备计划失效 → 停止副手')
+  } else {
+    out.push(o === 'miss' ? '主手 MISS，双方仍有效 → 可出副手' : '主手命中，双方仍有效 → 继续副手')
+    out.push('副手一击：1.0 普通攻击倍率，0 MP，同一原目标；只读本手命中属性与附效')
+  }
+  out.push('整次只花一次普通 ATB 行动 / 加一次体力 / 走一次原普攻敌方反击与胜败奖励')
+  seqLog.value = out
 }
 interface JobSwitchJob {
   key: string
