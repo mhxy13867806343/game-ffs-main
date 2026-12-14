@@ -197,6 +197,23 @@
             <div><strong>当前状态节点：</strong>{{ simCurupiraState.stateName }}</div>
             <div><strong>机制响应：</strong>{{ simCurupiraState.effectDesc }}</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-emerald-500/30 space-y-2">
+            <div class="font-bold text-emerald-200">§8.1 边界值与惩戒分步推演</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button v-for="v in [45, 49, 50, 95, 99, 100]" :key="'eco' + v" type="button" class="px-2 py-0.5 rounded border cursor-pointer font-mono" :class="simEcoDamage === v ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="simEcoDamage = v; eco22Phase = ''">{{ v }}</button>
+            </div>
+            <div class="font-mono text-gray-200">Eco_Damage = {{ simEcoDamage }} → {{ simEcoDamage >= 100 ? '惩戒（>= 100）' : simEcoDamage >= 50 ? 'Warning 警告（50～99）' : 'Harmony 和谐（0～49）' }}</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="eco22Stop">停止采伐并随时间自然恢复 / 植树献祭</button>
+              <button type="button" class="px-2 py-0.5 rounded border border-rose-500/50 bg-rose-900/30 text-rose-100 cursor-pointer" @click="eco22Punish">进入 Curupira_Punish</button>
+              <button type="button" class="px-2 py-0.5 rounded border border-rose-500/50 bg-rose-900/30 text-rose-100 cursor-pointer" @click="eco22Lost">触发反向脚印迷踪与林间兽潮</button>
+              <button type="button" class="px-2 py-0.5 rounded border border-emerald-500/50 bg-emerald-900/30 text-emerald-100 cursor-pointer" @click="eco22Reset('承受自然惩戒')">承受自然惩戒</button>
+              <button type="button" class="px-2 py-0.5 rounded border border-emerald-500/50 bg-emerald-900/30 text-emerald-100 cursor-pointer" @click="eco22Reset('缴纳生态赎罪贡品')">缴纳生态赎罪贡品</button>
+            </div>
+            <div class="font-mono text-cyan-200">状态节点：{{ eco22Node }}</div>
+            <div v-if="eco22Msg" class="font-mono text-gray-300">{{ eco22Msg }}</div>
+            <div class="text-[10px] text-gray-500">按钮可直接录入滑杆步进 5 录不到的 49 与 99。§8.1：Warning 可停止采伐并随时间自然恢复 / 植树献祭回落 Harmony；>= 100 进入 Curupira_Punish，再触发反向脚印迷踪与林间兽潮到 Lost_In_Forest；承受自然惩戒或缴纳生态赎罪贡品后重置 Eco_Damage = 0 回 Harmony。回落与自然恢复的具体数值文档未给出，回落按钮直接回到 Harmony。展示台不是雨林运行时。</div>
+          </div>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-3">
@@ -2247,6 +2264,39 @@
 </template>
 
 <script setup lang="ts">
+const eco22Phase = ref('')
+const eco22Msg = ref('')
+const eco22Node = computed(() => {
+  if (eco22Phase.value) return eco22Phase.value
+  if (simEcoDamage.value >= 100) return 'Eco_Damage >= 100：可进入 Curupira_Punish'
+  if (simEcoDamage.value >= 50) return 'Warning'
+  return 'Harmony'
+})
+function eco22Stop() {
+  if (simEcoDamage.value >= 50 && simEcoDamage.value < 100) {
+    eco22Phase.value = 'Harmony'
+    eco22Msg.value = 'Warning → Harmony：停止采伐并随时间自然恢复 / 植树献祭（回落数值文档未给出，Eco_Damage 读数保持滑杆值）'
+  } else {
+    eco22Msg.value = '当前不是 Warning（50～99），该回落路径不适用'
+  }
+}
+function eco22Punish() {
+  if (simEcoDamage.value >= 100) { eco22Phase.value = 'Curupira_Punish'; eco22Msg.value = '贪婪破坏突破阈值 (Eco_Damage >= 100)：Warning → Curupira_Punish' }
+  else eco22Msg.value = 'Eco_Damage < 100：未突破阈值，不进入 Curupira_Punish'
+}
+function eco22Lost() {
+  if (eco22Phase.value === 'Curupira_Punish') { eco22Phase.value = 'Lost_In_Forest'; eco22Msg.value = 'Curupira_Punish → Lost_In_Forest：触发【反向脚印迷踪】与【林间兽潮】（反向脚印 15 秒）' }
+  else eco22Msg.value = '需先进入 Curupira_Punish'
+}
+function eco22Reset(how: string) {
+  if (eco22Phase.value === 'Lost_In_Forest') {
+    eco22Phase.value = 'Harmony'
+    simEcoDamage.value = 0
+    eco22Msg.value = 'Lost_In_Forest → Harmony：' + how + '后重置 (Eco_Damage = 0)'
+  } else {
+    eco22Msg.value = '需先到达 Lost_In_Forest'
+  }
+}
 import { ref, computed, watch, onUnmounted, type Directive } from 'vue'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
