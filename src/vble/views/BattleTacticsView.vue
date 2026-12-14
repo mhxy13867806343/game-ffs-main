@@ -297,6 +297,16 @@
                   <li v-for="line in rps12Lines" :key="line">• {{ line }}</li>
                 </ul>
                 <div class="text-[10px] text-gray-500">按 9.1 条文列出结果；展示台不是猜拳对局运行时，基础 DEF 增减益保持与到期恢复未在此演示。</div>
+                <div class="mt-1 pt-2 border-t border-slate-800 space-y-1.5">
+                  <div class="font-bold text-cyan-200">开局一次猜拳对局（§4.1 三局两胜）</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button v-for="h in rps12Hands" :key="h" type="button" class="px-2 py-1 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed" :disabled="rps12Done" @click="rps12Play(h)">{{ h }}</button>
+                    <button type="button" class="px-2 py-1 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="rps12ResetDuel">重新对局</button>
+                  </div>
+                  <div class="font-mono text-amber-200">比分：我方 {{ rps12Me }} : {{ rps12Foe }} 敌方{{ rps12Done ? (rps12Outcome === 'win' ? ' · 我方率先胜 2 局' : ' · 敌方率先胜 2 局') : '' }}</div>
+                  <div v-for="(l, i) in rps12DuelLog" :key="i" class="font-mono text-[10px] text-gray-300">{{ l }}</div>
+                  <div class="text-[10px] text-gray-500">§4.1：先胜 2 局者获胜，平局不计分并自动加赛。敌方「隐藏决策权重」文档未给出，本台敌方随机出招。对局结束后上方结果推演切换到对应的 9.1 结果；开局只进行一次。</div>
+                </div>
               </div>
             </div>
           </div>
@@ -4795,6 +4805,35 @@ const slimeTestAttack = ref(280)
 const rps12Outcome = ref<'win' | 'lose'>('win')
 const rps12FirstImmune = ref(false)
 const rps12FirstEndure = ref(false)
+type Rps12Hand = '剪刀' | '石头' | '布'
+const rps12Hands: Rps12Hand[] = ['剪刀', '石头', '布']
+const rps12Me = ref(0)
+const rps12Foe = ref(0)
+const rps12Done = ref(false)
+const rps12DuelLog = ref<string[]>([])
+function rps12Beats(a: Rps12Hand, b: Rps12Hand) {
+  return (a === '石头' && b === '剪刀') || (a === '剪刀' && b === '布') || (a === '布' && b === '石头')
+}
+function rps12Play(mine: Rps12Hand) {
+  if (rps12Done.value) return
+  const foe = rps12Hands[Math.floor(Math.random() * 3)]
+  let text = '我方 ' + mine + ' vs 敌方 ' + foe + '：'
+  if (mine === foe) {
+    text += '平局，不计分，自动加赛'
+  } else if (rps12Beats(mine, foe)) {
+    rps12Me.value += 1
+    text += '我方胜一局'
+  } else {
+    rps12Foe.value += 1
+    text += '敌方胜一局'
+  }
+  if (rps12Me.value >= 2) { rps12Done.value = true; rps12Outcome.value = 'win'; text += ' → 我方率先胜 2 局，对局结束' }
+  else if (rps12Foe.value >= 2) { rps12Done.value = true; rps12Outcome.value = 'lose'; text += ' → 敌方率先胜 2 局，对局结束' }
+  rps12DuelLog.value = [...rps12DuelLog.value, text]
+}
+function rps12ResetDuel() {
+  rps12Me.value = 0; rps12Foe.value = 0; rps12Done.value = false; rps12DuelLog.value = []
+}
 const rps12Lines = computed(() => {
   if (rps12Outcome.value === 'win') {
     return [
