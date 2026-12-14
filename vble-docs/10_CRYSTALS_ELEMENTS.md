@@ -307,7 +307,7 @@ flowchart TD
 | 对象 | 出处 | 当前状态 |
 | :--- | :--- | :--- |
 | 九大行星环境修正 | §6.2、CEL-AC-04 | 不在本（剧情页五行）工坊；对照见虚空天体页 [`/vble/celestial#vol10-planetary-mods-studio`](https://mhxy13867806343.github.io/game-ffs-main/#/vble/celestial#vol10-planetary-mods-studio)，矩阵文案对齐 §6.2 / `celestialConfig.ts` |
-| 接触灵碑任意对话强制 5 体群战 | CEL-AC-03 | 没有对话或开战交互，只有「5 体同台」标签 |
+| 接触灵碑任意对话强制 5 体群战 | CEL-AC-03 | 已在五行乘区下方加推演：「接触五行聚合灵碑」触发对话，再选「对话分支 1～3」任一分支，都显示五行灵神强制拉起 5 体同台战斗、不可逃跑。分支文案与数量文档未列出，按钮只是占位。仍只是展示台 |
 
 ### 8.3 门户展示验收对照
 
