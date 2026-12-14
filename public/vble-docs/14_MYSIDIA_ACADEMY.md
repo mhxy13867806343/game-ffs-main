@@ -141,7 +141,7 @@ flowchart TD
 
 > 官网传授页工坊（v2.2.362，`#vol13-15-teaching-contract-studio`）VOL.14 页签对照本卷 A.1。它是三张导师说明卡，**不是**教材购买、SAVEPOINT 回滚或跨渠道货架运行时，也不能把 §7 隔离验证写成已在网页通过。文首 2026-10-18 说明剩余五课另有独立合同，且未改旧四定义；本工坊只展示首版四课，**不能**写成九课已在此覆盖。其余五课状态以文首与 `MYSIDIA_REMAINING_FIVE_CONTRACT_2026-10-18.md` 为准，本批不裁定、不转抄。同工坊 VOL.13 页签见《13_HERO_SANCTUARY.md》**§8**。VOL.15 真双持 / 五遁仍以《15_NINJA_TEACHING.md》**A.4** 与《04_JOB_SYSTEM.md》**§11** 为准，本批不重写。
 
-- **入口**：[`/vble/teachings#vol13-15-teaching-contract-studio`](https://mhxy13867806343.github.io/game-ffs-main/#/vble/teachings#vol13-15-teaching-contract-studio)
+- **入口**：[`/vble/teachings#vol14-mysidia-contract-studio`](https://mhxy13867806343.github.io/game-ffs-main/#/vble/teachings#vol14-mysidia-contract-studio)
 - **实现位置**：`src/vble/views/TeachingsView.vue`（`mysidiaFourCourses`）
 
 ### 9.1 已实现（官网展示）

@@ -2480,6 +2480,7 @@
 
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { extractStudioAnchorFromHash, STUDIO_TAB_EVENT } from '../utils/studioAnchor'
 import { useMessage, type InputInst } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
 import { dungeonProgression } from '../config/dungeonProgression'
@@ -4295,6 +4296,23 @@ const scrollToVol02Vol23Studio = () => {
 }
 
 const vol02Vol23Tab = ref<'vol02' | 'vol23'>('vol02')
+
+const applyVol02Vol23StudioTab = (anchor: string | null) => {
+  if (anchor === 'vol23-reef-contract-studio') vol02Vol23Tab.value = 'vol23'
+  else if (anchor === 'vol02-vol23-dungeon-contract-studio') vol02Vol23Tab.value = 'vol02'
+}
+const onVol02Vol23StudioTab = (ev: Event) => {
+  const anchor = (ev as CustomEvent<{ anchor: string }>).detail?.anchor
+  applyVol02Vol23StudioTab(anchor ?? null)
+}
+onMounted(() => {
+  applyVol02Vol23StudioTab(extractStudioAnchorFromHash())
+  window.addEventListener(STUDIO_TAB_EVENT, onVol02Vol23StudioTab)
+})
+onUnmounted(() => {
+  window.removeEventListener(STUDIO_TAB_EVENT, onVol02Vol23StudioTab)
+})
+
 
 const vol02SpecialDungeonRules = [
   {

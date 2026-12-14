@@ -290,7 +290,7 @@ flowchart TD
 
 > 官网剧情页工坊（v2.2.369，`#vol01-10-24-story-contract-studio`）五行页签对照本卷 §6.1。它是天体/攻击/目标三个下拉和一条 2000 基准预览，**不是**战斗伤害运行时，也**不能**把 CEL-AC-02 写成已通过。映射桥与补充色盘见《24_SCENE_GENERATION.md》**八**。§6.2 九大行星修正不在本工坊。
 
-- **入口**：[`/vble/story#vol01-10-24-story-contract-studio`](https://mhxy13867806343.github.io/game-ffs-main/#/vble/story#vol01-10-24-story-contract-studio)
+- **入口**：[`/vble/story#vol10-wuxing-contract-studio`](https://mhxy13867806343.github.io/game-ffs-main/#/vble/story#vol10-wuxing-contract-studio)
 - **实现位置**：`src/vble/views/StoryView.vue`（`simWuxingRealm` / `simWuxingResult`）
 
 ### 8.1 已实现（官网展示）

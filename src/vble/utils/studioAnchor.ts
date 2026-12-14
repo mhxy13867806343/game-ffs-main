@@ -6,13 +6,27 @@
  * the route path, and the page should scroll to the studio after mount.
  *
  * Documented gap: VOL.25 §8「工坊入口」— second #studio-id may not auto-scroll.
+ *
+ * Shared multi-tab studios also expose volume-specific alias ids (e.g.
+ * vol12-rps-contract-studio) so each volume's 入口 can select the right tab
+ * before scrolling to the shared panel.
  */
 
 const STUDIO_ID_RE = /^[A-Za-z][\w-]{1,120}$/
 
+/** Alias studio ids → always-mounted panel id used for scrolling. */
+export const STUDIO_SCROLL_ALIASES: Record<string, string> = {
+  'vol12-rps-contract-studio': 'vol11-vol12-contract-studio',
+  'vol23-reef-contract-studio': 'vol02-vol23-dungeon-contract-studio',
+  'vol10-wuxing-contract-studio': 'vol01-10-24-story-contract-studio',
+  'vol13-sanctuary-contract-studio': 'vol13-15-teaching-contract-studio',
+  'vol14-mysidia-contract-studio': 'vol13-15-teaching-contract-studio',
+}
+
+export const STUDIO_TAB_EVENT = 'vble-studio-tab'
+
 export function extractStudioAnchorFromHash(hash: string = typeof window !== 'undefined' ? window.location.hash : ''): string | null {
   if (!hash) return null
-  // "#/vble/celestial#void-castle-23boss-studio" → ["", "/vble/celestial", "void-castle-23boss-studio"]
   const parts = hash.split('#')
   if (parts.length < 3) return null
   const raw = (parts[parts.length - 1] || '').split(/[?&]/)[0].trim()
@@ -33,8 +47,8 @@ export function stripStudioAnchorFromPath(path: string): { path: string; anchor:
 const STUDIO_SCROLL_MARGIN_PX = 96
 
 function ensureStudioScrollMargin(el: HTMLElement): void {
-  const current = parseFloat(getComputedStyle(el).scrollMarginTop || '0') || 0
-  if (current >= STUDIO_SCROLL_MARGIN_PX - 1) return
+  const currentMargin = parseFloat(getComputedStyle(el).scrollMarginTop || '0') || 0
+  if (currentMargin >= STUDIO_SCROLL_MARGIN_PX - 1) return
   el.style.scrollMarginTop = STUDIO_SCROLL_MARGIN_PX + 'px'
 }
 
@@ -42,7 +56,8 @@ function realignStudioAnchor(anchor: string, token: number, rounds = 0): void {
   window.setTimeout(() => {
     if (token !== studioScrollToken) return
     if (extractStudioAnchorFromHash() !== anchor) return
-    const el = document.getElementById(anchor)
+    const scrollId = STUDIO_SCROLL_ALIASES[anchor] || anchor
+    const el = document.getElementById(scrollId)
     if (!el) return
     ensureStudioScrollMargin(el)
     const top = el.getBoundingClientRect().top
@@ -54,9 +69,16 @@ function realignStudioAnchor(anchor: string, token: number, rounds = 0): void {
 
 let studioScrollToken = 0
 
+function notifyStudioTab(anchor: string): void {
+  if (typeof window === 'undefined') return
+  window.dispatchEvent(new CustomEvent(STUDIO_TAB_EVENT, { detail: { anchor } }))
+}
+
 export function scrollToStudioAnchor(anchor: string | null = extractStudioAnchorFromHash(), attempts = 0): void {
   if (!anchor || typeof document === 'undefined') return
-  const el = document.getElementById(anchor)
+  notifyStudioTab(anchor)
+  const scrollId = STUDIO_SCROLL_ALIASES[anchor] || anchor
+  const el = document.getElementById(scrollId)
   if (el) {
     ensureStudioScrollMargin(el)
     el.scrollIntoView({ behavior: 'smooth', block: 'start' })

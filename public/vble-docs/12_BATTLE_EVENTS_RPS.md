@@ -358,7 +358,7 @@ flowchart TD
 
 > 官网战斗页工坊（v2.2.361，`#vol11-vol12-contract-studio`）VOL.12 页签对照本卷文首授权口径与附录 A（9.1 / 9.2）。它是攻击力滑杆和两张场景说明卡，**不是**猜拳三局两胜、四选一问答或胶质 MISS 动画运行时。页签写「320 穿透」**不能**当成必中或已通过验收。限回合测算见《11_TURN_LIMIT_SPEC.md》**§10**。四色软泥规划与未授权场景仍是后续设计，本批不扩展。
 
-- **入口**：[`/vble/battle-tactics#vol11-vol12-contract-studio`](https://mhxy13867806343.github.io/game-ffs-main/#/vble/battle-tactics#vol11-vol12-contract-studio)
+- **入口**：[`/vble/battle-tactics#vol12-rps-contract-studio`](https://mhxy13867806343.github.io/game-ffs-main/#/vble/battle-tactics#vol12-rps-contract-studio)
 - **实现位置**：`src/vble/views/BattleTacticsView.vue`（`slime3Contracts` / `slimeTestAttack`）
 
 ### 10.1 已实现（官网展示）
