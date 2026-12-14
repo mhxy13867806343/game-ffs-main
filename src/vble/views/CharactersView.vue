@@ -1673,7 +1673,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { extractStudioAnchorFromHash, STUDIO_TAB_EVENT } from '../utils/studioAnchor'
 import { useMessage } from 'naive-ui'
 import { useWindowSize } from '@vueuse/core'
 import { useGameStore } from '../stores/gameStore'
@@ -3065,6 +3066,22 @@ const scrollToVol01Vol04HeroStudio = () => {
 }
 
 const volHeroStudioTab = ref<'mapping' | 'growth'>('mapping')
+
+const applyHeroStudioTab = (anchor: string | null) => {
+  if (anchor === 'vol04-hero-growth-studio') volHeroStudioTab.value = 'growth'
+  else if (anchor === 'vol01-vol04-hero-contract-studio') volHeroStudioTab.value = 'mapping'
+}
+const onHeroStudioTab = (ev: Event) => {
+  const anchor = (ev as CustomEvent<{ anchor: string }>).detail?.anchor
+  applyHeroStudioTab(anchor ?? null)
+}
+onMounted(() => {
+  applyHeroStudioTab(extractStudioAnchorFromHash())
+  window.addEventListener(STUDIO_TAB_EVENT, onHeroStudioTab)
+})
+onUnmounted(() => {
+  window.removeEventListener(STUDIO_TAB_EVENT, onHeroStudioTab)
+})
 
 const wldC02HeroMappings = [
   { id: 'sol', vol01Name: 'Sol (索尔)', vol05Name: '黎川 (Li Chuan)', contractName: 'sol / 晨辉骑士', role: '光之队领袖 · 圣剑骑士', relicAndPrivilege: '晨辉圣剑 (Excalibur Prime) · 圣光斩 (1.45x) / Cover 适格者' },
