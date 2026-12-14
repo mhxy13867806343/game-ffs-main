@@ -301,6 +301,19 @@
               </span>
             </div>
           </div>
+          <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-500/40 space-y-2 text-xs">
+            <div class="font-bold text-slate-200">💨 §6 全局 MISS 浮字与向后撤步身法推演</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button v-for="c in miss12Cases" :key="c.id" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="miss12Pick === c.id ? 'bg-slate-300 text-slate-950 border-slate-200 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="miss12Pick = c.id">{{ c.label }}</button>
+            </div>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-400/60 bg-slate-800 text-slate-100 cursor-pointer" @click="miss12Play">触发 MISS</button>
+            <div class="relative h-20 rounded bg-slate-950 border border-slate-800 overflow-hidden">
+              <div :key="miss12Key" class="absolute top-3 left-1/2 -translate-x-1/2 font-black font-mono text-lg" :class="miss12Key ? 'miss12-float' : 'opacity-0'" :style="{ color: '#e0e6f2', textShadow: '-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000' }" data-miss-label>MISS</div>
+              <div class="absolute bottom-3 left-1/2 w-8 h-8 -ml-4 rounded bg-slate-400 border border-white" :style="{ transform: 'translateX(' + miss12Offset + 'px)', transition: 'transform ' + miss12Trans }" data-miss-body></div>
+            </div>
+            <div class="font-mono text-gray-200" data-miss-msg>{{ miss12Msg }}</div>
+            <div class="text-[10px] text-gray-500">§6.1：受击点上方跳出 MISS，银灰高亮 Color(0.88, 0.9, 0.95) 带深色描边，斜向抛物线上浮并渐隐；播放专用闪避音效 attack_miss_evade（展示台不播放音频）。§6.2：我方默认站位（右侧，面朝左）向右 +28px；我方反向阵型（左侧，面朝右）向左 -28px；敌方默认站位（左侧，面朝右）向左 -28px；敌方反向阵型（右侧，面朝左）向右 +28px；随后平滑弹回原位。身法补间：快速后撤 0.08~0.12s EASE_OUT，滞空瞬停约 0.05s，平滑归位 0.15~0.18s EASE_IN_OUT。展示台取各区间内的 0.10s / 0.05s / 0.16s。不产生 0 伤害扣血或受击硬直。</div>
+          </div>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-3">
@@ -4861,6 +4874,25 @@ function chest11Flee() {
   chest11Msg.value = '宝箱怪战斗中，全员指令菜单的「逃跑」被全局灰色禁用，无法逃避时限惩罚'
 }
 function chest11Reset() { chest11Round.value = 1; chest11Alive.value = true; chest11Msg.value = '' }
+const miss12Cases = [
+  { id: 'pn', label: '我方默认站位（右侧，面朝左）', dx: 28 },
+  { id: 'pr', label: '我方反向阵型（左侧，面朝右）', dx: -28 },
+  { id: 'en', label: '敌方默认站位（左侧，面朝右）', dx: -28 },
+  { id: 'er', label: '敌方反向阵型（右侧，面朝左）', dx: 28 }
+]
+const miss12Pick = ref('pn')
+const miss12Offset = ref(0)
+const miss12Key = ref(0)
+const miss12Msg = ref('尚未触发 MISS')
+const miss12Trans = ref('0.1s ease-out')
+function miss12Play() {
+  const c = miss12Cases.find(x => x.id === miss12Pick.value) || miss12Cases[0]
+  miss12Key.value += 1
+  miss12Trans.value = '0.1s ease-out'
+  miss12Offset.value = c.dx
+  miss12Msg.value = c.label + '：MISS 浮字跳出；后撤 StepOffset = (' + (c.dx > 0 ? '+' : '') + c.dx + 'px, 0)，随后平滑弹回原位。不产生 0 伤害扣血或受击硬直'
+  window.setTimeout(() => { miss12Trans.value = '0.16s ease-in-out'; miss12Offset.value = 0 }, 150)
+}
 const dual11Round = ref(1)
 const dual11Sec = ref(600)
 const dual11Over = ref(false)
@@ -5069,3 +5101,8 @@ const slime3Contracts = [
 ]
 
 </script>
+
+<style scoped>
+.miss12-float { animation: miss12Float 1s ease-out forwards; }
+@keyframes miss12Float { from { transform: translate(-50%, 10px); opacity: 1; } to { transform: translate(-30%, -22px); opacity: 0; } }
+</style>
