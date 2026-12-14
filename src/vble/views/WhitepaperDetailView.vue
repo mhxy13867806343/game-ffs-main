@@ -23,6 +23,17 @@
             直达业务工坊: {{ doc.relatedRoute.label }}
           </n-button>
         </router-link>
+        <a
+          v-for="e in docEntryLinks"
+          :key="e.href"
+          :href="e.href"
+          class="inline-flex"
+        >
+          <n-button size="small" round secondary type="info">
+            <template #icon><span>🔗</span></template>
+            文中入口: {{ e.shortLabel }}
+          </n-button>
+        </a>
         <n-button size="small" round secondary type="warning" @click="copyMarkdown">
           <template #icon><span>📋</span></template>
           复制全文 Markdown
@@ -533,6 +544,29 @@ const renderedMarkdown = computed(() => {
   }
   return html
 })
+const docEntryLinks = computed(() => {
+  const md = rawMarkdownContent.value
+  if (!md) return [] as { href: string; studio: string; shortLabel: string }[]
+  const out: { href: string; studio: string; shortLabel: string }[] = []
+  const seen = new Set<string>()
+  for (const line of md.split('\n')) {
+    if (!/\*\*入口\*\*/.test(line)) continue
+    const re = /(?:#\/vble\/|\/vble\/)([A-Za-z0-9_\-\/]+)#([A-Za-z][\w-]*)/g
+    let m: RegExpExecArray | null
+    while ((m = re.exec(line))) {
+      const page = m[1].replace(/^\/+/, '')
+      const studio = m[2]
+      const key = page + '#' + studio
+      if (seen.has(key)) continue
+      seen.add(key)
+      const shortLabel = studio.length > 28 ? studio.slice(0, 26) + '…' : studio
+      out.push({ href: '#/vble/' + page + '#' + studio, studio, shortLabel })
+      if (out.length >= 4) return out
+    }
+  }
+  return out
+})
+
 const wordCount = computed(() => {
   return rawMarkdownContent.value.length || 0
 })
