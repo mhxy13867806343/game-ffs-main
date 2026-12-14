@@ -1545,6 +1545,28 @@
           </div>
         </div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs">
+        <div class="font-bold text-lime-300 text-sm">🧪 MIX-F03 / F04 / F06 独立效果窗（不改写上方三个数字栏）</div>
+        <div class="font-mono text-gray-200">当前激活秘方：{{ currentForbiddenMix.id }} {{ currentForbiddenMix.product }}</div>
+        <div v-if="currentForbiddenMix.id === 'MIX-F03'" class="space-y-2">
+          <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="mixFxDown" class="accent-lime-400" /><span>目标队员已倒地</span></label>
+          <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/40 text-lime-100 cursor-pointer" @click="mixFxUse">对目标使用</button>
+          <div class="font-mono text-gray-200">目标状态：{{ mixFxDown ? '倒地' : '未倒地' }} · 自动复活（Reraise）：{{ mixFxReraise ? '已挂上' : '未挂上' }}</div>
+        </div>
+        <div v-else-if="currentForbiddenMix.id === 'MIX-F04'" class="space-y-2">
+          <div class="flex justify-between"><span class="text-gray-400">示例法术 MP 消耗（展示用输入）</span><span class="font-mono text-cyan-300">{{ mixFxSpellMp }}</span></div>
+          <input v-model.number="mixFxSpellMp" type="range" min="2" max="99" step="1" class="w-full accent-cyan-400 cursor-pointer" />
+          <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/40 text-lime-100 cursor-pointer" @click="mixFxUse">使用法力超频</button>
+          <div class="font-mono text-gray-200">MP 上限：{{ mixFxMpOn ? '基础最大 MP ' + mixSimBaseMp + ' 的 2 倍 = ' + (mixSimBaseMp * 2) : mixSimBaseMp }} · 法术 MP 消耗：{{ mixFxMpOn ? mixFxSpellMp + ' 减半 = ' + (mixFxSpellMp / 2) + (mixFxSpellMp % 2 ? '（减半取整方式文档未给出）' : '') : mixFxSpellMp }} · 持续：{{ mixFxMpOn ? '整场' : '未使用' }}</div>
+        </div>
+        <div v-else-if="currentForbiddenMix.id === 'MIX-F06'" class="space-y-2">
+          <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/40 text-lime-100 cursor-pointer" @click="mixFxUse">对敌全场使用</button>
+          <div class="font-mono text-gray-200">{{ mixFxMist ? '对敌全场以 80% 概率附加盲目 + 沉默 + 减速（概率判定，本台不掷随机）' : '尚未使用' }}</div>
+        </div>
+        <div v-else class="text-gray-400">请在上方选择 MIX-F03、MIX-F04 或 MIX-F06。F01 / F02 / F05 仍由三个数字栏显示。</div>
+        <div v-if="mixFxMsg" class="font-mono text-lime-200">{{ mixFxMsg }}</div>
+        <div class="text-[10px] text-gray-500">效果文字取自 §2 与本页 simSummary。基础最大 MP 沿用上方只读换算，该换算只存在于推演台。展示台不是调合运行时。</div>
+      </div>
 
       <!-- 2. VOL.04 §4 青魔道士 30 大青魔法黄金三法则习得验证器 & 黑冲击 Lv/2 -> 5级即死连携台 -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -3245,6 +3267,31 @@ const vol05ForbiddenMixes: Vol05ForbiddenMix[] = [
 
 const selectedForbiddenMixId = ref('MIX-F01')
 const mixSimBaseLv = ref(52)
+const mixFxDown = ref(true)
+const mixFxReraise = ref(false)
+const mixFxSpellMp = ref(20)
+const mixFxMpOn = ref(false)
+const mixFxMist = ref(false)
+const mixFxMsg = ref('')
+function mixFxUse() {
+  const id = currentForbiddenMix.value.id
+  if (id === 'MIX-F03') {
+    if (!mixFxDown.value) { mixFxMsg.value = '目标未倒地：§2 写的是复活倒地队员，本台不改写未倒地目标'; return }
+    mixFxDown.value = false
+    mixFxReraise.value = true
+    mixFxMsg.value = '生命祝福：复活倒地队员，并挂上自动复活（Reraise）'
+    return
+  }
+  if (id === 'MIX-F04') {
+    mixFxMpOn.value = true
+    mixFxMsg.value = '法力超频：MP 上限翻倍、法术 MP 消耗减半，持续整场'
+    return
+  }
+  if (id === 'MIX-F06') {
+    mixFxMist.value = true
+    mixFxMsg.value = '黑暗之光：对敌全场以 80% 概率附加盲目 + 沉默 + 减速'
+  }
+}
 const mixSimBaseHp = ref(6500)
 const mixSimBaseMp = computed(() => Math.round(mixSimBaseHp.value * 0.14))
 
