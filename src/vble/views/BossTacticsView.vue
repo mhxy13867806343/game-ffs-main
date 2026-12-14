@@ -355,6 +355,39 @@
           </div>
           <div class="text-[10px] text-gray-500">§3.2 / BOS-AC-05：开局先制行动（无论玩家速度多高），必定打出全屏「大海啸」，造成 7000~8000 水属性伤害；敏捷 9999 角色入场仍在神龙之后行动（正宗先攻特权除外）；佩戴珊瑚之戒可吸收为治疗。队员 HP 与珊瑚之戒回血量文档未在此给出，不取数。正宗先攻时我方先于神龙的具体行动，本卷未展开。展示台不是战斗运行时。</div>
         </div>
+        <div class="lg:col-span-2 grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-slate-950/85 border border-emerald-500/25 space-y-2">
+            <div class="font-bold text-emerald-200 text-sm">📉 §8.1 第 1 条 生命阈值 70% / 40% 阶段切换推演</div>
+            <div class="flex justify-between"><span class="text-gray-400">首领当前 HP（展示用输入）</span><span class="font-mono text-emerald-300">{{ phsHp }}%</span></div>
+            <input v-model.number="phsHp" type="range" min="0" max="100" step="1" class="w-full accent-emerald-400 cursor-pointer" />
+            <div class="flex flex-wrap gap-2">
+              <label v-for="s in phsStatusNames" :key="s" class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="phsStatus[s]" class="accent-emerald-400" /><span>{{ s }}</span></label>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="px-2 py-0.5 rounded border border-emerald-500/50 bg-emerald-900/40 text-emerald-100 cursor-pointer" @click="phsAct">执行一次行动并完全结算</button>
+              <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="phsReset">重置</button>
+            </div>
+            <div class="font-mono text-gray-200">已结算阶段：{{ phsPhase }} · 回合限制计数器：{{ phsTurn }} · 首领短期控制：{{ phsActiveStatus }}</div>
+            <div v-if="phsLog.length" class="font-mono text-gray-200 space-y-0.5 max-h-40 overflow-auto">
+              <div v-for="(l, i) in phsLog" :key="i">{{ l }}</div>
+            </div>
+            <div class="text-[10px] text-gray-500">阈值只取 §8.1 举例的 70% / 40%。阶段转换后的首领行为文档未在此给出，不补写。展示台不是战斗运行时。</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950/85 border border-lime-500/25 space-y-2">
+            <div class="font-bold text-lime-200 text-sm">🐉 §8.1 第 2 条 古代始祖龙 Form 5 锁血切池推演</div>
+            <div class="flex justify-between"><span class="text-gray-400">本次行动伤害（展示用输入）</span><span class="font-mono text-lime-300">{{ adDmg.toLocaleString() }}</span></div>
+            <input v-model.number="adDmg" type="range" min="100" max="3000" step="100" class="w-full accent-lime-400 cursor-pointer" />
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/40 text-lime-100 cursor-pointer" @click="adHit">对当前形态造成伤害</button>
+              <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="adReset">重置</button>
+            </div>
+            <div class="font-mono text-gray-200">{{ adPool === 'first' ? '前四形态总 HP：' + adHp.toLocaleString() + ' / 6,400' : 'Form 5 独立 HP 池：' + adHp.toLocaleString() + ' / 2,500' }} · 不死系标签：{{ adPool === 'first' ? '未生效' : '生效' }}</div>
+            <div v-if="adLog.length" class="font-mono text-gray-200 space-y-0.5 max-h-40 overflow-auto">
+              <div v-for="(l, i) in adLog" :key="i">{{ l }}</div>
+            </div>
+            <div class="text-[10px] text-gray-500">前四形态总 HP 6,400 与 Form 5 独立 HP 池 2,500 取自 §8.1 第 2 条。展示台不是战斗运行时。</div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -4394,6 +4427,58 @@ const simReaperJudgeTriggered = computed(() => {
   return Math.max(simDeltaHpPct.value, simDeltaMpPct.value) > 30
 })
 
+const phsStatusNames = ['睡眠', '麻痹', '沉默']
+const phsHp = ref(100)
+const phsStatus = ref<Record<string, boolean>>({ 睡眠: true, 麻痹: false, 沉默: true })
+const phsPhase = ref('未跨过 70%')
+const phsTurn = ref(0)
+const phsCrossed70 = ref(false)
+const phsCrossed40 = ref(false)
+const phsLog = ref<string[]>([])
+const phsActiveStatus = computed(() => phsStatusNames.filter(s => phsStatus.value[s]).join(' / ') || '无')
+function phsAct() {
+  phsTurn.value += 1
+  const out = ['第 ' + phsTurn.value + ' 次行动完全结算完毕，首领 HP ' + phsHp.value + '%']
+  const hit: string[] = []
+  if (!phsCrossed70.value && phsHp.value <= 70) { phsCrossed70.value = true; hit.push('70%') }
+  if (!phsCrossed40.value && phsHp.value <= 40) { phsCrossed40.value = true; hit.push('40%') }
+  if (hit.length) {
+    const before = phsActiveStatus.value
+    phsStatusNames.forEach(s => { phsStatus.value[s] = false })
+    phsPhase.value = phsCrossed40.value ? '已跨过 40%' : '已跨过 70%'
+    out.push('跨过阶段阈值 ' + hit.join(' 与 ') + '：立即插入阶段转换演出；清除短期控制（原：' + before + '）；回合限制计数器不重置，仍为 ' + phsTurn.value)
+  } else {
+    out.push('未跨过新的阶段阈值，不插入阶段转换')
+  }
+  phsLog.value = [out.join('；'), ...phsLog.value].slice(0, 10)
+}
+function phsReset() {
+  phsHp.value = 100
+  phsStatus.value = { 睡眠: true, 麻痹: false, 沉默: true }
+  phsPhase.value = '未跨过 70%'
+  phsTurn.value = 0
+  phsCrossed70.value = false
+  phsCrossed40.value = false
+  phsLog.value = []
+}
+const adDmg = ref(1000)
+const adPool = ref<'first' | 'form5'>('first')
+const adHp = ref(6400)
+const adLog = ref<string[]>([])
+function adHit() {
+  const before = adHp.value
+  adHp.value = Math.max(0, adHp.value - adDmg.value)
+  let msg = '造成 ' + adDmg.value.toLocaleString() + ' 伤害，' + before.toLocaleString() + ' → ' + adHp.value.toLocaleString()
+  if (adPool.value === 'first' && adHp.value <= 0) {
+    adPool.value = 'form5'
+    adHp.value = 2500
+    msg += '：前四形态总 HP 归零，不进入战斗胜利结算，锁血 1 并切换至独立 HP 池 2,500，不死系标签生效'
+  } else if (adPool.value === 'form5' && adHp.value <= 0) {
+    msg += '：Form 5 独立 HP 池归零'
+  }
+  adLog.value = [msg, ...adLog.value].slice(0, 10)
+}
+function adReset() { adPool.value = 'first'; adHp.value = 6400; adLog.value = [] }
 // VOL.03 BOS-AC-01 / 02 / 03 / 05 mechanic demos (portal only)
 const bosAcWingForms = ['开翼形态', '闭翼形态']
 const bosAcWingForm = ref('闭翼形态')
