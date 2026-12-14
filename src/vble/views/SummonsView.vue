@@ -1825,6 +1825,21 @@
         </div>
       </div>
 
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-fuchsia-500/30 space-y-3 text-xs">
+        <h3 class="text-sm font-bold text-fuchsia-300">⚔️ §3 战斗时序推演：{{ currentFusion.name }}（同时触发 → 自动觉醒 → 扣除消耗 → 结算效果）</h3>
+        <div class="flex flex-wrap gap-3">
+          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="fusSeqHighDef" class="accent-fuchsia-400" /><span>目标有高额防御</span></label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="fusSeqUndeadImmune" class="accent-fuchsia-400" /><span>目标为不死免疫者（即死免疫）</span></label>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" class="px-2 py-0.5 rounded border border-fuchsia-500/50 bg-fuchsia-900/40 text-fuchsia-100 cursor-pointer" @click="fusSeqRun">在战斗中结算一次</button>
+          <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="fusSeqLog = []">清空记录</button>
+        </div>
+        <div v-if="fusSeqLog.length" class="font-mono text-gray-200 space-y-0.5">
+          <div v-for="(l, i) in fusSeqLog" :key="i">{{ l }}</div>
+        </div>
+        <div class="text-[10px] text-gray-500">沿用上方所选融合技、前置勾选、MP 滑杆与道具勾选。前置 A 的职业等级按 §3 表原文。70% 即死只做概率判定说明，不掷随机、不给结果。防御与抗性的具体减免数值文档未给出，只对写明「无视防御」或「真伤」的融合技说明不受影响。展示台不是战斗运行时。</div>
+      </div>
       <!-- SQ-01 -->
       <div class="p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -3699,6 +3714,10 @@ const currentFusion = computed(() => vol04FusionAbilities.find(f => f.id === sel
 
 const selectFusion = (id: string) => {
   selectedFusionId.value = id
+  fusSeqMp.value = null
+  fusSeqHoly.value = 1
+  fusSeqFang.value = 1
+  fusSeqLog.value = []
 }
 
 const fusionVerdict = computed(() => {
@@ -3714,6 +3733,56 @@ const fusionVerdict = computed(() => {
   return { ok: true, message: `✅ 觉醒成立：【${f.name}】可施放（消耗 ${f.costLabel}）` }
 })
 
+const fusSeqHighDef = ref(false)
+const fusSeqUndeadImmune = ref(false)
+const fusSeqLog = ref<string[]>([])
+const fusSeqMp = ref<number | null>(null)
+const fusSeqHoly = ref(1)
+const fusSeqFang = ref(1)
+function fusSeqRun() {
+  const f = currentFusion.value
+  const out: string[] = []
+  out.push('战斗中：前置 A「' + f.prereqA + '」' + (fusionCondA.value ? '已满足' : '未满足') + '，前置 B「' + f.prereqB + '」' + (fusionCondB.value ? '同场战斗已触发' : '未在同场战斗触发'))
+  if (!fusionCondA.value || !fusionCondB.value) {
+    out.push('未同时触发 → 不自动觉醒，不扣除消耗')
+    fusSeqLog.value = out
+    return
+  }
+  out.push('同时触发特定技能 → 自动觉醒【' + f.name + '】')
+  if (f.mpCost !== null) {
+    const mp = fusSeqMp.value === null ? fusionCurrentMp.value : fusSeqMp.value
+    if (mp < f.mpCost) {
+      out.push('当前 ' + mp + ' MP < 消耗 ' + f.mpCost + ' MP：资源不足，不施放')
+      fusSeqLog.value = out
+      return
+    }
+    fusSeqMp.value = mp - f.mpCost
+    out.push('扣除 ' + f.mpCost + ' MP：' + mp + ' → ' + fusSeqMp.value)
+  } else {
+    if (!fusionHasItems.value || fusSeqHoly.value < 1 || fusSeqFang.value < 1) {
+      out.push('需消耗 1 圣水 + 1 龙牙：道具不足，不施放');
+      fusSeqLog.value = out
+      return
+    }
+    fusSeqHoly.value -= 1
+    fusSeqFang.value -= 1
+    out.push('扣除 1 圣水 + 1 龙牙：圣水 ' + fusSeqHoly.value + '，龙牙 ' + fusSeqFang.value)
+  }
+  if (f.id === 'FUS-01') {
+    out.push('连续 4 发无视防御的无属性核爆利刃，单体总倍率 8.0x' + (fusSeqHighDef.value ? '；目标有高额防御，但本技无视防御' : ''))
+  } else if (f.id === 'FUS-02') {
+    out.push('引爆全屏空间坍塌，敌全员受到无属性特大真伤并附带 100% 减速' + (fusSeqHighDef.value ? '；真伤不按普通防御结算' : ''))
+  } else if (f.id === 'FUS-03') {
+    out.push('全员满血复活，恢复 100% HP/MP 并附加 3 回合自动回血与护盾')
+  } else if (f.id === 'FUS-04') {
+    out.push(fusSeqUndeadImmune.value ? '8 个分身全屏拔刀：目标为不死免疫者，即死免疫，受 9999 物理贯穿伤' : '8 个分身全屏拔刀：对全场目标进行 70% 概率即死判定（不掷随机）')
+  } else if (f.id === 'FUS-05') {
+    out.push('化身巨龙自九天直击，造成全场火与光复合 5.5x 爆裂伤害')
+  } else {
+    out.push('单体队员 HP 上限永久翻倍至 99999，攻击力提升 100%，持续 5 回合')
+  }
+  fusSeqLog.value = out
+}
 const sq01Sheet = [
   { label: '开放条件', value: '第三世界 + 帆船' },
   { label: '推荐等级', value: 'Lv.38' },
