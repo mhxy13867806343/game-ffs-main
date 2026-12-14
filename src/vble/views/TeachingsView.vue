@@ -327,6 +327,13 @@
               {{ hroFlagMastered ? '已掌握（布尔真）' : '未学 / 空表' }} — {{ hroFlagReason }}
             </div>
           </div>
+          <div class="mt-2 p-2.5 rounded-lg bg-slate-900/90 border border-amber-500/25 space-y-2">
+            <div class="font-bold text-amber-200 text-[11px]">A.1 圣光斩倍率计算（基准 × 1.45）</div>
+            <div class="flex justify-between"><span class="text-gray-400">基准伤害（展示用输入，非合同伤害）</span><span class="font-mono text-amber-300" data-holy-base>{{ holy13Base }}</span></div>
+            <input v-model.number="holy13Base" type="range" min="100" max="4000" step="100" class="w-full accent-amber-400 cursor-pointer" />
+            <div class="font-mono text-gray-200" data-holy-result>{{ holy13Base }} × 1.45 = {{ holy13Result }}</div>
+            <div class="text-[10px] text-gray-500">A.1：倍率 1.45x，0 MP，单个敌人，本次属性固定为「圣」，不与武器元素叠算，无额外必中 / 暴击 / 对不死加成。物理命中、防御、阵型与圣属性抗性沿既有规则，本卷未给出这些公式，故结果只是基准乘 1.45，不含取整约定。展示台不是战斗运行时。</div>
+          </div>
         </div>
         <div class="md:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-emerald-500/25 space-y-3">
           <div class="font-bold text-emerald-200 text-sm">🧭 §4 / A.2 / A.4 授课资格 · 徽章赠礼独立 · 全队共享与周目重置（展示台）</div>
@@ -3769,6 +3776,8 @@ function covAttack() {
   covMsg.value = '施术者替目标承受这次可拦截单体攻击（无额外减伤），触发后清除 covering_index'
 }
 function covReset() { covIndex.value = ''; covMsg.value = ''; covTarget.value = '其他存活同伴'; covCaster.value = '可行动且在地面' }
+const holy13Base = ref(1000)
+const holy13Result = computed(() => holy13Base.value * 1.45)
 const hroFlagSamples = [
   { key: 'bool-true', label: 'flags[flag] = true (boolean)' },
   { key: 'str-true', label: 'flags[flag] = "true" (string)' },
