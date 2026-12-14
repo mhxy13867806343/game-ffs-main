@@ -162,6 +162,7 @@
                 <th class="py-1.5 px-2">速度</th>
                 <th class="py-1.5 px-2">遇敌率</th>
                 <th class="py-1.5 px-2">可停靠地形</th>
+                <th class="py-1.5 px-2">可跨越地形</th>
                 <th class="py-1.5 pl-2">舱内存档</th>
               </tr>
             </thead>
@@ -172,6 +173,7 @@
                 <td class="py-1.5 px-2 font-mono text-cyan-300">{{ v.speed }}</td>
                 <td class="py-1.5 px-2 font-mono" :class="v.encounter === '0%' ? 'text-emerald-300' : 'text-amber-300'">{{ v.encounter }}</td>
                 <td class="py-1.5 px-2 text-gray-300">{{ v.landable }}</td>
+                <td class="py-1.5 px-2 text-violet-300">{{ v.crossable }}</td>
                 <td class="py-1.5 pl-2 font-mono">{{ v.canSave }}</td>
               </tr>
             </tbody>
@@ -4512,13 +4514,13 @@ const scrollToVol06ContractStudio = () => {
 const vol06StudioTab = ref<'matrix' | 'landing'>('matrix')
 
 const vol06VehicleSheet = [
-  { id: 'foot', name: '徒步 (OnFoot)', chapter: '序章', speed: '1.0x', encounter: '100%', landable: '全部陆地', canSave: '仅存档点' },
-  { id: 'chocobo_yellow', name: '黄色陆行鸟', chapter: '第 2 章', speed: '2.0x', encounter: '0%', landable: '平原 / 草地 / 沙漠', canSave: '✘' },
-  { id: 'ship', name: '龙首帆船', chapter: '第 4 章', speed: '2.5x', encounter: '60% (海域)', landable: '港口 / 沿岸浅滩', canSave: '✘' },
-  { id: 'chocobo_black', name: '黑色陆行鸟', chapter: '第 7 章', speed: '3.0x', encounter: '0%', landable: '仅密林 (VH-02)', canSave: '✘' },
-  { id: 'submarine', name: '潜水艇', chapter: '第 12 章', speed: '2.0x', encounter: '80% (深海)', landable: '深海浮标点', canSave: '✘' },
-  { id: 'airship', name: '魔导飞空艇', chapter: '第 15 章', speed: '4.0x', encounter: '0%', landable: '平原 / 草地', canSave: '✔ (舱内)' },
-  { id: 'lunar_ship', name: '双月星际飞空艇', chapter: '第 24 章', speed: '5.0x', encounter: '0%', landable: '平原 / 月面着陆场', canSave: '✔' }
+  { id: 'foot', name: '徒步 (OnFoot)', chapter: '序章', speed: '1.0x', encounter: '100%', landable: '全部陆地', crossable: '—', canSave: '仅存档点' },
+  { id: 'chocobo_yellow', name: '黄色陆行鸟', chapter: '第 2 章', speed: '2.0x', encounter: '0%', landable: '平原 / 草地 / 沙漠', crossable: '浅滩（不可）、河流（不可）', canSave: '✘' },
+  { id: 'ship', name: '龙首帆船', chapter: '第 4 章', speed: '2.5x', encounter: '60% (海域)', landable: '港口 / 沿岸浅滩', crossable: '浅海、外海', canSave: '✘' },
+  { id: 'chocobo_black', name: '黑色陆行鸟', chapter: '第 7 章', speed: '3.0x', encounter: '0%', landable: '仅密林 (VH-02)', crossable: '山脉（低）、森林、河流', canSave: '✘' },
+  { id: 'submarine', name: '潜水艇', chapter: '第 12 章', speed: '2.0x', encounter: '80% (深海)', landable: '深海浮标点', crossable: '深海海沟、沉船航道', canSave: '✘' },
+  { id: 'airship', name: '魔导飞空艇', chapter: '第 15 章', speed: '4.0x', encounter: '0%', landable: '平原 / 草地', crossable: '除「高山禁飞区」外全部', canSave: '✔ (舱内)' },
+  { id: 'lunar_ship', name: '双月星际飞空艇', chapter: '第 24 章', speed: '5.0x', encounter: '0%', landable: '平原 / 月面着陆场', crossable: '大气层 → 青之月 / 红之月', canSave: '✔' }
 ]
 
 const vol06VehicleCols = ['徒步', '黄色陆行鸟', '龙首帆船', '黑色陆行鸟', '潜水艇', '魔导飞空艇', '双月星际艇']
