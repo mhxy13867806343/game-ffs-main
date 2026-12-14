@@ -293,12 +293,16 @@ import { marked } from 'marked'
 import { whitepapersList, type WhitepaperDoc } from '../config/docsConfig'
 import {
   collectHeadingAnchors,
+  docCodeFromHref,
   extractWhitepaperSectionAnchorFromHash,
+  headingIdSet,
   linkifySectionRefs
 } from '../utils/whitepaperAnchor'
+import { useRouter } from 'vue-router'
 import { scrollToStudioAnchor } from '../utils/studioAnchor'
 
 const route = useRoute()
+const router = useRouter()
 const message = useMessage()
 
 const docCode = computed(() => (route.params.code as string) || '01_WORLD_BIBLE')
@@ -333,6 +337,33 @@ const fontSizeLevel = ref<'small' | 'normal' | 'large'>('normal')
 const showOnlyAppendix = ref(false)
 const tocExpanded = ref(false)
 const activeHeadingId = ref('')
+
+/** Heading ids of other volumes referenced by cross-volume links in this volume. */
+const crossDocIds = ref<Record<string, Set<string>>>({})
+
+const resolveDocCode = (code: string): string | null => {
+  const hit = whitepapersList.find(w => w.code === code || w.code.replace(/^\d+_/, '') === code)
+  return hit ? hit.code : null
+}
+
+const loadCrossDocIds = async (markdown: string) => {
+  const codes = new Set<string>()
+  for (const m of markdown.matchAll(/#\/(?:vble\/)?docs\/([A-Za-z0-9_]+)/g)) {
+    const c = resolveDocCode(m[1])
+    if (c && c !== doc.value?.code && !crossDocIds.value[c]) codes.add(c)
+  }
+  if (!codes.size) return
+  const next = { ...crossDocIds.value }
+  await Promise.all([...codes].map(async (c) => {
+    try {
+      const res = await fetch('./vble-docs/' + c + '.md')
+      if (res.ok) next[c] = headingIdSet(await res.text())
+    } catch {
+      // Leave the cross-volume reference unchanged if the target cannot be read.
+    }
+  }))
+  crossDocIds.value = next
+}
 
 interface TocHeading {
   id: string
@@ -383,11 +414,22 @@ const replaceSectionHash = (id: string) => {
 
 const onArticleClick = (event: MouseEvent) => {
   const target = event.target as HTMLElement | null
-  const link = target?.closest?.('a.wp-sec-link') as HTMLAnchorElement | null
+  const link = target?.closest?.('a[data-wp-anchor]') as HTMLAnchorElement | null
   if (!link) return
   const id = link.getAttribute('data-wp-anchor')
   if (!id) return
+  const href = link.getAttribute('href') || ''
+  const linked = docCodeFromHref(href)
+  const linkedCode = linked ? resolveDocCode(linked) : null
+  if (linkedCode && doc.value && linkedCode !== doc.value.code) {
+    // Cross-volume reference: open the target volume at its section.
+    event.preventDefault()
+    router.push('/vble/docs/' + linkedCode + '#' + id)
+    return
+  }
+  if (!link.classList.contains('wp-sec-link')) return
   event.preventDefault()
+  sectionScrollToken++
   scrollToHeading(id)
   replaceSectionHash(id)
 }
@@ -413,7 +455,10 @@ const renderedMarkdown = computed(() => {
     return '<h' + level + cleaned + ' id="' + id + '" class="scroll-mt-24">'
   })
   const code = doc.value?.code || docCode.value
-  html = linkifySectionRefs(html, code, new Set(anchors.map((a) => a.id)))
+  html = linkifySectionRefs(html, code, new Set(anchors.map((a) => a.id)), {
+    getTargetIds: (c) => crossDocIds.value[c],
+    resolveCode: resolveDocCode
+  })
   if (searchKeyword.value.trim()) {
     const q = searchKeyword.value.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
     const reg = new RegExp('(?![^<]*>)(' + q + ')', 'gi')
@@ -429,13 +474,38 @@ const readingTimeMinutes = computed(() => {
   return Math.max(1, Math.ceil(wordCount.value / 400))
 })
 
+/**
+ * The loading spinner sits above the article and is removed once loading ends.
+ * A smooth scroll started before that removal aims at the pre-removal position,
+ * so wait until the spinner is gone, then re-align once more after it settles.
+ */
+let sectionScrollToken = 0
+const realignSectionAnchor = (section: string, token: number, rounds = 0) => {
+  window.setTimeout(() => {
+    if (token !== sectionScrollToken) return
+    if (extractWhitepaperSectionAnchorFromHash() !== section) return
+    const el = document.getElementById(section)
+    if (!el) return
+    const top = el.getBoundingClientRect().top
+    const margin = parseFloat(getComputedStyle(el).scrollMarginTop || '0') || 0
+    if (Math.abs(top - margin) > 4) el.scrollIntoView({ behavior: 'auto', block: 'start' })
+    if (rounds < 2) realignSectionAnchor(section, token, rounds + 1)
+  }, rounds === 0 ? 1800 : 900)
+}
+
 const scrollToSectionAnchorFromHash = (attempts = 0) => {
   const section = extractWhitepaperSectionAnchorFromHash()
   if (!section) return
+  if (loadingContent.value) {
+    if (attempts < 40) window.setTimeout(() => scrollToSectionAnchorFromHash(attempts + 1), 50)
+    return
+  }
   const el = document.getElementById(section)
   if (el) {
     activeHeadingId.value = section
     el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    const token = ++sectionScrollToken
+    realignSectionAnchor(section, token)
     return
   }
   if (attempts < 30) {
@@ -460,6 +530,7 @@ const fetchMarkdownContent = async () => {
       throw new Error(`加载白皮书失败 (HTTP ${res.status})`)
     }
     rawMarkdownContent.value = await res.text()
+    await loadCrossDocIds(rawMarkdownContent.value)
     await nextTick()
     scrollToSectionAnchorFromHash()
     const section = extractWhitepaperSectionAnchorFromHash()

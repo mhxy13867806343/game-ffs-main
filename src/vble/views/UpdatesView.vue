@@ -211,6 +211,29 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-portal-section-anchor-cross-volume-2026-12-14',
+    version: 'portal-2026-12-14-b',
+    date: '2026-12-14',
+    title: '门户阅览室：中文序号章节与跨卷 §／附录引用跳转补全',
+    category: 'ui',
+    categoryName: '门户阅览与交互',
+    icon: '🔗',
+    tagType: 'success',
+    description:
+      '补全白皮书阅览室的章节跳转：用「一、」「九、」等中文序号的二级标题现在也生成稳定锚点 wp-sec-N；正文中的「§五」「第五节」「第七节」在对应标题存在时可点击并滚到该节。同一编号同时出现在条目小标题时（如 VOL.22「### 9. 马平瓜里」与「## 九、」），锚点优先落到二级标题和中文序号章节。紧跟跨卷白皮书链接后的「§N」，或写在该链接文字里的「§N」「附录 X」，会打开目标卷并滚到对应节或附录；目标卷没有对应标题时保持原样。另修正带章节锚点的深链偶尔因加载提示消失、页面上移而停在目标节下方的问题。',
+    highlights: [
+      'VOL.18「九、门户站点对照」等中文序号章节可用 §9 或 #wp-sec-9 直达',
+      '「§五」「第五节」「第七节」等写法可点击跳转',
+      'VOL.25 → VOL.08 §10、VOL.19 → VOL.18 §9、VOL.02 → VOL.23 附录 D 等跨卷引用落到目标节',
+      '同号条目小标题不再占用章节锚点'
+    ],
+    relatedLinks: [
+      { label: 'VOL.18 §9', path: '/vble/docs/18_MULTI_PHASE_BOSS_SKILLS#wp-sec-9', icon: '📖' },
+      { label: 'VOL.24 第五节', path: '/vble/docs/24_SCENE_GENERATION#wp-sec-5', icon: '📖' },
+      { label: 'VOL.08 §10', path: '/vble/docs/08_SYSTEM_ARCHITECTURE#wp-sec-10', icon: '📖' }
+    ]
+  },
+  {
     id: 'up-portal-section-anchor-2026-12-14',
     version: 'portal-2026-12-14',
     date: '2026-12-14',
