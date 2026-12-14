@@ -190,6 +190,24 @@
             <div class="font-mono" :class="leg16Current.ok ? 'text-emerald-300' : 'text-rose-300'">{{ leg16Current.verdict }}</div>
             <div class="text-[10px] text-gray-500">§7：present v1 要求集合完整且键精确匹配，每值都为 bool；不接受 1 / "true" / null / 数组、未知身份或瞬时票 / owner / 锁 / actor 字段。present 坏整段在钱包、SQL、Story 写入前整份拒。只有整个组件缺失的旧档才补完整 false 默认表。样例只展示被检查的字段，其余字段视为完整合法 bool。展示台不是存档读取运行时。</div>
           </div>
+          <div class="mt-2 p-2.5 rounded-lg bg-slate-900/90 border border-pink-500/30 space-y-2 text-[11px]">
+            <div class="font-bold text-pink-200">§4 七色尾巴兑换推演（1 尾 → 1 件，当前周目各换 1 次）</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              <div v-for="c in tail16Colors" :key="c.key" class="p-1.5 rounded bg-slate-950 border border-slate-800 space-y-0.5">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-gray-200">{{ c.color }} <code class="text-cyan-300">{{ c.key }}</code></span>
+                  <button type="button" class="px-1.5 py-0.5 rounded border border-pink-500/50 bg-pink-900/30 text-pink-100 cursor-pointer" @click="tail16Exchange(c.key)">兑换</button>
+                </div>
+                <div class="font-mono text-amber-200">固定奖励 {{ c.reward }}</div>
+                <div class="font-mono text-[10px]" :class="tail16Claimed[c.key] ? 'text-emerald-300' : 'text-gray-500'">{{ tail16Msg[c.key] || (tail16Claimed[c.key] ? '本周目已兑换' : '本周目未兑换') }}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="tail16NewCycle">新周目（清空本周目兑换记录）</button>
+              <span class="font-mono text-gray-400">本周目已换 {{ tail16Count }} / 7</span>
+            </div>
+            <div class="text-[10px] text-gray-500">银尾仅显示村正鬼宫 5F 只读线索，不建币不发 2086，故不设兑换按钮。原稿魔物／区域只是线索，未绑定 ID。展示台不是兑换运行时。</div>
+          </div>
         </div>
 
         <!-- 右栏：VOL.05 掷金击 (Gil Toss) 伤害与商店 50% 回购测算台 -->
@@ -2284,6 +2302,29 @@ const leg16Cases = [
   { label: '整个组件缺失（旧档）', sample: '（无 legendary_acquisition_progress）', ok: true, verdict: '✅ 旧档：整个组件缺失，补完整 false 默认表；无奖励无消耗' },
 ]
 const leg16Case = ref('全部 bool')
+const tail16Colors = [
+  { color: '粉', key: 'legend_tail_v1_pink', reward: '2113 Axel' },
+  { color: '灰', key: 'legend_tail_v1_grey', reward: '2114 Valhalla' },
+  { color: '红', key: 'legend_tail_v1_red', reward: '2115 Blood Lance' },
+  { color: '金', key: 'legend_tail_v1_gold', reward: '2116 Ultima Blade' },
+  { color: '蓝', key: 'legend_tail_v1_blue', reward: '2117 Mermaid' },
+  { color: '黄', key: 'legend_tail_v1_yellow', reward: '2118 Rocket Punch' },
+  { color: '绿', key: 'legend_tail_v1_green', reward: '2119 Tail Auto Crossbow' },
+]
+const tail16Claimed = ref<Record<string, boolean>>({})
+const tail16Msg = ref<Record<string, string>>({})
+const tail16Count = computed(() => tail16Colors.filter(c => tail16Claimed.value[c.key]).length)
+function tail16Exchange(key: string) {
+  const c = tail16Colors.find(x => x.key === key)
+  if (!c) return
+  if (tail16Claimed.value[key]) {
+    tail16Msg.value = { ...tail16Msg.value, [key]: '当前周目已换过：各换 1 次，不再兑换' }
+    return
+  }
+  tail16Claimed.value = { ...tail16Claimed.value, [key]: true }
+  tail16Msg.value = { ...tail16Msg.value, [key]: '1 尾 → 1 件：获得 ' + c.reward }
+}
+function tail16NewCycle() { tail16Claimed.value = {}; tail16Msg.value = {} }
 const leg16Current = computed(() => leg16Cases.find(c => c.label === leg16Case.value) ?? leg16Cases[0])
 import { ref, computed } from 'vue'
 import { useMessage } from 'naive-ui'
