@@ -242,6 +242,53 @@
           </div>
         </div>
       </div>
+
+      <!-- VOL.05 §5.2 BaseGold 档位与招财猫倍率（非引擎） -->
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/25 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="font-bold text-amber-300 text-sm">📊 VOL.05 §5.2 BaseGold 区域档位与招财猫倍率（ECO-AC-03 / 04 展示）</div>
+          <div class="text-[11px] text-gray-400">期望单场 = BaseGold × Danger 相关公式预览 · Multiplier 默认 1.0</div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-[11px] border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-gray-400">
+                <th class="py-1.5 pr-2">区域档</th>
+                <th class="py-1.5 px-2 font-mono">BattleDangerLevel</th>
+                <th class="py-1.5 px-2 font-mono">BaseGold</th>
+                <th class="py-1.5 px-2">期望单场（Multiplier = 1）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="row in baseGoldTiers" :key="row.zone" class="border-b border-slate-800/80 text-slate-200">
+                <td class="py-1.5 pr-2 font-semibold text-amber-200">{{ row.zone }}</td>
+                <td class="py-1.5 px-2 font-mono text-cyan-300">{{ row.danger }}</td>
+                <td class="py-1.5 px-2 font-mono text-emerald-300">{{ row.baseGold }}</td>
+                <td class="py-1.5 px-2 text-gray-300">{{ row.expected }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1">
+            <div class="text-gray-400">招财猫饰品件数（演示）</div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold text-amber-300">{{ manekiCount }} 件</span>
+              <n-slider v-model:value="manekiCount" :min="0" :max="3" :step="1" class="w-28" />
+            </div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800">
+            <div class="text-gray-400">生效 Multiplier</div>
+            <div class="font-mono font-black text-cyan-300 text-lg mt-0.5">{{ manekiMultiplier.toFixed(1) }}</div>
+            <div class="text-[10px] text-gray-500">有 ≥1 件则为 2.0，否则 1.0</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800">
+            <div class="text-gray-400">叠加规则（§5.2）</div>
+            <div class="text-emerald-300 font-semibold mt-0.5">{{ manekiStackNote }}</div>
+            <div class="text-[10px] text-gray-500">同一战斗多件同类饰品不叠加</div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- 核心统计概览卡片 -->
@@ -4433,6 +4480,23 @@ const gilTossDamagePerTarget = computed(() => {
   if (!gilTossCanCast.value) return 0
   return Math.min(9999, Math.floor(gilTossSpent.value / gilTossTargets.value))
 })
+
+// VOL.05 §5.2 BaseGold tiers + 招财猫 non-stacking demo (portal display only)
+const baseGoldTiers = [
+  { zone: '序章平原', danger: '1', baseGold: '18', expected: '≈ 20' },
+  { zone: '第一世界中期', danger: '5', baseGold: '80', expected: '120' },
+  { zone: '第二世界', danger: '10', baseGold: '250', expected: '500' },
+  { zone: '第三世界后期', danger: '15', baseGold: '800', expected: '2,000' },
+  { zone: '虚无 / EX 迷宫', danger: '20 ~ 30', baseGold: '2,000 ~ 2,500', expected: '6,000 ~ 10,000' }
+]
+
+const manekiCount = ref(0)
+const manekiMultiplier = computed(() => (manekiCount.value >= 1 ? 2.0 : 1.0))
+const manekiStackNote = computed(() =>
+  manekiCount.value <= 1
+    ? (manekiCount.value === 0 ? '无招财猫 → ×1.0' : '1 件招财猫 → ×2.0')
+    : `${manekiCount.value} 件仍为 ×2.0（不叠加）`
+)
 
 </script>
 
