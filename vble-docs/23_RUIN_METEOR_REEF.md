@@ -164,7 +164,7 @@ flowchart TD
 
 > 官网地宫页工坊（v2.2.364，`#vol02-vol23-dungeon-contract-studio`）VOL.23 页签对照本卷附录 B / C。它是载具下拉、队伍等级滑杆和一份用例列表，**不是**登礁切图、礁内步行、调查或存档运行时，也**不能**把屏幕上的「允许登礁」写成附录 C 已通过。特殊地宫卡片见 [《02_DUNGEON_TOPOLOGY.md》§8](#/vble/docs/02_DUNGEON_TOPOLOGY)。
 
-- **入口**：[`/vble/dungeons#vol02-vol23-dungeon-contract-studio`](https://mhxy13867806343.github.io/game-ffs-main/#/vble/dungeons#vol02-vol23-dungeon-contract-studio)
+- **入口**：[`/vble/dungeons#vol23-reef-contract-studio`](https://mhxy13867806343.github.io/game-ffs-main/#/vble/dungeons#vol23-reef-contract-studio)
 - **实现位置**：`src/vble/views/DungeonsView.vue`（`reefVehicleMode` / `reefBoardingResult` / `reefTestCases`）
 
 ### D.1 已实现（官网展示）
