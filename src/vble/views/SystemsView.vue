@@ -130,6 +130,33 @@
             <div class="font-mono" :class="saveSchemaVerdict.ok ? 'text-emerald-300' : 'text-rose-300'">{{ saveSchemaVerdict.msg }}</div>
             <div class="text-[10px] text-gray-500">当前链最新 = 5。默认可试 99 触发拒绝。展示台不是真实读档。</div>
           </div>
+          <div class="mt-2 p-2.5 rounded-lg bg-slate-950/80 border border-cyan-500/25 space-y-2 text-[11px]">
+            <div class="font-bold text-cyan-200">§5.2 Autosave Slot 0 · 30 秒节流 / 禁写态（SYS-AC-04 / 05）</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="px-2 py-1 rounded border text-[11px] cursor-pointer"
+                :class="autosaveContext === 'idle' ? 'bg-cyan-500 text-slate-950 border-cyan-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'"
+                @click="autosaveContext = 'idle'">可操作（空闲）</button>
+              <button type="button" class="px-2 py-1 rounded border text-[11px] cursor-pointer"
+                :class="autosaveContext === 'battle' ? 'bg-rose-500 text-slate-950 border-rose-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'"
+                @click="autosaveContext = 'battle'">战斗中</button>
+              <button type="button" class="px-2 py-1 rounded border text-[11px] cursor-pointer"
+                :class="autosaveContext === 'cutscene' ? 'bg-rose-500 text-slate-950 border-rose-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'"
+                @click="autosaveContext = 'cutscene'">过场中</button>
+              <button type="button" class="px-2 py-1 rounded border text-[11px] cursor-pointer"
+                :class="autosaveContext === 'boarding' ? 'bg-rose-500 text-slate-950 border-rose-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'"
+                @click="autosaveContext = 'boarding'">Boarding</button>
+            </div>
+            <div class="flex justify-between"><span class="text-gray-400">距上次自动存档（秒）</span><span class="font-mono text-amber-300">{{ autosaveSinceLast }}s</span></div>
+            <input v-model.number="autosaveSinceLast" type="range" min="0" max="60" step="1" class="w-full accent-cyan-400 cursor-pointer" />
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-gray-200 cursor-pointer" @click="tryAutosave('map')">进入新地图</button>
+              <button type="button" class="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-gray-200 cursor-pointer" @click="tryAutosave('boss')">首领战前（免节流）</button>
+              <button type="button" class="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-gray-200 cursor-pointer" @click="tryAutosave('beat')">主线 Beat 推进</button>
+              <button type="button" class="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-gray-200 cursor-pointer" @click="tryAutosave('key')">获得关键道具</button>
+            </div>
+            <div class="font-mono" :class="autosaveLast.ok ? 'text-emerald-300' : 'text-rose-300'">{{ autosaveLast.msg }}</div>
+            <div class="text-[10px] text-gray-500">展示台：写入计数 {{ autosaveWriteCount }}（非真实 Slot 0 I/O）。SYS-AC-04：10 秒内连切地图应只写 1 次。</div>
+          </div>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-3">
@@ -4064,6 +4091,25 @@ const vol08SaveMigrations = [
 
 // VOL.08 SAVE-E02 schema gate demo (portal only)
 const saveSchemaSample = ref(99)
+const autosaveContext = ref<'idle' | 'battle' | 'cutscene' | 'boarding'>('idle')
+const autosaveSinceLast = ref(10)
+const autosaveWriteCount = ref(0)
+const autosaveLast = ref({ ok: false, msg: '尚未尝试写入' })
+const tryAutosave = (kind: 'map' | 'boss' | 'beat' | 'key') => {
+  if (autosaveContext.value !== 'idle') {
+    autosaveLast.value = { ok: false, msg: '禁写：战斗 / 过场 / Boarding 中禁止自动存档（SYS-AC-05）' }
+    return
+  }
+  const bypassThrottle = kind === 'boss'
+  if (!bypassThrottle && autosaveSinceLast.value < 30) {
+    autosaveLast.value = { ok: false, msg: '节流：距上次写入 < 30 秒，跳过（首领战前除外）' }
+    return
+  }
+  autosaveWriteCount.value += 1
+  autosaveSinceLast.value = 0
+  const label = kind === 'map' ? '进入新地图' : kind === 'boss' ? '首领战前' : kind === 'beat' ? 'Beat 推进' : '关键道具'
+  autosaveLast.value = { ok: true, msg: '写入 Slot 0 成功（演示）：' + label + (bypassThrottle ? ' · 免节流' : '') }
+}
 const saveSchemaVerdict = computed(() => {
   const v = Number(saveSchemaSample.value) || 0
   if (v > 5) return { ok: false, msg: 'SAVE-E02：存档来自更新版本 — schema_version > 5 拒绝降级读取' }
