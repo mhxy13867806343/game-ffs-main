@@ -22,6 +22,8 @@ export const STUDIO_SCROLL_ALIASES: Record<string, string> = {
   'vol13-sanctuary-contract-studio': 'vol13-15-teaching-contract-studio',
   'vol14-mysidia-contract-studio': 'vol13-15-teaching-contract-studio',
   'vol04-hero-growth-studio': 'vol01-vol04-hero-contract-studio',
+  'vol20-npc-ledger-studio': 'sky-city-npc-studio',
+  'vol21-sky-city-studio': 'sky-city-npc-studio',
 }
 
 export const STUDIO_TAB_EVENT = 'vble-studio-tab'

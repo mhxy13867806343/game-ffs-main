@@ -141,7 +141,11 @@
       </div>
 
       <!-- Tab 2: 10 批次 29 位居民双选回复台账 -->
-      <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[420px] overflow-y-auto pr-1">
+      <div v-else class="space-y-3">
+        <div class="p-3 rounded-xl bg-slate-950/85 border border-amber-500/25 text-[11px] text-slate-300 leading-relaxed">
+          <strong class="text-amber-200">合同边界（VOL.20）</strong>：双选回应只改变本次交谈接下来显示哪句话；<strong>不建立关系值或任务义务</strong>，不发放奖励，不冻结时间。页签为选项文本台账，不是可玩会话锁推演。
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[420px] overflow-y-auto pr-1">
         <div
           v-for="npc in filteredResident29Ledger"
           :key="npc.batch + '-' + npc.name"
@@ -158,6 +162,7 @@
             <div class="truncate"><span class="text-emerald-400 font-mono">[选项1]</span> {{ npc.opt1 }}</div>
             <div class="truncate"><span class="text-sky-400 font-mono">[选项2]</span> {{ npc.opt2 }}</div>
           </div>
+        </div>
         </div>
       </div>
     </div>
@@ -2063,6 +2068,7 @@ import {
   SCENE_ROUTE_REGRESSION_FOOTNOTE
 } from '../config/godotNoticesConfig'
 import { useRouter } from 'vue-router'
+import { extractStudioAnchorFromHash, STUDIO_TAB_EVENT } from '../utils/studioAnchor'
 
 import { useMessage } from 'naive-ui'
 
@@ -3296,6 +3302,23 @@ const scrollToSkyCityNpcStudio = () => {
 }
 
 const skyNpcStudioTab = ref<'sky15' | 'npc29'>('sky15')
+
+const applySkyNpcStudioTab = (anchor: string | null) => {
+  if (anchor === 'vol20-npc-ledger-studio') skyNpcStudioTab.value = 'npc29'
+  else if (anchor === 'vol21-sky-city-studio' || anchor === 'sky-city-npc-studio') skyNpcStudioTab.value = 'sky15'
+}
+const onSkyNpcStudioTab = (ev: Event) => {
+  const a = (ev as CustomEvent<{ anchor: string }>).detail?.anchor
+  applySkyNpcStudioTab(a ?? null)
+}
+onMounted(() => {
+  applySkyNpcStudioTab(extractStudioAnchorFromHash())
+  window.addEventListener(STUDIO_TAB_EVENT, onSkyNpcStudioTab)
+})
+onUnmounted(() => {
+  window.removeEventListener(STUDIO_TAB_EVENT, onSkyNpcStudioTab)
+})
+
 const skyNpcSearch = ref('')
 
 const skyCity15Scenes = [
