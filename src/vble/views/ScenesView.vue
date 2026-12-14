@@ -3543,7 +3543,7 @@ const skyNpcSearch = ref('')
 const skyCity15Scenes = [
   { id: 'sky_city_port', name: '天空港码头', metrics: '独立组件原型已验', status: '正式入口与来源保存已整包批准实现 (7ea243143)' },
   { id: 'sky_city_market', name: '云上海市', metrics: '55 云界 / 36 路线', status: '四店已实现 (a36a8cc33)：24项既有商品、原价、首次到访营业、门头交易、白黑魔法选系与西南楼100G住宿（复用原宿屋规则、未增加内室或新战斗）' },
-  { id: 'sky_city_central_plaza', name: '中央光之广场', metrics: '14 双向边枢纽', status: '四向石台 + 四白金柱 + 两花坛，天空之城十五景核心互联枢纽' },
+  { id: 'sky_city_central_plaza', name: '中央光之广场', metrics: '四向石台 + 四白金柱 + 两花坛', status: '十五景 14 条双向边互连核心枢纽' },
   { id: 'sky_city_residential', name: '云霄民居街', metrics: '60 身体 / 36 路线', status: '三栋原蓝瓦住宅与花庭静态组件已验' },
   { id: 'sky_city_temple_foyer', name: '天空圣殿前厅', metrics: '72 身体 / 44 路线', status: '八段原石墙与六白金柱静态组件已验' },
   { id: 'sky_city_temple_altar', name: '圣殿大祭坛', metrics: '63 身体 / 32 路线', status: '晶簇台座与四白金柱静态组件已验' },
