@@ -397,6 +397,21 @@
                 ? '⚡ Lv.3 满级专属：当指定削减属性为 HP 时，额外附加 20% 破甲（防御降低 20%），持续目标自身 2 次有效行动；StatusPage 面板不显示虚构 Lv.4。'
                 : `📌 当前 Lv.${drainSkillLevel}：StatusPage 显示当前比例并标明 Lv.${drainSkillLevel + 1}（未取得）下级预览；最小保底值为 1，绝不直接致死。` }}
             </div>
+            <div class="pt-2 border-t border-slate-800 space-y-2 text-[11px]">
+              <div class="font-bold text-rose-200">§8.1 / MPB-AC-02 指定削减属性 · Lv.3 HP 破甲持续推演</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button v-for="at in drainAttrOptions" :key="at" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="drainAttr === at ? 'bg-rose-500 text-white border-rose-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="drainAttr = at; drainArmorReset()">{{ at }}</button>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="px-2 py-0.5 rounded border border-rose-500/50 bg-rose-900/40 text-rose-100 cursor-pointer" @click="drainCastArmor">施放【削减】（Lv.{{ drainSkillLevel }} · {{ drainAttr }}）</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" :disabled="!drainArmorActive" @click="drainTargetAct(true)">目标有效行动</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" :disabled="!drainArmorActive" @click="drainTargetAct(false)">眩晕/麻痹跳过回合</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="drainArmorReset">重置</button>
+              </div>
+              <div class="font-mono" :class="drainArmorActive ? 'text-rose-300' : 'text-gray-300'">{{ drainArmorActive ? '破甲 20%（防御力降低 20%）生效中 · 目标已完成有效行动 ' + drainArmorActs + '/2' : '目标当前无破甲' }}</div>
+              <div v-if="drainArmorMsg" class="font-mono text-cyan-200">{{ drainArmorMsg }}</div>
+              <div class="text-[10px] text-gray-500">属性按 §8.1：HP / MP / 攻击 / 防御 / 魔力 / 精神 / 速度。仅 Lv.3 且指定 HP 时挂载破甲；目标完成第 2 次有效行动后立即移除，眩晕/麻痹跳过回合不计为有效行动。再次施放是否刷新持续期文档未写，本台再次满足条件时重新从 0 计。展示台不是战斗运行时。</div>
+            </div>
           </div>
         </div>
 
@@ -3999,6 +4014,36 @@ const drainSkillLevel = ref<1 | 2 | 3>(3)
 const drainTargetType = ref<'boss' | 'normal'>('boss')
 const drainInitialValue = ref(50000)
 const drainCastCount = ref(5)
+const drainAttrOptions = ['HP', 'MP', '攻击', '防御', '魔力', '精神', '速度']
+const drainAttr = ref('HP')
+const drainArmorActive = ref(false)
+const drainArmorActs = ref(0)
+const drainArmorMsg = ref('')
+function drainArmorReset() {
+  drainArmorActive.value = false; drainArmorActs.value = 0; drainArmorMsg.value = ''
+}
+function drainCastArmor() {
+  if (drainSkillLevel.value === 3 && drainAttr.value === 'HP') {
+    drainArmorActive.value = true
+    drainArmorActs.value = 0
+    drainArmorMsg.value = 'Lv.3 指定 HP：额外施加 20% 破甲，持续目标自身 2 次有效行动'
+  } else {
+    drainArmorActive.value = false
+    drainArmorActs.value = 0
+    drainArmorMsg.value = 'Lv.' + drainSkillLevel.value + ' 指定 ' + drainAttr.value + '：不挂载破甲'
+  }
+}
+function drainTargetAct(effective: boolean) {
+  if (!drainArmorActive.value) return
+  if (!effective) { drainArmorMsg.value = '眩晕/麻痹跳过回合：不计为有效行动，破甲继续'; return }
+  drainArmorActs.value += 1
+  if (drainArmorActs.value >= 2) {
+    drainArmorActive.value = false
+    drainArmorMsg.value = '目标完成第 2 次有效行动：破甲立即移除'
+  } else {
+    drainArmorMsg.value = '目标完成第 1 次有效行动：破甲继续'
+  }
+}
 
 const drainSppCost = computed(() => {
   if (drainSkillLevel.value === 1) return 10
