@@ -298,7 +298,8 @@ import {
   extractWhitepaperSectionAnchorFromHash,
   headingIdSet,
   linkifySectionRefs,
-  portalHeadingIdAfterAppendix
+  portalHeadingIdAfterAppendix,
+  resolveAppendixLetterId
 } from '../utils/whitepaperAnchor'
 import { useRouter } from 'vue-router'
 import { scrollToStudioAnchor } from '../utils/studioAnchor'
@@ -344,6 +345,8 @@ const activeHeadingId = ref('')
 const crossDocIds = ref<Record<string, Set<string>>>({})
 /** Portal-section id after 附录 X in those volumes (title-hash ids such as wp-h-daf8f). */
 const crossPortalAfter = ref<Record<string, Record<string, string>>>({})
+/** Appendix letter to actual heading id for hybrid「N. 附录 X」volumes. */
+const crossAppendixLetter = ref<Record<string, Record<string, string>>>({})
 
 const resolveDocCode = (code: string): string | null => {
   const hit = whitepapersList.find(w => w.code === code || w.code.replace(/^\d+_/, '') === code)
@@ -374,6 +377,7 @@ const loadCrossDocIds = async (markdown: string) => {
   if (!missing.length) return
   const next = { ...crossDocIds.value }
   const nextPortal = { ...crossPortalAfter.value }
+  const nextApp = { ...crossAppendixLetter.value }
   await Promise.all(missing.map(async (c) => {
     try {
       const res = await fetch('./vble-docs/' + c + '.md')
@@ -381,17 +385,22 @@ const loadCrossDocIds = async (markdown: string) => {
       const text = await res.text()
       next[c] = headingIdSet(text)
       const portal: Record<string, string> = {}
+      const appMap: Record<string, string> = {}
       for (const letter of 'abcdefghijklmnopqrstuvwxyz') {
         const id = portalHeadingIdAfterAppendix(text, letter)
         if (id) portal[letter] = id
+        const appId = resolveAppendixLetterId(text, letter)
+        if (appId) appMap[letter] = appId
       }
       if (Object.keys(portal).length) nextPortal[c] = portal
+      if (Object.keys(appMap).length) nextApp[c] = appMap
     } catch {
       // Leave the cross-volume reference unchanged if the target cannot be read.
     }
   }))
   crossDocIds.value = next
   crossPortalAfter.value = nextPortal
+  crossAppendixLetter.value = nextApp
 }
 
 interface TocHeading {
@@ -499,6 +508,13 @@ const renderedMarkdown = computed(() => {
     getTargetIds: (c) => crossDocIds.value[c],
     resolveCode: resolveDocCode,
     resolveVolumeNumber,
+    resolveAppendixLetter: (c, letter) => {
+      const key = letter.toLowerCase()
+      if (doc.value && c === doc.value.code) {
+        return resolveAppendixLetterId(rawMarkdownContent.value, key)
+      }
+      return crossAppendixLetter.value[c]?.[key] ?? null
+    },
     getPortalAfterAppendix: (c, letter) => {
       const key = letter.toLowerCase()
       if (doc.value && c === doc.value.code) {
