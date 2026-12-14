@@ -4683,7 +4683,7 @@ const vol02SpecialDungeonRules = [
   {
     code: 'DNG-AC-03',
     title: '分叉塔 (Fork Tower) 双队物理/魔法硬隔离',
-    mechanic: '队伍拆分为左塔（魔之塔）2 人 + 右塔（力之塔）2 人同步登顶；左塔禁用物理（Omniscient 受物理立即施放 Reset 重置战斗），右塔全层静音场禁用一切魔法。',
+    mechanic: '进入塔前将 8 人阵容分为两支 4 人分队，分别进入左塔（魔之塔）与右塔（力之塔）；左塔禁用物理（Omniscient 受物理立即施放 Reset 重置战斗），右塔全层静音场禁用一切魔法。',
     acceptance: '两队分别击败 Minotaur 与 Omniscient 并在 10 秒内同步摘除封印后解锁 Holy 与 Flare。'
   },
   {
