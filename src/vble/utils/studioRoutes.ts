@@ -99,6 +99,7 @@ export const STUDIO_ROUTE_BY_ID: Record<string, string> = {
   'vol10-wuxing-contract-studio': '/vble/story',
   'vol01-10-24-story-contract-studio': '/vble/story',
   'vol01-vol04-hero-contract-studio': '/vble/characters',
+  'vol04-hero-growth-studio': '/vble/characters',
   'vol23-reef-contract-studio': '/vble/dungeons',
   'vol02-vol23-dungeon-contract-studio': '/vble/dungeons',
   'vol03-boss-contract-studio': '/vble/boss-tactics',

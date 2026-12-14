@@ -350,7 +350,7 @@ graph TD
 
 > 官网英雄传记工坊（v2.2.374）的「成长」页签对照本卷 §5 / §6。它是计算器，**不是**战斗内核或存档成长运行时。主角命名对照见《01_WORLD_BIBLE.md》§9，WLD-C02 仍未裁定；本卷 §1「48 职业」与站点职业数差异仍按 §7 口径处理，本批不讨论、不裁定。
 
-- **入口**：同一锚点的成长页签 [`/vble/characters#vol01-vol04-hero-contract-studio`](https://mhxy13867806343.github.io/game-ffs-main/#/vble/characters#vol01-vol04-hero-contract-studio)
+- **入口**：成长页签 [`/vble/characters#vol04-hero-growth-studio`](https://mhxy13867806343.github.io/game-ffs-main/#/vble/characters#vol04-hero-growth-studio)
 - **实现位置**：`src/vble/views/CharactersView.vue`（`simCollectedFragments` / `simPost255StatResult`）
 
 ### 13.1 已实现（官网推演）
