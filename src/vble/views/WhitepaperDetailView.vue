@@ -293,10 +293,12 @@ import { marked } from 'marked'
 import { whitepapersList, type WhitepaperDoc } from '../config/docsConfig'
 import {
   collectHeadingAnchors,
+  discoverBookTitleCodes,
   docCodeFromHref,
   extractWhitepaperSectionAnchorFromHash,
   headingIdSet,
-  linkifySectionRefs
+  linkifySectionRefs,
+  portalHeadingIdAfterAppendix
 } from '../utils/whitepaperAnchor'
 import { useRouter } from 'vue-router'
 import { scrollToStudioAnchor } from '../utils/studioAnchor'
@@ -338,8 +340,10 @@ const showOnlyAppendix = ref(false)
 const tocExpanded = ref(false)
 const activeHeadingId = ref('')
 
-/** Heading ids of other volumes referenced by cross-volume links in this volume. */
+/** Heading ids of other volumes referenced by docs links or plain 《CODE.md》 citations. */
 const crossDocIds = ref<Record<string, Set<string>>>({})
+/** Portal-section id after 附录 X in those volumes (title-hash ids such as wp-h-daf8f). */
+const crossPortalAfter = ref<Record<string, Record<string, string>>>({})
 
 const resolveDocCode = (code: string): string | null => {
   const hit = whitepapersList.find(w => w.code === code || w.code.replace(/^\d+_/, '') === code)
@@ -350,19 +354,34 @@ const loadCrossDocIds = async (markdown: string) => {
   const codes = new Set<string>()
   for (const m of markdown.matchAll(/#\/(?:vble\/)?docs\/([A-Za-z0-9_]+)/g)) {
     const c = resolveDocCode(m[1])
-    if (c && c !== doc.value?.code && !crossDocIds.value[c]) codes.add(c)
+    if (c && c !== doc.value?.code) codes.add(c)
   }
-  if (!codes.size) return
+  for (const raw of discoverBookTitleCodes(markdown)) {
+    const c = resolveDocCode(raw)
+    if (c && c !== doc.value?.code) codes.add(c)
+  }
+  const missing = [...codes].filter((c) => !crossDocIds.value[c])
+  if (!missing.length) return
   const next = { ...crossDocIds.value }
-  await Promise.all([...codes].map(async (c) => {
+  const nextPortal = { ...crossPortalAfter.value }
+  await Promise.all(missing.map(async (c) => {
     try {
       const res = await fetch('./vble-docs/' + c + '.md')
-      if (res.ok) next[c] = headingIdSet(await res.text())
+      if (!res.ok) return
+      const text = await res.text()
+      next[c] = headingIdSet(text)
+      const portal: Record<string, string> = {}
+      for (const letter of 'abcdefghijklmnopqrstuvwxyz') {
+        const id = portalHeadingIdAfterAppendix(text, letter)
+        if (id) portal[letter] = id
+      }
+      if (Object.keys(portal).length) nextPortal[c] = portal
     } catch {
       // Leave the cross-volume reference unchanged if the target cannot be read.
     }
   }))
   crossDocIds.value = next
+  crossPortalAfter.value = nextPortal
 }
 
 interface TocHeading {
@@ -457,7 +476,14 @@ const renderedMarkdown = computed(() => {
   const code = doc.value?.code || docCode.value
   html = linkifySectionRefs(html, code, new Set(anchors.map((a) => a.id)), {
     getTargetIds: (c) => crossDocIds.value[c],
-    resolveCode: resolveDocCode
+    resolveCode: resolveDocCode,
+    getPortalAfterAppendix: (c, letter) => {
+      const key = letter.toLowerCase()
+      if (doc.value && c === doc.value.code) {
+        return portalHeadingIdAfterAppendix(rawMarkdownContent.value, key)
+      }
+      return crossPortalAfter.value[c]?.[key] ?? null
+    }
   })
   if (searchKeyword.value.trim()) {
     const q = searchKeyword.value.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
