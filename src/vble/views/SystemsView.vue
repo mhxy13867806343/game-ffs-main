@@ -4227,7 +4227,7 @@ const simClearRankResult = computed(() => {
   let reward = '标准二周目继承权限（无额外金币倍率）'
   if (score >= 90) {
     rank = 'S'
-    reward = '开启幻影之村后院【隐藏开发者客房 (Dev Room)】+ 纪念神器 + 全继承特权'
+    reward = '开启幻影之村后院【隐藏开发者客房 (Dev Room)】+ 纪念神器'
   } else if (score >= 75) {
     rank = 'A'
     reward = '二周目 (New Game+) 初始金币 ×2.0 倍率加成'
