@@ -233,6 +233,32 @@
             <div>• <strong>切图 7 步状态机：</strong><code>RequestTransition → ValidateGate → UnloadPrevious (0.3s) → InstantiateMap → ApplyPalette → SpawnEntities → CrossfadeAudio (0.8s) → Ready (Autosave Slot 0)</code></div>
             <div>• <strong>SCN-AC-02 / 03：</strong>自 <code>ch10_mysidia</code> (Ch.23) 起解除光暗单队锁定开放 8 人自由编成；一切带 <code>encounter_id</code> 的剧情首领战锁定 <code>can_escape = false</code>。</div>
           </div>
+          <div class="p-2.5 rounded-lg bg-slate-900/80 border border-cyan-500/30 text-[11px] text-gray-300 space-y-2">
+            <div class="font-bold text-cyan-200">第六节 切图状态机逐步推演</div>
+            <div class="flex flex-wrap gap-3">
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="scn24GateOk" class="accent-cyan-400" /><span>章节门禁与载具资格满足（can_enter_scene）</span></label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="scn24ThrottleOk" class="accent-cyan-400" /><span>满足存档节流间隔</span></label>
+            </div>
+            <div class="flex flex-wrap gap-1">
+              <span v-for="st in scn24States" :key="st" class="px-1.5 py-0.5 rounded border font-mono" :class="scn24State === st ? (st === 'Rejected' ? 'border-rose-400 bg-rose-500/30 text-rose-100' : 'border-cyan-400 bg-cyan-500/30 text-cyan-100') : 'border-slate-700 bg-slate-950 text-gray-400'">{{ st }}</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="scn24Request">触发传送门 / 剧情跳章</button>
+              <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="scn24Step">下一步</button>
+              <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="scn24Reset">重置</button>
+            </div>
+            <div class="font-mono" :class="scn24State === 'Rejected' ? 'text-rose-300' : 'text-gray-200'">当前状态：{{ scn24State }} · {{ scn24Desc }}</div>
+            <div class="pt-2 border-t border-slate-800 space-y-1">
+              <div class="font-bold text-amber-200">SCN-AC-03 剧情首领战逃跑</div>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="scn24Encounter" class="accent-amber-400" /><span>当前战斗带 encounter_id（剧情 Boss 遭遇战）</span></label>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="scn24Flee('逃跑指令')">逃跑指令</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="scn24Flee('烟雾弹')">烟雾弹</button>
+              </div>
+              <div v-if="scn24FleeMsg" class="font-mono text-gray-200">{{ scn24FleeMsg }}</div>
+            </div>
+            <div class="text-[10px] text-gray-500">存档节流间隔的具体秒数本卷未给出，只用勾选表示是否满足。SCN-AC-04（连续切换 50 次无孤儿触发器）无法在展示台验证。展示台不是切图运行时。</div>
+          </div>
         </div>
       </div>
     </div>
@@ -1837,6 +1863,38 @@
 </template>
 
 <script setup lang="ts">
+const scn24States = ['Idle', 'RequestTransition', 'ValidateGate', 'Rejected', 'UnloadPrevious', 'InstantiateMap', 'ApplyPalette', 'SpawnEntities', 'CrossfadeAudio', 'Ready']
+const scn24GateOk = ref(true)
+const scn24ThrottleOk = ref(true)
+const scn24State = ref('Idle')
+const scn24DescMap: Record<string, string> = {
+  Idle: '尚未触发',
+  RequestTransition: '触发传送门 / 剧情跳章 (target_map_id, spawn_pos)',
+  ValidateGate: '校验章节门禁与载具资格 (can_enter_scene)',
+  Rejected: '门禁未满足：保留原场景与输入',
+  UnloadPrevious: '门禁通过：锁定输入，0.3s 黑幕淡出',
+  InstantiateMap: '释放旧节点池，载入 story_map.tscn 或专属根场景',
+  ApplyPalette: '按章节属性注入 PALETTE_CONFIGS 与 HUD 主题',
+  SpawnEntities: '生成 NPC / 宝箱 / 传送点，执行 resolve_spawn()',
+  CrossfadeAudio: 'BGM 0.8s 交叉淡入 + 0.3s 画面淡入',
+}
+const scn24Desc = computed(() => {
+  if (scn24State.value === 'Ready') return '解锁输入' + (scn24ThrottleOk.value ? '，触发 Autosave Slot 0（满足节流间隔）' : '，未满足节流间隔，不触发 Autosave Slot 0')
+  return scn24DescMap[scn24State.value] ?? ''
+})
+const scn24Next: Record<string, string> = { RequestTransition: 'ValidateGate', UnloadPrevious: 'InstantiateMap', InstantiateMap: 'ApplyPalette', ApplyPalette: 'SpawnEntities', SpawnEntities: 'CrossfadeAudio', CrossfadeAudio: 'Ready' }
+function scn24Request() { scn24State.value = 'RequestTransition' }
+function scn24Step() {
+  if (scn24State.value === 'ValidateGate') { scn24State.value = scn24GateOk.value ? 'UnloadPrevious' : 'Rejected'; return }
+  const n = scn24Next[scn24State.value]
+  if (n) scn24State.value = n
+}
+function scn24Reset() { scn24State.value = 'Idle' }
+const scn24Encounter = ref(true)
+const scn24FleeMsg = ref('')
+function scn24Flee(kind: string) {
+  scn24FleeMsg.value = scn24Encounter.value ? kind + '：无法逃离（剧情首领战 can_escape = false）' : kind + '：当前战斗不带 encounter_id，本卷 SCN-AC-03 只约束剧情首领战，普通战斗结果此处不判定'
+}
 import { ref, computed, reactive , onMounted, onUnmounted} from 'vue'
 import { extractStudioAnchorFromHash, STUDIO_TAB_EVENT } from '../utils/studioAnchor'
 import { useMessage } from 'naive-ui'
