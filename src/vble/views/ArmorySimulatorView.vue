@@ -2756,6 +2756,36 @@
         </div>
         <div class="text-[10px] text-gray-500">背包数量是展示用输入，初始各 2 只为演示「背包2→主手后1→副手后0」这一文档示例。盾槽勾选只用于演示互斥：有副手时盾必须空，须先卸下副手才能装盾，不自动搬移。封存态不在本推演。展示台不是库存运行时。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-3 text-xs">
+        <h3 class="text-sm font-bold text-violet-300">🔒 VOL.15 A.2 副手封存态推演（存档含合法副手 · 缺二刀流严格 true 旗）</h3>
+        <div class="flex flex-wrap gap-2 items-center">
+          <span class="text-gray-400">存档副手</span>
+          <select v-model="sealOff" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono text-[11px]">
+            <option v-for="w in invIds" :key="w" :value="w">{{ w }}</option>
+          </select>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="sealFlag" class="accent-violet-400" /><span>该档二刀流严格 true</span></label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="sealBagFull" class="accent-rose-400" /><span>该武器背包堆叠已满 9999</span></label>
+          <button type="button" class="px-2 py-0.5 rounded border border-violet-500/50 bg-violet-900/40 text-violet-100 cursor-pointer" @click="sealLoad">加载存档</button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-center">
+          <div class="p-2 rounded bg-slate-900 border border-slate-800">副手槽：<b class="text-emerald-300">{{ sealSlot || '空' }}</b></div>
+          <div class="p-2 rounded bg-slate-900 border border-slate-800">状态：<b :class="sealState === '封存态' ? 'text-amber-300' : 'text-emerald-300'">{{ sealState }}</b></div>
+          <div class="p-2 rounded bg-slate-900 border border-slate-800">盾槽：<b class="text-emerald-300">{{ sealShield ? '有' : '空' }}</b></div>
+          <div class="p-2 rounded bg-slate-900 border border-slate-800">背包已退回：<b class="text-emerald-300">{{ sealReturned }}</b></div>
+        </div>
+        <div class="font-mono" :class="sealState === '封存态' ? 'text-amber-200' : 'text-gray-300'">{{ sealContribution }}</div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="sealUnequip">卸下副手</button>
+          <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="sealEquipShield">装盾</button>
+          <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="sealTryNew">尝试新穿戴副手</button>
+          <button type="button" class="px-2 py-0.5 rounded border border-rose-500/40 bg-slate-950 text-rose-200 cursor-pointer" @click="sealFlag = false">Story 切换：撤去二刀流旗</button>
+          <button type="button" class="px-2 py-0.5 rounded border border-emerald-500/40 bg-slate-950 text-emerald-200 cursor-pointer" @click="sealFlag = true">Story 切换：恢复二刀流严格 true</button>
+        </div>
+        <div v-if="sealLog.length" class="font-mono text-gray-200 space-y-0.5">
+          <div v-for="(l, i) in sealLog" :key="i">{{ l }}</div>
+        </div>
+        <div class="text-[10px] text-gray-500">active 由该档二刀流严格 bool 动态派生，不保存可自签的 active 缓存，所以切换旗值后状态立即随之变化。回避 / 附效与攻击、属性、元素一样在封存态不提供。展示台不是存档加载运行时。</div>
+      </div>
     </div>
 
 
@@ -4990,6 +5020,51 @@ function invReset() {
   invOff.value = ''
   invLog.value = []
   invSaved.value = null
+}
+const sealOff = ref('2004')
+const sealFlag = ref(false)
+const sealBagFull = ref(false)
+const sealSlot = ref('')
+const sealShield = ref(false)
+const sealReturned = ref(0)
+const sealLoaded = ref(false)
+const sealLog = ref<string[]>([])
+const sealState = computed(() => {
+  if (!sealLoaded.value) return '未加载'
+  if (!sealSlot.value) return '副手为空'
+  return sealFlag.value ? '生效' : '封存态'
+})
+const sealContribution = computed(() => {
+  if (sealState.value === '封存态') return '封存态：保留副手槽实体，提供 0 攻击 / 0 元素 / 0 被动，仍与盾槽互斥'
+  if (sealState.value === '生效') return '生效：副手按本手武器提供攻击 / 元素 / 被动'
+  return '—'
+})
+function sealNote(m: string) { sealLog.value = [m, ...sealLog.value].slice(0, 8) }
+function sealLoad() {
+  sealSlot.value = sealOff.value
+  sealShield.value = false
+  sealReturned.value = 0
+  sealLoaded.value = true
+  sealNote(sealFlag.value ? '加载存档：合法副手 ' + sealOff.value + '，二刀流严格 true，副手生效' : '加载存档：合法副手 ' + sealOff.value + '，缺二刀流严格 true 旗，以封存态加载：仍占副手槽、保实体')
+}
+function sealUnequip() {
+  if (!sealSlot.value) { sealNote('副手为空'); return }
+  if (sealBagFull.value) { sealNote('卸下副手：背包堆叠已满 9999，不卸不丢'); return }
+  const old = sealSlot.value
+  sealSlot.value = ''
+  sealReturned.value += 1
+  sealNote('卸下副手 ' + old + '：可正常卸下，实体退回背包（卸下不要求仍已学）')
+}
+function sealEquipShield() {
+  if (sealSlot.value) { sealNote('有副手' + (sealState.value === '封存态' ? '（含封存态）' : '') + '时盾必须空：先卸下副手才能装盾，不自动搬移'); return }
+  sealShield.value = true
+  sealNote('副手已卸下，盾槽为空，装盾成功')
+}
+function sealTryNew() {
+  if (sealSlot.value && !sealFlag.value) { sealNote('封存态：不能借封存状态新穿戴或激活'); return }
+  if (!sealFlag.value) { sealNote('新穿戴副手要本档二刀流严格 true 资格：拒绝'); return }
+  if (sealShield.value) { sealNote('盾槽已装备盾牌：先正常卸下盾才能装副手'); return }
+  sealNote('二刀流严格 true：新穿戴按库存记账推演从背包实扣 1')
 }
 interface JobSwitchJob {
   key: string
