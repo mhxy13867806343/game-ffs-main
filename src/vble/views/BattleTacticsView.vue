@@ -283,6 +283,21 @@
               <div class="font-bold text-amber-300">2. 显式非波次剧情白名单：第 28 章神将左右卫 (divine_generals)</div>
               <div class="text-gray-300">• <strong>我方猜拳获胜</strong>：左卫扣当前 HP 40%（保底 1 HP），跳过 2 次本人充能行动，期间整项有效物理防御为 0；右卫不动。</div>
               <div class="text-gray-300">• <strong>我方猜拳失败</strong>：执行温和矩阵后，对首存活者判即死（尊重免疫与一次不屈），随后存活前五判中毒。</div>
+              <div class="mt-2 p-2.5 rounded-lg bg-slate-950/80 border border-amber-500/25 space-y-2 text-[11px]">
+                <div class="font-bold text-amber-200">9.1 第 28 章神将开局一次猜拳 · 结果推演</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" class="px-2 py-1 rounded border cursor-pointer" :class="rps12Outcome === 'win' ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="rps12Outcome = 'win'">我方猜拳获胜</button>
+                  <button type="button" class="px-2 py-1 rounded border cursor-pointer" :class="rps12Outcome === 'lose' ? 'bg-rose-500 text-slate-950 border-rose-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="rps12Outcome = 'lose'">我方猜拳失败</button>
+                </div>
+                <div v-if="rps12Outcome === 'lose'" class="flex flex-wrap gap-3">
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="rps12FirstImmune" class="accent-rose-400" /><span>首存活者免疫即死</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="rps12FirstEndure" class="accent-rose-400" /><span>首存活者持有一次不屈</span></label>
+                </div>
+                <ul class="space-y-0.5 font-mono text-gray-200">
+                  <li v-for="line in rps12Lines" :key="line">• {{ line }}</li>
+                </ul>
+                <div class="text-[10px] text-gray-500">按 9.1 条文列出结果；展示台不是猜拳对局运行时，基础 DEF 增减益保持与到期恢复未在此演示。</div>
+              </div>
             </div>
           </div>
         </div>
@@ -4776,6 +4791,27 @@ const tlVerdictText = computed(() => {
   return '逃跑指令灰色禁用（§4.1-2）\n限回合剧情 Boss / 宝箱怪战中 Escape 全局 Disabled，无法逃避时限惩罚。'
 })
 const slimeTestAttack = ref(280)
+// VOL.12 9.1 divine generals one-shot RPS outcome demo (portal only)
+const rps12Outcome = ref<'win' | 'lose'>('win')
+const rps12FirstImmune = ref(false)
+const rps12FirstEndure = ref(false)
+const rps12Lines = computed(() => {
+  if (rps12Outcome.value === 'win') {
+    return [
+      '左卫：扣当前 HP 40%（保底 1 HP）',
+      '左卫：跳过 2 次本人充能行动，期间整项有效物理防御为 0',
+      '右卫：不动'
+    ]
+  }
+  const death = (rps12FirstImmune.value || rps12FirstEndure.value)
+    ? '首存活者：即死判定尊重' + (rps12FirstImmune.value ? '免疫' : '') + (rps12FirstImmune.value && rps12FirstEndure.value ? '与' : '') + (rps12FirstEndure.value ? '一次不屈' : '')
+    : '首存活者：判即死'
+  return [
+    '先执行温和矩阵：前五存活出战者当前 HP/MP 减半（保底 1 HP）、六维减半持续 3 次本人有效行动；首存活者混乱 2 次本人行动',
+    death,
+    '随后存活前五判中毒'
+  ]
+})
 
 const boss16BaseTable = [
   { id: 'wing-raptor', name: '翼手龙', recLevel: 4, baseTurn: 12, note: '闭翼回合同样计入总回合' },
