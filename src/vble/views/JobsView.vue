@@ -154,6 +154,18 @@
             <div>本级解锁项: <span class="text-gray-300">{{ simJobLevelResult.unlock }}</span></div>
             <div>本场首领战 (+20 AP) 实得: <strong :class="simIsKO ? 'text-rose-400' : 'text-emerald-300'">{{ simIsKO ? '0 AP (JOB-AC-03 K.O.不获AP)' : '+20 AP' }}</strong></div>
           </div>
+          <div class="p-2.5 rounded-lg bg-slate-900/90 border border-violet-500/30 space-y-1.5">
+            <div class="font-bold text-violet-200">§8.2 模仿士 Lv.8 门槛 999 AP（单独滑杆）</div>
+            <div class="flex justify-between"><span class="text-gray-400">模仿士累计 AP</span><span class="font-mono text-violet-300" data-mime-ap>{{ mime04Ap }} AP</span></div>
+            <n-slider v-model:value="mime04Ap" :min="0" :max="1200" :step="1" />
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="px-2 py-0.5 rounded border border-violet-500/50 bg-violet-900/30 text-violet-100 cursor-pointer" @click="mime04Ap = 400">设为 400 AP</button>
+              <button type="button" class="px-2 py-0.5 rounded border border-violet-500/50 bg-violet-900/30 text-violet-100 cursor-pointer" @click="mime04Ap = 998">设为 998 AP</button>
+              <button type="button" class="px-2 py-0.5 rounded border border-violet-500/50 bg-violet-900/30 text-violet-100 cursor-pointer" @click="mime04Ap = 999">设为 999 AP</button>
+            </div>
+            <div class="font-mono" data-mime-result :class="mime04Ap >= 999 ? 'text-emerald-300' : 'text-amber-200'">{{ mime04Ap >= 999 ? '模仿士：达到 Lv 8 门槛 999 AP，★MASTER' : '模仿士：未达 Lv 8 门槛 999 AP' }}</div>
+            <div class="text-[10px] text-gray-500">§8.2：模仿士不使用标准职业阈值表，Lv 8 门槛为 999 AP。文档没有给出模仿士 Lv 1～7 的门槛，因此只判定是否达到 999 AP，不标中间等级。滑杆 0～1200 只是展示范围。自由人无职业等级，青魔导士技能来自 §4 研习，不由 AP 解锁。</div>
+          </div>
         </div>
 
         <!-- 继承池取最大值不叠加 -->
@@ -4972,6 +4984,7 @@ const vol04ApThresholds = [
 ]
 
 const simJobAp = ref(399)
+const mime04Ap = ref(400)
 const simIsKO = ref(false)
 
 const simJobLevelResult = computed(() => {
