@@ -171,6 +171,23 @@
             </div>
           </div>
         </div>
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2">
+          <div class="font-bold text-orange-300 text-sm">🌋 DNG-AC-05 大海沟熔岩地板步损推演（每步 50 HP）</div>
+          <div class="flex flex-wrap gap-3">
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="trenchLightStep" class="accent-orange-400" @change="trenchReset" /><span>装备「轻步」(Light Step)</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="trenchFloat" class="accent-orange-400" @change="trenchReset" /><span>浮空 (Float)</span></label>
+          </div>
+          <div class="flex justify-between"><span class="text-gray-400">起始 HP（展示用输入）</span><span class="font-mono text-orange-300">{{ trenchStartHp }}</span></div>
+          <input v-model.number="trenchStartHp" type="range" min="100" max="2000" step="50" class="w-full accent-orange-400 cursor-pointer" @input="trenchReset" />
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="px-2 py-0.5 rounded border border-orange-500/50 bg-orange-900/40 text-orange-100 cursor-pointer" @click="trenchWalk(1)">走 1 步</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-orange-500/50 bg-orange-900/40 text-orange-100 cursor-pointer" @click="trenchWalk(10)">走 10 步</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="trenchReset">重置</button>
+          </div>
+          <div class="font-mono text-gray-200">已走 {{ trenchSteps }} 步 · 每步扣 {{ trenchLightStep || trenchFloat ? 0 : 50 }} HP · 累计扣除 {{ trenchLost }} HP · 当前 HP {{ trenchHp }}</div>
+          <div v-if="trenchMsg" class="font-mono text-orange-100">{{ trenchMsg }}</div>
+          <div class="text-[10px] text-gray-500">DNG-AC-05：无浮空 / 轻步时每步 50 HP，有被动走 10 步扣 0 HP；无被动走 10 步扣 500 HP。HP 扣到 0 以下时的处理文档未写「最低保留 1 HP」，本台不采用该说法，只显示扣后数值并不低于 0。展示台不是地宫运行时。</div>
+        </div>
       </div>
 
       <!-- Tab 2: VOL.23 陨星之礁 (2428,320) 登礁/返海门禁模拟器与 RMR-T01~T09 用例 -->
@@ -4444,6 +4461,20 @@ const scrollToVol02Vol23Studio = () => {
 }
 
 const vol02Vol23Tab = ref<'vol02' | 'vol23'>('vol02')
+const trenchLightStep = ref(false)
+const trenchFloat = ref(false)
+const trenchStartHp = ref(1000)
+const trenchSteps = ref(0)
+const trenchMsg = ref('')
+const trenchPerStep = computed(() => (trenchLightStep.value || trenchFloat.value) ? 0 : 50)
+const trenchLost = computed(() => trenchSteps.value * trenchPerStep.value)
+const trenchHp = computed(() => Math.max(0, trenchStartHp.value - trenchLost.value))
+function trenchWalk(n: number) {
+  trenchSteps.value += n
+  const immune = trenchLightStep.value || trenchFloat.value
+  trenchMsg.value = (immune ? '有浮空 / 轻步：' : '无浮空 / 轻步：') + '走 ' + trenchSteps.value + ' 步，每步 ' + trenchPerStep.value + ' HP，累计扣 ' + trenchLost.value + ' HP' + (n === 10 && trenchSteps.value === 10 ? (immune ? '（DNG-AC-05：有被动走 10 步扣 0 HP）' : '（DNG-AC-05：无被动走 10 步扣 500 HP）') : '')
+}
+function trenchReset() { trenchSteps.value = 0; trenchMsg.value = '' }
 
 const applyVol02Vol23StudioTab = (anchor: string | null) => {
   if (anchor === 'vol23-reef-contract-studio') vol02Vol23Tab.value = 'vol23'
