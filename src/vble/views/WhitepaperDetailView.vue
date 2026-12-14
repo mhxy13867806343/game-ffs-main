@@ -443,6 +443,17 @@ const replaceSectionHash = (id: string) => {
 
 const onArticleClick = (event: MouseEvent) => {
   const target = event.target as HTMLElement | null
+  const docLink = target?.closest?.('a.wp-doc-link') as HTMLAnchorElement | null
+  if (docLink) {
+    const href = docLink.getAttribute('href') || ''
+    const linked = docCodeFromHref(href)
+    const linkedCode = linked ? resolveDocCode(linked) : null
+    if (linkedCode) {
+      event.preventDefault()
+      router.push('/vble/docs/' + linkedCode)
+      return
+    }
+  }
   const link = target?.closest?.('a[data-wp-anchor]') as HTMLAnchorElement | null
   if (!link) return
   const id = link.getAttribute('data-wp-anchor')
@@ -727,14 +738,16 @@ onMounted(() => {
   background-color: rgba(15, 23, 42, 0.4);
 }
 
-:deep(.markdown-body a.wp-sec-link) {
+:deep(.markdown-body a.wp-sec-link),
+:deep(.markdown-body a.wp-doc-link) {
   color: #67e8f9;
   text-decoration: underline;
   text-underline-offset: 2px;
   cursor: pointer;
 }
 
-:deep(.markdown-body a.wp-sec-link:hover) {
+:deep(.markdown-body a.wp-sec-link:hover),
+:deep(.markdown-body a.wp-doc-link:hover) {
   color: #a5f3fc;
 }
 </style>

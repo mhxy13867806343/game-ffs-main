@@ -282,6 +282,11 @@ function mkSame(docCode: string, id: string, label: string): string {
   )
 }
 
+/** Volume-only link (no section fragment) for a plain book title. */
+function mkVol(code: string, label: string): string {
+  return '<a class="wp-doc-link" href="#/vble/docs/' + code + '" data-wp-cross="1">' + label + '</a>'
+}
+
 /** Resolve a list-ref match to a heading id, or null if it should stay plain. */
 function listRefToId(m: RegExpExecArray): string | null {
   if (m[3]) {
@@ -480,93 +485,6 @@ export function linkifySectionRefs(html: string, docCode: string, knownIds: Set<
     work = out
   }
 
-  // ---- 2) Plain 《CODE.md》 + following refs (never fall back to current vol) ----
-  {
-    let out = ''
-    let pos = 0
-    BOOK_TITLE_RE.lastIndex = 0
-    let m: RegExpExecArray | null
-    while ((m = BOOK_TITLE_RE.exec(work))) {
-      // Skip if this title sits inside an already-parked slot marker area — titles
-      // inside parked <a> were removed from work. Still skip if immediately after '['
-      // leftovers (shouldn't happen post-marked for linked titles).
-      out += work.slice(pos, m.index)
-      const title = m[0]
-      const targetCode = resolve(m[1])
-      const after = work.slice(m.index + title.length)
-      if (!targetCode || targetCode === docCode) {
-        // Same-volume book title: leave title plain; refs handled later as same-vol
-        // only when not claimed here. If same volume, still allow following refs as
-        // same-volume via later pass — do not treat as cross.
-        out += title
-        pos = m.index + title.length
-        continue
-      }
-      const targetIds = opts.getTargetIds?.(targetCode) ?? null
-      // targetIds may be null when the volume is known but not yet loaded; still
-      // park following refs below so same-volume cannot claim them.
-
-      // 「附录 D 之后的「门户站点对照」」
-      const lead0 = after.match(LEAD_FMT)?.[0] ?? ''
-      const portalPhrase = after.slice(lead0.length).match(AFTER_PORTAL_RE)
-      if (portalPhrase) {
-        const id = opts.getPortalAfterAppendix?.(targetCode, portalPhrase[1]) ?? null
-        if (id) {
-          out += title + park(lead0 + mkCross(targetCode, id, portalPhrase[0]))
-          pos = m.index + title.length + lead0.length + portalPhrase[0].length
-          BOOK_TITLE_RE.lastIndex = pos
-          continue
-        }
-      }
-
-      const refMatch = matchLeadAndRefList(after)
-      if (refMatch) {
-        const afterList = after.slice(refMatch.len)
-        if (/^\s*之后的「门户站点对照」/.test(afterList) && /^附录\s*[A-Za-z]$/.test(refMatch.list.trim())) {
-          const letter = refMatch.list.match(/附录\s*([A-Za-z])/)?.[1]
-          const id = letter ? opts.getPortalAfterAppendix?.(targetCode, letter) ?? null : null
-          const phrase = after.slice(refMatch.lead.length).match(AFTER_PORTAL_RE)?.[0]
-          if (id && phrase) {
-            out += title + park(refMatch.lead + mkCross(targetCode, id, phrase))
-            pos = m.index + title.length + refMatch.lead.length + phrase.length
-            BOOK_TITLE_RE.lastIndex = pos
-            continue
-          }
-        }
-        // Always park the following ref list for a resolved foreign volume so the
-        // same-volume pass cannot claim it (no current-volume fallback).
-        let body = refMatch.list
-        if (targetIds) {
-          const linked = linkifyRefList(refMatch.list, targetCode, targetIds, true)
-          if (linked) body = linked
-        }
-        out += title + park(refMatch.lead + body)
-        pos = m.index + title.length + refMatch.len
-        BOOK_TITLE_RE.lastIndex = pos
-        continue
-      }
-
-      // Bare Chinese chapter numeral after the book title: 《24_...》**八**
-      const bareCn = matchLeadAndBareCn(after)
-      if (bareCn) {
-        if (targetIds && targetIds.has(bareCn.id)) {
-          out += title + park(bareCn.lead + mkCross(targetCode, bareCn.id, bareCn.num) + bareCn.close)
-        } else {
-          // Park so same-volume cannot claim a foreign volume's bare numeral.
-          out += title + park(bareCn.lead + bareCn.num + bareCn.close)
-        }
-        pos = m.index + title.length + bareCn.len
-        BOOK_TITLE_RE.lastIndex = pos
-        continue
-      }
-
-      out += title
-      pos = m.index + title.length
-    }
-    out += work.slice(pos)
-    work = out
-  }
-
   // ---- 2b) 「该卷 §N / 附录 X」 → nearest preceding 《CODE》 or VOL.N ----
   {
     let out = ''
@@ -613,6 +531,93 @@ export function linkifySectionRefs(html: string, docCode: string, knownIds: Set<
     work = out
   }
 
+
+  // ---- 2) Plain 《CODE.md》 + following refs (never fall back to current vol) ----
+  {
+    let out = ''
+    let pos = 0
+    BOOK_TITLE_RE.lastIndex = 0
+    let m: RegExpExecArray | null
+    while ((m = BOOK_TITLE_RE.exec(work))) {
+      // Skip if this title sits inside an already-parked slot marker area — titles
+      // inside parked <a> were removed from work. Still skip if immediately after '['
+      // leftovers (shouldn't happen post-marked for linked titles).
+      out += work.slice(pos, m.index)
+      const title = m[0]
+      const targetCode = resolve(m[1])
+      const after = work.slice(m.index + title.length)
+      if (!targetCode || targetCode === docCode) {
+        // Same-volume book title: leave title plain; refs handled later as same-vol
+        // only when not claimed here. If same volume, still allow following refs as
+        // same-volume via later pass — do not treat as cross.
+        out += title
+        pos = m.index + title.length
+        continue
+      }
+      const targetIds = opts.getTargetIds?.(targetCode) ?? null
+      // targetIds may be null when the volume is known but not yet loaded; still
+      // park following refs below so same-volume cannot claim them.
+
+      // 「附录 D 之后的「门户站点对照」」
+      const lead0 = after.match(LEAD_FMT)?.[0] ?? ''
+      const portalPhrase = after.slice(lead0.length).match(AFTER_PORTAL_RE)
+      if (portalPhrase) {
+        const id = opts.getPortalAfterAppendix?.(targetCode, portalPhrase[1]) ?? null
+        if (id) {
+          out += park(mkVol(targetCode, title)) + park(lead0 + mkCross(targetCode, id, portalPhrase[0]))
+          pos = m.index + title.length + lead0.length + portalPhrase[0].length
+          BOOK_TITLE_RE.lastIndex = pos
+          continue
+        }
+      }
+
+      const refMatch = matchLeadAndRefList(after)
+      if (refMatch) {
+        const afterList = after.slice(refMatch.len)
+        if (/^\s*之后的「门户站点对照」/.test(afterList) && /^附录\s*[A-Za-z]$/.test(refMatch.list.trim())) {
+          const letter = refMatch.list.match(/附录\s*([A-Za-z])/)?.[1]
+          const id = letter ? opts.getPortalAfterAppendix?.(targetCode, letter) ?? null : null
+          const phrase = after.slice(refMatch.lead.length).match(AFTER_PORTAL_RE)?.[0]
+          if (id && phrase) {
+            out += park(mkVol(targetCode, title)) + park(refMatch.lead + mkCross(targetCode, id, phrase))
+            pos = m.index + title.length + refMatch.lead.length + phrase.length
+            BOOK_TITLE_RE.lastIndex = pos
+            continue
+          }
+        }
+        // Always park the following ref list for a resolved foreign volume so the
+        // same-volume pass cannot claim it (no current-volume fallback).
+        let body = refMatch.list
+        if (targetIds) {
+          const linked = linkifyRefList(refMatch.list, targetCode, targetIds, true)
+          if (linked) body = linked
+        }
+        out += park(mkVol(targetCode, title)) + park(refMatch.lead + body)
+        pos = m.index + title.length + refMatch.len
+        BOOK_TITLE_RE.lastIndex = pos
+        continue
+      }
+
+      // Bare Chinese chapter numeral after the book title: 《24_...》**八**
+      const bareCn = matchLeadAndBareCn(after)
+      if (bareCn) {
+        if (targetIds && targetIds.has(bareCn.id)) {
+          out += park(mkVol(targetCode, title)) + park(bareCn.lead + mkCross(targetCode, bareCn.id, bareCn.num) + bareCn.close)
+        } else {
+          // Park so same-volume cannot claim a foreign volume's bare numeral.
+          out += park(mkVol(targetCode, title)) + park(bareCn.lead + bareCn.num + bareCn.close)
+        }
+        pos = m.index + title.length + bareCn.len
+        BOOK_TITLE_RE.lastIndex = pos
+        continue
+      }
+
+      out += park(mkVol(targetCode, title))
+      pos = m.index + title.length
+    }
+    out += work.slice(pos)
+    work = out
+  }
 
   // ---- 2c) 「VOL.15 §3 / 附录 A」 → named volume (same or cross) ----
   {
