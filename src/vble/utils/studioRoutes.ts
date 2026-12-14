@@ -82,6 +82,8 @@ export const STUDIO_ROUTE_BY_ID: Record<string, string> = {
   'singularity-reactor-studio': '/vble/celestial',
   'singularity-seal-studio': '/vble/celestial',
   'sky-city-npc-studio': '/vble/scenes',
+  'vol20-npc-ledger-studio': '/vble/scenes',
+  'vol21-sky-city-studio': '/vble/scenes',
   'soul-link-studio': '/vble/characters',
   'spacetime-auction-studio': '/vble/economy',
   'spatiotemporal-warp-drive-studio': '/vble/vehicles',

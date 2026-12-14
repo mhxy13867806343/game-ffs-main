@@ -424,7 +424,7 @@ stateDiagram-v2
 
 > 官网场景页工坊（v2.2.358，`#sky-city-npc-studio`）居民页签对照本卷 A.1。它是可过滤的选项文本卡，**不是**原对白结束后的双选窗、`modal_lock_token` 交接或单句反馈运行时，也不能把「58 条回应」或页签上的「(29)」写成已在网页可玩。合同仍是：回应只改变本次交谈接下来显示哪句话，不建立关系值或任务义务。docs 索引里若出现「好感度」字样，不能据此写成关系系统已实现。天空之城 15 景对照见《21_SKY_CITY_TOWNS.md》**§7**。
 
-- **入口**：[`/vble/scenes#sky-city-npc-studio`](https://mhxy13867806343.github.io/game-ffs-main/#/vble/scenes#sky-city-npc-studio)
+- **入口**：居民页签 [`/vble/scenes#vol20-npc-ledger-studio`](https://mhxy13867806343.github.io/game-ffs-main/#/vble/scenes#vol20-npc-ledger-studio)
 - **实现位置**：`src/vble/views/ScenesView.vue`（`resident29Ledger` / `filteredResident29Ledger`）
 
 ### B.1 已实现（官网展示）
@@ -439,7 +439,7 @@ stateDiagram-v2
 | 对象 | 出处 | 当前状态 |
 | :--- | :--- | :--- |
 | 原对白后选择窗、「先告辞」、锁交接与单句 NPC 反馈 | A.2、文首目的 | 卡片只列出玩家选项，不播放反馈句，也没有会话状态机 |
-| 关系值、任务旗、奖励、时间冻结 | 附录合同边界、文首 | 未展示，也不得写成已实现 |
+| 关系值、任务旗、奖励、时间冻结 | 附录合同边界、文首 | 居民页签顶部合同边界条已写明不建立关系值/任务义务、不发奖励、不冻结时间；仍无好感度交互 |
 | 同页后续城镇对白沙盘等工坊 | 本页后续区块 | **不属于**本契约工坊 |
 
 ### B.3 门户展示验收对照
