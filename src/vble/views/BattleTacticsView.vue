@@ -199,6 +199,43 @@
             </div>
           </div>
         </div>
+
+        <!-- VOL.11 §4 / §5 超时裁决与 HUD 色阶推演（非引擎） -->
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-rose-500/30 space-y-3 text-xs">
+          <div class="font-bold text-rose-300 text-sm">§4 / §5 超时裁决 · 压哨击杀 · 逃跑禁用 · HUD 色阶（展示台）</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="space-y-2">
+              <div class="flex justify-between"><span class="text-gray-400">演示限回合上限 Y</span><span class="font-mono text-amber-300">{{ tlHudLimit }}</span></div>
+              <input v-model.number="tlHudLimit" type="range" min="3" max="20" step="1" class="w-full accent-amber-400 cursor-pointer" />
+              <div class="flex justify-between"><span class="text-gray-400">剩余回合 X</span><span class="font-mono" :style="{ color: tlHudTone.color }">{{ tlHudRemaining }}</span></div>
+              <input v-model.number="tlHudRemaining" type="range" :min="1" :max="tlHudLimit" step="1" class="w-full accent-rose-400 cursor-pointer" />
+            </div>
+            <div class="p-3 rounded-lg border space-y-1.5" :style="{ borderColor: tlHudTone.color + '66', background: tlHudTone.bg }">
+              <div class="text-[10px] text-gray-400">左上角回合指示器预览（§5）</div>
+              <div class="font-mono font-bold text-sm" :style="{ color: tlHudTone.color }">
+                决战剩余：{{ tlHudRemaining }} / {{ tlHudLimit }} {{ tlHudTone.label }}
+              </div>
+              <div class="text-[11px] text-gray-300">{{ tlHudTone.rule }}</div>
+              <div class="text-[10px] text-gray-500">音效提示：{{ tlHudTone.sfx }}</div>
+            </div>
+            <div class="space-y-2">
+              <div class="text-gray-400">回合末裁决场景（§4.1）</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="px-2 py-1 rounded border text-[11px] cursor-pointer"
+                  :class="tlVerdictScene === 'clutch' ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'"
+                  @click="tlVerdictScene = 'clutch'">压哨击杀</button>
+                <button type="button" class="px-2 py-1 rounded border text-[11px] cursor-pointer"
+                  :class="tlVerdictScene === 'timeout' ? 'bg-rose-500 text-slate-950 border-rose-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'"
+                  @click="tlVerdictScene = 'timeout'">超时敌方仍存活</button>
+                <button type="button" class="px-2 py-1 rounded border text-[11px] cursor-pointer"
+                  :class="tlVerdictScene === 'flee' ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'"
+                  @click="tlVerdictScene = 'flee'">尝试逃跑</button>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 font-mono text-[11px] text-gray-200 whitespace-pre-line">{{ tlVerdictText }}</div>
+            </div>
+          </div>
+          <div class="text-[10px] text-gray-500">展示台不是战斗运行时；天使之羽 / Reraise 不能抵消超时 Game Over（§4.1-3）。宝箱怪固定 3 回合与全域吞噬见 §3，不在此替代。</div>
+        </div>
       </div>
 
       <!-- Tab 2: VOL.12 首发三软泥与双场景突发事件合同 -->
@@ -2720,7 +2757,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onUnmounted , onMounted} from 'vue'
+import { ref, computed, onUnmounted , onMounted, watch} from 'vue'
 import { extractStudioAnchorFromHash, STUDIO_TAB_EVENT } from '../utils/studioAnchor'
 import { useMessage } from 'naive-ui'
 import { vol03GilgameshBattles } from '../config/vol03GilgameshContractConfig'
@@ -4708,6 +4745,36 @@ onUnmounted(() => {
 
 const partyAvgLevelSim = ref(35)
 const shinryuHardcore3Turn = ref(false)
+
+// VOL.11 §4 / §5 HUD tone + timeout verdict demo (portal only)
+const tlHudLimit = ref(5)
+const tlHudRemaining = ref(5)
+const tlVerdictScene = ref<'clutch' | 'timeout' | 'flee'>('clutch')
+
+watch(tlHudLimit, (y) => {
+  if (tlHudRemaining.value > y) tlHudRemaining.value = y
+})
+
+const tlHudTone = computed(() => {
+  const x = tlHudRemaining.value
+  if (x > 3) {
+    return { color: '#FFEAA0', bg: 'rgba(255,234,160,0.06)', label: '', rule: '剩余 > 3：标准淡金黄 #FFEAA0', sfx: '无心跳警报' }
+  }
+  if (x === 2) {
+    return { color: '#FF7043', bg: 'rgba(255,112,67,0.08)', label: '(紧迫)', rule: '剩余 = 2：橙红发光 #FF7043，面板边框轻微脉冲', sfx: '轻脉冲警示' }
+  }
+  return { color: '#FF1744', bg: 'rgba(255,23,68,0.10)', label: '(最后一回合)', rule: '剩余 = 1：赤红急促闪烁 #FF1744', sfx: 'sfx_heartbeat_alarm' }
+})
+
+const tlVerdictText = computed(() => {
+  if (tlVerdictScene.value === 'clutch') {
+    return 'OK 压哨胜利（§4.1-1）\n最后一回合最后一动击杀 Boss/宝箱怪 → 正常胜利结算，经验与稀有掉落照发。'
+  }
+  if (tlVerdictScene.value === 'timeout') {
+    return '超时 Game Over（§4）\ncurrent_round > max_allowed 且敌方仍存活 → 拦截指令、播放狂暴/吞噬、force_party_wipe。\n天使之羽 / Reraise 无效。'
+  }
+  return '逃跑指令灰色禁用（§4.1-2）\n限回合剧情 Boss / 宝箱怪战中 Escape 全局 Disabled，无法逃避时限惩罚。'
+})
 const slimeTestAttack = ref(280)
 
 const boss16BaseTable = [
