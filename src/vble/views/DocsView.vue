@@ -1236,7 +1236,20 @@ const docsList = computed(() => whitepapersList)
 
 const renderedMarkdown = computed(() => {
   if (!rawMarkdownContent.value) return ''
-  return marked.parse(rawMarkdownContent.value)
+  let html = marked.parse(rawMarkdownContent.value) as string
+  const code = activeDoc.value?.code
+  if (code) {
+    html = html.replace(
+      /href\s*=\s*(['"])#([^'"\/#][^'"]*)\1/gi,
+      (_full: string, q: string, slug: string) => {
+        let raw = String(slug).trim()
+        try { raw = decodeURIComponent(raw) } catch { /* keep */ }
+        if (!raw || !/^[A-Za-z][\w-]{0,120}$/.test(raw)) return _full
+        return 'href=' + q + '#/vble/docs/' + code + '#' + raw + q
+      }
+    )
+  }
+  return html
 })
 
 const categories = computed(() => {
