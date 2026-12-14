@@ -4702,7 +4702,7 @@ const vol02SpecialDungeonRules = [
     code: 'DNG-AC-06',
     title: '冥界 (Netherworld) 魂火不死再生契约',
     mechanic: '次元裂缝前段连接冥界回廊，普通死灵怪携带 Soulfire Buff，常规物理或元素击杀后进入 3 回合「魂火倒计时」，倒计时结束若战斗未结束则以 50% HP 复活。',
-    acceptance: '使用 Holy（神圣）、Arise（完全复活反噬）或 Phoenix Down（凤凰尾）击杀可彻底抹除魂火标记，跳过再生。'
+    acceptance: '亡灵系敌人 HP 归零时进入 Soulfire 倒计时状态（3 回合，不可被普攻选中）；期间对其施放 Life / Arise / Holy 则彻底消灭，否则 3 回合后以 50% HP 复活。'
   }
 ]
 
