@@ -55,7 +55,7 @@ export const vol22AmazonCreatures: Vol22AmazonCreature[] = [
     name: '黑凯门鳄 (Black Caiman)',
     mapping: '参考 VOL.17 B0096/0097',
     habitat: '水陆浅滩与沼泽湿地',
-    passive: '【暗鳞半潜】夜间/浅水闪避+25%',
+    passive: '【暗鳞半潜】夜间/浅水闪避+25%；靠近巢穴 4 格内必定先制攻击',
     skill: '【死亡翻滚】无视 25% 护甲高倍率咬合 + 3 回合重度撕裂流血；火/光照明可破除半潜加成。',
     factCheck: '体长超 5 米的顶级捕食者，靠近巢穴与近岸浅水区确有真实伤人风险，须保持安全距离。'
   },
