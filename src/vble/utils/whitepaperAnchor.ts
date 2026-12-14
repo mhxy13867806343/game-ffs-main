@@ -511,9 +511,15 @@ export function linkifySectionRefs(html: string, docCode: string, knownIds: Set<
         /* keep raw */
       }
       if (!raw || /^wp-(sec|appendix|h)-/i.test(raw)) return park(full)
-      const id = opts.resolveLocalSlug?.(raw) ?? opts.resolveLocalSlug?.(raw.replace(/-/g, '')) ?? null
-      if (!id || !knownIds.has(id)) return park(full)
-      return park(mkSame(docCode, id, inner))
+      const mapped = opts.resolveLocalSlug?.(raw) ?? opts.resolveLocalSlug?.(raw.replace(/-/g, '')) ?? null
+      if (mapped && knownIds.has(mapped)) {
+        return park(mkSame(docCode, mapped, inner))
+      }
+      // Explicit HTML ids (VOL.17/27 source-*, chapter-N, contents) need dual-hash under Vue hash routing.
+      if (/^[A-Za-z][\w-]{0,120}$/.test(raw)) {
+        return park(mkSame(docCode, raw, inner))
+      }
+      return park(full)
     })
   }
 
@@ -936,7 +942,7 @@ export function linkifySectionRefs(html: string, docCode: string, knownIds: Set<
   return work
 }
 
-/** Second-# fragment when it looks like a whitepaper section / appendix / title-hash id. */
+/** Second-# fragment: wp-* section ids, or same-doc HTML ids (source-*, chapter-*, contents). */
 export function extractWhitepaperSectionAnchorFromHash(
   hash: string = typeof window !== 'undefined' ? window.location.hash : ''
 ): string | null {
@@ -946,5 +952,7 @@ export function extractWhitepaperSectionAnchorFromHash(
   const raw = (parts[parts.length - 1] || '').split(/[?&]/)[0].trim()
   if (!raw) return null
   if (/^wp-(sec|appendix|h)-[\w-]+$/i.test(raw)) return raw
+  // Same-doc HTML ids share the dual-hash slot on docs pages (source-*, chapter-*, contents).
+  if (/^[A-Za-z][\w-]{0,120}$/.test(raw)) return raw
   return null
 }
