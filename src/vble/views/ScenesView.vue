@@ -140,6 +140,18 @@
         </div>
       </div>
 
+      <!-- VOL.21 §4 天空之城准入门禁推演 -->
+      <div v-if="skyNpcStudioTab === 'sky15'" class="mt-3 p-3 rounded-xl bg-slate-950/85 border border-cyan-500/30 text-xs text-slate-300 space-y-2">
+        <div class="font-bold text-cyan-300">☁️ VOL.21 §4 天空之城准入门禁推演</div>
+        <div class="flex flex-wrap gap-3">
+          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="sky21Airship" class="accent-cyan-400" /><span>持有飞空艇</span></label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="sky21Dragon" class="accent-cyan-400" /><span>已救出并驾驭飞龙</span></label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="sky21Storm" class="accent-cyan-400" /><span>暴风绝壁气流验证（剧情里程碑）完成</span></label>
+        </div>
+        <div class="font-mono" :class="sky21Allowed ? 'text-emerald-300' : 'text-rose-300'">{{ sky21Verdict }}</div>
+        <div class="text-[10px] text-gray-500">§4 准入验证：依赖飞空艇（或救出并驾驭飞龙）实现世界云层突破；必须通过暴风绝壁气流验证（剧情里程碑完成）。该里程碑的具体旗标文档未给出，只用勾选表示。展示台不是进场运行时。</div>
+      </div>
+
       <!-- Tab 2: 10 批次 29 位居民双选回复台账 -->
       <div v-else class="space-y-3">
         <div class="p-3 rounded-xl bg-slate-950/85 border border-amber-500/25 text-[11px] text-slate-300 leading-relaxed">
@@ -2060,6 +2072,18 @@
 </template>
 
 <script setup lang="ts">
+const sky21Airship = ref(false)
+const sky21Dragon = ref(false)
+const sky21Storm = ref(false)
+const sky21Allowed = computed(() => (sky21Airship.value || sky21Dragon.value) && sky21Storm.value)
+const sky21Verdict = computed(() => {
+  const carrier = sky21Airship.value || sky21Dragon.value
+  if (sky21Allowed.value) return '准入通过：' + (sky21Airship.value ? '飞空艇' : '飞龙') + (sky21Airship.value && sky21Dragon.value ? ' / 飞龙' : '') + ' 可突破世界云层，且暴风绝壁气流验证已完成'
+  const miss: string[] = []
+  if (!carrier) miss.push('没有飞空艇，也未救出并驾驭飞龙')
+  if (!sky21Storm.value) miss.push('暴风绝壁气流验证未完成')
+  return '不准入：' + miss.join('；')
+})
 import { WORLD_SCENES, WorldScene, TownShopItem, OFFICIAL_GEOGRAPHY_NOTES } from '../config/scenesConfig'
 import { resident29Ledger } from '../config/residentLedgerConfig'
 import { GAME_DATABASE } from '../data/gameDatabase'
