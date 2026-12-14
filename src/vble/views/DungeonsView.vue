@@ -231,6 +231,19 @@
           <div v-if="soul02Msg" class="font-mono text-purple-100" data-soul-msg>{{ soul02Msg }}</div>
           <div class="text-[10px] text-gray-500">§5.1 / DNG-AC-06：亡灵系敌人 HP 归零时进入 Soulfire 倒计时状态（3 回合，不可被普攻选中）；期间对其施放 Life / Arise / Holy 则彻底消灭，否则 3 回合后以 50% HP 复活。台上卡片把凤凰尾写成超度手段，§5.1 没有，故不设凤凰尾按钮。展示台不是战斗运行时。</div>
         </div>
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-fuchsia-500/30 space-y-2">
+          <div class="font-bold text-fuchsia-300 text-sm">🗼 双子分歧之塔禁令推演（DNG-AC-03）</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="px-2 py-0.5 rounded border border-fuchsia-500/50 bg-fuchsia-900/30 text-fuchsia-100 cursor-pointer" @click="fork02Act('black', '攻击')">黑之塔：攻击</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-fuchsia-500/50 bg-fuchsia-900/30 text-fuchsia-100 cursor-pointer" @click="fork02Act('black', '物理战技')">黑之塔：物理战技</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-fuchsia-500/50 bg-fuchsia-900/30 text-fuchsia-100 cursor-pointer" @click="fork02Act('black', '魔法')">黑之塔：魔法</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-fuchsia-500/50 bg-fuchsia-900/30 text-fuchsia-100 cursor-pointer" @click="fork02Act('white', '魔法')">白之塔：魔法</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-fuchsia-500/50 bg-fuchsia-900/30 text-fuchsia-100 cursor-pointer" @click="fork02Act('white', '消耗 MP 指令')">白之塔：消耗 MP 指令</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-fuchsia-500/50 bg-fuchsia-900/30 text-fuchsia-100 cursor-pointer" @click="fork02Act('white', '攻击')">白之塔：攻击</button>
+          </div>
+          <div v-if="fork02Msg" class="font-mono text-fuchsia-100" data-fork-msg>{{ fork02Msg }}</div>
+          <div class="text-[10px] text-gray-500">§5.1 / DNG-AC-03：黑之塔（魔之塔）执行 Attack 或物理战技，立即触发全塔警报扣除施放者 9999 HP（无视护盾）；白之塔（力之塔）执行任何魔法或消耗 MP 指令，立即触发反圣光即死。另一侧指令是否违规、以及两塔同步窗口（§2.5「同一步骤」、§5.1「3 回合」、台上「10 秒」）文档口径尚未同一，此处不判定。展示台不是战斗运行时。</div>
+        </div>
       </div>
 
       <!-- Tab 2: VOL.23 陨星之礁 (2428,320) 登礁/返海门禁模拟器与 RMR-T01~T09 用例 -->
@@ -4599,6 +4612,16 @@ function soul02Cast(sp: string) {
   if (soul02State.value !== 'Soulfire') { soul02Msg.value = '当前不在魂火倒计时中'; return }
   soul02State.value = '已彻底消灭'
   soul02Msg.value = '魂火期间施放 ' + sp + '：彻底消灭，不再复活'
+}
+const fork02Msg = ref('')
+function fork02Act(tower: 'black' | 'white', act: string) {
+  if (tower === 'black') {
+    if (act === '攻击' || act === '物理战技') fork02Msg.value = '黑之塔执行「' + act + '」：立即触发全塔警报，扣除施放者 9999 HP（无视护盾）'
+    else fork02Msg.value = '黑之塔执行「' + act + '」：§5.1 只规定 Attack 或物理战技触发惩罚，此处不判定'
+  } else {
+    if (act === '魔法' || act === '消耗 MP 指令') fork02Msg.value = '白之塔执行「' + act + '」：立即触发反圣光即死'
+    else fork02Msg.value = '白之塔执行「' + act + '」：§5.1 只规定任何魔法或消耗 MP 指令触发惩罚，此处不判定'
+  }
 }
 function soul02Reset() { soul02State.value = '存活'; soul02Left.value = 3; soul02Msg.value = '' }
 function gogoReset() { gogoO2.value = 420; gogoIdleSec.value = 0; gogoInFight.value = false; gogoState.value = '未潜水'; gogoMsg.value = '' }
