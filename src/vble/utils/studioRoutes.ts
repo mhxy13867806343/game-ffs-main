@@ -116,6 +116,7 @@ export const STUDIO_ROUTE_BY_ID: Record<string, string> = {
   'vol07-sidequest-contract-studio': '/vble/sidequests',
   'vol08-damage-badge-contract-studio': '/vble/attributes',
   'vol08-vol25-contract-studio': '/vble/systems',
+  'vol25-ledger-studio': '/vble/systems',
   'vol12-rps-contract-studio': '/vble/battle-tactics',
   'vol11-vol12-contract-studio': '/vble/battle-tactics',
   'vol13-sanctuary-contract-studio': '/vble/teachings',

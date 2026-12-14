@@ -2717,6 +2717,7 @@
 </template>
 
 <script setup lang="ts">
+import { extractStudioAnchorFromHash, STUDIO_TAB_EVENT } from '../utils/studioAnchor'
 import { useMessage } from 'naive-ui'
 import { getGodotNoticesByListPath } from '../config/godotNoticesConfig'
 import { mainStoryBeatsList } from '../config/mainStoryBeatsConfig'
@@ -4031,6 +4032,22 @@ const scrollToVol08Vol25Studio = () => {
 
 const vol08Vol25Tab = ref<'vol08' | 'vol25'>('vol08')
 
+const applyVol08Vol25StudioTab = (anchor: string | null) => {
+  if (anchor === 'vol25-ledger-studio') vol08Vol25Tab.value = 'vol25'
+  else if (anchor === 'vol08-vol25-contract-studio') vol08Vol25Tab.value = 'vol08'
+}
+const onVol08Vol25StudioTab = (ev: Event) => {
+  const a = (ev as CustomEvent<{ anchor: string }>).detail?.anchor
+  applyVol08Vol25StudioTab(a ?? null)
+}
+onMounted(() => {
+  applyVol08Vol25StudioTab(extractStudioAnchorFromHash())
+  window.addEventListener(STUDIO_TAB_EVENT, onVol08Vol25StudioTab)
+})
+onUnmounted(() => {
+  window.removeEventListener(STUDIO_TAB_EVENT, onVol08Vol25StudioTab)
+})
+
 const vol08SaveMigrations = [
   { step: 'v1 → v2', rule: '计算并补写 SHA-256 checksum 校验段', fallback: '备份 slot_N.v1.bak' },
   { step: 'v2 → v3', rule: '注入 quest_progress 字典（缺省为 {}）', fallback: '备份 slot_N.v2.bak' },
@@ -4097,7 +4114,8 @@ const vol25ConsistencyLedger = [
   { code: 'WLD-C02', vols: 'VOL.01 / VOL.05 / VOL.13', domain: '角色命名', diff: 'Sol/黎川、Nacht/纳哈特、Sarah/塞拉/昼隐、Aigis/艾吉斯中英混用', fallback: '底层统一映射内部角色 ID (nahart / serah / aigis)' },
   { code: 'JOB-C01', vols: 'VOL.04 / VOL.14', domain: '职业总数', diff: `文档中存在 48 类、49 职、26 大注释与 jobsConfig.ts ${jobsList.length} 职实录差异`, fallback: `以 jobsConfig.ts ${jobsList.length} 职业及四水晶 1+6+5+4+4+1 批次为准` },
   { code: 'ECO-C01~05', vols: 'VOL.05 / VOL.07 / VOL.16', domain: '神兵经济', diff: '诸神之黄昏通用/专属同名、纳哈特 50% vs 40% 加成、万灵药商店与赌场双渠道', fallback: '遵循 VOL.16 传奇藏品 v1 Schema 与 VOL.05 §7 裁定' },
-  { code: 'BOS-C01~03', vols: 'VOL.03 / VOL.23', domain: '首领与坠星礁', diff: '吉尔伽美什 8 战 vs 6 战；克拉肯水下大殿属远期规划', fallback: 'VOL.23 首版严格维持 (2428,320) 航海船登礁陆地探索方案' }
+  { code: 'DNG-C01~02', vols: 'VOL.02 / VOL.04 / VOL.05', domain: '地宫与水晶', diff: '水晶解锁职业归属与 jobsConfig.ts 批次差异；诸神之黄昏神龙守护 vs 暗黑巴哈姆特守护', fallback: '以 jobsConfig.ts 为准' },
+  { code: 'BOS-C01~03', vols: 'VOL.03 / VOL.23', domain: '首领与坠星礁', diff: '吉尔伽美什 8 战 vs 6 战；翼手龙弱火 vs 弱雷；克拉肯水下大殿属远期规划，不入 VOL.23 首版坠星礁', fallback: 'VOL.23 首版严格维持无战斗陆地礁岛' }
 ]
 
 </script>
