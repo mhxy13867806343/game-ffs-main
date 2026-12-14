@@ -88,7 +88,7 @@ export function scrollToStudioAnchor(anchor: string | null = extractStudioAnchor
     realignStudioAnchor(anchor, token)
     return
   }
-  if (attempts < 24) {
+  if (attempts < 80) {
     window.setTimeout(() => scrollToStudioAnchor(anchor, attempts + 1), 80)
   }
 }
