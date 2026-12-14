@@ -479,6 +479,50 @@
           </div>
         </div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-purple-500/30 space-y-3 text-xs">
+        <div class="font-bold text-purple-300 text-sm">☠️ VOL.19 六形态弱点加价 · HP&lt;20% 500% 超载 · 分身隔离 · 五匙洗牌推演</div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
+            <div class="font-bold text-amber-200">§3.2 / §3.3 六形态弱点加价</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button v-for="f in skrForms" :key="f.n" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="skrForm === f.n ? 'bg-purple-500 text-white border-purple-400 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="skrForm = f.n">{{ f.n }}. {{ f.name }}</button>
+              <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="skrRandomForm">随机变相</button>
+            </div>
+            <div class="font-mono text-gray-200">{{ skrCurrent.n }}. {{ skrCurrent.name }}：增益 {{ skrCurrent.buff }}（{{ skrCurrent.boost }}）</div>
+            <div class="font-mono text-rose-300">加价属性：{{ skrCurrent.weak }} · 加价受伤倍率 {{ skrCurrent.mult }}</div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
+            <div class="font-bold text-amber-200">§6.2 HP &lt; 20% 绝境超载</div>
+            <div class="flex justify-between"><span class="text-gray-400">Boss 当前 HP</span><span class="font-mono text-amber-300">{{ skrHpPct }}%</span></div>
+            <input v-model.number="skrHpPct" type="range" min="1" max="100" step="1" class="w-full accent-purple-400 cursor-pointer" />
+            <div class="font-mono" :class="skrHpPct < 20 ? 'text-rose-300' : 'text-gray-300'">{{ skrHpPct < 20 ? 'HP < 20%：阶段 3 终末绝境超载，所有属性提升 5 倍（500%）；体型限制分身大阵激活，战斗抉择弹窗开启' : (skrHpPct < 50 ? 'HP 50% ~ 20%：阶段 2 狂骨/死印觉醒' : 'HP 100% ~ 50%：阶段 1 常态交锋，自由随机流转 6 大形态') }}</div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
+            <div class="font-bold text-amber-200">§7.1 / §7.2 体型分身上限与伤害隔离</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button v-for="b in skrSizes" :key="b.size" type="button" class="px-2 py-0.5 rounded border cursor-pointer font-mono" :class="skrSize === b.size ? 'bg-purple-500 text-white border-purple-400 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="skrSize = b.size; skrCloneMsg = ''">{{ b.size }}</button>
+            </div>
+            <div class="font-mono text-gray-200">{{ skrCurrentSize.who }}（{{ skrSize }}）：战场最大容纳 {{ skrCurrentSize.total }}，最多可制造 {{ skrCurrentSize.clones }} 个分身</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="skrCloneMsg = '命中分身：仅扣除该分身自身的 HP 与临时属性；绝对隔离，主分身本体 HP 与属性毫发无损（0 伤害传导）'">攻击分身</button>
+              <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="skrCloneMsg = '命中本体：真实扣除 Boss 核心总血量'">攻击本体</button>
+              <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="skrCloneMsg = '群体攻击：分身与本体各自独立结算，分身承受其应受的群攻伤害，本体承受其应受的群攻伤害，互不相干'">群体攻击</button>
+            </div>
+            <div v-if="skrCloneMsg" class="font-mono text-cyan-200">{{ skrCloneMsg }}</div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
+            <div class="font-bold text-amber-200">§10.2 五匙动态随机洗牌（4 假 1 真）</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="skrShuffleKeys">掉落生成 / 重新洗牌</button>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button v-for="k in 5" :key="k" type="button" class="px-2 py-0.5 rounded border cursor-pointer font-mono" :disabled="skrTrueKey < 0" :class="skrKeyPicked === k - 1 ? (skrTrueKey === k - 1 ? 'border-emerald-400 bg-emerald-500/30 text-emerald-100' : 'border-rose-400 bg-rose-500/30 text-rose-100') : 'border-slate-700 bg-slate-950 text-gray-300'" @click="skrKeyPicked = k - 1">Slot {{ k - 1 }}</button>
+            </div>
+            <div class="font-mono text-gray-200">{{ skrTrueKey < 0 ? '尚未生成' : (skrKeyPicked < 0 ? '已洗牌：真钥匙槽位 true_index 已随机，点击一把钥匙查看' : (skrKeyPicked === skrTrueKey ? 'Slot ' + skrKeyPicked + '：真钥匙 · 触感冰凉彻骨，正面刻有双蛇衔尾骨纹' : 'Slot ' + skrKeyPicked + '：假钥匙（陷阱）')) }}</div>
+            <div class="text-[10px] text-gray-500">每次洗牌 true_index 重新随机（读档或重战也会重新随机）。假钥匙的外观特征文档只列类别，不在此分配。展示台不是战斗或掉落运行时。</div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- 难度分层筛选与检索 -->
@@ -4014,6 +4058,38 @@ const drainSkillLevel = ref<1 | 2 | 3>(3)
 const drainTargetType = ref<'boss' | 'normal'>('boss')
 const drainInitialValue = ref(50000)
 const drainCastCount = ref(5)
+const skrForms = [
+  { n: 0, name: '默认形态', buff: '各属性绝对平均分布', boost: '基准 100%', weak: '无加价（平衡）', mult: '1.0x' },
+  { n: 1, name: '火形态', buff: '火防、火伤、单体近战物理攻击', boost: '+40% 攻 / 80% 火抗', weak: '水属性 (Water)', mult: '2.5x' },
+  { n: 2, name: '水形态', buff: '水防、魔防、每回合再生愈合', boost: '+35% 魔防 / 80% 水抗', weak: '雷/风属性 (Thunder)', mult: '2.5x' },
+  { n: 3, name: '风雷形态', buff: '速度、ATB流速、多段连击率', boost: '+60% 速度 / 80% 风雷抗', weak: '地属性 (Earth)', mult: '2.5x' },
+  { n: 4, name: '大地形态', buff: '物防、坚韧度、护甲反震', boost: '+80% 物防 / 80% 地抗', weak: '火属性 (Fire)', mult: '2.5x' },
+  { n: 5, name: '幽暗形态', buff: '暗吸、吸血特技、暴击率与诅咒', boost: '暗吸收 / +50% 暴击', weak: '圣属性 (Holy) / 治愈', mult: '3.0x' },
+]
+const skrForm = ref(0)
+const skrCurrent = computed(() => skrForms.find(f => f.n === skrForm.value) ?? skrForms[0])
+function skrRandomForm() {
+  let n = skrForm.value
+  while (n === skrForm.value) n = Math.floor(Math.random() * 6)
+  skrForm.value = n
+}
+const skrHpPct = ref(100)
+const skrSizes = [
+  { size: 'small', who: '游荡小骷髅 / 骷髅影卫', total: 10, clones: 9 },
+  { size: 'medium', who: '标准战灵骷髅 / 敏捷死神', total: 6, clones: 5 },
+  { size: 'large', who: '高阶骸骨统帅 / 巨镰死神', total: 4, clones: 3 },
+  { size: 'giant', who: '巨大化死神（融合姿态）', total: 3, clones: 2 },
+  { size: 'boss', who: '终极史诗形态（主线关底）', total: 2, clones: 1 },
+]
+const skrSize = ref('medium')
+const skrCurrentSize = computed(() => skrSizes.find(b => b.size === skrSize.value) ?? skrSizes[1])
+const skrCloneMsg = ref('')
+const skrTrueKey = ref(-1)
+const skrKeyPicked = ref(-1)
+function skrShuffleKeys() {
+  skrTrueKey.value = Math.floor(Math.random() * 5)
+  skrKeyPicked.value = -1
+}
 const drainAttrOptions = ['HP', 'MP', '攻击', '防御', '魔力', '精神', '速度']
 const drainAttr = ref('HP')
 const drainArmorActive = ref(false)
