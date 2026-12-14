@@ -278,8 +278,19 @@
               <div class="font-bold text-emerald-300">1. 普通地图首发：古王陵 (old_kingdom_tomb)</div>
               <div class="text-gray-300">• <strong>触发步频</strong>：本次访问首场必出问答；其后每 5 场 35% 概率候选，事件后 3 场静默，问答/猜拳严格交替。</div>
               <div class="text-gray-300">• <strong>温和惩罚矩阵</strong>：前五存活出战者当前 HP/MP 减半（保底 1 HP）、六维减半持续 3 次本人有效行动；首存活者混乱 2 次本人行动；不接即死或毒。</div>
-            </div>
-            <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1">
+               <div class="mt-2 pt-2 border-t border-slate-800 space-y-1.5 text-[11px]">
+                 <div class="font-bold text-emerald-200">9.1 古王陵触发步频推演（问答 / 猜拳交替）</div>
+                 <div class="flex flex-wrap gap-1.5">
+                   <button type="button" class="px-2 py-0.5 rounded border border-emerald-500/50 bg-emerald-900/40 text-emerald-100 cursor-pointer" @click="tomb12Next">进入下一场遭遇</button>
+                   <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="tomb12Reset">新的地图访问</button>
+                 </div>
+                 <div class="font-mono text-white">本次访问第 {{ tomb12Battle }} 场 · 静默剩余 {{ tomb12Silence }} 场 · 下次事件类型：{{ tomb12NextKind }}</div>
+                 <div v-if="tomb12Msg" class="font-mono" :class="tomb12Msg.includes('触发') ? 'text-amber-300' : 'text-gray-300'">{{ tomb12Msg }}</div>
+                 <div v-if="tomb12Log.length" class="font-mono text-[10px] text-gray-400 space-y-0.5"><div v-for="(l, i) in tomb12Log" :key="i">{{ l }}</div></div>
+                 <div class="text-[10px] text-gray-500">9.1：本次访问首场必出问答；其后每 5 场以 35% 概率候选；事件后 3 场静默；成功触发后问答 / 猜拳严格交替。候选按 35% 随机。「每 5 场」按本次访问场次为 5 的倍数判定。只推演触发，不含问答题目或猜拳内容。</div>
+               </div>
+             </div>
+             <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1">
               <div class="font-bold text-amber-300">2. 显式非波次剧情白名单：第 28 章神将左右卫 (divine_generals)</div>
               <div class="text-gray-300">• <strong>我方猜拳获胜</strong>：左卫扣当前 HP 40%（保底 1 HP），跳过 2 次本人充能行动，期间整项有效物理防御为 0；右卫不动。</div>
               <div class="text-gray-300">• <strong>我方猜拳失败</strong>：执行温和矩阵后，对首存活者判即死（尊重免疫与一次不屈），随后存活前五判中毒。</div>
@@ -4805,6 +4816,38 @@ const slimeTestAttack = ref(280)
 const rps12Outcome = ref<'win' | 'lose'>('win')
 const rps12FirstImmune = ref(false)
 const rps12FirstEndure = ref(false)
+const tomb12Battle = ref(0)
+const tomb12Silence = ref(0)
+const tomb12NextKind = ref<'问答' | '猜拳'>('问答')
+const tomb12Msg = ref('')
+const tomb12Log = ref<string[]>([])
+function tomb12Trigger(reason: string) {
+  const kind = tomb12NextKind.value
+  tomb12Msg.value = '第 ' + tomb12Battle.value + ' 场：' + reason + '，触发' + kind
+  tomb12NextKind.value = kind === '问答' ? '猜拳' : '问答'
+  tomb12Silence.value = 3
+}
+function tomb12Next() {
+  tomb12Battle.value += 1
+  const n = tomb12Battle.value
+  if (n === 1) {
+    tomb12Trigger('本次访问首场必出问答')
+    tomb12Msg.value = '第 1 场：本次访问首场必出问答，触发问答'
+  } else if (tomb12Silence.value > 0) {
+    tomb12Silence.value -= 1
+    tomb12Msg.value = '第 ' + n + ' 场：事件后静默，不触发（静默剩余 ' + tomb12Silence.value + ' 场）'
+  } else if (n % 5 === 0) {
+    const roll = Math.random() < 0.35
+    if (roll) tomb12Trigger('每 5 场 35% 候选命中')
+    else tomb12Msg.value = '第 ' + n + ' 场：每 5 场 35% 候选未命中，不触发'
+  } else {
+    tomb12Msg.value = '第 ' + n + ' 场：非候选场，不触发'
+  }
+  tomb12Log.value = [tomb12Msg.value, ...tomb12Log.value].slice(0, 8)
+}
+function tomb12Reset() {
+  tomb12Battle.value = 0; tomb12Silence.value = 0; tomb12NextKind.value = '问答'; tomb12Msg.value = ''; tomb12Log.value = []
+}
 type Rps12Hand = '剪刀' | '石头' | '布'
 const rps12Hands: Rps12Hand[] = ['剪刀', '石头', '布']
 const rps12Me = ref(0)
