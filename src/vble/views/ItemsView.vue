@@ -1546,7 +1546,7 @@
         </div>
       </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs">
-        <div class="font-bold text-lime-300 text-sm">🧪 MIX-F03 / F04 / F06 独立效果窗（不改写上方三个数字栏）</div>
+        <div class="font-bold text-lime-300 text-sm">🧪 MIX-F01 / F03 / F04 / F05 / F06 独立效果窗（不改写上方三个数字栏）</div>
         <div class="font-mono text-gray-200">当前激活秘方：{{ currentForbiddenMix.id }} {{ currentForbiddenMix.product }}</div>
         <div v-if="currentForbiddenMix.id === 'MIX-F03'" class="space-y-2">
           <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="mixFxDown" class="accent-lime-400" /><span>目标队员已倒地</span></label>
@@ -1563,7 +1563,21 @@
           <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/40 text-lime-100 cursor-pointer" @click="mixFxUse">对敌全场使用</button>
           <div class="font-mono text-gray-200">{{ mixFxMist ? '对敌全场以 80% 概率附加盲目 + 沉默 + 减速（概率判定，本台不掷随机）' : '尚未使用' }}</div>
         </div>
-        <div v-else class="text-gray-400">请在上方选择 MIX-F03、MIX-F04 或 MIX-F06。F01 / F02 / F05 仍由三个数字栏显示。</div>
+        <div v-else-if="currentForbiddenMix.id === 'MIX-F01'" class="space-y-2">
+          <div class="flex justify-between"><span class="text-gray-400">当前 HP（展示用输入，不超过基础最大 HP）</span><span class="font-mono text-cyan-300">{{ mixFxCurHp }}</span></div>
+          <input v-model.number="mixFxCurHp" type="range" min="1" :max="mixSimBaseHp" step="1" class="w-full accent-cyan-400 cursor-pointer" />
+          <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/40 text-lime-100 cursor-pointer" @click="mixFxUse">使用生体龙之灵药</button>
+          <div class="font-mono text-gray-200" data-mix-f01>{{ mixFxF01 ? '单体 HP 上限提升 100%：' + mixSimBaseHp + ' × 2 = ' + (mixSimBaseHp * 2) + '；瞬时补满全部 HP：当前 HP ' + mixFxCurHp + ' → ' + (mixSimBaseHp * 2) : '尚未使用。当前 HP ' + mixFxCurHp + ' / 基础最大 HP ' + mixSimBaseHp }}</div>
+        </div>
+        <div v-else-if="currentForbiddenMix.id === 'MIX-F05'" class="space-y-2">
+          <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/40 text-lime-100 cursor-pointer" @click="mixFxUse">使用生铁硬化</button>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="mixFxKnock('击飞')">受到击飞</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="mixFxKnock('打退硬直')">受到打退硬直</button>
+          </div>
+          <div class="font-mono text-gray-200" data-mix-f05>{{ mixFxF05Msg || (mixFxF05 ? '生铁硬化生效：物理防御力提升 200%，免疫击飞与打退硬直' : '尚未使用') }}</div>
+        </div>
+        <div v-else class="text-gray-400">请在上方选择 MIX-F01、MIX-F03、MIX-F04、MIX-F05 或 MIX-F06。F02 仍由三个数字栏显示。</div>
         <div v-if="mixFxMsg" class="font-mono text-lime-200">{{ mixFxMsg }}</div>
         <div class="text-[10px] text-gray-500">效果文字取自 §2 与本页 simSummary。基础最大 MP 沿用上方只读换算，该换算只存在于推演台。展示台不是调合运行时。</div>
       </div>
@@ -3271,6 +3285,15 @@ const mixFxDown = ref(true)
 const mixFxReraise = ref(false)
 const mixFxSpellMp = ref(20)
 const mixFxMpOn = ref(false)
+const mixFxCurHp = ref(1)
+const mixFxF01 = ref(false)
+const mixFxF05 = ref(false)
+const mixFxF05Msg = ref('')
+function mixFxKnock(kind: string) {
+  mixFxF05Msg.value = mixFxF05.value
+    ? '生铁硬化生效：免疫' + kind
+    : '尚未使用生铁硬化：§2 的免疫击飞与打退硬直尚未生效'
+}
 const mixFxMist = ref(false)
 const mixFxMsg = ref('')
 function mixFxUse() {
@@ -3285,6 +3308,17 @@ function mixFxUse() {
   if (id === 'MIX-F04') {
     mixFxMpOn.value = true
     mixFxMsg.value = '法力超频：MP 上限翻倍、法术 MP 消耗减半，持续整场'
+    return
+  }
+  if (id === 'MIX-F01') {
+    mixFxF01.value = true
+    mixFxMsg.value = '生体龙之灵药：单体 HP 上限提升 100%，并瞬时补满全部 HP'
+    return
+  }
+  if (id === 'MIX-F05') {
+    mixFxF05.value = true
+    mixFxF05Msg.value = ''
+    mixFxMsg.value = '生铁硬化：物理防御力提升 200%，免疫击飞与打退硬直'
     return
   }
   if (id === 'MIX-F06') {
