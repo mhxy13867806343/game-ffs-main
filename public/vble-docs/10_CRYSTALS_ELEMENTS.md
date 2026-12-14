@@ -306,7 +306,7 @@ flowchart TD
 
 | 对象 | 出处 | 当前状态 |
 | :--- | :--- | :--- |
-| 九大行星环境修正 | §6.2、CEL-AC-04 | 本工坊未展示 |
+| 九大行星环境修正 | §6.2、CEL-AC-04 | 不在本（剧情页五行）工坊；对照见虚空天体页 [`/vble/celestial#vol10-planetary-mods-studio`](https://mhxy13867806343.github.io/game-ffs-main/#/vble/celestial#vol10-planetary-mods-studio)，矩阵文案对齐 §6.2 / `celestialConfig.ts` |
 | 接触灵碑任意对话强制 5 体群战 | CEL-AC-03 | 没有对话或开战交互，只有「5 体同台」标签 |
 
 ### 8.3 门户展示验收对照

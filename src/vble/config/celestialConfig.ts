@@ -48,15 +48,16 @@ export const voidStages: VoidStage[] = [
 ]
 
 export const solarPlanets = [
-  { name: '水星 (Mercury)', element: '极寒冰霜', effect: '冰属性抗性 +50%，受火伤增加 25%' },
-  { name: '金星 (Venus)', element: '酸蚀剧毒', effect: '每回合扣除 5% HP，附加物理破防' },
-  { name: '地球 (Earth)', element: '大地重力', effect: '免疫地震，浮空单位受到重力下坠' },
-  { name: '火星 (Mars)', element: '烈焰熔岩', effect: '火属性伤害提升 30%，附带灼烧' },
-  { name: '木星 (Jupiter)', element: '风暴雷霆', effect: '雷属性暴击率增加 25%' },
-  { name: '土星 (Saturn)', element: '石化时滞', effect: '行动速度降低 15%，抵抗击退' },
-  { name: '天王星 (Uranus)', element: '青色真空', effect: '全场青魔法效能提升 40%' },
-  { name: '海王星 (Neptune)', element: '深蓝潮汐', effect: '水属性法术消耗减半' },
-  { name: '冥王星 (Pluto)', element: '终末冥界', effect: '不死系生物全属性强化 50%' }
+  // Aligned to VOL.10 §6.2 / CEL-AC-04 (portal display source)
+  { name: '水星 (Mercury)', element: '极寒冰霜 / 水银双动', effect: '冰属性抗性 +50%，受到火属性伤害 +25%' },
+  { name: '金星 (Venus)', element: '酸蚀剧毒', effect: '每回合末扣除最大 HP 的 5%（最低保底 1 HP），附加物理破防' },
+  { name: '地球 (Earth)', element: '大地重力', effect: '全员免疫地震伤害，浮空（Float）状态被重力强制压制失效' },
+  { name: '火星 (Mars)', element: '烈焰熔岩', effect: '火属性伤害提升 +30%，火系命中附带灼烧持续扣血' },
+  { name: '木星 (Jupiter)', element: '风暴雷霆', effect: '雷属性技能暴击率 +25%' },
+  { name: '土星 (Saturn)', element: '石化时滞', effect: '全场单位 ATB 行动速度降低 15%，免疫物理击退' },
+  { name: '天王星 (Uranus)', element: '青色真空', effect: '全场青魔法（Blue Magic）伤害与治疗效能提升 +40%' },
+  { name: '海王星 (Neptune)', element: '深蓝潮汐', effect: '水属性法术与特技 MP 消耗减半（向上取整）' },
+  { name: '冥王星 (Pluto)', element: '终末冥界', effect: '不死系生物全属性强化 +50%，死之宣告初始倒计时缩短 30%' }
 ]
 
 export const fiveElements = [
