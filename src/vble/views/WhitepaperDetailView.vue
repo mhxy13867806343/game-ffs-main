@@ -758,7 +758,8 @@ onMounted(() => {
 }
 
 :deep(.markdown-body a.wp-sec-link),
-:deep(.markdown-body a.wp-doc-link) {
+:deep(.markdown-body a.wp-doc-link),
+:deep(.markdown-body a.wp-studio-link) {
   color: #67e8f9;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -766,7 +767,8 @@ onMounted(() => {
 }
 
 :deep(.markdown-body a.wp-sec-link:hover),
-:deep(.markdown-body a.wp-doc-link:hover) {
+:deep(.markdown-body a.wp-doc-link:hover),
+:deep(.markdown-body a.wp-studio-link:hover) {
   color: #a5f3fc;
 }
 </style>

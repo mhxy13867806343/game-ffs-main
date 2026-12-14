@@ -16,6 +16,8 @@
  * invent a second hash scheme.
  */
 
+import { studioHref } from './studioRoutes'
+
 const APPENDIX_LETTER_RE = /^附录\s*([A-Za-z])/
 /** ### A.2 / ### B.3 appendix subsections (letter + dotted number). */
 const APPENDIX_SUB_RE = /^([A-Za-z])\.(\d+)(?![\w.])/
@@ -480,7 +482,24 @@ export function linkifySectionRefs(html: string, docCode: string, knownIds: Set<
     blocks.push(s)
     return SLOT_OPEN + i + SLOT_CLOSE
   }
-  let work = html.replace(/<(pre|code|h[1-6])\b[\s\S]*?<\/\1>/gi, (block) => park(block))
+  let work = html
+  // Studio deep links from <code>#id</code> before code parking
+  work = work.replace(/<code>(#[A-Za-z][\w-]{1,120})<\/code>/g, (full, hashId) => {
+    const id = String(hashId).slice(1)
+    const href = studioHref(id)
+    if (!href) return full
+    return park(
+      '<a class="wp-studio-link" href="' +
+        href +
+        '" data-wp-studio="' +
+        id +
+        '"><code>' +
+        hashId +
+        '</code></a>'
+    )
+  })
+  work = work.replace(/<(pre|code|h[1-6])\b[\s\S]*?<\/\1>/gi, (block) => park(block))
+
 
   // ---- 0) Same-doc GFM TOC fragments (#一系统… / #21-形态…) -> wp-* ----
   if (opts.resolveLocalSlug) {
