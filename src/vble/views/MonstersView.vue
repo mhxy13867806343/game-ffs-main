@@ -244,6 +244,19 @@
             </div>
           </div>
         </div>
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs">
+          <div class="font-bold text-lime-300 text-sm">🐸 AMZ-AC-03 神经剧毒叠层与每回合扣血推演（最高 3 层）</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/30 text-lime-100 cursor-pointer" @click="frog22Hit('melee')">近战 / 徒手接触攻击</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/30 text-lime-100 cursor-pointer" @click="frog22Hit('ranged')">弓箭 / 投掷（非接触）</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/30 text-lime-100 cursor-pointer" @click="frog22Hit('magic')">魔法（非接触）</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/30 text-lime-100 cursor-pointer" @click="frog22Turn">经过 1 回合</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="frog22Reset">重置</button>
+          </div>
+          <div class="font-mono text-gray-200" data-frog-state>神经剧毒 {{ frog22Stacks }} / 3 层 · 攻击者 HP {{ frog22Hp }}%</div>
+          <div v-if="frog22Msg" class="font-mono text-lime-100" data-frog-msg>{{ frog22Msg }}</div>
+          <div class="text-[10px] text-gray-500">AMZ-08：近战攻击箭毒蛙的单位叠加 1 层神经剧毒，每层每回合扣除 8% HP，最高 3 层；弓箭、投掷或魔法等非接触攻击不触发接触中毒。HP 以 100% 起始的百分比显示。文档未写中毒持续时间与解除方式，此处不设。展示台不是战斗运行时。</div>
+        </div>
       </div>
     </div>
 
@@ -4328,6 +4341,22 @@ const filteredBestiaryChapters = computed(() => {
   )
 })
 
+const frog22Stacks = ref(0)
+const frog22Hp = ref(100)
+const frog22Msg = ref('')
+function frog22Hit(kind: string) {
+  if (kind !== 'melee') { frog22Msg.value = '非接触攻击：不触发接触中毒，仍为 ' + frog22Stacks.value + ' 层'; return }
+  if (frog22Stacks.value >= 3) { frog22Msg.value = '近战接触：已是最高 3 层，不再叠加'; return }
+  frog22Stacks.value += 1
+  frog22Msg.value = '近战接触：叠加 1 层神经剧毒，当前 ' + frog22Stacks.value + ' 层'
+}
+function frog22Turn() {
+  if (frog22Stacks.value === 0) { frog22Msg.value = '经过 1 回合：没有神经剧毒，不扣 HP'; return }
+  const loss = frog22Stacks.value * 8
+  frog22Hp.value = Math.max(0, frog22Hp.value - loss)
+  frog22Msg.value = '经过 1 回合：' + frog22Stacks.value + ' 层 × 8% = 扣除 ' + loss + '% HP，攻击者 HP ' + frog22Hp.value + '%'
+}
+function frog22Reset() { frog22Stacks.value = 0; frog22Hp.value = 100; frog22Msg.value = '' }
 // VOL.22 §7-§8 亚马逊雨林十大生境生物 (AMZ-01~10) 参数表、科学辟谣与库鲁皮拉状态机工坊 (v2.2.370)
 const scrollToVol22AmazonStudio = () => {
   document.getElementById('vol22-amazon-ecology-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
