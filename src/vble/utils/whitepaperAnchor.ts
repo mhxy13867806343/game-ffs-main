@@ -849,6 +849,21 @@ export function linkifySectionRefs(html: string, docCode: string, knownIds: Set<
     return park(out)
   })
 
+  // ---- 5a0) §4、§6、9.3 — bare decimals in a § / 顿号 list ----
+  work = work.replace(/§(\s*)(\d+(?:\.\d+)*)((?:\s*[、，,/／]\s*(?:§\s*)?\d+(?:\.\d+)*)+)/g, (full, sp0, first, rest) => {
+    const id0 = sectionIdFromNumber(first)
+    let out = knownIds.has(id0) ? mkSame(docCode, id0, '§' + sp0 + first) : '§' + sp0 + first
+    let any = knownIds.has(id0)
+    out += rest.replace(/([、，,/／]\s*)(?:§(\s*))?(\d+(?:\.\d+)*)/g, (seg: string, sep: string, sp: string, num: string) => {
+      const id = sectionIdFromNumber(num)
+      if (!knownIds.has(id)) return seg
+      any = true
+      const label = sp != null ? '§' + sp + num : num
+      return sep + mkSame(docCode, id, label)
+    })
+    return any ? park(out) : full
+  })
+
   // ---- 5a) Same-volume「见 6.3 节」(no 第/§ prefix) ----
   work = work.replace(/见(\s*)(\d+(?:\.\d+)*)(\s*节)/g, (full, sp, num, jie) => {
     const id = sectionIdFromNumber(num)
