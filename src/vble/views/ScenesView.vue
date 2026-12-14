@@ -3555,7 +3555,7 @@ const skyCity15Scenes = [
   { id: 'sky_city_dragon_roost', name: '飞龙栖息圣所', metrics: '62 身体 / 36 路线', status: '四灰石柱与空场静态组件已验' },
   { id: 'sky_city_archive', name: '天界失落大图书馆', metrics: '68 身体 / 20 路线', status: '四书架、木桌、木地板与五实墙（南口单入口室内景）' },
   { id: 'sky_city_council_chamber', name: '长老议事厅', metrics: '68 身体 / 20 路线', status: '普通桌、四白金柱、木地板与五墙（南口单入口室内景）' },
-  { id: 'sky_city_zenith_throne', name: '苍穹之巅御座', metrics: '96×64 宝座 + 四柱', status: '御座厅静态组件已验（十五景 30/30、110,923 断言全通过）' }
+  { id: 'sky_city_zenith_throne', name: '苍穹之巅御座', metrics: '96×64 宝座 + 四柱', status: '御座厅静态组件已验（南口单入口室内景；十五景 30/30、110,923 断言全通过）' }
 ]
 
 
