@@ -252,6 +252,18 @@
               <div class="font-mono" :class="bosTurn % 5 === 0 ? (simReaperJudgeTriggered ? 'text-rose-300' : 'text-emerald-300') : 'text-gray-400'">
                 {{ bosTurn % 5 === 0 ? ('turn % 5 == 0：回合初比对，' + (simReaperJudgeTriggered ? 'max(ΔHP, ΔMP) > 30% → 立即对差值最大者施放【灵魂断头台】' : 'max(ΔHP, ΔMP) ≤ 30% → 不施放')) : ('turn % 5 = ' + (bosTurn % 5) + '：非每满 5 回合，不进行天平裁决') }}
               </div>
+              <div class="mt-2 pt-2 border-t border-slate-800 space-y-2" data-guillotine-target>
+                <div class="font-bold text-rose-200">§8.1 差值最大者（出战位）</div>
+                <div v-for="m in guillotineMembers" :key="m.id" class="grid grid-cols-[72px_1fr_1fr] gap-2 items-center">
+                  <span class="font-mono text-gray-300">出战位 {{ m.id }}</span>
+                  <label class="flex items-center gap-1">ΔHP% <input v-model.number="m.dhp" type="range" min="0" max="95" step="5" class="flex-1 accent-rose-400 cursor-pointer" /></label>
+                  <label class="flex items-center gap-1">ΔMP% <input v-model.number="m.dmp" type="range" min="0" max="95" step="5" class="flex-1 accent-cyan-400 cursor-pointer" /></label>
+                </div>
+                <div class="font-mono text-[11px] text-gray-300" data-guillotine-scores>{{ guillotineScores }}</div>
+                <div class="font-mono" data-guillotine-pick>{{ guillotinePickMsg }}</div>
+                <div class="text-[10px] text-gray-500">条文写「立即对差值最大者施放」。本台用出战位 1～4 的个人 max(ΔHP%, ΔMP%) 指定目标；并列最大时条文未给出决胜规则，本台列出全部并列位。角色姓名与 WLD-C02 无关，不在此裁定。</div>
+              </div>
+
             </div>
             <div class="mt-2 pt-2 border-t border-slate-800 space-y-2">
               <div class="font-bold text-cyan-200">§8.2 反击堆栈推演（BOS-AC-04）</div>
@@ -4395,6 +4407,21 @@ const vol03BossSheet = [
   { tier: 'T4', id: 'neo-exdeath', name: '新·艾克斯德斯', location: '次元之隙 终焉虚无核心', hp: '220,000 (4部位)', phases: '2', weakness: '4部位弱点各异', loot: '通关殿堂、二周目真·深渊解锁' }
 ]
 
+const guillotineMembers = ref([
+  { id: 1, dhp: 35, dmp: 10 },
+  { id: 2, dhp: 20, dmp: 5 },
+  { id: 3, dhp: 15, dmp: 25 },
+  { id: 4, dhp: 5, dmp: 0 }
+])
+const guillotineScores = computed(() => guillotineMembers.value.map(m => '出战位 ' + m.id + ' max=' + Math.max(m.dhp, m.dmp) + '%').join(' · '))
+const guillotinePickMsg = computed(() => {
+  if (bosTurn.value % 5 !== 0) return '非每满 5 回合：不进行天平裁决，不指定目标'
+  const scores = guillotineMembers.value.map(m => ({ id: m.id, score: Math.max(m.dhp, m.dmp) }))
+  const top = Math.max(...scores.map(s => s.score))
+  if (top <= 30) return 'max(ΔHP, ΔMP) ≤ 30%：不施放【灵魂断头台】'
+  const winners = scores.filter(s => s.score === top).map(s => '出战位 ' + s.id)
+  return '立即对差值最大者施放【灵魂断头台】：' + winners.join('、') + '（个人 max=' + top + '%）'
+})
 const simDeltaHpPct = ref(35)
 const simDeltaMpPct = ref(20)
 
