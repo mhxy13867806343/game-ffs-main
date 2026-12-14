@@ -862,6 +862,20 @@ export function linkifySectionRefs(html: string, docCode: string, knownIds: Set<
     if (!id || !knownIds.has(id)) return full
     return mkSame(docCode, id, full)
   })
+  // ---- 5b) 附录 B / C (bare letters after the first 附录) ----
+  work = work.replace(/(附录\s*)([A-Za-z])((?:\s*[／/]\s*[A-Za-z](?![A-Za-z.\d]))+)/g, (full, prefix, first, rest) => {
+    const id0 = appendixIdFromLetter(first)
+    let out = knownIds.has(id0) ? mkSame(docCode, id0, prefix + first) : prefix + first
+    let any = knownIds.has(id0)
+    out += rest.replace(/([／/]\s*)([A-Za-z])/g, (seg: string, sep: string, letter: string) => {
+      const id = appendixIdFromLetter(letter)
+      if (!knownIds.has(id)) return seg
+      any = true
+      return sep + mkSame(docCode, id, letter)
+    })
+    return any ? park(out) : full
+  })
+
   work = work.replace(APP_TOKEN_RE, (full, letter) => {
     const id = appendixIdFromLetter(letter)
     if (!knownIds.has(id)) return full
