@@ -613,6 +613,59 @@ export function linkifySectionRefs(html: string, docCode: string, knownIds: Set<
     work = out
   }
 
+
+  // ---- 2c) 「VOL.15 §3 / 附录 A」 → named volume (same or cross) ----
+  {
+    let out = ''
+    let pos = 0
+    VOL_NUM_RE.lastIndex = 0
+    let vm: RegExpExecArray | null
+    while ((vm = VOL_NUM_RE.exec(work))) {
+      out += work.slice(pos, vm.index)
+      const volLabel = vm[0]
+      const n = Number(vm[1])
+      const targetCode = opts.resolveVolumeNumber?.(n) ?? null
+      const after = work.slice(vm.index + volLabel.length)
+      const refMatch = matchLeadAndRefList(after)
+      const bareCn = !refMatch ? matchLeadAndBareCn(after) : null
+      if (!targetCode || (!refMatch && !bareCn)) {
+        out += volLabel
+        pos = vm.index + volLabel.length
+        continue
+      }
+      const targetIds = targetCode === docCode ? knownIds : opts.getTargetIds?.(targetCode) ?? null
+      const cross = targetCode !== docCode
+      if (refMatch) {
+        let body = refMatch.list
+        if (targetIds) {
+          const linked = linkifyRefList(refMatch.list, targetCode, targetIds, cross)
+          if (linked) body = linked
+        }
+        // Always park following refs for a resolved VOL.N so a later same-volume
+        // pass cannot steal a foreign volume's § list.
+        out += park(volLabel + refMatch.lead + body)
+        pos = vm.index + volLabel.length + refMatch.len
+        VOL_NUM_RE.lastIndex = pos
+        continue
+      }
+      if (bareCn) {
+        if (targetIds && targetIds.has(bareCn.id)) {
+          const mk = cross ? mkCross : mkSame
+          out += park(volLabel + bareCn.lead + mk(targetCode, bareCn.id, bareCn.num) + bareCn.close)
+        } else {
+          out += park(volLabel + bareCn.lead + bareCn.num + bareCn.close)
+        }
+        pos = vm.index + volLabel.length + bareCn.len
+        VOL_NUM_RE.lastIndex = pos
+        continue
+      }
+      out += volLabel
+      pos = vm.index + volLabel.length
+    }
+    out += work.slice(pos)
+    work = out
+  }
+
   // ---- 3) Same-volume「附录 D 之后的「门户站点对照」」 ----
   {
     const AFTER_PORTAL_G = /附录\s*([A-Za-z])\s*之后的「门户站点对照」/g
