@@ -1505,6 +1505,19 @@
           </button>
         </div>
 
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-mix-reverse>
+          <div class="font-bold text-amber-200 text-sm">📜 mixRecipes.ts 仅有、§2 未收录的 3 条反向映射</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+            <div v-for="r in mixRecipesOnlyThree" :key="r.name" class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1">
+              <div class="font-bold text-white">{{ r.name }}</div>
+              <div class="font-mono text-cyan-300">{{ r.itemA }} + {{ r.itemB }}</div>
+              <div class="text-gray-300">{{ r.effect }}</div>
+              <div class="font-mono text-[10px] text-amber-300">tier {{ r.tier }} · §2 无同名同素材条目</div>
+            </div>
+          </div>
+          <div class="text-[10px] text-gray-500">9.2：这三条来自 mixRecipes.ts，推演台以前只从 §2 卡片做单向对照。本卡只做反向展示，不把它们写成 §2 别名，也不在裁定前删除或改写任一侧。「恢复药」与本卷「回复药」用字是否同一道具仍未裁定，本对照按原文照录。</div>
+        </div>
+
         <!-- 选中禁忌秘方实时战斗突破模拟器 -->
         <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 grid grid-cols-1 lg:grid-cols-3 gap-4 items-center">
           <div class="space-y-2">
@@ -1744,6 +1757,7 @@ import { useGameStore } from '../stores/gameStore'
 import { usePagination } from '@/composables/usePagination'
 import { getGodotNoticesByListPath } from '../config/godotNoticesConfig'
 import { mixRecipes } from '../config/mixRecipes'
+const mixRecipesOnlyThree = mixRecipes.filter(r => ['圣水炸弹 (Holy Water Bomb)', '龙之吐息 (Dragon Breath)', '生命灵药 (Elixir Mix)'].includes(r.name))
 
 import { useMessage } from 'naive-ui'
 
