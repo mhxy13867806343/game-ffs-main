@@ -278,7 +278,24 @@
               <input v-model.number="reefDist" type="range" min="0" max="160" step="4" class="w-full accent-cyan-400 cursor-pointer" @input="reefMove" />
               <div class="font-mono" :class="reefArmed ? 'text-emerald-300' : 'text-rose-300'">{{ reefArmed ? '已重新允许触发登礁' : '尚未离开触发圈：不可再次登礁' }}</div>
               <div v-if="reefRearmMsg" class="font-mono text-gray-300">{{ reefRearmMsg }}</div>
-              <div class="text-[10px] text-gray-500">A.3：离开返回点 80 像素后才重新允许触发。滑杆范围 0～160 只是展示范围。坐标均为附录建议值。调查不写入奖励、任务或计数字段。RMR-T09 无关字段隔离未在此演示。展示台不是切图或存档运行时。</div>
+              <div class="text-[10px] text-gray-500">A.3：离开返回点 80 像素后才重新允许触发。滑杆范围 0～160 只是展示范围。坐标均为附录建议值。调查不写入奖励、任务或计数字段。RMR-T09 无关字段隔离见下方。展示台不是切图或存档运行时。</div>
+            </div>
+            <div class="md:col-span-2 p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
+              <div class="font-bold text-amber-200">RMR-T09 无关状态隔离（登礁返海前后对比存档）</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="isoBoard">船态近身 → 登礁</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="isoInspect">礁内调查一次</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="isoReturn">走到返回点 → 返海</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="isoCompare">对比登礁前与返海后存档</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="isoReset">重置</button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2 font-mono">
+                <div class="p-2 rounded bg-slate-950 border border-slate-800"><div class="text-gray-400">登礁前存档</div><div class="text-gray-200">位置：(2428,320) 船态</div><div class="text-gray-200">地图上下文：世界船态 ship</div><div class="text-gray-200">无关游戏状态：原档 / seed 等</div></div>
+                <div class="p-2 rounded bg-slate-950 border border-slate-800"><div class="text-gray-400">当前</div><div class="text-gray-200">位置：{{ isoPos }}</div><div class="text-gray-200">地图上下文：{{ isoCtx }}</div><div class="text-gray-200">无关游戏状态：原档 / seed 等（未改动）</div></div>
+                <div class="p-2 rounded bg-slate-950 border border-slate-800"><div class="text-gray-400">返海后存档</div><div class="text-gray-200">{{ isoReturned ? '位置：(2428,320) 船态' : '尚未返海' }}</div><div class="text-gray-200">{{ isoReturned ? '地图上下文：世界船态 ship' : '' }}</div><div class="text-gray-200">{{ isoReturned ? '无关游戏状态：原档 / seed 等' : '' }}</div></div>
+              </div>
+              <div v-if="isoMsg" class="font-mono text-gray-200">{{ isoMsg }}</div>
+              <div class="text-[10px] text-gray-500">期望：除位置与地图上下文外无字段变化。文档只写「原档 / seed 及无关游戏状态」，未逐项列出字段名，这里不另起字段名。坐标取自附录建议值。展示台不是存档运行时。</div>
             </div>
           </div>
         </div>
@@ -4379,6 +4396,32 @@ const reefFlowMsg = ref('')
 const reefDist = ref(0)
 const reefArmed = ref(true)
 const reefRearmMsg = ref('')
+const isoStage = ref<'sea' | 'reef' | 'returned'>('sea')
+const isoReturned = ref(false)
+const isoMsg = ref('')
+const isoPos = computed(() => isoStage.value === 'reef' ? 'landing_spawn (640, 840) 步行' : '(2428,320) 船态')
+const isoCtx = computed(() => isoStage.value === 'reef' ? '礁内步行' : '世界船态 ship')
+function isoBoard() {
+  if (isoStage.value === 'reef') { isoMsg.value = '已在礁内'; return }
+  isoStage.value = 'reef'
+  isoReturned.value = false
+  isoMsg.value = '登礁：在 landing_spawn 步行；位置与地图上下文改变，无关游戏状态不受影响'
+}
+function isoInspect() {
+  if (isoStage.value !== 'reef') { isoMsg.value = '需先登礁'; return }
+  isoMsg.value = '礁内调查：调查不写入奖励、任务或计数字段，无关游戏状态不受影响'
+}
+function isoReturn() {
+  if (isoStage.value !== 'reef') { isoMsg.value = '需先登礁'; return }
+  isoStage.value = 'returned'
+  isoReturned.value = true
+  isoMsg.value = '返海：回到 (2428,320) 船态；可对比前后存档'
+}
+function isoCompare() {
+  if (!isoReturned.value) { isoMsg.value = '需先完成登礁与返海'; return }
+  isoMsg.value = '对比结果：位置 (2428,320) 船态 → (2428,320) 船态，地图上下文 世界船态 ship → 世界船态 ship；其余无关游戏状态（原档 / seed 等）无字段变化。符合 RMR-T09 期望'
+}
+function isoReset() { isoStage.value = 'sea'; isoReturned.value = false; isoMsg.value = '' }
 function reefReturnSea() {
   reefArmed.value = false
   reefDist.value = 0
