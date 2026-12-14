@@ -256,6 +256,7 @@
             'text-[0.95rem] leading-[1.8]': fontSizeLevel === 'normal',
             'text-[1.08rem] leading-[1.95]': fontSizeLevel === 'large'
           }"
+          @click="onArticleClick"
         >
           <div v-html="renderedMarkdown" class="markdown-body"></div>
         </div>
@@ -285,11 +286,17 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, onMounted } from 'vue'
+import { ref, computed, watch, onMounted, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
 import { useMessage } from 'naive-ui'
 import { marked } from 'marked'
 import { whitepapersList, type WhitepaperDoc } from '../config/docsConfig'
+import {
+  collectHeadingAnchors,
+  extractWhitepaperSectionAnchorFromHash,
+  linkifySectionRefs
+} from '../utils/whitepaperAnchor'
+import { scrollToStudioAnchor } from '../utils/studioAnchor'
 
 const route = useRoute()
 const message = useMessage()
@@ -342,32 +349,10 @@ const isAppendixHeading = (text: string) => {
 
 const tocHeadings = computed<TocHeading[]>(() => {
   if (!rawMarkdownContent.value) return []
-  const lines = rawMarkdownContent.value.split('\n')
-  const list: TocHeading[] = []
-  let inCodeBlock = false
-  let idx = 0
-
-  for (const line of lines) {
-    if (line.trim().startsWith('```')) {
-      inCodeBlock = !inCodeBlock
-      continue
-    }
-    if (inCodeBlock) continue
-
-    const m = line.match(/^(#{2,3})\s+(.+?)\s*$/)
-    if (m) {
-      const level = m[1].length as 2 | 3
-      const cleanText = m[2].replace(/[`*_~]/g, '').trim()
-      const id = `wp-heading-${idx++}`
-      list.push({
-        id,
-        level,
-        text: cleanText,
-        isAppendix: isAppendixHeading(cleanText)
-      })
-    }
-  }
-  return list
+  return collectHeadingAnchors(rawMarkdownContent.value).map((h) => ({
+    ...h,
+    isAppendix: isAppendixHeading(h.text)
+  }))
 })
 
 const appendixCount = computed(() => tocHeadings.value.filter(h => h.isAppendix).length)
@@ -387,6 +372,27 @@ const scrollToHeading = (id: string) => {
   }
 }
 
+const replaceSectionHash = (id: string) => {
+  if (!doc.value || typeof window === 'undefined') return
+  const next = '#/vble/docs/' + doc.value.code + '#' + id
+  const current = window.location.pathname + window.location.search + window.location.hash
+  const target = window.location.pathname + window.location.search + next
+  if (current === target) return
+  history.replaceState(history.state, '', target)
+}
+
+const onArticleClick = (event: MouseEvent) => {
+  const target = event.target as HTMLElement | null
+  const link = target?.closest?.('a.wp-sec-link') as HTMLAnchorElement | null
+  if (!link) return
+  const id = link.getAttribute('data-wp-anchor')
+  if (!id) return
+  event.preventDefault()
+  scrollToHeading(id)
+  replaceSectionHash(id)
+}
+
+
 const matchCount = computed(() => {
   if (!searchKeyword.value.trim() || !rawMarkdownContent.value) return 0
   const q = searchKeyword.value.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -397,20 +403,24 @@ const matchCount = computed(() => {
 
 const renderedMarkdown = computed(() => {
   if (!rawMarkdownContent.value) return ''
+  const anchors = collectHeadingAnchors(rawMarkdownContent.value)
   let html = marked.parse(rawMarkdownContent.value) as string
   let headingIdx = 0
   html = html.replace(/<h([23])([^>]*)>/gi, (_full, level, attrs) => {
-    const id = `wp-heading-${headingIdx++}`
-    return `<h${level}${attrs} id="${id}" class="scroll-mt-24">`
+    const id = anchors[headingIdx]?.id || ('wp-h-fallback-' + headingIdx)
+    headingIdx++
+    const cleaned = String(attrs).replace(/\s*id=(["']).*?\1/gi, '')
+    return '<h' + level + cleaned + ' id="' + id + '" class="scroll-mt-24">'
   })
+  const code = doc.value?.code || docCode.value
+  html = linkifySectionRefs(html, code, new Set(anchors.map((a) => a.id)))
   if (searchKeyword.value.trim()) {
     const q = searchKeyword.value.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-    const reg = new RegExp(`(?![^<]*>)(${q})`, 'gi')
+    const reg = new RegExp('(?![^<]*>)(' + q + ')', 'gi')
     html = html.replace(reg, '<mark class="bg-amber-400 text-slate-950 px-1 py-0.5 rounded font-bold shadow-sm">$1</mark>')
   }
   return html
 })
-
 const wordCount = computed(() => {
   return rawMarkdownContent.value.length || 0
 })
@@ -418,6 +428,20 @@ const wordCount = computed(() => {
 const readingTimeMinutes = computed(() => {
   return Math.max(1, Math.ceil(wordCount.value / 400))
 })
+
+const scrollToSectionAnchorFromHash = (attempts = 0) => {
+  const section = extractWhitepaperSectionAnchorFromHash()
+  if (!section) return
+  const el = document.getElementById(section)
+  if (el) {
+    activeHeadingId.value = section
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    return
+  }
+  if (attempts < 30) {
+    window.setTimeout(() => scrollToSectionAnchorFromHash(attempts + 1), 80)
+  }
+}
 
 const fetchMarkdownContent = async () => {
   if (!doc.value) return
@@ -436,6 +460,10 @@ const fetchMarkdownContent = async () => {
       throw new Error(`加载白皮书失败 (HTTP ${res.status})`)
     }
     rawMarkdownContent.value = await res.text()
+    await nextTick()
+    scrollToSectionAnchorFromHash()
+    const section = extractWhitepaperSectionAnchorFromHash()
+    if (section) scrollToStudioAnchor(section)
   } catch (err: any) {
     docError.value = err?.message || '读取白皮书文件异常，请检查网络或重试。'
   } finally {
@@ -589,5 +617,16 @@ onMounted(() => {
 
 :deep(.markdown-body tr:nth-child(even)) {
   background-color: rgba(15, 23, 42, 0.4);
+}
+
+:deep(.markdown-body a.wp-sec-link) {
+  color: #67e8f9;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+:deep(.markdown-body a.wp-sec-link:hover) {
+  color: #a5f3fc;
 }
 </style>

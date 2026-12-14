@@ -211,6 +211,29 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-portal-section-anchor-2026-12-14',
+    version: 'portal-2026-12-14',
+    date: '2026-12-14',
+    title: '门户阅览室：卷内 §／附录引用可跳到对应标题，锚点按章节号稳定生成',
+    category: 'ui',
+    categoryName: '门户阅览与交互',
+    icon: '🔗',
+    tagType: 'success',
+    description:
+      '对齐《25_MASTER_GAME_DESIGN_DOCUMENT.md》§8 已写明的阅览室限制：原先标题临时标成 wp-heading-N，增删标题后编号会变，点「§」不能指望滚到那一节。现按标题中的章节号／附录字母生成稳定锚点（如 wp-sec-8、wp-appendix-d）；正文里的「§N」「§N.M」「附录 X」在对应标题存在时变为可点击引用，双段哈希 #/vble/docs/{code}#wp-sec-N 刷新后也会尝试落到该节。不改工坊深链与「只看附录」既有行为。',
+    highlights: [
+      '标题锚点改由章节号／附录字母生成，不再使用会随增删漂移的 wp-heading-N',
+      '卷内「§N」「附录 X」在存在对应标题时可点击滚动',
+      '支持 #/vble/docs/{code}#wp-sec-N 深链；与工坊第二段 #studio-id 共用哈希槽位、互不改写',
+      '紧跟跨卷链接后的 § 引用不误链到本卷同号章节'
+    ],
+    relatedLinks: [
+      { label: 'VOL.25 §8（阅览说明）', path: '/vble/docs/25_MASTER_GAME_DESIGN_DOCUMENT#wp-sec-8', icon: '📖' },
+      { label: 'VOL.23 附录 D', path: '/vble/docs/23_RUIN_METEOR_REEF#wp-appendix-d', icon: '📎' },
+      { label: '白皮书目录', path: '/vble/docs', icon: '📚' }
+    ]
+  },
+  {
     id: 'up-portal-studio-scroll-appendix-btn-2026-12-12',
     version: 'portal-2026-12-12',
     date: '2026-12-12',
