@@ -686,7 +686,16 @@
               <n-tag size="tiny" type="info">{{ activeDoc?.category }}</n-tag>
             </div>
 
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <a
+                v-for="e in docEntryLinks"
+                :key="e.href"
+                :href="e.href"
+                class="px-2.5 py-1.5 rounded-lg bg-cyan-950/60 hover:bg-cyan-900/70 text-cyan-200 text-xs font-semibold flex items-center gap-1 border border-cyan-700/50 transition-colors no-underline"
+              >
+                <span>🔗</span>
+                <span>文中入口: {{ e.shortLabel }}</span>
+              </a>
               <a
                 v-if="activeDoc"
                 :href="`./vble-docs/${activeDoc.code}.md`"
@@ -698,7 +707,6 @@
               </a>
             </div>
           </div>
-
           <!-- 正文 Markdown 解析区 -->
           <article
             class="markdown-body p-2"
@@ -1243,6 +1251,30 @@ const copiedCode = ref(false)
 const crossDocIds = ref<Record<string, Set<string>>>({})
 const crossPortalAfter = ref<Record<string, Record<string, string>>>({})
 const crossAppendixLetter = ref<Record<string, Record<string, string>>>({})
+
+
+const docEntryLinks = computed(() => {
+  const md = rawMarkdownContent.value
+  if (!md) return [] as { href: string; studio: string; shortLabel: string }[]
+  const out: { href: string; studio: string; shortLabel: string }[] = []
+  const seen = new Set<string>()
+  for (const line of md.split('\n')) {
+    if (!/\*\*入口\*\*/.test(line)) continue
+    const re = /(?:#\/vble\/|\/vble\/)([A-Za-z0-9_\-\/]+)#([A-Za-z][\w-]*)/g
+    let m: RegExpExecArray | null
+    while ((m = re.exec(line))) {
+      const page = m[1].replace(/^\/+/, '')
+      const studio = m[2]
+      const key = page + '#' + studio
+      if (seen.has(key)) continue
+      seen.add(key)
+      const shortLabel = studio.length > 28 ? studio.slice(0, 26) + '…' : studio
+      out.push({ href: '#/vble/' + page + '#' + studio, studio, shortLabel })
+      if (out.length >= 4) return out
+    }
+  }
+  return out
+})
 
 const docsList = computed(() => whitepapersList)
 
