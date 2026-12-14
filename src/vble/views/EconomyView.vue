@@ -4402,10 +4402,11 @@ const isUnsealSchemaValid = computed(() => {
 const idRange = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i)
 
 const legendaryCategories = [
-  { title: '已确认旧来源保留', ids: [2077, 2079, 2086], rule: '阿波罗之琴(琴圣)、赫尔墨斯靴(30,000G+鬼宫)、村正(鬼宫5F单次宝箱)' },
-  { title: '封印祭坛新神兵', ids: idRange(2100, 2110), rule: '四石板额度 3/3/3/2；阿波罗石台仅作琴圣说明不扣点' },
-  { title: '极罕尾巴专属兑换', ids: idRange(2113, 2119), rule: '粉/灰/红/金/蓝/黄/绿 1尾→1件；银尾仅显示村正鬼宫5F只读线索' },
-  { title: '主角专属与终极遗物', ids: [...idRange(2111, 2112), ...idRange(2120, 2124)], rule: 'Ribbon/Genji 与五主角试炼专属（按已收录编号计件）；英雄护身符暂缓、未收录编号' }
+  { title: '已确认旧来源保留', ids: [2077, 2079, 2086], deferredCount: 0, rule: '阿波罗之琴(琴圣)、赫尔墨斯靴(30,000G+鬼宫)、村正(鬼宫5F单次宝箱)' },
+  { title: '封印祭坛新神兵', ids: idRange(2100, 2110), deferredCount: 0, rule: '四石板额度 3/3/3/2；阿波罗石台仅作琴圣说明不扣点' },
+  { title: '极罕尾巴专属兑换', ids: idRange(2113, 2119), deferredCount: 0, rule: '粉/灰/红/金/蓝/黄/绿 1尾→1件；银尾仅显示村正鬼宫5F只读线索' },
+  // VOL.16 §11 / LEG-PORTAL-01: 2 relics + 5 exclusives + 1 deferred 护身符 = 8; four cards sum to 29
+  { title: '主角专属与终极遗物', ids: [...idRange(2111, 2112), ...idRange(2120, 2124)], deferredCount: 1, rule: 'Ribbon/Genji 与五主角试炼专属（按已收录编号计件）；英雄护身符暂缓、未收录编号' }
 ].map((cat) => {
   const runs: number[][] = []
   for (const id of cat.ids) {
@@ -4416,7 +4417,7 @@ const legendaryCategories = [
   const range = runs
     .map((run) => (run.length === 1 ? String(run[0]) : run[0] + ' .. ' + run[run.length - 1]))
     .join(' / ')
-  return { ...cat, count: cat.ids.length, range }
+  return { ...cat, count: cat.ids.length + (cat.deferredCount || 0), range }
 })
 
 const sealedAltarCategory = legendaryCategories[1]
