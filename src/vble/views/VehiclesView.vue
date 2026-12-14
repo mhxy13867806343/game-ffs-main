@@ -269,6 +269,58 @@
             </div>
           </div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-3 text-xs">
+          <div class="font-bold text-lime-300 text-sm">🧪 §7 VH-01 / VH-02 / VH-04 / VH-05 验收推演</div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1.5">
+              <div class="font-bold text-lime-200">VH-01 骑乘期间 0 次随机遇敌</div>
+              <div class="flex flex-wrap gap-1">
+                <button v-for="v in vh01Vehicles" :key="v.name" type="button" class="px-1.5 py-0.5 rounded border cursor-pointer" :class="vh01Pick === v.name ? 'bg-lime-500 text-slate-950 border-lime-400 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="vh01Select(v.name)">{{ v.name }}</button>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/30 text-lime-100 cursor-pointer" @click="vh01Move(1)">移动 1 步</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/30 text-lime-100 cursor-pointer" @click="vh01Move(100)">移动 100 步</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/30 text-lime-100 cursor-pointer" @click="vh01Move(2000)">连续移动至 2000 步</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="vh01Reset">重置</button>
+              </div>
+              <div class="font-mono text-gray-200" data-vh01>已移动 {{ vh01Steps }} 步 · 遇敌计数 {{ vh01Enc }} · §5 遇敌率 {{ vh01Rate }}</div>
+              <div v-if="vh01Msg" class="font-mono text-lime-100">{{ vh01Msg }}</div>
+              <div class="text-[10px] text-gray-500">VH-01：骑乘陆行鸟 / 飞空艇期间 0 次随机遇敌；连续移动 2000 步，遇敌计数 = 0。§5 中黄色陆行鸟、黑色陆行鸟、魔导飞空艇、双月星际飞空艇遇敌率均为 0%，故只列这四种。步数手动推进。</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1.5">
+              <div class="font-bold text-lime-200">VH-02 黑色陆行鸟只能在密林降落</div>
+              <div class="flex flex-wrap gap-1">
+                <button v-for="(row, idx) in vol06TerrainMatrix" :key="row.terrain" type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/30 text-lime-100 cursor-pointer" @click="vh02Try(idx)">{{ row.terrain }}</button>
+              </div>
+              <div class="font-mono text-gray-200" data-vh02>已尝试 {{ vh02Tried.length }} / 9 类地形 · 非密林被拒绝 {{ vh02Rejected }} / 8</div>
+              <div v-if="vh02Msg" class="font-mono text-lime-100">{{ vh02Msg }}</div>
+              <div class="text-[10px] text-gray-500">VH-02：在其他 8 类地形尝试下车，全部被拒绝。按 §5.1 矩阵：密林为 ●，○ 禁止停靠并保持 Riding，✘ 不可通行。</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1.5">
+              <div class="font-bold text-lime-200">VH-04 存档 / 读档后载具位置一致</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/30 text-lime-100 cursor-pointer" @click="vh04Save">存档</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/30 text-lime-100 cursor-pointer" @click="vh04Load">读档</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="vh04Reset">重置</button>
+              </div>
+              <div class="font-mono text-gray-200" data-vh04>当前：{{ vh04Text(vh04Now) }}</div>
+              <div class="font-mono text-gray-300">存档：{{ vh04Saved ? vh04Text(vh04Saved) : '尚未存档' }}</div>
+              <div v-if="vh04Msg" class="font-mono text-lime-100">{{ vh04Msg }}</div>
+              <div class="text-[10px] text-gray-500">VH-04：存档 / 读档后载具位置一致，坐标误差 = 0 格。位置取 §6.2 示例 vehicle_positions：ship world_1 (128, 64)，airship world_2 (40, 211)。展示台不读写真实存档。</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1.5">
+              <div class="font-bold text-lime-200">VH-05 剧情强制下车后载具可找回</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/30 text-lime-100 cursor-pointer" @click="vh05Force">剧情强制下车</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/30 text-lime-100 cursor-pointer" @click="vh05End">剧情结束</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="vh05Reset">重置</button>
+              </div>
+              <div class="font-mono text-gray-200" data-vh05>状态：{{ vh05State }}</div>
+              <div v-if="vh05Msg" class="font-mono text-lime-100">{{ vh05Msg }}</div>
+              <div class="text-[10px] text-gray-500">§6.1：剧情强制下车时载具坐标写入存档 vehicle_positions 字典，剧情结束后按原坐标恢复。VH-05：剧情结束后世界地图图标存在且可交互。示例坐标同上，不另造位置。</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -4548,6 +4600,61 @@ const vol06TerrainMatrix = [
   { terrain: '深海海沟', cells: ['✘', '✘', '✘', '✘', '○', '✘', '✘'] }
 ]
 
+const vh01Vehicles = [
+  { name: '黄色陆行鸟', rate: '0%' },
+  { name: '黑色陆行鸟', rate: '0%' },
+  { name: '魔导飞空艇', rate: '0%' },
+  { name: '双月星际飞空艇', rate: '0%' }
+]
+const vh01Pick = ref('黄色陆行鸟')
+const vh01Steps = ref(0)
+const vh01Enc = ref(0)
+const vh01Msg = ref('')
+const vh01Rate = computed(() => vh01Vehicles.find(v => v.name === vh01Pick.value)?.rate ?? '0%')
+function vh01Select(name: string) { vh01Pick.value = name; vh01Reset() }
+function vh01Move(n: number) {
+  vh01Steps.value = n >= 2000 ? 2000 : Math.min(2000, vh01Steps.value + n)
+  vh01Enc.value = 0
+  vh01Msg.value = vh01Pick.value + ' 已移动 ' + vh01Steps.value + ' 步，遇敌计数 = ' + vh01Enc.value + (vh01Steps.value >= 2000 ? '（连续移动 2000 步，遇敌计数 = 0）' : '')
+}
+function vh01Reset() { vh01Steps.value = 0; vh01Enc.value = 0; vh01Msg.value = '' }
+const vh02Tried = ref<number[]>([])
+const vh02Msg = ref('')
+const vh02Rejected = computed(() => vh02Tried.value.filter(i => vol06TerrainMatrix[i].cells[3] !== '●').length)
+function vh02Try(idx: number) {
+  if (!vh02Tried.value.includes(idx)) vh02Tried.value = [...vh02Tried.value, idx]
+  const row = vol06TerrainMatrix[idx]
+  const cell = row.cells[3]
+  if (cell === '●') vh02Msg.value = '黑色陆行鸟在' + row.terrain + '：● 可通行并可停靠，允许下车'
+  else if (cell === '○') vh02Msg.value = '黑色陆行鸟在' + row.terrain + '：○ 可通行但不可停靠，下车被拒绝，保持 Riding'
+  else vh02Msg.value = '黑色陆行鸟在' + row.terrain + '：✘ 不可通行，下车被拒绝'
+}
+type Vh04Pos = { key: string; map: string; x: number; y: number }
+const vh04Sample: Vh04Pos[] = [
+  { key: 'ship', map: 'world_1', x: 128, y: 64 },
+  { key: 'airship', map: 'world_2', x: 40, y: 211 }
+]
+const vh04Now = ref<Vh04Pos[]>(vh04Sample.map(p => ({ ...p })))
+const vh04Saved = ref<Vh04Pos[] | null>(null)
+const vh04Msg = ref('')
+function vh04Text(list: Vh04Pos[]) { return list.map(p => p.key + ' ' + p.map + ' (' + p.x + ', ' + p.y + ')').join('；') }
+function vh04Save() { vh04Saved.value = vh04Now.value.map(p => ({ ...p })); vh04Msg.value = '已存档：写入 vehicle_positions' }
+function vh04Load() {
+  if (!vh04Saved.value) { vh04Msg.value = '尚未存档'; return }
+  vh04Now.value = vh04Saved.value.map(p => ({ ...p }))
+  const err = Math.max(...vh04Now.value.map((p, i) => Math.abs(p.x - vh04Saved.value![i].x) + Math.abs(p.y - vh04Saved.value![i].y)))
+  vh04Msg.value = '读档后载具位置与存档一致，坐标误差 = ' + err + ' 格'
+}
+function vh04Reset() { vh04Now.value = vh04Sample.map(p => ({ ...p })); vh04Saved.value = null; vh04Msg.value = '' }
+const vh05State = ref('骑乘中')
+const vh05Msg = ref('')
+function vh05Force() { vh05State.value = '剧情强制下车'; vh05Msg.value = '剧情强制下车：载具坐标写入存档 vehicle_positions（示例 airship world_2 (40, 211)）' }
+function vh05End() {
+  if (vh05State.value !== '剧情强制下车') { vh05Msg.value = '尚未发生剧情强制下车'; return }
+  vh05State.value = '剧情结束'
+  vh05Msg.value = '剧情结束：按原坐标恢复，世界地图图标存在且可交互'
+}
+function vh05Reset() { vh05State.value = '骑乘中'; vh05Msg.value = '' }
 const simVehicleIdx = ref(3) // 黑色陆行鸟
 const nestSec = ref(0)
 const nestDone = ref(false)
