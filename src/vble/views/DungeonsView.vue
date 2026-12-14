@@ -218,6 +218,19 @@
           <div v-if="gogoMsg" class="font-mono text-sky-100" data-gogo-msg>{{ gogoMsg }}</div>
           <div class="text-[10px] text-gray-500">§2.6 / §5.1 / DNG-AC-04：氧气量表 420 秒，耗尽触发团灭；进入高托战后启动 120 秒静置计时，全员静置满 120 秒战斗直接胜利并获得模仿师水晶；攻击、魔法、特技、道具、防御、换排均视为破戒，清零静置计时并招致双倍反击。反击的具体伤害与氧气在战斗中是否递减文档未给出数值或口径，此处不写。按钮手动推进，不是真实时钟。</div>
         </div>
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-purple-500/30 space-y-2">
+          <div class="font-bold text-purple-300 text-sm">👻 奈落地狱亡灵魂火超度推演（DNG-AC-06）</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="px-2 py-0.5 rounded border border-purple-500/50 bg-purple-900/30 text-purple-100 cursor-pointer" @click="soul02Kill">普通击杀亡灵（HP 归零）</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-purple-500/50 bg-purple-900/30 text-purple-100 cursor-pointer" @click="soul02Wait">等待 1 回合</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-purple-500/50 bg-purple-900/30 text-purple-100 cursor-pointer" @click="soul02Normal">普攻选中</button>
+            <button v-for="sp in soul02Spells" :key="sp" type="button" class="px-2 py-0.5 rounded border border-purple-500/50 bg-purple-900/30 text-purple-100 cursor-pointer" @click="soul02Cast(sp)">施放 {{ sp }}</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="soul02Reset">重置</button>
+          </div>
+          <div class="font-mono text-gray-200" data-soul-state>状态：{{ soul02State }}<span v-if="soul02State === 'Soulfire'"> · 魂火倒计时剩余 {{ soul02Left }} 回合 · 不可被普攻选中</span></div>
+          <div v-if="soul02Msg" class="font-mono text-purple-100" data-soul-msg>{{ soul02Msg }}</div>
+          <div class="text-[10px] text-gray-500">§5.1 / DNG-AC-06：亡灵系敌人 HP 归零时进入 Soulfire 倒计时状态（3 回合，不可被普攻选中）；期间对其施放 Life / Arise / Holy 则彻底消灭，否则 3 回合后以 50% HP 复活。台上卡片把凤凰尾写成超度手段，§5.1 没有，故不设凤凰尾按钮。展示台不是战斗运行时。</div>
+        </div>
       </div>
 
       <!-- Tab 2: VOL.23 陨星之礁 (2428,320) 登礁/返海门禁模拟器与 RMR-T01~T09 用例 -->
@@ -4563,6 +4576,31 @@ function gogoBreak(a: string) {
   gogoIdleSec.value = 0
   gogoMsg.value = '执行「' + a + '」视为破戒：静置计时清零，招致双倍反击'
 }
+const soul02Spells = ['Life', 'Arise', 'Holy']
+const soul02State = ref<'存活' | 'Soulfire' | '已彻底消灭' | '已复活'>('存活')
+const soul02Left = ref(3)
+const soul02Msg = ref('')
+function soul02Kill() {
+  if (soul02State.value !== '存活') { soul02Msg.value = '当前不是存活状态，请重置'; return }
+  soul02State.value = 'Soulfire'; soul02Left.value = 3
+  soul02Msg.value = '亡灵 HP 归零：进入 Soulfire 倒计时状态（3 回合），不可被普攻选中'
+}
+function soul02Wait() {
+  if (soul02State.value !== 'Soulfire') { soul02Msg.value = '当前不在魂火倒计时中'; return }
+  soul02Left.value -= 1
+  if (soul02Left.value <= 0) { soul02State.value = '已复活'; soul02Msg.value = '3 回合内未超度：以 50% HP 复活' }
+  else soul02Msg.value = '等待 1 回合：魂火倒计时剩余 ' + soul02Left.value + ' 回合'
+}
+function soul02Normal() {
+  if (soul02State.value === 'Soulfire') soul02Msg.value = '魂火期间不可被普攻选中'
+  else soul02Msg.value = '当前不在魂火状态，本推演只演示魂火期间的选中限制'
+}
+function soul02Cast(sp: string) {
+  if (soul02State.value !== 'Soulfire') { soul02Msg.value = '当前不在魂火倒计时中'; return }
+  soul02State.value = '已彻底消灭'
+  soul02Msg.value = '魂火期间施放 ' + sp + '：彻底消灭，不再复活'
+}
+function soul02Reset() { soul02State.value = '存活'; soul02Left.value = 3; soul02Msg.value = '' }
 function gogoReset() { gogoO2.value = 420; gogoIdleSec.value = 0; gogoInFight.value = false; gogoState.value = '未潜水'; gogoMsg.value = '' }
 
 const applyVol02Vol23StudioTab = (anchor: string | null) => {
