@@ -2717,6 +2717,45 @@
           </div>
         </div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-3 text-xs">
+        <h3 class="text-sm font-bold text-orange-300">🎒 VOL.15 §3 / A.2 副手库存记账推演（背包实扣 1 · 同 ID 两份实体 · 满 9999 整笔拒绝 · 读档不重复扣补）</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono">
+          <div v-for="w in invIds" :key="w" class="p-2 rounded bg-slate-900 border border-slate-800 space-y-1">
+            <div class="flex justify-between"><span class="text-gray-300">{{ w }}</span><span class="text-amber-300">背包 {{ invBag[w] }}</span></div>
+            <div class="flex gap-1">
+              <button type="button" class="px-1.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="invBag[w] = Math.max(0, invBag[w] - 1)">−</button>
+              <button type="button" class="px-1.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="invBag[w] = Math.min(9999, invBag[w] + 1)">+</button>
+              <button type="button" class="px-1.5 rounded border border-rose-500/40 bg-slate-950 text-rose-200 cursor-pointer" @click="invBag[w] = 9999">9999</button>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 items-center">
+          <span class="text-gray-400">选择武器</span>
+          <select v-model="invPick" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono text-[11px]">
+            <option v-for="w in invIds" :key="w" :value="w">{{ w }}</option>
+          </select>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="invLearned" class="accent-orange-400" /><span>本档二刀流严格 true</span></label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="invShield" class="accent-rose-400" /><span>盾槽已装备盾牌</span></label>
+        </div>
+        <div class="grid grid-cols-3 gap-2 font-mono text-center">
+          <div class="p-2 rounded bg-slate-900 border border-slate-800">主手：<b class="text-emerald-300">{{ invMain || '空' }}</b></div>
+          <div class="p-2 rounded bg-slate-900 border border-slate-800">副手：<b class="text-emerald-300">{{ invOff || '空' }}</b></div>
+          <div class="p-2 rounded bg-slate-900 border border-slate-800">盾：<b class="text-emerald-300">{{ invShield ? '有' : '空' }}</b></div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" class="px-2 py-0.5 rounded border border-orange-500/50 bg-orange-900/40 text-orange-100 cursor-pointer" @click="invEquipMain">主手装备所选</button>
+          <button type="button" class="px-2 py-0.5 rounded border border-orange-500/50 bg-orange-900/40 text-orange-100 cursor-pointer" @click="invEquipOff">副手装备所选</button>
+          <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="invUnequipOff">卸下副手</button>
+          <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="invUnequipMain">卸下主手</button>
+          <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="invSave">保存当前库存与两槽</button>
+          <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="invLoad">读档</button>
+          <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="invReset">重置</button>
+        </div>
+        <div v-if="invLog.length" class="font-mono text-gray-200 space-y-0.5 max-h-48 overflow-auto">
+          <div v-for="(l, i) in invLog" :key="i">{{ l }}</div>
+        </div>
+        <div class="text-[10px] text-gray-500">背包数量是展示用输入，初始各 2 只为演示「背包2→主手后1→副手后0」这一文档示例。盾槽勾选只用于演示互斥：有副手时盾必须空，须先卸下副手才能装盾，不自动搬移。封存态不在本推演。展示台不是库存运行时。</div>
+      </div>
     </div>
 
 
@@ -4876,6 +4915,82 @@ const dualWieldVerdict = computed(() => {
   return { ok: checks.every(c => c.pass), checks, mainAtk: main.atk, offAtk: off.atk }
 })
 
+const invIds = ['2003', '2004', '2005', '2053']
+const invBag = ref<Record<string, number>>({ '2003': 2, '2004': 2, '2005': 2, '2053': 2 })
+const invMain = ref('')
+const invOff = ref('')
+const invPick = ref('2005')
+const invLearned = ref(true)
+const invShield = ref(false)
+const invLog = ref<string[]>([])
+const invSaved = ref<{ bag: Record<string, number>; main: string; off: string } | null>(null)
+function invNote(msg: string) {
+  invLog.value = [msg + '　｜　背包 ' + invIds.map(w => w + ':' + invBag.value[w]).join(' ') + '　主手 ' + (invMain.value || '空') + '　副手 ' + (invOff.value || '空'), ...invLog.value].slice(0, 12)
+}
+function invReturn(id: string): boolean {
+  if (invBag.value[id] >= 9999) return false
+  invBag.value[id] += 1
+  return true
+}
+function invEquipMain() {
+  const pick = invPick.value
+  if (invMain.value === pick) { invNote('主手 ' + pick + ' 原槽无变化：幂等，不再扣库存'); return }
+  if (invOff.value && !invIds.includes(pick)) { invNote('副手生效时主手也须在四名单内：拒绝'); return }
+  if (invBag.value[pick] < 1) { invNote('背包没有 ' + pick + '：拒绝'); return }
+  const old = invMain.value
+  if (old && invBag.value[old] >= 9999 && old !== pick) { invNote('主手换装：旧 ' + old + ' 堆叠已满 9999 放不回，整笔拒绝，库存与槽不变'); return }
+  invBag.value[pick] -= 1
+  if (old) invBag.value[old] += 1
+  invMain.value = pick
+  invNote('主手装备 ' + pick + '：背包实扣 1' + (old ? '，退回旧 ' + old + ' 1' : ''))
+}
+function invEquipOff() {
+  const pick = invPick.value
+  if (invOff.value === pick) { invNote('副手 ' + pick + ' 原槽无变化：幂等，不再扣库存'); return }
+  if (!invLearned.value) { invNote('新穿戴副手要本档二刀流严格 true 资格：拒绝'); return }
+  if (invShield.value) { invNote('盾槽已装备盾牌：先正常卸下盾才能装副手，不自动搬移'); return }
+  if (invMain.value && !invIds.includes(invMain.value)) { invNote('副手生效时主手也须在四名单内：拒绝'); return }
+  if (invBag.value[pick] < 1) { invNote('背包没有 ' + pick + (invMain.value === pick ? '（同 ID 双持需 2 份实体）' : '') + '：拒绝'); return }
+  const old = invOff.value
+  if (old && invBag.value[old] >= 9999 && old !== pick) { invNote('副手换装：旧 ' + old + ' 堆叠已满 9999 放不回，整笔拒绝，库存/槽/资格不变'); return }
+  if (old && old === pick && invBag.value[old] + 1 > 9999) { invNote('整笔拒绝'); return }
+  invBag.value[pick] -= 1
+  if (old) invBag.value[old] += 1
+  invOff.value = pick
+  invNote('副手装备 ' + pick + '：背包实扣 1' + (old ? '，退回旧 ' + old + ' 1' : ''))
+}
+function invUnequipOff() {
+  if (!invOff.value) { invNote('副手为空'); return }
+  const old = invOff.value
+  if (!invReturn(old)) { invNote('卸下副手：' + old + ' 堆叠已满 9999，不卸不丢'); return }
+  invOff.value = ''
+  invNote('卸下副手 ' + old + '：退回背包 1（卸下不要求仍已学）')
+}
+function invUnequipMain() {
+  if (!invMain.value) { invNote('主手为空'); return }
+  const old = invMain.value
+  if (!invReturn(old)) { invNote('卸下主手：' + old + ' 堆叠已满 9999，不卸不丢'); return }
+  invMain.value = ''
+  invNote('卸下主手 ' + old + '：退回背包 1')
+}
+function invSave() {
+  invSaved.value = { bag: { ...invBag.value }, main: invMain.value, off: invOff.value }
+  invNote('已保存当前库存与两槽')
+}
+function invLoad() {
+  if (!invSaved.value) { invNote('尚未保存'); return }
+  invBag.value = { ...invSaved.value.bag }
+  invMain.value = invSaved.value.main
+  invOff.value = invSaved.value.off
+  invNote('读档：直接恢复已保存库存和两槽，不再次扣 / 补发')
+}
+function invReset() {
+  invBag.value = { '2003': 2, '2004': 2, '2005': 2, '2053': 2 }
+  invMain.value = ''
+  invOff.value = ''
+  invLog.value = []
+  invSaved.value = null
+}
 interface JobSwitchJob {
   key: string
   label: string
