@@ -280,6 +280,11 @@
           <div class="text-slate-300">• <strong>倍率与属性</strong>：单个敌人，0 MP，倍率 <strong>1.45x</strong>，本次攻击属性固定为「圣」（不与武器元素叠算，无额外必中/暴击/对不死加成）。</div>
           <div class="text-slate-300">• <strong>严格真值表</strong>：仅 <code>Story.flags[flag] === true</code>（布尔真）视为已掌握，字符串 <code>"true"</code> 或数字 <code>1</code> 均视为未学。</div>
         </div>
+        <div class="md:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-amber-500/25 space-y-2">
+          <div class="font-bold text-amber-200 text-sm">📌 A.1 来源保留 · A.5 明确不在范围内</div>
+          <div class="text-slate-300">• <strong>原职业 / JLV</strong>：Cover 仍沿用骑士 <code>tech_knight_cover_ally</code>（JLV1）与「守护换位」原结算；英灵教学只补授该 ID，不另开第二掩护技能，也不成为其他骑士技能通行证。</div>
+          <div class="text-slate-300">• <strong>不改写既有圣骑士术</strong>：不改变任何角色职业 / JLV，不解锁整套骑士或圣骑士技能；不修改「制裁击」<code>tech_paladin_smite</code>、「圣护」<code>tech_paladin_holy_cover</code> 及普攻；不新建「英灵圣所」独立地图。</div>
+        </div>
       </div>
     </div>
 
