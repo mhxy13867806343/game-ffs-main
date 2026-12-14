@@ -225,6 +225,63 @@
             </div>
           </div>
         </div>
+
+        <!-- VOL.23 附录 A/B/C 调查、碰撞、冷读、回调拒绝、取消、防自动往返推演 -->
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-3 text-xs">
+          <div class="font-bold text-cyan-300 text-sm">☄️ VOL.23 附录 A/B/C 礁内调查 · 碰撞 · 冷读 · 回调拒绝 · 取消 · 防自动往返推演</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
+              <div class="font-bold text-amber-200">RMR-T02 三处调查（附录 A.2）</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button v-for="p in reefInspectPoints" :key="p.id" type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="reefInspect(p.id)">{{ p.label }}</button>
+              </div>
+              <div v-if="reefInspectOpen" class="p-2 rounded bg-slate-950 border border-slate-700 space-y-1">
+                <div class="font-mono text-gray-400">{{ reefInspectOpen.id }}</div>
+                <div class="text-gray-100">「{{ reefInspectOpen.text }}」</div>
+                <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="reefInspectCancel">取消</button>
+              </div>
+              <div class="font-mono text-gray-300">{{ reefInspectMsg || '尚未调查' }}</div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
+              <div class="font-bold text-amber-200">RMR-T03 碰撞（附录 A.1）</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button v-for="z in reefZones" :key="z.id" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="z.walk ? 'border-emerald-500/50 bg-emerald-900/30 text-emerald-100' : 'border-rose-500/50 bg-rose-900/30 text-rose-100'" @click="reefZoneMsg = '尝试走入 ' + z.name + '（' + z.id + '）：' + (z.walk ? '可行走' : '被阻挡')">{{ z.name }}</button>
+              </div>
+              <div class="font-mono text-gray-300">{{ reefZoneMsg || '尚未移动' }}</div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
+              <div class="font-bold text-amber-200">RMR-T04 / T05 礁内冷读</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="reefColdMsg = '礁内存档 → 退出进程 → 读档：合法礁内保存位置保持，可正常返海（RMR-T04）'">合法礁内位置冷读</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="reefColdMsg = '手改存档坐标到坑体内 → 读档：非法位置只退到已验证登岸点 landing_spawn (640, 840)，不是入口外或坑内（RMR-T05）'">坐标改到坑体内冷读</button>
+              </div>
+              <div class="font-mono text-gray-300">{{ reefColdMsg || '尚未冷读' }}</div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
+              <div class="font-bold text-amber-200">附录 B 回调拒绝与中途取消</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="reefFlowMsg = '过期 owner / cycle 回调：丢弃，不切场景'">过期 owner / cycle 回调</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="reefFlowMsg = '登礁中途关闭菜单 / 取消：保持原海面船态'">登礁中途取消</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="reefFlowMsg = '加载失败回滚：保持原海面船态（R3）'">登礁加载失败</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="reefFlowMsg = '返海加载失败回滚：保留礁内现场（R4）'">返海加载失败</button>
+              </div>
+              <div class="font-mono text-gray-300">{{ reefFlowMsg || '尚未触发' }}</div>
+            </div>
+            <div class="md:col-span-2 p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
+              <div class="font-bold text-amber-200">RMR-T08 防自动往返（return_to_ship，radius 40，rearm_distance 80）</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="reefReturnSea">在返回点返海</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="reefTryBoard">返海后立即靠近登礁点</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="reefResetRearm">重置</button>
+              </div>
+              <div class="flex justify-between"><span class="text-gray-400">距登礁触发点距离（像素，展示用滑杆）</span><span class="font-mono text-amber-300">{{ reefDist }} px</span></div>
+              <input v-model.number="reefDist" type="range" min="0" max="160" step="4" class="w-full accent-cyan-400 cursor-pointer" @input="reefMove" />
+              <div class="font-mono" :class="reefArmed ? 'text-emerald-300' : 'text-rose-300'">{{ reefArmed ? '已重新允许触发登礁' : '尚未离开触发圈：不可再次登礁' }}</div>
+              <div v-if="reefRearmMsg" class="font-mono text-gray-300">{{ reefRearmMsg }}</div>
+              <div class="text-[10px] text-gray-500">A.3：离开返回点 80 像素后才重新允许触发。滑杆范围 0～160 只是展示范围。坐标均为附录建议值。调查不写入奖励、任务或计数字段。RMR-T09 无关字段隔离未在此演示。展示台不是切图或存档运行时。</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -4291,6 +4348,54 @@ const copySecretChainScript = () => {
 }
 
 // VOL.02 Special Dungeon State-Machines & VOL.23 Ruin Meteor Reef Studio (v2.2.364)
+const reefInspectPoints = [
+  { id: 'inspect_tide_mark', label: '登岸潮痕', text: '岩面上留着一道道深浅不一的水痕，最高的一道比现在的海面高出许多。' },
+  { id: 'inspect_crater_rubble', label: '坑缘碎石', text: '坑缘散落着边角锐利的黑色碎石，越靠近坑口越密集。' },
+  { id: 'inspect_meteor_edge', label: '中央陨石残骸观察边缘', text: '坑底中央躺着一块表面焦黑、布满气孔的巨大岩块。' },
+]
+const reefInspectOpen = ref<{ id: string; text: string } | null>(null)
+const reefInspectMsg = ref('')
+function reefInspect(id: string) {
+  const p = reefInspectPoints.find(x => x.id === id)
+  if (!p) return
+  reefInspectOpen.value = { id: p.id, text: p.text }
+  reefInspectMsg.value = '触发 ' + p.label + '：显示调查文本（可重复）'
+}
+function reefInspectCancel() {
+  const id = reefInspectOpen.value?.id ?? ''
+  reefInspectOpen.value = null
+  reefInspectMsg.value = '取消 ' + id + '：无副作用，可再次调查'
+}
+const reefZones = [
+  { id: 'zone_landing', name: '南侧登岸空地', walk: true },
+  { id: 'zone_ring_path', name: '环形岩路', walk: true },
+  { id: 'zone_crater', name: '中央坠星坑', walk: false },
+  { id: 'zone_reef_wall', name: '外圈海蚀礁壁', walk: false },
+  { id: 'zone_sea', name: '外侧海水', walk: false },
+]
+const reefZoneMsg = ref('')
+const reefColdMsg = ref('')
+const reefFlowMsg = ref('')
+const reefDist = ref(0)
+const reefArmed = ref(true)
+const reefRearmMsg = ref('')
+function reefReturnSea() {
+  reefArmed.value = false
+  reefDist.value = 0
+  reefRearmMsg.value = '返海：回到 (2428, 320) 船态，需离开触发圈后才可再次登礁'
+}
+function reefMove() {
+  if (!reefArmed.value && reefDist.value >= 80) {
+    reefArmed.value = true
+    reefRearmMsg.value = '已离开 ' + reefDist.value + ' px ≥ rearm_distance 80：重新允许触发'
+  }
+}
+function reefTryBoard() {
+  reefRearmMsg.value = reefArmed.value ? '靠近登礁点：可触发登礁（仍需船态与原地区入场 policy）' : '返海后立即靠近登礁点：尚未离开触发圈，不再次登礁'
+}
+function reefResetRearm() {
+  reefDist.value = 0; reefArmed.value = true; reefRearmMsg.value = ''
+}
 const scrollToVol02Vol23Studio = () => {
   document.getElementById('vol02-vol23-dungeon-contract-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
