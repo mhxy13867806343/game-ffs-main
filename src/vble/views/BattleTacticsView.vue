@@ -307,7 +307,7 @@
                 <ul class="space-y-0.5 font-mono text-gray-200">
                   <li v-for="line in rps12Lines" :key="line">• {{ line }}</li>
                 </ul>
-                <div class="text-[10px] text-gray-500">按 9.1 条文列出结果；展示台不是猜拳对局运行时，基础 DEF 增减益保持与到期恢复未在此演示。</div>
+                <div class="text-[10px] text-gray-500">按 9.1 条文列出结果；展示台不是猜拳对局运行时，基础 DEF 增减益保持与到期恢复见下方。</div>
                 <div class="mt-1 pt-2 border-t border-slate-800 space-y-1.5">
                   <div class="font-bold text-cyan-200">开局一次猜拳对局（§4.1 三局两胜）</div>
                   <div class="flex flex-wrap gap-1.5">
@@ -317,6 +317,22 @@
                   <div class="font-mono text-amber-200">比分：我方 {{ rps12Me }} : {{ rps12Foe }} 敌方{{ rps12Done ? (rps12Outcome === 'win' ? ' · 我方率先胜 2 局' : ' · 敌方率先胜 2 局') : '' }}</div>
                   <div v-for="(l, i) in rps12DuelLog" :key="i" class="font-mono text-[10px] text-gray-300">{{ l }}</div>
                   <div class="text-[10px] text-gray-500">§4.1：先胜 2 局者获胜，平局不计分并自动加赛。敌方「隐藏决策权重」文档未给出，本台敌方随机出招。对局结束后上方结果推演切换到对应的 9.1 结果；开局只进行一次。</div>
+                </div>
+                <div class="mt-1 pt-2 border-t border-slate-800 space-y-1.5">
+                  <div class="font-bold text-emerald-200">我方获胜后左卫：有效物防为 0 期间的基础 DEF 与增减益保持、到期恢复</div>
+                  <div class="flex flex-wrap gap-3">
+                    <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="def12Buff" class="accent-emerald-400" /><span>左卫带有独立增益（名称与数值文档未给出，只记有 / 无）</span></label>
+                    <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="def12Debuff" class="accent-rose-400" /><span>左卫带有独立减益（名称与数值文档未给出，只记有 / 无）</span></label>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" class="px-2 py-1 rounded border border-emerald-500/50 bg-emerald-900/40 text-emerald-100 cursor-pointer" @click="def12Start">我方获胜 · 左卫开始跳过充能</button>
+                    <button type="button" class="px-2 py-1 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="def12Skip">左卫跳过 1 次本人充能行动机会</button>
+                    <button type="button" class="px-2 py-1 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="def12Reset">重置</button>
+                  </div>
+                  <div class="font-mono text-gray-200">状态：{{ def12State }} · 已跳过 {{ def12Skipped }} / 2 次 · 整项有效物理防御：{{ def12Active ? '0' : '按基础 DEF 及各独立增减益计算' }}</div>
+                  <div class="font-mono text-gray-300">基础 DEF：{{ def12Started ? '保持' : '—' }} · 独立增益：{{ def12Started ? (def12Buff ? '保持' : '无') : '—' }} · 独立减益：{{ def12Started ? (def12Debuff ? '保持' : '无') : '—' }}</div>
+                  <div v-if="def12Msg" class="font-mono text-emerald-200">{{ def12Msg }}</div>
+                  <div class="text-[10px] text-gray-500">9.1：跳过 2 次本人充能行动机会，期间整项有效物理防御为 0（基础 DEF 及各独立增减益保持，到期自然恢复）。展示台不是战斗运行时。</div>
                 </div>
               </div>
             </div>
@@ -4814,6 +4830,28 @@ const tlVerdictText = computed(() => {
 const slimeTestAttack = ref(280)
 // VOL.12 9.1 divine generals one-shot RPS outcome demo (portal only)
 const rps12Outcome = ref<'win' | 'lose'>('win')
+const def12Buff = ref(true)
+const def12Debuff = ref(false)
+const def12Started = ref(false)
+const def12Skipped = ref(0)
+const def12Msg = ref('')
+const def12Active = computed(() => def12Started.value && def12Skipped.value < 2)
+const def12State = computed(() => {
+  if (!def12Started.value) return '未开始'
+  return def12Skipped.value < 2 ? '跳过充能期间' : '已到期，自然恢复'
+})
+function def12Start() {
+  def12Started.value = true
+  def12Skipped.value = 0
+  def12Msg.value = '我方获胜：左卫扣减当前 HP 40%（保底 1），跳过 2 次本人充能行动机会，期间整项有效物理防御为 0；基础 DEF 及各独立增减益保持；右卫不动'
+}
+function def12Skip() {
+  if (!def12Started.value) { def12Msg.value = '需先点「我方获胜 · 左卫开始跳过充能」'; return }
+  if (def12Skipped.value >= 2) { def12Msg.value = '2 次已跳过，已到期自然恢复'; return }
+  def12Skipped.value += 1
+  def12Msg.value = def12Skipped.value < 2 ? '左卫跳过第 ' + def12Skipped.value + ' 次本人充能行动机会：有效物理防御仍为 0，基础 DEF 及增减益保持' : '左卫跳过第 2 次本人充能行动机会：到期，有效物理防御按保持的基础 DEF 及各独立增减益自然恢复'
+}
+function def12Reset() { def12Started.value = false; def12Skipped.value = 0; def12Msg.value = '' }
 const rps12FirstImmune = ref(false)
 const rps12FirstEndure = ref(false)
 const tomb12Battle = ref(0)
