@@ -1216,6 +1216,10 @@ import {
   collectHeadingAnchors,
   buildHeadingSlugIdMap,
   linkifySectionRefs,
+  headingIdSet,
+  discoverBookTitleCodes,
+  portalHeadingIdAfterAppendix,
+  resolveAppendixLetterId,
 } from '../utils/whitepaperAnchor'
 import { jobsList } from '../config/jobsConfig'
 import { vol05ShopTiers } from '../config/vol05ShopTierConfig'
@@ -1236,6 +1240,9 @@ const loadingContent = ref(false)
 const docError = ref('')
 const rawMarkdownContent = ref('')
 const copiedCode = ref(false)
+const crossDocIds = ref<Record<string, Set<string>>>({})
+const crossPortalAfter = ref<Record<string, Record<string, string>>>({})
+const crossAppendixLetter = ref<Record<string, Record<string, string>>>({})
 
 const docsList = computed(() => whitepapersList)
 
@@ -1256,6 +1263,7 @@ const renderedMarkdown = computed(() => {
     const slugMap = buildHeadingSlugIdMap(md)
     const known = new Set(anchors.map(a => a.id))
     html = linkifySectionRefs(html, code, known, {
+      getTargetIds: (c) => crossDocIds.value[c],
       resolveCode: (raw) => {
         const hit = whitepapersList.find(w => w.code === raw || w.code.replace(/^\d+_/, '') === raw)
         return hit ? hit.code : null
@@ -1264,7 +1272,21 @@ const renderedMarkdown = computed(() => {
         const hit = whitepapersList.find(w => w.volume === n)
         return hit ? hit.code : null
       },
-      resolveLocalSlug: (slug) => slugMap.get(slug) ?? slugMap.get(slug.replace(/-/g, '')) ?? null
+      resolveLocalSlug: (slug) => slugMap.get(slug) ?? slugMap.get(slug.replace(/-/g, '')) ?? null,
+      resolveAppendixLetter: (c, letter) => {
+        const key = letter.toLowerCase()
+        if (activeDoc.value && c === activeDoc.value.code) {
+          return resolveAppendixLetterId(rawMarkdownContent.value, key)
+        }
+        return crossAppendixLetter.value[c]?.[key] ?? null
+      },
+      getPortalAfterAppendix: (c, letter) => {
+        const key = letter.toLowerCase()
+        if (activeDoc.value && c === activeDoc.value.code) {
+          return portalHeadingIdAfterAppendix(rawMarkdownContent.value, key)
+        }
+        return crossPortalAfter.value[c]?.[key] ?? null
+      }
     })
   }
   return html
@@ -1530,19 +1552,77 @@ const topologyResult = computed(() => {
 })
 
 // 阅读器逻辑
+const resolveDocCode = (code: string): string | null => {
+  const hit = whitepapersList.find(w => w.code === code || w.code.replace(/^\d+_/, '') === code)
+  return hit ? hit.code : null
+}
+
+const resolveVolumeNumber = (n: number): string | null => {
+  const hit = whitepapersList.find(w => w.volume === n)
+  return hit ? hit.code : null
+}
+
+const loadCrossDocIds = async (markdown: string, selfCode: string) => {
+  const codes = new Set<string>()
+  for (const m of markdown.matchAll(/#\/(?:vble\/)?docs\/([A-Za-z0-9_]+)/g)) {
+    const c = resolveDocCode(m[1])
+    if (c && c !== selfCode) codes.add(c)
+  }
+  for (const raw of discoverBookTitleCodes(markdown)) {
+    const c = resolveDocCode(raw)
+    if (c && c !== selfCode) codes.add(c)
+  }
+  for (const m of markdown.matchAll(/VOL\.?\s*0*(\d{1,2})(?!\d)/gi)) {
+    const c = resolveVolumeNumber(Number(m[1]))
+    if (c && c !== selfCode) codes.add(c)
+  }
+  const missing = [...codes].filter((c) => !crossDocIds.value[c])
+  if (!missing.length) return
+  const next = { ...crossDocIds.value }
+  const nextPortal = { ...crossPortalAfter.value }
+  const nextApp = { ...crossAppendixLetter.value }
+  await Promise.all(missing.map(async (c) => {
+    try {
+      const res = await fetch('./vble-docs/' + c + '.md')
+      if (!res.ok) return
+      const textBody = await res.text()
+      next[c] = headingIdSet(textBody)
+      const portal: Record<string, string> = {}
+      const appMap: Record<string, string> = {}
+      for (const letter of 'abcdefghijklmnopqrstuvwxyz') {
+        const id = portalHeadingIdAfterAppendix(textBody, letter)
+        if (id) portal[letter] = id
+        const appId = resolveAppendixLetterId(textBody, letter)
+        if (appId) appMap[letter] = appId
+      }
+      if (Object.keys(portal).length) nextPortal[c] = portal
+      if (Object.keys(appMap).length) nextApp[c] = appMap
+    } catch {
+    }
+  }))
+  crossDocIds.value = next
+  crossPortalAfter.value = nextPortal
+  crossAppendixLetter.value = nextApp
+}
+
 async function openDocReader(doc: WhitepaperDoc) {
   activeDoc.value = doc
   isDrawerOpen.value = true
   loadingContent.value = true
   docError.value = ''
   rawMarkdownContent.value = ''
+  crossDocIds.value = {}
+  crossPortalAfter.value = {}
+  crossAppendixLetter.value = {}
 
   try {
     const res = await fetch(`./vble-docs/${doc.code}.md`)
     if (!res.ok) {
       throw new Error(`加载白皮书失败 (HTTP ${res.status})`)
     }
-    rawMarkdownContent.value = await res.text()
+    const md = await res.text()
+    rawMarkdownContent.value = md
+    await loadCrossDocIds(md, doc.code)
   } catch (err: any) {
     docError.value = err?.message || '读取白皮书文件异常，请检查网络或重试。'
   } finally {
