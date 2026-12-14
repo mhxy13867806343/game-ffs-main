@@ -257,7 +257,7 @@ $$
 
 | 合同 | 官网行为 | 说明 |
 | :--- | :--- | :--- |
-| §5.1 四级迁移 v1→v2→v3→v4→v5 | 列出四步及补写字段：checksum、`quest_progress = {}`、`vehicle_positions`、`mognet_letters_delivered = 0` / `piano_tier = 0` | 与迁移表一致。这是静态说明，没有载入 v1～v4 样本或写出 `slot_N.v{old}.bak`，不能当成已完成 SYS-AC-02 |
+| §5.1 四级迁移 v1→v2→v3→v4→v5 | 列出四步及补写字段：checksum、`quest_progress = {}`、`vehicle_positions`、`mognet_letters_delivered = 0` / `piano_tier = 0` | 与迁移表一致。这是静态说明，原没有载入 v1～v4 样本或写出 `slot_N.v{old}.bak`。现于版本闸门下方加逐级迁移推演：载入 v1～v4 样本，「迁移下一级」每次只升一级并按迁移表补字段，到 v5 显示字段齐全；首次迁移前显示复制出 `slot_N.v{old}.bak` 并保留最近 1 份。checksum 算法仍不写。仍不能当成已完成 SYS-AC-02 |
 | checksum 算法 | 步骤文案写「补写 SHA-256 checksum」 | §3.1 / §5.1 只规定存在 `checksum` 字段并在 v1→v2 补写，**未规定**哈希算法。SHA-256 只是推演台措辞，不是新合同 |
 | 高于当前版本拒绝读取 | SAVE-E02 行注明 `schema_version > 5` 拒绝降级（当前链以 v5 为最新）；页内有版本滑杆 | 默认可取 99 显示拒绝；1～5 显示可进入迁移链。仍非真实读档，不能当成已完成 SYS-AC-03 |
 | §7 SAVE-E01～E03 提示语 | 「存档数据已损坏」「存档来自更新版本」「保存失败，请检查存储空间」与表一致 | E01 处理写「自动读取 .bak」，未写表中「失败则标记槽位损坏」。E03 旁注 SYS-AC-01，但 SYS-AC-01 是杀进程不坏档，与磁盘写失败不是同一项验收 |
