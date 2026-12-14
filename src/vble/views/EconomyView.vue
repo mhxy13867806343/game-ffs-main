@@ -180,6 +180,16 @@
               <div class="text-[11px] text-gray-400 leading-snug">{{ cat.rule }}</div>
             </div>
           </div>
+
+          <div class="mt-2 p-2.5 rounded-lg bg-slate-900/90 border border-amber-500/30 space-y-2 text-[11px]">
+            <div class="font-bold text-amber-200">§7 完整 v1 组件严格 bool 校验推演</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button v-for="c in leg16Cases" :key="c.label" type="button" class="px-2 py-0.5 rounded border cursor-pointer font-mono" :class="leg16Case === c.label ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="leg16Case = c.label">{{ c.label }}</button>
+            </div>
+            <pre class="p-2 rounded bg-slate-950 border border-slate-800 font-mono text-[10px] text-gray-300 whitespace-pre-wrap">{{ leg16Current.sample }}</pre>
+            <div class="font-mono" :class="leg16Current.ok ? 'text-emerald-300' : 'text-rose-300'">{{ leg16Current.verdict }}</div>
+            <div class="text-[10px] text-gray-500">§7：present v1 要求集合完整且键精确匹配，每值都为 bool；不接受 1 / "true" / null / 数组、未知身份或瞬时票 / owner / 锁 / actor 字段。present 坏整段在钱包、SQL、Story 写入前整份拒。只有整个组件缺失的旧档才补完整 false 默认表。样例只展示被检查的字段，其余字段视为完整合法 bool。展示台不是存档读取运行时。</div>
+          </div>
         </div>
 
         <!-- 右栏：VOL.05 掷金击 (Gil Toss) 伤害与商店 50% 回购测算台 -->
@@ -2263,6 +2273,18 @@
 </template>
 
 <script setup lang="ts">
+const leg16Cases = [
+  { label: '全部 bool', sample: '{ "pyramid": false, "tail_pink": true, "2111": false }', ok: true, verdict: '✅ 通过：集合完整、键精确匹配、每值都为 bool' },
+  { label: '值为 1', sample: '{ "pyramid": 1 }', ok: false, verdict: '❌ 整份拒绝：1 不是 bool，在钱包、SQL、Story 写入前整份拒' },
+  { label: '值为 "true"', sample: '{ "tail_pink": "true" }', ok: false, verdict: '❌ 整份拒绝："true" 不是 bool，不按 truthiness 读取' },
+  { label: '值为 null', sample: '{ "2111": null }', ok: false, verdict: '❌ 整份拒绝：null 不是 bool' },
+  { label: '值为数组', sample: '{ "tail_blue": [] }', ok: false, verdict: '❌ 整份拒绝：数组不是 bool' },
+  { label: '未知身份', sample: '{ "unknown_tablet": false }', ok: false, verdict: '❌ 整份拒绝：未知身份，键不精确匹配' },
+  { label: '瞬时字段 owner', sample: '{ "owner": false }', ok: false, verdict: '❌ 整份拒绝：不接受瞬时票 / owner / 锁 / actor 字段' },
+  { label: '整个组件缺失（旧档）', sample: '（无 legendary_acquisition_progress）', ok: true, verdict: '✅ 旧档：整个组件缺失，补完整 false 默认表；无奖励无消耗' },
+]
+const leg16Case = ref('全部 bool')
+const leg16Current = computed(() => leg16Cases.find(c => c.label === leg16Case.value) ?? leg16Cases[0])
 import { ref, computed } from 'vue'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
