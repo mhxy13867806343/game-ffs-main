@@ -174,6 +174,23 @@
             <div class="truncate"><span class="text-emerald-400 font-mono">[选项1]</span> {{ npc.opt1 }}</div>
             <div class="truncate"><span class="text-sky-400 font-mono">[选项2]</span> {{ npc.opt2 }}</div>
           </div>
+          <div class="pt-1.5 border-t border-slate-800/80 space-y-1 text-[11px]">
+            <div class="flex flex-wrap gap-1">
+              <button type="button" class="px-1.5 py-0.5 rounded border border-amber-500/50 bg-amber-900/30 text-amber-100 cursor-pointer" @click="npc20End(npc)">原对白自然结束</button>
+              <button type="button" class="px-1.5 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="npc20CancelOriginal(npc)">取消原对白</button>
+              <button type="button" class="px-1.5 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="npc20Reset(npc)">重置</button>
+            </div>
+            <div v-if="npc20State(npc) === 'choice'" class="space-y-1">
+              <div class="text-amber-200">想再说点什么？</div>
+              <div class="flex flex-col gap-1">
+                <button type="button" class="text-left px-1.5 py-0.5 rounded border border-emerald-500/40 bg-emerald-900/20 text-emerald-100 cursor-pointer" @click="npc20Reply(npc, npc.opt1)">{{ npc.opt1 }}</button>
+                <button type="button" class="text-left px-1.5 py-0.5 rounded border border-sky-500/40 bg-sky-900/20 text-sky-100 cursor-pointer" @click="npc20Reply(npc, npc.opt2)">{{ npc.opt2 }}</button>
+                <button type="button" class="text-left px-1.5 py-0.5 rounded border border-slate-500 bg-slate-800 text-white cursor-pointer" @click="npc20Leave(npc)">先告辞（默认焦点）</button>
+              </div>
+              <div class="text-[10px] text-gray-500">取消键、关闭按钮与选择告辞都结束会话，不追加台词。</div>
+            </div>
+            <div v-if="npc20Msg[npc20Key(npc)]" class="font-mono" :class="npc20State(npc) === 'reply' ? 'text-cyan-200' : 'text-gray-300'">{{ npc20Msg[npc20Key(npc)] }}</div>
+          </div>
         </div>
         </div>
       </div>
@@ -2072,6 +2089,95 @@
 </template>
 
 <script setup lang="ts">
+const npc20Replies: Record<string, string> = {
+  '我会先看看同伴的状态。': '雷恩：准备周全些，路上才少些慌张。别嫌我啰嗦。',
+  '你守门时也多保重。': '雷恩：好，我记着。你们在外头也照应着彼此。',
+  '您最盼望什么？': '老齐：盼出去的人平安回来。这句话简单，守门时却总会想起。',
+  '我会记得平安回来。': '老齐：好。这话我爱听，走远了也别忘。',
+  '土这么硬，您还要忙吗？': '李伯：总得先把田埂修好。能稳住一点是一点，急也不能把种子急出来。',
+  '您也歇一会儿吧。': '李伯：知道啦。手上这点事慢慢做，总比光站着发愁强。',
+  '我会放轻脚步。': '牧羊人：谢谢。先让它们安静下来，我也好听清四周的动静。',
+  '我也慢慢说。': '牧羊人：别看我照看着它们，有时候也得靠它们提醒自己，别只顾着慌。',
+  '店里收拾得真整齐。': '查理：桌椅摆正了，看着就舒心。赶路的人进门，也能松一口气。',
+  '你也坐一会儿吧。': '查理：好，等我把手上这只杯子擦完。忙归忙，也不能把自己忘了。',
+  '天天照看灯，很费心吧。': '老人：费心归费心，灯亮得稳，我心里就稳。手头的事，总得仔细些。',
+  '我会记得这盏灯。': '老人：那就好。往远处看时，也别忘了照顾脚下。',
+  '愿他们都平安。': '阿梅：借你这句话。我也只盼出门的人，能好好地回来。',
+  '你也要照顾好自己。': '阿梅：嗯，孩子还在跟前，我也得把自己照顾好。',
+  '你真爱四处张望。': '小皮：嘿，不多瞧两眼，哪能发现那些有意思的角落！',
+  '鞋底都磨破了？': '小皮：嘿嘿，光顾着东看西看，哪还记得脚下！',
+  '你先缓口气。': '修道士：好……让我喘一口。心里惦着他们，连喘口气都觉得耽搁。',
+  '你已经把话说清楚了。': '修道士：那就好。我心里乱，生怕一急，把要紧的话落下了。',
+  '喊号子也讲节奏？': '领班：喊的时候，我心里也跟着数。急归急，不能把自己的拍子先喊丢了。',
+  '你也别急坏了。': '领班：知道。先把这一口气喘匀，干活的人也不是铁打的。',
+  '只记得半句，也还想唱？': '老水手：想啊，哼到哪儿算哪儿。记不全，也不妨碍我自个儿高兴。嗝！',
+  '你先歇口气。': '老水手：我不急，我不急……就是这嗝儿，总抢在话前头。嗝！',
+  '你躺着就好，别勉强。': '伤兵：嗯，心里急，身子却不肯听使唤。我就这么躺着，能省一点劲是一点。',
+  '你还是挂念着外头。': '伤兵：是啊，眼睛闭上了，心思还在外头转。想歇一歇，也没那么容易。',
+  '看不清的地方就留白？': '编纂官：留白让人看见疑问，硬填一个字，却会把疑问藏起来。',
+  '你对字句真仔细。': '编纂官：宁可多停一会儿，也不赶着落笔。有些地方，着急是帮不上忙的。',
+  '家人的手让你安心？': '阿肯：嗯。轻轻碰着，就不用每一步都回头看。我还是舍不得松得太快。',
+  '愿这片树荫能安宁些。': '阿肯：谢谢。我也只盼这一点，心里装着家人，别的愿望反倒说不出来。',
+  '你很在意城外的人。': '谢礼：殿里一句话，外头却要过日子。我想的，正是这一层。',
+  '这份担子不好放下。': '谢礼：我不敢把它只当纸上的几句话。想得再周全，也总怕还有人没顾到。',
+  '你也会害怕吗？': '莫远：会。心里怕，并不丢人；只是还有该做的事，不能只顾着怕。',
+  '你也该让自己缓一缓。': '莫远：谢谢。让我先把这一口气放平，别让担忧把手脚搅乱。',
+  '你很看重同伴。': '骑士长：身旁有人，步子就不能只按自己性子来。不能光想着自己冲得快。',
+  '你自己也这样操练？': '骑士长：当然。嘴上说得再熟，脚下也得记着，不能只拿话要求别人。',
+  '举旗时也会紧张？': '信号兵：会。越是怕手抖，越要把心先按住。我也只是个想平安回家的人。',
+  '辛苦了，还要守着这里。': '信号兵：有人应一声，心里就踏实些。眼下先顾着手头这点事。',
+  '你不用急着开口。': '公民：谢谢。我还没想清的事，不想硬装作自己懂了。',
+  '心里还是很乱？': '公民：乱。有些念头习惯了，想换个想法，却连第一句都不知怎么说。',
+  '板缝值得再看一遍？': '船匠：眼睛看过了，心里还会惦着。我宁愿多瞧一眼，也不爱催着自己收手。',
+  '你对手上的活很认真。': '船匠：做惯的活也不能糊弄。哪怕只差一点，自己心里也会硌得慌。',
+  '我听着，慢慢说。': '侍童甲：好……熟悉的话还在心里，只是一时没排好队。我先不催自己了。',
+  '你很惦记外面的田野。': '侍童甲：是啊，想到那些田地，心里就沉沉的。背过的话原来不只是纸上的字。',
+  '我在听你说。': '侍童乙：有人听着，我就不必一口气说完。声音还在发颤，你别笑我。',
+  '不用勉强自己装镇定。': '侍童乙：嗯。我就是怕，手心还冒汗呢。说出来，总比一个人闷着好。',
+  '问名字时，你很耐心。': '书记：我想听人把自己的名字说清。多等一会儿，也比催得他更慌好。',
+  '你把人放在财产前头。': '书记：是啊。纸上能列许多项，心里这个先后，可不能含糊。',
+  '钟停着，你还这么仔细。': '看守：手上有这点熟悉的事，心里才不至于乱转。慢慢做，我也能慢慢定下来。',
+  '你很惦记这口钟。': '看守：惦记啊。看惯了的东西，哪能说不在意就不在意。我只是舍不得敷衍它。',
+  '肩膀僵了就歇一歇。': '抄录员：是该歇歇。心里惦着末尾那几个字，身子倒先提醒我慢一点。',
+  '字写到末尾也不能含糊。': '抄录员：最怕前头认真，临了却图省事。越到末尾，我越想把那股急劲按住。',
+  '手还不习惯空着？': '卫兵：是啊，手比心思还快。明明已经空着，还是会去找那个熟悉的位置。',
+  '不用急着逼自己适应。': '卫兵：嗯。我想慢慢分清，哪些是习惯，哪些才是自己愿意做的。',
+  '你总先顾着别人。': '分粮人：心里总想着，等着的人也会饿、也会冷。手头忙一点，我倒没那么慌。',
+  '你自己也别忘了歇口气。': '分粮人：记着呢。忙起来没个停，我也得时不时提醒自己一下。',
+  '你不用一口气说完。': '传令员：好。我只怕漏字，越急越不顺。有人肯等，我就能把话慢慢理清。',
+  '把话记牢，很费心吧。': '传令员：费心。心里一遍遍过着，嘴上还得留神，怕自己图快，反倒把话绊住。'
+}
+type Npc20Entry = { batch: string; name: string }
+const npc20Phase = ref<Record<string, 'idle' | 'choice' | 'reply' | 'ended'>>({})
+const npc20Msg = ref<Record<string, string>>({})
+function npc20Key(n: Npc20Entry) { return n.batch + '-' + n.name }
+function npc20State(n: Npc20Entry) { return npc20Phase.value[npc20Key(n)] ?? 'idle' }
+function npc20End(n: Npc20Entry) {
+  const k = npc20Key(n)
+  npc20Phase.value = { ...npc20Phase.value, [k]: 'choice' }
+  npc20Msg.value = { ...npc20Msg.value, [k]: '' }
+}
+function npc20CancelOriginal(n: Npc20Entry) {
+  const k = npc20Key(n)
+  npc20Phase.value = { ...npc20Phase.value, [k]: 'ended' }
+  npc20Msg.value = { ...npc20Msg.value, [k]: '原对白被取消：不弹选择窗，会话结束' }
+}
+function npc20Reply(n: Npc20Entry, opt: string) {
+  const k = npc20Key(n)
+  const reply = npc20Replies[opt]
+  npc20Phase.value = { ...npc20Phase.value, [k]: 'reply' }
+  npc20Msg.value = { ...npc20Msg.value, [k]: reply ? reply + '（读完后直接退出，不再弹话题窗）' : '文档未收录该选项的反馈句，不补写' }
+}
+function npc20Leave(n: Npc20Entry) {
+  const k = npc20Key(n)
+  npc20Phase.value = { ...npc20Phase.value, [k]: 'ended' }
+  npc20Msg.value = { ...npc20Msg.value, [k]: '先告辞：结束会话，不追加台词或产生状态' }
+}
+function npc20Reset(n: Npc20Entry) {
+  const k = npc20Key(n)
+  npc20Phase.value = { ...npc20Phase.value, [k]: 'idle' }
+  npc20Msg.value = { ...npc20Msg.value, [k]: '' }
+}
 const sky21Airship = ref(false)
 const sky21Dragon = ref(false)
 const sky21Storm = ref(false)
