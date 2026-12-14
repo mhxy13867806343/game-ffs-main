@@ -235,6 +235,25 @@
             </div>
           </div>
           <div class="text-[10px] text-gray-500">展示台不是战斗运行时；天使之羽 / Reraise 不能抵消超时 Game Over（§4.1-3）。宝箱怪固定 3 回合与全域吞噬见 §3，不在此替代。</div>
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs">
+          <div class="font-bold text-amber-300 text-sm">🧰 §3 普通迷宫宝箱怪：全域锁定 3 回合 · 第 4 回合初吞噬（独立推演，不是神龙硬核开关）</div>
+          <div class="flex flex-wrap gap-3 items-center">
+            <span class="text-gray-400">宝箱怪（§3 举例）：</span>
+            <button v-for="m in chest11Kinds" :key="m" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="chest11Kind === m ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="chest11Kind = m; chest11Reset()">{{ m }}</button>
+          </div>
+          <div class="flex justify-between"><span class="text-gray-400">队伍平均等级（展示用，宝箱怪不适用等级递减）</span><span class="font-mono text-amber-300">Lv.{{ chest11AvgLv }}</span></div>
+          <input v-model.number="chest11AvgLv" type="range" min="1" max="99" step="1" class="w-full accent-amber-400 cursor-pointer" />
+          <div class="font-mono text-gray-200">限制回合：{{ chest11Limit }}（无视等级修正，全域严格锁定 3 次） · 当前：第 {{ chest11Round }} 回合 · 宝箱怪：{{ chest11Alive ? '存活' : '已被击杀' }}</div>
+          <div class="font-mono text-gray-200">宝箱吞噬倒计时：{{ Math.max(0, chest11Limit - chest11Round + (chest11Alive ? 1 : 0)) }} / 3 回合</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="px-2 py-0.5 rounded border border-rose-500/50 bg-rose-900/40 text-rose-100 cursor-pointer" @click="chest11Kill">本回合击杀宝箱怪</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="chest11Next">进入下一回合</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="chest11Flee">逃跑指令</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="chest11Reset">重置</button>
+          </div>
+          <div v-if="chest11Msg" class="font-mono" :class="chest11Msg.includes('Game Over') ? 'text-rose-300' : 'text-emerald-300'">{{ chest11Msg }}</div>
+          <div class="text-[10px] text-gray-500">§3：宝箱怪物不适用等级递减公式，T_chest = 3；进入第 4 回合初仍存活则触发无法打断的【宝箱合拢·时空吞噬】，跳过普通濒死与结算，直接 Game Over。§4.1：最后一回合最后一动击杀判压哨胜利。展示台不是战斗运行时。</div>
+        </div>
         </div>
       </div>
 
@@ -4802,6 +4821,33 @@ const shinryuHardcore3Turn = ref(false)
 const tlHudLimit = ref(5)
 const tlHudRemaining = ref(5)
 const tlVerdictScene = ref<'clutch' | 'timeout' | 'flee'>('clutch')
+const chest11Kinds = ['魔术宝箱怪 Mimic', '潘多拉魔盒', '封印宝箱守护巨兽']
+const chest11Kind = ref('魔术宝箱怪 Mimic')
+const chest11AvgLv = ref(60)
+const chest11Limit = 3
+const chest11Round = ref(1)
+const chest11Alive = ref(true)
+const chest11Msg = ref('')
+function chest11Kill() {
+  if (!chest11Alive.value) { chest11Msg.value = '宝箱怪已被击杀'; return }
+  if (chest11Round.value > chest11Limit) return
+  chest11Alive.value = false
+  chest11Msg.value = chest11Round.value === chest11Limit ? '第 ' + chest11Round.value + ' 回合（最后一回合）击杀：判定压哨胜利，正常获得全部经验与稀有掉落' : '第 ' + chest11Round.value + ' 回合击杀：战斗胜利'
+}
+function chest11Next() {
+  if (!chest11Alive.value) { chest11Msg.value = '宝箱怪已被击杀，战斗已结束'; return }
+  if (chest11Round.value > chest11Limit) return
+  chest11Round.value += 1
+  if (chest11Round.value === chest11Limit + 1) {
+    chest11Msg.value = '进入第 4 回合初，' + chest11Kind.value + ' 仍存活：触发无法打断的优先行动【宝箱合拢·时空吞噬 (Chest Devour)】，宝箱大口张开释放黑暗漩涡，将全队瞬间吸入并彻底粉碎；跳过普通濒死与结算，直接 Game Over'
+  } else {
+    chest11Msg.value = '进入第 ' + chest11Round.value + ' 回合，宝箱怪仍存活'
+  }
+}
+function chest11Flee() {
+  chest11Msg.value = '宝箱怪战斗中，全员指令菜单的「逃跑」被全局灰色禁用，无法逃避时限惩罚'
+}
+function chest11Reset() { chest11Round.value = 1; chest11Alive.value = true; chest11Msg.value = '' }
 
 watch(tlHudLimit, (y) => {
   if (tlHudRemaining.value > y) tlHudRemaining.value = y
