@@ -189,6 +189,30 @@
             </tbody>
           </table>
         </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs">
+        <div class="font-bold text-violet-300 text-sm">🔁 §5.1 支线状态机推演：Locked → Available → Active → ReadyToTurnIn → Completed / Expired</div>
+        <div class="flex flex-wrap gap-1.5">
+          <button v-for="q in vol07QuestSheet" :key="q.id" type="button" class="px-2 py-0.5 rounded border cursor-pointer font-mono" :class="sm07Id === q.id ? 'bg-violet-500 text-slate-950 border-violet-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="sm07Select(q.id)">{{ q.id }}</button>
+        </div>
+        <div class="font-mono text-gray-200">{{ sm07Quest.id }} {{ sm07Quest.name }} · 开放条件：{{ sm07Quest.unlock }} · total_steps {{ sm07Total }} · 主奖励：{{ sm07Quest.reward }} · {{ sm07Quest.missable ? '仅可错过支线（截止第 18 章前）' : '不可错过' }}</div>
+        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="sm07UnlockOk" class="accent-violet-400" @change="sm07Reset" /><span>开放条件全部满足</span></label>
+        <div class="flex flex-wrap gap-1">
+          <span v-for="s in sm07States" :key="s" class="px-1.5 py-0.5 rounded border font-mono" :class="sm07State === s ? 'border-violet-400 bg-violet-500/30 text-violet-100' : 'border-slate-700 bg-slate-900 text-gray-400'">{{ s }}</span>
+        </div>
+        <div class="font-mono text-gray-200">当前状态：{{ sm07State }} · step {{ sm07Step }} / {{ sm07Total }} · 当前章节 {{ simCurrentChapter }}</div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" class="px-2 py-0.5 rounded border border-violet-500/50 bg-violet-900/40 text-violet-100 cursor-pointer" @click="sm07CheckUnlock">检查开放条件</button>
+          <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="sm07Accept">与发起 NPC 对话接取</button>
+          <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="sm07StepOnce">完成一个步骤 (step += 1)</button>
+          <button type="button" class="px-2 py-0.5 rounded border border-emerald-500/50 bg-emerald-900/40 text-emerald-100 cursor-pointer" @click="sm07TurnIn">回报 NPC</button>
+          <button type="button" class="px-2 py-0.5 rounded border border-rose-500/50 bg-rose-900/40 text-rose-100 cursor-pointer" @click="sm07ExpireCheck">按当前章节检查截止</button>
+          <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="sm07Reset">重置</button>
+        </div>
+        <div v-if="sm07Log.length" class="font-mono text-gray-200 space-y-0.5 max-h-44 overflow-auto">
+          <div v-for="(l, i) in sm07Log" :key="i">{{ l }}</div>
+        </div>
+        <div class="text-[10px] text-gray-500">章节沿用上方章节滑杆；SQ-04 截止按表中「第 18 章前」，当前章节 ≥ 18 视为超过截止。各步具体内容文档未逐条列出，这里只推进 step。展示台不是支线运行时。</div>
+      </div>
       </div>
 
       <!-- Tab 2: 斗技场下注置换与陆行鸟赛跑赔率计算器 -->
@@ -3998,6 +4022,56 @@ const sqBetAttempted = ref(false)
 const sqLevelDelta = ref(-10)
 const simCurrentChapter = ref(15)
 
+const sm07States = ['Locked', 'Available', 'Active', 'ReadyToTurnIn', 'Completed', 'Expired']
+const sm07Id = ref('SQ-01')
+const sm07UnlockOk = ref(false)
+const sm07State = ref('Locked')
+const sm07Step = ref(0)
+const sm07Log = ref<string[]>([])
+const sm07Quest = computed(() => vol07QuestSheet.find(q => q.id === sm07Id.value) || vol07QuestSheet[0])
+const sm07Total = computed(() => parseInt(sm07Quest.value.steps, 10) || 1)
+function sm07Note(m: string) { sm07Log.value = [m, ...sm07Log.value].slice(0, 12) }
+function sm07Select(id: string) { sm07Id.value = id; sm07Reset() }
+function sm07Reset() { sm07State.value = 'Locked'; sm07Step.value = 0; sm07Log.value = [] }
+function sm07CheckUnlock() {
+  if (sm07State.value !== 'Locked') { sm07Note('当前不是 Locked'); return }
+  if (!sm07UnlockOk.value) { sm07Note('开放条件未全部满足：保持 Locked'); return }
+  sm07State.value = 'Available'
+  sm07Note('开放条件全部满足：Locked → Available')
+}
+function sm07Accept() {
+  if (sm07State.value !== 'Available') { sm07Note('当前不是 Available，不能接取'); return }
+  sm07State.value = 'Active'
+  sm07Step.value = 0
+  sm07Note('与发起 NPC 对话接取：Available → Active')
+}
+function sm07StepOnce() {
+  if (sm07State.value !== 'Active') { sm07Note('当前不是 Active，不能推进步骤'); return }
+  sm07Step.value += 1
+  if (sm07Step.value >= sm07Total.value) {
+    sm07Step.value = sm07Total.value
+    sm07State.value = 'ReadyToTurnIn'
+    sm07Note('step == total_steps（' + sm07Step.value + ' / ' + sm07Total.value + '）：Active → ReadyToTurnIn')
+  } else {
+    sm07Note('完成中间步骤 (step += 1)：' + sm07Step.value + ' / ' + sm07Total.value + '，保持 Active')
+  }
+}
+function sm07TurnIn() {
+  if (sm07State.value !== 'ReadyToTurnIn') { sm07Note('当前不是 ReadyToTurnIn，不能回报'); return }
+  sm07State.value = 'Completed'
+  sm07Note('回报 NPC，发放奖励：' + sm07Quest.value.reward + '；ReadyToTurnIn → Completed')
+}
+function sm07ExpireCheck() {
+  if (!sm07Quest.value.missable) { sm07Note(sm07Quest.value.id + ' 不可错过：不会进入 Expired'); return }
+  if (sm07State.value !== 'Available' && sm07State.value !== 'Active') { sm07Note('只有 Available 或 Active 可因超过截止章节进入 Expired'); return }
+  if (simCurrentChapter.value >= 18) {
+    const from = sm07State.value
+    sm07State.value = 'Expired'
+    sm07Note('超过截止章节（当前章节 ' + simCurrentChapter.value + ' ≥ 18）：' + from + ' → Expired')
+  } else {
+    sm07Note('当前章节 ' + simCurrentChapter.value + ' 未超过截止：保持 ' + sm07State.value)
+  }
+}
 const vol07QuestSheet = [
   { id: 'SQ-01', name: '海龙西尔多拉的长眠', unlock: '进入第三世界 + 持有帆船', recLv: 38, steps: '3 步', reward: '召唤兽「西尔多拉」', missable: false },
   { id: 'SQ-02', name: '矮人锻造大师的遗愿', unlock: '第 9 章后 + 精金矿石 ×4', recLv: 30, steps: '5 步', reward: '符文之斧', missable: false },
