@@ -1837,7 +1837,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, reactive } from 'vue'
+import { ref, computed, reactive , onMounted, onUnmounted} from 'vue'
+import { extractStudioAnchorFromHash, STUDIO_TAB_EVENT } from '../utils/studioAnchor'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
 import { mainStoryBeatsList } from '../config/mainStoryBeatsConfig'
@@ -3266,6 +3267,23 @@ const scrollToVol01Vol10Vol24Studio = () => {
 }
 
 const volStoryContractTab = ref<'bridge' | 'wuxing'>('bridge')
+
+const applyVolStoryStudioTab = (anchor: string | null) => {
+  if (anchor === 'vol10-wuxing-contract-studio') volStoryContractTab.value = 'wuxing'
+  else if (anchor === 'vol01-10-24-story-contract-studio') volStoryContractTab.value = 'bridge'
+}
+const onVolStoryStudioTab = (ev: Event) => {
+  const anchor = (ev as CustomEvent<{ anchor: string }>).detail?.anchor
+  applyVolStoryStudioTab(anchor ?? null)
+}
+onMounted(() => {
+  applyVolStoryStudioTab(extractStudioAnchorFromHash())
+  window.addEventListener(STUDIO_TAB_EVENT, onVolStoryStudioTab)
+})
+onUnmounted(() => {
+  window.removeEventListener(STUDIO_TAB_EVENT, onVolStoryStudioTab)
+})
+
 
 const vol24ChapterBeatBridge = [
   { ch30: 'Ch.01', palette: 'LIGHT (1光)', badgeClass: 'bg-amber-500/20 text-amber-300', act: '序章 ~ 第一章', beats: 'ch00_king_order ~ ch01_basic_jobs (7拍)', maps: 'chen_hui_palace, origin_temple', gateNote: 'ch00_arrive_temple 解锁风祀台 (WLD-AC-02)' },

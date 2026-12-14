@@ -1836,7 +1836,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, reactive } from 'vue'
+import { ref, computed, reactive , onMounted, onUnmounted} from 'vue'
+import { extractStudioAnchorFromHash, STUDIO_TAB_EVENT } from '../utils/studioAnchor'
 import { useMessage } from 'naive-ui'
 import { teachingsList, type TeachingItem } from '../config/teachingsConfig'
 import { ninjaAllowedDaggers, ninjaFivePermanentArts } from '../config/ninjaTeachingContractConfig'
@@ -3636,6 +3637,24 @@ const scrollToVol13To15ContractStudio = () => {
 }
 
 const teachingContractTab = ref<'vol15' | 'vol14' | 'vol13'>('vol15')
+
+const applyTeachingStudioTab = (anchor: string | null) => {
+  if (anchor === 'vol13-sanctuary-contract-studio') teachingContractTab.value = 'vol13'
+  else if (anchor === 'vol14-mysidia-contract-studio') teachingContractTab.value = 'vol14'
+  else if (anchor === 'vol13-15-teaching-contract-studio') teachingContractTab.value = 'vol15'
+}
+const onTeachingStudioTab = (ev: Event) => {
+  const anchor = (ev as CustomEvent<{ anchor: string }>).detail?.anchor
+  applyTeachingStudioTab(anchor ?? null)
+}
+onMounted(() => {
+  applyTeachingStudioTab(extractStudioAnchorFromHash())
+  window.addEventListener(STUDIO_TAB_EVENT, onTeachingStudioTab)
+})
+onUnmounted(() => {
+  window.removeEventListener(STUDIO_TAB_EVENT, onTeachingStudioTab)
+})
+
 const ninjaBaseNonWeaponAtk = ref(85)
 const ninjaMainHandId = ref('2004')
 const ninjaOffHandId = ref('2005')

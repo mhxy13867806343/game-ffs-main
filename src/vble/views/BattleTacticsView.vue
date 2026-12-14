@@ -2720,7 +2720,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onUnmounted } from 'vue'
+import { ref, computed, onUnmounted , onMounted} from 'vue'
+import { extractStudioAnchorFromHash, STUDIO_TAB_EVENT } from '../utils/studioAnchor'
 import { useMessage } from 'naive-ui'
 import { vol03GilgameshBattles } from '../config/vol03GilgameshContractConfig'
 
@@ -4688,6 +4689,23 @@ const scrollToVol11Vol12ContractStudio = () => {
 }
 
 const vol11Vol12Tab = ref<'turn16' | 'rpsSlime'>('turn16')
+
+const applyVol11Vol12StudioTab = (anchor: string | null) => {
+  if (anchor === 'vol12-rps-contract-studio') vol11Vol12Tab.value = 'rpsSlime'
+  else if (anchor === 'vol11-vol12-contract-studio') vol11Vol12Tab.value = 'turn16'
+}
+const onVol11Vol12StudioTab = (ev: Event) => {
+  const anchor = (ev as CustomEvent<{ anchor: string }>).detail?.anchor
+  applyVol11Vol12StudioTab(anchor ?? null)
+}
+onMounted(() => {
+  applyVol11Vol12StudioTab(extractStudioAnchorFromHash())
+  window.addEventListener(STUDIO_TAB_EVENT, onVol11Vol12StudioTab)
+})
+onUnmounted(() => {
+  window.removeEventListener(STUDIO_TAB_EVENT, onVol11Vol12StudioTab)
+})
+
 const partyAvgLevelSim = ref(35)
 const shinryuHardcore3Turn = ref(false)
 const slimeTestAttack = ref(280)

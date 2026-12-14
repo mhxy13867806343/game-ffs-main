@@ -140,7 +140,7 @@ flowchart TD
 
 > 官网传授页工坊（v2.2.362，`#vol13-15-teaching-contract-studio`）VOL.13 页签对照本卷 A.1 / A.3 / A.4。它是两张静态说明卡，**不是**古王陵授课、菜单或战斗结算运行时，也不能把 §6 / §7 隔离验证写成已在网页通过。上条 WLD-C02 命名指针保持原状，本批不转抄、不裁定。同工坊 VOL.14 页签见《14_MYSIDIA_ACADEMY.md》**§9**。VOL.15 真双持 / 五遁仍以《15_NINJA_TEACHING.md》**A.4** 与《04_JOB_SYSTEM.md》**§11** 为准，本批不重写。
 
-- **入口**：[`/vble/teachings#vol13-15-teaching-contract-studio`](https://mhxy13867806343.github.io/game-ffs-main/#/vble/teachings#vol13-15-teaching-contract-studio)
+- **入口**：[`/vble/teachings#vol13-sanctuary-contract-studio`](https://mhxy13867806343.github.io/game-ffs-main/#/vble/teachings#vol13-sanctuary-contract-studio)
 - **实现位置**：`src/vble/views/TeachingsView.vue`（VOL.13 页签为静态文案，无独立数据表）
 
 ### 8.1 已实现（官网展示）
