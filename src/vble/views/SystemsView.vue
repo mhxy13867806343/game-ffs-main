@@ -123,6 +123,13 @@
               <div class="text-gray-400 text-[10px] mt-0.5">{{ err.action }}</div>
             </div>
           </div>
+          <div class="mt-2 p-2.5 rounded-lg bg-slate-950/80 border border-rose-500/25 space-y-2 text-[11px]">
+            <div class="font-bold text-rose-200">SAVE-E02 / SYS-AC-03 读档版本闸门推演</div>
+            <div class="flex justify-between"><span class="text-gray-400">样本 schema_version</span><span class="font-mono text-amber-300">{{ saveSchemaSample }}</span></div>
+            <input v-model.number="saveSchemaSample" type="range" min="1" max="99" step="1" class="w-full accent-rose-400 cursor-pointer" />
+            <div class="font-mono" :class="saveSchemaVerdict.ok ? 'text-emerald-300' : 'text-rose-300'">{{ saveSchemaVerdict.msg }}</div>
+            <div class="text-[10px] text-gray-500">当前链最新 = 5。默认可试 99 触发拒绝。展示台不是真实读档。</div>
+          </div>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-3">
@@ -4054,6 +4061,15 @@ const vol08SaveMigrations = [
   { step: 'v3 → v4', rule: '写入 vehicle_positions 已解锁载具默认停靠坐标', fallback: '缺失时回退最近城镇' },
   { step: 'v4 → v5', rule: '补齐 mognet_letters_delivered = 0 与 piano_tier = 0', fallback: '当前最新 schema_version = 5' }
 ]
+
+// VOL.08 SAVE-E02 schema gate demo (portal only)
+const saveSchemaSample = ref(99)
+const saveSchemaVerdict = computed(() => {
+  const v = Number(saveSchemaSample.value) || 0
+  if (v > 5) return { ok: false, msg: 'SAVE-E02：存档来自更新版本 — schema_version > 5 拒绝降级读取' }
+  if (v >= 1 && v <= 5) return { ok: true, msg: '允许进入迁移链（v' + v + ' → … → v5），仍非真实读档' }
+  return { ok: false, msg: '非法 schema_version' }
+})
 
 const vol08SaveErrors = [
   { code: 'SAVE-E01', toast: '存档数据已损坏', action: 'checksum 不匹配，自动读取 .bak 备份恢复' },
