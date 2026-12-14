@@ -370,6 +370,19 @@
               <div v-if="isoMsg" class="font-mono text-gray-200">{{ isoMsg }}</div>
               <div class="text-[10px] text-gray-500">期望：除位置与地图上下文外无字段变化。文档只写「原档 / seed 及无关游戏状态」，未逐项列出字段名，这里不另起字段名。坐标取自附录建议值。展示台不是存档运行时。</div>
             </div>
+            <div class="md:col-span-2 p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
+              <div class="font-bold text-amber-200">RMR-T06 低等级合法船档返海：不再做第二次入场等级检查</div>
+              <div class="flex justify-between"><span class="text-gray-400">合法船档队伍等级（展示用滑杆）</span><span class="font-mono text-amber-300">Lv.{{ t06Level }}</span></div>
+              <input v-model.number="t06Level" type="range" min="1" max="30" step="1" class="w-full accent-cyan-400 cursor-pointer" @input="t06Reset" />
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="t06Board">Lv 合法船档登礁</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="t06Return">返海</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="t06Reset">重置</button>
+              </div>
+              <div class="font-mono text-gray-200" data-t06-state>位置：{{ t06Pos }}</div>
+              <div v-if="t06Msg" class="font-mono text-cyan-100" data-t06-msg>{{ t06Msg }}</div>
+              <div class="text-[10px] text-gray-500">RMR-T06：Lv13 以下合法船档登礁后返海，不被二次等级检查困住。原世界海区入场策略为 Lv13–16；返海只恢复已验证停泊上下文，不再执行第二次新地区入场等级检查，并回到 (2428,320) 恢复航海船乘骑态。对照行只说明若再做第二次检查会困在礁内，不是实际执行。文档写明不新加 Lv13 登礁门。展示台不是切图运行时。</div>
+            </div>
           </div>
         </div>
       </div>
@@ -4517,6 +4530,23 @@ const scrollToVol02Vol23Studio = () => {
 }
 
 const vol02Vol23Tab = ref<'vol02' | 'vol23'>('vol02')
+const t06Level = ref(12)
+const t06Pos = ref('海面 (2428,320) 船态')
+const t06OnReef = ref(false)
+const t06Msg = ref('')
+function t06Board() {
+  t06OnReef.value = true
+  t06Pos.value = '陨星之礁内'
+  t06Msg.value = 'Lv.' + t06Level.value + ' 合法船档登礁' + (t06Level.value < 13 ? '（Lv13 以下）' : '')
+}
+function t06Return() {
+  if (!t06OnReef.value) { t06Msg.value = '尚未登礁'; return }
+  t06OnReef.value = false
+  t06Pos.value = '海面 (2428,320) 航海船乘骑态'
+  const hypo = t06Level.value < 13 ? '若返海再做第二次新地区入场等级检查，Lv.' + t06Level.value + ' 低于原海区入场策略 Lv13–16，会被困在礁内；' : ''
+  t06Msg.value = hypo + '实际返海不再执行第二次入场等级检查：回到 (2428,320) 并恢复航海船乘骑态，不被困住（RMR-T06）'
+}
+function t06Reset() { t06OnReef.value = false; t06Pos.value = '海面 (2428,320) 船态'; t06Msg.value = '' }
 const trenchLightStep = ref(false)
 const trenchFloat = ref(false)
 const trenchStartHp = ref(1000)
