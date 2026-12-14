@@ -4186,7 +4186,7 @@ const saveSchemaVerdict = computed(() => {
 })
 
 const vol08SaveErrors = [
-  { code: 'SAVE-E01', toast: '存档数据已损坏', action: 'checksum 不匹配，自动读取 .bak 备份恢复' },
+  { code: 'SAVE-E01', toast: '存档数据已损坏', action: 'checksum 不匹配，尝试读取 .bak，失败则标记槽位损坏' },
   { code: 'SAVE-E02', toast: '存档来自更新版本', action: 'schema_version > 5 拒绝降级读取 (SYS-AC-03)' },
   { code: 'SAVE-E03', toast: '保存失败，请检查存储空间', action: '磁盘写失败，保留 .tmp 不覆盖原档 (SYS-AC-01)' },
   { code: 'SAVE-E04', toast: '静默安全区回弹', action: '坐标处于非法碰撞块，触发 Safe Landing Fallback' },
