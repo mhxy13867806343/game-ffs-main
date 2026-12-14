@@ -220,6 +220,7 @@
                 <th class="py-1.5 px-2">代表城镇</th>
                 <th class="py-1.5 px-2">武器价格带</th>
                 <th class="py-1.5 px-2">防具价格带</th>
+                <th class="py-1.5 px-2">魔法价格带</th>
                 <th class="py-1.5 pl-2">常备消耗品规则</th>
               </tr>
             </thead>
@@ -229,6 +230,7 @@
                 <td class="py-1.5 px-2 font-bold text-white">{{ shop.town }}</td>
                 <td class="py-1.5 px-2 font-mono text-cyan-300">{{ shop.weaponRange }}</td>
                 <td class="py-1.5 px-2 font-mono text-gray-300">{{ shop.armorRange }}</td>
+                <td class="py-1.5 px-2 font-mono text-violet-300">{{ shop.magicRange }}</td>
                 <td class="py-1.5 pl-2 text-emerald-300">{{ shop.consumables }}</td>
               </tr>
             </tbody>
