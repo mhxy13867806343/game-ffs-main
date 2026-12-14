@@ -278,6 +278,27 @@
           <div class="text-[11px] text-gray-400">
             • <strong>SQ-AC-03 / 04 收集联动：</strong>莫古利信件全送达仅触发 1 次传奇邮差徽章；8 架钢琴必须按 Tier 1→8 顺序提升，跳弹不跳级。
           </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px]">
+            <div class="p-2.5 rounded-lg bg-slate-950/80 border border-emerald-500/25 space-y-2">
+              <div class="font-bold text-emerald-200">SQ-AC-03 莫古利信件送达计数（§5.2 mognet_letters_delivered）</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="px-2 py-1 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="sqDeliverLetter">送达 1 封</button>
+                <button type="button" class="px-2 py-1 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="sqLettersDelivered = 0; sqBadgeGranted = false; sqBadgeGrantCount = 0">重置</button>
+              </div>
+              <div class="font-mono text-gray-200">mognet_letters_delivered = {{ sqLettersDelivered }} / 16</div>
+              <div class="font-mono" :class="sqBadgeGranted ? 'text-emerald-300' : 'text-gray-400'">{{ sqBadgeGranted ? '传奇邮差徽章已发放' : '尚未发放传奇邮差徽章' }} · 触发次数 {{ sqBadgeGrantCount }}</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-950/80 border border-amber-500/25 space-y-2">
+              <div class="font-bold text-amber-200">SQ-AC-04 钢琴 Tier 1→8 顺序考级（§3 / §5.2 piano_tier）</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button v-for="p in sqPianos" :key="p.tier" type="button" class="px-2 py-1 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="sqPlayPiano(p.tier)">弹奏 Tier {{ p.tier }}（{{ p.town }}）</button>
+                <button type="button" class="px-2 py-1 rounded border border-slate-700 bg-slate-900 text-gray-400 cursor-pointer" @click="sqPianoTier = 0; sqPianoMsg = ''">重置</button>
+              </div>
+              <div class="font-mono text-gray-200">piano_tier = {{ sqPianoTier }}</div>
+              <div class="font-mono text-amber-200">{{ sqPianoMsg }}</div>
+              <div v-if="sqPianoTier >= 8" class="text-emerald-300">已达 Piano Master；§3 大师回报：前往巴利亚城镇拜访隐退的吟游诗人，传授「英雄之歌」。</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -3940,6 +3961,39 @@ const vol07StudioTab = ref<'quests' | 'casino'>('quests')
 
 // VOL.07 SQ-AC-05 bet reject / underlevel warning demo (portal only)
 const sqBetRarity = ref(4)
+// VOL.07 SQ-AC-03 / 04 letter count and piano tier demo (portal only)
+const sqLettersDelivered = ref(0)
+const sqBadgeGranted = ref(false)
+const sqBadgeGrantCount = ref(0)
+const sqDeliverLetter = () => {
+  if (sqLettersDelivered.value < 16) sqLettersDelivered.value += 1
+  if (sqLettersDelivered.value === 16 && !sqBadgeGranted.value) {
+    sqBadgeGranted.value = true
+    sqBadgeGrantCount.value += 1
+  }
+}
+const sqPianos = [
+  { tier: 1, town: '宁静村' },
+  { tier: 2, town: '沃鲁斯王都' },
+  { tier: 3, town: '卡尔纳克' },
+  { tier: 4, town: '贾科尔城镇' },
+  { tier: 5, town: '雷格斯要塞' },
+  { tier: 6, town: '穆亚村庄' },
+  { tier: 7, town: '幻影隐秘之村' },
+  { tier: 8, town: '海盗密窟深处' }
+]
+const sqPianoTier = ref(0)
+const sqPianoMsg = ref('')
+const sqPlayPiano = (tier: number) => {
+  if (tier === sqPianoTier.value + 1) {
+    sqPianoTier.value = tier
+    sqPianoMsg.value = '按顺序弹奏 Tier ' + tier + '：等级提升至 ' + tier
+  } else if (tier > sqPianoTier.value + 1) {
+    sqPianoMsg.value = '跳过某架钢琴直接弹 Tier ' + tier + '：等级不变（仍为 ' + sqPianoTier.value + '）'
+  } else {
+    sqPianoMsg.value = 'Tier ' + tier + ' 已完成：等级不变（仍为 ' + sqPianoTier.value + '）'
+  }
+}
 const sqBetAttempted = ref(false)
 const sqLevelDelta = ref(-10)
 const simCurrentChapter = ref(15)
