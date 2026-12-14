@@ -258,6 +258,22 @@
               <div v-if="sqBetConfirmOpen" class="p-2.5 rounded-lg bg-amber-950/40 border border-amber-500/40 space-y-1.5">                <div class="font-bold text-amber-200">下注二次确认框</div>                <div class="text-amber-100">失败将永久失去该道具。是否确认下注？</div>                <div class="flex flex-wrap gap-1.5">                  <button type="button" class="px-2 py-1 rounded border border-amber-500/50 bg-amber-900/40 text-amber-100 cursor-pointer" @click="sqBetConfirmYes">确认下注</button>                  <button type="button" class="px-2 py-1 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="sqBetCancel">取消</button>                </div>              </div>              <div v-if="sqBetMsg" class="font-mono text-gray-200">{{ sqBetMsg }}</div>
             </div>
             <div>• <strong>赌场代币兑换 (§6.3)：</strong>万灵药 = <code>500</code> 代币（无限） · 赌徒飞镖 = <code>3,000</code> 代币（限 1） · 猫耳帽 (魔防+500%) = <code>30,000</code> 代币（限 1）。</div>
+            <div class="mt-2 p-2.5 rounded-lg bg-slate-900/90 border border-amber-500/30 space-y-1.5">
+              <div class="font-bold text-amber-200">§6.3 赌场代币兑换柜台推演</div>
+              <div class="flex justify-between"><span class="text-gray-400">持有代币（展示用输入，初始值非文档规定）</span><span class="font-mono text-amber-300" data-ex07-coins>{{ ex07Coins }}</span></div>
+              <input v-model.number="ex07Coins" type="range" min="0" max="40000" step="500" class="w-full accent-amber-400 cursor-pointer" />
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+                <div v-for="it in ex07Items" :key="it.name" class="p-1.5 rounded bg-slate-950 border border-slate-800 space-y-0.5">
+                  <div class="text-gray-200">{{ it.name }}</div>
+                  <div class="font-mono text-amber-300">{{ it.price.toLocaleString() }} 代币 · {{ it.limit === 0 ? '无限' : '限 ' + it.limit }}</div>
+                  <div class="font-mono text-[10px] text-gray-400">已兑 {{ ex07Bought[it.name] || 0 }}</div>
+                  <button type="button" class="px-2 py-0.5 rounded border border-amber-500/50 bg-amber-900/30 text-amber-100 cursor-pointer" @click="ex07Buy(it.name)">兑换</button>
+                </div>
+              </div>
+              <div v-if="ex07Msg" class="font-mono text-amber-100" data-ex07-msg>{{ ex07Msg }}</div>
+              <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="ex07Reset">重置兑换记录</button>
+              <div class="text-[10px] text-gray-500">§6.3：万灵药 500（无限）、赌徒飞镖 3,000（限 1）、猫耳帽 30,000（限 1）。代币不足或已达限购则不兑换。拖动余额滑杆不清除已兑记录。展示台不是兑换运行时，也不关闭 ECO-C04。</div>
+            </div>
           </div>
         </div>
 
@@ -4044,6 +4060,25 @@ const sqBetAttempted = ref(false)
 const sqLevelDelta = ref(-10)
 const simCurrentChapter = ref(15)
 
+const ex07Items = [
+  { name: '万灵药', price: 500, limit: 0 },
+  { name: '赌徒飞镖', price: 3000, limit: 1 },
+  { name: '猫耳帽', price: 30000, limit: 1 }
+]
+const ex07Coins = ref(0)
+const ex07Bought = ref<Record<string, number>>({})
+const ex07Msg = ref('')
+function ex07Buy(name: string) {
+  const it = ex07Items.find(x => x.name === name)
+  if (!it) return
+  const got = ex07Bought.value[name] || 0
+  if (it.limit !== 0 && got >= it.limit) { ex07Msg.value = name + '：限购 ' + it.limit + '，已兑换过，不再兑换'; return }
+  if (ex07Coins.value < it.price) { ex07Msg.value = name + '：代币不足（需 ' + it.price.toLocaleString() + '，持有 ' + ex07Coins.value.toLocaleString() + '），不兑换'; return }
+  ex07Coins.value -= it.price
+  ex07Bought.value = { ...ex07Bought.value, [name]: got + 1 }
+  ex07Msg.value = '兑换' + name + '：扣除 ' + it.price.toLocaleString() + ' 代币，剩余 ' + ex07Coins.value.toLocaleString()
+}
+function ex07Reset() { ex07Bought.value = {}; ex07Msg.value = '' }
 const sm07States = ['Locked', 'Available', 'Active', 'ReadyToTurnIn', 'Completed', 'Expired']
 const sm07Id = ref('SQ-01')
 const sm07UnlockOk = ref(false)
