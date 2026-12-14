@@ -213,6 +213,25 @@
           </div>
           <div class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 text-[11px] text-gray-300 space-y-1">
             <div>• <strong>SQ-AC-05 禁注规则：</strong>稀有度 ★5 以上的唯一道具（全游戏仅 1 件）柜台直接拒收；出战角色低于对手 15 级以上弹出红色警告。</div>
+            <div class="mt-2 p-2.5 rounded-lg bg-slate-950/80 border border-rose-500/25 space-y-2 text-[11px]">
+              <div class="font-bold text-rose-200">SQ-AC-05 禁注 / 越级警告推演</div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-gray-400">下注道具稀有度</span>
+                <select v-model="sqBetRarity" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 cursor-pointer">
+                  <option :value="3">★3 普通</option>
+                  <option :value="4">★4 稀有</option>
+                  <option :value="5">★5 唯一</option>
+                </select>
+                <button type="button" class="px-2 py-1 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="sqBetAttempted = true">模拟提交下注</button>
+              </div>
+              <div v-if="sqBetAttempted" class="font-mono" :class="sqBetRarity >= 5 ? 'text-rose-300' : 'text-emerald-300'">
+                {{ sqBetRarity >= 5 ? '拒收：★5 唯一道具柜台直接拒绝下注' : '受理：该稀有度可进入置换池（仍非真实下注）' }}
+              </div>
+              <div class="flex justify-between"><span class="text-gray-400">出战等级相对对手差距（负=低于对手）</span><span class="font-mono" :class="sqLevelDelta <= -15 ? 'text-rose-300' : 'text-gray-300'">{{ sqLevelDelta }}</span></div>
+              <input v-model.number="sqLevelDelta" type="range" min="-30" max="10" step="1" class="w-full accent-rose-400 cursor-pointer" />
+              <div v-if="sqLevelDelta <= -15" class="p-2 rounded bg-rose-950/50 border border-rose-500/50 text-rose-200 font-bold">红色警告：出战角色低于对手 15 级以上</div>
+              <div v-else class="text-gray-500">未触发低 15 级红色警告</div>
+            </div>
             <div>• <strong>赌场代币兑换 (§6.3)：</strong>万灵药 = <code>500</code> 代币（无限） · 赌徒飞镖 = <code>3,000</code> 代币（限 1） · 猫耳帽 (魔防+500%) = <code>30,000</code> 代币（限 1）。</div>
           </div>
         </div>
@@ -3918,6 +3937,11 @@ const scrollToVol07ContractStudio = () => {
 }
 
 const vol07StudioTab = ref<'quests' | 'casino'>('quests')
+
+// VOL.07 SQ-AC-05 bet reject / underlevel warning demo (portal only)
+const sqBetRarity = ref(4)
+const sqBetAttempted = ref(false)
+const sqLevelDelta = ref(-10)
 const simCurrentChapter = ref(15)
 
 const vol07QuestSheet = [
