@@ -258,6 +258,42 @@
         </div>
       </div>
 
+      <!-- VOL.09 §6.2 / §6.3 太阳 25 形态 / 每回合 5 动 / 拟态心控推演 -->
+      <div class="p-3 rounded-xl bg-slate-950/70 border border-amber-500/30 text-[11px] text-gray-300 space-y-2">
+        <div class="font-bold text-amber-300">☀️ VOL.09 §6.2 / §6.3 太阳 25 形态轮换 · 每回合 5 动 · 太阳镜拟态心控推演</div>
+        <div class="flex flex-wrap gap-1">
+          <button v-for="f in solForms" :key="f.n" type="button" class="px-1.5 py-0.5 rounded border cursor-pointer font-mono" :class="solForm === f.n ? 'border-amber-400 bg-amber-500/30 text-amber-100' : (f.n >= 21 && f.n <= 24 ? 'border-purple-500/50 bg-purple-900/30 text-purple-200' : 'border-slate-700 bg-slate-900 text-gray-300')" @click="solPickForm(f.n)">{{ String(f.n).padStart(2, '0') }}</button>
+          <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="solRandomForm">随机变换形态</button>
+        </div>
+        <div class="font-mono text-amber-200">形态 {{ String(solForm).padStart(2, '0') }}. {{ solCurrent.name }}</div>
+        <div>外观：{{ solCurrent.look }}</div>
+        <div>专精：{{ solCurrent.trait }}</div>
+        <div class="pt-2 border-t border-slate-800 space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono">第 {{ solTurn }} 回合 · 本回合太阳行动 {{ solActions }}/5</span>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="solAct">太阳行动一次</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="solReset">重置推演</button>
+          </div>
+          <div class="text-[10px] text-gray-500">§8 第 4 项：太阳在每个行动回合中严格执行 5 次独立行动。满 5 次后进入下一回合。</div>
+        </div>
+        <div class="pt-2 border-t border-slate-800 space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span>主角 A（§6.3 举例）：</span>
+            <button v-for="h in solHeroes" :key="h" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="solHero === h ? 'border-purple-400 bg-purple-500/30 text-purple-100' : 'border-slate-700 bg-slate-900 text-gray-300'" @click="solPickHero(h)">{{ h }}</button>
+          </div>
+          <div class="font-mono" :class="solEnthralled ? 'text-rose-300' : 'text-emerald-300'">{{ solEnthralled ? solHero + '：SOLAR_ENTHRALLED（太阳镜控心）· 能力同步飙升至太阳神级 · 必中 · 绝不自伤，只攻击其余存活队友' : solHero + '：未受控' }}</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="solCleanse">万灵药 / 清醒剂</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-emerald-500/50 bg-emerald-900/40 text-emerald-100 cursor-pointer" @click="solBreakMimic">其余队友集火打破拟态</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-rose-500/50 bg-rose-900/40 text-rose-100 cursor-pointer" @click="solOthersDown = !solOthersDown">{{ solOthersDown ? '其余队友已全部倒地（点击复原）' : '其余未受控队友全部倒地' }}</button>
+          </div>
+          <div v-if="solMimicMsg" class="font-mono text-cyan-200">{{ solMimicMsg }}</div>
+          <div v-if="solEnthralled && solOthersDown" class="font-mono text-rose-300 font-bold">其余未受控队友全部阵亡：立即判定全队沦陷，触发 Game Over 结算。</div>
+          <div class="text-[10px] text-gray-500">形态 21~24 为四大主角拟态；文档未把 21/22/23/24 分别对应到具体主角，此处由上方选择主角 A。打破拟态的生命阈值只写「如当前形态最大 HP 的 5%~10%」，本台不取具体数值。展示台不是战斗运行时。</div>
+        </div>
+        <div v-if="solLog.length" class="font-mono text-[10px] text-gray-400 space-y-0.5"><div v-for="(l, i) in solLog" :key="i">{{ l }}</div></div>
+      </div>
+
       <!-- 跨卷口径一致性提示 -->
       <div class="p-3 rounded-xl bg-purple-950/25 border border-purple-500/30 text-[11px] text-gray-300 space-y-1">
         <div class="font-bold text-purple-300">📌 VOL.09 §9.3 跨卷与跨配置一致性口径说明 (VOID-C01 / VOID-C02)：</div>
@@ -1958,6 +1994,83 @@
 </template>
 
 <script setup lang="ts">
+const solForms = [
+  { n: 1, name: '日冕初生态', look: '悬浮赤金光球，日珥环绕', trait: '基础均衡形态，全属性抗性 50%' },
+  { n: 2, name: '耀斑核爆态', look: '烈焰翻滚的狂暴火柱', trait: '火属性吸收，全体火伤害翻倍，每动附加灼烧' },
+  { n: 3, name: '黑子死寂态', look: '漆黑日轮，吞噬光线', trait: '暗属性吸收，法术抗性 90%，高频施放死之宣告' },
+  { n: 4, name: '恒星聚变态', look: '白炽刺目光团，粒子激射', trait: '物攻/魔攻暴增 50%，防御降为 0' },
+  { n: 5, name: '红巨星膨胀态', look: '遮蔽全屏的暗红巨星', trait: 'HP 临时虚空护盾 50,000，速度下降，地震频发' },
+  { n: 6, name: '白矮星致密态', look: '极致小巧但刺眼的蓝白球', trait: '物理防御 999，仅受真实伤害与魔法伤害' },
+  { n: 7, name: '中子星重力态', look: '超高频旋转发光灯塔', trait: '全体持续重力吸引，无法逃跑与跳跃' },
+  { n: 8, name: '超新星前兆态', look: '脉冲式红蓝光交替剧烈震颤', trait: '3 行动后释放全体毁灭性技能“全宇宙超新星”' },
+  { n: 9, name: '磁暴极光态', look: '五彩斑斓的光带舞动', trait: '随机反弹物理/魔法，施加全异常状态' },
+  { n: 10, name: '质子风暴态', look: '极速流窜的高能粒子束', trait: '敏捷翻倍，行动间隔极短' },
+  { n: 11, name: '日食幽影态', look: '黑色月盘挡住日轮形成的黑金光环', trait: '圣与暗双属性吸收，施放全屏虚无之光' },
+  { n: 12, name: '熔岩炽热态', look: '流淌滚烫岩浆的炎魔神相', trait: '受到物理攻击时必反击“熔岩喷涌”' },
+  { n: 13, name: '光子结晶态', look: '几何体棱镜折射光耀', trait: '反射一切单体黑魔法与白魔法' },
+  { n: 14, name: '虚无坍缩态', look: '扭曲引力透镜漩涡', trait: '周期性驱散全场所有增益状态' },
+  { n: 15, name: '等离子雷暴态', look: '激荡青紫色球状闪电', trait: '雷电多段弹射，附加高概率麻痹' },
+  { n: 16, name: '严冬极夜态', look: '蓝白冰焰包裹的寒冷日轮', trait: '颠覆常理的冰冷太阳，吸收冰与水' },
+  { n: 17, name: '空间撕裂态', look: '周围空间碎裂成玻璃碎屑', trait: '随机将队伍单体目标放逐异空间 1 回合' },
+  { n: 18, name: '混沌神魔态', look: '巨型古代神祇面容与金光结合', trait: '释放古代禁咒核爆 (Flare) 与流星群 (Meteor)' },
+  { n: 19, name: '秩序裁决态', look: '手持光之天平的圣辉法相', trait: '施放全体神圣仲裁，若我方HP为偶数则强制濒死' },
+  { n: 20, name: '始源奇点态', look: '凝聚为一粒无限微小的奇点', trait: '闪避一切普通判定，必须依靠连击打碎' },
+  { n: 21, name: '四大主角拟态 (Mirror Mimics)', look: '长成与队伍对应主角完全一致的外貌', trait: '触发太阳镜心控机制（见 6.3 节）' },
+  { n: 22, name: '四大主角拟态 (Mirror Mimics)', look: '长成与队伍对应主角完全一致的外貌', trait: '触发太阳镜心控机制（见 6.3 节）' },
+  { n: 23, name: '四大主角拟态 (Mirror Mimics)', look: '长成与队伍对应主角完全一致的外貌', trait: '触发太阳镜心控机制（见 6.3 节）' },
+  { n: 24, name: '四大主角拟态 (Mirror Mimics)', look: '长成与队伍对应主角完全一致的外貌', trait: '触发太阳镜心控机制（见 6.3 节）' },
+  { n: 25, name: '终焉神威绝对态', look: '日轮显现神之皇冠与十二光翼', trait: '攻防全属性达至顶峰，全技能连发' }
+]
+const solForm = ref(1)
+const solCurrent = computed(() => solForms.find(f => f.n === solForm.value) ?? solForms[0])
+const solTurn = ref(1)
+const solActions = ref(0)
+const solHeroes = ['塞拉', '索尔', '纳哈特', '格雷夫']
+const solHero = ref('塞拉')
+const solEnthralled = ref(false)
+const solOthersDown = ref(false)
+const solMimicMsg = ref('')
+const solLog = ref<string[]>([])
+function solLogPush(l: string) { solLog.value = [l, ...solLog.value].slice(0, 6) }
+function solPickForm(n: number) {
+  solForm.value = n
+  if (n >= 21 && n <= 24) {
+    solEnthralled.value = true
+    solMimicMsg.value = '太阳转变为形态 ' + n + '（四大主角拟态）：' + solHero.value + ' 获得 SOLAR_ENTHRALLED'
+  } else if (solEnthralled.value) {
+    solEnthralled.value = false
+    solMimicMsg.value = '太阳切换至其他恒星形态：' + solHero.value + ' 的心控随之解除'
+  } else {
+    solMimicMsg.value = ''
+  }
+  solLogPush('形态变换 → ' + String(n).padStart(2, '0') + ' ' + solCurrent.value.name)
+}
+function solRandomForm() {
+  let n = solForm.value
+  while (n === solForm.value) n = 1 + Math.floor(Math.random() * 25)
+  solPickForm(n)
+}
+function solAct() {
+  solActions.value += 1
+  solLogPush('第 ' + solTurn.value + ' 回合 太阳行动 ' + solActions.value + '/5')
+  if (solActions.value >= 5) { solTurn.value += 1; solActions.value = 0 }
+}
+function solPickHero(h: string) {
+  solHero.value = h
+  if (solEnthralled.value) solMimicMsg.value = '太阳处于形态 ' + solForm.value + '（四大主角拟态）：' + h + ' 获得 SOLAR_ENTHRALLED'
+}
+function solCleanse() {
+  solMimicMsg.value = solEnthralled.value ? '心控不可被常规解异常道具（如万灵药/清醒剂）直接秒解：' + solHero.value + ' 仍为 SOLAR_ENTHRALLED' : solHero.value + ' 未受控'
+}
+function solBreakMimic() {
+  if (!solEnthralled.value) { solMimicMsg.value = '当前不是拟态心控形态'; return }
+  solEnthralled.value = false
+  solForm.value = 1
+  solMimicMsg.value = '镜像拟态被强行击碎，自动切换至其他恒星形态（此处显示为 01，切换目标文档未指定）：' + solHero.value + ' 的心控随之自然解除'
+}
+function solReset() {
+  solForm.value = 1; solTurn.value = 1; solActions.value = 0; solEnthralled.value = false; solOthersDown.value = false; solMimicMsg.value = ''; solLog.value = []
+}
 import { ref, computed, watch, onUnmounted } from 'vue'
 import { useMessage } from 'naive-ui'
 import { voidStages, solarPlanets, fiveElements, type VoidStage } from '../config/celestialConfig'

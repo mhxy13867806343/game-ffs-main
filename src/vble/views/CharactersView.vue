@@ -3136,7 +3136,7 @@ function memSet(key: MemDim, raw: string) {
   const room = Math.max(0, simMemoristFreePoints.value - others)
   if (want > room) {
     memManual.value[key] = room
-    memManualMsg.value = '超出可用自由点：' + key + ' 最多可分 ' + room
+    memManualMsg.value = '超出可用自由点：' + (memManualDims.find(d => d.key === key)?.label ?? key) + ' 最多可分 ' + room
   } else {
     memManual.value[key] = want
     memManualMsg.value = ''
