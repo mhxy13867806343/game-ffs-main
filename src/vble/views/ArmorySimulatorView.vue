@@ -2692,6 +2692,29 @@
             </template>
           </div>
           <div class="text-[10px] text-gray-500">注：职业 HP 上限与装备可用职业为推演示例数据（巨盾/骑士案例取自 JOB-AC-05，2003 取自 VOL.15 §3 job_limit 为空）。</div>
+
+          <div class="mt-3 p-3 rounded-lg bg-slate-900/80 border border-teal-500/20 space-y-2">
+            <div class="font-bold text-teal-200 text-[12px]">§9 独立 MP 比例换算推演（与上方职业 HP 示例分离）</div>
+            <div class="grid grid-cols-3 gap-2 text-[11px]">
+              <div class="space-y-1">
+                <div class="flex justify-between"><span class="text-gray-400">当前 MP</span><span class="font-mono text-cyan-300">{{ jsMpCurrent }}</span></div>
+                <input v-model.number="jsMpCurrent" type="range" min="1" max="9999" step="1" class="w-full accent-cyan-400 cursor-pointer" />
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between"><span class="text-gray-400">旧上限</span><span class="font-mono text-gray-300">{{ jsMpOldMax }}</span></div>
+                <input v-model.number="jsMpOldMax" type="range" min="1" max="9999" step="1" class="w-full accent-slate-400 cursor-pointer" />
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between"><span class="text-gray-400">新上限</span><span class="font-mono text-teal-300">{{ jsMpNewMax }}</span></div>
+                <input v-model.number="jsMpNewMax" type="range" min="1" max="9999" step="1" class="w-full accent-teal-400 cursor-pointer" />
+              </div>
+            </div>
+            <div class="font-mono text-[11px] text-gray-200">
+              MP：{{ jsMpCurrent }} / {{ jsMpOldMax }} → <b class="text-teal-300">{{ jsMpResult }} / {{ jsMpNewMax }}</b>
+              （floor(当前×新上限/旧上限)，≥1，不回满）
+            </div>
+            <div class="text-[10px] text-gray-500">默认 100 / 200 → 新上限 120 ⇒ 60。输入是推演台刻度，不是某职业合同 MP 上限。</div>
+          </div>
         </div>
       </div>
     </div>
@@ -4878,6 +4901,17 @@ const jsToJob = ref('blackmage')
 const jsHpPercent = ref(50)
 const jsInBattle = ref(false)
 const jsStoryLocked = ref(false)
+
+// VOL.04 §9 independent MP ratio demo (portal only; inputs are not job contract caps)
+const jsMpCurrent = ref(100)
+const jsMpOldMax = ref(200)
+const jsMpNewMax = ref(120)
+const jsMpResult = computed(() => {
+  const oldMax = Math.max(1, Number(jsMpOldMax.value) || 1)
+  const newMax = Math.max(1, Number(jsMpNewMax.value) || 1)
+  const cur = Math.min(Math.max(1, Number(jsMpCurrent.value) || 1), oldMax)
+  return Math.max(1, Math.floor(cur * newMax / oldMax))
+})
 
 const jobSwitchResult = computed(() => {
   const from = jobSwitchJobs.find(j => j.key === jsFromJob.value) ?? jobSwitchJobs[0]
