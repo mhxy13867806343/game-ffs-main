@@ -188,6 +188,36 @@
           <div v-if="trenchMsg" class="font-mono text-orange-100">{{ trenchMsg }}</div>
           <div class="text-[10px] text-gray-500">DNG-AC-05：无浮空 / 轻步时每步 50 HP，有被动走 10 步扣 0 HP；无被动走 10 步扣 500 HP。HP 扣到 0 以下时的处理文档未写「最低保留 1 HP」，本台不采用该说法，只显示扣后数值并不低于 0。展示台不是地宫运行时。</div>
         </div>
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2">
+          <div class="font-bold text-amber-300 text-sm">⏱️ 卡尔纳克 600 秒倒计时推演（DNG-AC-01 / 02）</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="px-2 py-0.5 rounded border border-amber-500/50 bg-amber-900/30 text-amber-100 cursor-pointer" @click="karnakStart">击败液态火焰</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-amber-500/50 bg-amber-900/30 text-amber-100 cursor-pointer" @click="karnakPass(10, '移动')">移动 10 秒</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-amber-500/50 bg-amber-900/30 text-amber-100 cursor-pointer" @click="karnakPass(10, '打开菜单停留')">打开菜单停留 10 秒</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-amber-500/50 bg-amber-900/30 text-amber-100 cursor-pointer" @click="karnakPass(10, '战斗中')">战斗中经过 10 秒</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-amber-500/50 bg-amber-900/30 text-amber-100 cursor-pointer" @click="karnakPass(10, '过场对白演出')">过场对白演出 10 秒</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-amber-500/50 bg-amber-900/30 text-amber-100 cursor-pointer" @click="karnakGate">抵达城门</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-amber-500/50 bg-amber-900/30 text-amber-100 cursor-pointer" @click="karnakSergeant">击败军曹铁爪</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="karnakReset">重置</button>
+          </div>
+          <div class="font-mono text-gray-200" data-karnak-state>状态：{{ karnakState }} · 剩余 {{ karnakT }} 秒</div>
+          <div v-if="karnakMsg" class="font-mono text-amber-100" data-karnak-msg>{{ karnakMsg }}</div>
+          <div class="text-[10px] text-gray-500">§5.1：击败液态火焰后 t = 600 秒；移动、开菜单、战斗中持续递减；仅过场对白演出期间暂停；抵达城门且 t &gt; 0 进入军曹铁爪战，击败后脱出；t ≤ 0 城堡引爆 Game Over。按钮按秒数手动推进，不是真实时钟。展示台不是地宫运行时。</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-sky-500/30 space-y-2">
+          <div class="font-bold text-sky-300 text-sm">🫧 沉没沃鲁斯塔 420 秒氧气与高托 120 秒静置推演（DNG-AC-04）</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="px-2 py-0.5 rounded border border-amber-500/50 bg-amber-900/30 text-amber-100 cursor-pointer" @click="gogoDive">潜水进入沉没水塔</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-amber-500/50 bg-amber-900/30 text-amber-100 cursor-pointer" @click="gogoOxygen(60)">氧气经过 60 秒</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-amber-500/50 bg-amber-900/30 text-amber-100 cursor-pointer" @click="gogoStart">进入高托战</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-amber-500/50 bg-amber-900/30 text-amber-100 cursor-pointer" @click="gogoIdle(30)">静置 30 秒</button>
+            <button v-for="a in gogoBreaks" :key="a" type="button" class="px-2 py-0.5 rounded border border-amber-500/50 bg-amber-900/30 text-amber-100 cursor-pointer" @click="gogoBreak(a)">{{ a }}</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="gogoReset">重置</button>
+          </div>
+          <div class="font-mono text-gray-200" data-gogo-state>氧气剩余 {{ gogoO2 }} 秒 · 静置 {{ gogoIdleSec }} / 120 秒 · {{ gogoState }}</div>
+          <div v-if="gogoMsg" class="font-mono text-sky-100" data-gogo-msg>{{ gogoMsg }}</div>
+          <div class="text-[10px] text-gray-500">§2.6 / §5.1 / DNG-AC-04：氧气量表 420 秒，耗尽触发团灭；进入高托战后启动 120 秒静置计时，全员静置满 120 秒战斗直接胜利并获得模仿师水晶；攻击、魔法、特技、道具、防御、换排均视为破戒，清零静置计时并招致双倍反击。反击的具体伤害与氧气在战斗中是否递减文档未给出数值或口径，此处不写。按钮手动推进，不是真实时钟。</div>
+        </div>
       </div>
 
       <!-- Tab 2: VOL.23 陨星之礁 (2428,320) 登礁/返海门禁模拟器与 RMR-T01~T09 用例 -->
@@ -4475,6 +4505,65 @@ function trenchWalk(n: number) {
   trenchMsg.value = (immune ? '有浮空 / 轻步：' : '无浮空 / 轻步：') + '走 ' + trenchSteps.value + ' 步，每步 ' + trenchPerStep.value + ' HP，累计扣 ' + trenchLost.value + ' HP' + (n === 10 && trenchSteps.value === 10 ? (immune ? '（DNG-AC-05：有被动走 10 步扣 0 HP）' : '（DNG-AC-05：无被动走 10 步扣 500 HP）') : '')
 }
 function trenchReset() { trenchSteps.value = 0; trenchMsg.value = '' }
+const karnakStarted = ref(false)
+const karnakT = ref(600)
+const karnakState = ref<'未开始' | '倒计时中' | '军曹铁爪战' | '已脱出' | 'Game Over'>('未开始')
+const karnakMsg = ref('')
+function karnakStart() {
+  karnakStarted.value = true
+  karnakT.value = 600
+  karnakState.value = '倒计时中'
+  karnakMsg.value = '击败液态火焰：t = 600 秒开始倒计时'
+}
+function karnakPass(sec: number, what: string) {
+  if (!karnakStarted.value || karnakState.value === '已脱出' || karnakState.value === 'Game Over') { karnakMsg.value = '倒计时未在进行'; return }
+  if (what === '过场对白演出') { karnakMsg.value = '过场对白演出期间暂停：剩余仍为 ' + karnakT.value + ' 秒'; return }
+  karnakT.value = Math.max(0, karnakT.value - sec)
+  if (karnakT.value <= 0) {
+    karnakState.value = 'Game Over'
+    karnakMsg.value = what + ' ' + sec + ' 秒后 t = 0：城堡引爆，立即 Game Over'
+  } else {
+    karnakMsg.value = what + ' ' + sec + ' 秒：倒计时不暂停，剩余 ' + karnakT.value + ' 秒'
+  }
+}
+function karnakGate() {
+  if (karnakState.value !== '倒计时中') { karnakMsg.value = '当前不在倒计时脱出阶段'; return }
+  if (karnakT.value > 0) { karnakState.value = '军曹铁爪战'; karnakMsg.value = '抵达城门（t > 0）：进入军曹铁爪战，战斗中倒计时继续' }
+}
+function karnakSergeant() {
+  if (karnakState.value !== '军曹铁爪战') { karnakMsg.value = '尚未抵达城门'; return }
+  if (karnakT.value > 0) { karnakState.value = '已脱出'; karnakMsg.value = '击败军曹铁爪（t > 0）：脱出成功，剩余 ' + karnakT.value + ' 秒' }
+}
+function karnakReset() { karnakStarted.value = false; karnakT.value = 600; karnakState.value = '未开始'; karnakMsg.value = '' }
+const gogoBreaks = ['攻击', '魔法', '特技', '道具', '防御', '换排']
+const gogoO2 = ref(420)
+const gogoIdleSec = ref(0)
+const gogoInFight = ref(false)
+const gogoState = ref('未潜水')
+const gogoMsg = ref('')
+function gogoDive() { gogoO2.value = 420; gogoIdleSec.value = 0; gogoInFight.value = false; gogoState.value = '水下探索中'; gogoMsg.value = '潜水进入沉没水塔：氧气量表 420 秒' }
+function gogoOxygen(sec: number) {
+  if (gogoState.value === '未潜水' || gogoState.value === '团灭' || gogoState.value === '高托战胜利') { gogoMsg.value = '当前不在水下探索或试炼中'; return }
+  gogoO2.value = Math.max(0, gogoO2.value - sec)
+  if (gogoO2.value <= 0) { gogoState.value = '团灭'; gogoInFight.value = false; gogoMsg.value = '氧气耗尽：触发团灭' }
+  else gogoMsg.value = '氧气经过 ' + sec + ' 秒：剩余 ' + gogoO2.value + ' 秒'
+}
+function gogoStart() {
+  if (gogoState.value !== '水下探索中') { gogoMsg.value = '请先潜水进入沉没水塔'; return }
+  gogoInFight.value = true; gogoIdleSec.value = 0; gogoState.value = '高托战静置中'; gogoMsg.value = '进入高托战：启动 120 秒静置计时器'
+}
+function gogoIdle(sec: number) {
+  if (!gogoInFight.value) { gogoMsg.value = '尚未进入高托战'; return }
+  gogoIdleSec.value = Math.min(120, gogoIdleSec.value + sec)
+  if (gogoIdleSec.value >= 120) { gogoInFight.value = false; gogoState.value = '高托战胜利'; gogoMsg.value = '全员静置满 120 秒：战斗直接胜利，获得模仿师水晶' }
+  else gogoMsg.value = '静置 ' + gogoIdleSec.value + ' 秒，未满 120 秒'
+}
+function gogoBreak(a: string) {
+  if (!gogoInFight.value) { gogoMsg.value = '尚未进入高托战'; return }
+  gogoIdleSec.value = 0
+  gogoMsg.value = '执行「' + a + '」视为破戒：静置计时清零，招致双倍反击'
+}
+function gogoReset() { gogoO2.value = 420; gogoIdleSec.value = 0; gogoInFight.value = false; gogoState.value = '未潜水'; gogoMsg.value = '' }
 
 const applyVol02Vol23StudioTab = (anchor: string | null) => {
   if (anchor === 'vol23-reef-contract-studio') vol02Vol23Tab.value = 'vol23'
