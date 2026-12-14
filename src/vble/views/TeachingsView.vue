@@ -266,6 +266,42 @@
           <div class="text-[11px] text-amber-300 font-mono">价格/消耗: {{ course.priceMp }}</div>
           <div class="text-[11px] text-slate-300 pt-1 border-t border-slate-800/80">{{ course.rule }}</div>
         </div>
+        <div class="md:col-span-3 p-4 rounded-xl bg-slate-950/85 border border-purple-500/25 space-y-3">
+          <div class="font-bold text-purple-200 text-sm">🧾 §4 / A.2 / A.3 教材购买事务 · 跨渠道共享已购 · SAVEPOINT 回滚（展示台）</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2"><span class="text-gray-400">教材</span>
+                <select v-model="mysCourse" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono cursor-pointer">
+                  <option v-for="c in mysCourses" :key="c.id" :value="c.id">{{ c.id }}（{{ c.name }}）{{ c.price.toLocaleString() }} G</option>
+                </select>
+              </div>
+              <div class="flex justify-between"><span class="text-gray-400">钱包金币</span><span class="font-mono text-amber-300">{{ mysWallet.toLocaleString() }} G</span></div>
+              <input v-model.number="mysWallet" type="range" min="0" max="70000" step="100" class="w-full accent-amber-400 cursor-pointer" />
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="mysValidSource" class="accent-purple-400" /><span>真实地图 + 真实 NPC + 有效访问上下文</span></label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="mysForceFail" class="accent-rose-400" /><span>模拟必需步骤失败</span></label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="mysPeerCacheFail" class="accent-rose-400" /><span>模拟其他 active=1 同伴缓存失败</span></label>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="px-2 py-1 rounded border border-purple-500/50 bg-purple-900/40 text-purple-100 cursor-pointer" @click="mysBuy('mysidia')">在密西迪亚购买</button>
+                <button type="button" class="px-2 py-1 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="mysBuy('origin')">在原渠道购买（精灵之里 / 幻影后店）</button>
+                <button type="button" class="px-2 py-1 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="mysReset">重置</button>
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="text-gray-400">事务结果</div>
+              <div class="font-mono" :class="mysMsg.ok ? 'text-emerald-300' : 'text-rose-300'">{{ mysMsg.text }}</div>
+              <div class="text-gray-500 text-[11px]">{{ mysMsg.detail }}</div>
+              <div class="font-mono text-gray-300">钱包：{{ mysWallet.toLocaleString() }} G</div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="text-gray-400">共享记录 player_magic / 货架状态</div>
+              <div v-for="c in mysCourses" :key="c.id" class="flex justify-between gap-2 font-mono text-[11px]">
+                <span class="text-gray-300">{{ c.id }}</span>
+                <span :class="mysOwned[c.id] ? 'text-emerald-300' : 'text-gray-500'">{{ mysOwned[c.id] ? '已购 · 同 ID 所有渠道统一显示已购' : '未购' }}</span>
+              </div>
+              <div class="text-[10px] text-gray-500">价格取 A.1 正式价格；不得通过 service.prices 另立学费。展示台不是购买运行时。</div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Tab 3: VOL.13 勇者圣所双技合同 -->
@@ -3799,6 +3835,48 @@ const ninjaDualCalc = computed(() => {
     evasionBonus: hasWaveDagger ? 10 : 0
   }
 })
+
+// VOL.14 §4 / A.2 / A.3 purchase transaction demo (portal only; prices from A.1)
+const mysCourses = [
+  { id: 'curaga', name: '大回复', price: 300 },
+  { id: 'mirage_holy', name: '神圣', price: 45000 },
+  { id: 'mirage_flare', name: '核爆', price: 45000 },
+  { id: 'mirage_meteor', name: '陨石', price: 60000 }
+]
+const mysCourse = ref('curaga')
+const mysWallet = ref(50000)
+const mysValidSource = ref(true)
+const mysForceFail = ref(false)
+const mysPeerCacheFail = ref(false)
+const mysOwned = ref<Record<string, boolean>>({ curaga: false, mirage_holy: false, mirage_flare: false, mirage_meteor: false })
+const mysMsg = ref({ ok: false, text: '尚未购买', detail: '' })
+const mysBuy = (channel: 'mysidia' | 'origin') => {
+  const c = mysCourses.find(x => x.id === mysCourse.value) ?? mysCourses[0]
+  if (channel === 'mysidia' && !mysValidSource.value) {
+    mysMsg.value = { ok: false, text: '拒绝打开或拒绝购买（不写学习记录）', detail: '不是真实地图 / 真实 NPC / 有效访问上下文' }
+    return
+  }
+  if (mysOwned.value[c.id]) {
+    mysMsg.value = { ok: false, text: '禁止二次购买：' + c.id + ' 已购', detail: '同 ID 所有渠道统一显示已购' }
+    return
+  }
+  if (mysWallet.value < c.price) {
+    mysMsg.value = { ok: false, text: '余额不足拒绝，不扣款不写旗', detail: '需 ' + c.price.toLocaleString() + ' G' }
+    return
+  }
+  if (mysForceFail.value) {
+    mysMsg.value = { ok: false, text: 'SAVEPOINT 回滚 + 钱包补偿', detail: '必需步骤未全部成功；钱包保持 ' + mysWallet.value.toLocaleString() + ' G，不写已购' }
+    return
+  }
+  mysWallet.value -= c.price
+  mysOwned.value = { ...mysOwned.value, [c.id]: true }
+  mysMsg.value = { ok: true, text: '提交事务：扣 ' + c.price.toLocaleString() + ' G，写售罄，写共享 player_magic，授予请求角色', detail: mysPeerCacheFail.value ? '其余 active=1 同伴缓存失败：不影响交易成功与实际施放' : '其余 active=1 同伴写入 character_magic 缓存（允许读取目录时补齐）' }
+}
+const mysReset = () => {
+  mysWallet.value = 50000
+  mysOwned.value = { curaga: false, mirage_holy: false, mirage_flare: false, mirage_meteor: false }
+  mysMsg.value = { ok: false, text: '尚未购买', detail: '' }
+}
 
 const mysidiaFourCourses = [
   {
