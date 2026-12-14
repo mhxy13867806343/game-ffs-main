@@ -274,7 +274,17 @@
               </div>
               <div v-if="scn24FleeMsg" class="font-mono text-gray-200">{{ scn24FleeMsg }}</div>
             </div>
-            <div class="text-[10px] text-gray-500">存档节流间隔的具体秒数本卷未给出，只用勾选表示是否满足。SCN-AC-04（连续切换 50 次无孤儿触发器）无法在展示台验证。展示台不是切图运行时。</div>
+            <div class="pt-2 border-t border-slate-800 space-y-1">
+              <div class="font-bold text-amber-200">SCN-AC-04 连续切换 story_map.tscn（目标 50 次）</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="scn24SwitchOnce">切换一次 story_map.tscn</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="scn24SwitchFifty">连续切换至 50 次</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="scn24SwitchReset">重置</button>
+              </div>
+              <div class="font-mono text-gray-200">已连续切换：{{ scn24Switches }} / 50 次 · 节点树中孤儿触发器：{{ scn24Switches >= 50 ? '0（按 SCN-AC-04 期望：无残留旧图触发器）' : '尚未达到 50 次' }}</div>
+              <div class="text-[10px] text-gray-500">每次切换按第六节经过 UnloadPrevious「释放旧节点池」。这里只按 SCN-AC-04 的期望展示计数与孤儿触发器结论，不是真实节点树或内存测量。</div>
+            </div>
+            <div class="text-[10px] text-gray-500">存档节流间隔的具体秒数本卷未给出，只用勾选表示是否满足。SCN-AC-04 的连续切换计数见下方；内存占用是否稳定无法在展示台测量。展示台不是切图运行时。</div>
           </div>
         </div>
       </div>
@@ -1918,6 +1928,10 @@ function scn24Step() {
 function scn24Reset() { scn24State.value = 'Idle' }
 const scn24Encounter = ref(true)
 const scn24FleeMsg = ref('')
+const scn24Switches = ref(0)
+function scn24SwitchOnce() { if (scn24Switches.value < 50) scn24Switches.value += 1 }
+function scn24SwitchFifty() { scn24Switches.value = 50 }
+function scn24SwitchReset() { scn24Switches.value = 0 }
 function scn24Flee(kind: string) {
   scn24FleeMsg.value = scn24Encounter.value ? kind + '：无法逃离（剧情首领战 can_escape = false）' : kind + '：当前战斗不带 encounter_id，本卷 SCN-AC-03 只约束剧情首领战，普通战斗结果此处不判定'
 }
