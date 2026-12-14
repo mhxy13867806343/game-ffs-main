@@ -4677,8 +4677,8 @@ const vol02SpecialDungeonRules = [
   {
     code: 'DNG-AC-01 / 02',
     title: 'Karnak 蒸汽城 10 分钟自毁逃脱',
-    mechanic: '火之水晶碎裂触发 600 秒倒计时；打开 12 个上锁宝箱任意一个强制触发 Sergeant + 3 IronClaw 遭遇战（倒计时不暂停），出口前强制遭遇 LiquidFlame / IronClaw 守卫。',
-    acceptance: 'timer == 0 时触发 Game Over 并回滚至水晶房前最近自动存档点；倒计时期间禁用 Teleport。'
+    mechanic: '击败液态火焰后，火之水晶因魔导过载过热引爆，启动 600 秒倒计时；沿途分布 15 处隐藏宝箱，每个宝箱均潜伏宝箱怪（Gigantoad / Sorcerer）。',
+    acceptance: '战斗中倒计时不暂停；归零 Game Over。出口首领为军曹铁爪。'
   },
   {
     code: 'DNG-AC-03',
