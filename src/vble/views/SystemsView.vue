@@ -157,6 +157,25 @@
             <div class="font-mono" :class="autosaveLast.ok ? 'text-emerald-300' : 'text-rose-300'">{{ autosaveLast.msg }}</div>
             <div class="text-[10px] text-gray-500">展示台：写入计数 {{ autosaveWriteCount }}（非真实 Slot 0 I/O）。SYS-AC-04：10 秒内连切地图应只写 1 次。</div>
           </div>
+           <div class="mt-2 p-2.5 rounded-lg bg-slate-950/80 border border-amber-500/25 space-y-2 text-[11px]">
+             <div class="font-bold text-amber-200">SAVE-E05 无效地图 / 道具 ID 读档丢弃推演</div>
+             <div class="flex flex-wrap gap-3">
+               <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="e05BadMap" class="accent-amber-400" /><span>存档引用了不存在的地图 ID</span></label>
+               <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="e05BadItem" class="accent-amber-400" /><span>存档引用了不存在的道具 ID</span></label>
+             </div>
+             <div class="flex flex-wrap gap-1.5">
+               <button type="button" class="px-2 py-1 rounded border border-amber-500/50 bg-amber-900/40 text-amber-100 cursor-pointer" @click="e05Load">读档</button>
+               <button type="button" class="px-2 py-1 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="e05Reset">重置</button>
+             </div>
+             <div v-if="e05Loaded" class="space-y-1 font-mono">
+               <div v-if="e05BadMap || e05BadItem" class="text-amber-300">提示：「部分数据无法识别」</div>
+               <div v-else class="text-emerald-300">读档完成：地图与道具引用均有效</div>
+               <div class="text-gray-300">保留的引用：{{ e05Kept.join('、') }}</div>
+               <div v-if="e05Discarded.length" class="text-rose-300">已丢弃：{{ e05Discarded.join('、') }}</div>
+               <div v-for="(l, i) in e05Log" :key="i" class="text-[10px] text-gray-400">日志：{{ l }}</div>
+             </div>
+             <div class="text-[10px] text-gray-500">§7：引用了不存在的地图 / 道具 ID → 提示「部分数据无法识别」，丢弃无效引用并记录日志。引用只用「地图引用」「道具引用」泛称，不编造具体 ID。展示台不是真实读档。</div>
+           </div>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-3">
@@ -4127,6 +4146,22 @@ const vol08SaveErrors = [
 ]
 
 const simClearHours = ref(28)
+const e05BadMap = ref(false)
+const e05BadItem = ref(false)
+const e05Loaded = ref(false)
+const e05Kept = ref<string[]>([])
+const e05Discarded = ref<string[]>([])
+const e05Log = ref<string[]>([])
+function e05Load() {
+  e05Loaded.value = true
+  e05Kept.value = []
+  e05Discarded.value = []
+  e05Log.value = []
+  if (e05BadMap.value) { e05Discarded.value.push('不存在的地图 ID'); e05Log.value.push('丢弃无效地图引用') } else { e05Kept.value.push('地图引用') }
+  if (e05BadItem.value) { e05Discarded.value.push('不存在的道具 ID'); e05Log.value.push('丢弃无效道具引用') } else { e05Kept.value.push('道具引用') }
+  if (!e05Kept.value.length) e05Kept.value.push('（无）')
+}
+function e05Reset() { e05Loaded.value = false; e05BadMap.value = false; e05BadItem.value = false }
 const simChestRate = ref(100)
 const simCodexRate = ref(100)
 const simWipeCount = ref(0)
