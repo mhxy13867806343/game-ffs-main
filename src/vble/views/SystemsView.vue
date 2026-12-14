@@ -130,6 +130,19 @@
             <div class="font-mono" :class="saveSchemaVerdict.ok ? 'text-emerald-300' : 'text-rose-300'">{{ saveSchemaVerdict.msg }}</div>
             <div class="text-[10px] text-gray-500">当前链最新 = 5。默认可试 99 触发拒绝。展示台不是真实读档。</div>
           </div>
+          <div class="mt-2 p-2.5 rounded-lg bg-slate-950/80 border border-emerald-500/25 space-y-2 text-[11px]">
+            <div class="font-bold text-emerald-200">SYS-AC-02 逐级迁移推演（载入 v1～v4 样本）</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button v-for="v in [1, 2, 3, 4]" :key="v" type="button" class="px-2 py-0.5 rounded border border-emerald-500/50 bg-emerald-900/30 text-emerald-100 cursor-pointer" @click="mig08Load(v)">载入 v{{ v }} 样本</button>
+              <button type="button" class="px-2 py-0.5 rounded border border-emerald-500/50 bg-emerald-900/30 text-emerald-100 cursor-pointer" @click="mig08Step">迁移下一级</button>
+              <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="mig08Reset">重置</button>
+            </div>
+            <div class="font-mono text-gray-200" data-mig-state>{{ mig08From ? '样本 v' + mig08From + ' · 当前 schema_version ' + mig08Cur : '尚未载入样本' }}</div>
+            <div class="font-mono text-gray-300" data-mig-fields>字段：{{ mig08Fields.length ? mig08Fields.join('，') : '—' }}</div>
+            <div class="font-mono text-amber-200" data-mig-bak>备份：{{ mig08Bak || '—' }}</div>
+            <ol class="text-[10px] text-gray-400 list-decimal pl-4 space-y-0.5"><li v-for="(h, i) in mig08Log" :key="i">{{ h }}</li></ol>
+            <div class="text-[10px] text-gray-500">§5.1：按版本逐级迁移，禁止跨版本直接映射。v1→v2 补写 checksum（算法未规定，不写算法名）；v2→v3 补 quest_progress = {}；v3→v4 按已解锁载具写入各载具默认停靠点到 vehicle_positions（默认点内容未给出，不列坐标；默认点缺失时写入最近城镇）；v4→v5 补 mognet_letters_delivered = 0、piano_tier = 0。迁移前复制原文件为 slot_N.v{old}.bak，成功后保留最近 1 份备份。展示台不是真实读档或写盘。</div>
+          </div>
           <div class="mt-2 p-2.5 rounded-lg bg-slate-950/80 border border-cyan-500/25 space-y-2 text-[11px]">
             <div class="font-bold text-cyan-200">§5.2 Autosave Slot 0 · 30 秒节流 / 禁写态（SYS-AC-04 / 05）</div>
             <div class="flex flex-wrap gap-1.5">
@@ -4083,6 +4096,42 @@ const scrollToVol08Vol25Studio = () => {
   document.getElementById('vol08-vol25-contract-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
+const mig08From = ref(0)
+const mig08Cur = ref(0)
+const mig08Fields = ref<string[]>([])
+const mig08Bak = ref('')
+const mig08Log = ref<string[]>([])
+function mig08BaseFields(v: number) {
+  const f = ['schema_version ' + v]
+  if (v >= 2) f.push('checksum')
+  if (v >= 3) f.push('quest_progress')
+  if (v >= 4) f.push('vehicle_positions')
+  if (v >= 5) f.push('mognet_letters_delivered', 'piano_tier')
+  return f
+}
+function mig08Load(v: number) {
+  mig08From.value = v
+  mig08Cur.value = v
+  mig08Fields.value = mig08BaseFields(v)
+  mig08Bak.value = ''
+  mig08Log.value = ['载入 v' + v + ' 样本']
+}
+function mig08Step() {
+  if (!mig08From.value) return
+  if (mig08Cur.value >= 5) { mig08Log.value = [...mig08Log.value, '已是 v5，迁移完成，字段齐全']; return }
+  if (!mig08Bak.value) mig08Bak.value = 'slot_N.v' + mig08From.value + '.bak（迁移前复制原文件，成功后保留最近 1 份）'
+  const from = mig08Cur.value
+  const to = from + 1
+  let add = ''
+  if (to === 2) add = '补写 checksum'
+  if (to === 3) add = 'quest_progress 缺省为 {}'
+  if (to === 4) add = 'vehicle_positions 按已解锁载具写入各载具默认停靠点'
+  if (to === 5) add = 'mognet_letters_delivered = 0，piano_tier = 0'
+  mig08Cur.value = to
+  mig08Fields.value = mig08BaseFields(to)
+  mig08Log.value = [...mig08Log.value, 'v' + from + ' → v' + to + '：' + add + (to === 5 ? '；到达 v5，字段齐全' : '')]
+}
+function mig08Reset() { mig08From.value = 0; mig08Cur.value = 0; mig08Fields.value = []; mig08Bak.value = ''; mig08Log.value = [] }
 const vol08Vol25Tab = ref<'vol08' | 'vol25'>('vol08')
 
 const applyVol08Vol25StudioTab = (anchor: string | null) => {
