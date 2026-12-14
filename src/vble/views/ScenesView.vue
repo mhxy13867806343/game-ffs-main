@@ -193,6 +193,24 @@
           </div>
         </div>
         </div>
+
+        <!-- VOL.20 A.2 modal_lock_token 锁交接推演 -->
+        <div id="vol20-lock-handoff-demo" class="p-3 rounded-xl bg-slate-950/85 border border-violet-500/30 text-xs text-slate-300 space-y-2">
+          <div class="font-bold text-violet-300">🔒 VOL.20 A.2 modal_lock_token 锁交接推演</div>
+          <div class="font-mono">
+            <span>当前状态：</span><span class="text-amber-200" data-lock-state>{{ lock20State }}</span>
+            <span class="ml-3">modal_lock_token：</span><span :class="lock20Held ? 'text-emerald-300' : 'text-gray-400'" data-lock-token>{{ lock20Held ? '由本会话持有' : (lock20State === 'idle' || lock20State === 'Original_Dialogue' ? '未捕获' : '已释放') }}</span>
+          </div>
+          <div class="flex flex-wrap gap-1">
+            <button v-for="a in lock20Actions" :key="a" type="button" class="px-1.5 py-0.5 rounded border border-violet-500/40 bg-violet-900/20 text-violet-100 cursor-pointer" @click="lock20Act(a)">{{ a }}</button>
+            <button type="button" class="px-1.5 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="lock20Reset">重置</button>
+          </div>
+          <div class="font-mono text-cyan-200" data-lock-msg>{{ lock20Msg }}</div>
+          <ol class="text-[10px] text-gray-400 space-y-0.5 list-decimal pl-4">
+            <li v-for="(h, i) in lock20Log" :key="i">{{ h }}</li>
+          </ol>
+          <div class="text-[10px] text-gray-500">按 A.2 状态图推进。锁以「本会话持有 / 已释放」表示，文档没有给出 token 的具体取值，不编造。「旧窗口退树」只在回应反馈阶段检查：旧选择窗退树不得清掉已移交给新会话的锁。展示台不是引擎会话锁运行时。</div>
+        </div>
       </div>
     </div>
 
@@ -2177,6 +2195,77 @@ function npc20Reset(n: Npc20Entry) {
   const k = npc20Key(n)
   npc20Phase.value = { ...npc20Phase.value, [k]: 'idle' }
   npc20Msg.value = { ...npc20Msg.value, [k]: '' }
+}
+type Lock20State = 'idle' | 'Original_Dialogue' | 'Wait_Input_Release' | 'Choice_Panel' | 'Reply_Dialogue' | 'Retired'
+const lock20State = ref<Lock20State>('idle')
+const lock20Held = ref(false)
+const lock20Msg = ref('尚未开始：点「走近候选普通 NPC 触发原对白」')
+const lock20Log = ref<string[]>([])
+const lock20Actions = computed<string[]>(() => {
+  switch (lock20State.value) {
+    case 'idle':
+    case 'Retired':
+      return ['走近候选普通 NPC 触发原对白']
+    case 'Original_Dialogue':
+      return ['原对白自然结束', '中途取消原对白']
+    case 'Wait_Input_Release':
+      return ['旧按压尚未释放时再次按压', '确认/E/鼠标旧按压完全释放', '按取消键', '换档', '换图', '节点离树']
+    case 'Choice_Panel':
+      return ['独立新按压选中回应 1', '独立新按压选中回应 2', '选择「先告辞」', '取消关闭']
+    case 'Reply_Dialogue':
+      return ['单句反馈读完', '取消', '旧窗口退树']
+  }
+  return []
+})
+function lock20Go(next: Lock20State, msg: string) {
+  lock20State.value = next
+  lock20Msg.value = msg
+  lock20Log.value = [...lock20Log.value, next + '：' + msg]
+}
+function lock20Act(a: string) {
+  const st = lock20State.value
+  if (st === 'idle' || st === 'Retired') {
+    lock20Held.value = false
+    lock20Go('Original_Dialogue', '原对白进行中，尚未捕获 modal_lock_token')
+  } else if (st === 'Original_Dialogue') {
+    if (a === '中途取消原对白') {
+      lock20Go('Retired', '中途取消原对白：不弹选择窗')
+    } else {
+      lock20Held.value = true
+      lock20Go('Wait_Input_Release', '原对白自然结束：_on_ended 同步捕获 modal_lock_token，维持本会话输入锁')
+    }
+  } else if (st === 'Wait_Input_Release') {
+    if (a === '旧按压尚未释放时再次按压') {
+      lock20Msg.value = '旧按压尚未完全释放：不进入选择窗，仍停在等待释放'
+      lock20Log.value = [...lock20Log.value, 'Wait_Input_Release：' + lock20Msg.value]
+    } else if (a === '确认/E/鼠标旧按压完全释放') {
+      lock20Go('Choice_Panel', '旧按压完全释放：打开选择窗「想再说点什么？」，默认聚焦第 3 项「先告辞」')
+    } else {
+      lock20Held.value = false
+      lock20Go('Retired', a + '：等待释放阶段直接退休，不弹选择窗')
+    }
+  } else if (st === 'Choice_Panel') {
+    if (a === '选择「先告辞」' || a === '取消关闭') {
+      lock20Held.value = false
+      lock20Go('Retired', a + '：结束会话，不追加台词')
+    } else {
+      lock20Go('Reply_Dialogue', a + '：先脱离旧选择窗，移交锁归属，播放单句反馈')
+    }
+  } else if (st === 'Reply_Dialogue') {
+    if (a === '旧窗口退树') {
+      lock20Msg.value = '旧选择窗退树：锁归属已移交，新会话的锁不被清掉，仍由本会话持有'
+      lock20Log.value = [...lock20Log.value, 'Reply_Dialogue：' + lock20Msg.value]
+    } else {
+      lock20Held.value = false
+      lock20Go('Retired', a + '：不再循环弹窗，释放 modal_lock_token')
+    }
+  }
+}
+function lock20Reset() {
+  lock20State.value = 'idle'
+  lock20Held.value = false
+  lock20Msg.value = '尚未开始：点「走近候选普通 NPC 触发原对白」'
+  lock20Log.value = []
 }
 const sky21Airship = ref(false)
 const sky21Dragon = ref(false)
