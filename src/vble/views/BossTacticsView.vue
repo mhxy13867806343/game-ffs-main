@@ -488,6 +488,31 @@
               <div class="text-[10px] text-gray-500">{{ currentReaperChoice.gold.toLocaleString() }} G</div>
             </div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-rose-500/30 space-y-2 text-xs">
+            <div class="font-bold text-rose-200">§8.1 / SKR-AC-04 殉爆波及全员与 party_wiped_out 结算推演</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div v-for="(m, i) in wipeParty" :key="i" class="p-2 rounded bg-slate-950 border border-slate-800 space-y-1">
+                <div class="flex justify-between"><span class="text-gray-300">队员 {{ i + 1 }}</span><span class="font-mono text-emerald-300">HP {{ m.hp.toLocaleString() }} / {{ reaperHeroMaxHp.toLocaleString() }}</span></div>
+                <input v-model.number="m.hp" type="range" min="0" max="9999" step="50" class="w-full accent-emerald-400 cursor-pointer" @input="m.hp = Math.min(m.hp, reaperHeroMaxHp)" />
+                <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="m.shield" class="accent-rose-400" /><span>protect / shell</span></label>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="px-2 py-0.5 rounded border border-rose-500/50 bg-rose-900/40 text-rose-100 cursor-pointer" @click="wipeResolve">Boss HP 归零 · 结算殉爆</button>
+              <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="wipeReset">重置队员 HP</button>
+            </div>
+            <div v-if="wipeLog.length" class="font-mono text-gray-200 space-y-0.5">
+              <div v-for="(l, j) in wipeLog" :key="j">{{ l }}</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+              <div v-for="d in wipeDrops" :key="d.key" class="p-1.5 rounded border" :class="reaperChoice === d.key ? 'border-amber-400 bg-amber-500/10' : 'border-slate-800 bg-slate-950'">
+                <div class="font-bold text-amber-200">{{ d.label }}</div>
+                <div class="text-gray-300">专属掉落：{{ d.drop }}</div>
+                <div class="text-gray-300">NPC 状态：{{ d.npc }}</div>
+              </div>
+            </div>
+            <div class="text-[10px] text-gray-500">每位队员按自身 Hero.MaxHP（上方滑杆）与各自护盾计算 §15.1 公式；队员编号、HP 为展示用输入。HP 为 0 的已倒地队员不追加受创。「或」连接的掉落不在此随机选取。防御姿态、减伤装备与保命被动的减免数值文档未给出，不纳入。展示台不是战役结算运行时。</div>
+          </div>
         </div>
       </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-purple-500/30 space-y-3 text-xs">
@@ -4177,6 +4202,55 @@ const reaperChoiceOptions = [
   { key: 'seal' as const, label: '3.封印(半爆)', spp: 30, ap: 120, exp: 20000, gold: 8000 }
 ]
 
+const wipeParty = ref([{ hp: 4500, shield: true }, { hp: 4500, shield: true }, { hp: 4500, shield: true }, { hp: 4500, shield: true }])
+const wipeLog = ref<string[]>([])
+const wipeDrops = [
+  { key: 'reconcile', label: '选项 1【是】', drop: '剧情钥匙【死生引渡灵石】', npc: '在本地图退回友善 NPC 状态，开启高阶法术兑换' },
+  { key: 'fight', label: '选项 2【否】', drop: '顶级战利品【死神绝望之镰】或【骸骨统帅战铠】', npc: '角色彻底灰飞烟灭' },
+  { key: 'seal', label: '选项 3【第三解】', drop: '解锁专属召唤物/剧情技能秘典【魂影分身】', npc: '角色化为沉默的守护魂灯' },
+]
+function wipeReset() {
+  wipeParty.value.forEach(m => { m.hp = reaperHeroMaxHp.value })
+  wipeLog.value = []
+}
+function wipeMemberDamage(shield: boolean) {
+  if (reaperChoice.value === 'reconcile') return 0
+  let dmg = Math.floor(0.40 * reaperHeroMaxHp.value) + Math.floor(1.20 * reaperBossMatk.value)
+  if (shield) dmg = Math.floor(dmg * 0.60)
+  if (reaperChoice.value === 'seal') dmg = Math.floor(dmg * 0.50)
+  return dmg
+}
+function wipeResolve() {
+  const out: string[] = []
+  if (reaperChoice.value === 'reconcile') {
+    out.push('选项 1 和解：和平化解，魂火熄灭，不触发自爆')
+    wipeParty.value.forEach((m, i) => {
+      const before = m.hp
+      m.hp = Math.min(reaperHeroMaxHp.value, m.hp + Math.floor(0.5 * reaperHeroMaxHp.value))
+      out.push('队员 ' + (i + 1) + '：幽冥祝福，战后恢复 50% HP/MP，' + before.toLocaleString() + ' → ' + m.hp.toLocaleString())
+    })
+    wipeLog.value = out
+    return
+  }
+  out.push('触发亡语绝杀：临界殉爆（' + (reaperChoice.value === 'fight' ? '选项 2 死战，必定自爆' : '选项 3 封印，弱化自爆，跟随 §15.1 伤害减半') + '）')
+  wipeParty.value.forEach((m, i) => {
+    if (m.hp <= 0) {
+      out.push('队员 ' + (i + 1) + '：已倒地/死亡，不受二次伤害')
+      return
+    }
+    const dmg = wipeMemberDamage(m.shield)
+    const before = m.hp
+    m.hp = Math.max(0, m.hp - dmg)
+    out.push('队员 ' + (i + 1) + '：存活，承受殉爆 ' + dmg.toLocaleString() + (m.shield ? '（protect/shell ×0.60）' : '') + '，HP ' + before.toLocaleString() + ' → ' + m.hp.toLocaleString() + (m.hp <= 0 ? '，阵亡' : ''))
+  })
+  const alive = wipeParty.value.filter(m => m.hp > 0).length
+  if (alive === 0) {
+    out.push('我方全员此刻全部阵亡：party_wiped_out → 同归于尽，战斗判定战败 Game Over')
+  } else {
+    out.push('仍有 ' + alive + ' 名队员存活：survived_explosion → 险胜，进入胜利结算与战利品发放')
+  }
+  wipeLog.value = out
+}
 const currentReaperChoice = computed(() => {
   return reaperChoiceOptions.find(o => o.key === reaperChoice.value) || reaperChoiceOptions[1]
 })
