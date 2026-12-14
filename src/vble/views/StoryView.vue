@@ -213,6 +213,23 @@
           </div>
         </div>
 
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs">
+          <div class="font-bold text-amber-300 text-sm">⛩️ VOL.10 §4.1 / CEL-AC-03 五行圣所「对话即战」推演</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="px-2 py-0.5 rounded border border-amber-500/50 bg-amber-900/40 text-amber-100 cursor-pointer" @click="cel03Contact">接触五行聚合灵碑</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="cel03Reset">重置</button>
+          </div>
+          <div v-if="cel03Talk && !cel03Battle" class="space-y-1">
+            <div class="text-gray-300">对话已触发。选择任一对话分支：</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button v-for="n in 3" :key="n" type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="cel03Choose(n)">对话分支 {{ n }}</button>
+            </div>
+          </div>
+          <div v-if="cel03Battle" class="p-2 rounded bg-rose-950/40 border border-rose-500/40 font-mono text-rose-200">{{ cel03Msg }}</div>
+          <div v-else-if="cel03Msg" class="font-mono text-gray-300">{{ cel03Msg }}</div>
+          <div class="text-[10px] text-gray-500">§4.1：无论选择任何对话选项，五行灵神均直接强制拉起 5 体同台不可避死斗。对话分支的具体文案与数量文档未列出，「对话分支 1～3」只是用来逐一测试的占位按钮，不代表原文选项。展示台不是战斗运行时。</div>
+        </div>
+
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2.5">
           <div class="font-bold text-cyan-300 text-sm">🎨 VOL.24 §六 场景动态实例化状态机 &amp; 补充色盘 (`CRYSTAL` / `EMPIRE`)</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1863,6 +1880,15 @@
 </template>
 
 <script setup lang="ts">
+const cel03Talk = ref(false)
+const cel03Battle = ref(false)
+const cel03Msg = ref('')
+function cel03Contact() { cel03Talk.value = true; cel03Battle.value = false; cel03Msg.value = '接触灵碑：触发剧情对话' }
+function cel03Choose(n: number) {
+  cel03Battle.value = true
+  cel03Msg.value = '选择对话分支 ' + n + '：五行灵神强制拉起 5 体同台战斗，不可逃跑'
+}
+function cel03Reset() { cel03Talk.value = false; cel03Battle.value = false; cel03Msg.value = '' }
 const scn24States = ['Idle', 'RequestTransition', 'ValidateGate', 'Rejected', 'UnloadPrevious', 'InstantiateMap', 'ApplyPalette', 'SpawnEntities', 'CrossfadeAudio', 'Ready']
 const scn24GateOk = ref(true)
 const scn24ThrottleOk = ref(true)
