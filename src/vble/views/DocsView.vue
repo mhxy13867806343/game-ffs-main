@@ -1212,6 +1212,11 @@ import { marked } from 'marked'
 import { useMessage } from 'naive-ui'
 import SocialShareBar from '@/components/SocialShareBar.vue'
 import { whitepapersList, type WhitepaperDoc } from '../config/docsConfig'
+import {
+  collectHeadingAnchors,
+  buildHeadingSlugIdMap,
+  linkifySectionRefs,
+} from '../utils/whitepaperAnchor'
 import { jobsList } from '../config/jobsConfig'
 import { vol05ShopTiers } from '../config/vol05ShopTierConfig'
 import { voidStages } from '../config/celestialConfig'
@@ -1236,18 +1241,31 @@ const docsList = computed(() => whitepapersList)
 
 const renderedMarkdown = computed(() => {
   if (!rawMarkdownContent.value) return ''
-  let html = marked.parse(rawMarkdownContent.value) as string
+  const md = rawMarkdownContent.value
+  const anchors = collectHeadingAnchors(md)
+  let html = marked.parse(md) as string
+  let headingIdx = 0
+  html = html.replace(/<h([23])([^>]*)>/gi, (_full, level, attrs) => {
+    const id = anchors[headingIdx]?.id || ('wp-h-fallback-' + headingIdx)
+    headingIdx++
+    const cleaned = String(attrs).replace(/\s*id=(["']).*?\1/gi, '')
+    return '<h' + level + cleaned + ' id="' + id + '" class="scroll-mt-24">'
+  })
   const code = activeDoc.value?.code
   if (code) {
-    html = html.replace(
-      /href\s*=\s*(['"])#([^'"\/#][^'"]*)\1/gi,
-      (_full: string, q: string, slug: string) => {
-        let raw = String(slug).trim()
-        try { raw = decodeURIComponent(raw) } catch { /* keep */ }
-        if (!raw || !/^[A-Za-z][\w-]{0,120}$/.test(raw)) return _full
-        return 'href=' + q + '#/vble/docs/' + code + '#' + raw + q
-      }
-    )
+    const slugMap = buildHeadingSlugIdMap(md)
+    const known = new Set(anchors.map(a => a.id))
+    html = linkifySectionRefs(html, code, known, {
+      resolveCode: (raw) => {
+        const hit = whitepapersList.find(w => w.code === raw || w.code.replace(/^\d+_/, '') === raw)
+        return hit ? hit.code : null
+      },
+      resolveVolumeNumber: (n) => {
+        const hit = whitepapersList.find(w => w.volume === n)
+        return hit ? hit.code : null
+      },
+      resolveLocalSlug: (slug) => slugMap.get(slug) ?? slugMap.get(slug.replace(/-/g, '')) ?? null
+    })
   }
   return html
 })
