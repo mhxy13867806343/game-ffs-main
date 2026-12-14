@@ -1,9 +1,10 @@
 /**
  * Whitepaper reading-room section anchors.
  *
- * Headings like "8. …" / "6.1 …" / "九、…" / "附录 D…" get stable ids
- * (wp-sec-8, wp-sec-6-1, wp-sec-9, wp-appendix-d) derived from the title text —
- * not from document order — so adding/removing other headings does not shift them.
+ * Headings like "8. …" / "6.1 …" / "九、…" / "附录 D…" / "A.2 …" get stable ids
+ * (wp-sec-8, wp-sec-6-1, wp-sec-9, wp-appendix-d, wp-appendix-a-2) derived from the
+ * title text — not from document order — so adding/removing other headings does not
+ * shift them.
  *
  * When several headings claim the same number (e.g. VOL.22 "### 9. 马平瓜里"
  * vs "## 九、门户站点对照"), the real chapter wins: level-2 headings and
@@ -16,6 +17,8 @@
  */
 
 const APPENDIX_LETTER_RE = /^附录\s*([A-Za-z])/
+/** ### A.2 / ### B.3 appendix subsections (letter + dotted number). */
+const APPENDIX_SUB_RE = /^([A-Za-z])\.(\d+)(?![\w.])/
 const SECTION_NUM_RE = /^(\d+(?:\.\d+)*)(?![\d-])/
 const CN_CHARS = '一二三四五六七八九十'
 const CN_HEADING_RE = new RegExp('^([' + CN_CHARS + ']+)[、.．]')
@@ -62,6 +65,11 @@ export function appendixIdFromLetter(letter: string): string {
   return 'wp-appendix-' + letter.toLowerCase()
 }
 
+/** Appendix subsection id: A.2 to wp-appendix-a-2 (from heading text, not order). */
+export function appendixIdFromParts(letter: string, sub: string): string {
+  return appendixIdFromLetter(letter) + '-' + sub.replace(/^\./, '')
+}
+
 function titleHashId(clean: string): string {
   let h = 5381
   for (let i = 0; i < clean.length; i++) h = ((h << 5) + h) + clean.charCodeAt(i)
@@ -79,6 +87,15 @@ function parseHeading(level: 2 | 3, rawText: string): ParsedHeading {
   const text = rawText.replace(/[`*_~]/g, '').trim()
   const app = text.match(APPENDIX_LETTER_RE)
   if (app) return { level, text, base: appendixIdFromLetter(app[1]), chinese: false }
+  const appSub = text.match(APPENDIX_SUB_RE)
+  if (appSub) {
+    return {
+      level,
+      text,
+      base: appendixIdFromParts(appSub[1], appSub[2]),
+      chinese: false,
+    }
+  }
   const cn = text.match(CN_HEADING_RE)
   if (cn) {
     const n = chineseNumeralToNumber(cn[1])
@@ -199,11 +216,13 @@ const SLOT_RE = /\u0001(\d+)\u0002/g
 // Section reference token: §9 / §9.1 / §五 ; 第九节 / 第五节 / 第 7 节
 const SEC_TOKEN = '(?:§\\s*(\\d+(?:\\.\\d+)*|[' + CN_CHARS + ']+)|第\\s*(\\d+|[' + CN_CHARS + ']+)\\s*节)'
 const SEC_TOKEN_RE = new RegExp(SEC_TOKEN, 'g')
-// Plain appendix letter only (not A.2 subsections — those lack stable appendix ids).
+// Plain「附录 X」(letter only). Subsections use SHORT_APP_SUB / LIST_REF.
 const APP_TOKEN_RE = /附录\s*([A-Za-z])(?![A-Za-z.])/g
-// One ref in a slash list may be §N, 第N节, or 附录 X / 附录 A.2
+// Short appendix subsection A.2 / B.3 (no「附录」prefix).
+const SHORT_APP_SUB_RE = /\b([A-Za-z])\.(\d+)\b/g
+// One ref in a slash list: §N, 第N节, 附录 X / 附录 A.2, or short A.2
 const LIST_REF_RE = new RegExp(
-  '(?:§\\s*(\\d+(?:\\.\\d+)*|[' + CN_CHARS + ']+)|第\\s*(\\d+|[' + CN_CHARS + ']+)\\s*节|附录\\s*([A-Za-z])(\\.\\d+)?)',
+  '(?:§\\s*(\\d+(?:\\.\\d+)*|[' + CN_CHARS + ']+)|第\\s*(\\d+|[' + CN_CHARS + ']+)\\s*节|附录\\s*([A-Za-z])(\\.\\d+)?|\\b([A-Za-z])\\.(\\d+)\\b)',
   'g'
 )
 const AFTER_PORTAL_RE = /^附录\s*([A-Za-z])\s*之后的「门户站点对照」/
@@ -247,6 +266,9 @@ function firstRefIdInText(text: string): string | null {
   for (const m of plain.matchAll(APP_TOKEN_RE)) {
     cands.push({ at: m.index ?? 0, id: appendixIdFromLetter(m[1]) })
   }
+  for (const m of plain.matchAll(SHORT_APP_SUB_RE)) {
+    cands.push({ at: m.index ?? 0, id: appendixIdFromParts(m[1], m[2]) })
+  }
   if (!cands.length) return null
   cands.sort((a, b) => a.at - b.at)
   return cands[0].id
@@ -289,9 +311,13 @@ function mkVol(code: string, label: string): string {
 
 /** Resolve a list-ref match to a heading id, or null if it should stay plain. */
 function listRefToId(m: RegExpExecArray): string | null {
+  if (m[5] && m[6]) {
+    // Short A.2
+    return appendixIdFromParts(m[5], m[6])
+  }
   if (m[3]) {
-    // 附录 X or 附录 A.2 — subsection suffixes have no stable appendix id.
-    if (m[4]) return null
+    // 附录 X or 附录 A.2
+    if (m[4]) return appendixIdFromParts(m[3], m[4].replace(/^\./, ''))
     return appendixIdFromLetter(m[3])
   }
   return tokenToSectionId(m[1], m[2])
@@ -740,6 +766,18 @@ export function linkifySectionRefs(html: string, docCode: string, knownIds: Set<
     return mkSame(docCode, id, full)
   })
 
+  // 附录 A.2 (with subsection number) to wp-appendix-a-2
+  work = work.replace(/附录\s*([A-Za-z])\.(\d+)/g, (full, letter, sub) => {
+    const id = appendixIdFromParts(letter, sub)
+    if (!knownIds.has(id)) return full
+    return mkSame(docCode, id, full)
+  })
+  // Short A.2 / B.3 without 附录 prefix
+  work = work.replace(SHORT_APP_SUB_RE, (full, letter, sub) => {
+    const id = appendixIdFromParts(letter, sub)
+    if (!knownIds.has(id)) return full
+    return mkSame(docCode, id, full)
+  })
   // Nested parks happen when <code> inside <a> is parked first, then the <a>
   // (still containing a slot marker) is parked — expand until stable.
   for (let guard = 0; guard < 16 && work.includes(SLOT_OPEN); guard++) {
