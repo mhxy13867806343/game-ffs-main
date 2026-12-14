@@ -39,6 +39,21 @@ export function chineseNumeralToNumber(s: string): number | null {
   return tens * 10 + ones
 }
 
+
+
+const CN_ONES = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九']
+
+/** 1..99 to Chinese numeral used in chapter headings; null outside that range. */
+export function numberToChineseNumeral(n: number): string | null {
+  if (!Number.isInteger(n) || n < 1 || n > 99) return null
+  if (n < 10) return CN_ONES[n]
+  if (n === 10) return '十'
+  const tens = Math.floor(n / 10)
+  const ones = n % 10
+  const head = tens === 1 ? '十' : CN_ONES[tens] + '十'
+  return ones === 0 ? head : head + CN_ONES[ones]
+}
+
 export function sectionIdFromNumber(num: string): string {
   return 'wp-sec-' + num.replace(/\./g, '-')
 }
@@ -171,6 +186,8 @@ export interface LinkifyOptions {
   getTargetIds?: (code: string) => Set<string> | null | undefined
   /** Map a link code (maybe without numeric prefix) to the canonical doc code. */
   resolveCode?: (code: string) => string | null
+  /** Map a VOL.N number (e.g. 5 from VOL.05) to the canonical doc code. */
+  resolveVolumeNumber?: (n: number) => string | null
   /** Portal-section id after 附录 X in a volume (same or cross). */
   getPortalAfterAppendix?: (code: string, letter: string) => string | null | undefined
 }
@@ -200,6 +217,17 @@ const PARALLEL_RANGE_RE = new RegExp(
   'g'
 )
 const LEAD_FMT = /^(?:\s|<(?:strong|em|b)>|\*\*)*/
+
+/** Bare Chinese chapter numeral; LEAD_FMT may already have consumed opening bold/italic tags. */
+const BARE_CN_NUM_RE = new RegExp(
+  '^([' + CN_CHARS + ']+)(?!\\s*节|[' + CN_CHARS + '])'
+)
+const BARE_CN_CLOSE_RE = /^(?:<\/(?:strong|em|b)>|\*\*)*/
+const VOL_NUM_RE = /VOL\.?\s*0*(\d{1,2})(?!\d)/gi
+const BENJUAN_BARE_CN_RE = new RegExp(
+  '本卷\\s*((?:<(?:strong|em|b)>)*)([' + CN_CHARS + ']+)((?:</(?:strong|em|b)>)*)(?!\\s*节)',
+  'g'
+)
 
 function tokenToSectionId(arabic: string | undefined, cn: string | undefined): string | null {
   const raw = arabic ?? cn
@@ -316,6 +344,50 @@ function matchLeadAndRefList(after: string): { lead: string; list: string; len: 
  * named volume at that section. Target volume without the matching heading:
  * left unchanged — never fall back to the current volume.
  */
+/** Leading format wrappers + a bare Chinese chapter numeral (e.g. bold 八). */
+function matchLeadAndBareCn(after: string): { lead: string; num: string; close: string; id: string; len: number } | null {
+  const lead = after.match(LEAD_FMT)?.[0] ?? ''
+  const rest = after.slice(lead.length)
+  const m = rest.match(BARE_CN_NUM_RE)
+  if (!m) return null
+  const n = chineseNumeralToNumber(m[1])
+  if (n == null) return null
+  const close = rest.slice(m[0].length).match(BARE_CN_CLOSE_RE)?.[0] ?? ''
+  return {
+    lead,
+    num: m[1],
+    close,
+    id: sectionIdFromNumber(String(n)),
+    len: lead.length + m[0].length + close.length,
+  }
+}
+
+/** Nearest preceding book title or VOL.N before a 该卷 reference. */
+function resolvePriorVolumeCode(
+  before: string,
+  resolve: (raw: string | null | undefined) => string | null,
+  resolveVolumeNumber?: (n: number) => string | null
+): string | null {
+  type Cand = { at: number; code: string }
+  const cands: Cand[] = []
+  BOOK_TITLE_RE.lastIndex = 0
+  let bm: RegExpExecArray | null
+  while ((bm = BOOK_TITLE_RE.exec(before))) {
+    const code = resolve(bm[1])
+    if (code) cands.push({ at: bm.index, code })
+  }
+  VOL_NUM_RE.lastIndex = 0
+  let vm: RegExpExecArray | null
+  while ((vm = VOL_NUM_RE.exec(before))) {
+    const n = Number(vm[1])
+    const code = resolveVolumeNumber?.(n) ?? null
+    if (code) cands.push({ at: vm.index, code })
+  }
+  if (!cands.length) return null
+  cands.sort((a, b) => a.at - b.at)
+  return cands[cands.length - 1].code
+}
+
 export function linkifySectionRefs(html: string, docCode: string, knownIds: Set<string>, opts: LinkifyOptions = {}): string {
   if (!html || !docCode) return html
 
@@ -474,9 +546,68 @@ export function linkifySectionRefs(html: string, docCode: string, knownIds: Set<
         continue
       }
 
+      // Bare Chinese chapter numeral after the book title: 《24_...》**八**
+      const bareCn = matchLeadAndBareCn(after)
+      if (bareCn) {
+        if (targetIds && targetIds.has(bareCn.id)) {
+          out += title + park(bareCn.lead + mkCross(targetCode, bareCn.id, bareCn.num) + bareCn.close)
+        } else {
+          // Park so same-volume cannot claim a foreign volume's bare numeral.
+          out += title + park(bareCn.lead + bareCn.num + bareCn.close)
+        }
+        pos = m.index + title.length + bareCn.len
+        BOOK_TITLE_RE.lastIndex = pos
+        continue
+      }
 
       out += title
       pos = m.index + title.length
+    }
+    out += work.slice(pos)
+    work = out
+  }
+
+  // ---- 2b) 「该卷 §N / 附录 X」 → nearest preceding 《CODE》 or VOL.N ----
+  {
+    let out = ''
+    let pos = 0
+    const gaijuanRe = /该卷/g
+    let gm: RegExpExecArray | null
+    while ((gm = gaijuanRe.exec(work))) {
+      out += work.slice(pos, gm.index)
+      const after = work.slice(gm.index + gm[0].length)
+      const targetCode = resolvePriorVolumeCode(
+        work.slice(0, gm.index),
+        resolve,
+        opts.resolveVolumeNumber
+      )
+      const refMatch = matchLeadAndRefList(after)
+      const bareCn = !refMatch ? matchLeadAndBareCn(after) : null
+      if (targetCode && targetCode !== docCode && refMatch) {
+        const targetIds = opts.getTargetIds?.(targetCode) ?? null
+        let body = refMatch.list
+        if (targetIds) {
+          const linked = linkifyRefList(refMatch.list, targetCode, targetIds, true)
+          if (linked) body = linked
+        }
+        out += park(gm[0] + refMatch.lead + body)
+        pos = gm.index + gm[0].length + refMatch.len
+        gaijuanRe.lastIndex = pos
+        continue
+      }
+      if (targetCode && targetCode !== docCode && bareCn) {
+        const targetIds = opts.getTargetIds?.(targetCode) ?? null
+        if (targetIds && targetIds.has(bareCn.id)) {
+          out += park(gm[0] + bareCn.lead + mkCross(targetCode, bareCn.id, bareCn.num) + bareCn.close)
+        } else {
+          out += park(gm[0] + bareCn.lead + bareCn.num + bareCn.close)
+        }
+        pos = gm.index + gm[0].length + bareCn.len
+        gaijuanRe.lastIndex = pos
+        continue
+      }
+      out += gm[0]
+      pos = gm.index + gm[0].length
     }
     out += work.slice(pos)
     work = out
@@ -492,7 +623,7 @@ export function linkifySectionRefs(html: string, docCode: string, knownIds: Set<
     })
   }
 
-  // ---- 4) Same-volume parallel「第X、Y节」「第X～Y节」 ----
+  // ---- 4) Same-volume parallel「第X、Y节」「第X～Y节」(ranges expand middle numerals) ----
   work = work.replace(PARALLEL_LIST_RE, (full, a, b) => {
     const n1 = chineseNumeralToNumber(a)
     const n2 = chineseNumeralToNumber(b)
@@ -509,13 +640,34 @@ export function linkifySectionRefs(html: string, docCode: string, knownIds: Set<
     const n1 = chineseNumeralToNumber(a)
     const n2 = chineseNumeralToNumber(b)
     if (n1 == null || n2 == null) return full
-    const id1 = sectionIdFromNumber(String(n1))
-    const id2 = sectionIdFromNumber(String(n2))
-    const p1 = knownIds.has(id1) ? mkSame(docCode, id1, a) : a
-    const p2 = knownIds.has(id2) ? mkSame(docCode, id2, b) : b
-    if (p1 === a && p2 === b) return full
+    const lo = Math.min(n1, n2)
+    const hi = Math.max(n1, n2)
     const sep = full.match(/[～~到至]/)?.[0] || '～'
-    return park('第' + p1 + sep + p2 + '节')
+    const parts: string[] = []
+    let linked = false
+    for (let n = lo; n <= hi; n++) {
+      const label = numberToChineseNumeral(n)
+      if (!label) return full
+      const id = sectionIdFromNumber(String(n))
+      if (knownIds.has(id)) {
+        parts.push(mkSame(docCode, id, label))
+        linked = true
+      } else {
+        parts.push(label)
+      }
+    }
+    if (!linked) return full
+    return park('第' + parts.join(sep) + '节')
+  })
+
+  // ---- 4b) Same-volume「本卷 八 / 本卷 **八**」bare Chinese chapter numerals ----
+  work = work.replace(BENJUAN_BARE_CN_RE, (full, open, num, close) => {
+    const n = chineseNumeralToNumber(num)
+    if (n == null) return full
+    const id = sectionIdFromNumber(String(n))
+    if (!knownIds.has(id)) return full
+    const sp = full.match(/^本卷(\s*)/)?.[1] ?? ' '
+    return park('本卷' + sp + open + mkSame(docCode, id, num) + close)
   })
 
   // ---- 5) Same-volume individual refs ----

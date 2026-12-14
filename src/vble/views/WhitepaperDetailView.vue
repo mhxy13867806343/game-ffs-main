@@ -350,6 +350,11 @@ const resolveDocCode = (code: string): string | null => {
   return hit ? hit.code : null
 }
 
+const resolveVolumeNumber = (n: number): string | null => {
+  const hit = whitepapersList.find(w => w.volume === n)
+  return hit ? hit.code : null
+}
+
 const loadCrossDocIds = async (markdown: string) => {
   const codes = new Set<string>()
   for (const m of markdown.matchAll(/#\/(?:vble\/)?docs\/([A-Za-z0-9_]+)/g)) {
@@ -358,6 +363,11 @@ const loadCrossDocIds = async (markdown: string) => {
   }
   for (const raw of discoverBookTitleCodes(markdown)) {
     const c = resolveDocCode(raw)
+    if (c && c !== doc.value?.code) codes.add(c)
+  }
+  // VOL.N mentions may be the antecedent of a later 「该卷 §…」 reference.
+  for (const m of markdown.matchAll(/VOL\.?\s*0*(\d{1,2})(?!\d)/gi)) {
+    const c = resolveVolumeNumber(Number(m[1]))
     if (c && c !== doc.value?.code) codes.add(c)
   }
   const missing = [...codes].filter((c) => !crossDocIds.value[c])
@@ -477,6 +487,7 @@ const renderedMarkdown = computed(() => {
   html = linkifySectionRefs(html, code, new Set(anchors.map((a) => a.id)), {
     getTargetIds: (c) => crossDocIds.value[c],
     resolveCode: resolveDocCode,
+    resolveVolumeNumber,
     getPortalAfterAppendix: (c, letter) => {
       const key = letter.toLowerCase()
       if (doc.value && c === doc.value.code) {
