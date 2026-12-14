@@ -224,6 +224,40 @@
         </div>
       </div>
 
+      <!-- VOL.09 §2.2 虚空侵蚀 + §4.2 五行五体同台（门户展示，非战斗运行时） -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+        <div class="p-3.5 rounded-xl bg-slate-950/85 border border-rose-500/30 space-y-2 text-xs">
+          <div class="font-bold text-rose-300 text-sm">🩸 §2.2 虚空侵蚀 · 最大生命百分比真实伤害</div>
+          <div class="text-gray-300 leading-relaxed">环境被动：虚空城内扭曲重力与反物质场。公式 <code>Damage_Total = Damage_Skill + Target.MaxHP × P_erosion</code>，其中 <code>P_erosion ∈ [1%, 5%]</code>；即使高防/格挡，该段仍按法则真实伤害结算。</div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <div>
+              <div class="flex justify-between text-gray-400 mb-1"><span>示例目标 MaxHP</span><span class="font-mono text-amber-300">{{ voidErosionMaxHp.toLocaleString() }}</span></div>
+              <n-slider v-model:value="voidErosionMaxHp" :min="1000" :max="20000" :step="500" />
+            </div>
+            <div>
+              <div class="flex justify-between text-gray-400 mb-1"><span>侵蚀比例 P</span><span class="font-mono text-rose-300">{{ voidErosionPct }}%</span></div>
+              <n-slider v-model:value="voidErosionPct" :min="1" :max="5" :step="1" />
+            </div>
+          </div>
+          <div class="p-2 rounded bg-slate-900/90 border border-slate-800 font-mono text-[11px] flex justify-between">
+            <span class="text-gray-400">本段真实伤害 floor(MaxHP × P)</span>
+            <span class="text-rose-300 font-bold">{{ voidErosionDamage.toLocaleString() }}</span>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs">
+          <div class="font-bold text-amber-300 text-sm">五行 §4.2 五位一体同台群战</div>
+          <div class="text-gray-300 leading-relaxed">第二阶段 5 个 Boss 同时出现在敌方序列，形成金→水→木→火→土→金 的相生协同循环；阵眼注册名为 <code>element_metal / wood / water / fire / earth</code>（见 VOID-C01）。</div>
+          <ul class="text-[11px] text-slate-300 space-y-1 list-disc pl-4">
+            <li><strong>金</strong>：重甲盾卫 / 物理减伤与反弹、全队钢铁护盾</li>
+            <li><strong>木</strong>：阵眼治疗 / 解负面，优先集火目标</li>
+            <li><strong>水</strong>：法术屏障 / 群体冰冻与 Slow</li>
+            <li><strong>火</strong>：极意狂暴炮台</li>
+            <li><strong>土</strong>：与上列构成相生闭环（同台五体）</li>
+          </ul>
+          <div class="text-[10px] text-gray-500">本卡为条文摘录，不是开战或协同 AI 推演。</div>
+        </div>
+      </div>
+
       <!-- 跨卷口径一致性提示 -->
       <div class="p-3 rounded-xl bg-purple-950/25 border border-purple-500/30 text-[11px] text-gray-300 space-y-1">
         <div class="font-bold text-purple-300">📌 VOL.09 §9.3 跨卷与跨配置一致性口径说明 (VOID-C01 / VOID-C02)：</div>
@@ -1932,6 +1966,10 @@ import { voidCastleBossesList, voidCastleSolBoss } from '../config/voidCastleBos
 const message = useMessage()
 
 const selectedStageId = ref('stage-4')
+
+const voidErosionMaxHp = ref(10000)
+const voidErosionPct = ref(3)
+const voidErosionDamage = computed(() => Math.floor(voidErosionMaxHp.value * (voidErosionPct.value / 100)))
 const selectedPlanet = ref('冥王星 (Pluto)')
 const selectedElementResonance = ref('虚 (Void)')
 const gravityIntensity = ref(100)
