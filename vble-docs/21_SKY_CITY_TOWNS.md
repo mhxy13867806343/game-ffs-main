@@ -277,7 +277,7 @@ $$\text{地表入口：6F} \rightarrow \text{5F} \rightarrow \text{4F} \rightarr
 
 > 官网场景页工坊（v2.2.358，`#sky-city-npc-studio`）天空之城页签对照本卷 §6.2。它是 15 张可过滤状态卡，**不是**进场、暴风前置、飞空艇/飞龙准入或四店购买的可玩运行时。页眉把「15 景 14 双向边（30/30、110,923 断言通过）」写在展示标签上，这是本节御座行与互连记录的摘录，**不是**本工坊重新跑过的验收。§4 正文仍保留「正式接入曾为规划」的历史表述，与文首 2026-10-24 交付说明及本节并存；本批不裁定覆盖关系。29 居民双选对照见《20_NPC_INTERACTIONS.md》附录 B。30 处大陆门牌（§6.1）与公墓六层（§3）不在本工坊。
 
-- **入口**：[`/vble/scenes#sky-city-npc-studio`](https://mhxy13867806343.github.io/game-ffs-main/#/vble/scenes#sky-city-npc-studio)
+- **入口**：天空之城页签 [`/vble/scenes#vol21-sky-city-studio`](https://mhxy13867806343.github.io/game-ffs-main/#/vble/scenes#vol21-sky-city-studio)
 - **实现位置**：`src/vble/views/ScenesView.vue`（`skyCity15Scenes` / `filteredSkyCity15Scenes`）
 
 ### 7.1 已实现（官网展示）
