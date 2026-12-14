@@ -249,7 +249,30 @@
             </div>
           </div>
         </div>
-      </div>
+              <div class="md:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs">
+          <div class="font-bold text-teal-200">🥷 VOL.15 A.1 授课窗口、交互分支与六个严格 bool 旗推演</div>
+          <div class="text-gray-400">导师 shadow_isle / 节点 RenWu / npc_i_gekkoh (640, 400)</div>
+          <div class="flex flex-wrap gap-3">
+            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="teach15Two" class="accent-teal-400" /><span>ch09_two_stories 已完成</span></label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="teach15Leave" class="accent-teal-400" /><span>ch09_leave_unconfirmed 已完成</span></label>
+          </div>
+          <div class="font-mono" data-teach15-window>{{ teach15Open ? '授课窗口开放：对白窄选择「学习传承／继续原剧情／离开」' : '授课窗口未开放' + (teach15Leave ? '：告别完成后导师隐藏，旧离场档不补授' : '：ch09_two_stories 尚未完成') }}</div>
+          <div v-if="teach15Open" class="flex flex-wrap gap-1.5">
+            <button type="button" class="px-2 py-0.5 rounded border cursor-pointer border-teal-500/50 bg-teal-900/30 text-teal-100" @click="teach15Learn">学习传承</button>
+            <button type="button" class="px-2 py-0.5 rounded border cursor-pointer border-slate-600 bg-slate-900 text-gray-200" @click="teach15Msg = '继续原剧情：直接返回'">继续原剧情</button>
+            <button type="button" class="px-2 py-0.5 rounded border cursor-pointer border-slate-600 bg-slate-900 text-gray-200" @click="teach15Msg = '离开：取消，直接返回，不触发原剧情推进'">离开</button>
+          </div>
+          <div class="font-mono text-teal-100" data-teach15-msg>{{ teach15Msg }}</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button v-for="v in teach15Vals" :key="v.label" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="teach15Val === v.label ? 'bg-teal-300 text-slate-950 border-teal-200 font-bold' : 'bg-slate-900 text-gray-200 border-slate-600'" @click="teach15Val = v.label">旗值 {{ v.label }}</button>
+          </div>
+          <div class="font-mono text-white" data-teach15-flag>{{ teach15FlagText }}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 font-mono text-[11px] text-gray-300" data-teach15-flags>
+            <div v-for="f in teach15Flags" :key="f">{{ f }}：{{ teach15Learned ? 'true（已掌握）' : '未学' }}</div>
+          </div>
+          <div class="text-[10px] text-gray-500">A.1：唯一授课时间窗为 ch09_two_stories 已完成且 ch09_leave_unconfirmed 未完成。学习免费（0 G、不耗卷轴、不改职业），学习或取消均直接返回，不触发原剧情推进。六个独立严格 bool 旗仅 bool == true 视为已掌握；缺失、false、数字、字符串、null、数组、字典均视为未学。展示台不写存档。</div>
+        </div>
+</div>
 
       <!-- Tab 2: VOL.14 米西迪亚首版四课合同 -->
       <div v-else-if="teachingContractTab === 'vol14'" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
@@ -1953,6 +1976,33 @@ import { extractStudioAnchorFromHash, STUDIO_TAB_EVENT } from '../utils/studioAn
 import { useMessage } from 'naive-ui'
 import { teachingsList, type TeachingItem } from '../config/teachingsConfig'
 import { ninjaAllowedDaggers, ninjaFivePermanentArts } from '../config/ninjaTeachingContractConfig'
+
+const teach15Two = ref(true)
+const teach15Leave = ref(false)
+const teach15Open = computed(() => teach15Two.value && !teach15Leave.value)
+const teach15Learned = ref(false)
+const teach15Msg = ref('尚未选择分支')
+const teach15Flags = ['ninja_teaching_v1_dual_wield', 'ninja_teaching_v1_fire', 'ninja_teaching_v1_water', 'ninja_teaching_v1_wind', 'ninja_teaching_v1_earth', 'ninja_teaching_v1_thunder']
+function teach15Learn() {
+  teach15Learned.value = true
+  teach15Msg.value = '学习传承：免费（0 G、不耗卷轴、不改职业）；六个严格 bool 旗写为 true；直接返回，不触发原剧情推进'
+}
+const teach15Vals = [
+  { label: 'true', ok: true },
+  { label: '缺失', ok: false },
+  { label: 'false', ok: false },
+  { label: '数字', ok: false },
+  { label: '字符串', ok: false },
+  { label: 'null', ok: false },
+  { label: '数组', ok: false },
+  { label: '字典', ok: false }
+]
+const teach15Val = ref('true')
+const teach15FlagText = computed(() => {
+  const v = teach15Vals.find(x => x.label === teach15Val.value) || teach15Vals[0]
+  return '旗值 ' + v.label + '：' + (v.ok ? 'bool == true，视为已掌握' : '不是布尔真，视为未学')
+})
+
 
 const message = useMessage()
 
