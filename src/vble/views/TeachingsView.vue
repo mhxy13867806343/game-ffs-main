@@ -361,6 +361,25 @@
             </div>
           </div>
         </div>
+        <div class="md:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-emerald-500/25 space-y-2 text-xs">
+          <div class="font-bold text-emerald-200 text-sm">🛡️ 舍身掩护 (Cover) 战斗拦截推演</div>
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-gray-400">掩护目标：</span>
+            <button v-for="t in covTargets" :key="t" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="covTarget === t ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="covTarget = t">{{ t }}</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-gray-400">施术者状态：</span>
+            <button v-for="t in covCasterStates" :key="t" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="covCaster === t ? 'bg-cyan-500 text-slate-950 border-cyan-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="covCaster = t">{{ t }}</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="px-2 py-0.5 rounded border border-emerald-500/50 bg-emerald-900/40 text-emerald-100 cursor-pointer" @click="covCast">施放舍身掩护（0 MP，正常一次行动）</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-rose-500/50 bg-rose-900/40 text-rose-100 cursor-pointer" @click="covAttack">敌方对目标发出可拦截单体攻击</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="covReset">重置</button>
+          </div>
+          <div class="font-mono text-gray-200">covering_index：{{ covIndex ? '指向 ' + covIndex + '（临时状态，不写入存档）' : '空' }}</div>
+          <div v-if="covMsg" class="font-mono text-cyan-200">{{ covMsg }}</div>
+          <div class="text-[10px] text-gray-500">§1 / 教学入口：新教学入口限定一名存活的其他同伴，不许自选、倒地、越界目标；可行动且在地面的施术者替目标承受下一次可拦截单体攻击，触发后清索引；无低 HP 门槛，不附送减伤。没有低 HP 条件可选。展示台不是战斗运行时。</div>
+        </div>
         <div class="md:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-amber-500/25 space-y-2">
           <div class="font-bold text-amber-200 text-sm">📌 A.1 来源保留 · A.5 明确不在范围内</div>
           <div class="text-slate-300">• <strong>原职业 / JLV</strong>：Cover 仍沿用骑士 <code>tech_knight_cover_ally</code>（JLV1）与「守护换位」原结算；英灵教学只补授该 ID，不另开第二掩护技能，也不成为其他骑士技能通行证。</div>
@@ -3725,6 +3744,31 @@ const scrollToVol13To15ContractStudio = () => {
 const teachingContractTab = ref<'vol15' | 'vol14' | 'vol13'>('vol15')
 
 // VOL.13 A.3 Story.flags strict-true demo (portal only)
+const covTargets = ['其他存活同伴', '自身', '倒地同伴']
+const covTarget = ref('其他存活同伴')
+const covCasterStates = ['可行动且在地面', '不能行动', '离地']
+const covCaster = ref('可行动且在地面')
+const covIndex = ref('')
+const covMsg = ref('')
+function covCast() {
+  covIndex.value = ''
+  if (covTarget.value !== '其他存活同伴') {
+    covMsg.value = '目标为' + covTarget.value + '：不许' + (covTarget.value === '自身' ? '自选' : '倒地目标') + '，不写 covering_index'
+    return
+  }
+  covIndex.value = covTarget.value
+  covMsg.value = '施放成功：0 MP，消耗正常一次行动，covering_index 写入目标'
+}
+function covAttack() {
+  if (!covIndex.value) { covMsg.value = '没有 covering_index：攻击由目标自行承受'; return }
+  if (covCaster.value !== '可行动且在地面') {
+    covMsg.value = '施术者' + covCaster.value + '：不替目标承受，攻击由目标承受'
+    return
+  }
+  covIndex.value = ''
+  covMsg.value = '施术者替目标承受这次可拦截单体攻击（无额外减伤），触发后清除 covering_index'
+}
+function covReset() { covIndex.value = ''; covMsg.value = ''; covTarget.value = '其他存活同伴'; covCaster.value = '可行动且在地面' }
 const hroFlagSamples = [
   { key: 'bool-true', label: 'flags[flag] = true (boolean)' },
   { key: 'str-true', label: 'flags[flag] = "true" (string)' },
