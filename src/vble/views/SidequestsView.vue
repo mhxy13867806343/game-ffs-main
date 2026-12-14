@@ -246,7 +246,7 @@
                   <option :value="4">★4 稀有</option>
                   <option :value="5">★5 唯一</option>
                 </select>
-                <button type="button" class="px-2 py-1 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="sqBetAttempted = true">模拟提交下注</button>
+                <button type="button" class="px-2 py-1 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="sqBetSubmit">模拟提交下注</button>
               </div>
               <div v-if="sqBetAttempted" class="font-mono" :class="sqBetRarity >= 5 ? 'text-rose-300' : 'text-emerald-300'">
                 {{ sqBetRarity >= 5 ? '拒收：★5 唯一道具柜台直接拒绝下注' : '受理：该稀有度可进入置换池（仍非真实下注）' }}
@@ -255,6 +255,7 @@
               <input v-model.number="sqLevelDelta" type="range" min="-30" max="10" step="1" class="w-full accent-rose-400 cursor-pointer" />
               <div v-if="sqLevelDelta <= -15" class="p-2 rounded bg-rose-950/50 border border-rose-500/50 text-rose-200 font-bold">红色警告：出战角色低于对手 15 级以上</div>
               <div v-else class="text-gray-500">未触发低 15 级红色警告</div>
+              <div v-if="sqBetConfirmOpen" class="p-2.5 rounded-lg bg-amber-950/40 border border-amber-500/40 space-y-1.5">                <div class="font-bold text-amber-200">下注二次确认框</div>                <div class="text-amber-100">失败将永久失去该道具。是否确认下注？</div>                <div class="flex flex-wrap gap-1.5">                  <button type="button" class="px-2 py-1 rounded border border-amber-500/50 bg-amber-900/40 text-amber-100 cursor-pointer" @click="sqBetConfirmYes">确认下注</button>                  <button type="button" class="px-2 py-1 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="sqBetCancel">取消</button>                </div>              </div>              <div v-if="sqBetMsg" class="font-mono text-gray-200">{{ sqBetMsg }}</div>
             </div>
             <div>• <strong>赌场代币兑换 (§6.3)：</strong>万灵药 = <code>500</code> 代币（无限） · 赌徒飞镖 = <code>3,000</code> 代币（限 1） · 猫耳帽 (魔防+500%) = <code>30,000</code> 代币（限 1）。</div>
           </div>
@@ -4017,6 +4018,27 @@ const sqPlayPiano = (tier: number) => {
   } else {
     sqPianoMsg.value = 'Tier ' + tier + ' 已完成：等级不变（仍为 ' + sqPianoTier.value + '）'
   }
+}
+const sqBetConfirmOpen = ref(false)
+const sqBetMsg = ref('')
+function sqBetSubmit() {
+  sqBetAttempted.value = true
+  sqBetConfirmOpen.value = false
+  sqBetMsg.value = ''
+  if (sqBetRarity.value >= 5) {
+    sqBetMsg.value = '拒收：★5 唯一道具柜台直接拒绝下注，不弹出二次确认框'
+    return
+  }
+  sqBetConfirmOpen.value = true
+  sqBetMsg.value = '受理稀有度：弹出二次确认框'
+}
+function sqBetConfirmYes() {
+  sqBetConfirmOpen.value = false
+  sqBetMsg.value = '已确认下注：进入置换池（仍非真实下注）；失败将永久失去该道具'
+}
+function sqBetCancel() {
+  sqBetConfirmOpen.value = false
+  sqBetMsg.value = '已取消二次确认，未下注'
 }
 const sqBetAttempted = ref(false)
 const sqLevelDelta = ref(-10)
