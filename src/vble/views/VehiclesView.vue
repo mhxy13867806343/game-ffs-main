@@ -319,6 +319,15 @@
               <div v-if="vh05Msg" class="font-mono text-lime-100">{{ vh05Msg }}</div>
               <div class="text-[10px] text-gray-500">§6.1：剧情强制下车时载具坐标写入存档 vehicle_positions 字典，剧情结束后按原坐标恢复。VH-05：剧情结束后世界地图图标存在且可交互。示例坐标同上，不另造位置。</div>
             </div>
+            <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1.5">
+              <div class="font-bold text-lime-200">VH-03 飞空艇无法飞越高山禁飞区</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/30 text-lime-100 cursor-pointer" @click="vh03Try('魔导飞空艇')">魔导飞空艇飞向高山禁飞区</button>
+                <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/30 text-lime-100 cursor-pointer" @click="vh03Try('双月星际艇')">双月星际艇飞向高山禁飞区</button>
+              </div>
+              <div v-if="vh03Msg" class="font-mono text-lime-100" data-vh03>{{ vh03Msg }}</div>
+              <div class="text-[10px] text-gray-500">VH-03：飞空艇无法飞越高山禁飞区，碰撞后停在边缘，不穿模。§5.1 矩阵中高山禁飞区对魔导飞空艇为 ✘，对双月星际艇为 ○（可通行但不可停靠）。碰撞边缘的具体坐标文档未给出，不写坐标。</div>
+            </div>
           </div>
         </div>
       </div>
@@ -4655,6 +4664,14 @@ function vh05End() {
   vh05Msg.value = '剧情结束：按原坐标恢复，世界地图图标存在且可交互'
 }
 function vh05Reset() { vh05State.value = '骑乘中'; vh05Msg.value = '' }
+const vh03Msg = ref('')
+function vh03Try(name: string) {
+  const row = vol06TerrainMatrix.find(r => r.terrain === '高山禁飞区')
+  const idx = vol06VehicleCols.indexOf(name)
+  const cell = row && idx >= 0 ? row.cells[idx] : ''
+  if (name === '魔导飞空艇') vh03Msg.value = '魔导飞空艇飞向高山禁飞区（矩阵 ' + cell + '）：无法飞越，碰撞后停在边缘，不穿模（VH-03）'
+  else vh03Msg.value = '双月星际艇飞向高山禁飞区（矩阵 ' + cell + '）：矩阵中仅星际艇可进入高山禁飞区；○ 为可通行但不可停靠'
+}
 const simVehicleIdx = ref(3) // 黑色陆行鸟
 const nestSec = ref(0)
 const nestDone = ref(false)
