@@ -126,7 +126,7 @@
       <div class="flex items-center gap-3">
         <n-input
           v-model:value="searchKeyword"
-          placeholder="搜索白皮书标题、机制关键词..."
+          placeholder="搜索标题、要点、VOL.N 或文档 CODE..."
           size="small"
           clearable
           class="w-full md:w-64"
@@ -1326,11 +1326,19 @@ const docSelectOptions = computed(() => {
 const filteredDocs = computed(() => {
   return whitepapersList.filter(doc => {
     const matchCat = selectedCategory.value === '全部类别' || doc.category.includes(selectedCategory.value)
+    const q = searchKeyword.value.toLowerCase().trim()
+    const volPad = 'vol.' + String(doc.volume).padStart(2, '0')
+    const volBare = 'vol.' + String(doc.volume)
+    const qCompact = q.replace(/\s+/g, '')
     const matchSearch =
-      !searchKeyword.value.trim() ||
-      doc.title.toLowerCase().includes(searchKeyword.value.toLowerCase().trim()) ||
-      doc.summary.toLowerCase().includes(searchKeyword.value.toLowerCase().trim()) ||
-      doc.keyFeatures.some(f => f.toLowerCase().includes(searchKeyword.value.toLowerCase().trim()))
+      !q ||
+      doc.title.toLowerCase().includes(q) ||
+      doc.summary.toLowerCase().includes(q) ||
+      doc.code.toLowerCase().includes(q) ||
+      volPad.includes(q) ||
+      volBare.includes(q) ||
+      ('vol' + String(doc.volume)).includes(qCompact) ||
+      doc.keyFeatures.some(f => f.toLowerCase().includes(q))
     return matchCat && matchSearch
   })
 })
