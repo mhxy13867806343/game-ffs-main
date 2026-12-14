@@ -161,6 +161,36 @@ export function headingIdSet(markdown: string): Set<string> {
   return new Set(collectHeadingAnchors(markdown).map((h) => h.id))
 }
 
+
+/** GFM-like heading slug used by hand-written TOC fragments in some volumes. */
+export function gfmHeadingSlug(text: string): string {
+  return text
+    .trim()
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s_-]/gu, '')
+    .replace(/\s+/g, '-')
+}
+
+/**
+ * Map GFM TOC fragments (exact and hyphen-stripped) to stable wp-* ids.
+ * Duplicate slugs get -1, -2 suffixes like GitHub.
+ */
+export function buildHeadingSlugIdMap(markdown: string): Map<string, string> {
+  const map = new Map<string, string>()
+  const seen = new Map<string, number>()
+  for (const h of collectHeadingAnchors(markdown)) {
+    let slug = gfmHeadingSlug(h.text)
+    if (!slug) continue
+    const n = seen.get(slug) ?? 0
+    seen.set(slug, n + 1)
+    if (n > 0) slug = slug + '-' + n
+    map.set(slug, h.id)
+    const compact = slug.replace(/-/g, '')
+    if (compact && !map.has(compact)) map.set(compact, h.id)
+  }
+  return map
+}
+
 /**
  * Resolve「附录 X」to a heading id in one volume.
  * Prefers wp-appendix-x; if the volume numbers the appendix as「N. 附录 X」,
@@ -227,6 +257,8 @@ export interface LinkifyOptions {
   resolveAppendixLetter?: (code: string, letter: string) => string | null | undefined
   /** Portal-section id after 附录 X in a volume (same or cross). */
   getPortalAfterAppendix?: (code: string, letter: string) => string | null | undefined
+  /** Resolve a same-doc GFM TOC fragment (#slug) to a stable wp-* id. */
+  resolveLocalSlug?: (slug: string) => string | null | undefined
 }
 
 const SLOT_OPEN = '\u0001'
@@ -449,6 +481,22 @@ export function linkifySectionRefs(html: string, docCode: string, knownIds: Set<
     return SLOT_OPEN + i + SLOT_CLOSE
   }
   let work = html.replace(/<(pre|code|h[1-6])\b[\s\S]*?<\/\1>/gi, (block) => park(block))
+
+  // ---- 0) Same-doc GFM TOC fragments (#一系统… / #21-形态…) -> wp-* ----
+  if (opts.resolveLocalSlug) {
+    work = work.replace(/<a\b([^>]*?)href\s*=\s*(["'])#([^"'\/#][^"']*)\2([^>]*)>([\s\S]*?)<\/a>/gi, (full, _pre, _q, slug, _post, inner) => {
+      let raw = String(slug).trim()
+      try {
+        raw = decodeURIComponent(raw)
+      } catch {
+        /* keep raw */
+      }
+      if (!raw || /^wp-(sec|appendix|h)-/i.test(raw)) return park(full)
+      const id = opts.resolveLocalSlug?.(raw) ?? opts.resolveLocalSlug?.(raw.replace(/-/g, '')) ?? null
+      if (!id || !knownIds.has(id)) return park(full)
+      return park(mkSame(docCode, id, inner))
+    })
+  }
 
   const resolve = (raw: string | null | undefined): string | null => {
     if (!raw) return null

@@ -299,7 +299,8 @@ import {
   headingIdSet,
   linkifySectionRefs,
   portalHeadingIdAfterAppendix,
-  resolveAppendixLetterId
+  resolveAppendixLetterId,
+  buildHeadingSlugIdMap
 } from '../utils/whitepaperAnchor'
 import { useRouter } from 'vue-router'
 import { scrollToStudioAnchor } from '../utils/studioAnchor'
@@ -504,10 +505,12 @@ const renderedMarkdown = computed(() => {
     return '<h' + level + cleaned + ' id="' + id + '" class="scroll-mt-24">'
   })
   const code = doc.value?.code || docCode.value
+  const slugMap = buildHeadingSlugIdMap(rawMarkdownContent.value)
   html = linkifySectionRefs(html, code, new Set(anchors.map((a) => a.id)), {
     getTargetIds: (c) => crossDocIds.value[c],
     resolveCode: resolveDocCode,
     resolveVolumeNumber,
+    resolveLocalSlug: (slug) => slugMap.get(slug) ?? slugMap.get(slug.replace(/-/g, '')) ?? null,
     resolveAppendixLetter: (c, letter) => {
       const key = letter.toLowerCase()
       if (doc.value && c === doc.value.code) {
