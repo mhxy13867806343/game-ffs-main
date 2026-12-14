@@ -120,6 +120,19 @@
         </div>
       </div>
 
+      <div v-if="vol04StudioTab === 'batches'" class="p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs">
+        <div class="font-bold text-cyan-300 text-sm">💎 JOB-AC-01 四水晶逐步解锁推演</div>
+        <div class="flex flex-wrap gap-1.5">
+          <button v-for="(c, i) in cry04Order" :key="c" type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/30 text-cyan-100 cursor-pointer" @click="cry04Get(i)">获得{{ c }}</button>
+          <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/30 text-cyan-100 cursor-pointer" @click="cry04Mime">深渊沉没塔（特殊批次）</button>
+          <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="cry04Reset">重置为开局</button>
+        </div>
+        <div class="font-mono text-gray-200" data-cry-state>已获得：{{ cry04Got.length ? cry04Got.join('、') : '无（开局）' }} · 可选职业数 {{ cry04Count }}<span v-if="cry04LastGain"> · 本次递增 {{ cry04LastGain }}</span></div>
+        <div class="font-mono text-[11px] text-gray-300" data-cry-jobs>可选职业：{{ cry04Jobs }}</div>
+        <div v-if="cry04Msg" class="font-mono text-cyan-100" data-cry-msg>{{ cry04Msg }}</div>
+        <div class="text-[10px] text-gray-500">JOB-AC-01：四块水晶依次解锁对应批次职业，每获得一块水晶，可选职业数按 6 / 5 / 4 / 4 递增；开局为自由人 1 职。模仿士属特殊批次「深渊沉没塔」，不在四水晶递增内，单独列出。展示台不是水晶解锁运行时。</div>
+      </div>
+
       <!-- Tab 2: AP 注入 / 继承池 max() / 转职 HP 比例换算模拟器 -->
       <div v-else class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
         <!-- AP 注入与 K.O. 判定 -->
@@ -4922,6 +4935,31 @@ const vol04CrystalBatches = [
   { batch: '特殊批次', source: '深渊沉没塔 (Gogo试炼)', count: 1, cumulative: 21, jobs: '模仿士 (mime)' }
 ]
 
+const cry04Order = ['风之水晶', '水之水晶', '火之水晶', '土之水晶']
+const cry04Got = ref<string[]>([])
+const cry04MimeOn = ref(false)
+const cry04LastGain = ref('')
+const cry04Msg = ref('')
+const cry04Unlocked = computed(() => vol04CrystalBatches.filter((_bch, i) => i === 0 || (i >= 1 && i <= 4 && cry04Got.value.includes(cry04Order[i - 1])) || (i === 5 && cry04MimeOn.value)))
+const cry04Count = computed(() => cry04Unlocked.value.reduce((n, bch) => n + bch.count, 0))
+const cry04Jobs = computed(() => cry04Unlocked.value.map(bch => bch.jobs).join(' · '))
+function cry04Get(i: number) {
+  const name = cry04Order[i]
+  if (cry04Got.value.includes(name)) { cry04Msg.value = name + '已获得，不重复解锁'; cry04LastGain.value = ''; return }
+  if (cry04Got.value.length !== i) { cry04Msg.value = 'JOB-AC-01 要求四块水晶依次解锁：请先获得' + cry04Order[cry04Got.value.length]; cry04LastGain.value = ''; return }
+  const before = cry04Count.value
+  cry04Got.value = [...cry04Got.value, name]
+  const gain = cry04Count.value - before
+  cry04LastGain.value = String(gain)
+  cry04Msg.value = '获得' + name + '：解锁' + vol04CrystalBatches[i + 1].batch.replace(' (JOB-AC-01)', '') + ' ' + gain + ' 职，可选职业数 ' + before + ' → ' + cry04Count.value
+}
+function cry04Mime() {
+  if (cry04MimeOn.value) { cry04Msg.value = '模仿士已解锁，不重复'; return }
+  cry04MimeOn.value = true
+  cry04LastGain.value = ''
+  cry04Msg.value = '特殊批次深渊沉没塔：解锁模仿士，可选职业数 ' + cry04Count.value
+}
+function cry04Reset() { cry04Got.value = []; cry04MimeOn.value = false; cry04LastGain.value = ''; cry04Msg.value = '' }
 const vol04ApThresholds = [
   { level: 'Lv 1', ap: 0, unlock: '本职固定指令' },
   { level: 'Lv 2', ap: 10, unlock: '第 1 个可装配特技' },
