@@ -244,6 +244,21 @@
             <span class="text-rose-300 font-bold">{{ voidErosionDamage.toLocaleString() }}</span>
           </div>
         </div>
+           <div class="p-2 rounded bg-slate-900/90 border border-rose-500/30 space-y-1.5 text-[11px]">
+             <div class="font-bold text-rose-200">§2.2 技能命中结算推演</div>
+             <div class="flex justify-between"><span class="text-gray-400">示例 Damage_Skill（展示用输入）</span><span class="font-mono text-amber-300">{{ voidHitSkill.toLocaleString() }}</span></div>
+             <input v-model.number="voidHitSkill" type="range" min="0" max="5000" step="100" class="w-full accent-amber-400 cursor-pointer" />
+             <div class="flex flex-wrap gap-3">
+               <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="voidHitHighDef" class="accent-rose-400" /><span>目标处于高额防御</span></label>
+               <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="voidHitBlock" class="accent-rose-400" /><span>目标处于格挡</span></label>
+             </div>
+             <button type="button" class="px-2 py-0.5 rounded border border-rose-500/50 bg-rose-900/40 text-rose-100 cursor-pointer" @click="voidHitDone = true">结算一次技能命中</button>
+             <div v-if="voidHitDone" class="font-mono text-gray-200 space-y-0.5">
+               <div>Damage_Total = Damage_Skill {{ voidHitSkill.toLocaleString() }} + MaxHP {{ voidErosionMaxHp.toLocaleString() }} × {{ voidErosionPct }}% = {{ voidHitSkill.toLocaleString() }} + {{ voidErosionDamage.toLocaleString() }}</div>
+               <div class="text-rose-300">其中侵蚀段 {{ voidErosionDamage.toLocaleString() }} 为法则真实伤害{{ (voidHitHighDef || voidHitBlock) ? '：目标处于' + (voidHitHighDef ? '高额防御' : '') + (voidHitHighDef && voidHitBlock ? '与' : '') + (voidHitBlock ? '格挡' : '') + '，该段依然结算' : '' }}</div>
+               <div class="text-[10px] text-gray-500">高额防御 / 格挡对 Damage_Skill 的减免数值文档未给出，本台不合计总数，只分别列出技能段与侵蚀段。</div>
+             </div>
+           </div>
         <div class="p-3.5 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs">
           <div class="font-bold text-amber-300 text-sm">五行 §4.2 五位一体同台群战</div>
           <div class="text-gray-300 leading-relaxed">第二阶段 5 个 Boss 同时出现在敌方序列，形成金→水→木→火→土→金 的相生协同循环；阵眼注册名为 <code>element_metal / wood / water / fire / earth</code>（见 VOID-C01）。</div>
@@ -2083,6 +2098,10 @@ const selectedStageId = ref('stage-4')
 const voidErosionMaxHp = ref(10000)
 const voidErosionPct = ref(3)
 const voidErosionDamage = computed(() => Math.floor(voidErosionMaxHp.value * (voidErosionPct.value / 100)))
+const voidHitSkill = ref(1000)
+const voidHitHighDef = ref(false)
+const voidHitBlock = ref(false)
+const voidHitDone = ref(false)
 const selectedPlanet = ref('冥王星 (Pluto)')
 const selectedElementResonance = ref('虚 (Void)')
 const gravityIntensity = ref(100)
