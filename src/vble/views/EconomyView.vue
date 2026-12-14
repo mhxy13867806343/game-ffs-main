@@ -208,6 +208,20 @@
             </div>
             <div class="text-[10px] text-gray-500">银尾仅显示村正鬼宫 5F 只读线索，不建币不发 2086，故不设兑换按钮。原稿魔物／区域只是线索，未绑定 ID。展示台不是兑换运行时。</div>
           </div>
+          <div class="mt-2 p-2.5 rounded-lg bg-slate-900/90 border border-emerald-500/30 space-y-2 text-[11px]">
+            <div class="font-bold text-emerald-200">§3 四石板收据提交推演（首次提交加额度，重复提交不增）</div>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="tab16Bound" class="accent-emerald-400" /><span>来源 provider 已绑定（文档写明四石板真实 provider 仍未绑定，默认不勾选）</span></label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              <div v-for="tab in tabletConfigs" :key="tab.key" class="flex items-center justify-between gap-1 p-1.5 rounded bg-slate-950 border border-slate-800">
+                <span class="text-gray-200">{{ tab.name }} <span class="font-mono text-amber-300">+{{ tab.credit }}</span> · <span class="font-mono" :class="tab16Receipt[tab.key] ? 'text-emerald-300' : 'text-gray-500'">{{ tab16Receipt[tab.key] ? '收据 true' : '收据 false' }}</span></span>
+                <button type="button" class="px-1.5 py-0.5 rounded border border-emerald-500/50 bg-emerald-900/30 text-emerald-100 cursor-pointer" @click="tab16Submit(tab.key)">提交收据</button>
+              </div>
+            </div>
+            <div class="font-mono text-gray-200" data-tab16-credit>已获额度 earned_credits：{{ tab16Earned }}</div>
+            <div v-if="tab16Msg" class="font-mono text-emerald-100" data-tab16-msg>{{ tab16Msg }}</div>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="tab16Reset">重置收据</button>
+            <div class="text-[10px] text-gray-500">§3：任意唯一石板首次提交增加对应 3/3/3/2 额度，重复提交不增；未绑定 provider 只能显示未开放，不授凭据。勾选只是展示用假设，不表示 provider 已绑定。展示台不是领取运行时。</div>
+          </div>
         </div>
 
         <!-- 右栏：VOL.05 掷金击 (Gil Toss) 伤害与商店 50% 回购测算台 -->
@@ -4522,6 +4536,20 @@ const tabletConfigs = [
   { key: 'great_trench' as const, name: '3.大海沟石板', credit: 3 },
   { key: 'istory_falls' as const, name: '4.伊斯托利石板', credit: 2 }
 ]
+
+const tab16Bound = ref(false)
+const tab16Receipt = ref<Record<string, boolean>>({})
+const tab16Msg = ref('')
+const tab16Earned = computed(() => tabletConfigs.reduce((sum, tab) => sum + (tab16Receipt.value[tab.key] ? tab.credit : 0), 0))
+function tab16Submit(key: string) {
+  const tab = tabletConfigs.find(t => t.key === key)
+  if (!tab) return
+  if (!tab16Bound.value) { tab16Msg.value = tab.name + '：provider 未绑定，显示未开放，不授凭据'; return }
+  if (tab16Receipt.value[key]) { tab16Msg.value = tab.name + '：重复提交，额度不增，仍为 ' + tab16Earned.value; return }
+  tab16Receipt.value = { ...tab16Receipt.value, [key]: true }
+  tab16Msg.value = tab.name + '：首次提交，增加 ' + tab.credit + ' 额度，已获额度 ' + tab16Earned.value
+}
+function tab16Reset() { tab16Receipt.value = {}; tab16Msg.value = '' }
 
 const unsealedClaimedCount = ref(6)
 
