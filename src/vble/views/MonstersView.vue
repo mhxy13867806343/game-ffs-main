@@ -257,6 +257,17 @@
           <div v-if="frog22Msg" class="font-mono text-lime-100" data-frog-msg>{{ frog22Msg }}</div>
           <div class="text-[10px] text-gray-500">AMZ-08：近战攻击箭毒蛙的单位叠加 1 层神经剧毒，每层每回合扣除 8% HP，最高 3 层；弓箭、投掷或魔法等非接触攻击不触发接触中毒。HP 以 100% 起始的百分比显示。文档未写中毒持续时间与解除方式，此处不设。展示台不是战斗运行时。</div>
         </div>
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-sky-500/30 space-y-2 text-xs">
+          <div class="font-bold text-sky-300 text-sm">🐟 AMZ-AC-02 巨骨舌鱼物理攻击结算推演</div>
+          <div class="flex justify-between"><span class="text-gray-400">物理攻击基准伤害（展示用输入）</span><span class="font-mono text-sky-300" data-ara-base>{{ ara22Base }}</span></div>
+          <input v-model.number="ara22Base" type="range" min="100" max="2000" step="50" class="w-full accent-sky-400 cursor-pointer" />
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="px-2 py-0.5 rounded border border-sky-500/50 bg-sky-900/30 text-sky-100 cursor-pointer" @click="ara22Hit(false)">常态物理攻击</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-sky-500/50 bg-sky-900/30 text-sky-100 cursor-pointer" @click="ara22Hit(true)">浮水换气期间物理攻击</button>
+          </div>
+          <div v-if="ara22Msg" class="font-mono text-sky-100" data-ara-msg>{{ ara22Msg }}</div>
+          <div class="text-[10px] text-gray-500">AMZ-03：常态物理减伤 +50%；浮水换气期间物理减伤归零。AMZ-AC-02：第 1、2 回合保持 50% 物理减伤，第 3 回合浮水换气且当回合物理减伤降为 0%，第 4 回合恢复。结算按基准 × (1 − 减伤) 计算，取整方式文档未写。基准是展示用输入。</div>
+        </div>
       </div>
     </div>
 
@@ -4341,6 +4352,13 @@ const filteredBestiaryChapters = computed(() => {
   )
 })
 
+const ara22Base = ref(1000)
+const ara22Msg = ref('')
+function ara22Hit(breath: boolean) {
+  const cut = breath ? 0 : 50
+  const result = ara22Base.value * (1 - cut / 100)
+  ara22Msg.value = (breath ? '浮水换气期间' : '常态') + '物理攻击：物理减伤 ' + cut + '%，' + ara22Base.value + ' × (1 − ' + (cut / 100) + ') = ' + result
+}
 const frog22Stacks = ref(0)
 const frog22Hp = ref(100)
 const frog22Msg = ref('')
