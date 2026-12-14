@@ -398,6 +398,17 @@
                 : `📌 当前 Lv.${drainSkillLevel}：StatusPage 显示当前比例并标明 Lv.${drainSkillLevel + 1}（未取得）下级预览；最小保底值为 1，绝不直接致死。` }}
             </div>
             <div class="pt-2 border-t border-slate-800 space-y-2 text-[11px]">
+            <div class="pt-2 border-t border-slate-800 space-y-2 text-[11px]">
+              <div class="font-bold text-amber-200">§8.1 StatusPage 削减养成说明四档（Lv.0 ~ Lv.3）</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button v-for="lv in ([0, 1, 2, 3] as const)" :key="'sp' + lv" type="button" class="px-2 py-0.5 rounded border cursor-pointer font-mono" :class="statusDrainLevel === lv ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="statusDrainLevel = lv">Lv.{{ lv }}{{ lv === 0 ? '（未取得）' : '' }}</button>
+              </div>
+              <div class="p-2 rounded bg-slate-950 border border-slate-700 space-y-0.5 font-mono text-gray-200">
+                <div class="text-[10px] text-gray-500">StatusPage · ATTR_DRAIN 节点</div>
+                <div v-for="(l, i) in statusDrainLines" :key="i">{{ l }}</div>
+              </div>
+              <div class="text-[10px] text-gray-500">按 §8.1 表：Lv.0 显示「未取得」及 Lv.1（未取得）下级预览；Lv.1 / Lv.2 显示当前正式比例并标明下一级（未取得）预览；Lv.3 满级只显示当前效果，不构造 Lv.4。比例：普通 25% / 35% / 50%，首领 5% / 8% / 12%；累计 SPP 0 / 10 / 55 / 160。此档位独立于上方推演器等级。</div>
+            </div>
               <div class="font-bold text-rose-200">§8.1 / MPB-AC-02 指定削减属性 · Lv.3 HP 破甲持续推演</div>
               <div class="flex flex-wrap gap-1.5">
                 <button v-for="at in drainAttrOptions" :key="at" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="drainAttr === at ? 'bg-rose-500 text-white border-rose-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="drainAttr = at; drainArmorReset()">{{ at }}</button>
@@ -4058,6 +4069,14 @@ const drainSkillLevel = ref<1 | 2 | 3>(3)
 const drainTargetType = ref<'boss' | 'normal'>('boss')
 const drainInitialValue = ref(50000)
 const drainCastCount = ref(5)
+const statusDrainLevel = ref<0 | 1 | 2 | 3>(0)
+const statusDrainLines = computed(() => {
+  const lv = statusDrainLevel.value
+  if (lv === 0) return ['未取得', '下级预览：Lv.1（未取得）', '累计升级消耗：0 SPP']
+  if (lv === 1) return ['当前 Lv.1 正式比例：普通 25% / 首领 5%', '下级预览：Lv.2（未取得）', '累计升级消耗：10 SPP']
+  if (lv === 2) return ['当前 Lv.2 正式比例：普通 35% / 首领 8%', '下级预览：Lv.3（未取得）', '累计升级消耗：10 + 45 = 55 SPP']
+  return ['当前 Lv.3 满级正式效果：普通 50% / 首领 12%', '仅当指定削减属性为 HP 时，额外施加 20% 破甲，持续目标自身 2 次有效行动', '累计升级消耗：55 + 105 = 160 SPP', '满级：不显示 Lv.4 预览']
+})
 const skrForms = [
   { n: 0, name: '默认形态', buff: '各属性绝对平均分布', boost: '基准 100%', weak: '无加价（平衡）', mult: '1.0x' },
   { n: 1, name: '火形态', buff: '火防、火伤、单体近战物理攻击', boost: '+40% 攻 / 80% 火抗', weak: '水属性 (Water)', mult: '2.5x' },
