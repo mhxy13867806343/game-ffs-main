@@ -196,6 +196,27 @@
           <div v-if="nc26Msg" class="font-mono text-cyan-200 whitespace-pre-line">{{ nc26Msg }}</div>
           <div v-if="nc26Visited.length" class="font-mono text-[10px] text-gray-400">已到访旗：{{ nc26Visited.join('、') }}</div>
           <div class="text-[10px] text-gray-500">北窟三层各 1 处纯文本调查的具体文本 A.2 未给出，只显示写入的已到访旗。冷读按钮模拟「恢复合法在场档不借当前旧 Story Gate 否决」。风祀台仍为下一阶段独立实施中，候选返大陆坐标 (800, 180)。展示台不是进场或存档运行时。</div>
+        <div class="md:col-span-2 p-3.5 rounded-xl bg-slate-950/85 border border-rose-500/30 space-y-2 text-xs">
+          <div class="font-bold text-rose-200">📍 VOL.26 A.2 已弃用返场坐标与存档预检拒绝项</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <div class="p-2 rounded-lg bg-slate-900/90 border border-slate-800" data-dep-cave>
+              <div class="text-emerald-300 font-bold">北窟三层</div>
+              <div>最终返大陆坐标 WORLD_RETURN = (1232, 268)</div>
+              <div class="text-rose-300">已弃用：原 (1200, 268) 撞旧门</div>
+            </div>
+            <div class="p-2 rounded-lg bg-slate-900/90 border border-slate-800" data-dep-wind>
+              <div class="text-cyan-300 font-bold">风祀台</div>
+              <div>候选返大陆坐标 (800, 180)</div>
+              <div class="text-rose-300">原 (720, 288) / (800, 200) 静态碰山</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button v-for="c in pre26Cases" :key="c" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="pre26Pick === c ? 'bg-rose-300 text-slate-950 border-rose-200 font-bold' : 'bg-slate-900 text-gray-200 border-slate-600'" @click="pre26Pick = c; pre26Msg = ''">{{ c }}</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-rose-500/50 bg-rose-900/30 text-rose-100 cursor-pointer" @click="pre26Run">执行存档预检</button>
+          </div>
+          <div class="font-mono text-rose-100" data-pre26-msg>{{ pre26Msg || '尚未执行存档预检' }}</div>
+          <div class="text-[10px] text-gray-500">A.2 存档与冷读安全合同：新写存档须 Gate 开放；预检拒绝坏格式 / 非有限 / 错场景 / 错误载具 / 不安全几何 / 门户圈。风祀台沿用相同严格 validator。正文另写：wrapper 坏点回退仅运行态防御，不承诺坏档可读。展示台不读写存档。</div>
+        </div>
         </div>
       </div>
     </div>
@@ -2601,6 +2622,14 @@ const filteredVol26Commits = computed(() => {
   )
 })
 
+const pre26Cases = ['合法存档', '坏格式', '非有限', '错场景', '错误载具', '不安全几何', '门户圈']
+const pre26Pick = ref('合法存档')
+const pre26Msg = ref('')
+function pre26Run() {
+  pre26Msg.value = pre26Pick.value === '合法存档'
+    ? '合法存档：预检不因上述六项拒绝。新写存档仍须 Gate 开放'
+    : pre26Pick.value + '：预检拒绝'
+}
 const vol26RouteContracts = [
   {
     dimension: '地图 ID 集合与区域等级',
