@@ -380,6 +380,11 @@ const loadCrossDocIds = async (markdown: string) => {
     const c = resolveDocCode(raw)
     if (c && c !== doc.value?.code) codes.add(c)
   }
+  // 「NN 卷 §…」 references name another volume by number.
+  for (const m of markdown.matchAll(/(?<![\d.])(\d{1,2})\s*卷/g)) {
+    const c = resolveVolumeNumber(Number(m[1]))
+    if (c && c !== doc.value?.code) codes.add(c)
+  }
   // VOL.N mentions may be the antecedent of a later 「该卷 §…」 reference.
   for (const m of markdown.matchAll(/VOL\.?\s*0*(\d{1,2})(?!\d)/gi)) {
     const c = resolveVolumeNumber(Number(m[1]))
