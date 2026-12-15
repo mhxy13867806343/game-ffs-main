@@ -792,6 +792,43 @@ export function linkifySectionRefs(html: string, docCode: string, knownIds: Set<
     work = out
   }
 
+  // ---- 2d) 「NN 卷 §N」 / 「NN 卷 附录 X」 → named volume (e.g. 「13 卷 §1」, 「05 卷 §1.2」) ----
+  // Same rule as VOL.N above: refs right after「NN 卷」resolve against the named volume
+  // and are parked so the same-volume pass cannot claim them. Never fall back to the
+  // current volume. Bare「NN 卷」without a following ref stays plain (「27 卷白皮书」
+  // is a count, not a volume reference).
+  {
+    let out = ''
+    let pos = 0
+    const NN_JUAN_RE = /(?<![\d.０-９A-Za-z])(\d{1,2})\s*卷/g
+    let jm: RegExpExecArray | null
+    while ((jm = NN_JUAN_RE.exec(work))) {
+      out += work.slice(pos, jm.index)
+      const label = jm[0]
+      const n = Number(jm[1])
+      const targetCode = n >= 1 && n <= 27 ? opts.resolveVolumeNumber?.(n) ?? null : null
+      const after = work.slice(jm.index + label.length)
+      const refMatch = matchLeadAndRefList(after)
+      if (!targetCode || !refMatch) {
+        out += label
+        pos = jm.index + label.length
+        continue
+      }
+      const targetIds = targetCode === docCode ? knownIds : opts.getTargetIds?.(targetCode) ?? null
+      const cross = targetCode !== docCode
+      let body = refMatch.list
+      if (targetIds) {
+        const linked = linkifyRefList(refMatch.list, targetCode, targetIds, cross)
+        if (linked) body = linked
+      }
+      out += park(label) + park(refMatch.lead + body)
+      pos = jm.index + label.length + refMatch.len
+      NN_JUAN_RE.lastIndex = pos
+    }
+    out += work.slice(pos)
+    work = out
+  }
+
   // ---- 3) Same-volume「附录 D 之后的「门户站点对照」」 ----
   {
     const AFTER_PORTAL_G = /附录\s*([A-Za-z])\s*之后的「门户站点对照」/g
