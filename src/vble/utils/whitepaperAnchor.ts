@@ -829,6 +829,62 @@ export function linkifySectionRefs(html: string, docCode: string, knownIds: Set<
     work = out
   }
 
+  // ---- 2e) 出处 cells that name one other volume: later refs in the same cell ----
+  // e.g. VOL.18 §9.2「VOL.19 文首页眉、§6 / §7 / §10、SKR-AC-01/02/05」and
+  // 「VOL.19 §8.1、SKR-AC-04、§9.2」: the § list continues after「、」and other items,
+  // so it belongs to the volume named earlier in that cell. Only the cell that carries
+  // the volume name is scoped; cells that also say「本卷」or name more than one other
+  // volume are left alone. Missing headings in the named volume stay plain (parked),
+  // never fall back to the current volume.
+  {
+    const expand = (s: string) => {
+      for (let g = 0; g < 16 && s.includes(SLOT_OPEN); g++) s = s.replace(SLOT_RE, (_, i) => blocks[Number(i)] ?? '')
+      return s
+    }
+    const VOL_ANY_RE = /VOL\.?\s*0*(\d{1,2})(?!\d)|《(\d\d)_[^》]*》|(?<![\d.０-９A-Za-z])(\d{1,2})\s*卷(?=\s*(?:§|第|附录|文首))/gi
+    work = work.replace(/<td\b[^>]*>[\s\S]*?<\/td>/gi, (cell) => {
+      const exp = expand(cell)
+      const codes = new Set<string>()
+      let sawSelf = false
+      VOL_ANY_RE.lastIndex = 0
+      let vm: RegExpExecArray | null
+      while ((vm = VOL_ANY_RE.exec(exp))) {
+        const n = Number(vm[1] ?? vm[2] ?? vm[3])
+        const code = n >= 1 && n <= 27 ? opts.resolveVolumeNumber?.(n) ?? null : null
+        if (!code) continue
+        if (code === docCode) sawSelf = true
+        else codes.add(code)
+      }
+      if (codes.size !== 1 || sawSelf || exp.includes('本卷')) return cell
+      const targetCode = [...codes][0]
+      const targetIds = opts.getTargetIds?.(targetCode) ?? null
+      if (!targetIds) return cell
+      // Start after the first volume mention in the cell.
+      VOL_ANY_RE.lastIndex = 0
+      const first = VOL_ANY_RE.exec(exp)
+      if (!first) return cell
+      const head = exp.slice(0, first.index + first[0].length)
+      const tail = exp.slice(first.index + first[0].length)
+      let changed = false
+      let out = ''
+      let pos = 0
+      const tokRe = new RegExp('<a\\b[^>]*>[\\s\\S]*?<\\/a>|<[^>]+>|' + LIST_REF_RE.source, 'gi')
+      let tm: RegExpExecArray | null
+      while ((tm = tokRe.exec(tail))) {
+        if (tm[0].startsWith('<')) continue
+        const id = listRefToId(tm as RegExpExecArray)
+        out += tail.slice(pos, tm.index)
+        if (id && targetIds.has(id)) out += mkCross(targetCode, id, tm[0])
+        else out += tm[0]
+        changed = true
+        pos = tm.index + tm[0].length
+      }
+      if (!changed) return cell
+      out += tail.slice(pos)
+      return park(head + out)
+    })
+  }
+
   // ---- 3) Same-volume「附录 D 之后的「门户站点对照」」 ----
   {
     const AFTER_PORTAL_G = /附录\s*([A-Za-z])\s*之后的「门户站点对照」/g
