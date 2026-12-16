@@ -2598,8 +2598,8 @@ const vol26Filter = ref('')
 
 const vol26CommitLedger = [
   { sha: '264b8dbbd', owners: 'D01 / D02 / D06 / D11', deliverable: '主线居民 marker 新方位、机关练习增量、任务焦点、地理百科拖移首项', verification: 'T01 规则 21/21、任务焦点 16/16、地区拖移 15/15 全 exit0' },
-  { sha: '45496ba72', owners: 'D03', deliverable: '怪物百科物理/全状态免疫展示', verification: '保留未发现遮蔽规则，独验通过' },
-  { sha: '637dc376f', owners: 'D04 / D05 / D08 / D09 / D10 / D12', deliverable: '首项功能增量及 SAVE_LOAD_AND_PERSISTENCE_SPEC 30 条真实槽位同步', verification: 'T02 六项独验 8/9/9/7/7/8 各自 exit0' },
+  { sha: '45496ba72', owners: 'D03', deliverable: '怪物百科物理/全状态免疫展示', verification: '保留未发现遮蔽规则' },
+  { sha: '637dc376f', owners: 'D04 / D05 / D08 / D09 / D10 / D12', deliverable: '首项功能增量及 SAVE_LOAD_AND_PERSISTENCE_SPEC 30 条真实槽位同步', verification: 'T02 六项独验 8/9/9/7/7/8 各自 exit0；原 D09 选人 expected 与 D10 NOT NULL 夹具红保留' },
   { sha: '550b6f6e4', owners: 'D07 / D11', deliverable: '酒馆首购收据 120px 拆两对白事件修复、地理百科画布右缘父框修复', verification: 'T01 收据修复 28 与地区新框 14 各 exit0' },
   { sha: 'e5c1937d2', owners: 'D08', deliverable: '职业页技能说明导航及 popup.show 同步切人关闭修复', verification: 'T02 最终 fix 7/7、exit0 零诊断' },
   { sha: 'd2f36032f', owners: 'D09', deliverable: '道具页内显式目标切换（切塞拉仅治该人并扣 1）', verification: 'T02 16/16、exit0 零诊断' },
@@ -2608,7 +2608,7 @@ const vol26CommitLedger = [
   { sha: '7f7efc76d', owners: 'D03', deliverable: '怪物招式阅读同步 hide 边界修复（三源及完整证据）', verification: 'T01 opensync 6/6 与 close/back 9/9 各 exit0 零诊断' },
   { sha: 'bd69679be → 03898da79', owners: 'D04 / T02', deliverable: '王冠委托接取 ff1_crown_quest.gd 修复与 T02 独验', verification: 'T02 王冠独验 14/14、exit0 零诊断，28 表 SQL/金币/库存守恒' },
   { sha: 'c5148acbb', owners: 'D06', deliverable: '北境路线查询三 ID（north_cave / _2 / _3）白名单增量', verification: 'Headless / Metal 各 29/29 零诊断通过' },
-  { sha: '671259492 / 63169aebd', owners: 'T01 / T02', deliverable: '北窟三层实机 6 门往返 + 3 处调查 (T01) 与真实 SavePage + 双进程冷读独验 (T02)', verification: '全链路实机门户往返与双进程冷读验证通过' }
+  { sha: '671259492 / 63169aebd', owners: 'T01 / T02', deliverable: '北窟三层实机 6 门往返 + 3 处调查 (T01) 与真实 SavePage + 双进程冷读独验 (T02)', verification: 'T02 SavePage producer 退出有一条未归因 ObjectDB warning（仅排最多 1 次 verbose 定位，不改生产）' }
 ]
 
 const filteredVol26Commits = computed(() => {
