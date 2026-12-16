@@ -834,6 +834,14 @@
         </div>
         <div class="text-[10px] text-gray-500">按 VOL.18 §3.2 原文照录五项；削减仍以左栏推演为准。不把五项写成已开放养成。</div>
       </div>
+      <div class="p-3 rounded-lg bg-slate-950/85 border border-sky-500/30 space-y-2 text-xs" data-vol18-phase-rules>
+        <div class="font-bold text-sky-300 text-sm">📘 §2 170+ 级多形态 Boss 战斗机制（原文展示）</div>
+        <div class="text-gray-300">§2.1 生效门槛：Boss 等级 ≥ 170。涵盖主线最终 Boss、隐藏世界 Boss、重大高难度剧情分支 Boss。形态阶级最低 2、最高 7；每一阶独立血量槽、行动点数、攻击模组、被动抗性与专属演出。</div>
+        <div class="text-gray-300">§2.2 车轮战：击败形态 N 后不脱离场景，即刻进入 N+1。我方 HP/MP/怒气/Buff/Debuff 完整继承，不自动回满；须靠战中治愈、药品或换人被动续航。</div>
+        <div class="text-gray-300">§2.3 当形态总数 &gt; 5（6 或 7 形态）时强制启用多小队：Team A/B/C 各 5 人，共 15 人；开战前可选首发小队。</div>
+        <div class="text-gray-300">§2.4 击破形态后进入战区整顿：可保留当前队、切换待命队、或背包补给。当前队全灭时待命队接力且 Boss 保持残血；仅 15 人全灭才 Game Over。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.18 §2.1～§2.4 原文展示；下方 §8.2 阶段表与推演仍以合同表为准。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-3 text-xs" data-vol18-phase-relay>
         <div class="font-bold text-cyan-300 text-sm">⚔️ §8.2 多形态 Boss 阶段数与小队接力 · MPB-AC-04 阶段锁血（原文展示）</div>
         <div class="text-gray-300">根据第三章规则，当 BossEncounterData.total_phases &gt; 5 时，BattleManager 自动激活 3 小队 15 人车轮战接力模式（enable_multi_party_relay = true）。</div>
