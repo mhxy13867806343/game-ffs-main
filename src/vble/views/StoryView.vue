@@ -3385,16 +3385,20 @@ onUnmounted(() => {
 
 
 const vol24ChapterBeatBridge = [
-  { ch30: 'Ch.01', palette: 'LIGHT (1光)', badgeClass: 'bg-amber-500/20 text-amber-300', act: '序章 ~ 第一章', beats: 'ch00_king_order ~ ch01_basic_jobs (7拍)', maps: 'chen_hui_palace, origin_temple', gateNote: 'ch00_arrive_temple 解锁风祀台 (WLD-AC-02)' },
-  { ch30: 'Ch.02~03', palette: 'DARK (2暗)', badgeClass: 'bg-purple-500/20 text-purple-300', act: '第一章暗线延伸', beats: 'ch01_harmonia_prison', maps: 'harmonia, harmonia_airship', gateNote: '激活暗之队前排视点 (SCN-AC-01)' },
-  { ch30: 'Ch.04~05', palette: 'LIGHT (2光)', badgeClass: 'bg-amber-500/20 text-amber-300', act: '第二章·天降残骸', beats: 'ch02_crash_deist ~ ch02_restore_trust (3拍)', maps: 'longqi_ridge, longqi_nest', gateNote: '地面·风之水晶与飞龙孤雏前置' },
-  { ch30: 'Ch.06~07', palette: 'DARK (2暗)', badgeClass: 'bg-purple-500/20 text-purple-300', act: '第三章·迷雾哨兵', beats: 'ch03_shipwreck ~ ch03_false_king (3拍)', maps: 'maze_wood, yggdrasil', gateNote: '天空·木之水晶与世界树腐化根脉' },
-  { ch30: 'Ch.08~09', palette: 'LIGHT (2光)', badgeClass: 'bg-amber-500/20 text-amber-300', act: '第四章·破浪出航', beats: 'ch04_sea_route ~ ch04_tragic_tide (3拍)', maps: 'cape_town, mermaid_bay, mermaid_undersea', gateNote: '解锁 has_ship() 联动 VOL.23 陨星之礁' },
-  { ch30: 'Ch.10~12', palette: 'DARK/LIGHT', badgeClass: 'bg-cyan-500/20 text-cyan-300', act: '第五章·要塞与战舰', beats: 'ch05_ash_keep ~ ch05_prophet_missing (4拍)', maps: 'ash_keep, empire_airship', gateNote: '地面·火之水晶与言昭战舰异变' },
-  { ch30: 'Ch.13~18', palette: '光/暗交替', badgeClass: 'bg-cyan-500/20 text-cyan-300', act: '第六~七章·机械城与沙海', beats: 'ch06_factory_city ~ ch07_counterattack (7拍)', maps: 'factory_city, heliogabalus, sand_moon', gateNote: '地球·金之阵眼与沙月大剧院反扑' },
-  { ch30: 'Ch.19~20', palette: 'DARK (2暗)', badgeClass: 'bg-purple-500/20 text-purple-300', act: '第八章·故国废墟', beats: 'ch08_ruined_kingdom ~ ch08_knight_returns (3拍)', maps: 'old_kingdom, old_kingdom_tomb', gateNote: '联动 VOL.13 古王陵 ToTomb 与 Cover/圣光斩 (WLD-AC-03)' },
-  { ch30: 'Ch.21~25', palette: 'TWILIGHT 合流', badgeClass: 'bg-emerald-500/20 text-emerald-300', act: '第九~十章·暗影岛与秘法都', beats: 'ch09_shadow_isle ~ ch10_twilight_reunion (6拍)', maps: 'shadow_isle, mysidia_city, mysidia_tower', gateNote: '联动 VOL.14 密西迪亚 4 课 & 开放 8 人自由编队 (SCN-AC-02)' },
-  { ch30: 'Ch.26~30', palette: 'CRYSTAL/VOID', badgeClass: 'bg-rose-500/20 text-rose-300', act: '第十一~十二章·裂隙与终焉', beats: 'ch11_eight_rifts ~ ch12_epilogue (8拍)', maps: 'void_rift, void_core, world_rebirth', gateNote: `联动 VOL.09 虚空城${voidCastleBossesList.length}首领与双月新生尾声` }
+  { ch30: 'Ch.01', palette: '光明 (1)', badgeClass: 'bg-amber-500/20 text-amber-300', act: '序章 ~ 第一章', beats: 'ch00_king_order ~ ch01_basic_jobs', maps: 'chen_hui_palace, origin_temple', gateNote: 'ch00_arrive_temple 解锁风祀台 (WLD-AC-02)' }, 
+  { ch30: 'Ch.02 ~ 03', palette: '黑暗 (2)', badgeClass: 'bg-purple-500/20 text-purple-300', act: '第一章延伸（暗线）', beats: 'ch01_harmonia_prison（暗线分支）', maps: 'harmonia, harmonia_airship', gateNote: '激活暗之队前排视点 (SCN-AC-01)' }, 
+  { ch30: 'Ch.04 ~ 05', palette: '光明 (2)', badgeClass: 'bg-amber-500/20 text-amber-300', act: '第二章·天降残骸', beats: 'ch02_crash_deist ~ ch02_restore_trust', maps: 'longqi_ridge, longqi_nest, gaofeng_tower', gateNote: '地面·风之水晶与飞龙孤雏前置' }, 
+  { ch30: 'Ch.06 ~ 07', palette: '黑暗 (2)', badgeClass: 'bg-purple-500/20 text-purple-300', act: '第三章·迷雾哨兵', beats: 'ch03_shipwreck ~ ch03_false_king', maps: 'maze_wood, yggdrasil', gateNote: '天空·木之水晶与世界树腐化根脉' }, 
+  { ch30: 'Ch.08 ~ 09', palette: '光明 (2)', badgeClass: 'bg-amber-500/20 text-amber-300', act: '第四章·破浪出航', beats: 'ch04_sea_route ~ ch04_tragic_tide', maps: 'cape_town, mermaid_bay, mermaid_undersea', gateNote: '解锁 has_ship() 联动 VOL.23 陨星之礁' }, 
+  { ch30: 'Ch.10 ~ 11', palette: '黑暗 (2)', badgeClass: 'bg-purple-500/20 text-purple-300', act: '第五章·要塞拾荒', beats: 'ch05_ash_keep ~ ch05_fire_general', maps: 'ash_keep, ash_keep_inner', gateNote: '地面·火之水晶与言昭战舰异变' }, 
+  { ch30: 'Ch.12', palette: '光明 (2)', badgeClass: 'bg-amber-500/20 text-amber-300', act: '第五章·战舰谜影', beats: 'ch05_prophet_missing', maps: 'empire_airship', gateNote: '地面·火之水晶与言昭战舰异变' }, 
+  { ch30: 'Ch.13 ~ 15', palette: '光/暗交替', badgeClass: 'bg-cyan-500/20 text-cyan-300', act: '第六章·齿轮巨城', beats: 'ch06_factory_city ~ ch06_warship_core', maps: 'factory_city, factory_lab, heliogabalus', gateNote: '地球·金之阵眼与沙月大剧院反扑' }, 
+  { ch30: 'Ch.16 ~ 18', palette: '光/暗交替', badgeClass: 'bg-cyan-500/20 text-cyan-300', act: '第七章·沙海暗巷', beats: 'ch07_sand_moon ~ ch07_counterattack', maps: 'sand_moon, sand_moon_stage, sand_moon_slum', gateNote: '地球·金之阵眼与沙月大剧院反扑' }, 
+  { ch30: 'Ch.19 ~ 20', palette: '黑暗 (2)', badgeClass: 'bg-purple-500/20 text-purple-300', act: '第八章·故国废墟', beats: 'ch08_ruined_kingdom ~ ch08_knight_returns', maps: 'old_kingdom, old_kingdom_tomb', gateNote: '联动 VOL.13 古王陵 ToTomb 与 Cover/圣光斩 (WLD-AC-03)' }, 
+  { ch30: 'Ch.21 ~ 22', palette: '综合（暗收束）', badgeClass: 'bg-emerald-500/20 text-emerald-300', act: '第九章·孤岛暗影', beats: 'ch09_shadow_isle ~ ch09_leave_unconfirmed', maps: 'shadow_isle, shadow_hall', gateNote: '联动 VOL.14 密西迪亚 4 课 & 开放 8 人自由编队 (SCN-AC-02)' }, 
+  { ch30: 'Ch.23 ~ 25', palette: '综合（合流）', badgeClass: 'bg-emerald-500/20 text-emerald-300', act: '第十章·秘法之都', beats: 'ch10_mysidia ~ ch10_twilight_reunion', maps: 'mysidia, lufenia_ruins, twilight_world', gateNote: '联动 VOL.14 密西迪亚 4 课 & 开放 8 人自由编队 (SCN-AC-02)' }, 
+  { ch30: 'Ch.26 ~ 27', palette: '综合（决战）', badgeClass: 'bg-rose-500/20 text-rose-300', act: '第十一章·八重裂隙', beats: 'ch11_eight_rifts ~ ch11_empty_armor', maps: 'void_rift, new_crystal, void_gate', gateNote: `联动 VOL.09 虚空城${voidCastleBossesList.length}首领与双月新生尾声` }, 
+  { ch30: 'Ch.28 ~ 30', palette: '综合（终焉）', badgeClass: 'bg-rose-500/20 text-rose-300', act: '第十二章·终焉神道', beats: 'ch12_vata_path ~ ch12_epilogue', maps: 'void_core, void_throne, world_rebirth', gateNote: `联动 VOL.09 虚空城${voidCastleBossesList.length}首领与双月新生尾声` }, 
 ]
 
 const wuxingElements = [
