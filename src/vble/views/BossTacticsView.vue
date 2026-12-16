@@ -735,7 +735,43 @@
           </div>
           <div class="font-mono text-gray-200 whitespace-pre-wrap" data-vol18-lockhp-note>{{ vol18LockNote || '尚未结算。验收例：伤害 9999、剩余 HP 500 → 当前阶段归零，拦截溢出 9499，下一阶段新血条以 100% 满血初始化。' }}</div>
         </div>
-        <div class="text-[10px] text-gray-500">按 VOL.18 §8.2 / MPB-AC-04 原文展示；不是战斗运行时，也不把 MPB-AC 写成已通过。</div>
+        <div class="p-3 rounded-lg bg-slate-900/90 border border-emerald-700/40 space-y-2" data-vol18-ac05>
+          <div class="font-bold text-emerald-200 text-sm">MPB-AC-05 &gt;5 阶段三队接力与阶段整顿（按 §8.2 / §8.3）</div>
+          <div class="text-gray-300">当且仅当 total_phases &gt; 5 时开启 3 队 15 人编制；任一阶段击破后弹出【战区整顿面板】允许调换 Team A/B/C 出战顺序；当前出战小队团灭时自动切入下一支存活小队并保留 Boss 当前阶段剩余 HP。</div>
+          <div class="flex flex-wrap gap-2 items-center">
+            <span class="text-[10px] text-gray-400">total_phases：</span>
+            <button v-for="p in [2, 4, 6, 7]" :key="'ph'+p" type="button" class="px-2.5 py-1 rounded text-xs font-mono" :class="vol18Ac05Phases === p ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-gray-300'" @click="setVol18Ac05Phases(p)">{{ p }}</button>
+            <span class="font-mono text-amber-200 text-xs">{{ vol18Ac05Phases > 5 ? 'enable_multi_party_relay = true（3 队 15 人）' : '单队 4/5 人；队伍全灭直接 DEFEAT' }}</span>
+          </div>
+          <div v-if="vol18Ac05Phases > 5" class="space-y-2">
+            <div class="flex flex-wrap gap-2 items-end">
+              <label class="space-y-1">
+                <span class="text-[10px] text-gray-400 block">Boss 当前阶段剩余 HP</span>
+                <input type="number" v-model.number="vol18Ac05BossHp" min="1" class="w-28 px-2 py-1 rounded bg-slate-950 border border-slate-700 text-gray-100 font-mono" />
+              </label>
+              <button type="button" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold" @click="vol18Ac05ClearPhase">击破当前阶段 · 打开战区整顿</button>
+              <button type="button" class="px-3 py-1.5 rounded-lg bg-rose-800 hover:bg-rose-700 text-white text-xs font-semibold" @click="vol18Ac05WipeTeam">当前出战小队团灭</button>
+              <button type="button" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-gray-100 text-xs" @click="resetVol18Ac05">复位 Team A→B→C</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div v-for="(t, idx) in vol18Ac05Order" :key="t.id" class="p-2 rounded border space-y-1" :class="t.wiped ? 'border-slate-700 bg-slate-950/50 opacity-60' : (idx === vol18Ac05Active ? 'border-emerald-400 bg-emerald-950/40' : 'border-slate-700 bg-slate-950/80')">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="font-bold text-white">{{ t.id }}</span>
+                  <span class="font-mono text-[10px]" :class="t.wiped ? 'text-rose-300' : (idx === vol18Ac05Active ? 'text-emerald-300' : 'text-gray-400')">{{ t.wiped ? '已团灭' : (idx === vol18Ac05Active ? '出战中' : '待命') }}</span>
+                </div>
+                <div class="text-[10px] text-gray-400">5 人编制（3 队共 15 人）</div>
+                <div v-if="vol18Ac05PanelOpen && !t.wiped" class="flex gap-1">
+                  <button type="button" class="px-2 py-0.5 rounded bg-slate-800 text-[10px] text-gray-200" :disabled="idx === 0" @click="vol18Ac05Move(idx, -1)">上移</button>
+                  <button type="button" class="px-2 py-0.5 rounded bg-slate-800 text-[10px] text-gray-200" :disabled="idx === vol18Ac05Order.length - 1" @click="vol18Ac05Move(idx, 1)">下移</button>
+                </div>
+              </div>
+            </div>
+            <div v-if="vol18Ac05PanelOpen" class="text-amber-200 text-xs">【战区整顿面板】已打开：可调换 Team A/B/C 出战顺序；支持无损换队与背包补给（§8.2 隐藏六形态）。点击「关闭整顿继续」结束本阶段整顿。</div>
+            <button v-if="vol18Ac05PanelOpen" type="button" class="px-3 py-1 rounded-lg bg-amber-700 hover:bg-amber-600 text-white text-xs" @click="vol18Ac05PanelOpen = false">关闭整顿继续</button>
+          </div>
+          <div class="font-mono text-gray-200 whitespace-pre-wrap text-xs" data-vol18-ac05-note>{{ vol18Ac05Note }}</div>
+        </div>
+        <div class="text-[10px] text-gray-500">按 VOL.18 §8.2 / MPB-AC-04 / MPB-AC-05 原文展示；不是战斗运行时，也不把 MPB-AC 写成已通过。</div>
       </div>
 
 
@@ -4268,6 +4304,88 @@ const copyDawnScript = () => {
 const scrollToDrainReaperStudio = () => {
   const el = document.getElementById('drain-reaper-studio')
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
+const vol18Ac05Phases = ref(6)
+const vol18Ac05BossHp = ref(500)
+const vol18Ac05PanelOpen = ref(false)
+const vol18Ac05Active = ref(0)
+const vol18Ac05Order = ref([
+  { id: 'Team A', wiped: false },
+  { id: 'Team B', wiped: false },
+  { id: 'Team C', wiped: false }
+])
+const vol18Ac05Note = ref('默认 total_phases = 6（>5），三队编制已开启。Boss 当前阶段剩余 HP 默认 500，仅作台上初值。')
+const setVol18Ac05Phases = (p: number) => {
+  vol18Ac05Phases.value = p
+  vol18Ac05PanelOpen.value = false
+  if (p <= 5) {
+    vol18Ac05Note.value = 'total_phases = ' + p + '（≤5）：单队 4/5 人；队伍全灭直接判定 DEFEAT。不开启 3 队 15 人编制。'
+  } else {
+    vol18Ac05Note.value = 'total_phases = ' + p + '（>5）：enable_multi_party_relay = true，开启 3 队 15 人（Team A/B/C）。'
+  }
+}
+const resetVol18Ac05 = () => {
+  vol18Ac05Order.value = [
+    { id: 'Team A', wiped: false },
+    { id: 'Team B', wiped: false },
+    { id: 'Team C', wiped: false }
+  ]
+  vol18Ac05Active.value = 0
+  vol18Ac05PanelOpen.value = false
+  vol18Ac05BossHp.value = 500
+  vol18Ac05Note.value = '已复位出战顺序 Team A→B→C，Boss 当前阶段剩余 HP = 500。'
+}
+const vol18Ac05ClearPhase = () => {
+  if (vol18Ac05Phases.value <= 5) {
+    vol18Ac05Note.value = 'total_phases ≤ 5：不弹出三队战区整顿面板。'
+    return
+  }
+  vol18Ac05PanelOpen.value = true
+  vol18Ac05Note.value = '阶段击破：弹出【战区整顿面板】，允许调换 Team A/B/C 出战顺序；支持无损换队与背包补给。Boss 下一阶段新血条规则见 MPB-AC-04。'
+}
+const vol18Ac05WipeTeam = () => {
+  if (vol18Ac05Phases.value <= 5) {
+    vol18Ac05Note.value = 'total_phases ≤ 5：队伍全灭直接判定 DEFEAT。'
+    return
+  }
+  const order = vol18Ac05Order.value
+  const cur = order[vol18Ac05Active.value]
+  if (!cur || cur.wiped) {
+    vol18Ac05Note.value = '当前没有可团灭的出战小队。'
+    return
+  }
+  cur.wiped = true
+  const remain = Math.max(1, Math.floor(Number(vol18Ac05BossHp.value) || 0))
+  vol18Ac05BossHp.value = remain
+  const next = order.findIndex((t, i) => i > vol18Ac05Active.value && !t.wiped)
+  const nextAny = order.findIndex((t) => !t.wiped)
+  if (next >= 0) {
+    vol18Ac05Active.value = next
+    vol18Ac05Note.value = cur.id + ' 团灭 → 下一顺位存活小队 ' + order[next].id + ' 无缝滑入接替；Boss 当前阶段剩余 HP 保留为 ' + remain + '。'
+    return
+  }
+  if (nextAny >= 0) {
+    vol18Ac05Active.value = nextAny
+    vol18Ac05Note.value = cur.id + ' 团灭 → 按出战顺序切入存活小队 ' + order[nextAny].id + '；Boss 当前阶段剩余 HP 保留为 ' + remain + '。'
+    return
+  }
+  vol18Ac05Note.value = '三支小队全部团灭（15 人全灭）→ 判定 DEFEAT。Boss 当前阶段剩余 HP 仍为 ' + remain + '（战斗已结束）。'
+}
+const vol18Ac05Move = (idx: number, dir: number) => {
+  const arr = [...vol18Ac05Order.value]
+  const j = idx + dir
+  if (j < 0 || j >= arr.length) return
+  const activeId = arr[vol18Ac05Active.value]?.id
+  const tmp = arr[idx]
+  arr[idx] = arr[j]
+  arr[j] = tmp
+  vol18Ac05Order.value = arr
+  if (activeId) {
+    const ni = arr.findIndex((t) => t.id === activeId)
+    if (ni >= 0) vol18Ac05Active.value = ni
+  }
+  vol18Ac05Note.value = '战区整顿：出战顺序已调整为 ' + arr.map((t) => t.id).join(' → ') + '。'
 }
 
 const vol18PhaseRelayRows = [
