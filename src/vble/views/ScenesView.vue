@@ -213,6 +213,24 @@
         </div>
       </div>
     </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol21-signs>
+      <div class="font-bold text-amber-300 text-sm">🪧 VOL.21 §6.1 大陆与裂口 30 处统一门牌落地总表（原文）</div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead><tr class="border-b border-slate-800 text-gray-400"><th class="py-1 pr-2">序号区间</th><th class="py-1 pr-2">所属区域与设施名称</th><th class="py-1 pr-2">原生用途牌字样与图标</th><th class="py-1 pr-2">经营与内室规则（严格保持原价/原货）</th><th class="py-1">验证证据路径</th></tr></thead>
+          <tbody>
+            <tr v-for="r in vol21SignLedger" :key="r.range" class="border-b border-slate-900/80 align-top">
+              <td class="py-1 pr-2 font-mono text-amber-300 whitespace-nowrap">{{ r.range }}</td>
+              <td class="py-1 pr-2 text-white">{{ r.place }}</td>
+              <td class="py-1 pr-2 text-gray-300">{{ r.sign }}</td>
+              <td class="py-1 pr-2 text-gray-300">{{ r.rule }}</td>
+              <td class="py-1 font-mono text-[10px] text-gray-400">{{ r.evidence }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="text-[10px] text-gray-500">按 VOL.21 §6.1 原文照录，只是台账展示。</div>
+    </div>
 
     <!-- 大陆·北境通路九图互联拓扑图谱 -->
     <div class="bg-gradient-to-r from-slate-950/90 via-sky-950/40 to-slate-950/90 border border-sky-800/60 p-4 sm:p-5 rounded-2xl shadow-xl space-y-3">
@@ -2107,6 +2125,27 @@
 </template>
 
 <script setup lang="ts">
+const vol21SignLedger = [
+  { range: '#01 ~ #04', place: '普拉博卡旅店、艾尔芙旅店、复苏世界旅店、艾尔芙药屋', sign: '休息睡眠 (`💤`) / 道具店 (`🧪`)', rule: '既有独立房屋入口显示原生矢量门牌；沙月月影客栈（80G内室）保留月牙挂牌不叠牌', evidence: '`regional-shop-signs-20261022` / `moon-inn-room-20261022`' },
+  { range: '#05 ~ #09', place: '世界树自然药坊、古王遗都军械库、宁静村玛莎宿屋、瓦尔特工坊、海角锻造工坊', sign: '道具店 / 武器防具共标 / 休息睡眠 / 武器防具', rule: '均沿用既有独立建筑入口，王宫御膳/抄录混合侧厅保持原名', evidence: '`regional-shop-signs-extra-20261022` / `cottage-shop-signs-20261022`' },
+  { range: '#10 ~ #11', place: '艾尔芙白魔法树屋、艾尔芙黑魔法树屋', sign: '白魔法 (`✝️`白光十字) / 黑魔法 (`🔮`紫晶球)', rule: '位于原树屋门洞上方，原教师及各 4 法术货架保持', evidence: '`elfheim-magic-shop-signs-20261022`' },
+  { range: '#12 ~ #13', place: '黄昏避难宿舍（原帐篷）、影乡忍具隐屋', sign: '休息睡眠（60G床位） / 忍具店（四角镖牌）', rule: '忍具店保留卷轴/烟雾弹与手里剑两类供应', evidence: '`shelter-shadow-shop-signs-20261022`' },
+  { range: '#14', place: '米西迪亚访学馆（独立东院短支路）', sign: '休息睡眠', rule: '保留原馆主 100G 服务及自动入门，碰撞仅覆盖石墙', evidence: '`mysidia-guest-court-20261022`' },
+  { range: '#15', place: '织造城工坊（独立东院接待装配室）', sign: '武器防具', rule: '原两商人迁同一接待室并保留原货架与价格', evidence: '`factory-gear-workshop-court-20261022`' },
+  { range: '#16', place: '复苏世界东侧归乡药铺', sign: '道具店', rule: '原药师及 6 货架迁柜台内室，原位自动门', evidence: '`restored-apothecary-revalidation-20261022`' },
+  { range: '#17', place: '海角鱼铺（北岸东院与短桥）', sign: '道具店', rule: '原鱼贩 4 货架/原价迁柜台桌内室，旧船长与八门不移', evidence: '`cape-fish-shop-court-20261022`' },
+  { range: '#18', place: '织造城工人互助药铺（东院北接尽端院）', sign: '道具店', rule: '原无 ID 药师及 `1/4/9` 原价迁柜台内室', evidence: '`factory-aid-pharmacy-court-20261022`' },
+  { range: '#19', place: '影乡竹叶药屋（东侧尽端院）', sign: '道具店', rule: '原采药人 4 货架/原价迁入，复用和风屋', evidence: '`shadow-herb-house-court-20261022`' },
+  { range: '#20', place: '古王遗都互助药室（独立东院白金拱门）', sign: '道具店', rule: '原遗都医者 4 原药价迁柜台石室，王陵门锁保持', evidence: '`old-kingdom-aid-room-court-20261022`' },
+  { range: '#21', place: '帝都街角药铺（独立东尽端院）', sign: '道具店', rule: '原无 ID 医师 5 货架原价迁柜台桌室（另有帝都南端 100G 救济所低屋）', evidence: '`capital-medic-house-court-20261022`' },
+  { range: '#22 ~ #23', place: '沙月驼队护具铺（东院）、沙月驼队香料铺（南院）', sign: '防具店（纯盾标） / 道具店', rule: '护具商 3 货原价、香料商 `npc_s_spice` 3 货原价分别迁入桌室', evidence: '`sand-moon-armor/spice-house-court-20261022`' },
+  { range: '#24 ~ #26', place: '秘法都学城药铺（东院北前场）、白魔讲堂、黑魔回廊', sign: '道具店 / 白魔法 (`✝️`) / 黑魔法 (`🔮`)', rule: '药剂师 4 货迁桌室；白/黑讲堂原门（`384,208` / `864,208`）与各 5 货架及课程票据保持', evidence: '`mysidia-medic-house-court-20261022` / `mysidia-classroom-facades-20261022`' },
+  { range: '#27', place: '宁静村韩伯道具铺（村东尽端院）', sign: '道具店', rule: '4 件道具与显式 `50/30/80/150G` 原价不变，自动门 `1504,746`', evidence: '`ningjing-apothecary-court-20261022`' },
+  { range: '#28', place: '胡老板驿道凉亭', sign: '道具店', rule: '原商人位置、两货 `200/500G`、1.25 回收来源与成本上限保持', evidence: '`road-pavilion-shop-sign-20261022`' },
+  { range: '#29', place: '世界裂口救济药房 (`RiftsReliefPharmacy`)', sign: '道具店', rule: '4 货 `33/2/5/7` 及 `80/150/400/500G` 原价迁柜台内室 `640,400`', evidence: '`rifts-relief-pharmacy-court-20261022`' },
+  { range: '#30', place: '狭缝通路补给员物资木桶', sign: '道具店', rule: '原无 ID 补给员 `336,576`、5 货 `2/5/7/12/33`（`150/400/500/300/80G`）原位保持', evidence: '`rift-supply-barrel-20261023`' },
+]
+
 const npc20Replies: Record<string, string> = {
   '我会先看看同伴的状态。': '雷恩：准备周全些，路上才少些慌张。别嫌我啰嗦。',
   '你守门时也多保重。': '雷恩：好，我记着。你们在外头也照应着彼此。',
