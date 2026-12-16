@@ -265,6 +265,30 @@
       <div class="text-gray-300">• 召唤出的从者拥有独立行动条，主角队伍必须灵活利用恢复剂与白魔法恢复术快速清理从者，阻断其护卫防御。</div>
       <div class="text-[10px] text-gray-500">按 VOL.21 §3 原文照录，只是展示，不是公墓探索或战斗运行时。</div>
     </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-sky-500/30 space-y-2 text-xs" data-vol21-sky-city>
+      <div class="font-bold text-sky-300 text-sm">☁️ VOL.21 §4 天空之城场景与空域接入（原文展示）</div>
+      <div class="text-gray-300">天空之城（Sky City）作为终盘高阶空域，正式完成 15 个场景的编目与地图注册。</div>
+      <div class="text-gray-300">准入验证：依赖飞空艇（或救出并驾驭飞龙）实现世界云层突破；必须通过暴风绝壁气流验证（剧情里程碑完成）。</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
+        <div class="p-2 rounded bg-slate-900/90 border border-slate-800 font-mono text-[11px] text-cyan-200">sky_city_port — 天空港码头</div>
+        <div class="p-2 rounded bg-slate-900/90 border border-slate-800 font-mono text-[11px] text-cyan-200">sky_city_market — 云上海市</div>
+        <div class="p-2 rounded bg-slate-900/90 border border-slate-800 font-mono text-[11px] text-cyan-200">sky_city_residential — 云霄民居街</div>
+        <div class="p-2 rounded bg-slate-900/90 border border-slate-800 font-mono text-[11px] text-cyan-200">sky_city_central_plaza — 中央光之广场</div>
+        <div class="p-2 rounded bg-slate-900/90 border border-slate-800 font-mono text-[11px] text-cyan-200">sky_city_temple_foyer — 天空圣殿前厅</div>
+        <div class="p-2 rounded bg-slate-900/90 border border-slate-800 font-mono text-[11px] text-cyan-200">sky_city_temple_altar — 圣殿大祭坛</div>
+        <div class="p-2 rounded bg-slate-900/90 border border-slate-800 font-mono text-[11px] text-cyan-200">sky_city_observatory — 星辰观测台</div>
+        <div class="p-2 rounded bg-slate-900/90 border border-slate-800 font-mono text-[11px] text-cyan-200">sky_city_gear_dock — 齿轮动力坞</div>
+        <div class="p-2 rounded bg-slate-900/90 border border-slate-800 font-mono text-[11px] text-cyan-200">sky_city_aether_core — 以太动力核心</div>
+        <div class="p-2 rounded bg-slate-900/90 border border-slate-800 font-mono text-[11px] text-cyan-200">sky_city_storm_corridor — 暴风回廊</div>
+        <div class="p-2 rounded bg-slate-900/90 border border-slate-800 font-mono text-[11px] text-cyan-200">sky_city_cloud_garden — 云端浮空花园</div>
+        <div class="p-2 rounded bg-slate-900/90 border border-slate-800 font-mono text-[11px] text-cyan-200">sky_city_dragon_roost — 飞龙栖息圣所</div>
+        <div class="p-2 rounded bg-slate-900/90 border border-slate-800 font-mono text-[11px] text-cyan-200">sky_city_archive — 天界失落大图书馆</div>
+        <div class="p-2 rounded bg-slate-900/90 border border-slate-800 font-mono text-[11px] text-cyan-200">sky_city_council_chamber — 长老议事厅</div>
+        <div class="p-2 rounded bg-slate-900/90 border border-slate-800 font-mono text-[11px] text-cyan-200">sky_city_zenith_throne — 苍穹之巅御座</div>
+      </div>
+      <div class="text-gray-400 text-[10px]">§4.1 / §4.2：港口与中央广场等静态组件原型已验；不把本卡写成可进场交易运行时。云市「24 项商品与价格」正文未逐条列出，本卡不编造商品表。居民 28/29 不在此重开。</div>
+      <div class="text-[10px] text-gray-500">按 VOL.21 §4 原文展示；15 景交付细节见既有天空之城工坊与 §6.2。</div>
+    </div>
 
     <!-- 大陆·北境通路九图互联拓扑图谱 -->
     <div class="bg-gradient-to-r from-slate-950/90 via-sky-950/40 to-slate-950/90 border border-sky-800/60 p-4 sm:p-5 rounded-2xl shadow-xl space-y-3">
