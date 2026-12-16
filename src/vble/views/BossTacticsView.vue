@@ -833,6 +833,24 @@
         </div>
         <div class="text-[10px] text-gray-500">按 VOL.03 §1.1～§1.3 原文展示；下方 BOS-AC 推演仍是交互沙盘，二者对照。</div>
       </div>
+      <div class="p-3 rounded-lg bg-slate-950/85 border border-rose-500/30 space-y-2 text-xs" data-vol03-core-bosses-late>
+        <div class="font-bold text-rose-300 text-sm">📖 VOL.03 §1.4～§1.6 核心首领机制续（原文展示）</div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-2">
+          <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 space-y-1">
+            <div class="font-bold text-white">§1.4 原型防卫者 — 朗卡浮空遗迹</div>
+            <div class="text-gray-300">五形态：风→黄沙地→火→冰→不死复活。每转形态清 Debuff 并改弱点/吸收；最终形态免疫常规异常，全屏灼热吐息。靠圣属性白魔法与药师生体突破斩杀。</div>
+          </div>
+          <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 space-y-1">
+            <div class="font-bold text-white">§1.5 艾克斯德斯 — 第二世界城堡</div>
+            <div class="text-gray-300">阶段一魔人：真空波（即死/狂暴）与三级火/冰/雷。阶段二 HP&lt;30%：连续魔 Dualcast 或黑洞放逐队员。战术：卡邦库尔全队反射弹回高阶法术。</div>
+          </div>
+          <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 space-y-1">
+            <div class="font-bold text-white">§1.6 新艾克斯德斯 — 终焉虚无核心</div>
+            <div class="text-gray-300">四部位：右上魔法（Meteor/Flare）、左上物理、右下异常（三角封印）、左下虚无（Grand Cross）。全员缎带免疫异常；乱打+魔法剑核爆或二刀流优先集火左下。</div>
+          </div>
+        </div>
+        <div class="text-[10px] text-gray-500">按 VOL.03 §1.4～§1.6 原文展示。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-3 text-xs" data-vol18-five>
         <div class="font-bold text-violet-300 text-sm">📜 §3.2 / §8 其余五项剧情技能（原文展示；保持未开放养成）</div>
         <div class="text-gray-300">依据 §8：六大剧情技能中目前仅【削减 (Attribute Drain / ATTR_DRAIN)】开放养成说明与正式常量引用；其余五项保持原文、原节点高度与禁用状态。</div>
