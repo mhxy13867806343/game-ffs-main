@@ -234,6 +234,14 @@
               🎁 <strong>二周目与彩蛋奖励：</strong>{{ simClearRankResult.reward }}
             </div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol08-ngplus>
+            <div class="font-bold text-violet-300 text-sm">📜 §4.3 通关评价与二周目继承规则（原文展示）</div>
+            <div class="text-gray-300">通关评级结算：根据主线完成时间、全宝箱收集率、图鉴解锁率与团灭次数，评定 S / A / B / C 终极通关徽章。</div>
+            <div class="text-gray-300">隐藏开发者客房（Dev Room）：达成 S 级评价后，可在幻影之村后院开启通往开发者彩蛋客房的隐藏通道，与制作团队 NPC 对话并获取纪念神器。</div>
+            <div class="text-amber-200">二周目继承（NG+）— 允许继承：全部图鉴进度、成就徽章、累计金币、已领悟的青魔法与回忆士记忆碎片。</div>
+            <div class="text-amber-200">二周目继承（NG+）— 可选重置：等级与装备（可勾选“继承”开启无双割草，或“重置”开启硬核限制挑战模式）。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.08 §4.3 原文展示；§6 分数区间与公式仍以上方计分器为准。不得把「全继承特权」写成合同。</div>
+          </div>
         </div>
       </div>
 
