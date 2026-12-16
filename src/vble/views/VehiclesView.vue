@@ -385,7 +385,48 @@
             <div>• 玩家可在晶石旁打开系统菜单执行主存档（Save）写入，或使用帐篷进行状态休整。</div>
           </div>
         </div>
-        <div class="text-[10px] text-gray-500">以上为 §1～§4 原文展示，不是骑乘、雷达或休息的运行时。</div>
+        <div class="p-3 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol06-params>
+          <div class="font-bold text-amber-300 text-sm">🚗 §5 载具数值参数总表（原文展示）</div>
+          <div class="text-gray-400 text-[10px]">速度以主角步行速度 = 1.0x（4 格/秒）为基准；遇敌率以步行基准遇敌步数 = 100% 为基准。</div>
+          <div class="overflow-x-auto max-h-64 overflow-y-auto">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead>
+                <tr class="text-amber-200 border-b border-slate-700 sticky top-0 bg-slate-950">
+                  <th class="py-1 pr-2">载具</th>
+                  <th class="py-1 pr-2">解锁章节</th>
+                  <th class="py-1 pr-2">移动速度</th>
+                  <th class="py-1 pr-2">遇敌率</th>
+                  <th class="py-1 pr-2">可停靠地形</th>
+                  <th class="py-1 pr-2">可跨越地形</th>
+                  <th class="py-1">存档可用</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white">徒步</td><td class="py-1 pr-2 text-gray-300">序章</td><td class="py-1 pr-2 text-amber-200">1.0x</td><td class="py-1 pr-2 text-gray-300">100%</td><td class="py-1 pr-2 text-gray-300">全部陆地</td><td class="py-1 pr-2 text-gray-300">—</td><td class="py-1 text-gray-300">仅存档点</td></tr>
+                <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white">黄色陆行鸟</td><td class="py-1 pr-2 text-gray-300">第 2 章</td><td class="py-1 pr-2 text-amber-200">2.0x</td><td class="py-1 pr-2 text-gray-300">0%</td><td class="py-1 pr-2 text-gray-300">平原 / 草地 / 沙漠</td><td class="py-1 pr-2 text-gray-300">浅滩（不可）、河流（不可）</td><td class="py-1 text-gray-300">✘</td></tr>
+                <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white">龙首帆船</td><td class="py-1 pr-2 text-gray-300">第 4 章</td><td class="py-1 pr-2 text-amber-200">2.5x</td><td class="py-1 pr-2 text-gray-300">60%（海域遇敌）</td><td class="py-1 pr-2 text-gray-300">港口 / 沿岸浅滩</td><td class="py-1 pr-2 text-gray-300">浅海、外海</td><td class="py-1 text-gray-300">✘</td></tr>
+                <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white">黑色陆行鸟</td><td class="py-1 pr-2 text-gray-300">第 7 章</td><td class="py-1 pr-2 text-amber-200">3.0x</td><td class="py-1 pr-2 text-gray-300">0%</td><td class="py-1 pr-2 text-gray-300">仅密林</td><td class="py-1 pr-2 text-gray-300">山脉（低）、森林、河流</td><td class="py-1 text-gray-300">✘</td></tr>
+                <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white">潜水艇</td><td class="py-1 pr-2 text-gray-300">第 12 章</td><td class="py-1 pr-2 text-amber-200">2.0x</td><td class="py-1 pr-2 text-gray-300">80%（深海遇敌）</td><td class="py-1 pr-2 text-gray-300">深海浮标点</td><td class="py-1 pr-2 text-gray-300">深海海沟、沉船航道</td><td class="py-1 text-gray-300">✘</td></tr>
+                <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white">魔导飞空艇</td><td class="py-1 pr-2 text-gray-300">第 15 章</td><td class="py-1 pr-2 text-amber-200">4.0x</td><td class="py-1 pr-2 text-gray-300">0%</td><td class="py-1 pr-2 text-gray-300">平原 / 草地</td><td class="py-1 pr-2 text-gray-300">除「高山禁飞区」外全部</td><td class="py-1 text-gray-300">✔（舱内存档点）</td></tr>
+                <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white">双月星际飞空艇</td><td class="py-1 pr-2 text-gray-300">第 24 章</td><td class="py-1 pr-2 text-amber-200">5.0x</td><td class="py-1 pr-2 text-gray-300">0%</td><td class="py-1 pr-2 text-gray-300">平原 / 月面着陆场</td><td class="py-1 pr-2 text-gray-300">大气层 → 青之月 / 红之月</td><td class="py-1 text-gray-300">✔</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="text-gray-300">§5.1 地形通行矩阵：● 可通行并可停靠，○ 可通行但不可停靠，✘ 不可通行。九类地形（平原/草地、沙漠、密林、低山、高山禁飞区、河流、浅滩、外海、深海海沟）× 七载具对照见下方推演台矩阵；本卡不重复整表以免与推演台双源漂移。</div>
+          <div class="text-[10px] text-gray-500">按 VOL.06 §5 原文展示；9×7 矩阵以推演台 / §5.1 为准。</div>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-950/85 border border-sky-500/30 space-y-2 text-xs" data-vol06-boarding>
+          <div class="font-bold text-sky-300 text-sm">🎫 §6.1 乘降状态规则（原文展示）</div>
+          <div class="text-gray-300">状态流转：OnFoot → Boarding（确认键）→ Riding（过场淡入 0.4s）→ LandingCheck（下车键）→ 不可停靠则保持 Riding；可停靠则 Disembark → OnFoot。剧情触发区可 Cutscene 强制下车。</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5">
+            <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300"><span class="text-white font-bold">Boarding</span>：锁定输入 0.4 秒，切换 BGM 至载具主题，地图遇敌计步器暂停。</div>
+            <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300"><span class="text-white font-bold">LandingCheck</span>：读脚下 terrain_type 查 §5.1；不可停靠保持 Riding，HUD 闪烁「此处无法降落」。</div>
+            <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300"><span class="text-white font-bold">Disembark</span>：黄/黑陆行鸟下车后 3 秒返巢；帆船/潜艇/飞空艇留在坐标并标记 ⚓ / ✈。</div>
+            <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300"><span class="text-white font-bold">Cutscene</span>：载具坐标写入 vehicle_positions，剧情结束后按原坐标恢复。</div>
+          </div>
+          <div class="text-[10px] text-gray-500">按 VOL.06 §6.1 原文展示；§6.2 存档字段示例见白皮书，本卡不另造字段。</div>
+        </div>
+        <div class="text-[10px] text-gray-500">以上为 §1～§6 原文展示，不是骑乘、雷达或休息的运行时。</div>
       </div>
     </div>
 
