@@ -976,6 +976,14 @@
         </div>
         <div class="text-[10px] text-gray-500">按 VOL.03 §6 原文展示；细则见 VOL.12。</div>
       </div>
+      <div class="p-3 rounded-lg bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs" data-vol03-phase-shift>
+        <div class="font-bold text-cyan-300 text-sm">🔄 VOL.03 §8 阶段切换与反击熔断（原文展示）</div>
+        <div class="text-gray-300">§8.1 生命阈值：首领 HP 跨过阶段阈值（如 70% / 40%）时，当前行动完全结算完毕后插入阶段转换演出，清除短期控制（睡眠/麻痹/沉默），不重置回合限制计数器。</div>
+        <div class="text-gray-300">§8.1 形态复活（如古代始祖龙 Form 5）：前四形态总 HP 6,400 归零时不进胜利结算，锁血 1 并切换至独立 HP 池 2,500（不死系标签生效）。</div>
+        <div class="text-gray-300">§8.1 天平裁决（深渊死神判官）：每满 5 回合（turn % 5 == 0）在回合初比对存活成员 ΔHP% 与 ΔMP% 最大差值；max(ΔHP, ΔMP) &gt; 30% 则立即对差值最大者施放【灵魂断头台】。</div>
+        <div class="text-gray-300">§8.2 反击熔断：每次主动行动初始化 counter_depth = 0；受击触发反击时 +1；counter_depth ≥ 3 时后续反击判定直接跳过并输出 COUNTER_STACK_CAP_REACHED。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.03 §8.1～§8.2 原文展示。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-3 text-xs" data-vol18-five>
         <div class="font-bold text-violet-300 text-sm">📜 §3.2 / §8 其余五项剧情技能（原文展示；保持未开放养成）</div>
         <div class="text-gray-300">依据 §8：六大剧情技能中目前仅【削减 (Attribute Drain / ATTR_DRAIN)】开放养成说明与正式常量引用；其余五项保持原文、原节点高度与禁用状态。</div>
