@@ -304,6 +304,25 @@
             <div class="text-gray-300">读档时若检测到角色坐标处于非法碰撞块内部，自动触发安全区坐标重置（Safe Landing Fallback）。</div>
             <div class="text-[10px] text-gray-500">按 VOL.08 §3.2 原文展示；与上方存档迁移/自动存档推演互补，仍非真实 I/O。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-sky-500/30 space-y-2 text-xs lg:col-span-2" data-vol08-save-migrate>
+            <div class="font-bold text-sky-300 text-sm">📦 §5.1 存档版本迁移链（原文展示）</div>
+            <div class="text-gray-300">存档根节点 schema_version（整数，单调递增）。读档时按版本逐级迁移，禁止跨版本直接映射：v1（无 checksum）→ v2（增加 checksum）→ v3（增加 quest_progress）→ v4（增加 vehicle_positions）→ v5（增加 mognet / piano 字段，当前）。</div>
+            <div class="text-gray-300">v1→v2 补写 checksum；v2→v3 quest_progress 缺省 {}；v3→v4 vehicle_positions 按已解锁载具写入默认停靠点（缺失则最近城镇）；v4→v5 mognet_letters_delivered = 0、piano_tier = 0。</div>
+            <div class="text-gray-300">迁移前复制 slot_N.v{old}.bak，成功后保留最近 1 份。版本高于当前客户端时拒绝读取并提示「存档来自更新版本」，不得降级解析。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.08 §5.1 原文展示；checksum 算法本节未规定，不补写。</div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs lg:col-span-2" data-vol08-autosave>
+            <div class="font-bold text-cyan-300 text-sm">⏱ §5.2 自动存档槽 Slot 0（原文展示）</div>
+            <div class="text-gray-300">自动存档独立于 3 个手动槽位，使用 Slot 0，玩家不可手动覆盖。</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5">
+              <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300">进入新地图（城镇 / 迷宫 / 世界地图切换）：场景加载完成、玩家可操作后 1 帧写入</div>
+              <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300">首领战开始前：进入首领战过场前写入，团灭后可「从首领战前重试」</div>
+              <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300">主线 Beat 推进：current_beat 变化时写入</div>
+              <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300">获得关键道具：key_items 新增时写入</div>
+            </div>
+            <div class="text-gray-300">节流：两次自动存档间隔不少于 30 秒（首领战前写入不受节流）。战斗中、过场动画中、载具 Boarding 状态中禁止写入。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.08 §5.2 原文展示；仍非真实 I/O。</div>
+          </div>
         </div>
       </div>
 
