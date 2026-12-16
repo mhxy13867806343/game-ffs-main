@@ -773,6 +773,12 @@
             </div>
             <div class="text-[10px] text-gray-500">按 VOL.19 §9.1 / §9.2 原文展示；不建立好感度关系值。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-yellow-500/40 space-y-2 lg:col-span-2" data-vol19-choice-followup>
+            <div class="font-bold text-yellow-200">§9.3 抉择对后续剧情、支线与 NPC 羁绊的影响（原文展示）</div>
+            <div class="text-gray-300 text-[11px]">1. 多周目与剧情分支标记：选项直接向 GameState.story_flags 写入标志位（如 skeleton_contract_accepted = true 或 reaper_slain = true）；</div>
+            <div class="text-gray-300 text-[11px]">2. 章节场景生成联动：若在黑暗篇（第 11~20 章）选择了【是】，在合流篇（第 21~30 章）的虚无裂隙中，该角色将率领亡者援军在关键剧情战中协助主角破除结界；若选择了【否】，该处将替换为更艰险的自主突破关卡。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §9.3 原文展示；只列出剧情标志位与场景联动，不建立好感度关系值。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-teal-500/40 space-y-2 lg:col-span-2" data-vol19-loot-keys>
             <div class="font-bold text-teal-200">§10.1 三大掉落类别与五匙之谜（原文展示）</div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px]">
