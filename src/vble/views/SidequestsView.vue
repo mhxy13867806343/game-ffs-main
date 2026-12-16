@@ -4019,21 +4019,21 @@ const sqDeliverLetter = () => {
   }
 }
 const sqPianos = [
-  { tier: 1, town: '宁静村' },
-  { tier: 2, town: '沃鲁斯王都' },
-  { tier: 3, town: '卡尔纳克' },
-  { tier: 4, town: '贾科尔城镇' },
-  { tier: 5, town: '雷格斯要塞' },
-  { tier: 6, town: '穆亚村庄' },
-  { tier: 7, town: '幻影隐秘之村' },
-  { tier: 8, town: '海盗密窟深处' }
+  { tier: 1, town: '宁静村', piece: '断断续续的单音练习曲' },
+  { tier: 2, town: '沃鲁斯王都', piece: '基础和弦奏鸣' },
+  { tier: 3, town: '卡尔纳克', piece: '欢快的民间舞曲' },
+  { tier: 4, town: '贾科尔城镇', piece: '优美的行板小夜曲' },
+  { tier: 5, town: '雷格斯要塞', piece: '复杂的快板变奏曲' },
+  { tier: 6, town: '穆亚村庄', piece: '深沉的哀伤挽歌' },
+  { tier: 7, town: '幻影隐秘之村', piece: '高难度即兴交响华彩' },
+  { tier: 8, town: '海盗密窟深处', piece: '达到 Piano Master 最高境界！' }
 ]
 const sqPianoTier = ref(0)
 const sqPianoMsg = ref('')
 const sqPlayPiano = (tier: number) => {
   if (tier === sqPianoTier.value + 1) {
     sqPianoTier.value = tier
-    sqPianoMsg.value = '按顺序弹奏 Tier ' + tier + '：等级提升至 ' + tier
+    sqPianoMsg.value = '按顺序弹奏 Tier ' + tier + '：等级提升至 ' + tier + '。§3：' + (sqPianos.find(p => p.tier === tier)?.piece ?? '')
   } else if (tier > sqPianoTier.value + 1) {
     sqPianoMsg.value = '跳过某架钢琴直接弹 Tier ' + tier + '：等级不变（仍为 ' + sqPianoTier.value + '）'
   } else {
