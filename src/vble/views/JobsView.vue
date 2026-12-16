@@ -218,6 +218,15 @@
             <div class="text-gray-300">2. 生还判定：受击队员在当前行动结算完毕后必须存活（若被直接击杀则无法领悟）。</div>
             <div class="text-gray-300">3. 魔兽操纵（Control）诱导：自残或辅助类青魔法（如「白风」「强力守护」「生体突破」）须由魔兽使「操纵」怪物并对主角团队释放。</div>
           </div>
+          <div class="p-2.5 rounded-lg bg-slate-950/85 border border-sky-500/30 space-y-1 text-[11px]" data-vol04-blue-representatives>
+            <div class="font-bold text-sky-200">§4.2 核心 30 门青魔法精选代表（原文展示）</div>
+            <div class="text-gray-300">白风（White Wind）：恢复全员等同于施法者当前 HP 的生命值（无视魔防与减伤）。</div>
+            <div class="text-gray-300">千针刺（1000 Needles）：固定造成 1000 点绝对真实伤害。</div>
+            <div class="text-gray-300">强力守护（Mighty Guard）：全员同回合附加物防盾（Protect）、魔防盾（Shell）与浮空（Float）。</div>
+            <div class="text-gray-300">等级5即死（Level 5 Death）：对全场等级为 5 的倍数的敌人一击必杀。</div>
+            <div class="text-gray-300">黑之冲击（Black Shock）：使目标的当前等级减半，可使非 5 倍数敌人强制降至 5 倍数以配合等级即死。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.04 §4.2 原文展示；本节只列出以上 5 门代表，其余门数不补写。</div>
+          </div>
           <div class="p-2.5 rounded-lg bg-slate-950/85 border border-violet-500/30 space-y-1 text-[11px]" data-vol04-job-tree>
             <div class="font-bold text-violet-200">§1 职业进阶拓扑摘要（原文展示）</div>
             <div class="text-gray-300">融合 FFV 与 FFD 精髓，光暗水晶阵营对立演进。自由人（Freelancer）为终极全能底座，吸纳所有 Master 属性；经基础五职（战士/武僧/盗贼/白魔/黑魔）分支至骑士、狂战士、武士、忍者、游侠、魔兽使、时魔、药师、赤魔、召唤等，终局汇入模仿师（Mime）与回忆士（Memorist）。</div>
