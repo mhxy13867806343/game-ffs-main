@@ -205,6 +205,39 @@
                 <div class="text-rose-200">Boss 战役：{{ ch.boss }}</div>
               </div>
             </div>
+          <div class="pt-2 space-y-2" data-vol01-act2>
+            <div class="font-bold text-cyan-300 text-sm">📖 VOL.01 §2 篇章二：浮空古代与跨界之桥（Chapters 4 ~ 6 原文）</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
+              <div v-for="ch in vol01Act2Chapters" :key="ch.title" class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1">
+                <div class="font-bold text-white">{{ ch.title }}</div>
+                <div class="text-amber-200">地点：{{ ch.places }}</div>
+                <div class="text-gray-300">核心事件：{{ ch.events }}</div>
+                <div class="text-rose-200">Boss 战役：{{ ch.boss }}</div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-2 space-y-2" data-vol01-act3>
+            <div class="font-bold text-cyan-300 text-sm">📖 VOL.01 §2 篇章三：暗之森林与双子分歧（Chapters 7 ~ 9 原文）</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
+              <div v-for="ch in vol01Act3Chapters" :key="ch.title" class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1">
+                <div class="font-bold text-white">{{ ch.title }}</div>
+                <div class="text-amber-200">地点：{{ ch.places }}</div>
+                <div class="text-gray-300">核心事件：{{ ch.events }}</div>
+                <div class="text-rose-200">Boss 战役：{{ ch.boss }}</div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-2 space-y-2" data-vol01-act4>
+            <div class="font-bold text-cyan-300 text-sm">📖 VOL.01 §2 篇章四：世界重组与终焉湮灭（Chapters 10 ~ 12 原文）</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
+              <div v-for="ch in vol01Act4Chapters" :key="ch.title" class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1">
+                <div class="font-bold text-white">{{ ch.title }}</div>
+                <div class="text-amber-200">地点：{{ ch.places }}</div>
+                <div class="text-gray-300">核心事件：{{ ch.events }}</div>
+                <div class="text-rose-200">Boss 战役：{{ ch.boss }}</div>
+              </div>
+            </div>
+          </div>
           </div>
         </div>
       </div>
@@ -3416,6 +3449,24 @@ onUnmounted(() => {
   window.removeEventListener(STUDIO_TAB_EVENT, onVolStoryStudioTab)
 })
 
+
+const vol01Act2Chapters = [
+  { title: 'Chapter 4: 知识回廊与大地咆哮（Beats 25~32）', places: '古代大图书馆（ancient_library） -> 泰坦山道（titan_pass） -> 遗迹平原。', events: '学者伊德借阅魔道禁书；学者职业加入；试炼伊弗利特获得召唤契约；泰坦大地之怒考验。', boss: '伊弗利特（Ifrit）、泰坦（Titan）。' },
+  { title: 'Chapter 5: 苍穹要塞与土之崩落（Beats 33~40）', places: '克雷森特黑陆行鸟森林（crescent_forest） -> 朗卡浮空遗迹（ronka_ruins）。', events: '黑陆行鸟越洋捕获；改装飞空艇升空；击破四角防空炮台与要塞主炮；土之水晶碎裂，忍者、游侠、风水师觉醒。', boss: '原型防卫者（Archeoaevis）。' },
+  { title: 'Chapter 6: 大桥突围与孤军奋战（Beats 41~48）', places: '大桥（big_bridge） -> 巴利亚城堡（bal_castle）。', events: '跨越两界之桥；吉尔伽美什大桥名场面阻击；战线拉锯撤回巴利亚城。', boss: '吉尔伽美什第一战（Gilgamesh I）。' }
+]
+
+const vol01Act3Chapters = [
+  { title: 'Chapter 7: 树海死斗与光之传承（Beats 49~56）', places: '穆亚大森林（moore_forest） -> 长老之树（elder_tree）。', events: '艾克斯德斯点燃树海；加拉夫 0 HP 孤身抵挡魔王四封印必死狂暴；光之意志传承予克露露。', boss: '树海四封印魔晶（Seal Crystals）。' },
+  { title: 'Chapter 8: 幻象破除与要塞决裂（Beats 57~64）', places: '艾克斯德斯城堡（exdeath_castle）。', events: '狼人凯鲁卡舍生破除幻象掩护全队；攀登黑石塔；艾克斯德斯二阶段对决；世界引力彻底失衡。', boss: '吉尔伽美什第二战、艾克斯德斯本体（Exdeath）。' },
+  { title: 'Chapter 9: 双塔极限与深海熔岩（Beats 65~72）', places: '双子分歧之塔（fork_tower） -> 大海沟（great_sea_trench）。', events: '分歧之塔黑白分队（黑塔纯法禁用物理，白塔纯武禁用魔法）；潜艇深海巡航突入大海沟。', boss: '全知之神（Omniscient）、加戈亚巨兽（Gargoyles）。' }
+]
+
+const vol01Act4Chapters = [
+  { title: 'Chapter 10: 沉没秘宝与失落神殿（Beats 73~80）', places: '沉没沃鲁斯塔（sunken_walse_tower） -> 金字塔（pyramid_ruins） -> 孤岛神殿（island_shrine）。', events: '7 分钟水下闭气获得模仿师晶石；四大远古石板收集与封印神兵解封仪式。', boss: '石板守护兽梅露吉奴（Melusine）、温迪戈（Wendigo）。' },
+  { title: 'Chapter 11: 双月溪谷与神兵试炼（Beats 81~88）', places: '天空要塞（flying_fortress） -> 月之地下溪谷（lunar_subterrane）。', events: '飞空艇宇宙航行改造；双月登陆；击破自律防卫 CPU；拔出王者之剑、诸神之黄昏。', boss: '防卫 CPU、巴哈姆特百万核爆试炼、白龙与暗黑巴哈姆特。' },
+  { title: 'Chapter 12: 次元之隙与终焉虚无（Beats 89~96）', places: '幻影之村（mirage_village） -> 次元之隙（dimensional_rift） -> 虚无核心（void_core）。', events: '幻影之村补给禁忌法术；突破次元沙海与钟楼；吉尔伽美什自爆救主；终极魔王新艾克斯德斯湮灭决战。', boss: '死灵法师、欧米茄/神龙（可选）、新艾克斯德斯（Neo Exdeath）。' }
+]
 
 const vol01Act1Chapters = [
   {
