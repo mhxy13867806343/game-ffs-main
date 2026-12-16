@@ -468,6 +468,50 @@
             </div>
           </div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol12-events-scope>
+          <div class="font-bold text-lime-300 text-sm">🎲 VOL.12 §2 章节范围与特殊场景突发随机事件（原文展示）</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 space-y-1">
+              <div class="font-bold text-white">§2.1 第 1 章 ~ 第 5 章（含序章）：绝对封禁期</div>
+              <div class="text-gray-300">前 5 章为玩家基础职业、基础队伍构筑、属性克制与基础机制的学习磨合期。此阶段严禁注入任何打断主线节奏的问答、突发惩罚或猜拳事件。</div>
+            </div>
+            <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 space-y-1">
+              <div class="font-bold text-white">§2.1 第 6 章 ~ 第 30 章：全域准入期</div>
+              <div class="text-gray-300">从第 6 章（暗队·失明的猎人 / 记忆的人造者过渡篇）开始，正式解锁突发世界事件，直至第 30 章（非之世界终局）。伴随世界分裂、异界虚空侵蚀、古代迷宫深入，敌方怪物拥有更高维度的智慧与精神干扰能力。</div>
+            </div>
+          </div>
+          <div class="text-gray-300">§2.2 场景白名单：虚空裂隙、古代遗迹深层、封印神殿、地底熔岩回廊、深海海沟、异界幻影之城等高危险度地图。触发判定 P(Trigger) = BaseRate(Scene) × StageFactor(BattleCount)。</div>
+          <div class="text-gray-300">首次探索威慑：部分极度诡异的地下城，在玩家该图“第 1 次遭遇战”即强制或高概率触发。疲劳蓄积触发：深层迷宫中第 5 次、第 10 次切入战斗时伴随高概率触发。冷却间隔：触发并结算完毕后至少 3~5 场战斗的静默安全期。</div>
+          <div class="text-[10px] text-gray-500">按 VOL.12 §2.1 / §2.2 原文展示；与 9.1 首发口径的差异以 9.1 与 §10 对照为准，本卡不裁定。</div>
+        </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs" data-vol12-rps-rules>
+          <div class="font-bold text-cyan-300 text-sm">✊ VOL.12 §4 战斗生死剪刀石头布对决（原文展示）</div>
+          <div class="text-gray-300">§4.1 启动条件：特定怪物濒死反扑、特定博弈怪开场、或特殊随机事件抽中。规则严格为三局两胜制（First to 2 Points）；每轮玩家从【剪刀】、【石头】、【布】中选择一项，敌方通过隐藏决策权重同时出招；平局不计分，自动进入下一把加赛；界面实时显示比分盘（例如：我方 1 : 0 敌方）。</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 space-y-1">
+              <div class="font-bold text-emerald-200">§4.2 我方获胜</div>
+              <div class="text-gray-300">绝杀击杀：对于非关键主线免疫 Boss 的常规怪与精英怪，直接斩杀敌方（HP 归零，触发击倒动效）。</div>
+              <div class="text-gray-300">首领重创：对于拥有剧情免死锁血的 Boss，强制削减其当前 HP 30%~50%，并施加 2 回合眩晕瘫痪与防御归零（防守大开）。</div>
+            </div>
+            <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 space-y-1">
+              <div class="font-bold text-rose-200">§4.2 敌方获胜</div>
+              <div class="text-gray-300">我方承受与四选一错误惩罚完全相同的极刑矩阵（HP/MP 减半、全属性 50% 压制、即死或混乱剧毒）。</div>
+            </div>
+          </div>
+          <div class="text-[10px] text-gray-500">按 VOL.12 §4.1 / §4.2 原文展示；上方对局推演仍是展示台。</div>
+        </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-fuchsia-500/30 space-y-2 text-xs" data-vol12-slime-family>
+          <div class="font-bold text-fuchsia-300 text-sm">🫠 VOL.12 §5 软泥怪谱系（黑/黄/红/紫）克制与物抗（原文展示）</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300"><span class="text-white font-bold">黑软泥 (Black Slime / Ooze)</span>：暗黑胶质，物理抗性极高，惧怕高阶圣光与雷电。</div>
+            <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300"><span class="text-white font-bold">黄软泥 (Yellow Slime / Jelly)</span>：导电凝胶，具备极度绝缘的物理流体缓冲，惧怕寒冰与烈火。</div>
+            <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300"><span class="text-white font-bold">红软泥 (Red Slime / Flan)</span>：高热酸液胶质，物理打击会如陷泥沼，惧怕极度深寒冰系法术。</div>
+            <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300"><span class="text-white font-bold">紫软泥 (Purple Slime / Pudding)</span>：剧毒异变胶体，常规刀剑物理无效，惧怕神圣与驱魔纯净法术。</div>
+          </div>
+          <div class="text-gray-300">§5.2 默认判定：常规角色攻击力未达到破壳阈值时，强制仅有 1% 命中率，即 99% 的概率无法击中；未命中直接判定为 MISS，不产生 0 伤害扣血或受击硬直。</div>
+          <div class="text-gray-300">§5.3 软泥类怪物只能由对应属性的特殊魔法克制打击；正确属性法术享受属性相性 2.0x ~ 3.0x 暴击级加成，且无视胶质减伤。</div>
+          <div class="text-[10px] text-gray-500">按 VOL.12 §5.1～§5.3 原文展示；首发三来源（绿软泥 / 灰软泥 / 黄果冻）的阈值推演仍见上方，四色规划条目不与首发来源混同。问答题目与选项文档未给出，不补写。</div>
+        </div>
       </div>
     </div>
 
