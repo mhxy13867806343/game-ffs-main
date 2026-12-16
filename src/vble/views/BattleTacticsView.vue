@@ -196,6 +196,26 @@
           <div class="font-mono text-gray-200" data-vol11-avg>{{ vol11AvgMsg }}</div>
           <div class="font-mono text-gray-200" data-vol11-limits>开战锁定的 T_limit：<span v-for="b in vol11Locked" :key="b.id" class="mr-2">{{ b.name }} {{ b.limit }}</span><span v-if="!vol11Locked.length">尚未计算</span></div>
           <div class="font-mono text-amber-200" data-vol11-msg>{{ vol11Msg }}</div>
+          <div class="pt-2 border-t border-slate-800 space-y-2" data-vol11-jump>
+            <div class="font-bold text-cyan-200">§9 加速与龙骑士跳跃滞空边界推演</div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-gray-400">首领：</span>
+              <select v-model="vol11BossPick" class="px-1 py-0.5 rounded bg-slate-950 border border-slate-700 text-white" data-vol11-boss>
+                <option v-for="b in computedBoss16Turns" :key="b.id" :value="b.id">{{ b.name }}（限 {{ b.effectiveTurnLimit }} 回合）</option>
+              </select>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="vol11Haste" data-vol11-haste /> 时魔「加速 (Haste)」</label>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="px-2 py-0.5 rounded border border-slate-500/50 bg-slate-900 text-slate-100 cursor-pointer" data-vol11-global @click="vol11Global">全局回合推进 1 回合</button>
+              <button type="button" class="px-2 py-0.5 rounded border border-sky-500/50 bg-sky-900/40 text-sky-100 cursor-pointer" data-vol11-jumpbtn @click="vol11Jump">龙骑士在当前回合跃起滞空</button>
+              <button type="button" class="px-2 py-0.5 rounded border border-emerald-500/50 bg-emerald-900/40 text-emerald-100 cursor-pointer" data-vol11-end @click="vol11EndRound(false)">回合末：场上无其他动作击杀首领</button>
+              <button type="button" class="px-2 py-0.5 rounded border border-emerald-500/50 bg-emerald-900/40 text-emerald-100 cursor-pointer" data-vol11-endkill @click="vol11EndRound(true)">回合末：其他动作击杀首领</button>
+              <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-300 cursor-pointer" @click="vol11RoundNo = 1; vol11Airborne = false; vol11JumpMsg = ''">重置</button>
+            </div>
+            <div class="font-mono text-gray-200" data-vol11-round-state>当前第 {{ vol11RoundNo }} 回合 · 上限 T_limit {{ vol11BossLimit }} 回合 · {{ vol11Airborne ? '龙骑士滞空中' : '龙骑士未滞空' }}{{ vol11Haste ? ' · 加速提升个人行动频率，不加速全局回合上限流逝' : '' }}</div>
+            <div class="font-mono text-amber-200" data-vol11-jump-msg>{{ vol11JumpMsg }}</div>
+            <div class="text-[10px] text-gray-500">§9：时魔「加速 (Haste)」提升个人行动频率，不加速全局回合上限流逝。若龙骑士在第 T_limit 回合跃起滞空，且回合末场上无其他动作击杀首领，则进入第 T_limit+1 回合初时先触发超时 Game Over，滞空下坠不再结算。不在第 T_limit 回合的跳跃，本节未规定结果，不推演。</div>
+          </div>
           <div class="text-[10px] text-gray-500">§9：仅统计开战瞬间编入出战槽（最多 4 人）的所有成员（含开战即 K.O. 者），取算术平均后向下取整。战斗中饮用「龙之力」（临时 +20 级）或受到「黑之冲击」（等级减半）不重新计算 T_limit。时魔「Quick」赋予的额外 2 次自由行动冻结全局回合推进，不额外扣除剩余回合数。黑之冲击减半后的取整方式本节未写，此处只显示减半、不取整。</div>
         </div>
 
@@ -5185,6 +5205,43 @@ function vol11Round() {
   if (!vol11Locked.value.length) { vol11Msg.value = '请先按开战瞬间计算平均等级'; return }
   vol11Elapsed.value += 1
   vol11Msg.value = '全局回合推进 1 回合：已推进 ' + vol11Elapsed.value + ' 回合'
+}
+
+const vol11BossPick = ref('wing-raptor')
+const vol11Haste = ref(false)
+const vol11RoundNo = ref(1)
+const vol11Airborne = ref(false)
+const vol11JumpMsg = ref('')
+const vol11BossLimit = computed(() => computedBoss16Turns.value.find(b => b.id === vol11BossPick.value)?.effectiveTurnLimit ?? 0)
+function vol11Global() {
+  if (vol11RoundNo.value >= vol11BossLimit.value) {
+    vol11JumpMsg.value = '已在第 T_limit 回合；请用回合末按钮结算'
+    return
+  }
+  vol11RoundNo.value += 1
+  vol11JumpMsg.value = '全局回合推进：当前第 ' + vol11RoundNo.value + ' 回合' + (vol11Haste.value ? '（加速只提升个人行动频率，不加速全局回合上限流逝）' : '')
+}
+function vol11Jump() {
+  vol11Airborne.value = true
+  vol11JumpMsg.value = '龙骑士在第 ' + vol11RoundNo.value + ' 回合跃起滞空' + (vol11RoundNo.value === vol11BossLimit.value ? '（第 T_limit 回合）' : '（不是第 T_limit 回合，本节未规定结果）')
+}
+function vol11EndRound(killed: boolean) {
+  if (killed) {
+    vol11JumpMsg.value = '第 ' + vol11RoundNo.value + ' 回合末：其他动作击杀首领'
+    vol11Airborne.value = false
+    return
+  }
+  if (vol11RoundNo.value !== vol11BossLimit.value) {
+    vol11RoundNo.value += 1
+    vol11Airborne.value = false
+    vol11JumpMsg.value = '回合末场上无其他动作击杀首领：进入第 ' + vol11RoundNo.value + ' 回合'
+    return
+  }
+  if (vol11Airborne.value) {
+    vol11JumpMsg.value = '龙骑士在第 T_limit（' + vol11BossLimit.value + '）回合跃起滞空，回合末场上无其他动作击杀首领：进入第 ' + (vol11BossLimit.value + 1) + ' 回合初时先触发超时 Game Over，滞空下坠不再结算'
+  } else {
+    vol11JumpMsg.value = '第 T_limit（' + vol11BossLimit.value + '）回合末场上无其他动作击杀首领，龙骑士未滞空'
+  }
 }
 
 const slime12Blind = ref(false)
