@@ -189,6 +189,12 @@
             </tbody>
           </table>
         </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-quest07-desc>
+        <div class="font-bold text-amber-300 text-sm">📜 §1.1 全球史诗剧情支线（十条原文）</div>
+        <ol class="space-y-1 text-gray-300 list-decimal pl-5">
+          <li v-for="d in vol07QuestDescriptions" :key="d.id"><span class="font-mono text-amber-300">{{ d.id }}</span> <strong class="text-white">{{ d.title }}</strong>：{{ d.text }}</li>
+        </ol>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs">
         <div class="font-bold text-violet-300 text-sm">🔁 §5.1 支线状态机推演：Locked → Available → Active → ReadyToTurnIn → Completed / Expired</div>
         <div class="flex flex-wrap gap-1.5">
@@ -4134,6 +4140,19 @@ function sm07ExpireCheck() {
     sm07Note('当前章节 ' + simCurrentChapter.value + ' 未超过截止：保持 ' + sm07State.value)
   }
 }
+const vol07QuestDescriptions = [
+  { id: 'SQ-01', title: '海龙西尔多拉的长眠（Dragon\'s Requiescat）', text: '在第三世界前往海盗密窟深处吊唁，海龙灵魂显现化为最高阶水属性召唤兽“西尔多拉（Syldra）”。' },
+  { id: 'SQ-02', title: '矮人锻造大师的遗愿（Dwarven Masterpiece）', text: '收集 4 块远古精金矿石，请矮人铁匠重铸打造无双战斧“符文之斧”。' },
+  { id: 'SQ-03', title: '古代贤者吉多的预言（Sage Ghido\'s Library）', text: '潜水打通孤岛洞穴，协助长寿龟贤者整理遗失的四本天文学卷轴，获得时空魔法“流星群（Meteor）”。' },
+  { id: 'SQ-04', title: '飞龙最后的孤雏（The Last Wyvern）', text: '登上龙之谷采集飞龙草，治愈飞龙使其进化为终极圣白飞龙坐骑。' },
+  { id: 'SQ-05', title: '幻影之村环球马拉松（World Marathon）', text: '骑乘陆行鸟环游世界一周，赢取极速之靴。' },
+  { id: 'SQ-06', title: '狼人凯鲁卡的故乡誓言（Kelger\'s Village）', text: '前往狼人隐居之村，完成 3 场单挑武斗试炼，传承暗黑剑圣心法。' },
+  { id: 'SQ-07', title: '莫古利村庄大营救（Mog Village Rescue）', text: '地穴深陷营救莫古利，解锁全大陆隐秘通讯通道。' },
+  { id: 'SQ-08', title: '沉睡的欧米茄遗骸（Omega Investigation）', text: '收集 3 块古代古代电路板碎片，解析欧米茄弱点数据。' },
+  { id: 'SQ-09', title: '神龙封印的真相（Dragon God\'s Seal）', text: '探访天空圣所石碑，获得抗水水神项圈。' },
+  { id: 'SQ-10', title: '大图书馆禁断十四卷（Forbidden Volumes）', text: '击败附身在书页上的远古魔物，解锁学者最终觉醒特技“深度解析”。' }
+]
+
 const vol07QuestSheet = [
   { id: 'SQ-01', name: '海龙西尔多拉的长眠', unlock: '进入第三世界 + 持有帆船', recLv: 38, steps: '3 步', reward: '召唤兽「西尔多拉」', missable: false },
   { id: 'SQ-02', name: '矮人锻造大师的遗愿', unlock: '第 9 章后 + 精金矿石 ×4', recLv: 30, steps: '5 步', reward: '符文之斧', missable: false },
