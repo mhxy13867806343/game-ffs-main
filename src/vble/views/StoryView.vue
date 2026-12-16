@@ -248,6 +248,27 @@
             </div>
             <div class="text-gray-300 text-xs">§3.2：碰撞体交互热区 48×48 像素；主角正对 NPC 并在 1 格距离内按下确认键即可触发。交互开始时 NPC 转向主角；交互结束 3 秒后恢复巡逻或原朝向。</div>
           </div>
+          <div class="pt-2 space-y-2" data-vol01-cutscene>
+            <div class="font-bold text-amber-300 text-sm">🎬 VOL.01 §4 剧情演出系统（原文展示）</div>
+            <div class="font-mono text-[11px] text-gray-300 whitespace-pre-wrap p-2 rounded bg-slate-900/90 border border-slate-800">{{ vol01CutsceneExample }}</div>
+            <div class="text-gray-300 text-xs space-y-1">
+              <div>视口与输入锁定：演出触发期间，WorldInputResolver 禁用常规摇杆移动，摄像机脱离主角绑定。</div>
+              <div>对话框规格：底部跨度 1280 视口，高度 220px，采用经典蓝色羊皮纸边框，左侧放置 160×160 精致角色像素肖像。</div>
+              <div>防文本溢出：中文字符每行上限 36 字，英文字符每行上限 70 字母，超长自动触发二次点击翻页标记（闪烁金箭）。</div>
+            </div>
+          </div>
+          <div class="pt-2 space-y-2" data-vol01-collision>
+            <div class="font-bold text-sky-300 text-sm">🧭 VOL.01 §5 世界地图物理碰撞层（原文展示）</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead><tr class="text-sky-200 border-b border-slate-700"><th class="py-1 pr-2">地形类型</th><th class="py-1 pr-2">Tile</th><th class="py-1 pr-2">步行</th><th class="py-1 pr-2">陆行鸟</th><th class="py-1 pr-2">帆船</th><th class="py-1 pr-2">潜水艇</th><th class="py-1">飞空艇</th></tr></thead>
+                <tbody>
+                  <tr v-for="r in vol01TerrainMask" :key="r.tile" class="border-b border-slate-800/80"><td class="py-1 pr-2 text-white">{{ r.type }}</td><td class="py-1 pr-2 font-mono text-amber-200">{{ r.tile }}</td><td class="py-1 pr-2 text-gray-300">{{ r.foot }}</td><td class="py-1 pr-2 text-gray-300">{{ r.chocobo }}</td><td class="py-1 pr-2 text-gray-300">{{ r.ship }}</td><td class="py-1 pr-2 text-gray-300">{{ r.sub }}</td><td class="py-1 text-gray-300">{{ r.air }}</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-gray-300 text-xs">§5.2 防卡死：着陆或 Teleport 脱出时射线检测落脚点；不可通行则曼哈顿发散搜索，锁定最近 0x04 平原或安全路面并矫正坐标。</div>
+          </div>
           </div>
         </div>
       </div>
@@ -3476,6 +3497,22 @@ const vol01Act4Chapters = [
   { title: 'Chapter 10: 沉没秘宝与失落神殿（Beats 73~80）', places: '沉没沃鲁斯塔（sunken_walse_tower） -> 金字塔（pyramid_ruins） -> 孤岛神殿（island_shrine）。', events: '7 分钟水下闭气获得模仿师晶石；四大远古石板收集与封印神兵解封仪式。', boss: '石板守护兽梅露吉奴（Melusine）、温迪戈（Wendigo）。' },
   { title: 'Chapter 11: 双月溪谷与神兵试炼（Beats 81~88）', places: '天空要塞（flying_fortress） -> 月之地下溪谷（lunar_subterrane）。', events: '飞空艇宇宙航行改造；双月登陆；击破自律防卫 CPU；拔出王者之剑、诸神之黄昏。', boss: '防卫 CPU、巴哈姆特百万核爆试炼、白龙与暗黑巴哈姆特。' },
   { title: 'Chapter 12: 次元之隙与终焉虚无（Beats 89~96）', places: '幻影之村（mirage_village） -> 次元之隙（dimensional_rift） -> 虚无核心（void_core）。', events: '幻影之村补给禁忌法术；突破次元沙海与钟楼；吉尔伽美什自爆救主；终极魔王新艾克斯德斯湮灭决战。', boss: '死灵法师、欧米茄/神龙（可选）、新艾克斯德斯（Neo Exdeath）。' }
+]
+
+const vol01CutsceneExample = `[镜头平滑推进: 目标 (640, 480), 耗时 1.2s, 缓动 EASE_IN_OUT]
+[主角走位补间: 节点 Sol 向前移动 64px, 步频 120px/s]
+[打字机台词输出: "风……停止了。大地深处的水晶正在悲鸣。"]
+[气泡表情提示: "!" 弹出于头顶, 播放 SFX alert.mp3]
+[音轨交叉淡化: 环境风声淡出，战役危机 BGM 在 0.8s 内切入]`
+
+const vol01TerrainMask = [
+  { type: '深海（Deep Sea）', tile: '0x01', foot: '否', chocobo: '否', ship: '是', sub: '是', air: '是' },
+  { type: '浅滩（Shallow Reef）', tile: '0x02', foot: '否', chocobo: '否', ship: '是', sub: '否', air: '是' },
+  { type: '平原与草原（Plains）', tile: '0x04', foot: '是', chocobo: '是', ship: '否', sub: '否', air: '是' },
+  { type: '密林（Dense Forest）', tile: '0x08', foot: '是', chocobo: '黑陆行鸟', ship: '否', sub: '否', air: '是' },
+  { type: '陡峭山脉（Mountains）', tile: '0x10', foot: '否', chocobo: '黑陆行鸟越过', ship: '否', sub: '否', air: '是' },
+  { type: '高峰裂隙（High Peaks）', tile: '0x20', foot: '否', chocobo: '否', ship: '否', sub: '否', air: '是' },
+  { type: '毒沼与熔岩（Hazard Marsh）', tile: '0x40', foot: '扣血扣状态', chocobo: '否', ship: '否', sub: '否', air: '是' }
 ]
 
 const vol01NpcTypes = [
