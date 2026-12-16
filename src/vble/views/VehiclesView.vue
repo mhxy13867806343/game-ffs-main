@@ -332,6 +332,19 @@
         </div>
       </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-emerald-500/30 space-y-3 text-xs" data-vol06-early>
+        <div class="space-y-2" data-vol06-transport>
+          <div class="font-bold text-sky-300 text-sm">🗺️ §1 全维立体交通与载具矩阵（原文跃迁链）</div>
+          <div class="text-gray-300">游戏中玩家的探索半径随剧情推进经历五个维度的跃迁：</div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <template v-for="(step, i) in vol06TransportLadder" :key="step.id">
+              <div class="px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 text-gray-200">
+                <span class="font-bold text-white">{{ step.title }}</span>
+                <span class="text-gray-400"> — {{ step.note }}</span>
+              </div>
+              <span v-if="i < vol06TransportLadder.length - 1" class="text-sky-400 font-mono">→</span>
+            </template>
+          </div>
+        </div>
         <div class="font-bold text-emerald-300 text-sm">🐥 §2 陆行鸟四大生态族群与森林网络（原文）</div>
         <div class="text-gray-300">全域分布有 7 处隐秘陆行鸟森林（Chocobo Forests），四大族群各司其职：</div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
@@ -372,7 +385,7 @@
             <div>• 玩家可在晶石旁打开系统菜单执行主存档（Save）写入，或使用帐篷进行状态休整。</div>
           </div>
         </div>
-        <div class="text-[10px] text-gray-500">以上为 §2～§4 原文展示，不是骑乘、雷达或休息的运行时。</div>
+        <div class="text-[10px] text-gray-500">以上为 §1～§4 原文展示，不是骑乘、雷达或休息的运行时。</div>
       </div>
     </div>
 
@@ -4779,6 +4792,16 @@ const simLandingResult = computed(() => {
     afterDisembark: '无法进入该地形格。'
   }
 })
+
+const vol06TransportLadder = [
+  { id: 'feet', title: '双腿徒步探索', note: '步行/平原' },
+  { id: 'yellow', title: '黄色平原陆行鸟', note: '无遇敌高速巡航，平原河流限制' },
+  { id: 'ship', title: '龙首帆船 / 蒸汽火力船', note: '外海航行，沿岸浅滩停靠' },
+  { id: 'black', title: '黑色飞行陆行鸟', note: '越过山脉与密林，仅可降落于森林' },
+  { id: 'sub', title: '潜水艇 (Submersible)', note: '深海下潜，深海海沟航道与沉船遗迹' },
+  { id: 'air', title: '魔导飞空艇 (Airship)', note: '全高度平原/高空飞行，机舱移动生活基地' },
+  { id: 'space', title: '双月星际改造飞空艇', note: '突破大气层，航向青之月与红之月' }
+]
 
 const vol06ChocoboFamilies = [
   { name: '黄色陆行鸟（Yellow Chocobo）', lines: ['最基础的陆上坐骑，奔跑速度为主角步行速度的 2.0 倍。', '特权：骑乘期间绝对不触发任何野外遇敌战斗。', '限制：下鸟后陆行鸟会自动跑回出生森林，需重新捕捉。'] },
