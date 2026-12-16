@@ -13,13 +13,14 @@ export interface VoidStage {
 }
 
 export const voidStages: VoidStage[] = [
+  // Aligned to VOL.09 §9.1 (portal display source)
   {
     id: 'stage-1',
     name: '第 1 阶：荒芜流沙砂漠 (Desert of Desolation)',
     theme: '地表遗失文明流沙',
     zoneType: '流沙迷宫',
     boss: '流砂遗迹蠕虫',
-    desc: '被虚无吞噬的古代沙漠残迹，流沙单向传送且伴随窒息沉沦状态。'
+    desc: '被虚无吞噬的古代沙漠残迹，流沙单向传送且伴随窒息沉沦状态'
   },
   {
     id: 'stage-2',
@@ -27,23 +28,23 @@ export const voidStages: VoidStage[] = [
     theme: '错位时空小镇',
     zoneType: '空间折叠',
     boss: '伪形幻影多佩尔冈格',
-    desc: '凝聚了人类回忆的幻影街市，商店NPC皆为虚无生成的幻象。'
+    desc: '凝聚人类回忆的幻影街市，商店 NPC 皆为虚无生成的时停幻象'
   },
   {
     id: 'stage-3',
     name: '第 3 阶：机械齿轮遗迹 (Clockwork Machine Waterfall)',
     theme: '上古科技终末工坊',
     zoneType: '齿轮浮岛',
-    boss: '毁灭兵器 欧米茄 (巡逻)',
-    desc: '悬浮于次元深渊的重金属机械带，失控的古代兵器在此终年游荡。'
+    boss: '毁灭兵器 欧米茄（巡逻）',
+    desc: '悬浮于次元深渊的重金属机械带，失控的古代兵器在此终年游荡'
   },
   {
     id: 'stage-4',
     name: '第 4 阶：终焉虚无核心 (Singularity Void Core)',
     theme: '全维度湮灭奇点',
     zoneType: '奇点决战',
-    boss: '新·艾克斯德斯 (Neo Exdeath)',
-    desc: '所有时空与概念的尽头，万物归一，虚无之力的发源地。'
+    boss: '新·艾克斯德斯 (Neo Exdeath) / 太阳·终焉神威',
+    desc: '所有时空与概念的尽头，承接虚空城八大水晶、五行圣所、九大行星与日核天座决战'
   }
 ]
 
