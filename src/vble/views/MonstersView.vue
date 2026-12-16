@@ -4398,7 +4398,7 @@ const simCurupiraState = computed(() => {
     return {
       badge: 'Warning (林间异响警告 50~99)',
       stateName: '【森林戒律警告态 (50 <= Eco_Damage < 100)】',
-      effectDesc: '远方传来库鲁皮拉敲击树干的警示声！停止滥砍滥伐或进行植树献祭即可回落至 Harmony 和谐态。'
+      effectDesc: '远方传来库鲁皮拉敲击树干的警示声！停止滥砍滥伐或进行植树献祭即可回落至 Harmony 和谐态。AMZ-AC-04：Eco_Damage < 100 时库鲁皮拉保持非敌对状态，不可被恶意锁血击杀。'
     }
   }
   return {
