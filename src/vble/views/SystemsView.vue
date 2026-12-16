@@ -271,6 +271,19 @@
             <div class="text-gray-300">战后结算：无缝切入胜利号角，关闭结算弹窗后平滑淡入回原场景环境 BGM。</div>
             <div class="text-[10px] text-gray-500">按 VOL.08 §2.2 原文展示；不播放实机音频流。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-sky-500/30 space-y-2 text-xs" data-vol08-viewport>
+            <div class="font-bold text-sky-300 text-sm">🖥️ §1.1 分辨率与视口适配架构（原文展示）</div>
+            <div class="text-gray-300">基准设计视口：1280 × 1080（像素完美缩放，支持 16:9 与 4:3 边界自适应）。</div>
+            <div class="text-gray-300">视口缩放模式：Godot 4.6 stretch_mode = canvas_items，aspect = expand，保证像素字体与精灵立绘不失真。</div>
+            <div class="text-gray-300">经典蓝金配色规范 — 底板主色：深海渐变暗蓝 #0b1a30 到 #142d54；边框金线：双层发光金 #d4af37，内阴影深度 2px；选中高亮光标：白色闪烁三角指示箭，高亮边框渐变白金光环。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.08 §1.1 原文展示；本块不是引擎视口设置面板。</div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol08-hp-damper>
+            <div class="font-bold text-lime-300 text-sm">💚 §1.2 战斗生命值衰减阻尼与伤害数字漂浮（原文展示）</div>
+            <div class="text-gray-300">血条阻尼双层渲染（HP Damper）：顶层瞬间掉落至真实生命值（绿色/黄色）；底层红白警示缓冲条以 1.5s 线性阻尼缓动回退，给玩家直观的受创沉浸感。</div>
+            <div class="text-gray-300">跳字系统：暴击伤害字体放大 150%，带金黄轮廓；弱点伤害标记“WEAK”标签；受到吸收伤害显示绿色向上浮动。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.08 §1.2 原文展示；跳字徽章资格推演仍见属性页 §9 工坊，勿与通关 S/A/B/C 徽章混读。</div>
+          </div>
         </div>
       </div>
 
