@@ -256,6 +256,21 @@
             <div class="text-gray-300">文本渲染器内置动态折行（Dynamic Word Wrapping）与多字节字符防截断算法，确保英文长单词不发生中途截断、日文平假名自然换行。</div>
             <div class="text-[10px] text-gray-500">按 VOL.08 §4.2 原文展示；本块不是可切换语言的运行时，亦不声称门户已接通四语包。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol08-audio-buses>
+            <div class="font-bold text-amber-300 text-sm">🔊 §2.1 音量分轨与混音总线（原文展示）</div>
+            <div class="font-mono text-[11px] text-gray-300 whitespace-pre-wrap leading-relaxed">Master
+├── BGM（背景音乐总线）- 音量可调节，支持双音轨 0.8s 交叉淡入淡出（Crossfade）
+├── SFX（音效总线）- UI 点击、挥剑击中、法术爆炸、雷达脉冲
+└── Voice/Fanfare（号角与特写总线）- 战斗胜利、夜宿曲、升级全屏特写</div>
+            <div class="text-[10px] text-gray-500">按 VOL.08 §2.1 原文展示；本块不是可调音量的混音台运行时。</div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-rose-500/30 space-y-2 text-xs" data-vol08-boss-bgm>
+            <div class="font-bold text-rose-300 text-sm">🎵 §2.2 战斗音轨解耦与首领战独立 BGM（原文展示）</div>
+            <div class="text-gray-300">普通杂兵遭遇战：播放激昂经典战歌（BATTLE_BGM_STREAM）。</div>
+            <div class="text-gray-300">剧情首领与 Boss 战：彻底解耦并独立切入终极首领专用曲（BOSS_BGM_STREAM，如 final_battle_legend_2.mp3）。</div>
+            <div class="text-gray-300">战后结算：无缝切入胜利号角，关闭结算弹窗后平滑淡入回原场景环境 BGM。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.08 §2.2 原文展示；不播放实机音频流。</div>
+          </div>
         </div>
       </div>
 
