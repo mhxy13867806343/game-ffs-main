@@ -692,6 +692,52 @@
         </div>
         <div class="text-[10px] text-gray-500">按 VOL.18 §3.2 原文照录五项；削减仍以左栏推演为准。不把五项写成已开放养成。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-3 text-xs" data-vol18-phase-relay>
+        <div class="font-bold text-cyan-300 text-sm">⚔️ §8.2 多形态 Boss 阶段数与小队接力 · MPB-AC-04 阶段锁血（原文展示）</div>
+        <div class="text-gray-300">根据第三章规则，当 BossEncounterData.total_phases &gt; 5 时，BattleManager 自动激活 3 小队 15 人车轮战接力模式（enable_multi_party_relay = true）。</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="text-cyan-200 border-b border-slate-700">
+                <th class="py-1.5 pr-2 font-semibold">首领类别</th>
+                <th class="py-1.5 pr-2 font-semibold">代表首领 ID / 名称</th>
+                <th class="py-1.5 pr-2 font-semibold">阶段数</th>
+                <th class="py-1.5 pr-2 font-semibold">小队编制上限</th>
+                <th class="py-1.5 pr-2 font-semibold">阶段转换无敌锁血</th>
+                <th class="py-1.5 font-semibold">团灭接力规则</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="row in vol18PhaseRelayRows" :key="row.cat" class="border-b border-slate-800/80 align-top">
+                <td class="py-1.5 pr-2 text-white font-medium whitespace-nowrap">{{ row.cat }}</td>
+                <td class="py-1.5 pr-2 text-gray-300">{{ row.reps }}</td>
+                <td class="py-1.5 pr-2 font-mono text-amber-200 whitespace-nowrap">{{ row.phases }}</td>
+                <td class="py-1.5 pr-2 text-gray-300">{{ row.party }}</td>
+                <td class="py-1.5 pr-2 text-gray-300">{{ row.lock }}</td>
+                <td class="py-1.5 text-gray-300">{{ row.relay }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2" data-vol18-lockhp>
+          <div class="font-bold text-amber-200 text-sm">MPB-AC-04 阶段锁血与伤害溢出隔离（按 §8.3 验收例）</div>
+          <div class="flex flex-wrap gap-3 items-end">
+            <label class="space-y-1">
+              <span class="text-[10px] text-gray-400 block">单次攻击伤害</span>
+              <input type="number" v-model.number="vol18LockDmg" min="1" class="w-28 px-2 py-1 rounded bg-slate-950 border border-slate-700 text-gray-100 font-mono" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-[10px] text-gray-400 block">当前阶段剩余 HP</span>
+              <input type="number" v-model.number="vol18LockRemain" min="1" class="w-28 px-2 py-1 rounded bg-slate-950 border border-slate-700 text-gray-100 font-mono" />
+            </label>
+            <button type="button" class="px-3 py-1.5 rounded-lg bg-cyan-700 hover:bg-cyan-600 text-white text-xs font-semibold" @click="resolveVol18LockHp">结算锁血隔离</button>
+            <button type="button" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-gray-100 text-xs" @click="vol18LockDmg = 9999; vol18LockRemain = 500; vol18LockNote = ''">复位 §8.3 例（9999 / 500）</button>
+          </div>
+          <div class="font-mono text-gray-200 whitespace-pre-wrap" data-vol18-lockhp-note>{{ vol18LockNote || '尚未结算。验收例：伤害 9999、剩余 HP 500 → 当前阶段归零，拦截溢出 9499，下一阶段新血条以 100% 满血初始化。' }}</div>
+        </div>
+        <div class="text-[10px] text-gray-500">按 VOL.18 §8.2 / MPB-AC-04 原文展示；不是战斗运行时，也不把 MPB-AC 写成已通过。</div>
+      </div>
+
 
     </div>
 
@@ -4222,6 +4268,57 @@ const copyDawnScript = () => {
 const scrollToDrainReaperStudio = () => {
   const el = document.getElementById('drain-reaper-studio')
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
+const vol18PhaseRelayRows = [
+  {
+    cat: '常规双形态首领',
+    reps: 'gilgamesh（吉尔伽美什）、melusine（梅尔姬奴）',
+    phases: '2',
+    party: '单队 4/5 人',
+    lock: 'P1 HP 归零锁 1 触发变身台词',
+    relay: '队伍全灭直接判定 DEFEAT'
+  },
+  {
+    cat: '三至四形态首领',
+    reps: 'twintania（双塔尼亚）、apocalypse（启示录）',
+    phases: '3 ~ 4',
+    party: '单队 4/5 人',
+    lock: '每阶段独立血条与 AI 状态机重置',
+    relay: '队伍全灭直接判定 DEFEAT'
+  },
+  {
+    cat: '隐藏六形态首领',
+    reps: '虚空深渊隐藏首领群（如欧米茄改 / 神龙改）',
+    phases: '6',
+    party: '3 队 15 人 (Team A/B/C)',
+    lock: '阶段通关弹出【战区整顿面板】，支持无损换队与背包补给',
+    relay: '当前小队全灭时，下一顺位存活小队无缝滑入接替当前阶段剩余 HP'
+  },
+  {
+    cat: '最终七形态首领',
+    reps: 'exdeath / neo_exdeath（艾克斯德斯七形态连战）',
+    phases: '7',
+    party: '3 队 15 人 (Team A/B/C)',
+    lock: 'P1~P7 连续切换不退出战斗场景；跨阶段清除负面 Debuff 并保留场地环境',
+    relay: '三支小队全部团灭（15 人全灭）方判定 DEFEAT'
+  }
+]
+
+const vol18LockDmg = ref(9999)
+const vol18LockRemain = ref(500)
+const vol18LockNote = ref('')
+const resolveVol18LockHp = () => {
+  const dmg = Math.max(1, Math.floor(Number(vol18LockDmg.value) || 0))
+  const remain = Math.max(1, Math.floor(Number(vol18LockRemain.value) || 0))
+  vol18LockDmg.value = dmg
+  vol18LockRemain.value = remain
+  if (dmg <= remain) {
+    vol18LockNote.value = '伤害 ' + dmg + ' ≤ 剩余 HP ' + remain + '：当前阶段 HP 降至 ' + (remain - dmg) + '，未触发阶段切换；无溢出拦截，下一阶段不初始化。'
+    return
+  }
+  const overflow = dmg - remain
+  vol18LockNote.value = '单次攻击造成 ' + dmg + ' 伤害，当前阶段剩余 HP 为 ' + remain + '。\n当前阶段 HP 归零并立即拦截剩余 ' + overflow + ' 伤害。\n下一阶段新血条必须以 100% 满血初始化。（MPB-AC-04）'
 }
 
 const vol18OtherStorySkills = [
