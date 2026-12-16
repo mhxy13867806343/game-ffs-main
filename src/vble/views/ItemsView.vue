@@ -3373,6 +3373,7 @@ const blueMagicCoreSpells: BlueMagicCoreSpell[] = [
   { id: 'BM-03', name: '千针刺 (1000 Needles)', monsterSource: '攻击类 · 常规受击', effect: '固定造成 1000 点绝对真实伤害。', requiresControl: false },
   { id: 'BM-04', name: '黑之冲击 (Black Shock)', monsterSource: '攻击类 · 常规受击', effect: '使目标的当前等级减半，可强制降至 5 的倍数以配合等级即死。', requiresControl: false },
   { id: 'BM-05', name: '等级5即死 (Level 5 Death)', monsterSource: '攻击类 · 常规受击', effect: '对全场等级为 5 的倍数的敌人一击必杀。', requiresControl: false }
+  ,{ id: '§4.1 举例', name: '生体突破', monsterSource: '辅助类 · 需魔兽使【操纵】诱导', effect: '§4.1 仅举例名称，未列入 §4.2 精选，效果与参数文档未给出。', requiresControl: true }
 ]
 
 const selectedBlueSpellId = ref('BM-01')
