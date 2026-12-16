@@ -617,6 +617,21 @@
       </div>
     </div>
 
+    <!-- VOL.09 §1 剧情衔接与关卡流转 -->
+    <div class="p-4 rounded-2xl bg-slate-950/90 border border-violet-500/30 space-y-2 text-xs" data-vol09-phase-flow>
+      <div class="font-bold text-violet-300 text-sm">🌌 VOL.09 §1 剧情衔接与关卡流转总览（原文展示）</div>
+      <div class="text-gray-300">在帝国皇帝（言昭 / 皇帝之影）被击溃后，非之狭缝发生坍缩，未被平息的法则暗流彻底撕开空间边界，将全队拖入超越物质与时间的根源之地——次元虚空城 (Dimensional Void Castle)。在前 29 章中经历地空与地下洗礼的八大水晶投影，以及地球正五行与月球逆五行法则，在此汇流为终焉决战的封印核心。</div>
+      <ol class="space-y-1">
+        <li class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300"><span class="text-violet-200 font-bold">1. 【剧情前置】帝国皇帝决战落幕</span> (言昭肉身崩解 / 次元边界坍塌撕裂)　↓</li>
+        <li class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300"><span class="text-violet-200 font-bold">2. 【第一阶段】坠入次元虚空城</span> (超绝难度地宫 / 怪物全特技 / 1%~5%最大HP削减诅咒)　↓</li>
+        <li class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300"><span class="text-violet-200 font-bold">3. 【第一阶段·核心探索】八大水晶封印破除</span> (分散在虚空城各处 / 地图对话单挑 / 全特技技能库)　↓</li>
+        <li class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300"><span class="text-violet-200 font-bold">4. 【第二阶段·阵眼决战】五行圣所</span> (金木水火土同台群战 / 遭遇对话即战 / 相生相克)　↓</li>
+        <li class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300"><span class="text-violet-200 font-bold">5. 【第三阶段·星轨决战】九大行星异次元星轨</span> (水/金/地/火/木/土/天王/海王/冥王专属星体场景连战)　↓</li>
+        <li class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300"><span class="text-violet-200 font-bold">6. 【第四阶段·终焉决战】日核天座：太阳 (Sol Invictus)</span> (每回合5动 / 25种随机形态 / 全技能掌握 / 拟态主角心控)　↓</li>
+        <li class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300"><span class="text-violet-200 font-bold">7. 【尾声演出】光暗双界法则回流</span> (两界秩序复苏 / 终极通关结算)</li>
+      </ol>
+      <div class="text-[10px] text-gray-500">按 VOL.09 §1 原文与流转图展示；各阶段数值与机制见本页对应展台。</div>
+    </div>
     <!-- VOL.09 §2.1 整体强度与全特技 -->
     <div class="p-4 rounded-2xl bg-slate-950/90 border border-rose-500/30 space-y-2 text-xs" data-vol09-intensity>
       <div class="font-bold text-rose-300 text-sm">⚔️ VOL.09 §2.1 整体强度定位与迷宫基调（原文展示）</div>
