@@ -695,6 +695,21 @@
             </div>
             <div class="text-[10px] text-gray-500">按 VOL.19 §5.1 / §5.2 原文展示；不播放实机施法。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-orange-500/40 space-y-2 lg:col-span-2" data-vol19-hp-phases>
+            <div class="font-bold text-orange-200">§6 生命阈值双阶段狂暴机制（原文展示）</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px]">
+              <div class="p-2 rounded bg-slate-950/80 border border-slate-700 text-gray-300"><span class="text-gray-100 font-bold">阶段 1</span> HP 100%～50%：自由随机流转 6 大形态 · 试探与博弈。</div>
+              <div class="p-2 rounded bg-slate-950/80 border border-amber-700/50 text-gray-300"><span class="text-amber-200 font-bold">阶段 2 · §6.1</span> HP≤50%：物攻/物防/魔攻/魔防 +35%；行动速度 +25%；形态切换冷却缩为 0；激活往昔 Boss 亡魂召徕与高阶商店魔法二连咏唱。</div>
+              <div class="p-2 rounded bg-slate-950/80 border border-rose-700/50 text-gray-300"><span class="text-rose-200 font-bold">阶段 3 · §6.2</span> HP&lt;20%：攻/防/魔攻/魔防 ×5.0（500%）；速度 ×2.0（平滑限制）；体型限制分身大阵激活，战斗抉择弹窗开启。</div>
+            </div>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §6 / §6.1 / §6.2 原文展示；右侧 HP 滑杆推演仍只做阶段文案提示，二者对照。</div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-rose-500/40 space-y-2 lg:col-span-2" data-vol19-detonation-rules>
+            <div class="font-bold text-rose-200">§8.1 亡语临界自爆触发与结算（原文展示）</div>
+            <div class="text-gray-300 text-[11px]">武力将最后 1 HP 扣除时：若剧情抉择为【是】（契约和解）则平静消散不自爆；若【否】或跳过剧情武力击破则 100% 触发殉爆。</div>
+            <div class="text-gray-300 text-[11px]">仅存活成员（HP&gt;0）受创；已倒地不追加。ExplodeDamage = TargetMaxHP × 0.40 + BossMagicAttack × 1.2（可受 Protect/Shell/防御姿态/减伤装备削减）。全员归零则同归于尽 Game Over。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §8.1 原文展示；下方全员殉爆推演仍非战役结算运行时。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
             <div class="font-bold text-amber-200">§3.2 / §3.3 六形态弱点加价</div>
             <div class="flex flex-wrap gap-1.5">
