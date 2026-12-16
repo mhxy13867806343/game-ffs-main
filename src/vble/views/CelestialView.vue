@@ -658,6 +658,66 @@
       <div class="text-[10px] text-gray-500">按 VOL.09 §3.1 / §3.2 原文展示；不是水晶战运行时。</div>
     </div>
 
+    <div class="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-[#1a1520]/95 via-[#12162d]/95 to-[#0d1122]/95 border border-lime-500/40 space-y-3" data-vol09-elements>
+      <div class="font-bold text-lime-300 text-sm">🜁 VOL.09 §4 第二阶段：五行圣所群战（原文展示）</div>
+      <div class="text-gray-300 text-xs">8 大水晶尽数击破后进入五行圣所。金、木、水、火、土 5 个守护灵体环绕同一中央阵眼。对话无论选择迎战 / 探究 / 谈判 / 保持沉默，终结后无条件 100% 切入战斗。</div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+        <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 space-y-1">
+          <div class="font-bold text-white">金之守护 (Metal)</div>
+          <div class="text-gray-300">重甲盾卫 / 反击之壁。常驻高额物理减伤与物理反弹；为全队提供钢铁护盾。</div>
+        </div>
+        <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 space-y-1">
+          <div class="font-bold text-white">木之守护 (Wood)</div>
+          <div class="text-gray-300">阵眼核心治疗 / 解除负面。每回合为全体五行回复固定百分比生命，并定期净化全场负面（优先集火击杀目标）。</div>
+        </div>
+        <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 space-y-1">
+          <div class="font-bold text-white">水之守护 (Water)</div>
+          <div class="text-gray-300">法术屏障 / 寒冰控制。为全队提供魔法反射与护盾，释放群体冰冻与降速迟缓 (Slow)。</div>
+        </div>
+        <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 space-y-1">
+          <div class="font-bold text-white">火之守护 (Fire)</div>
+          <div class="text-gray-300">极意狂暴炮台。随队伍减员或木灵滋养，法术爆发伤害递增，施展全屏地狱业火。</div>
+        </div>
+        <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 space-y-1">
+          <div class="font-bold text-white">土之守护 (Earth)</div>
+          <div class="text-gray-300">重力控制 / 破阵强攻。强制嘲讽我方单体攻击，释放大地震与单体濒死重力压制。</div>
+        </div>
+      </div>
+      <div class="text-[10px] text-gray-500">按 VOL.09 §4.1～§4.2 原文展示；生克环示意图见白皮书。</div>
+    </div>
+
+    <div class="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-[#2a1a10]/95 via-[#1a1210]/95 to-[#0d1122]/95 border border-orange-500/40 space-y-3" data-vol09-sol>
+      <div class="font-bold text-orange-300 text-sm">☀️ VOL.09 §6 终焉绝对核心 —— 太阳 Sol Invictus（原文展示）</div>
+      <div class="text-gray-300 text-xs">§6.1：HP 360,000（多相共用动态核心血池）；每回合固定 5 次行动；无论形态均可调用游戏中所有攻击特技、辅助魔法、禁忌奥义。</div>
+      <div class="text-gray-300 text-xs">§6.2：每回合初或关键创伤时在 25 种形态中随机变换。01 日冕初生态～20 始源奇点态；21～24 四大主角拟态（触发 §6.3）；25 终焉神威绝对态（日轮神冠与十二光翼，攻防全属性顶峰、全技能连发）。</div>
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-1 text-[10px]">
+        <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">01 日冕初生态</div>
+        <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">02 耀斑核爆态</div>
+        <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">03 黑子死寂态</div>
+        <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">04 恒星聚变态</div>
+        <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">05 红巨星膨胀态</div>
+        <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">06 白矮星致密态</div>
+        <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">07 中子星重力态</div>
+        <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">08 超新星前兆态</div>
+        <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">09 磁暴极光态</div>
+        <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">10 质子风暴态</div>
+        <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">11 日食幽影态</div>
+        <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">12 熔岩炽热态</div>
+        <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">13 光子结晶态</div>
+        <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">14 虚无坍缩态</div>
+        <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">15 等离子雷暴态</div>
+        <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">16 严冬极夜态</div>
+        <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">17 空间撕裂态</div>
+        <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">18 混沌神魔态</div>
+        <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">19 秩序裁决态</div>
+        <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">20 始源奇点态</div>
+        <div class="p-1.5 rounded bg-slate-900/90 border border-orange-700/50 text-orange-200 md:col-span-2">21～24 四大主角拟态 Mirror Mimics</div>
+        <div class="p-1.5 rounded bg-slate-900/90 border border-amber-600/50 text-amber-200 md:col-span-2">25 终焉神威绝对态</div>
+      </div>
+      <div class="text-gray-300 text-xs">§6.3 太阳镜·同调心控：变为形态 21～24 时长成主角 A 外貌，该主角获 SOLAR_ENTHRALLED；能力同步太阳级，攻击必中、不自残、专攻其余队友。其余队友全灭则即时 Game Over；不可用常规解异常秒解。破法：集火太阳本体在 1 轮内造成当前形态最大 HP 的 5%～10% 或破盾，拟态击碎后心控解除。倒地队友仍可用正规复活手段拉起。</div>
+      <div class="text-[10px] text-gray-500">按 VOL.09 §6.1～§6.3 原文展示；形态被动细节见白皮书全表。WLD-C02 命名不在此重开。</div>
+    </div>
+
     <!-- VOL.09 §5.1 / §5.2 九大行星战场场景与守卫战技 -->
     <div class="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-[#17112a]/95 via-[#12162d]/95 to-[#0d1122]/95 border border-indigo-500/40 space-y-4" data-vol09-planetary-arenas>
       <div class="font-bold text-indigo-300 text-sm">🌌 VOL.09 §5.1 九大行星战场场景 · §5.2 守卫战技（原文展示）</div>
