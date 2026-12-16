@@ -321,6 +321,7 @@
           <div class="space-y-2.5">
             <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1">
               <div class="font-bold text-emerald-300">1. 普通地图首发：古王陵 (old_kingdom_tomb)</div>
+              <div class="text-[11px] text-gray-400" data-tomb12-scope>首发仅古王陵 old_kingdom_tomb 普通可见/随机遭遇，产品第 19–20 章起（运行时篇章 ID 不等同产品章号）</div>
               <div class="text-gray-300">• <strong>触发步频</strong>：本次访问首场必出问答；其后每 5 场 35% 概率候选，事件后 3 场静默，问答/猜拳严格交替。</div>
               <div class="text-gray-300">• <strong>温和惩罚矩阵</strong>：前五存活出战者当前 HP/MP 减半（保底 1 HP）、六维减半持续 3 次本人有效行动；首存活者混乱 2 次本人行动；不接即死或毒。</div>
                <div class="mt-2 pt-2 border-t border-slate-800 space-y-1.5 text-[11px]">
