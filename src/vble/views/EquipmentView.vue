@@ -3323,7 +3323,7 @@ const vol05SuperbossRelics = [
   { name: '终焉诸神之黄昏·改', stats: 'ATK +200 · 敏捷+15 · 吸血+20%', source: '49层倒序深渊竞技场 终极通关奖励', effect: '纳哈特专属暗黑巨剑 (ECO-C01)；暗黑战技伤害 +50%，平砍 100% 等量生命汲取，暴击触发虚无湮灭波。' },
   { name: '诸神之杖 (Rune Staff)', stats: 'MATK +175 · 魔力+15 · 咏唱加速+30%', source: '孤岛斗技场 12,000 BP 终极大奖', effect: '全白魔法与时空禁术效能 ×1.5；普攻消耗 5 MP 自动转化为圣属性穿甲真实伤害。' },
   { name: '诸神之铠 (Ragnarok Armor)', stats: 'DEF +75 · MDEF +60', source: '次元之隙 机械瀑布宝箱 (欧米茄巡逻区)', effect: '常驻白刃战减伤 30% 与全异常免疫；受到火/水/雷/冰伤害吸收 20% 转化为 HP。' },
-  { name: '正宗 (Masamune)', stats: 'ATK +168 · 敏捷+20', source: '月之地下溪谷 8F 祭坛守护战', effect: '战斗先制先攻特权（开局必定最先行动，甚至先于神龙大海啸）；使用道具指令自动施放 Haste。' }
+  { name: '正宗 (Masamune)', stats: 'ATK +168 · 敏捷+20', source: '月之地下溪谷 8F 祭坛守护战', effect: '战斗先制先攻特权：装备者在任何战斗中必定开局最先行动（ATB 满格先手）；使用指令自动施放【急速 (Haste)】。' }
 ]
 
 const vol05ProtagonistWeapons = [
