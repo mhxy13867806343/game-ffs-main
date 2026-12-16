@@ -330,11 +330,40 @@
         <div v-if="solLog.length" class="font-mono text-[10px] text-gray-400 space-y-0.5"><div v-for="(l, i) in solLog" :key="i">{{ l }}</div></div>
       </div>
 
+      <div class="p-3 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs" data-vol09-stages>
+        <div class="font-bold text-cyan-300 text-sm">🌀 §9.1 次元之隙四大前置阶层对照表（原文）</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-gray-400">
+                <th class="py-1 pr-2">阶层 ID</th>
+                <th class="py-1 pr-2">阶层名称</th>
+                <th class="py-1 pr-2">主题设定</th>
+                <th class="py-1 pr-2">空间机制类型</th>
+                <th class="py-1 pr-2">镇守 / 巡逻首领</th>
+                <th class="py-1">核心环境法则说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="r in vol09PrefaceStages" :key="r.id" class="border-b border-slate-900/80 align-top">
+                <td class="py-1 pr-2 font-mono text-cyan-300 whitespace-nowrap">{{ r.id }}</td>
+                <td class="py-1 pr-2 text-white">{{ r.name }}</td>
+                <td class="py-1 pr-2 text-gray-300">{{ r.theme }}</td>
+                <td class="py-1 pr-2 text-gray-300">{{ r.zoneType }}</td>
+                <td class="py-1 pr-2 text-amber-200">{{ r.boss }}</td>
+                <td class="py-1 text-gray-300">{{ r.desc }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="text-[10px] text-gray-500">按 VOL.09 §9.1 原文照录，只是台账展示；不裁定 VOID-C01 / VOID-C02。</div>
+      </div>
+
       <!-- 跨卷口径一致性提示 -->
       <div class="p-3 rounded-xl bg-purple-950/25 border border-purple-500/30 text-[11px] text-gray-300 space-y-1">
         <div class="font-bold text-purple-300">📌 VOL.09 §9.3 跨卷与跨配置一致性口径说明 (VOID-C01 / VOID-C02)：</div>
         <div>• <strong>VOID-C01（五行 vs 四元虚空）</strong>：虚空城第二阶段 SQLite 阵眼群战严格采用东方五行 <code>element_metal / wood / water / fire / earth</code> 五灵同台；门户星象仪则展示西方四元素加虚空（风/水/火/土/虚）。</div>
-        <div>• <strong>VOID-C02（双层终局首领）</strong>：第 4 阶表层终局为 <code>neo_exdeath</code>（HP 未收录），击败虚空法则后的日核真终局根源首领为 <code>{{ voidCastleSolBoss?.id ?? '未收录' }}</code>（{{ voidCastleSolBoss?.name ?? '未收录' }}{{ voidCastleSolBoss ? '，HP ' + voidCastleSolBoss.hp.toLocaleString() : '' }}；形态轮换与拟态心控未收录）。</div>
+        <div>• <strong>VOID-C02（双层终局首领）</strong>：第 4 阶表层终局为 <code>neo_exdeath</code>（新·艾克斯德斯，HP 500,000），击败虚空法则后的日核真终局根源首领为 <code>boss_sol_invictus</code>（太阳·终焉神威，HP 360,000，25 形态轮换 + 拟态心控）。两者分别对应“次元裂隙表层终局”与“虚空城日核真终局”两个递进层级。本批不裁定、不关闭。</div>
       </div>
     </div>
 
@@ -2174,6 +2203,13 @@ const hasVoidCrystalSync = ref(true)
 const isEnemyUndeadRage = ref(true)
 const isBlueMagicSurge = ref(false)
 const copiedCode = ref(false)
+
+const vol09PrefaceStages = [
+  { id: 'stage-1', name: '第 1 阶：荒芜流沙砂漠 (Desert of Desolation)', theme: '地表遗失文明流沙', zoneType: '流沙迷宫', boss: '流砂遗迹蠕虫', desc: '被虚无吞噬的古代沙漠残迹，流沙单向传送且伴随窒息沉沦状态' },
+  { id: 'stage-2', name: '第 2 阶：静止幻影蜃楼 (Phantom Mirage Town)', theme: '错位时空小镇', zoneType: '空间折叠', boss: '伪形幻影多佩尔冈格', desc: '凝聚人类回忆的幻影街市，商店 NPC 皆为虚无生成的时停幻象' },
+  { id: 'stage-3', name: '第 3 阶：机械齿轮遗迹 (Clockwork Machine Waterfall)', theme: '上古科技终末工坊', zoneType: '齿轮浮岛', boss: '毁灭兵器 欧米茄（巡逻）', desc: '悬浮于次元深渊的重金属机械带，失控的古代兵器在此终年游荡' },
+  { id: 'stage-4', name: '第 4 阶：终焉虚无核心 (Singularity Void Core)', theme: '全维度湮灭奇点', zoneType: '奇点决战', boss: '新·艾克斯德斯 (Neo Exdeath) / 太阳·终焉神威', desc: '所有时空与概念的尽头，承接虚空城八大水晶、五行圣所、九大行星与日核天座决战' }
+]
 
 const voidStagesList = computed(() => voidStages)
 const solarPlanetsList = computed(() => solarPlanets)
