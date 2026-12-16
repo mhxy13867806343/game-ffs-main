@@ -834,6 +834,32 @@
         </div>
         <div class="text-[10px] text-gray-500">按 VOL.18 §3.2 原文照录五项；削减仍以左栏推演为准。不把五项写成已开放养成。</div>
       </div>
+      <div class="p-3 rounded-lg bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol18-spp-curve>
+        <div class="font-bold text-violet-300 text-sm">📈 §3.1 / §4 剧情技能获取与 SPP 养成曲线（原文展示）</div>
+        <div class="text-gray-300">§3.1 不可售卖。获取：主线史诗事件解锁；远古遗迹壁画领悟；隐藏剧情高道德/高难度抉择奖励；击败特定 170+ 多形态 Boss 阶段掉落专属技能秘典。</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr class="text-violet-200 border-b border-slate-700">
+                <th class="py-1 pr-2">阶段转换</th>
+                <th class="py-1 pr-2">所需 SPP</th>
+                <th class="py-1 pr-2">累计消耗</th>
+                <th class="py-1">达标体验</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="r in vol18SppCurve" :key="r.stage" class="border-b border-slate-800/80">
+                <td class="py-1 pr-2 font-mono text-amber-200">{{ r.stage }}</td>
+                <td class="py-1 pr-2 font-mono text-cyan-300">{{ r.cost }}</td>
+                <td class="py-1 pr-2 font-mono text-cyan-300">{{ r.total }}</td>
+                <td class="py-1 text-gray-300">{{ r.feel }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="text-gray-300 text-[11px]">单技能升满 160 点；6 技能全满共 960 点。产出：主线大章 30～50；形态首通 10～25；秘境石碑/宝箱 5～15；关键抉择 20。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.18 §3.1 / §4.1 / §4.2 原文展示；削减养成仍以左栏推演为准，其余五项保持未开放。</div>
+      </div>
       <div class="p-3 rounded-lg bg-slate-950/85 border border-sky-500/30 space-y-2 text-xs" data-vol18-phase-rules>
         <div class="font-bold text-sky-300 text-sm">📘 §2 170+ 级多形态 Boss 战斗机制（原文展示）</div>
         <div class="text-gray-300">§2.1 生效门槛：Boss 等级 ≥ 170。涵盖主线最终 Boss、隐藏世界 Boss、重大高难度剧情分支 Boss。形态阶级最低 2、最高 7；每一阶独立血量槽、行动点数、攻击模组、被动抗性与专属演出。</div>
@@ -4654,6 +4680,12 @@ const statusDrainLines = computed(() => {
   if (lv === 2) return ['当前 Lv.2 正式比例：普通 35% / 首领 8%', '下级预览：Lv.3（未取得）', '累计升级消耗：10 + 45 = 55 SPP']
   return ['当前 Lv.3 满级正式效果：普通 50% / 首领 12%', '仅当指定削减属性为 HP 时，额外施加 20% 破甲，持续目标自身 2 次有效行动', '累计升级消耗：55 + 105 = 160 SPP', '满级：不显示 Lv.4 预览']
 })
+const vol18SppCurve = [
+  { stage: 'Lv.0 → Lv.1', cost: '10', total: '10', feel: '解锁基础机制，可以登场使用' },
+  { stage: 'Lv.1 → Lv.2', cost: '45', total: '55', feel: '消除苛刻限制，灵活性与数值明显增强' },
+  { stage: 'Lv.2 → Lv.3', cost: '105', total: '160', feel: '机制质变，成为攻克 170+ Boss 的核心王牌' },
+]
+
 const vol19SppMatrix = [
   { route: '【是】和平和解', spp: '+40', ap: '+80', exp: '12,000', gold: '5,000 G', tilt: '剧情神技导向：规避自爆，巨额 SPP' },
   { route: '【否】死战歼灭', spp: '+20', ap: '+160', exp: '30,000', gold: '15,000 G', tilt: '职业战力导向：高风险超巨额 AP' },
