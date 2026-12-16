@@ -196,6 +196,22 @@
               STR +{{ simInheritedMaxBonus.str }} · MAG +{{ simInheritedMaxBonus.mag }} · AGI +{{ simInheritedMaxBonus.agi }}
             </div>
           </div>
+          <div class="p-2.5 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-1 text-[11px]" data-vol04-master-rules>
+            <div class="font-bold text-amber-200">§8.3 Master 继承规则（原文展示）</div>
+            <div class="text-gray-300">1. 某职业达成 Master 后，其 masteryBonus 中的属性加成写入全队共享的继承池。</div>
+            <div class="text-gray-300">2. 自由人 / 模仿士的基础属性 = 各属性在继承池中的最大值（不叠加）。</div>
+            <div class="text-gray-300">3. 被动特性（二刀流、白刃取、持盾格挡等）在自由人 / 模仿士上常驻，但仍须满足装备前置（例如二刀流需空置盾槽）。</div>
+            <div class="text-[10px] text-gray-500">真双持四武器白名单与逐手结算见 VOL.15 §3；配装推演见本卷 §11。</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-950/85 border border-emerald-500/30 space-y-1 text-[11px]" data-vol04-jobswitch-rules>
+            <div class="font-bold text-emerald-200">§9 转职规则与边界（原文展示）</div>
+            <div class="text-gray-300">转职时机：仅在非战斗状态下，于菜单「职业」页切换。</div>
+            <div class="text-gray-300">转职代价：无金币代价；已装配特技中与新职业不兼容的将被卸下。</div>
+            <div class="text-gray-300">装备兼容：新职业不可装备的武器 / 防具自动卸入背包，不丢失。</div>
+            <div class="text-gray-300">HP/MP：按新旧上限比例换算，不回满，不低于 1。</div>
+            <div class="text-gray-300">AP 保留：各职业 AP 独立保存，转回后继续累计。</div>
+            <div class="text-gray-300">剧情锁定：部分剧情段落强制锁定职业，菜单入口置灰并提示原因。</div>
+          </div>
         </div>
 
         <!-- 转职 HP 按比例换算与装备自动回背包 -->
