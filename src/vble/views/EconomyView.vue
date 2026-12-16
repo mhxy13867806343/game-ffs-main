@@ -328,6 +328,42 @@
         <div class="text-gray-300">环球长跑：地下与神秘学者对话，骑黄色陆行鸟绕世界一周返回，获「长跑大师之证」与「赫尔墨斯之靴（Hermes Sandals - 常驻加速）」。</div>
         <div class="text-[10px] text-gray-500">按 VOL.05 §4.1 原文展示；不是可进入的黑市运行时。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol05-price-bands>
+        <div class="font-bold text-teal-300 text-sm">🏷 VOL.05 §5.1 五阶商店价格带（原文展示）</div>
+        <div class="overflow-x-auto max-h-64 overflow-y-auto">
+          <table class="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr class="text-teal-200 border-b border-slate-700 sticky top-0 bg-slate-950">
+                <th class="py-1 pr-2">商店阶</th>
+                <th class="py-1 pr-2">代表城镇</th>
+                <th class="py-1 pr-2">武器价格带</th>
+                <th class="py-1 pr-2">防具价格带</th>
+                <th class="py-1 pr-2">魔法价格带</th>
+                <th class="py-1">常备消耗品</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white">T1</td><td class="py-1 pr-2 text-gray-300">宁静村</td><td class="py-1 pr-2 text-amber-200">50 ~ 300</td><td class="py-1 pr-2 text-amber-200">30 ~ 250</td><td class="py-1 pr-2 text-amber-200">100 ~ 300</td><td class="py-1 text-gray-300">回复药 30、解毒草 20</td></tr>
+              <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white">T2</td><td class="py-1 pr-2 text-gray-300">沃鲁斯城 / 海港</td><td class="py-1 pr-2 text-amber-200">400 ~ 1,500</td><td class="py-1 pr-2 text-amber-200">300 ~ 1,200</td><td class="py-1 pr-2 text-amber-200">600 ~ 1,500</td><td class="py-1 text-gray-300">以太 300、凤凰尾羽 500</td></tr>
+              <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white">T3</td><td class="py-1 pr-2 text-gray-300">卡尔纳克</td><td class="py-1 pr-2 text-amber-200">1,800 ~ 5,000</td><td class="py-1 pr-2 text-amber-200">1,500 ~ 4,500</td><td class="py-1 pr-2 text-amber-200">2,000 ~ 5,000</td><td class="py-1 text-gray-300">高级回复药 360</td></tr>
+              <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white">T4</td><td class="py-1 pr-2 text-gray-300">穆亚森林 / 帝国都市</td><td class="py-1 pr-2 text-amber-200">6,000 ~ 15,000</td><td class="py-1 pr-2 text-amber-200">5,000 ~ 12,000</td><td class="py-1 pr-2 text-amber-200">6,000 ~ 12,000</td><td class="py-1 text-gray-300">万灵药 ✘（不出售，仅掉落 / 赌场）</td></tr>
+              <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white">T5</td><td class="py-1 pr-2 text-gray-300">幻影之村黑市</td><td class="py-1 pr-2 text-amber-200">20,000 ~ 60,000</td><td class="py-1 pr-2 text-amber-200">18,000 ~ 50,000</td><td class="py-1 pr-2 text-amber-200">20,000 ~ 60,000</td><td class="py-1 text-gray-300">高级以太 1,500</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="text-[10px] text-amber-200/90">与 §3.2 冲突提示：§3.2 第 4 条把「万灵药」列入 T4 货架，而 VOL.07 §6.3 定为赌场兑换品。本表暂按「T4 不出售」处理；ECO-C04 仍待裁定。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.05 §5.1 原文展示。</div>
+      </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol05-buyback>
+        <div class="font-bold text-orange-300 text-sm">💱 §5.3 回购规则补充（原文展示）</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5">
+          <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300">统一回购率：原购入价 50%（§3.1）</div>
+          <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300">非卖品：无标价掉落品按「同阶同类武器均价 × 50%」回购</div>
+          <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300">禁止出售：关键道具、十二封印神兵、五大主角专属神兵</div>
+          <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300">二次确认：售出稀有度 ★4 以上道具时弹框确认</div>
+        </div>
+        <div class="text-[10px] text-gray-500">按 VOL.05 §5.3 原文展示；不关闭 ECO-C01～C04。下方 BaseGold 推演仍非掉落运行时。</div>
+      </div>
 
       <!-- VOL.05 §5.2 BaseGold 档位与招财猫倍率（非引擎） -->
       <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/25 space-y-3">
