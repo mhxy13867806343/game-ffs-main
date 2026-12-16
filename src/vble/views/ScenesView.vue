@@ -213,6 +213,68 @@
         </div>
       </div>
     </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-emerald-500/30 space-y-2 text-xs" data-vol21-shop-signs>
+      <div class="font-bold text-emerald-300 text-sm">🏪 VOL.21 §2 / §2.1 城镇建筑与店铺图标、门面招牌字样（原文展示）</div>
+      <div class="text-gray-300">全世界所有的村落（Village）、城镇（Town）、大城市（Metropolis）中的商业设施均统一配置实体独立房屋建筑，杜绝露天无标摆摊，并在建筑门头/门楣上标注醒目的汉字与图形标识。</div>
+      <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 font-mono text-[11px] text-emerald-100 space-y-0.5">
+        <div>[建筑门楣] 大 平 清 理 ・ 防 盗</div>
+        <div>【 店铺功能核心图标 】(⚔️武器 / 🛡️防具 / 🧪道具 / 💤旅馆) (🔮黑魔法-黑晶 / ✝️白魔法-圣光)</div>
+        <div>[进店大门] (自动切换场景)</div>
+      </div>
+      <div class="text-gray-300">§2.1 统一外墙与招牌印字：所有店铺建筑门头上统一印有 “大平清理” 与 “防盗” 显眼字样（代表官方认证商业公会与防盗安全保障）。</div>
+      <div class="text-gray-300">§2.1 功能类别与图标映射：</div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-[11px]">
+          <thead>
+            <tr class="text-emerald-200 border-b border-slate-700">
+              <th class="py-1 pr-2">店铺类型</th>
+              <th class="py-1 pr-2">核心服务</th>
+              <th class="py-1 pr-2">门楣/悬挂专属图标</th>
+              <th class="py-1 pr-2">建筑立面说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300">
+              <td class="py-1 pr-2">道具店 (Item Shop)</td>
+              <td class="py-1 pr-2">恢复剂、解毒草、凤凰尾羽、帐篷等</td>
+              <td class="py-1 pr-2">🧪 药水瓶 / 道具包图标</td>
+              <td class="py-1 pr-2">绿色导力灯，印“大平清理 防盗”</td>
+            </tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300">
+              <td class="py-1 pr-2">武器店 (Weapon Shop)</td>
+              <td class="py-1 pr-2">剑、斧、杖、弓等各职业攻伐兵刃</td>
+              <td class="py-1 pr-2">⚔️ 交叉利刃 / 战剑图标</td>
+              <td class="py-1 pr-2">铁砧与刀锋立柱，印“大平清理 防盗”</td>
+            </tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300">
+              <td class="py-1 pr-2">防具店 (Armor/Defense)</td>
+              <td class="py-1 pr-2">盾牌、轻甲、重铠、锁子甲、法袍</td>
+              <td class="py-1 pr-2">🛡️ 圆盾 / 胸铠图标</td>
+              <td class="py-1 pr-2">厚重青铜装甲立面，印“大平清理 防盗”</td>
+            </tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300">
+              <td class="py-1 pr-2">黑魔法店 (Black Magic)</td>
+              <td class="py-1 pr-2">烈火、冰冻、雷电、剧毒等攻击咒法</td>
+              <td class="py-1 pr-2">🔮 暗紫魔球 / 烈焰魔符</td>
+              <td class="py-1 pr-2">乌木拱门，标注“黑魔法”，印“大平清理 防盗”</td>
+            </tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300">
+              <td class="py-1 pr-2">白魔法店 (White Magic)</td>
+              <td class="py-1 pr-2">治疗术、纯化、护盾、复活等圣光法</td>
+              <td class="py-1 pr-2">✝️ 圣光十字 / 治愈之羽</td>
+              <td class="py-1 pr-2">白玉立柱，标注“白魔法”，印“大平清理 防盗”</td>
+            </tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300">
+              <td class="py-1 pr-2">旅馆/睡眠店 (Inn / Sleep)</td>
+              <td class="py-1 pr-2">全员 HP / MP 完整恢复与存档</td>
+              <td class="py-1 pr-2">💤 睡眠之月 / Zzz 气泡图标</td>
+              <td class="py-1 pr-2">暖色灯火与卧榻招牌，标明“休息睡眠”</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="text-[10px] text-gray-500">按 VOL.21 §2 / §2.1 原文展示；§2.2 落地记录与下方 §6.1 三十处门牌总表仍以各自原文为准，本卡不新增商品或价格。</div>
+    </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol21-signs>
       <div class="font-bold text-amber-300 text-sm">🪧 VOL.21 §6.1 大陆与裂口 30 处统一门牌落地总表（原文）</div>
       <div class="overflow-x-auto">
