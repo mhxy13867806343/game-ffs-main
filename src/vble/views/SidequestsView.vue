@@ -373,6 +373,24 @@
             <div class="text-gray-300">大师回报：成为钢琴大师后，前往巴利亚城镇拜访隐退的吟游诗人，正式传授「英雄之歌」（Hero's Song，战斗中全员攻防精神与等级每轮持续自动递增）。</div>
             <div class="text-[10px] text-gray-500">按 VOL.07 §3 原文展示；上方顺序考级仍是展示台。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-rose-500/30 space-y-2 text-xs" data-vol07-coliseum-casino>
+            <div class="font-bold text-rose-300 text-sm">🏟️ VOL.07 §4 古代斗技场与娱乐城博彩系统（原文展示）</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+              <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 space-y-1">
+                <div class="font-bold text-white">§4.1 古代斗技场自律天梯 (Ancient Coliseum)</div>
+                <div class="text-gray-300">下注机制（Item Betting）：在斗技场柜台投注一件武器或防具（如投注“石中剑”或“火炎盾”）。</div>
+                <div class="text-gray-300">完全自律单挑（Autonomous 1v1 Battle）：玩家派遣一名队员出战，战斗全由 AI 托管自动执行，无法手动干预指令。</div>
+                <div class="text-gray-300">阶梯奖池置换：获胜后原下注道具升阶置换（如投注“伪石中剑”获胜可置换出真正的“圣剑”；投注“源氏之盔”获胜可置换出“终极缎带”）。失败则下注道具永久消失。</div>
+              </div>
+              <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 space-y-1">
+                <div class="font-bold text-white">§4.2 娱乐城博彩小游戏 (Casino Minigames)</div>
+                <div class="text-gray-300">陆行鸟赛跑竞猜（Chocobo Racing）：实时演算 4 只不同颜色的陆行鸟绕场障碍赛跑，根据赔率下注。</div>
+                <div class="text-gray-300">魔法轮盘赌（Magic Roulette）：下注不同元素法阵，赢取赌场限定代币（Casino Coins）。</div>
+                <div class="text-gray-300">独占奖品：赌场代币可在兑换处换取“猫耳帽（Cat-Ear Hood - 魔法防御 500% 提升）”、“赌徒飞镖”与“万灵药（Elixir）”。</div>
+              </div>
+            </div>
+            <div class="text-[10px] text-gray-500">按 VOL.07 §4.1 / §4.2 原文展示；不是下注或博彩运行时。</div>
+          </div>
         </div>
       </div>
     </div>
