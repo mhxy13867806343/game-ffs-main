@@ -331,6 +331,7 @@
               </div>
               <div class="font-mono text-gray-200">mognet_letters_delivered = {{ sqLettersDelivered }} / 16</div>
               <div class="font-mono" :class="sqBadgeGranted ? 'text-emerald-300' : 'text-gray-400'">{{ sqBadgeGranted ? '传奇邮差徽章已发放' : '尚未发放传奇邮差徽章' }} · 触发次数 {{ sqBadgeGrantCount }}</div>
+              <div v-if="sqBadgeGranted" class="text-emerald-300" data-badge07-effect>§2：传奇邮差徽章（逃跑率提升 25%，迷宫中步数遇敌间隔翻倍）。</div>
             </div>
             <div class="p-2.5 rounded-lg bg-slate-950/80 border border-amber-500/25 space-y-2">
               <div class="font-bold text-amber-200">SQ-AC-04 钢琴 Tier 1→8 顺序考级（§3 / §5.2 piano_tier）</div>
@@ -341,6 +342,7 @@
               <div class="font-mono text-gray-200">piano_tier = {{ sqPianoTier }}</div>
               <div class="font-mono text-amber-200">{{ sqPianoMsg }}</div>
               <div v-if="sqPianoTier >= 8" class="text-emerald-300">已达 Piano Master；§3 大师回报：前往巴利亚城镇拜访隐退的吟游诗人，传授「英雄之歌」。</div>
+              <div v-if="sqPianoTier >= 8" class="text-amber-200" data-song07-effect>§3：「英雄之歌」（Hero's Song，战斗中全员攻防精神与等级每轮持续自动递增）。</div>
             </div>
           </div>
         </div>
