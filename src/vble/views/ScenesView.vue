@@ -231,6 +231,40 @@
       </div>
       <div class="text-[10px] text-gray-500">按 VOL.21 §6.1 原文照录，只是台账展示。</div>
     </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-500/30 space-y-2 text-xs" data-vol21-cemetery>
+      <div class="font-bold text-slate-200 text-sm">🪦 VOL.21 §3 公墓墓地六层地宫与净化机制（原文）</div>
+      <div class="font-bold text-white">3.1 剧情触发条件 (Prerequisite Quest)</div>
+      <div class="text-gray-300">• 公墓墓地场景平日处于铁栅封锁与死气弥漫状态，不可通行；</div>
+      <div class="text-gray-300">• 必须在主线或区域支线中完成特定剧情任务（如：击退边境亡灵潮 / 寻得守墓人徽记 / 解开教会悼念之誓），方可触发公墓墓地剧情任务并推开铸铁大门进入。</div>
+      <div class="font-bold text-white pt-1">3.2 不死系消灭机制：道具与魔法治愈反转 (Undead Reversal Annihilation)</div>
+      <div class="text-gray-300">公墓区域主要栖息魔物为僵尸 (Zombie)、野鬼 (Specter / Wild Ghost)、骷髅守卫 (Skeleton Guard) 等不死类（Race: undead）。</div>
+      <div class="text-gray-300">1. 恢复道具消灭 (Item Reversal)：战斗中对僵尸或野鬼使用恢复剂 (Potion / Hi-Potion) 时，治疗量 1:1 转为等额真实伤害，无视常规护甲，血量归零直接消灭；道具结算契约已在 BattleCombatSystem._player_resolve_item_action 中与 reverse_healing 保持严格一致。</div>
+      <div class="text-gray-300">2. 魔法恢复术消灭 (Magic Cure Reversal)：对不死敌人施放白魔法恢复术 (Cure / Cura / Curaga) 时，圣光治愈转化为剧烈神圣灼烧伤害；高阶恢复术可一次性重创或秒杀整群僵尸野鬼。</div>
+      <div class="font-bold text-white pt-1">3.3 可开启墓穴与宝箱解谜系统 (Interactive Graves &amp; Puzzle Chests)</div>
+      <div class="text-gray-300">• 墓穴棺椁交互：墓地场景内分布数座带有雕花石盖的古墓，玩家靠近调查可推开墓穴；</div>
+      <div class="text-gray-300">• 开启墓穴后露出远古密宝箱，但宝箱被古代铭文符锁锁死；</div>
+      <div class="text-gray-300">• 必须进行机关解谜（包括符文密码对齐、重力指针拨动、五行生克校准等），解谜成功后方可打开宝箱；</div>
+      <div class="text-gray-300">• 宝箱产出定位：非强制剧情通行钥匙，而是产出极品实用道具与高阶装备（如圣水合剂、高级以太、妖精披风、赫尔墨斯之靴等实用神兵），极大提升队伍续航与战力。</div>
+      <div class="font-bold text-white pt-1">3.4 倒悬六层结构与底层 Boss 召唤战 (Inverted 6-Floor Hierarchy)</div>
+      <div class="text-gray-300">地宫采用倒悬深度标号（从上至下由浅入深）：地表入口：6F → 5F → 4F → 3F → 2F → 最深底座：1F</div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead><tr class="border-b border-slate-800 text-gray-400"><th class="py-1 pr-2">层级</th><th class="py-1 pr-2">地理环境与拓扑</th><th class="py-1 pr-2">机关与探索特征</th><th class="py-1">核心魔物与生态</th></tr></thead>
+          <tbody>
+            <tr v-for="f in vol21CemeteryFloors" :key="f.floor" class="border-b border-slate-900/80 align-top">
+              <td class="py-1 pr-2 text-white whitespace-nowrap">{{ f.floor }}</td>
+              <td class="py-1 pr-2 text-gray-300">{{ f.geo }}</td>
+              <td class="py-1 pr-2 text-gray-300">{{ f.feature }}</td>
+              <td class="py-1 text-gray-300">{{ f.monsters }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="text-gray-300">• 1F 关底 Boss 召唤机制 (Boss Summoning Flow)：Boss 拥有专属行动循环 boss_grave_summon；</div>
+      <div class="text-gray-300">• 每 3 个自身行动轮次或血量跌破 70%/40% 时，挥舞骨杖召唤 2 具狂暴僵尸兵 或 1 只冥界野鬼护卫 协同作战；</div>
+      <div class="text-gray-300">• 召唤出的从者拥有独立行动条，主角队伍必须灵活利用恢复剂与白魔法恢复术快速清理从者，阻断其护卫防御。</div>
+      <div class="text-[10px] text-gray-500">按 VOL.21 §3 原文照录，只是展示，不是公墓探索或战斗运行时。</div>
+    </div>
 
     <!-- 大陆·北境通路九图互联拓扑图谱 -->
     <div class="bg-gradient-to-r from-slate-950/90 via-sky-950/40 to-slate-950/90 border border-sky-800/60 p-4 sm:p-5 rounded-2xl shadow-xl space-y-3">
@@ -2125,6 +2159,15 @@
 </template>
 
 <script setup lang="ts">
+const vol21CemeteryFloors = [
+  { floor: '6F (最顶地表)', geo: '荒芜墓园、残碑与枯木', feature: '守墓人旧木屋、开启式墓穴（1号宝箱解谜）', monsters: '游荡僵尸、乌鸦、野鬼' },
+  { floor: '5F (浅层墓道)', geo: '砖石回廊、蛛网积尘', feature: '陷阱踏板、开启式墓穴（2号宝箱解谜）', monsters: '腐尸犬、怨灵、盗墓贼亡魂' },
+  { floor: '4F (地下石窟)', geo: '滴水岩溶、发光冷苔', feature: '暗渠闸门、开启式墓穴（3号宝箱解谜）', monsters: '剧毒僵尸、幽魂行者、嗜血蝙蝠' },
+  { floor: '3F (殉葬古殿)', geo: '崩塌列柱、破损祭坛', feature: '符文石碑对齐机关、开启式墓穴（4号宝箱解谜）', monsters: '幽冥骑士、死灵巫师、飞天夜叉' },
+  { floor: '2F (沉沦深渊)', geo: '骨海走廊、永暗冥火', feature: '迷雾折射通道、开启式墓穴（5号宝箱解谜）', monsters: '远古骨龙幼体、高级怨毒恶鬼' },
+  { floor: '1F (最深禁断墓室)', geo: '远古冥王祭坛、冥河引水渠', feature: '守关 Boss 决战御座、通往地狱裂隙前哨', monsters: '公墓守关 Boss：冥殿召唤者 (Necromancer Lord)' }
+]
+
 const vol21SignLedger = [
   { range: '#01 ~ #04', place: '普拉博卡旅店、艾尔芙旅店、复苏世界旅店、艾尔芙药屋', sign: '休息睡眠 (`💤`) / 道具店 (`🧪`)', rule: '既有独立房屋入口显示原生矢量门牌；沙月月影客栈（80G内室）保留月牙挂牌不叠牌', evidence: '`regional-shop-signs-20261022` / `moon-inn-room-20261022`' },
   { range: '#05 ~ #09', place: '世界树自然药坊、古王遗都军械库、宁静村玛莎宿屋、瓦尔特工坊、海角锻造工坊', sign: '道具店 / 武器防具共标 / 休息睡眠 / 武器防具', rule: '均沿用既有独立建筑入口，王宫御膳/抄录混合侧厅保持原名', evidence: '`regional-shop-signs-extra-20261022` / `cottage-shop-signs-20261022`' },
