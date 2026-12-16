@@ -404,6 +404,25 @@
 
       <!-- Tab 2: VOL.10 地球正五行 vs 月球逆五行乘区推演 & VOL.24 补充色盘状态机 -->
       <div v-else class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+        <div class="lg:col-span-2 p-3.5 rounded-xl bg-slate-950/85 border border-sky-500/30 space-y-2" data-vol10-chapter-arcs>
+          <div class="font-bold text-sky-300 text-sm">🗺️ VOL.10 §1 宏观世界与 30 章节演进（原文展示）</div>
+          <div class="text-gray-300">宏观空间：地球母界 (Earth/Overworld)、月球双月界 (The Twin Moons: Pale &amp; Vermilion)、次元虚空城与星轨 (Void Castle &amp; Astral Orbit)。</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px]">
+            <div class="p-2 rounded bg-slate-900/90 border border-slate-800">
+              <div class="text-amber-200 font-bold mb-1">地球母界篇 Ch.0～22</div>
+              <div class="text-gray-300">序～4 始源与永昼龙（风）；5～6 世界树仙林（木）；7～9 航路与人鱼湾（水）；10～12 烬堡火矶（火）；13～15 织造工城（金）；16～18 沙月治外法权都市；19～20 古王陵（土）；21～22 影乡裂谷（黑暗）。</div>
+            </div>
+            <div class="p-2 rounded bg-slate-900/90 border border-slate-800">
+              <div class="text-violet-200 font-bold mb-1">浮空与月球界篇 Ch.23～29</div>
+              <div class="text-gray-300">23～25 浮空密西迪亚（光明）；26 八道世界裂口（雷）；27 月面静海（月·土）；28 帝都屏障与红月裂谷（月·火/水）；29 预言者皇帝与苍月神殿（月·木/金）。</div>
+            </div>
+            <div class="p-2 rounded bg-slate-900/90 border border-slate-800">
+              <div class="text-rose-200 font-bold mb-1">虚空终焉 Ch.30</div>
+              <div class="text-gray-300">①八大水晶探索战；②五行圣所 5 体同台不可避；③九大行星星轨决战；④虚空日核终焉太阳（5 动 / 25 形态 / 拟态心控）。</div>
+            </div>
+          </div>
+          <div class="text-[10px] text-gray-500">按 VOL.10 §1 原文展示；与 VOL.01 §6 的 44 节拍实机稿并存，不关闭 WLD-C01。</div>
+        </div>
         <div class="lg:col-span-2 p-3.5 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-2" data-vol10-crystal-matrix>
           <div class="font-bold text-cyan-300 text-sm">💎 VOL.10 §2 八大水晶 4+4 立体分布（原文展示）</div>
           <div class="overflow-x-auto max-h-64 overflow-y-auto">
