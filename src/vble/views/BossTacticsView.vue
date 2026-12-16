@@ -632,6 +632,44 @@
       <div class="p-4 rounded-xl bg-slate-950/85 border border-purple-500/30 space-y-3 text-xs">
         <div class="font-bold text-purple-300 text-sm">☠️ VOL.19 六形态弱点加价 · HP&lt;20% 500% 超载 · 分身隔离 · 五匙洗牌推演</div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-500/40 space-y-2 lg:col-span-2" data-vol19-dual-identity>
+            <div class="font-bold text-slate-200">§2 双重身份设计：NPC 探索与 Boss 战役（原文展示）</div>
+            <div class="text-gray-300 text-[11px]">骷髅与死神在游戏内具备完整的生命周期与身份转换逻辑：</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="text-slate-200 border-b border-slate-700">
+                    <th class="py-1 pr-2">维度</th>
+                    <th class="py-1 pr-2">骷髅 (Skeleton / 亡骨战灵 / 骸骨统帅)</th>
+                    <th class="py-1 pr-2">死神 (Reaper / 幽冥死神 / 冥界引渡者)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">基础定位</td>
+                    <td class="py-1 pr-2">远古战场的不灭残躯，执掌武器秘法与骨魂誓约</td>
+                    <td class="py-1 pr-2">深渊与现世边界的引渡使者，裁决生死与灵魂流向</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">常态 NPC 形态</td>
+                    <td class="py-1 pr-2">遗迹驻守者 / 骸骨锻造师 / 游荡旅人；• 出没于迷雾森林、古代龙栖岭地下古墓、沙月黑街密道。• 为玩家提供亡灵语翻译、古代骨装强化、指引隐藏密室。</td>
+                    <td class="py-1 pr-2">冥河引渡人 / 命轨占卜师 / 契约仲裁者；• 出没于烬堡废墟尽头、织造城深层冷库边缘、虚无裂隙入口。• 向玩家揭示灵魂碎片流向、兑换高阶禁忌遗物、警告命运分歧。</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">Boss 战役触发场景</td>
+                    <td class="py-1 pr-2">主线第 7/10 章关底、或第 14 章机密工坊守卫；• 当主角拒绝交出先祖古骨、或强行开启封印门扉时，骷髅卸下伪装，唤醒千骨武装进入 Boss 连战。</td>
+                    <td class="py-1 pr-2">第 11 章火矶城深处熔岩暗室、或第 20 章暗之纪元末期终焉试炼；• 当主角直面命定死亡、或试图干涉因果线时，死神降临展开裁决 Boss 战。</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">战后身份演化</td>
+                    <td class="py-1 pr-2">战斗抉择影响：可恢复为友善 NPC 并驻留营地，或彻底碎裂遗留专属传世魂骨。</td>
+                    <td class="py-1 pr-2">战斗抉择影响：可成为主线关键引路人、或被放逐至虚无裂隙等待最终合流。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §2 原文展示；战后身份演化取决于战斗抉择，抉择条文见 §9 卡。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-purple-500/40 space-y-2 lg:col-span-2" data-vol19-hexa-forms>
             <div class="font-bold text-purple-200">§3.1 默认形态与 5 大元素特化形态定义（原文展示）</div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
@@ -743,6 +781,73 @@
               <div class="p-2 rounded bg-slate-950/80 border border-slate-700 text-gray-300"><span class="text-rose-200 font-bold">五匙之谜</span>：战后获得 5 把古钥匙；4 假 1 真在结算瞬间动态随机洗牌决定。</div>
             </div>
             <div class="text-[10px] text-gray-500">按 VOL.19 §10.1 原文展示；下方五匙洗牌推演仍是展示台。</div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-teal-500/40 space-y-2 lg:col-span-2" data-vol19-key-clues>
+            <div class="font-bold text-teal-200">§10.2～§10.5 五匙洗牌规则、暗喻线索、误用惩罚与鉴别途径（原文展示）</div>
+            <div class="text-gray-300 text-[11px]">§10.2 随机性保障：即使同一玩家读档或在多周目重战 Boss，真钥匙的位置（Index 0~4）与外观载体全部重新随机生成，无法通过死记硬背通关。</div>
+            <div class="text-gray-300 text-[11px]">§10.2 暗号动态依附：真钥匙的核心判定特征（“触感冰凉彻骨，正面刻有双蛇衔尾骨纹”）始终动态且唯一地绑定在被随机选中的真钥匙实例上。</div>
+            <div class="text-gray-300 text-[11px]">§10.3 所有钥匙在背包中均命名为古钥匙，但在详细检查（Inspect）与文本暗号中暗藏玄机：</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="text-teal-200 border-b border-slate-700">
+                    <th class="py-1 pr-2">动态分配属性</th>
+                    <th class="py-1 pr-2">随机生成特征名称</th>
+                    <th class="py-1 pr-2">物品详情暗语与材质特征（动态绑定）</th>
+                    <th class="py-1 pr-2">鉴别破绽点</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">随机假钥匙 A</td>
+                    <td class="py-1 pr-2">镀金铅铸钥</td>
+                    <td class="py-1 pr-2">“表面泛着璀璨的金芒，但掂在手心却异常轻浮，隐约能闻到硫磺与铅矿的气味。”</td>
+                    <td class="py-1 pr-2">重量轻、镀层接缝有铅斑</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">随机假钥匙 B</td>
+                    <td class="py-1 pr-2">血沁脆骨钥</td>
+                    <td class="py-1 pr-2">“通体布满干涸血渍，齿痕参差不齐，握住时掌心发烫，仿佛有怨灵微弱嘶嚎。”</td>
+                    <td class="py-1 pr-2">齿槽过脆、温度异常发烫</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">随机假钥匙 C</td>
+                    <td class="py-1 pr-2">锈铁符文钥</td>
+                    <td class="py-1 pr-2">“极不起眼的铁质锈钥匙，齿槽磨损严重，但其铁锈内侧似乎雕刻着微小的聚能符文。”</td>
+                    <td class="py-1 pr-2">锈迹为符文伪装的陷阱触媒</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">随机假钥匙 D</td>
+                    <td class="py-1 pr-2">幽火幻影钥</td>
+                    <td class="py-1 pr-2">“通体幽蓝半透明，如鬼火般跳动，靠近锁孔时有虚无的寒气冒出。”</td>
+                    <td class="py-1 pr-2">纯灵体投影，无法受物理扭矩</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">🎲 随机选中的真钥匙</td>
+                    <td class="py-1 pr-2">冥玉原质真匙</td>
+                    <td class="py-1 pr-2">“通体由远古冥玉雕琢，无浮夸金芒亦无血腥，入手冰凉彻骨，正面刻有双蛇衔尾骨纹。靠近深渊宝库大门时产生温和恒定共鸣。”</td>
+                    <td class="py-1 pr-2">触感冰冷彻骨、双蛇骨纹、恒温共鸣</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="font-bold text-rose-200 text-[11px]">§10.4 假钥匙误用惩罚与开锁陷阱</div>
+            <div class="text-gray-300 text-[11px]">若玩家未仔细鉴别，贸然使用假钥匙去尝试开启【远古幽冥原质宝库】或场景大门，将触发严苛的陷阱反制。</div>
+            <div class="text-gray-300 text-[11px]">1. 锁孔反噬陷阱：锁芯内部机关剧烈震荡卡死，喷射【冥界死雾】，我方全员瞬间扣除当前 35% 生命值，并附加 3 回合不可驱散的中毒与致盲状态；触发警报唤醒 2 具精英骷髅守卫进战突袭。</div>
+            <div class="text-gray-300 text-[11px]">2. 钥匙损毁：误用的假钥匙在锁孔内应声碎裂，从背包中移除，转换为杂物垃圾【碎裂的古骨残渣】（售价 1 G）。</div>
+            <div class="text-gray-300 text-[11px]">3. 黑市套现旁支（灰产利用）：未使用的假钥匙虽无法开门，但由于外观古朴精美，可前往沙月城或织造城地下黑市，以每把 800 G 的价格典当给不明真相的黑市走私商人，转化为额外经济收益。</div>
+            <div class="font-bold text-emerald-200 text-[11px]">§10.5 真钥匙鉴别途径与终极宝库收益</div>
+            <div class="text-gray-300 text-[11px]">玩家无需盲目试错，游戏内提供多种严谨的真伪鉴别线索与交互链路：</div>
+            <div class="text-gray-300 text-[11px]">1. 线索一：仔细阅读物品说明（高智商博弈）：只有当前 roll 中的真钥匙明确注明“触感冰凉彻骨，正面刻有双蛇衔尾骨纹”，其余 4 把在重量、温度、符文上均有明显破绽；</div>
+            <div class="text-gray-300 text-[11px]">2. 线索二：战后 NPC 亲口指点（和解收益）：若此前在战斗抉择中选择了【选项 1：是（契约和解）】，化为营地 NPC 的骷髅/死神在对话中会动态读取本局真钥匙的特征并向主角揭秘：“吾留下的钥匙中仅有一枚是真货……记住，真正能触动幽冥之门的力量，绝无喧嚣金芒，唯有刺骨冰凉与衔尾古蛇……”</div>
+            <div class="text-gray-300 text-[11px]">3. 线索三：城镇鉴定大师（常规消耗途径）：前往城邦鉴定所支付 500 G，由老学者进行魔法共鸣测试，可 100% 精准鉴定出当前随机到的真钥匙；</div>
+            <div class="text-gray-300 text-[11px]">4. 线索四：剧情专属技能【预判】探测：若角色拥有 Lv.2 以上的【预判 (Prediction)】剧情技能，在背包选中钥匙时，当前被选为真钥匙的道具图标周围会流转金色神韵光辉。</div>
+            <div class="font-bold text-indigo-200 text-[11px]">§11.4 队伍分配与结算资格规范</div>
+            <div class="text-gray-300 text-[11px]">依循项目已有的 BattleRewardHelper 与状态异常限制规则：</div>
+            <div class="text-gray-300 text-[11px]">1. 存活参战角色：全额享受 EXP 与 AP 收益；</div>
+            <div class="text-gray-300 text-[11px]">2. 阵亡/石化角色：依据项目既有规范（DEFAULT_REWARD_BLOCKING_STATUSES），若战后处于倒地或石化状态未被救赎，无法获得当场 EXP 与 AP（但团队共享的 SPP 剧情点不受个人状态影响，全额入库）；</div>
+            <div class="text-gray-300 text-[11px]">3. 后备队伍（Sub-Party）分摊：后备未出战角色享受 50% 的 AP（JP）协同领悟加成（例如结算 160 AP，后备队员各自获得 80 AP），确保多小队轮换体系下的全员同步成长。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §10.2～§10.5、§11.4 原文展示；下方五匙洗牌推演仍是展示台，不是掉落或结算运行时。</div>
           </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-indigo-500/40 space-y-2 lg:col-span-2" data-vol19-spp-matrix>
             <div class="font-bold text-indigo-200">§11 养成资源结算：SPP / AP / EXP / 金币（原文展示）</div>
