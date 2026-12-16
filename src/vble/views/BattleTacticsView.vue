@@ -301,6 +301,30 @@
               </span>
             </div>
           </div>
+          <div class="p-2.5 rounded-lg bg-slate-900/90 border border-cyan-500/40 space-y-2 text-xs" data-slime12-rules>
+            <div class="font-bold text-cyan-200">💧 9.2 失明先判、必中与专属弱点 3.0 倍率推演</div>
+            <div class="flex flex-wrap gap-3">
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="slime12Blind" data-slime12-blind /> 施术者失明</label>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="slime12Sure" data-slime12-sure /> 瞄准 / 必中</label>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="slime12NonSlime" data-slime12-nonslime /> 目标为非软泥</label>
+            </div>
+            <div class="font-mono" :class="slime12Physical.miss ? 'text-rose-300' : 'text-emerald-300'" data-slime12-physical>{{ slime12Physical.text }}</div>
+            <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center gap-2">
+              <span class="text-gray-400">目标：</span>
+              <button v-for="s in slime3Contracts" :key="s.id" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="slime12Target === s.id ? 'bg-cyan-300 text-slate-950 border-cyan-200 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="slime12Target = s.id">{{ s.name }}</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-gray-400">法术 magic_id：</span>
+              <button v-for="m in slime12Magics" :key="m" type="button" class="px-2 py-0.5 rounded border cursor-pointer font-mono" :class="slime12Magic === m ? 'bg-amber-300 text-slate-950 border-amber-200 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="slime12Magic = m">{{ m }}</button>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="slime12Elem" data-slime12-elem /> 属性匹配</label>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="slime12Weak" data-slime12-weak /> 当前弱点倍率匹配</label>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="slime12Higher" data-slime12-higher /> 已有更高倍率</label>
+            </div>
+            <div class="font-mono" :class="slime12Spell.boost ? 'text-amber-300' : 'text-gray-300'" data-slime12-spell>{{ slime12Spell.text }}</div>
+            <div class="text-[10px] text-gray-500">9.2：失明先判；瞄准 / 必中仅免除失明，不能绕过胶质滑移；非软泥及达到阈值者不新增该抽签。仅正确法术 ID、属性、该来源弱点与当前弱点倍率同时匹配，最终倍率提高至 3.0（不是原 2 倍再乘成 6 倍；已有更高倍率保留）。免疫、吸收、魔盾、耐性及普通元素武器保持原合同。</div>
+          </div>
           <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-500/40 space-y-2 text-xs">
             <div class="font-bold text-slate-200">💨 §6 全局 MISS 浮字与向后撤步身法推演</div>
             <div class="flex flex-wrap gap-1.5">
@@ -5093,6 +5117,39 @@ const computedBoss16Turns = computed(() => {
       isFloorTriggered: effectiveTurnLimit <= 2
     }
   })
+})
+
+const slime12Blind = ref(false)
+const slime12Sure = ref(false)
+const slime12NonSlime = ref(false)
+const slime12Physical = computed(() => {
+  if (slime12Blind.value && !slime12Sure.value) {
+    return { miss: true, text: '失明先判：失明导致挥空（未进入胶质滑移判定）' }
+  }
+  const prefix = slime12Blind.value ? '瞄准 / 必中免除失明；' : ''
+  if (slime12NonSlime.value) return { miss: false, text: prefix + '目标为非软泥：不新增胶质滑移抽签' }
+  if (slimeTestAttack.value >= 320) return { miss: false, text: prefix + '有效攻击 ' + slimeTestAttack.value + ' 已达 320：不新增胶质滑移抽签' }
+  return { miss: true, text: prefix + '有效攻击 ' + slimeTestAttack.value + ' 未达 320：胶质滑移仍适用，命中率 1%（99% 胶质滑移 MISS）' + (slime12Sure.value ? '；必中不能绕过胶质滑移' : '') }
+})
+const slime12Magics = ['fire', 'hail', 'fira', 'thundara', '其他法术']
+const slime12Target = ref('ff1_pr_027')
+const slime12Magic = ref('fire')
+const slime12Elem = ref(true)
+const slime12Weak = ref(true)
+const slime12Higher = ref(false)
+const slime12Spell = computed(() => {
+  const allowed = slime12Target.value === 'ff1_pr_029' ? ['thundara'] : ['fire', 'hail', 'fira']
+  const idOk = allowed.includes(slime12Magic.value)
+  const name = slime3Contracts.find(s => s.id === slime12Target.value)?.name ?? ''
+  const weakOk = idOk
+  const fails: string[] = []
+  if (!idOk) fails.push('法术 ID 不是该来源专属法术（' + allowed.join(' / ') + '）')
+  if (!slime12Elem.value) fails.push('属性不匹配')
+  if (!slime12Weak.value) fails.push('当前弱点倍率不匹配')
+  if (fails.length) return { boost: false, text: name + ' + ' + slime12Magic.value + '：四条件未同时匹配（' + fails.join('；') + '），不提高至 3.0；免疫、吸收、魔盾、耐性及普通元素武器保持原合同' }
+  void weakOk
+  if (slime12Higher.value) return { boost: true, text: name + ' + ' + slime12Magic.value + '：四条件同时匹配，已有更高倍率保留' }
+  return { boost: true, text: name + ' + ' + slime12Magic.value + '：正确法术 ID、属性、该来源弱点与当前弱点倍率同时匹配，最终倍率提高至 3.0（不是原 2 倍再乘成 6 倍）' }
 })
 
 const slime3Contracts = [
