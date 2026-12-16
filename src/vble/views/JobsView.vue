@@ -291,6 +291,49 @@
             <div class="text-gray-300">自由点数池：每收集 1 枚碎片，获得 5 点自由分配点（Strength, Agility, Stamina, Spirit, Magic）。玩家可打造纯敏捷瞬杀流或纯精神超频法师。</div>
             <div class="text-[10px] text-gray-500">按 VOL.04 §5 原文展示；WLD-C02 命名台账不在此重开或裁定。</div>
           </div>
+          <div class="p-2.5 rounded-lg bg-slate-950/85 border border-teal-500/30 space-y-1.5 text-[11px] lg:col-span-2" data-vol04-slots-ultimates>
+            <div class="font-bold text-teal-200">§2 槽位配置与核心终极特技（原文展示）</div>
+            <div class="text-gray-300">§2.1 自由人：2 个自由特技槽，默认继承所有已 Master 职业被动。模仿师：3 个自由特技槽，默认附带「模仿」（0 消耗复刻上一队友行动）。常规特化职业：本职固定指令 + 1 个通用衍生槽位。</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5">
+              <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300"><span class="text-white font-bold">二刀流</span>（忍者 Master）：左右手各一把单手武器，普攻与特技连挥两次；伤害两次独立算护甲与暴击。</div>
+              <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300"><span class="text-white font-bold">乱打</span>（游侠 Master）：连续 4 次单体物理；100% 必中且 Def = 0；每次伤害为常规攻击 50%。</div>
+              <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300"><span class="text-white font-bold">连续魔</span>（赤魔 Master）：单回合连续释放两门魔法，可组合白+黑或召唤+时空。</div>
+              <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300"><span class="text-white font-bold">魔法剑</span>（魔剑士）：黑魔法附魔剑刃整场；击中弱点触发 3.0 倍暴击乘区。</div>
+              <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300 md:col-span-2"><span class="text-white font-bold">神圣跳跃</span>（龙骑士）：半空无敌 1 回合，下落 2.5 倍贯穿；配合神圣长枪对龙族 5.0 倍真实杀伤。</div>
+            </div>
+            <div class="text-[10px] text-gray-500">按 VOL.04 §2.1～§2.2 原文展示。</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-950/85 border border-indigo-500/30 space-y-1.5 text-[11px] lg:col-span-2" data-vol04-crystal-batches>
+            <div class="font-bold text-indigo-200">§7 水晶解锁批次（原文展示 · 站点 21 职）</div>
+            <div class="text-amber-200/90 text-[10px]">口径差异待裁定：§1 标题「48 类」与站点 jobsConfig.ts 实际 21 职（注释「26 大」）未统一；本卡按站点表展示，UI 不出现「48 职业」字样。</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="text-indigo-200 border-b border-slate-700">
+                    <th class="py-1 pr-2">批次</th>
+                    <th class="py-1 pr-2">解锁来源</th>
+                    <th class="py-1 pr-2">职业（站点 id）</th>
+                    <th class="py-1">数量</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white">初始</td><td class="py-1 pr-2 text-gray-300">开局</td><td class="py-1 pr-2 text-gray-300">自由人 freelancer</td><td class="py-1 text-amber-200">1</td></tr>
+                  <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white">第一批</td><td class="py-1 pr-2 text-gray-300">风之水晶</td><td class="py-1 pr-2 text-gray-300">骑士 knight、武僧 monk、盗贼 thief、白魔导士 white-mage、黑魔导士 black-mage、青魔导士 blue-mage</td><td class="py-1 text-amber-200">6</td></tr>
+                  <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white">第二批</td><td class="py-1 pr-2 text-gray-300">水之水晶</td><td class="py-1 pr-2 text-gray-300">时空魔导士 time-mage、召唤士 summoner、魔法剑士 mystic-knight、狂战士 berserker、红魔导士 red-mage</td><td class="py-1 text-amber-200">5</td></tr>
+                  <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white">第三批</td><td class="py-1 pr-2 text-gray-300">火之水晶</td><td class="py-1 pr-2 text-gray-300">忍者 ninja、魔兽使 beastmaster、猎人 hunter、风水士 geomancer</td><td class="py-1 text-amber-200">4</td></tr>
+                  <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white">第四批</td><td class="py-1 pr-2 text-gray-300">土之水晶</td><td class="py-1 pr-2 text-gray-300">武士 samurai、龙骑士 dragoon、舞者 dancer、药剂师 chemist</td><td class="py-1 text-amber-200">4</td></tr>
+                  <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white">特殊</td><td class="py-1 pr-2 text-gray-300">深渊沉没塔</td><td class="py-1 pr-2 text-gray-300">模仿士 mime</td><td class="py-1 text-amber-200">1</td></tr>
+                  <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white font-bold">合计</td><td class="py-1 pr-2 text-gray-300">—</td><td class="py-1 pr-2 text-gray-300">—</td><td class="py-1 text-amber-200 font-bold">21</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-[10px] text-gray-500">按 VOL.04 §7 原文展示；不是对「48 对 21」的裁定。</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-950/85 border border-yellow-500/30 space-y-1.5 text-[11px]" data-vol04-ap-gain>
+            <div class="font-bold text-yellow-200">§8.1 AP 获取规则（原文展示）</div>
+            <div class="text-gray-300">普通杂兵战 1～3（按区域档位）；迷宫深层杂兵战 4～6；首领战 10～30；逃跑 / 团灭 0；战斗不能（K.O.）的角色 0。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.04 §8.1 原文展示；§8.2 阈值与 §8.3 继承见既有推演/说明卡。</div>
+          </div>
         </div>
 
         <!-- 转职 HP 按比例换算与装备自动回背包 -->
