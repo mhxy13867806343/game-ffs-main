@@ -171,6 +171,16 @@
             </div>
           </div>
         </div>
+      <div class="p-3 rounded-xl bg-slate-950/85 border border-sky-500/30 space-y-2 text-xs" data-vol02-topology-tiers>
+        <div class="font-bold text-sky-300 text-sm">🗺️ VOL.02 §1 全球核心地下城六大维度（原文展示）</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+          <div v-for="t in vol02TopologyTiers" :key="t.name" class="p-2 rounded bg-slate-900/90 border border-slate-800">
+            <div class="font-bold text-white">{{ t.name }}</div>
+            <div class="text-gray-300 text-[11px]">{{ t.sites }}</div>
+          </div>
+        </div>
+        <div class="text-[10px] text-gray-500">按 VOL.02 §1 原文维度归类展示；18 座参数总表 / 32 节点仍按 §8.2 本工坊不展示。不裁定 DNG-C01/C02。</div>
+      </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-3" data-vol02-landmarks>
           <div class="font-bold text-cyan-300 text-sm">📜 §2 其余标志性地宫机制原文展示（无 DNG-AC 编号；非验收）</div>
           <div class="text-gray-300 text-xs">下列四卡按 §2.1 / §2.3 / §2.4 / §2.8 原文照录。上方五张仍对照 §5 / §7 验收编号；本区不印「✅ 验收」，也不改写 DNG-C01 / C02 或分叉塔同步窗口。</div>
@@ -4584,6 +4594,14 @@ function reefResetRearm() {
 const scrollToVol02Vol23Studio = () => {
   document.getElementById('vol02-vol23-dungeon-contract-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
+
+const vol02TopologyTiers = [
+  { name: '苍穹与宇宙层', sites: '天空要塞浮游城；月之地下溪谷 12 层；朗卡浮空遗迹' },
+  { name: '地表层', sites: '风之神殿；沃鲁斯水之塔；卡尔纳克城堡与火力船；古代大图书馆；双子分歧之塔；穆亚大森林与长老之树；艾克斯德斯要塞' },
+  { name: '深海与海沟层', sites: '托尔纳水闸运河；沉没沃鲁斯塔；大海沟熔岩地宫' },
+  { name: '地狱与冥界层', sites: '翡翠冥河通道；万魔殿潘地曼尼南；奈落地狱虚无裂隙' },
+  { name: '终局虚无层', sites: '次元之隙复合地宫；终焉虚无核心；鬼子岛八岐神殿；封印神殿 EX 隐藏地宫' },
+]
 
 const vol02Vol23Tab = ref<'vol02' | 'vol23'>('vol02')
 const t06Level = ref(12)
