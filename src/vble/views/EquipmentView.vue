@@ -254,6 +254,23 @@
           </div>
         </div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-3 text-xs" data-vol05-sealed>
+        <div class="font-bold text-amber-300 text-sm">🗡️ §1 十二传说神兵与四大远古石板解封体系（原文）</div>
+        <div class="text-gray-300">在封印之城库扎（Kuza Castle）的深处，沉睡着远古时代封印的 12 件终极神兵。它们被四大远古石板的力量牢牢锁闭：</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+          <div v-for="t in vol05AncientTablets" :key="t.name" class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800">
+            <div class="font-bold text-white">{{ t.name }}</div>
+            <div class="text-gray-300">{{ t.guardian }}</div>
+          </div>
+        </div>
+        <div class="font-bold text-amber-200">解封祭坛 (Sealed Altar)</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+          <div v-for="w in vol05SealedWeapons" :key="w.id" class="p-2 rounded-lg bg-slate-900/90 border border-slate-800 text-gray-300">
+            <span class="font-mono text-cyan-300">{{ w.id }}</span> {{ w.text }}
+          </div>
+        </div>
+        <div class="text-[10px] text-gray-500">§1 原文展示。不裁定 ECO-C05 的 W11 英文名，也不把此处与《16_TAIL_EXCHANGE.md》的石板名称用字差异抹平。</div>
+      </div>
     </div>
 
     <!-- 焦点巨献：至高超越神兵「诸神之黄昏 (Ragnarok)」专属展示展台 -->
@@ -3317,6 +3334,27 @@ const scrollToVol05EquipmentStudio = () => {
 }
 
 const vol05EquipTab = ref<'relics' | 'shops'>('relics')
+
+const vol05AncientTablets = [
+  { name: '石板一：古代金字塔 (Pyramid)', guardian: '守护神兽：梅露吉奴' },
+  { name: '石板二：孤岛神殿 (Island Shrine)', guardian: '守护神兽：温迪戈' },
+  { name: '石板三：大海沟熔岩地宫 (Great Sea Trench)', guardian: '守护神兽：三种族守护魔' },
+  { name: '石板四：伊斯特利大瀑布 (Istory Falls)', guardian: '守护神兽：海龙利维亚桑' }
+]
+const vol05SealedWeapons = [
+  { id: 'W1', text: '石中剑 (Excalibur) - 破邪圣光攻击力 110' },
+  { id: 'W2', text: '佐助之刀 (Sasuke\'s Katana) - 极高暴击与先攻速度' },
+  { id: 'W3', text: '神圣长枪 (Holy Lance) - 龙骑士对龙3倍特攻' },
+  { id: 'W4', text: '与一之弓 (Yoichi\'s Bow) - 乱打穿透率 100%' },
+  { id: 'W5', text: '魔导之杖 (Magus Rod) - 六大属性魔法威力提升50%' },
+  { id: 'W6', text: '符文战斧 (Rune Axe) - 消耗 MP 转化 100% 暴击真伤' },
+  { id: 'W7', text: '阿波罗之竖琴 (Apollo\'s Harp) - 龙与亡灵专属致命死光' },
+  { id: 'W8', text: '大地之锤 (Gaia Hammer) - 挥舞触发全屏地震裂缝' },
+  { id: 'W9', text: '暗杀短刃 (Assassin Dagger) - 25% 概率普通攻击直接即死' },
+  { id: 'W10', text: '法师之袍 (Sage\'s Robe) - 全异常抗性与咏唱加速' },
+  { id: 'W11', text: '防火之盾 (Aegis Shield) - 33% 概率格挡一切魔法伤害' },
+  { id: 'W12', text: '天王之剑 (Brave Blade) - 随零逃跑场次攻击力线性提升至 150' }
+]
 
 const vol05SuperbossRelics = [
   { name: '诸神之黄昏 (Ragnarok)', stats: 'ATK +180 · 全属性+10 · 暴击+30%', source: '次元之隙神龙守护宝箱 / 月之溪谷 B7F', effect: '圣/暗双属性自由共鸣；平砍 20% 触发 Flare；无视 50% 物防，对龙与恶魔 300% 灭绝暴击。' },
