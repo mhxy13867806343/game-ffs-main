@@ -223,6 +223,12 @@
             <div class="text-gray-300">融合 FFV 与 FFD 精髓，光暗水晶阵营对立演进。自由人（Freelancer）为终极全能底座，吸纳所有 Master 属性；经基础五职（战士/武僧/盗贼/白魔/黑魔）分支至骑士、狂战士、武士、忍者、游侠、魔兽使、时魔、药师、赤魔、召唤等，终局汇入模仿师（Mime）与回忆士（Memorist）。</div>
             <div class="text-[10px] text-gray-500">按 VOL.04 §1 原文摘要展示；站点职业数与「48 类 / 26 大 / 21 职」差异仍待裁定，不在此关闭。</div>
           </div>
+          <div class="p-2.5 rounded-lg bg-slate-950/85 border border-rose-500/30 space-y-1 text-[11px]" data-vol04-level-cap>
+            <div class="font-bold text-rose-200">§6 等级突破 255 与数值不截断（原文展示）</div>
+            <div class="text-gray-300">Lv 1～255：S 型平滑曲线；满级 255 基础属性标称 9999，满血标称 65535。</div>
+            <div class="text-gray-300">Lv &gt; 255：废除 9999 clamp；Stat(L) = Stat(255) + max(1, Δ_last) × (L − 255)，其中 Δ_last = Stat(255) − Stat(254)。HP/MP/攻防精神随超限等级平滑跃升。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.04 §6 原文展示；超限计算器见 §13，HP×6 只属于推演台，不是本公式附加合同。</div>
+          </div>
         </div>
 
         <!-- 转职 HP 按比例换算与装备自动回背包 -->
