@@ -212,6 +212,17 @@
             <div class="text-gray-300">AP 保留：各职业 AP 独立保存，转回后继续累计。</div>
             <div class="text-gray-300">剧情锁定：部分剧情段落强制锁定职业，菜单入口置灰并提示原因。</div>
           </div>
+          <div class="p-2.5 rounded-lg bg-slate-950/85 border border-sky-500/30 space-y-1 text-[11px]" data-vol04-blue-rules>
+            <div class="font-bold text-sky-200">§4.1 青魔法研习三大金科玉律（原文展示）</div>
+            <div class="text-gray-300">1. 亲身受击：队伍中必须有装备「学习（Learning）」特性的队员被该法术命中。</div>
+            <div class="text-gray-300">2. 生还判定：受击队员在当前行动结算完毕后必须存活（若被直接击杀则无法领悟）。</div>
+            <div class="text-gray-300">3. 魔兽操纵（Control）诱导：自残或辅助类青魔法（如「白风」「强力守护」「生体突破」）须由魔兽使「操纵」怪物并对主角团队释放。</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-950/85 border border-violet-500/30 space-y-1 text-[11px]" data-vol04-job-tree>
+            <div class="font-bold text-violet-200">§1 职业进阶拓扑摘要（原文展示）</div>
+            <div class="text-gray-300">融合 FFV 与 FFD 精髓，光暗水晶阵营对立演进。自由人（Freelancer）为终极全能底座，吸纳所有 Master 属性；经基础五职（战士/武僧/盗贼/白魔/黑魔）分支至骑士、狂战士、武士、忍者、游侠、魔兽使、时魔、药师、赤魔、召唤等，终局汇入模仿师（Mime）与回忆士（Memorist）。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.04 §1 原文摘要展示；站点职业数与「48 类 / 26 大 / 21 职」差异仍待裁定，不在此关闭。</div>
+          </div>
         </div>
 
         <!-- 转职 HP 按比例换算与装备自动回背包 -->
