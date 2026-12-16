@@ -423,6 +423,13 @@
           </div>
           <div class="text-[10px] text-gray-500">按 VOL.10 §1 原文展示；与 VOL.01 §6 的 44 节拍实机稿并存，不关闭 WLD-C01。</div>
         </div>
+        <div class="lg:col-span-2 p-3.5 rounded-xl bg-slate-950/85 border border-rose-500/30 space-y-2" data-vol10-ch30-climax>
+          <div class="font-bold text-rose-300 text-sm">⚔️ VOL.10 §4 第 30 章虚空城五行碰撞与九大行星星轨（原文展示）</div>
+          <div class="text-gray-300">第 29 章击败言昭后，非之世界坍缩，地球正五行与月球逆五行在次元虚空城产生大碰撞。</div>
+          <div class="text-gray-300">§4.1 合流场景 void_elemental_sanctuary：5 尊超维灵神；对话即战、任意选项强制 5 体同台不可避。金灵反甲、木灵滋养、水灵反射/冰冻、火灵全屏烈焰、土灵嘲讽重击。</div>
+          <div class="text-gray-300">§4.2 星轨顺序：水星（极速双动水银）→ 金星（硫酸温室剧毒）→ 地球（盖亚地核板块冲击）→ 火星（战神赤荒战意）→ 木星（大红斑强电离雷暴）→ 土星（冰晶光环时空停滞）→ 天王星（98 度极轴偏转绝对零度）→ 海王星（超音速大黑斑法力抽干）→ 冥王星（柯伊伯带冥界死宣）→ 日核天座太阳决战（每回合 5 动 / 25 形态 / 全技能 / 拟态心控）。</div>
+          <div class="text-[10px] text-gray-500">按 VOL.10 §4.1 / §4.2 原文展示；行星环境修正推演仍见虚空天体页 §6.2 工坊。</div>
+        </div>
         <div class="lg:col-span-2 p-3.5 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-2" data-vol10-crystal-matrix>
           <div class="font-bold text-cyan-300 text-sm">💎 VOL.10 §2 八大水晶 4+4 立体分布（原文展示）</div>
           <div class="overflow-x-auto max-h-64 overflow-y-auto">
