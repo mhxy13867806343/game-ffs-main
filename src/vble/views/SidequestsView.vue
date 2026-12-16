@@ -316,6 +316,9 @@
               <div class="font-mono font-black text-sm text-emerald-300">{{ racer.odds }}x</div>
             </div>
           </div>
+          <div class="text-[11px] text-cyan-200" data-race07-limits>
+            §6.2：单注上限 999 代币；每日（游戏内 24 小时）最多 20 场。
+          </div>
           <div class="text-[11px] text-gray-400">
             • <strong>SQ-AC-03 / 04 收集联动：</strong>莫古利信件全送达仅触发 1 次传奇邮差徽章；8 架钢琴必须按 Tier 1→8 顺序提升，跳弹不跳级。
           </div>
