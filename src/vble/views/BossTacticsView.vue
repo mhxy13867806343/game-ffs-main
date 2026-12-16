@@ -926,6 +926,28 @@
         </div>
         <div class="text-[10px] text-gray-500">按 VOL.03 §3.1～§3.3 原文展示。</div>
       </div>
+      <div class="p-3 rounded-lg bg-slate-950/85 border border-slate-500/30 space-y-2 text-xs" data-vol03-ai-counter>
+        <div class="font-bold text-slate-200 text-sm">🧠 VOL.03 §4 怪物 AI 决策树与反击堆栈（原文展示）</div>
+        <div class="text-gray-300">回合开始：若停止/麻痹/睡眠则跳过并衰减状态；否则生命值 &lt; 20% 时施展专属狂暴终极技，正常时按仇恨选目标——前排标准物理高伤，后排贯穿魔法或全体化法术。</div>
+        <div class="text-gray-300">反击反应熔断堆栈：单回合反击堆栈上限为 3 深度，超过 3 层直接熔断当前序列，防止反击死循环。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.03 §4 原文展示。</div>
+      </div>
+      <div class="p-3 rounded-lg bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol03-turn-limits>
+        <div class="font-bold text-orange-300 text-sm">⏱ VOL.03 §5 限回合决算与宝箱怪三回合（原文展示）</div>
+        <div class="text-gray-300">剧情 Boss：最低默认 2 回合、最高 9999 回合；队伍等级过高按阶梯削减挑战回合，最低保底 2；达上限未击败则 Game Over。</div>
+        <div class="text-gray-300">全域宝箱怪统一定格 3 回合；未击杀则时空吞噬，Game Over。详细公式见 VOL.11。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.03 §5 原文展示。</div>
+      </div>
+      <div class="p-3 rounded-lg bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol03-battle-events>
+        <div class="font-bold text-lime-300 text-sm">🎲 VOL.03 §6 战斗突发事件与闪避身法（原文展示）</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300">敌方致命问答（四选一）：选错则 HP/MP 折半、全属性削弱 50%、即死或严重混乱/剧毒；战斗不强制中断。</div>
+          <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300">生死剪刀石头布（三局两胜）：我方胜可斩杀或瘫痪重创；敌方胜我方承受等同问答失败的极刑削弱。</div>
+          <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300">软泥怪谱系（黑/黄/红/紫）：普通物理除非超高穿透，否则 99% MISS；须用专属弱点魔法最大化伤害。</div>
+          <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300">全局 MISS 浮字与朝向后撤闪避：未命中跳出 MISS；目标按站位与朝向向身体后方后撤再复位。</div>
+        </div>
+        <div class="text-[10px] text-gray-500">按 VOL.03 §6 原文展示；细则见 VOL.12。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-3 text-xs" data-vol18-five>
         <div class="font-bold text-violet-300 text-sm">📜 §3.2 / §8 其余五项剧情技能（原文展示；保持未开放养成）</div>
         <div class="text-gray-300">依据 §8：六大剧情技能中目前仅【削减 (Attribute Drain / ATTR_DRAIN)】开放养成说明与正式常量引用；其余五项保持原文、原节点高度与禁用状态。</div>
