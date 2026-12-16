@@ -710,6 +710,40 @@
             <div class="text-gray-300 text-[11px]">仅存活成员（HP&gt;0）受创；已倒地不追加。ExplodeDamage = TargetMaxHP × 0.40 + BossMagicAttack × 1.2（可受 Protect/Shell/防御姿态/减伤装备削减）。全员归零则同归于尽 Game Over。</div>
             <div class="text-[10px] text-gray-500">按 VOL.19 §8.1 原文展示；下方全员殉爆推演仍非战役结算运行时。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-yellow-500/40 space-y-2 lg:col-span-2" data-vol19-story-choices>
+            <div class="font-bold text-yellow-200">§9 战斗内三项剧情抉择（原文展示）</div>
+            <div class="text-gray-300 text-[11px]">触发：默认 HP&lt;20% 绝境爆发后的第 1 个回合；ATB 挂起；classic_window 浮现三选项。</div>
+            <div class="overflow-x-auto max-h-64 overflow-y-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="text-yellow-200 border-b border-slate-700 sticky top-0 bg-slate-950">
+                    <th class="py-1 pr-2">抉择</th>
+                    <th class="py-1 pr-2">核心语义</th>
+                    <th class="py-1 pr-2">战局变化</th>
+                    <th class="py-1">自爆与战利品</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="r in vol19StoryChoices" :key="r.id" class="border-b border-slate-800/80 align-top">
+                    <td class="py-1 pr-2 text-amber-200 whitespace-nowrap">{{ r.id }}</td>
+                    <td class="py-1 pr-2 text-white">{{ r.meaning }}</td>
+                    <td class="py-1 pr-2 text-gray-300">{{ r.battle }}</td>
+                    <td class="py-1 text-gray-300">{{ r.loot }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §9.1 / §9.2 原文展示；不建立好感度关系值。</div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-teal-500/40 space-y-2 lg:col-span-2" data-vol19-loot-keys>
+            <div class="font-bold text-teal-200">§10.1 三大掉落类别与五匙之谜（原文展示）</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px]">
+              <div class="p-2 rounded bg-slate-950/80 border border-slate-700 text-gray-300"><span class="text-amber-200 font-bold">剧情信物</span>：死生引渡灵石 / 不朽先祖骨 / 冥界路标——章节通行硬性钥匙。</div>
+              <div class="p-2 rounded bg-slate-950/80 border border-slate-700 text-gray-300"><span class="text-emerald-200 font-bold">高阶素材</span>：幽冥骨尘×3～5、死神灵魄残片×1～2、深渊秘银丝×4～8、虚无结晶×1。</div>
+              <div class="p-2 rounded bg-slate-950/80 border border-slate-700 text-gray-300"><span class="text-rose-200 font-bold">五匙之谜</span>：战后获得 5 把古钥匙；4 假 1 真在结算瞬间动态随机洗牌决定。</div>
+            </div>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §10.1 原文展示；下方五匙洗牌推演仍是展示台。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
             <div class="font-bold text-amber-200">§3.2 / §3.3 六形态弱点加价</div>
             <div class="flex flex-wrap gap-1.5">
@@ -4582,6 +4616,27 @@ const statusDrainLines = computed(() => {
   if (lv === 2) return ['当前 Lv.2 正式比例：普通 35% / 首领 8%', '下级预览：Lv.3（未取得）', '累计升级消耗：10 + 45 = 55 SPP']
   return ['当前 Lv.3 满级正式效果：普通 50% / 首领 12%', '仅当指定削减属性为 HP 时，额外施加 20% 破甲，持续目标自身 2 次有效行动', '累计升级消耗：55 + 105 = 160 SPP', '满级：不显示 Lv.4 预览']
 })
+const vol19StoryChoices = [
+  {
+    id: '【是】缔结契约',
+    meaning: '认可守望使命，柔和平息暴怒',
+    battle: '立即解除 5 倍暴走与全部分身/召唤物；和解胜利；全员【幽冥祝福】战后恢复 50% HP/MP',
+    loot: '免除自爆；掉落【死生引渡灵石】；退回友善 NPC，开启高阶法术兑换',
+  },
+  {
+    id: '【否】彻底斩灭',
+    meaning: '否定其理念，纯粹武力决胜',
+    battle: '暴走不解除，保持 5 倍狂暴；弱点加价由 2.5x 提升至 4.0x；需继续清零剩余 HP',
+    loot: '必定自爆；掉落【死神绝望之镰】或【骸骨统帅战铠】；角色灰飞烟灭',
+  },
+  {
+    id: '【第三解】破阵封印',
+    meaning: '冷静封印力量源泉',
+    battle: '全部分身石化为掩体/炸弹，对主分身造成最大 HP 15% 真实反噬；强化倍率由 5 倍削为 2 倍',
+    loot: '弱化自爆（伤害削减 60%）；解锁【魂影分身】秘典；化为沉默守护魂灯',
+  },
+]
+
 const vol19ShopMagic = [
   { cat: '黑魔法·火系', spells: 'fire, fira, firaga（火炎 / 中火 / 大火）', intent: '单体高伤或全屏灼烧，压制轻甲与弱火角色' },
   { cat: '黑魔法·冰水系', spells: 'blizzard, blizzara, blizzaga（冰冻 / 中冰 / 暴风雪）', intent: '单体穿透与降速，施加迟缓 Debuff' },
