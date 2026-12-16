@@ -617,6 +617,42 @@
       </div>
     </div>
 
+    <!-- VOL.09 §5.1 / §5.2 九大行星战场场景与守卫战技 -->
+    <div class="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-[#17112a]/95 via-[#12162d]/95 to-[#0d1122]/95 border border-indigo-500/40 space-y-4" data-vol09-planetary-arenas>
+      <div class="font-bold text-indigo-300 text-sm">🌌 VOL.09 §5.1 九大行星战场场景 · §5.2 守卫战技（原文展示）</div>
+      <div class="text-gray-300 text-xs">按《09_VOID_CASTLE.md》§5.1 / §5.2 原文照录。VOL.10 §6.2 引力修正矩阵仍见下方独立工坊；本区不改写守卫数值卡，也不关闭 VOID-C01 / C02。</div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+        <div v-for="a in vol09PlanetaryArenas" :key="a.name" class="p-2.5 rounded-lg bg-slate-950/85 border border-slate-800 space-y-1">
+          <div class="font-bold text-white">{{ a.name }}</div>
+          <div class="font-mono text-[10px] text-indigo-300">{{ a.scene }}</div>
+          <div class="text-gray-300">环境视觉：{{ a.visual }}</div>
+          <div v-if="a.audio" class="text-gray-400">音画氛围：{{ a.audio }}</div>
+          <div class="text-amber-200">场景机制：{{ a.mech }}</div>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="text-indigo-200 border-b border-slate-700">
+              <th class="py-1.5 pr-2">行星首领</th>
+              <th class="py-1.5 pr-2">HP</th>
+              <th class="py-1.5 pr-2">核心机制与招式</th>
+              <th class="py-1.5">战术应对要点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="b in vol09PlanetaryBossSkills" :key="b.name" class="border-b border-slate-800/80 align-top">
+              <td class="py-1.5 pr-2 text-white font-medium whitespace-nowrap">{{ b.name }}</td>
+              <td class="py-1.5 pr-2 font-mono text-amber-200 whitespace-nowrap">{{ b.hp }}</td>
+              <td class="py-1.5 pr-2 text-gray-300">{{ b.skills }}</td>
+              <td class="py-1.5 text-gray-300">{{ b.tactics }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="text-[10px] text-gray-500">按 VOL.09 §5.1 / §5.2 原文展示；不是行星战场或 Boss 运行时。</div>
+    </div>
+
     <!-- VOL.10 §6.2 九大行星战场环境修正矩阵 -->
     <div id="vol10-planetary-mods-studio" class="space-y-4">
       <div class="flex items-center justify-between">
@@ -3788,6 +3824,31 @@ const copySlingshotScript = () => {
     if (message) message.success('已复制 Godot 4.6 LTS 引力弹弓源码到剪贴板！')
   }
 }
+
+
+const vol09PlanetaryArenas = [
+  { name: '水星战场 (Mercury Arena)', scene: 'scene/map/planetary_mercury.tscn', visual: '背靠水星超高温灼热背阳面与极寒阴影交界线，地表布满金属水银流淌的陨石坑。', audio: '高频流光粒子、极速空间折跃音效。', mech: '行动条加速 20%，攻速与施法判定极为迅猛。' },
+  { name: '金星战场 (Venus Arena)', scene: 'scene/map/planetary_venus.tscn', visual: '浓厚的黄色超临界二氧化碳与浓硫酸云层，伴随金黄色温室耀光。', audio: '', mech: '全场常驻微弱酸雨腐蚀，每 3 回合削减全员当前 MP。' },
+  { name: '地球/盖亚战场 (Earth / Gaia Arena)', scene: 'scene/map/planetary_earth.tscn', visual: '自外层轨道俯瞰壮丽的蔚蓝地表，周围环绕着漂浮的古代文明浮岛残骸与盖亚晶壁。', audio: '', mech: '重力稳定，生命与自然元素共鸣，土/水伤害提升 25%。' },
+  { name: '火星战场 (Mars Arena)', scene: 'scene/map/planetary_mars.tscn', visual: '铁锈红色的荒凉奥林匹斯山之巅，席卷着遮天蔽日的红色扬尘龙卷。', audio: '', mech: '狂暴斗志场，全员物理暴击率与受伤害同步提升 30%。' },
+  { name: '木星战场 (Jupiter Arena)', scene: 'scene/map/planetary_jupiter.tscn', visual: '置身于大红斑超级气暴外围浮空平台，深紫与橙黄相间的巨型气体漩涡翻滚，雷电贯穿天地。', audio: '', mech: '强对流扰动，周期性随机打乱行动顺位。' },
+  { name: '土星战场 (Saturn Arena)', scene: 'scene/map/planetary_saturn.tscn', visual: '宽广壮观的土星冰晶光环边缘，脚下踩着由数以亿计微细冰石与岩屑汇成的环轨光带。', audio: '', mech: '星环锋芒切割，受到攻击时附带冰属性追加撕裂。' },
+  { name: '天王星战场 (Uranus Arena)', scene: 'scene/map/planetary_uranus.tscn', visual: '青翠幽蓝的甲烷冰巨星，极轴 98 度严重倾斜，空间视觉呈现 90 度倒悬感。', audio: '', mech: '极轴错乱，角色方向键操作反转，单体战技与全体技能目标判定偶尔偏转。' },
+  { name: '海王星战场 (Neptune Arena)', scene: 'scene/map/planetary_neptune.tscn', visual: '深邃湛蓝的暴风外层，超音速暗流形成的时空大黑斑在虚空中旋转。', audio: '', mech: '深海重压，全员敏捷下降，水/冰属性法术伤害翻倍。' },
+  { name: '冥王星战场 (Pluto Arena)', scene: 'scene/map/planetary_pluto.tscn', visual: '柯伊伯带边缘永恒冻土与卡戎双星共舞的灰暗虚空，绝对寂静与冥府彼岸花浮光。', audio: '', mech: '冥府死界，治疗效果降低 30%，光属性驱散黑暗加成。' }
+]
+
+const vol09PlanetaryBossSkills = [
+  { name: '水星守卫·墨丘利', hp: '95,000', skills: '双动极速、水银飞溅、光速瞬步 (回避一切普通物理攻击)', tactics: '依靠必中战技、雷系法术锁定打击' },
+  { name: '金星守卫·维纳斯', hp: '102,000', skills: '硫酸毒雾、致命魅惑 (我方角色陷入混乱)、温室热流', tactics: '配备防混乱与防毒饰品，速战速决' },
+  { name: '地球守卫·盖亚', hp: '120,000', skills: '板块构造挤压 (全体物伤)、地幔护甲 (吸收物理伤害)、地动山摇', tactics: '魔法剑穿透与风属性强力突破' },
+  { name: '火星守卫·阿瑞斯', hp: '115,000', skills: '战神咆哮、护甲粉碎 (防御降为0)、赤红战刃 (连续物理重击)', tactics: '骑士挑衅掩护，后排保持高防御增益' },
+  { name: '木星守卫·朱庇特', hp: '135,000', skills: '大红斑风暴、全屏十亿伏特雷暴、重力聚爆', tactics: '装备雷吸收/减半防具，浮空术避开震波' },
+  { name: '土星守卫·萨图恩', hp: '128,000', skills: '土星环刃斩、时空停滞 (Stop)、环轨重力束缚', tactics: '佩戴防停止饰品，白魔法师预读驱散' },
+  { name: '天王星守卫·乌拉诺斯', hp: '122,000', skills: '极轴反转、绝对零度急冻 (石化冻结)、青蓝脉冲', tactics: '准备解冻药品与圣灵药，火系高阶输出' },
+  { name: '海王星守卫·涅普顿', hp: '130,000', skills: '海王超音速冲击、暗海巨浪、法力抽离 (MP 归零)', tactics: '随身携带万灵药与高级以太，雷系狂暴轰杀' },
+  { name: '冥王星守卫·普路托', hp: '140,000', skills: '黄泉死线、死亡宣告 (Doom 30秒)、寂灭冰霜、冥界引渡', tactics: '缎带免疫即死，白魔预置自动复活 (Reraise)' }
+]
 
 const scrollToVoid23BossStudio = () => {
   const el = document.getElementById('void-castle-23boss-studio')
