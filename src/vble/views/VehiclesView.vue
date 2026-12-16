@@ -4715,7 +4715,7 @@ const simLandingResult = computed(() => {
     return {
       status,
       badge: '● 允许通行并停靠 (Disembark)',
-      fsmTransition: `Riding (${vName}) -> 按下确认键触发 LandingCheck(${row.terrain}) == ● -> 0.4s 淡出进入 Disembark -> OnFoot。`,
+      fsmTransition: `Riding (${vName}) -> 按下下车键触发 LandingCheck(${row.terrain}) == ● -> Disembark（主角落地） -> OnFoot。`,
       afterDisembark: isChocobo
         ? '黄色 / 黑色陆行鸟下车后 3 秒自动跑回 / 飞回出生森林（VH-06 返巢契约）。'
         : '帆船 / 潜艇 / 飞空艇留在当前下车坐标，写入存档 vehicle_positions 并在世界地图标记 ⚓ / ✈ 图标 (VH-04/05)。'
