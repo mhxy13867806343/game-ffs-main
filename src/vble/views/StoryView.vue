@@ -472,6 +472,39 @@
           </div>
           <div class="text-[10px] text-gray-500">按 VOL.10 §3.1 / §3.2 原文展示；下方乘区推演仍只演算 §6.1。</div>
         </div>
+        <div class="lg:col-span-2 p-3.5 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2" data-vol10-map-catalog>
+          <div class="font-bold text-orange-300 text-sm">🗺️ VOL.10 §5 剧情脚本与地图对照表（story_map_catalog.gd 挂接规范 · 原文展示）</div>
+          <div class="overflow-x-auto max-h-72 overflow-y-auto">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead>
+                <tr class="text-orange-200 border-b border-slate-700 sticky top-0 bg-slate-950">
+                  <th class="py-1 pr-2">对应系统</th>
+                  <th class="py-1 pr-2">归属章号</th>
+                  <th class="py-1 pr-2">推荐地图 ID (map_id)</th>
+                  <th class="py-1 pr-2">场景环境 Theme</th>
+                  <th class="py-1">剧情 NPC / 触发光圈</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white whitespace-nowrap">地面·风之水晶</td><td class="py-1 pr-2 text-gray-300 whitespace-nowrap">第 3~4 章</td><td class="py-1 pr-2 font-mono text-cyan-300">wind_peak_sanctuary</td><td class="py-1 pr-2 font-mono text-amber-200">mountain</td><td class="py-1 pr-2 text-gray-300">风之以太共鸣石</td></tr>
+                <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white whitespace-nowrap">天空·木之水晶</td><td class="py-1 pr-2 text-gray-300 whitespace-nowrap">第 5~6 章</td><td class="py-1 pr-2 font-mono text-cyan-300">yggdrasil_canopy</td><td class="py-1 pr-2 font-mono text-amber-200">wood</td><td class="py-1 pr-2 text-gray-300">世界树神核</td></tr>
+                <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white whitespace-nowrap">地下·水之水晶</td><td class="py-1 pr-2 text-gray-300 whitespace-nowrap">第 8~9 章</td><td class="py-1 pr-2 font-mono text-cyan-300">abyssal_trench_shrine</td><td class="py-1 pr-2 font-mono text-amber-200">water</td><td class="py-1 pr-2 text-gray-300">潮汐之锚</td></tr>
+                <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white whitespace-nowrap">地面·火之水晶</td><td class="py-1 pr-2 text-gray-300 whitespace-nowrap">第 11~12 章</td><td class="py-1 pr-2 font-mono text-cyan-300">fire_rock_crucible</td><td class="py-1 pr-2 font-mono text-amber-200">lava</td><td class="py-1 pr-2 text-gray-300">熔岩石像</td></tr>
+                <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white whitespace-nowrap">地球·金之阵眼</td><td class="py-1 pr-2 text-gray-300 whitespace-nowrap">第 14~15 章</td><td class="py-1 pr-2 font-mono text-cyan-300">gear_core_chamber</td><td class="py-1 pr-2 font-mono text-amber-200">factory</td><td class="py-1 pr-2 text-gray-300">黄金主轴轮</td></tr>
+                <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white whitespace-nowrap">地下·土之水晶</td><td class="py-1 pr-2 text-gray-300 whitespace-nowrap">第 19~20 章</td><td class="py-1 pr-2 font-mono text-cyan-300">royal_tomb_depths</td><td class="py-1 pr-2 font-mono text-amber-200">stone</td><td class="py-1 pr-2 text-gray-300">远古泰坦石棺</td></tr>
+                <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white whitespace-nowrap">地下·黑暗水晶</td><td class="py-1 pr-2 text-gray-300 whitespace-nowrap">第 21~22 章</td><td class="py-1 pr-2 font-mono text-cyan-300">shadow_abyss_chasm</td><td class="py-1 pr-2 font-mono text-amber-200">void</td><td class="py-1 pr-2 text-gray-300">永夜黑镜</td></tr>
+                <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white whitespace-nowrap">天空·光明水晶</td><td class="py-1 pr-2 text-gray-300 whitespace-nowrap">第 23~25 章</td><td class="py-1 pr-2 font-mono text-cyan-300">mysidia_sky_altar</td><td class="py-1 pr-2 font-mono text-amber-200">crystal</td><td class="py-1 pr-2 text-gray-300">极光天琴座</td></tr>
+                <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white whitespace-nowrap">地下·雷之水晶</td><td class="py-1 pr-2 text-gray-300 whitespace-nowrap">第 26 章</td><td class="py-1 pr-2 font-mono text-cyan-300">rift_thunder_core</td><td class="py-1 pr-2 font-mono text-amber-200">rift</td><td class="py-1 pr-2 text-gray-300">电离裂缝</td></tr>
+                <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white whitespace-nowrap">月球·逆五行阵</td><td class="py-1 pr-2 text-gray-300 whitespace-nowrap">第 27~29 章</td><td class="py-1 pr-2 font-mono text-cyan-300">lunar_reversal_matrix</td><td class="py-1 pr-2 font-mono text-amber-200">moon</td><td class="py-1 pr-2 text-gray-300">双月逆向法阵</td></tr>
+                <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white whitespace-nowrap">虚空城八水晶</td><td class="py-1 pr-2 text-gray-300 whitespace-nowrap">第 30 章</td><td class="py-1 pr-2 font-mono text-cyan-300">void_crystal_ring_1~8</td><td class="py-1 pr-2 font-mono text-amber-200">void</td><td class="py-1 pr-2 text-gray-300">八大实体水晶交互神像</td></tr>
+                <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white whitespace-nowrap">五行圣所群战</td><td class="py-1 pr-2 text-gray-300 whitespace-nowrap">第 30 章</td><td class="py-1 pr-2 font-mono text-cyan-300">void_five_phases</td><td class="py-1 pr-2 font-mono text-amber-200">void</td><td class="py-1 pr-2 text-gray-300">五行聚合灵碑 (强制战斗)</td></tr>
+                <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white whitespace-nowrap">九大行星星轨</td><td class="py-1 pr-2 text-gray-300 whitespace-nowrap">第 30 章</td><td class="py-1 pr-2 font-mono text-cyan-300">planetary_orbit_1~9</td><td class="py-1 pr-2 font-mono text-amber-200">space</td><td class="py-1 pr-2 text-gray-300">行星轨道光桥传送点</td></tr>
+                <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white whitespace-nowrap">虚空日核·太阳</td><td class="py-1 pr-2 text-gray-300 whitespace-nowrap">第 30 章</td><td class="py-1 pr-2 font-mono text-cyan-300">solar_zenith_throne</td><td class="py-1 pr-2 font-mono text-amber-200">sun</td><td class="py-1 pr-2 text-gray-300">终焉神威日冕光门</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="text-[10px] text-gray-500">按 VOL.10 §5 原文展示；不是地图加载运行时。</div>
+        </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-3">
           <div class="flex items-center justify-between">
             <span class="font-bold text-amber-300 text-sm">☯️ VOL.10 §6 地球正五行 vs 月球逆五行生克乘区推演器</span>
