@@ -512,6 +512,57 @@
           <div class="text-gray-300">§5.3 软泥类怪物只能由对应属性的特殊魔法克制打击；正确属性法术享受属性相性 2.0x ~ 3.0x 暴击级加成，且无视胶质减伤。</div>
           <div class="text-[10px] text-gray-500">按 VOL.12 §5.1～§5.3 原文展示；首发三来源（绿软泥 / 灰软泥 / 黄果冻）的阈值推演仍见上方，四色规划条目不与首发来源混同。问答题目与选项文档未给出，不补写。</div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-rose-500/30 space-y-2 text-xs" data-vol12-quiz-penalty>
+          <div class="font-bold text-rose-300 text-sm">❓ VOL.12 §3 敌方怪物四选一致命问答机制（规则与惩罚矩阵原文展示）</div>
+          <div class="text-gray-300">§3.1 发起方：由当前战场中的首领怪、精英怪或指定主脑怪物代表敌方阵营发起。</div>
+          <div class="text-gray-300">§3.1 交互界面：战斗进入瞬时决断状态，时间轴冻结；屏幕正上方呈现怪物的冷酷质问对白，下方呈现 4 个独立选择支。选项结构：严格为 4 个选项，其中仅有 1 个正确选项，其余 3 个为错误/陷阱选项。题目范畴：涵盖世界观历史、古代晶石法则、怪物生理弱点、逻辑哲学诡辩或两难决断。</div>
+          <div class="text-gray-300">§3.2 如果玩家选中 3 个错误选项之一，立即面临惨烈的多重惩罚组合，由系统根据怪物属性与当前战局严重程度执行判决：</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead>
+                <tr class="text-rose-200 border-b border-slate-700">
+                  <th class="py-1 pr-2">惩罚类型</th>
+                  <th class="py-1 pr-2">结算公式与作用机制</th>
+                  <th class="py-1 pr-2">战术影响与恢复限制</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">生命折半 (HP Halving)</td>
+                  <td class="py-1 pr-2">CurrentHP = ⌊CurrentHP × 0.5⌋</td>
+                  <td class="py-1 pr-2">扣减当前生命值 50%（非最大生命值，保底剩余 1点 HP，不直接死于扣血）。</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">魔力折半 (MP Halving)</td>
+                  <td class="py-1 pr-2">CurrentMP = ⌊CurrentMP × 0.5⌋</td>
+                  <td class="py-1 pr-2">扣减当前 MP 50%，瞬间封杀高阶法术连发与大回复储备。</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">全属性削弱 (All-Stat -50%)</td>
+                  <td class="py-1 pr-2">Stat_eff = ⌊Stat_base × 0.5⌋；覆盖攻击力、防御力、速度、精神、魔攻、魔防</td>
+                  <td class="py-1 pr-2">持续 3~5 个行动轮次。角色输出腰斩、护甲破裂、行动条充能速率大幅减缓。</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">致命处决 (Instant Death)</td>
+                  <td class="py-1 pr-2">Target = Party.Leader 或主要输出者；直接造成真实致死伤害</td>
+                  <td class="py-1 pr-2">在高阶深渊首领或高难试炼中触发，直接判定主角即死，逼迫队伍使用复活手段救场。</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">深度精神混乱 (Confusion)</td>
+                  <td class="py-1 pr-2">施加 confuse 状态，强行攻击友军</td>
+                  <td class="py-1 pr-2">混乱角色在行动时有极高概率砍向同伴，且无法执行精细指令。</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">猛毒浸蚀 (Poison / Toxins)</td>
+                  <td class="py-1 pr-2">施加 poison 状态，每动扣减巨额百分比</td>
+                  <td class="py-1 pr-2">结合 HP 折半，形成致命的存活倒计时压迫。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="text-gray-300">战斗不强制终止保护原则：惩罚结算后，系统决不直接宣判战斗终止或强制中断战斗！即使全员遭受 HP/MP 折半与全属性暴跌，战斗仍在极度恶劣的逆境下继续运行。只有当主角即死且全员被后续敌人攻势全歼时，才由常规胜负判定模块判定败北。</div>
+          <div class="text-[10px] text-gray-500">按 VOL.12 §3.1 / §3.2 原文展示规则与惩罚矩阵；具体问答题目与选项文档未给出，不补写，也不做成问答交互。9.1 首发温和矩阵仍见上方说明卡。</div>
+        </div>
       </div>
     </div>
 
