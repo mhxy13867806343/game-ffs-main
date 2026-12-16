@@ -376,6 +376,28 @@
             </div>
             <div class="text-[10px] text-rose-300">按 VOL.01 §7 原文展示。WLD-C01 / WLD-C02 仍未裁定关闭；§9 命名台账不得当作已统一。WLD-C03 掩码与停靠矩阵互补口径照录。</div>
           </div>
+          <div class="p-3.5 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2" data-vol01-acceptance>
+            <div class="font-bold text-teal-300 text-sm">✅ VOL.01 §8 验收标准（原文展示）</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="text-teal-200 border-b border-slate-700">
+                    <th class="py-1 pr-2">编号</th>
+                    <th class="py-1 pr-2">验收项</th>
+                    <th class="py-1">判定方式</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="r in vol01Acceptance" :key="r.id" class="border-b border-slate-800/80 align-top">
+                    <td class="py-1 pr-2 font-mono text-teal-200 whitespace-nowrap">{{ r.id }}</td>
+                    <td class="py-1 pr-2 text-white">{{ r.item }}</td>
+                    <td class="py-1 text-gray-300">{{ r.how }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-[10px] text-gray-500">按 VOL.01 §8 原文展示；本表是验收清单原文，不是引擎已通过证明。</div>
+          </div>
           </div>
         </div>
       </div>
@@ -3694,6 +3716,14 @@ const vol01Consistency = [
     rule: '两者互补：掩码定义「能否经过」，停靠矩阵定义「能否下车」',
   },
 ]
+const vol01Acceptance = [
+  { id: 'WLD-AC-01', item: '44 个主线节拍按序单向推进，不发生回退或跳节拍丢失门禁', how: '从 ch00_king_order 逐拍推进至 ch12_epilogue，每拍雷达坐标与目标 NPC 均准确匹配 §6' },
+  { id: 'WLD-AC-02', item: 'ch00_arrive_temple 达成前，loc_wind_altar (720,200) 保持门禁锁定', how: '未达成时靠近风祀台不可进入；达成后立即解禁' },
+  { id: 'WLD-AC-03', item: 'ch08_ruined_kingdom 与 ch08_knight_returns 门禁严格联动 13 卷古王陵', how: '分别验证陵墓入口与英灵授课前置' },
+  { id: 'WLD-AC-04', item: '剧情演出期间摇杆移动输入被锁定，对白每行中文不超过 36 字', how: '触发任意过场演出，方向键不改变主角坐标，文本无越框截断' },
+  { id: 'WLD-AC-05', item: 'Safe Landing 防卡死回弹算法在非法落点时 100% 回到最近合法平原 Tile', how: '构造海面/山峰非法读档坐标，加载后角色落于曼哈顿距离最近的 0x04 平原格' },
+]
+
 
 
 
