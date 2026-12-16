@@ -632,6 +632,18 @@
       <div class="p-4 rounded-xl bg-slate-950/85 border border-purple-500/30 space-y-3 text-xs">
         <div class="font-bold text-purple-300 text-sm">☠️ VOL.19 六形态弱点加价 · HP&lt;20% 500% 超载 · 分身隔离 · 五匙洗牌推演</div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-purple-500/40 space-y-2 lg:col-span-2" data-vol19-hexa-forms>
+            <div class="font-bold text-purple-200">§3.1 默认形态与 5 大元素特化形态定义（原文展示）</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
+              <div class="text-gray-300"><span class="text-amber-200 font-mono">形态 0</span> 默认形态（平衡均质态 / Neutral Balance）：全属性按标准数值平均分配；全元素抗性均为基准 1.0 倍。</div>
+              <div class="text-gray-300"><span class="text-rose-300 font-mono">形态 1</span> 火之形态 (Pyre Form - 烈焰焚尽)：火抗承伤倍率降至 0.2，物攻与火魔攻提升 40%；水属性承伤加价至 2.5 倍。外观：烈焰骸骨 / 狱火镰刃。</div>
+              <div class="text-gray-300"><span class="text-sky-300 font-mono">形态 2</span> 水之形态 (Abyssal Form - 冥水激荡)：水抗承伤倍率降至 0.2，魔防与生命缓回提升 35%；雷/风承伤加价至 2.5 倍。外观：冥水幽骨 / 霜渊死神。</div>
+              <div class="text-gray-300"><span class="text-emerald-300 font-mono">形态 3</span> 风雷形态 (Storm Form - 疾风奔雷)：敏捷、闪避与 ATB 流速提升 60%，雷风抗降至 0.2；大地/重力承伤加价至 2.5 倍。外观：迅疾疾风 / 雷霆骨刃。</div>
+              <div class="text-gray-300"><span class="text-amber-300 font-mono">形态 4</span> 大地形态 (Geode Form - 磐石重铠)：物防与地抗提高 80%，免疫击退与破甲；火与熔解类承伤加价至 2.5 倍。外观：坚岩骨盾 / 重力死神。</div>
+              <div class="text-gray-300"><span class="text-violet-300 font-mono">形态 5</span> 幽暗形态 (Erebus Form - 极恶暗影)：暗属性伤害完全吸收并转化为自身 HP，吸血与暴击率提升 50%；圣属性承伤加价至 3.0 倍，不死系治疗反转伤害提高 50%。外观：暗影骨刺 / 虚无死神。</div>
+            </div>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §3.1 原文展示；下方 §3.2 / §3.3 推演台仍用加价属性与倍率按钮，二者对照不互相改写。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
             <div class="font-bold text-amber-200">§3.2 / §3.3 六形态弱点加价</div>
             <div class="flex flex-wrap gap-1.5">
