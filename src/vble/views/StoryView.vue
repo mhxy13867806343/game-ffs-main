@@ -324,6 +324,32 @@
             </div>
             <div class="text-[10px] text-gray-500">按 VOL.01 §6.2 原文展示；联动表述照录文档，不另开引擎门禁运行时。</div>
           </div>
+          <div class="p-3.5 rounded-xl bg-slate-950/85 border border-rose-500/30 space-y-2" data-vol01-beats-late>
+            <div class="font-bold text-rose-300 text-sm">📜 VOL.01 §6.3 后期阶段 Late（ch08 ~ ch12，共 17 节拍）（原文展示）</div>
+            <div class="overflow-x-auto max-h-72 overflow-y-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="text-rose-200 border-b border-slate-700 sticky top-0 bg-slate-950">
+                    <th class="py-1 pr-2">节拍 ID</th>
+                    <th class="py-1 pr-2">章节与标题</th>
+                    <th class="py-1 pr-2">地图 ID</th>
+                    <th class="py-1 pr-2">地图名称</th>
+                    <th class="py-1">关键事件 / 跨卷合同绑定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="r in vol01BeatsLate" :key="r.id" class="border-b border-slate-800/80">
+                    <td class="py-1 pr-2 font-mono text-amber-200 whitespace-nowrap">{{ r.id }}</td>
+                    <td class="py-1 pr-2 text-white whitespace-nowrap">{{ r.title }}</td>
+                    <td class="py-1 pr-2 font-mono text-cyan-300 whitespace-nowrap">{{ r.mapId }}</td>
+                    <td class="py-1 pr-2 text-gray-300">{{ r.mapName }}</td>
+                    <td class="py-1 text-gray-300">{{ r.note }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-[10px] text-gray-500">按 VOL.01 §6.3 原文展示；跨卷绑定照录文档指针，不在此扩写 VOL.13/14 引擎合同。</div>
+          </div>
           </div>
         </div>
       </div>
@@ -3600,6 +3626,26 @@ const vol01BeatsMiddle = [
   { id: 'ch07_massacre', title: '第七章·血洗贫民区', mapId: 'sand_moon_slum', mapName: '沙月城·下层贫民窟', note: '帝国卫队突袭事件' },
   { id: 'ch07_counterattack', title: '第七章·剧院反扑', mapId: 'sand_moon_stage', mapName: '沙月大剧院·中央舞台', note: '夺回沙月城控制权' },
 ]
+const vol01BeatsLate = [
+  { id: 'ch08_ruined_kingdom', title: '第八章·故国废墟', mapId: 'old_kingdom', mapName: '古王都遗迹·断壁广场', note: '完成后开启古王陵 ToTomb 门禁（13 卷 §1）' },
+  { id: 'ch08_qianluo_lineage', title: '第八章·王脉血统', mapId: 'old_temple', mapName: '古王都·宗庙圣堂', note: '揭示王室血脉真相' },
+  { id: 'ch08_knight_returns', title: '第八章·忠誓不灭', mapId: 'old_camp', mapName: '古王陵·英灵墓室', note: '完成后解锁 npc_o_ghost_hero 徽章赠礼与 Cover/圣光斩授课前置（13 卷 §4）' },
+  { id: 'ch09_shadow_isle', title: '第九章·孤岛暗影', mapId: 'shadow_isle', mapName: '暗影孤岛·渡口', note: '跨海登陆暗影岛' },
+  { id: 'ch09_two_stories', title: '第九章·双子镜影', mapId: 'shadow_hall', mapName: '暗影圣堂·双生回廊', note: '光暗双队记忆交叠' },
+  { id: 'ch09_leave_unconfirmed', title: '第九章·阵眼破损', mapId: 'shadow_isle', mapName: '暗影孤岛·祭坛', note: '阵眼崩解撤离' },
+  { id: 'ch10_mysidia', title: '第十章·秘法之都', mapId: 'mysidia_city', mapName: '密西迪亚·学者广场', note: '进入密西迪亚高阶课程区域（14 卷）' },
+  { id: 'ch10_half_mask', title: '第十章·半面假相', mapId: 'mysidia_library', mapName: '密西迪亚·古籍秘库', note: '揭露言昭半面假相' },
+  { id: 'ch10_twilight_reunion', title: '第十章·双队共鸣', mapId: 'mysidia_tower', mapName: '密西迪亚·观星高塔', note: '光暗两队正式合流' },
+  { id: 'ch11_eight_rifts', title: '第十一章·八重裂隙', mapId: 'void_rift', mapName: '次元裂隙·外环回廊', note: '突破八重空间裂隙' },
+  { id: 'ch11_new_crystal', title: '第十一章·新晶重塑', mapId: 'void_rift', mapName: '次元裂隙·共鸣祭坛', note: '重铸始源水晶辉光' },
+  { id: 'ch11_empty_armor', title: '第十一章·宿命空铠', mapId: 'void_gate', mapName: '虚无之门·断界桥', note: '跨越宿命残影' },
+  { id: 'ch12_vata_path', title: '第十二章·终焉神道', mapId: 'void_core', mapName: '终焉虚无核心·神道', note: '踏入最终决战回廊' },
+  { id: 'ch12_emperor_yan_zhao', title: '第十二章·伪神陨落', mapId: 'void_throne', mapName: '虚无王座·第一形态', note: '击败伪神形态言昭' },
+  { id: 'ch12_chaos_yan_zhao', title: '第十二章·混沌真身', mapId: 'void_core_deep', mapName: '虚无深渊·终焉奇点', note: '击败混沌真身言昭' },
+  { id: 'ch12_twins_saved', title: '第十二章·破晓黎明', mapId: 'void_eden', mapName: '始源伊甸·双月交汇', note: '拯救双生宿主' },
+  { id: 'ch12_epilogue', title: '第十二章·双月新生', mapId: 'world_rebirth', mapName: '新生晨辉·展望台', note: '终局尾声与二周目解锁' },
+]
+
 
 
 
