@@ -351,6 +351,28 @@
               <div v-if="sqPianoTier >= 8" class="text-amber-200" data-song07-effect>§3：「英雄之歌」（Hero's Song，战斗中全员攻防精神与等级每轮持续自动递增）。</div>
             </div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-emerald-500/30 space-y-2 text-xs" data-vol07-mognet>
+            <div class="font-bold text-emerald-300 text-sm">📮 VOL.07 §2 莫古利通信网与邮差信使（原文展示）</div>
+            <div class="text-gray-300">全流程信件，串联起光暗两界莫古利一族的亲情羁绊。向邮差莫古领取信件与信差包，穿越大地图跨界送达边境莫古，拆信触发隐藏背景剧情对话并解锁信使成就徽章；奖励含盗贼极速斗篷 / 缎带护符。</div>
+            <div class="text-gray-300">送达全部信件后，莫古利长老将亲自授予「传奇邮差徽章」（逃跑率提升 25%，迷宫中步数遇敌间隔翻倍）。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.07 §2 原文展示；上方送达计数仍是展示台。</div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol07-piano>
+            <div class="font-bold text-amber-300 text-sm">🎹 VOL.07 §3 全球城镇钢琴大师考级（原文展示）</div>
+            <div class="text-gray-300">世界各大城镇酒馆或民宅中摆放 8 架名贵钢琴；每弹奏一架，造诣提升一阶：</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px]">
+              <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">Tier 1（宁静村）：断断续续的单音练习曲</div>
+              <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">Tier 2（沃鲁斯王都）：基础和弦奏鸣</div>
+              <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">Tier 3（卡尔纳克）：欢快的民间舞曲</div>
+              <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">Tier 4（贾科尔城镇）：优美的行板小夜曲</div>
+              <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">Tier 5（雷格斯要塞）：复杂的快板变奏曲</div>
+              <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">Tier 6（穆亚村庄）：深沉的哀伤挽歌</div>
+              <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">Tier 7（幻影隐秘之村）：高难度即兴交响华彩</div>
+              <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">Tier 8（海盗密窟深处）：达到 Piano Master 最高境界！</div>
+            </div>
+            <div class="text-gray-300">大师回报：成为钢琴大师后，前往巴利亚城镇拜访隐退的吟游诗人，正式传授「英雄之歌」（Hero's Song，战斗中全员攻防精神与等级每轮持续自动递增）。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.07 §3 原文展示；上方顺序考级仍是展示台。</div>
+          </div>
         </div>
       </div>
     </div>
