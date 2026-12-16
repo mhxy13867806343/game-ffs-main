@@ -284,6 +284,26 @@
             <div class="text-gray-300">跳字系统：暴击伤害字体放大 150%，带金黄轮廓；弱点伤害标记“WEAK”标签；受到吸收伤害显示绿色向上浮动。</div>
             <div class="text-[10px] text-gray-500">按 VOL.08 §1.2 原文展示；跳字徽章资格推演仍见属性页 §9 工坊，勿与通关 S/A/B/C 徽章混读。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-indigo-500/30 space-y-2 text-xs" data-vol08-save-slots>
+            <div class="font-bold text-indigo-300 text-sm">💾 §3.1 3 槽位数据结构与校验和（原文字段展示）</div>
+            <div class="text-gray-300">槽位字段照录：slot_id、save_time、checksum、current_beat、play_time_seconds、gold、map_context（map_id / player_position / facing_direction）、party、inventory、bestiary_flags、quest_progress。</div>
+            <div class="font-mono text-[11px] text-cyan-200 whitespace-pre-wrap leading-relaxed">{
+  "slot_id": 1,
+  "save_time": "2026-09-07T20:30:00",
+  "checksum": "a1b2c3d4e5f6...",
+  "current_beat": 42,
+  "play_time_seconds": 38400,
+  "gold": 125000,
+  "map_context": { "map_id": "res://scene/map/other_cave_scene.tscn", "player_position": [440.0, 550.0], "facing_direction": "down" }
+}</div>
+            <div class="text-[10px] text-gray-500">按 VOL.08 §3.1 原文示例字段展示；checksum 算法未在本卷规定，不得写成 SHA-256 合同。本块不是真实读档写盘。</div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-fuchsia-500/30 space-y-2 text-xs" data-vol08-save-failover>
+            <div class="font-bold text-fuchsia-300 text-sm">🛡️ §3.2 容灾备份与防卡模回弹（原文展示）</div>
+            <div class="text-gray-300">每次写盘采用“写临时文件 .tmp -> 校验完整性 -> 原子重命名覆盖”机制，杜绝断电坏档。</div>
+            <div class="text-gray-300">读档时若检测到角色坐标处于非法碰撞块内部，自动触发安全区坐标重置（Safe Landing Fallback）。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.08 §3.2 原文展示；与上方存档迁移/自动存档推演互补，仍非真实 I/O。</div>
+          </div>
         </div>
       </div>
 
