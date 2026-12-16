@@ -203,6 +203,29 @@
               </div>
             </div>
           </div>
+          <div class="pt-2 space-y-3" data-vol02-trap-matrix>
+            <div class="font-bold text-lime-300 text-sm">🛡️ §3.2 陷阱与危害防护矩阵（原文展示）</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="text-lime-200 border-b border-slate-700">
+                    <th class="py-1.5 pr-2">陷阱类型</th>
+                    <th class="py-1.5 pr-2">地貌表现</th>
+                    <th class="py-1.5 pr-2">触发效果</th>
+                    <th class="py-1.5">免疫对策</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="row in vol02TrapMatrix" :key="row.type" class="border-b border-slate-800/80 align-top">
+                    <td class="py-1.5 pr-2 text-white font-medium whitespace-nowrap">{{ row.type }}</td>
+                    <td class="py-1.5 pr-2 text-gray-300">{{ row.look }}</td>
+                    <td class="py-1.5 pr-2 text-gray-300">{{ row.effect }}</td>
+                    <td class="py-1.5 text-gray-300">{{ row.immune }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2">
           <div class="font-bold text-orange-300 text-sm">🌋 DNG-AC-05 大海沟熔岩地板步损推演（每步 50 HP）</div>
@@ -4718,6 +4741,33 @@ const vol02NetherworldParts = [
   {
     title: '奈落深渊 (Abyssal Void)',
     body: '冥皇·哈迪斯（三形态对决），守护着吸血神兵【血之剑 (Blood Sword)】与 8 阶终极黑魔法【至高核爆 (Flare Tier 8)】。'
+  }
+]
+
+const vol02TrapMatrix = [
+  {
+    type: '隐形落穴（Pitfalls）',
+    look: '视觉与普通地块无异',
+    effect: '跌入下层地宫，全员损失当前 HP 的 20%',
+    immune: '风水师被动“洞悉陷阱”或盗贼“警惕”'
+  },
+  {
+    type: '熔岩与毒沼（Lava/Poison）',
+    look: '翻滚气泡的红/紫地块',
+    effect: '移动扣血 50/步，概率中毒',
+    immune: '风水师“轻步”（Light Step）或全员浮空（Float）'
+  },
+  {
+    type: '尖刺翻板（Spike Floors）',
+    look: '周期性伸缩的铁刺',
+    effect: '被刺穿造成中量物理伤害并硬直 1 秒',
+    immune: '抓住尖刺收回间歇按节拍跨步'
+  },
+  {
+    type: '传送魔方（Warp Cubes）',
+    look: '虚空漂浮的发光立方体',
+    effect: '随机打乱队伍落脚点至迷宫入口或怪物巢穴',
+    immune: '依照特定颜色序列依次触摸'
   }
 ]
 
