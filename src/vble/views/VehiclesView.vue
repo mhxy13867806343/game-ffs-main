@@ -331,6 +331,49 @@
           </div>
         </div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-emerald-500/30 space-y-3 text-xs" data-vol06-early>
+        <div class="font-bold text-emerald-300 text-sm">🐥 §2 陆行鸟四大生态族群与森林网络（原文）</div>
+        <div class="text-gray-300">全域分布有 7 处隐秘陆行鸟森林（Chocobo Forests），四大族群各司其职：</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          <div v-for="c in vol06ChocoboFamilies" :key="c.name" class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-0.5">
+            <div class="font-bold text-white">{{ c.name }}</div>
+            <div v-for="(l, i) in c.lines" :key="i" class="text-gray-300">• {{ l }}</div>
+          </div>
+        </div>
+        <div class="font-bold text-emerald-300 text-sm pt-2">🧭 §3 迷宫探索机制：隐藏暗道与宝箱雷达（原文）</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-0.5 text-gray-300">
+            <div class="font-bold text-white">3.1 半透暗道穿透着色器（Hidden Passages Shader）</div>
+            <div>• 地宫墙壁中隐藏着不规则的穿透暗道（Secret Paths）。</div>
+            <div>• 视觉反馈：当主角靠近暗道入口（1格以内）时，墙壁 Tile 触发渐变透明度（Alpha 从 1.0 衰减至 0.35），露出内部通道轮廓。</div>
+            <div>• 职业被动感知：队伍中有盗贼或装备“探查隐藏通道”特技时，全屏隐藏暗道在小地图上常驻高亮显示为金色虚线。</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-0.5 text-gray-300">
+            <div class="font-bold text-white">3.2 勘探者罗盘与宝箱声光雷达（Treasure Radar &amp; Compass）</div>
+            <div>• HUD 显示：屏幕右上角配置“探险罗盘”，实时显示当前地下城的两项统计值：Dungeon Completion = (Opened Chests + Discovered Secret Rooms) / (Total Chests + Total Secret Rooms) × 100%</div>
+            <div>• 雷达声光脉冲：当玩家距离未开启宝箱在 5 格半径以内，罗盘指针发出急促的微弱金光，并伴随清脆的“嘀——嘀——”声呐脉冲反馈。</div>
+          </div>
+        </div>
+        <div class="font-bold text-emerald-300 text-sm pt-2">🛏️ §4 休息与恢复系统（Rest &amp; Recovery System）（原文）</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-0.5 text-gray-300">
+            <div class="font-bold text-white">4.1 城镇宿屋（Inns）</div>
+            <div>• 各城镇宿屋价格根据地区危险度呈阶梯增长（新手村 10 Gil -&gt; 王都 50 Gil -&gt; 边境要塞 200 Gil -&gt; 幻影之村 1000 Gil）。</div>
+            <div>• 入睡播放经典《最终幻想》晚安交响短曲，清除所有死亡（K.O.）、石化、中毒等全量异常，并将 HP 与 MP 补满至 100%。</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-0.5 text-gray-300">
+            <div class="font-bold text-white">4.2 野外宿营道具（Tents &amp; Cottages）</div>
+            <div>• 帐篷（Tent）：只能在大地图或迷宫内的“闪耀水晶光环安全区（Save Point）”使用。恢复全员 1000 HP 与 100 MP。</div>
+            <div>• 小屋（Cottage）：顶级宿营装备，功效等同于高级宿屋，直接全员 100% 满血满蓝满状态恢复。</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-0.5 text-gray-300">
+            <div class="font-bold text-white">4.3 迷宫安全区晶石（Save Point Crystals）</div>
+            <div>• 迷宫深处设置有漂浮的白色发光晶石，该区域绝对不会触发遇敌。</div>
+            <div>• 玩家可在晶石旁打开系统菜单执行主存档（Save）写入，或使用帐篷进行状态休整。</div>
+          </div>
+        </div>
+        <div class="text-[10px] text-gray-500">以上为 §2～§4 原文展示，不是骑乘、雷达或休息的运行时。</div>
+      </div>
     </div>
 
     <!-- 核心统计概览卡片 -->
@@ -4736,6 +4779,13 @@ const simLandingResult = computed(() => {
     afterDisembark: '无法进入该地形格。'
   }
 })
+
+const vol06ChocoboFamilies = [
+  { name: '黄色陆行鸟（Yellow Chocobo）', lines: ['最基础的陆上坐骑，奔跑速度为主角步行速度的 2.0 倍。', '特权：骑乘期间绝对不触发任何野外遇敌战斗。', '限制：下鸟后陆行鸟会自动跑回出生森林，需重新捕捉。'] },
+  { name: '白色陆行鸟（White Chocobo）', lines: ['森林守护神兽，无法骑乘。', '交互特权：对话后施展圣光洗礼，瞬间补满全队所有角色的 MP（野外最佳法力续航补给点）。'] },
+  { name: '黑色陆行鸟（Black Chocobo）', lines: ['拥有飞翔能力的特殊异种。可低空飞越一般山脉与茂密丛林。', '着陆限制：只能降落在墨绿色的密林（Dense Forest）中，无法在平原或沙漠强行着陆。'] },
+  { name: '胖陆行鸟（Fat Chocobo）', lines: ['仓库保管员。对森林草丛使用“基萨尔野菜（Gysahl Greens）”后自地下钻出，提供多达 256 格的永久物品仓库管理。'] }
+]
 
 const vol06AcceptanceList = [
   { code: 'VH-01', title: '陆行鸟/飞空艇 0 遇敌', rule: '骑乘黄鸟、黑鸟、魔导飞空艇或星际艇连续移动 2000 步，随机遇敌计数 = 0' },
