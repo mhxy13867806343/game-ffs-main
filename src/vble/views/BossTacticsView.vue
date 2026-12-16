@@ -744,6 +744,36 @@
             </div>
             <div class="text-[10px] text-gray-500">按 VOL.19 §10.1 原文展示；下方五匙洗牌推演仍是展示台。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-indigo-500/40 space-y-2 lg:col-span-2" data-vol19-spp-matrix>
+            <div class="font-bold text-indigo-200">§11 养成资源结算：SPP / AP / EXP / 金币（原文展示）</div>
+            <div class="text-gray-300 text-[11px]">SPP：专属剧情六技（克隆/预判/削减/重载/阵线交接/战意共鸣）Lv.0→3，升级消耗 10 / 45 / 105。AP：底层 ap 字段（经典 JP），职业 1～20 级与被动树。EXP / 金币：基础等级与购买力。</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="text-indigo-200 border-b border-slate-700">
+                    <th class="py-1 pr-2">抉择路线</th>
+                    <th class="py-1 pr-2">SPP</th>
+                    <th class="py-1 pr-2">AP</th>
+                    <th class="py-1 pr-2">EXP</th>
+                    <th class="py-1 pr-2">金币</th>
+                    <th class="py-1">养成倾斜</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="r in vol19SppMatrix" :key="r.route" class="border-b border-slate-800/80 align-top">
+                    <td class="py-1 pr-2 text-amber-200 whitespace-nowrap">{{ r.route }}</td>
+                    <td class="py-1 pr-2 font-mono text-cyan-300">{{ r.spp }}</td>
+                    <td class="py-1 pr-2 font-mono text-cyan-300">{{ r.ap }}</td>
+                    <td class="py-1 pr-2 font-mono text-cyan-300">{{ r.exp }}</td>
+                    <td class="py-1 pr-2 font-mono text-cyan-300">{{ r.gold }}</td>
+                    <td class="py-1 text-gray-300">{{ r.tilt }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-gray-300 text-[11px]">§11.3 真钥匙宝库二次爆发：VaultBonus = { SPP: +50, Team_AP: +100, Gold: +20,000 }。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §11.1 / §11.2 / §11.3 原文展示；不是真实结算发奖。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
             <div class="font-bold text-amber-200">§3.2 / §3.3 六形态弱点加价</div>
             <div class="flex flex-wrap gap-1.5">
@@ -4616,6 +4646,12 @@ const statusDrainLines = computed(() => {
   if (lv === 2) return ['当前 Lv.2 正式比例：普通 35% / 首领 8%', '下级预览：Lv.3（未取得）', '累计升级消耗：10 + 45 = 55 SPP']
   return ['当前 Lv.3 满级正式效果：普通 50% / 首领 12%', '仅当指定削减属性为 HP 时，额外施加 20% 破甲，持续目标自身 2 次有效行动', '累计升级消耗：55 + 105 = 160 SPP', '满级：不显示 Lv.4 预览']
 })
+const vol19SppMatrix = [
+  { route: '【是】和平和解', spp: '+40', ap: '+80', exp: '12,000', gold: '5,000 G', tilt: '剧情神技导向：规避自爆，巨额 SPP' },
+  { route: '【否】死战歼灭', spp: '+20', ap: '+160', exp: '30,000', gold: '15,000 G', tilt: '职业战力导向：高风险超巨额 AP' },
+  { route: '【第三解】战术封印', spp: '+30', ap: '+120', exp: '20,000', gold: '8,000 G', tilt: '智取均衡：SPP 与 AP 兼得' },
+]
+
 const vol19StoryChoices = [
   {
     id: '【是】缔结契约',
