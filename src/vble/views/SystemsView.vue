@@ -242,6 +242,20 @@
             <div class="text-amber-200">二周目继承（NG+）— 可选重置：等级与装备（可勾选“继承”开启无双割草，或“重置”开启硬核限制挑战模式）。</div>
             <div class="text-[10px] text-gray-500">按 VOL.08 §4.3 原文展示；§6 分数区间与公式仍以上方计分器为准。不得把「全继承特权」写成合同。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs" data-vol08-encyclopedias>
+            <div class="font-bold text-cyan-300 text-sm">📚 §4.1 四大图鉴卷轴（原文展示）</div>
+            <div class="text-gray-300">1. 魔物图鉴（Bestiary）：记录 128 种怪物的击败次数、弱点、掉落与偷盗槽位。</div>
+            <div class="text-gray-300">2. 职业特技图鉴（Job Codex）：记录全部 48 职业特技与融合技解锁状态。</div>
+            <div class="text-gray-300">3. 装备图鉴（Arsenal）：已获得的武器、防具与饰品属性。</div>
+            <div class="text-gray-300">4. 地理游记（World Atlas）：全球城镇、迷宫与隐藏森林探索率。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.08 §4.1 原文展示；条数与名称以本卷为准，不与导航栏魔物图鉴「148 怪」等入口计数混写为同一合同。</div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-emerald-500/30 space-y-2 text-xs" data-vol08-i18n>
+            <div class="font-bold text-emerald-300 text-sm">🌐 §4.2 多语言国际化排版规范（原文展示）</div>
+            <div class="text-gray-300">采用 JSON 字典键值对映射，全面覆盖简体中文（zh_CN）、繁体中文（zh_TW）、英语（en_US）与日语（ja_JP）。</div>
+            <div class="text-gray-300">文本渲染器内置动态折行（Dynamic Word Wrapping）与多字节字符防截断算法，确保英文长单词不发生中途截断、日文平假名自然换行。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.08 §4.2 原文展示；本块不是可切换语言的运行时，亦不声称门户已接通四语包。</div>
+          </div>
         </div>
       </div>
 
