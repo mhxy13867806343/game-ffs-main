@@ -289,7 +289,7 @@
                 <span class="font-bold text-white">{{ enc.battle }} · {{ enc.place }}</span>
                 <span class="font-mono text-rose-300">{{ enc.hp }}</span>
               </div>
-              <div class="font-mono text-emerald-300">🎁 偷盗: {{ enc.steal }}</div>
+              <div class="font-mono text-emerald-300">🎁 {{ enc.battle === '第 4 战' ? '掉落' : '偷盗' }}: {{ enc.steal }}</div>
               <div v-if="bosGenjiBattles.includes(enc.battle)" class="flex items-center gap-2 pt-1">
                 <button type="button" class="px-2 py-0.5 rounded border border-emerald-500/50 bg-emerald-900/40 text-emerald-100 cursor-pointer" @click="bosSteal(enc.battle)">100% 偷盗测试</button>
                 <span class="font-mono text-[10px]" :class="bosStolen[enc.battle] ? 'text-emerald-300' : 'text-gray-500'">{{ bosStealMsg[enc.battle] || '未偷盗' }}</span>

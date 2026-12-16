@@ -14,11 +14,11 @@ export interface Vol03GilgameshBattle {
 }
 
 export const vol03GilgameshBattles: Vol03GilgameshBattle[] = [
-  { battle: '第 1 战', place: '艾克斯德斯城地牢', hp: '2,000 HP', steal: '★ 源氏护手 (Genji Gloves)' },
+  { battle: '第 1 战', place: '卡尔纳克地牢阻击', hp: '2,000 HP', steal: '★ 源氏护手 (Genji Gloves)' },
   { battle: '第 2 战', place: '大桥死斗 (Big Bridge)', hp: '6,500 HP', steal: '英雄药 (Hero Drink)' },
-  { battle: '第 3 战', place: '泽扎船队甲板 (与恩奇都)', hp: '12,000 HP', steal: '★ 源氏之盔 (Genji Helm)' },
+  { battle: '第 3 战', place: '泽萨舰队袭击船舷 (与恩奇都)', hp: '12,000 HP', steal: '★ 源氏之盔 (Genji Helm)' },
   { battle: '第 4 战', place: '艾克斯德斯要塞顶层', hp: '24,000 HP', steal: '伪石中剑 (Excalipoor)' },
-  { battle: '第 5 战', place: '次元之隙·幻影回廊', hp: '38,000 HP', steal: '★ 源氏之盾 (Genji Shield)' },
+  { battle: '第 5 战', place: '次元之隙 钟楼', hp: '38,000 HP', steal: '★ 源氏之盾 (Genji Shield)' },
   { battle: '第 6 战', place: '次元之隙·死灵法师战协战', hp: '55,000 HP', steal: '★ 源氏之铠 (Genji Armor)' }
 ]
 
