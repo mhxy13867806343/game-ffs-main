@@ -4395,7 +4395,7 @@ const vol03BossSheet = [
   { tier: 'T1', id: 'liquid-flame', name: '液态火焰 (Liquid Flame)', location: '卡尔纳克火力船 动力核心', hp: '3,000', phases: '3', weakness: '弱冰 / 吸火 (BOS-AC-02)', loot: '炎之水晶残片、炎之戒' },
   { tier: 'T2', id: 'archaeoavis', name: '古代始祖龙 (Archaeoavis)', location: '朗卡浮空遗迹 核心中枢', hp: '6,400 + 2,500', phases: '5', weakness: '四形态轮换 + 亡灵第5形态 (BOS-AC-03)', loot: '飞空艇部件、金发饰' },
   { tier: 'T2', id: 'amazon-leviathan-drake', name: '远古翠绿羽蛇神', location: '亚马逊丛林 雨林古树冠', hp: '28,000', phases: '2', weakness: '弱冰、弱风', loot: '翠羽长弓、蛇神鳞甲、24,000G' },
-  { tier: 'T2~T4', id: 'gilgamesh', name: '吉尔伽美什', location: '大桥 / 舰队 / 要塞 / 次元之隙', hp: '2,000 ~ 55,000', phases: `${vol03GilgameshBattles.length} (${vol03GilgameshBattles.length}战)`, weakness: `无元素弱点 / ${vol03GenjiSetItems.length}战可偷源氏套`, loot: '源氏护手/盔/盾/铠、伪石中剑' },
+  { tier: 'T2~T4', id: 'gilgamesh', name: '吉尔伽美什', location: '大桥 / 舰队 / 要塞 / 次元之隙', hp: '2,000 ~ 55,000', phases: `${vol03GilgameshBattles.length} (${vol03GilgameshBattles.length}战)`, weakness: `无元素弱点 / ${vol03GenjiSetItems.length}战可偷源氏套`, loot: '源氏盾/铠/兜/护手、伪石中剑' },
   { tier: 'T3', id: 'bounty-a-king-chimera', name: '强化奇美拉', location: '混沌神殿 南侧中央通道', hp: '18,500', phases: '2', weakness: '弱水、弱冰', loot: '耐火斗篷、护盾指环、35,000G' },
   { tier: 'T3', id: 'exdeath', name: '艾克斯德斯 (Exdeath)', location: '艾克斯德斯要塞 虚空王座', hp: '32,768', phases: '3', weakness: '弱圣 (神圣属性)', loot: '次元之隙传送门开启' },
   { tier: 'T3', id: 'abyssal-kraken-cthulhu', name: '深渊海怪·克拉肯', location: '陨星之礁 水下大殿 (远期)', hp: '52,000', phases: '3', weakness: '极弱雷、弱冰 (BOS-C03)', loot: '海皇三叉戟、克拉肯墨囊、42,000G' },
@@ -4403,7 +4403,7 @@ const vol03BossSheet = [
   { tier: 'T4', id: 'bounty-s-death-eye', name: '死神之眼 (Death Eye)', location: '混沌神殿 深处暗廊 (NG+)', hp: '42,000', phases: '2', weakness: '弱圣与圣水 (不死系)', loot: '钻石胸甲、盗贼小手、100,000G' },
   { tier: 'T4', id: 'shinryu', name: '神龙 (Shinryu)', location: '次元之隙 宝箱怪陷阱', hp: '55,500', phases: '1', weakness: '弱龙特攻 / 开局大海啸 (BOS-AC-05)', loot: '龙之纹章、诸神之黄昏' },
   { tier: 'T4', id: 'omega', name: '欧米茄 (Omega)', location: '次元之隙 机械瀑布洞窟', hp: '55,537', phases: '1', weakness: '弱雷 / 吸收其余全元素', loot: '欧米茄勋章' },
-  { tier: 'T4', id: 'cross-world-reaper-judge', name: '深渊死神判官', location: '虚无裂隙 灵魂审判之秤', hp: '135,000', phases: '3', weakness: '弱物理贯穿、每5回合天平裁决', loot: '死神大镰、裁决圣袍、80,000G' },
+  { tier: 'T4', id: 'cross-world-reaper-judge', name: '深渊死神判官', location: '虚无裂隙 灵魂审判之秤', hp: '135,000', phases: '3', weakness: '弱物理贯穿、弱时空逆流', loot: '死神大镰、裁决圣袍、80,000G' },
   { tier: 'T4', id: 'neo-exdeath', name: '新·艾克斯德斯', location: '次元之隙 终焉虚无核心', hp: '220,000 (4部位)', phases: '2', weakness: '4部位弱点各异', loot: '通关殿堂、二周目真·深渊解锁' }
 ]
 
