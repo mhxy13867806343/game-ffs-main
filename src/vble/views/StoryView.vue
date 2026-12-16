@@ -238,6 +238,16 @@
               </div>
             </div>
           </div>
+          <div class="pt-2 space-y-2" data-vol01-npc>
+            <div class="font-bold text-emerald-300 text-sm">👥 VOL.01 §3 全局 NPC 交互网络（原文展示）</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
+              <div v-for="n in vol01NpcTypes" :key="n.title" class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1">
+                <div class="font-bold text-white">{{ n.title }}</div>
+                <div class="text-gray-300">{{ n.body }}</div>
+              </div>
+            </div>
+            <div class="text-gray-300 text-xs">§3.2：碰撞体交互热区 48×48 像素；主角正对 NPC 并在 1 格距离内按下确认键即可触发。交互开始时 NPC 转向主角；交互结束 3 秒后恢复巡逻或原朝向。</div>
+          </div>
           </div>
         </div>
       </div>
@@ -3466,6 +3476,12 @@ const vol01Act4Chapters = [
   { title: 'Chapter 10: 沉没秘宝与失落神殿（Beats 73~80）', places: '沉没沃鲁斯塔（sunken_walse_tower） -> 金字塔（pyramid_ruins） -> 孤岛神殿（island_shrine）。', events: '7 分钟水下闭气获得模仿师晶石；四大远古石板收集与封印神兵解封仪式。', boss: '石板守护兽梅露吉奴（Melusine）、温迪戈（Wendigo）。' },
   { title: 'Chapter 11: 双月溪谷与神兵试炼（Beats 81~88）', places: '天空要塞（flying_fortress） -> 月之地下溪谷（lunar_subterrane）。', events: '飞空艇宇宙航行改造；双月登陆；击破自律防卫 CPU；拔出王者之剑、诸神之黄昏。', boss: '防卫 CPU、巴哈姆特百万核爆试炼、白龙与暗黑巴哈姆特。' },
   { title: 'Chapter 12: 次元之隙与终焉虚无（Beats 89~96）', places: '幻影之村（mirage_village） -> 次元之隙（dimensional_rift） -> 虚无核心（void_core）。', events: '幻影之村补给禁忌法术；突破次元沙海与钟楼；吉尔伽美什自爆救主；终极魔王新艾克斯德斯湮灭决战。', boss: '死灵法师、欧米茄/神龙（可选）、新艾克斯德斯（Neo Exdeath）。' }
+]
+
+const vol01NpcTypes = [
+  { title: '1. 常驻型 NPC（Resident）', body: '商店老板、旅店前台、教会神父。始终响应基础交互。' },
+  { title: '2. 时序演进型 NPC（Progressive）', body: '如学者伊德、希德工程师、海盗头子法利斯部下。随章节推进在不同城镇间位移。' },
+  { title: '3. 伏笔型 NPC（Foreshadowing）', body: '如酒馆角落的黑衣人、幻影之村的神秘老人。在特定章节前保持沉默，触发特定事件后开启隐藏商道。' }
 ]
 
 const vol01Act1Chapters = [
