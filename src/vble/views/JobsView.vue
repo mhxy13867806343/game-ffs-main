@@ -229,6 +229,68 @@
             <div class="text-gray-300">Lv &gt; 255：废除 9999 clamp；Stat(L) = Stat(255) + max(1, Δ_last) × (L − 255)，其中 Δ_last = Stat(255) − Stat(254)。HP/MP/攻防精神随超限等级平滑跃升。</div>
             <div class="text-[10px] text-gray-500">按 VOL.04 §6 原文展示；超限计算器见 §13，HP×6 只属于推演台，不是本公式附加合同。</div>
           </div>
+          <div class="p-2.5 rounded-lg bg-slate-950/85 border border-fuchsia-500/30 space-y-1.5 text-[11px] lg:col-span-2" data-vol04-fusion>
+            <div class="font-bold text-fuchsia-200">§3 跨职业融合技全谱系（原文展示）</div>
+            <div class="text-gray-300">当特定职业达到指定等级并在战斗中同时触发特定技能时，将自动觉醒终极融合技：</div>
+            <div class="overflow-x-auto max-h-64 overflow-y-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="text-fuchsia-200 border-b border-slate-700 sticky top-0 bg-slate-950">
+                    <th class="py-1 pr-2">融合技名称</th>
+                    <th class="py-1 pr-2">激活职业与技能前置</th>
+                    <th class="py-1 pr-2">消耗</th>
+                    <th class="py-1">技能效果与伤害乘区</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-slate-800/80 align-top">
+                    <td class="py-1 pr-2 text-white whitespace-nowrap">魔法剑·核爆乱打</td>
+                    <td class="py-1 pr-2 text-gray-300">魔剑士 L4 + 游侠“乱打”</td>
+                    <td class="py-1 pr-2 text-amber-200 whitespace-nowrap">40 MP</td>
+                    <td class="py-1 text-gray-300">连续 4 发无视防御的无属性核爆利刃，单体总倍率 8.0x</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/80 align-top">
+                    <td class="py-1 pr-2 text-white whitespace-nowrap">至高终焉核爆 (Grand Flare)</td>
+                    <td class="py-1 pr-2 text-gray-300">黑魔法师 L6 + 时魔“重力”</td>
+                    <td class="py-1 pr-2 text-amber-200 whitespace-nowrap">64 MP</td>
+                    <td class="py-1 text-gray-300">引爆全屏空间坍塌，敌全员受到无属性特大真伤并附带 100% 减速</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/80 align-top">
+                    <td class="py-1 pr-2 text-white whitespace-nowrap">天使圣灵洗礼 (Angel's Grace)</td>
+                    <td class="py-1 pr-2 text-gray-300">白魔法师 L6 + 诗人“英雄歌”</td>
+                    <td class="py-1 pr-2 text-amber-200 whitespace-nowrap">50 MP</td>
+                    <td class="py-1 text-gray-300">全员满血复活，恢复 100% HP/MP 并附加 3 回合自动回血与护盾</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/80 align-top">
+                    <td class="py-1 pr-2 text-white whitespace-nowrap">虚空百裂居合 (Void Slash)</td>
+                    <td class="py-1 pr-2 text-gray-300">武士“居合斩” + 忍者“影分身”</td>
+                    <td class="py-1 pr-2 text-amber-200 whitespace-nowrap">0 MP</td>
+                    <td class="py-1 text-gray-300">8 个分身全屏拔刀，对全场目标进行 70% 概率即死判定，不死免疫者受 9999 物理贯穿伤</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/80 align-top">
+                    <td class="py-1 pr-2 text-white whitespace-nowrap">龙王破灭击 (Dragon's Ruin)</td>
+                    <td class="py-1 pr-2 text-gray-300">龙骑士“跳跃” + 召唤士“巴哈姆特”</td>
+                    <td class="py-1 pr-2 text-amber-200 whitespace-nowrap">75 MP</td>
+                    <td class="py-1 text-gray-300">化身巨龙自九天直击，造成全场火与光复合 5.5x 爆裂伤害</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/80 align-top">
+                    <td class="py-1 pr-2 text-white whitespace-nowrap">神丹破限 (Limit Break Potion)</td>
+                    <td class="py-1 pr-2 text-gray-300">药师“调合” + 武僧“查克拉”</td>
+                    <td class="py-1 pr-2 text-amber-200 whitespace-nowrap">1 圣水 + 1 龙牙</td>
+                    <td class="py-1 text-gray-300">单体队员 HP 上限永久翻倍至 99999，攻击力提升 100%，持续 5 回合</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-[10px] text-gray-500">按 VOL.04 §3 原文展示；觉醒条件与倍率推演见召唤兽页 §12.1，本卡不是战斗运行时。</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-950/85 border border-cyan-500/30 space-y-1 text-[11px]" data-vol04-memorist>
+            <div class="font-bold text-cyan-200">§5 回忆士与无界属性分配（原文展示）</div>
+            <div class="text-gray-300">回忆士定义：失忆战士纳哈特（Nacht）的专属终极职业，不依赖常规等级数值矩阵。</div>
+            <div class="text-gray-300">世界记忆碎片：全域隐藏 128 枚记忆碎片（分布于古战场、墓碑、密室宝箱、高难任务）。</div>
+            <div class="text-gray-300">自由点数池：每收集 1 枚碎片，获得 5 点自由分配点（Strength, Agility, Stamina, Spirit, Magic）。玩家可打造纯敏捷瞬杀流或纯精神超频法师。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.04 §5 原文展示；WLD-C02 命名台账不在此重开或裁定。</div>
+          </div>
         </div>
 
         <!-- 转职 HP 按比例换算与装备自动回背包 -->
