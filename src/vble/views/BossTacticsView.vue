@@ -851,6 +851,81 @@
         </div>
         <div class="text-[10px] text-gray-500">按 VOL.03 §1.4～§1.6 原文展示。</div>
       </div>
+      <div class="p-3 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol03-gilgamesh>
+        <div class="font-bold text-amber-300 text-sm">⚔️ VOL.03 §2 吉尔伽美什宿命战役全录（原文展示）</div>
+        <div class="text-gray-300">传奇武人吉尔伽美什是横跨全流程的关键战术宿命对手，贯穿 8 次战役：</div>
+        <div class="overflow-x-auto max-h-72 overflow-y-auto">
+          <table class="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr class="text-amber-200 border-b border-slate-700 sticky top-0 bg-slate-950">
+                <th class="py-1 pr-2">战役场次</th>
+                <th class="py-1 pr-2">遭遇地点</th>
+                <th class="py-1 pr-2">核心机制与台词演出</th>
+                <th class="py-1">关键掉落与偷盗秘宝</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-800/80 align-top">
+                <td class="py-1 pr-2 text-white whitespace-nowrap">第一战</td>
+                <td class="py-1 pr-2 text-gray-300">卡尔纳克地牢阻击</td>
+                <td class="py-1 pr-2 text-gray-300">初次试探，HP 扣减 50% 后逃跑</td>
+                <td class="py-1 text-gray-300">偷盗：源氏之护手（Genji Glove）</td>
+              </tr>
+              <tr class="border-b border-slate-800/80 align-top">
+                <td class="py-1 pr-2 text-white whitespace-nowrap">第二战</td>
+                <td class="py-1 pr-2 text-gray-300">大桥之战 (Big Bridge)</td>
+                <td class="py-1 pr-2 text-gray-300">战意激昂，半血触发“金刚不坏”四重增益（加速/物防/魔防/加速）</td>
+                <td class="py-1 text-gray-300">偷盗：英雄之药；BGM《决战在即之大桥》名曲</td>
+              </tr>
+              <tr class="border-b border-slate-800/80 align-top">
+                <td class="py-1 pr-2 text-white whitespace-nowrap">第三战</td>
+                <td class="py-1 pr-2 text-gray-300">泽萨舰队袭击船舷</td>
+                <td class="py-1 pr-2 text-gray-300">召唤助手“恩奇都”（Enkidu）协同攻击，风与白魔法互助</td>
+                <td class="py-1 text-gray-300">偷盗：源氏之盔（Genji Helm）</td>
+              </tr>
+              <tr class="border-b border-slate-800/80 align-top">
+                <td class="py-1 pr-2 text-white whitespace-nowrap">第四战</td>
+                <td class="py-1 pr-2 text-gray-300">艾克斯德斯要塞 8 楼</td>
+                <td class="py-1 pr-2 text-gray-300">伪石中剑事件！拔出“Excalipoor”砍向主角仅造成 1 点伤害，被艾克斯德斯放逐次元裂隙</td>
+                <td class="py-1 text-gray-300">掉落：伪石中剑 Excalipoor</td>
+              </tr>
+              <tr class="border-b border-slate-800/80 align-top">
+                <td class="py-1 pr-2 text-white whitespace-nowrap">第五战</td>
+                <td class="py-1 pr-2 text-gray-300">次元之隙 钟楼</td>
+                <td class="py-1 pr-2 text-gray-300">与主角化敌为友前夕的切磋，展示剑舞与跳跃</td>
+                <td class="py-1 text-gray-300">偷盗：源氏之盾（Genji Shield）</td>
+              </tr>
+              <tr class="border-b border-slate-800/80 align-top">
+                <td class="py-1 pr-2 text-white whitespace-nowrap">第六战 (决战)</td>
+                <td class="py-1 pr-2 text-gray-300">虚无深渊魔王护法战</td>
+                <td class="py-1 pr-2 text-gray-300">宿命自爆救主！当主角面对不可战胜的死灵法师时，吉尔伽美什突入战场，自爆同归于尽破除结界</td>
+                <td class="py-1 text-gray-300">偷盗：源氏之铠（Genji Armor，凑齐源氏四件套）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="text-[10px] text-gray-500">按 VOL.03 §2 原文展示；表内六场与文首「8 次」口径以白皮书为准，本卡不补写未列出的场次。</div>
+      </div>
+      <div class="p-3 rounded-lg bg-slate-950/85 border border-fuchsia-500/30 space-y-2 text-xs" data-vol03-superboss>
+        <div class="font-bold text-fuchsia-300 text-sm">🐉 VOL.03 §3 至尊超级隐藏首领（原文展示）</div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-2">
+          <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 space-y-1">
+            <div class="font-bold text-white">§3.1 欧米茄 (Omega)</div>
+            <div class="text-gray-300">物理防御 254，魔法防御 150，常驻反射结界。每回合行动 2 次；首回合波动炮按全员最大 HP 50% 真实伤害并剧毒。受物理必反击火箭飞拳（濒死混乱）；受雷电以外魔法反击核爆。</div>
+            <div class="text-gray-400">解法：火焰之戒吸火；爱之歌或诱导停止；二刀流魔法剑·雷电乱打穿甲斩杀。</div>
+          </div>
+          <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 space-y-1">
+            <div class="font-bold text-white">§3.2 神龙 (Shinryu)</div>
+            <div class="text-gray-300">开局先制全屏大海啸 7000~8000 水属性伤害。后续吹雪、原子射线、毒气吐息与轮盘赌（即死）。</div>
+            <div class="text-gray-400">解法：入场前全员珊瑚之戒将大海啸转为生命吸收；龙骑士飞龙神枪（对龙 3 倍）配合龙剑与狂暴战斧。必掉诸神之黄昏（Ragnarok）。</div>
+          </div>
+          <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 space-y-1">
+            <div class="font-bold text-white">§3.3 八岐大蛇 (Yamata-no-Orochi)</div>
+            <div class="text-gray-300">八头轮流苏醒：火、冰、雷、毒、地、风、光、暗。当前头颅赋本体对应属性 100% 吸收，对对极属性 4 倍弱点。须按属性轮转矩阵逐一破头。</div>
+          </div>
+        </div>
+        <div class="text-[10px] text-gray-500">按 VOL.03 §3.1～§3.3 原文展示。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-3 text-xs" data-vol18-five>
         <div class="font-bold text-violet-300 text-sm">📜 §3.2 / §8 其余五项剧情技能（原文展示；保持未开放养成）</div>
         <div class="text-gray-300">依据 §8：六大剧情技能中目前仅【削减 (Attribute Drain / ATTR_DRAIN)】开放养成说明与正式常量引用；其余五项保持原文、原节点高度与禁用状态。</div>
