@@ -195,6 +195,17 @@
             </div>
           </div>
           <div class="text-[10px] text-gray-500">按 VOL.01 §1.1 / §1.2 原文展示。WLD-C02 命名台账见英雄页，本批不裁定。</div>
+          <div class="pt-2 space-y-2" data-vol01-act1>
+            <div class="font-bold text-cyan-300 text-sm">📖 VOL.01 §2 篇章一：水晶异变与破碎之声（Chapters 1 ~ 3 原文）</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
+              <div v-for="ch in vol01Act1Chapters" :key="ch.title" class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1">
+                <div class="font-bold text-white">{{ ch.title }}</div>
+                <div class="text-amber-200">地点：{{ ch.places }}</div>
+                <div class="text-gray-300">核心事件：{{ ch.events }}</div>
+                <div class="text-rose-200">Boss 战役：{{ ch.boss }}</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -3405,6 +3416,27 @@ onUnmounted(() => {
   window.removeEventListener(STUDIO_TAB_EVENT, onVolStoryStudioTab)
 })
 
+
+const vol01Act1Chapters = [
+  {
+    title: 'Chapter 1: 始源微风与碎裂之兆（Beats 01~08）',
+    places: '宁静村（village_quiet） -> 始源神殿（shrine_origin） -> 风之神殿（wind_shrine）。',
+    events: '国王出巡风之神殿失联；主角队伍遭遇微型大黄蜂与强盗；风之水晶碎裂，初阶职业（战士、武僧、白魔、黑魔、盗贼）觉醒。',
+    boss: '翼龙幼龙（Wing Raptor），学会防御阶段反击。'
+  },
+  {
+    title: 'Chapter 2: 运河悲歌与沉水之塔（Beats 09~16）',
+    places: '托尔纳运河（torna_canal） -> 海盗密窟（pirate_cave） -> 沃鲁斯城（walse_castle） -> 沃鲁斯水之塔（walse_tower）。',
+    events: '海龙西尔多拉为护送主角突破水闸漩涡牺牲；水之塔倒塌倒计时；水之水晶粉碎，时魔道士、狂战士、骑士觉醒。',
+    boss: '海兽卡鲁拉博斯（Karlabos）、加鲁拉水象（Garula）。'
+  },
+  {
+    title: 'Chapter 3: 蒸汽烈焰与城堡崩塌（Beats 17~24）',
+    places: '卡尔纳克城镇（karnak_town） -> 火力蒸汽船（fire_ship） -> 卡尔纳克城堡（karnak_castle）。',
+    events: '魔导抽取水晶过载；火力船引擎暴走；卡尔纳克城堡 10 分钟限时脱出战；火之水晶碎裂，赤魔道士、魔剑士、魔兽使觉醒。',
+    boss: '液态火焰（Liquid Flame）、军曹铁爪（Iron Claw）。'
+  }
+]
 
 const vol01WorldPhases = [
   { title: '第一世界（光之世界）', body: '繁华的城镇、四座元素神殿（风之神殿、沃鲁斯水之塔、卡尔纳克火之船、朗卡浮空土之遗迹）。水晶逐渐出现裂痕并依次粉碎，每一次粉碎均伴随地貌巨变与职业晶石碎片觉醒。' },
