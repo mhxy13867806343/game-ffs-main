@@ -171,6 +171,20 @@
             </div>
           </div>
         </div>
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-3" data-vol02-landmarks>
+          <div class="font-bold text-cyan-300 text-sm">📜 §2 其余标志性地宫机制原文展示（无 DNG-AC 编号；非验收）</div>
+          <div class="text-gray-300 text-xs">下列四卡按 §2.1 / §2.3 / §2.4 / §2.8 原文照录。上方五张仍对照 §5 / §7 验收编号；本区不印「✅ 验收」，也不改写 DNG-C01 / C02 或分叉塔同步窗口。</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div v-for="card in vol02LandmarkMechanics" :key="card.sec" class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1.5 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-white">{{ card.title }}</span>
+                <span class="font-mono text-[10px] text-cyan-300">{{ card.sec }}</span>
+              </div>
+              <div v-for="(line, i) in card.lines" :key="card.sec + '-' + i" class="text-gray-300 leading-relaxed">{{ line }}</div>
+            </div>
+          </div>
+          <div class="text-[10px] text-gray-500">按 VOL.02 §2 原文展示；不是地宫运行时。§2.8「诸神之黄昏」地点口径见 §6 DNG-C02，本批不裁定。</div>
+        </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2">
           <div class="font-bold text-orange-300 text-sm">🌋 DNG-AC-05 大海沟熔岩地板步损推演（每步 50 HP）</div>
           <div class="flex flex-wrap gap-3">
@@ -4672,6 +4686,46 @@ onUnmounted(() => {
   window.removeEventListener(STUDIO_TAB_EVENT, onVol02Vol23StudioTab)
 })
 
+
+const vol02LandmarkMechanics = [
+  {
+    sec: '§2.1',
+    title: '沃鲁斯塔水之水晶防卫战 (Walse Tower)',
+    lines: [
+      '空间结构：共 5 层垂直螺旋水梯，背景伴有高压涌泉喷溅。',
+      '环境交互：水流推动机制（按特定方向强制滑行 2 格）、第 4 层水闸开关可反转水流流向。',
+      'Boss 战役：加鲁拉水象（Garula），反击冲撞机制。战后水之水晶粉碎，掉落碎片觉醒：时魔道士、骑士、狂战士。'
+    ]
+  },
+  {
+    sec: '§2.3',
+    title: '古代大图书馆与移动书架谜题 (Ancient Library)',
+    lines: [
+      '空间结构：地下回廊共有 4 个书架矩阵区域。',
+      '机关题型：按下墙面机关，巨型古代魔导书架发生横向位移，拼接出隐藏书梯与秘宝储藏室。',
+      '禁书怪物：书架中的敌人 Page 32/Page 64/Page 128 会根据等级施展“等级5即死”（Level 5 Death）与“等级4缩小”，青魔法师研习的最佳圣地。'
+    ]
+  },
+  {
+    sec: '§2.4',
+    title: '朗卡浮空遗迹与空战攻坚 (Ronka Ruins)',
+    lines: [
+      '攻坚阶段一（飞空艇空战拦截）：飞空艇围绕浮空要塞机动，消灭左舷火箭炮（Rocket Launcher）、右舷火炎炮（Flame Thrower）及要塞主炮（Soul Cannon）。主炮蓄力“波动炮”倒计时，需在 3 回合内使用雷属性攻击灌伤使其瘫痪。',
+      '攻坚阶段二（要塞核心迷宫）：5 层浮空机械回廊，包含浮空浮桥、传送激光带。击败土之水晶守卫原型防卫者（Archeoaevis），土之水晶碎裂，游侠、忍者、风水师觉醒。'
+    ]
+  },
+  {
+    sec: '§2.8',
+    title: '月之地下溪谷 12 层终极探索 (Lunar Subterrane)',
+    lines: [
+      '拓扑规格：直通双月核心的 12 层终焉深渊，隐藏着历代最凶险的守护兽与十二封印终极神兵：',
+      'B5F：白龙守护“村雨”（Murasame）。',
+      'B7F：暗黑巴哈姆特守护“诸神之黄昏”（Ragnarok）。',
+      'B9F：水龙与风暴守卫“圣枪”（Holy Lance）。',
+      'B12F：虚妄之镜与塞姆斯/泽罗姆斯（Zeromus）终焉决战，必须使用“水晶之光”破除虚妄真实形态。'
+    ]
+  }
+]
 
 const vol02SpecialDungeonRules = [
   {
