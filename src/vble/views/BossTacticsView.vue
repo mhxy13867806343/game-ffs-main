@@ -644,6 +644,26 @@
             </div>
             <div class="text-[10px] text-gray-500">按 VOL.19 §3.1 原文展示；下方 §3.2 / §3.3 推演台仍用加价属性与倍率按钮，二者对照不互相改写。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-cyan-500/40 space-y-2 lg:col-span-2" data-vol19-summon-pools>
+            <div class="font-bold text-cyan-200">§4 全图鉴怪物与既往 Boss 召唤体系（原文展示）</div>
+            <div class="text-gray-300 text-[11px]">除分身外，掌握【万象唤灵与往昔因果召徕】。战斗中可通过特技《冥门大开》、《唤骨集众》或《因果回响》从三大池库召唤：</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px]">
+              <div class="p-2 rounded bg-slate-950/80 border border-slate-700">
+                <div class="text-amber-200 font-bold mb-1">从者自身池</div>
+                <div class="text-gray-300">骷髅刀客、白骨护卫、暗影镰灵、飞颅幽火；示例 black_skeleton 徘徊黑铁骷髅、reaper_shadow 影镰精魄。功能：护卫、嘲讽、替死或小范围自爆骚扰。</div>
+              </div>
+              <div class="p-2 rounded bg-slate-950/80 border border-slate-700">
+                <div class="text-emerald-200 font-bold mb-1">常规魔物图鉴池</div>
+                <div class="text-gray-300">从普通怪物库随机或定向拉取 1~2 只；继承原本攻击特性与异常（毒、麻痹、石化）。文档举例：徘徊黑铁骷髅、荒野毒狼、石化蜥蜴、深海鱼人、帝国斥候等。</div>
+              </div>
+              <div class="p-2 rounded bg-slate-950/80 border border-slate-700">
+                <div class="text-rose-200 font-bold mb-1">往昔 Boss 亡魂池</div>
+                <div class="text-gray-300">仅已击败 Boss 进入候选池。以幽冥残影显化；最大生命为原本 30%～50%，保留标志性技能与 AI。文档举例：加兰、阿斯托斯、海盗船长、熔岩巨兽。</div>
+              </div>
+            </div>
+            <div class="text-gray-300 text-[11px]">§4.2 容量：召唤前计算网格权重；boss/large 亡魂需足够空位，否则降级 small/medium。冷却 3～4 回合；同场既往 Boss 亡魂最多同时 1 尊。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §4.1 / §4.2 原文展示；不是可运行的召唤沙盘。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
             <div class="font-bold text-amber-200">§3.2 / §3.3 六形态弱点加价</div>
             <div class="flex flex-wrap gap-1.5">
