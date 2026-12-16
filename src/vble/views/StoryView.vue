@@ -404,6 +404,48 @@
 
       <!-- Tab 2: VOL.10 地球正五行 vs 月球逆五行乘区推演 & VOL.24 补充色盘状态机 -->
       <div v-else class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+        <div class="lg:col-span-2 p-3.5 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-2" data-vol10-crystal-matrix>
+          <div class="font-bold text-cyan-300 text-sm">💎 VOL.10 §2 八大水晶 4+4 立体分布（原文展示）</div>
+          <div class="overflow-x-auto max-h-64 overflow-y-auto">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead>
+                <tr class="text-cyan-200 border-b border-slate-700 sticky top-0 bg-slate-950">
+                  <th class="py-1 pr-2">水晶</th>
+                  <th class="py-1 pr-2">维度</th>
+                  <th class="py-1 pr-2">章节</th>
+                  <th class="py-1 pr-2">地图/场景</th>
+                  <th class="py-1 pr-2">节点与守护</th>
+                  <th class="py-1">战利品/觉醒</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="r in vol10Crystals" :key="r.name" class="border-b border-slate-800/80 align-top">
+                  <td class="py-1 pr-2 text-white whitespace-nowrap">{{ r.name }}</td>
+                  <td class="py-1 pr-2 text-amber-200 whitespace-nowrap">{{ r.dim }}</td>
+                  <td class="py-1 pr-2 text-gray-300">{{ r.chapters }}</td>
+                  <td class="py-1 pr-2 font-mono text-cyan-300">{{ r.maps }}</td>
+                  <td class="py-1 pr-2 text-gray-300">{{ r.node }}</td>
+                  <td class="py-1 text-emerald-200">{{ r.loot }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="text-[10px] text-gray-500">按 VOL.10 §2.1 / §2.2 原文展示。</div>
+        </div>
+        <div class="lg:col-span-2 p-3.5 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2" data-vol10-wuxing-nodes>
+          <div class="font-bold text-lime-300 text-sm">🌍 VOL.10 §3 地球正五行与月球逆五行阵眼（原文展示）</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <div class="text-amber-200 font-bold mb-1">§3.1 地球正五行</div>
+              <div v-for="n in vol10EarthNodes" :key="n.name" class="text-gray-300 mb-1"><span class="text-white">{{ n.name }}</span> — {{ n.detail }}</div>
+            </div>
+            <div>
+              <div class="text-violet-200 font-bold mb-1">§3.2 月球逆五行</div>
+              <div v-for="n in vol10MoonNodes" :key="n.name" class="text-gray-300 mb-1"><span class="text-white">{{ n.name }}</span> — {{ n.detail }}</div>
+            </div>
+          </div>
+          <div class="text-[10px] text-gray-500">按 VOL.10 §3.1 / §3.2 原文展示；下方乘区推演仍只演算 §6.1。</div>
+        </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-3">
           <div class="flex items-center justify-between">
             <span class="font-bold text-amber-300 text-sm">☯️ VOL.10 §6 地球正五行 vs 月球逆五行生克乘区推演器</span>
@@ -3716,6 +3758,31 @@ const vol01Consistency = [
     rule: '两者互补：掩码定义「能否经过」，停靠矩阵定义「能否下车」',
   },
 ]
+const vol10Crystals = [
+  { name: '风之水晶', dim: '地面', chapters: '第 1～4 章（始源与龙骑篇）', maps: 'origin_temple / longqi_nest', node: '帝国猎龙队封锁高风天顶，风之以太激荡', loot: '龙骑士、白魔道士' },
+  { name: '火之水晶', dim: '地面', chapters: '第 10～12 章（黑甲与烬堡篇）', maps: 'ash_keep / 火矶要塞熔炉', node: '火将鲍高芬借火之水晶熔炼魔剑', loot: '魔剑士、赤魔道士' },
+  { name: '木之水晶', dim: '天空', chapters: '第 5～6 / 13～15 章（世界树与织造篇）', maps: 'yggdrasil / factory_lab 浮空天阶', node: '生机之树穿透云霄，水晶驻留最高天冠', loot: '猎人、学者/记忆师' },
+  { name: '光明水晶', dim: '天空', chapters: '第 23～25 章（浮空秘法都篇）', maps: 'mysidia / 密西迪亚极光天坛', node: '浮空古都以光明水晶维系浮力', loot: '贤者、至高光之守护' },
+  { name: '水之水晶', dim: '地下', chapters: '第 7～9 章（航路与诗人篇）', maps: 'mermaid_bay / mermaid_undersea 海沟', node: '沉入万仞海底古裂隙，水将斯提克斯守护', loot: '吟游诗人、潜水通行证' },
+  { name: '土之水晶', dim: '地下', chapters: '第 19～20 章（古王国与骑士篇）', maps: 'old_kingdom_tomb / 地底王陵第 7 层', node: '埋葬于远古先王地下玄宫最深处', loot: '圣骑士、大地护符' },
+  { name: '黑暗水晶', dim: '地下', chapters: '第 21～22 章（影乡与绝影篇）', maps: 'shadow_isle / 影乡地底地心暗穴', node: '暗之世界地下根须裂缝，寄生妖魔盘踞', loot: '忍者、暗夜披风' },
+  { name: '雷之水晶', dim: '地下', chapters: '第 26 章（世界裂口篇）', maps: 'world_rifts / 裂口深层断裂带', node: '八道裂口向地心挤压的超高压电离水晶', loot: '雷神之威、暗物质收集开启' },
+]
+const vol10EarthNodes = [
+  { name: '金之阵眼', detail: '第 13～15 章织造工业城：factory_city / 大齿轮核心——精金与机关齿轮的物理绝对防御阵位' },
+  { name: '木之阵眼', detail: '第 5～6 章世界树与仙林：maze_wood / yggdrasil——原始生机与生命回流阵位' },
+  { name: '水之阵眼', detail: '第 8～9 章托尔纳水闸与人鱼湾：mermaid_bay / 托南水闸——洋流潮汐与润物之位' },
+  { name: '火之阵眼', detail: '第 11～12 章烬堡与火矶：ash_keep 熔岩回廊——赤色业火爆发之位' },
+  { name: '地之阵眼', detail: '第 19～20 章古王陵：old_kingdom / 先王磐石墓穴——厚重地脉之脊' },
+]
+const vol10MoonNodes = [
+  { name: '地之镜像', detail: '第 27 章月面静海：lunar_mare——重力倒悬断崖，逆五行起始锚点' },
+  { name: '火之镜像', detail: '第 28 章红之月裂谷：vermilion_crevasse——反物质耀斑虚火' },
+  { name: '水之镜像', detail: '第 28 章月下冰结海：lunar_frozen_sea——结晶死寂深水' },
+  { name: '木之镜像', detail: '第 29 章苍月古树逆生根：pale_moon_roots——无氧月面逆向结晶花' },
+  { name: '金之镜像', detail: '第 29 章月之神殿白金王座：lunar_palace——超合金白金外壳终极大门' },
+]
+
 const vol01Acceptance = [
   { id: 'WLD-AC-01', item: '44 个主线节拍按序单向推进，不发生回退或跳节拍丢失门禁', how: '从 ch00_king_order 逐拍推进至 ch12_epilogue，每拍雷达坐标与目标 NPC 均准确匹配 §6' },
   { id: 'WLD-AC-02', item: 'ch00_arrive_temple 达成前，loc_wind_altar (720,200) 保持门禁锁定', how: '未达成时靠近风祀台不可进入；达成后立即解禁' },
