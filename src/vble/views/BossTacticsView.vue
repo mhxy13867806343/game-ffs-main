@@ -673,6 +673,26 @@
           </div>
         </div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-3 text-xs" data-vol18-five>
+        <div class="font-bold text-violet-300 text-sm">📜 §3.2 / §8 其余五项剧情技能（原文展示；保持未开放养成）</div>
+        <div class="text-gray-300">依据 §8：六大剧情技能中目前仅【削减 (Attribute Drain / ATTR_DRAIN)】开放养成说明与正式常量引用；其余五项保持原文、原节点高度与禁用状态。</div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-2">
+          <div v-for="s in vol18OtherStorySkills" :key="s.code" class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-bold text-white">{{ s.title }}</div>
+              <span class="font-mono text-[10px] text-violet-300">{{ s.code }} · 未开放</span>
+            </div>
+            <div class="text-amber-200">定位：{{ s.role }}</div>
+            <div class="text-gray-300">基本机制：{{ s.mech }}</div>
+            <div v-if="s.boss" class="text-gray-400">Boss 战平衡：{{ s.boss }}</div>
+            <div class="text-gray-300">Lv.1：{{ s.lv1 }}</div>
+            <div class="text-gray-300">Lv.2：{{ s.lv2 }}</div>
+            <div class="text-gray-300">Lv.3：{{ s.lv3 }}</div>
+          </div>
+        </div>
+        <div class="text-[10px] text-gray-500">按 VOL.18 §3.2 原文照录五项；削减仍以左栏推演为准。不把五项写成已开放养成。</div>
+      </div>
+
     </div>
 
     <!-- 难度分层筛选与检索 -->
@@ -4203,6 +4223,59 @@ const scrollToDrainReaperStudio = () => {
   const el = document.getElementById('drain-reaper-studio')
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
+
+const vol18OtherStorySkills = [
+  {
+    code: 'CLONE',
+    title: '【克隆 (Clone / 拟态窃取)】',
+    role: '战术复制与破局奇策。',
+    mech: '选定敌方或友方单一目标，解析并窃取其拥有的 1 项技能，置换入当前快捷槽。若目标无技能或技能不可克隆，提示“克隆失败”。',
+    boss: '',
+    lv1: '可复制普通/中阶技能，复制后限在当前场内使用 1 回合。',
+    lv2: '使用期限提升至 2 回合，允许自主在目标技能列表中选择 1 个技能，技能消耗降低 20%。',
+    lv3: '使用期限提升至 3 回合，有 50% 概率直接克隆目标的终极绝技/高阶大招，且当前战斗中允许多次施放。'
+  },
+  {
+    code: 'PREDICTION',
+    title: '【预判 (Prediction / 心眼感知)】',
+    role: '预知危险，精准规避与弱点打击。',
+    mech: '读取并高亮显示目标下一回合的行动类型（攻击、蓄力、单体技能、AOE大招）及目标对象。',
+    boss: '开放对 Boss 使用；采用冷却限制防止无脑预判。',
+    lv1: '战斗第 5 回合起方可启用，窥探单个指定敌方目标下回合动作（冷却 4 回合）。',
+    lv2: '战斗第 4 回合起可用，可窥探敌方全体下回合动作（冷却 3 回合）。',
+    lv3: '战斗第 3 回合起即可使用，窥探全体动作；且预判成功后，我方全员对被预判目标的技能伤害/暴击率提升 25%（持续 1 回合）。'
+  },
+  {
+    code: 'RELOAD',
+    title: '【重载 (Reload / 战场回溯)】',
+    role: '特定解谜/恶劣环境战场的重置保底。',
+    mech: '仅在特殊机关场景、具备灾厄级场地的战斗中生效。敌我双方均可能触发；将战局重置为该形态初始状态。',
+    boss: '',
+    lv1: '重置当前形态战斗至第 1 回合初始状态（敌我生命重置，每场战斗限用 1 次）。',
+    lv2: '重载后，保留我方全员已积攒的战意/怒气值，敌方状态完全重置。',
+    lv3: '玩家可自主二选一：“完全重置战局”或“仅清除场上所有不可驱散的灾厄环境与我方全体负面状态”（无需重打）。'
+  },
+  {
+    code: 'TACTICAL_SWITCH',
+    title: '【阵线交接 (Tactical Switch)】（拓展推荐技能 1）',
+    role: '车轮战队内急救与人选替换。',
+    mech: '在当前形态未结束时，由施法者消耗本回合行动，将当前场上濒危或空蓝的 1 名队员，与待命小队中的 1 名健康角色对调进场。',
+    boss: '',
+    lv1: '每场战斗限用 1 次，换入的角色本回合处于防御待机状态。',
+    lv2: '每场战斗可用 2 次，换入的角色入场立即获得 15% 护盾。',
+    lv3: '换入的角色入场直接获得行动回合，并净化换出角色的异常状态。'
+  },
+  {
+    code: 'SOUL_RESONANCE',
+    title: '【战意共鸣 (Soul Resonance)】（拓展推荐技能 2）',
+    role: '团灭接力与亡者护佑。',
+    mech: '被动/主动触发。当前队伍有成员阵亡或队伍团灭撤退时，将余下的战力转化为光环赠予接力队伍。',
+    boss: '',
+    lv1: '队伍全灭接力时，新进场队伍全员攻击力提升 15%（持续 3 回合）。',
+    lv2: '接力时新队伍继承上一队阵亡时 50% 的未消耗怒气值，全员全属性提升 20%（持续 3 回合）。',
+    lv3: '接力队伍进场获得 1 回合【绝对免伤/无敌】壁障，吹响反击号角。'
+  }
+]
 
 const drainSkillLevel = ref<1 | 2 | 3>(3)
 const drainTargetType = ref<'boss' | 'normal'>('boss')
