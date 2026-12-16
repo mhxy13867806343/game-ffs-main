@@ -174,6 +174,28 @@
             </tbody>
           </table>
         </div>
+        <div class="p-3.5 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-3" data-vol01-cosmology>
+          <div class="font-bold text-violet-300 text-sm">🌙 VOL.01 §1 世界观本源与双月宇宙学（原文展示）</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1">
+              <div class="font-bold text-cyan-200">青之月（The Pale Moon / Crystal Moon）</div>
+              <div class="text-gray-300">孕育了原始的大地生命、四元素以太（地、水、火、风）与光之意志。原初水晶作为稳定地脉秩序的引力核心，坐落于星球的四极节点。</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1">
+              <div class="font-bold text-rose-200">红之月（The Vermilion Moon / Void Moon）</div>
+              <div class="text-gray-300">沉睡着远古高维意识与“虚无”（The Void）的引力潮汐。当光之秩序过载或被贪欲扰乱，红之月的重力锁链将拉扯原初水晶产生共振崩解。</div>
+            </div>
+          </div>
+          <div class="text-gray-300 text-xs">光暗双极宿命：光之战士（Sol、Sarah、Aigis、Glaive）与暗之战士（Nacht 及暗阵营同伴）并非正邪对立，而是双月引力在人间的两种具象投射。水晶破碎不是终结，而是光与暗跨越世界隔阂、重建宇宙平衡的必由试炼。</div>
+          <div class="font-bold text-violet-200 text-xs">§1.2 世界的三阶段演变历程</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
+            <div v-for="p in vol01WorldPhases" :key="p.title" class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1">
+              <div class="font-bold text-white">{{ p.title }}</div>
+              <div class="text-gray-300">{{ p.body }}</div>
+            </div>
+          </div>
+          <div class="text-[10px] text-gray-500">按 VOL.01 §1.1 / §1.2 原文展示。WLD-C02 命名台账见英雄页，本批不裁定。</div>
+        </div>
       </div>
 
       <!-- Tab 2: VOL.10 地球正五行 vs 月球逆五行乘区推演 & VOL.24 补充色盘状态机 -->
@@ -3383,6 +3405,12 @@ onUnmounted(() => {
   window.removeEventListener(STUDIO_TAB_EVENT, onVolStoryStudioTab)
 })
 
+
+const vol01WorldPhases = [
+  { title: '第一世界（光之世界）', body: '繁华的城镇、四座元素神殿（风之神殿、沃鲁斯水之塔、卡尔纳克火之船、朗卡浮空土之遗迹）。水晶逐渐出现裂痕并依次粉碎，每一次粉碎均伴随地貌巨变与职业晶石碎片觉醒。' },
+  { title: '第二世界（暗之世界）', body: '水晶粉碎后的对极镜像世界。艾克斯德斯城堡拔地而起，穆亚大森林遭遇火海，封印之树破裂，暗之战士与光之战士遭遇命运交汇。' },
+  { title: '第三世界（融合世界 / Merged World）', body: '两界合二为一，产生大规模地貌断裂拼接。曾经被大海阻隔的区域出现陆桥，曾经的深海海沟浮现古遗迹，中央出现通往“次元之隙”（Dimensional Rift）的虚无风暴。' }
+]
 
 const vol24ChapterBeatBridge = [
   { ch30: 'Ch.01', palette: '光明 (1)', badgeClass: 'bg-amber-500/20 text-amber-300', act: '序章 ~ 第一章', beats: 'ch00_king_order ~ ch01_basic_jobs', maps: 'chen_hui_palace, origin_temple', gateNote: 'ch00_arrive_temple 解锁风祀台 (WLD-AC-02)' }, 
