@@ -184,6 +184,25 @@
             </div>
           </div>
           <div class="text-[10px] text-gray-500">按 VOL.02 §2 原文展示；不是地宫运行时。§2.8「诸神之黄昏」地点口径见 §6 DNG-C02，本批不裁定。</div>
+          <div class="pt-2 space-y-3" data-vol02-nether>
+            <div class="font-bold text-rose-300 text-sm">☠️ §2.9 地狱与冥界·万魔殿与奈落深渊（原文展示）</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+              <div v-for="n in vol02NetherworldParts" :key="n.title" class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1">
+                <div class="font-bold text-white">{{ n.title }}</div>
+                <div class="text-gray-300 leading-relaxed">{{ n.body }}</div>
+              </div>
+            </div>
+            <div class="text-gray-300 text-xs">超度法则：亡灵系魔物被常规击杀会留下魂火在 3 回合内复活，需使用白魔法【转生 (Life/Arise)】或圣属性神圣攻击超度净化。</div>
+          </div>
+          <div class="pt-2 space-y-3" data-vol02-traps>
+            <div class="font-bold text-amber-300 text-sm">⚙️ §3.1 三大核心机关题型（原文展示）</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
+              <div v-for="t in vol02TrapTypes" :key="t.title" class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1">
+                <div class="font-bold text-amber-100">{{ t.title }}</div>
+                <div class="text-gray-300 leading-relaxed">{{ t.body }}</div>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2">
           <div class="font-bold text-orange-300 text-sm">🌋 DNG-AC-05 大海沟熔岩地板步损推演（每步 50 HP）</div>
@@ -4686,6 +4705,36 @@ onUnmounted(() => {
   window.removeEventListener(STUDIO_TAB_EVENT, onVol02Vol23StudioTab)
 })
 
+
+const vol02NetherworldParts = [
+  {
+    title: '翡翠冥河 (Jade Passage)',
+    body: '生者渡河，全境禁止逃跑，忘川暗流与吸魂结界（每回合汲取 MP）。'
+  },
+  {
+    title: '万魔魔宫 (Pandemonium)',
+    body: '反重力阶梯与镜面传送阵，潜伏着铁巨人冥界将、红莲魔神别西卜与地狱三头犬。'
+  },
+  {
+    title: '奈落深渊 (Abyssal Void)',
+    body: '冥皇·哈迪斯（三形态对决），守护着吸血神兵【血之剑 (Blood Sword)】与 8 阶终极黑魔法【至高核爆 (Flare Tier 8)】。'
+  }
+]
+
+const vol02TrapTypes = [
+  {
+    title: '1. 重力踏板机关（Weight Switches）',
+    body: '地宫地面存在 2~4 个重力石台，需要推动石像或调动队伍站位同时激活，方能开启升降石门。'
+  },
+  {
+    title: '2. 镜面光线折射（Light Reflectors）',
+    body: '旋转四个角落的棱镜台，将中央魔导水晶射出的光束正确折射到四极水晶凹槽中，破解暗影屏障。'
+  },
+  {
+    title: '3. 时钟齿轮齿合（Clockwork Gears）',
+    body: '根据墙面古希腊铭文线索，拨动大型古钟的时针与分针指向“3点45分”，打开古代大图书馆禁书库。'
+  }
+]
 
 const vol02LandmarkMechanics = [
   {
