@@ -624,6 +624,13 @@
       <div class="text-gray-300">全特技掌握 (Omni-Skill Arsenal)：虚空城内的所有巡逻/遇敌小怪均拥有无限制全技能释放权限。AI 具备高阶战术逻辑：包含全阶单体/全体元素魔法（火、冰、雷、风、水、土、圣、暗）、异常状态特技（混乱、石化、即死、沉默、失明、剧毒）以及高阶物理真伤穿甲突击。</div>
       <div class="text-[10px] text-gray-500">按 VOL.09 §2.1 原文展示；不是遇敌运行时。</div>
     </div>
+    <div class="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-[#1a1018]/95 via-[#12162d]/95 to-[#0d1122]/95 border border-rose-500/40 space-y-3" data-vol09-erosion>
+      <div class="font-bold text-rose-300 text-sm">🩸 VOL.09 §2.2 虚空侵蚀：最大生命值百分比削减（原文展示）</div>
+      <div class="text-gray-300 text-xs">环境被动：虚空城内蕴含扭曲的重力与反物质场。</div>
+      <div class="font-mono text-cyan-200 text-[11px]">Damage_Total = Damage_Skill + Target.MaxHP × P_erosion</div>
+      <div class="text-gray-300 text-xs">P_erosion ∈ [1%, 5%]，依据怪物技能等级与行动随机判定。即使目标处于高额防御或格挡状态，该 1%～5% 生命值扣减仍作为法则真实伤害结算，迫使玩家保持血量线健康并配备高频续航。</div>
+      <div class="text-[10px] text-gray-500">按 VOL.09 §2.2 原文展示；侵蚀滑杆推演仍非命中结算运行时。</div>
+    </div>
 
     <!-- VOL.09 §3.1 / §3.2 八大属性水晶 -->
     <div class="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-[#17112a]/95 via-[#12162d]/95 to-[#0d1122]/95 border border-fuchsia-500/40 space-y-4" data-vol09-void-crystals>
