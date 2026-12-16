@@ -148,7 +148,7 @@ flowchart TD
 
 | 合同 | 官网行为 | 说明 |
 | :--- | :--- | :--- |
-| A.1 三位导师与四课 | 三张卡：`npc_my_white` / `mysidia` 新增 `curaga`（大回复）、`mirage_holy`（神圣），标价 300G·20MP·3 阶 / 45,000G·45MP·5 阶，保留 `cure` / `esuna`；`npc_my_black` / `mysidia` 新增 `mirage_flare`（核爆），45,000G·45MP·5 阶，保留 `fire` / `hail`；`npc_my_time` / `mysidia_observatory` 新增 `mirage_meteor`（陨石），60,000G·60MP·5 阶，沿现黑系（`magic_type=1`），保留观测线索与原对白 | **不在此重复总表**。ID、地图、价 / MP / 阶与使用体系可对上 A.1 |
+| A.1 三位导师与四课 | 三张卡：`npc_my_white` / `mysidia` 新增 `curaga`（大回复）、`mirage_holy`（神圣），标价 300G·20MP·3 阶 / 45,000G·45MP·5 阶，保留 `cure` / `esuna`；`npc_my_black` / `mysidia` 新增 `mirage_flare`（核爆），45,000G·45MP·5 阶，保留 `fire` / `hail`；`npc_my_time` / `mysidia_observatory` 新增 `mirage_meteor`（陨石），60,000G·60MP·5 阶，沿现黑系（`magic_type=1`），保留观测线索与原对白 | 现于 VOL.14 页签上方按 A.1 原文加三位导师四课总表；ID、地图、价 / MP / 阶与使用体系可对上 A.1 |
 | 共享已购与一次购买 | 白眉卡写与精灵之里 / 幻影后店同 ID 共享已购；星术师卡写一次购买全队共享 `player_magic`；黑袍卡写 SAVEPOINT 保障扣款与写共享资格原子一致 | 与 §4 / A.2 / A.3 方向一致，只是条文摘录。没有扣款、已购互斥、回滚或同伴缓存容错的交互 |
 
 ### 9.2 未纳入或不得误读
