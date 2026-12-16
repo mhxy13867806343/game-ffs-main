@@ -201,7 +201,7 @@
             <tbody>
               <tr v-for="row in vol06TerrainMatrix" :key="row.terrain" class="border-b border-slate-900/80">
                 <td class="py-1.5 text-left font-sans font-bold text-gray-200">{{ row.terrain }}</td>
-                <td v-for="(cell, idx) in row.cells" :key="idx" :class="cell === '●' ? 'text-emerald-400 font-bold' : cell.startsWith('○') ? 'text-amber-300' : 'text-rose-400/70'">
+                <td v-for="(cell, idx) in row.cells" :key="idx" :class="cell.startsWith('●') ? 'text-emerald-400 font-bold' : cell.startsWith('○') ? 'text-amber-300' : 'text-rose-400/70'">
                   {{ cell }}
                 </td>
               </tr>
@@ -4605,7 +4605,7 @@ const vol06TerrainMatrix = [
   { terrain: '高山禁飞区', cells: ['✘', '✘', '✘', '✘', '✘', '✘', '○'] },
   { terrain: '河流', cells: ['✘', '✘', '✘', '○', '✘', '○', '○'] },
   { terrain: '浅滩', cells: ['●', '✘', '●', '○', '✘', '○', '○'] },
-  { terrain: '外海', cells: ['✘', '✘', '○', '✘', '●', '○', '○'] },
+  { terrain: '外海', cells: ['✘', '✘', '○', '✘', '● (下潜点)', '○', '○'] },
   { terrain: '深海海沟', cells: ['✘', '✘', '✘', '✘', '○', '✘', '✘'] }
 ]
 
