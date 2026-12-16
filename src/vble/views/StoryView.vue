@@ -350,6 +350,32 @@
             </div>
             <div class="text-[10px] text-gray-500">按 VOL.01 §6.3 原文展示；跨卷绑定照录文档指针，不在此扩写 VOL.13/14 引擎合同。</div>
           </div>
+          <div class="p-3.5 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2" data-vol01-consistency>
+            <div class="font-bold text-amber-300 text-sm">⚖️ VOL.01 §7 跨卷一致性说明（原文展示）</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="text-amber-200 border-b border-slate-700">
+                    <th class="py-1 pr-2">编号</th>
+                    <th class="py-1 pr-2">差异点</th>
+                    <th class="py-1 pr-2">位置 A</th>
+                    <th class="py-1 pr-2">位置 B</th>
+                    <th class="py-1">处理原则</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="r in vol01Consistency" :key="r.id" class="border-b border-slate-800/80 align-top">
+                    <td class="py-1 pr-2 font-mono text-amber-200 whitespace-nowrap">{{ r.id }}</td>
+                    <td class="py-1 pr-2 text-white">{{ r.diff }}</td>
+                    <td class="py-1 pr-2 text-gray-300">{{ r.a }}</td>
+                    <td class="py-1 pr-2 text-gray-300">{{ r.b }}</td>
+                    <td class="py-1 text-emerald-200">{{ r.rule }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-[10px] text-rose-300">按 VOL.01 §7 原文展示。WLD-C01 / WLD-C02 仍未裁定关闭；§9 命名台账不得当作已统一。WLD-C03 掩码与停靠矩阵互补口径照录。</div>
+          </div>
           </div>
         </div>
       </div>
@@ -3645,6 +3671,30 @@ const vol01BeatsLate = [
   { id: 'ch12_twins_saved', title: '第十二章·破晓黎明', mapId: 'void_eden', mapName: '始源伊甸·双月交汇', note: '拯救双生宿主' },
   { id: 'ch12_epilogue', title: '第十二章·双月新生', mapId: 'world_rebirth', mapName: '新生晨辉·展望台', note: '终局尾声与二周目解锁' },
 ]
+const vol01Consistency = [
+  {
+    id: 'WLD-C01',
+    diff: '主线节拍体系（96 节拍 FF5 致敬稿 vs 44 节拍实机稿）',
+    a: '本卷 §2（宁静村/沃鲁斯/卡尔纳克/加拉夫/艾克斯德斯）',
+    b: '本卷 §6 及 mainStoryBeatsConfig.ts（晨辉王城/龙栖岭/灰烬要塞/古王都/密西迪亚/言昭）',
+    rule: '实机 Godot 节拍追踪、存档 current_beat 与 NPC 门禁一律以 §6 的 44 节拍为唯一真源；§2 作为世界观灵感源流保留',
+  },
+  {
+    id: 'WLD-C02',
+    diff: '主角团命名',
+    a: '本卷 §1.1 写 Sol / Sarah / Aigis / Glaive / Nacht',
+    b: '05 卷 §1.2 写 黎川 / 纳哈特 / 卫珩 / 昼隐 / 艾吉斯，13 卷 §3 写 塞拉 / 艾吉斯 / 纳哈特',
+    rule: '需建立统一的「中英角色 ID 映射表」。官网已有候选台账见 §9；本冲突仍未裁定，台账不能当作已统一。',
+  },
+  {
+    id: 'WLD-C03',
+    diff: '地形掩码与 06 卷通行矩阵',
+    a: '本卷 §5.1 写帆船可通行浅滩（0x02）、黑陆行鸟可越过陡峭山脉（0x10）',
+    b: '06 卷 §5.1 区分「可通行 ○」与「可停靠 ●」',
+    rule: '两者互补：掩码定义「能否经过」，停靠矩阵定义「能否下车」',
+  },
+]
+
 
 
 
