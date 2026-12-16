@@ -299,7 +299,30 @@
 </div>
 
       <!-- Tab 2: VOL.14 米西迪亚首版四课合同 -->
-      <div v-else-if="teachingContractTab === 'vol14'" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+      <div v-else-if="teachingContractTab === 'vol14'" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs" data-vol14-four-courses>
+        <div class="md:col-span-3 p-3 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2" data-vol14-a1-table>
+          <div class="font-bold text-violet-300 text-sm">📜 VOL.14 A.1 首版四课与三位导师绑定总表（原文展示）</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead>
+                <tr class="text-violet-200 border-b border-slate-700">
+                  <th class="py-1 pr-2">导师 NPC ID</th>
+                  <th class="py-1 pr-2">地图</th>
+                  <th class="py-1 pr-2">新增教材</th>
+                  <th class="py-1 pr-2">既有货架</th>
+                  <th class="py-1 pr-2">价格 / MP / 阶</th>
+                  <th class="py-1">体系</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 font-mono text-amber-200">npc_my_white（白眉）</td><td class="py-1 pr-2 text-gray-300">mysidia</td><td class="py-1 pr-2 text-white">curaga（大回复）、mirage_holy（神圣）</td><td class="py-1 pr-2 text-gray-300">cure、esuna</td><td class="py-1 pr-2 text-amber-200">300G/20MP/3 阶；45,000G/45MP/5 阶</td><td class="py-1 text-gray-300">白魔法</td></tr>
+                <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 font-mono text-amber-200">npc_my_black（黑袍导师）</td><td class="py-1 pr-2 text-gray-300">mysidia</td><td class="py-1 pr-2 text-white">mirage_flare（核爆）</td><td class="py-1 pr-2 text-gray-300">fire、hail</td><td class="py-1 pr-2 text-amber-200">45,000G/45MP/5 阶</td><td class="py-1 text-gray-300">黑魔法</td></tr>
+                <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 font-mono text-amber-200">npc_my_time（星术师）</td><td class="py-1 pr-2 text-gray-300">mysidia_observatory</td><td class="py-1 pr-2 text-white">mirage_meteor（陨石）</td><td class="py-1 pr-2 text-gray-300">观测线索及原对白</td><td class="py-1 pr-2 text-amber-200">60,000G/60MP/5 阶</td><td class="py-1 text-gray-300">沿现黑系 (magic_type=1)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="text-[10px] text-gray-500">按 VOL.14 A.1 原文展示；剩余五课不在此覆盖或裁定。下方三卡与事务台仍是展示。</div>
+        </div>
         <div
           v-for="course in mysidiaFourCourses"
           :key="course.npcId"
@@ -352,7 +375,7 @@
       </div>
 
       <!-- Tab 3: VOL.13 勇者圣所双技合同 -->
-      <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+      <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs" data-vol13-skills>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2">
           <div class="font-bold text-amber-300 text-sm">🛡️ 舍身掩护 (Cover) · 守护换位 (`hero_teaching_v1_cover`)</div>
           <div class="text-slate-300">• <strong>目标与消耗</strong>：指定一名<strong>其他</strong>存活同伴，0 MP，正常一次行动，无低 HP 门槛。</div>
