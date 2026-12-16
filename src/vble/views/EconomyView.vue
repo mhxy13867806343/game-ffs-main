@@ -309,6 +309,26 @@
         </div>
       </div>
 
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-emerald-500/30 space-y-3 text-xs" data-vol05-macro-shops>
+        <div class="font-bold text-emerald-300 text-sm">🏪 VOL.05 §3 宏观经济与城镇商店进阶货架（原文展示）</div>
+        <div class="text-gray-300">§3.1 Gold Drop = BaseGold × (1 + BattleDangerLevel / 10) × Multiplier。普通战斗平均：前中期 20～200 Gil，后期 500～2000 Gil，虚无与 EX 迷宫可达 5000～10000 Gil。全域回购折旧按原购入价 50%。掷金击为终局通货紧缩调控阀。</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+          <div v-for="t in vol05ShopShelves" :key="t.tier" class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800">
+            <div class="font-bold text-white">{{ t.tier }}</div>
+            <div class="text-amber-200 text-[11px]">{{ t.place }}</div>
+            <div class="text-gray-300 text-[11px] mt-1">{{ t.goods }}</div>
+          </div>
+        </div>
+        <div class="text-[10px] text-rose-300">§3.2 T4 条文含「万灵药」与 §5.1 / ECO-C04 赌场口径冲突仍待裁定；本块只照录 §3.2 原文货架，不关闭 ECO-C01～C04。</div>
+      </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-fuchsia-500/30 space-y-2 text-xs" data-vol05-mirage-village>
+        <div class="font-bold text-fuchsia-300 text-sm">🐑 VOL.05 §4.1 幻影之村时空异化暗门（原文展示）</div>
+        <div class="text-gray-300">空间特征：表面上是一座被时钟齿轮冻结、居民全是羊与猪的死寂废墟。</div>
+        <div class="text-gray-300">暗门：酒馆吧台后方隐形穿透墙面可开启禁忌魔导黑市；民宅烟囱滑入地下室可进入盗贼隐秘黑市（小偷手套与烟雾弹）。</div>
+        <div class="text-gray-300">环球长跑：地下与神秘学者对话，骑黄色陆行鸟绕世界一周返回，获「长跑大师之证」与「赫尔墨斯之靴（Hermes Sandals - 常驻加速）」。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.05 §4.1 原文展示；不是可进入的黑市运行时。</div>
+      </div>
+
       <!-- VOL.05 §5.2 BaseGold 档位与招财猫倍率（非引擎） -->
       <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/25 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -4583,6 +4603,14 @@ const legendaryCategories = [
 })
 
 const sealedAltarCategory = legendaryCategories[1]
+
+const vol05ShopShelves = [
+  { tier: 'Tier 1', place: '新手村 / 宁静村', goods: '短剑、青铜铠甲、回复药、解毒草、1阶白黑魔法（火球、小治疗）' },
+  { tier: 'Tier 2', place: '海港 / 沃鲁斯城', goods: '秘银剑、铁盾、羽毛帽、以太、凤凰尾羽、2阶魔法（冰冻、加速）' },
+  { tier: 'Tier 3', place: '蒸汽城堡 / 卡尔纳克', goods: '冰之剑、火之杖、轻量甲、闪避斗篷、3阶魔法（核爆前置、电击）' },
+  { tier: 'Tier 4', place: '帝国都市 / 穆亚森林', goods: '珊瑚之剑、钻石锁子甲、反射之环、万灵药、4阶中级魔法' },
+  { tier: 'Tier 5', place: '幻影隐秘之村禁忌黑市', goods: '源氏系列、魔术师之帽、风魔手里剑、5～6阶黑白魔法、至圣神圣与至暗核爆' },
+]
 
 const gilTossLevel = ref(80)
 const gilTossTargets = ref(3)
