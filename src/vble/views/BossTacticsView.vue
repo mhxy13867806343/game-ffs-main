@@ -815,6 +815,24 @@
           </div>
         </div>
       </div>
+      <div class="p-3 rounded-lg bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol03-core-bosses>
+        <div class="font-bold text-orange-300 text-sm">📖 VOL.03 §1 核心首领机制节选（原文展示）</div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-2">
+          <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 space-y-1">
+            <div class="font-bold text-white">§1.1 翼龙幼龙 — 风之神殿</div>
+            <div class="text-gray-300">开翼：物理防御低，单体爪击与风刃。闭翼：物/魔防提升 1000%，受击必触发「爪击风暴」反击。战术：闭翼时防御或喝药，开翼后集火弱点火魔法与重击。</div>
+          </div>
+          <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 space-y-1">
+            <div class="font-bold text-white">§1.2 海兽卡鲁拉博斯 — 托尔纳运河</div>
+            <div class="text-gray-300">高水属性吸收；周期性「尾针缠绕」（触电麻痹）与「水流大喷射」。雷属性 3 倍弱点；雷电术与雷之魔法剑可在 2 回合内破防击溃。</div>
+          </div>
+          <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 space-y-1">
+            <div class="font-bold text-white">§1.3 液态火焰 — 卡尔纳克蒸汽火力船</div>
+            <div class="text-gray-300">人形→（物理）手掌形（高物防+Reflect）→龙卷形（防御归零、受击反击）；冰属性全面克制，冰攻击使龙卷必定回人形。</div>
+          </div>
+        </div>
+        <div class="text-[10px] text-gray-500">按 VOL.03 §1.1～§1.3 原文展示；下方 BOS-AC 推演仍是交互沙盘，二者对照。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-3 text-xs" data-vol18-five>
         <div class="font-bold text-violet-300 text-sm">📜 §3.2 / §8 其余五项剧情技能（原文展示；保持未开放养成）</div>
         <div class="text-gray-300">依据 §8：六大剧情技能中目前仅【削减 (Attribute Drain / ATTR_DRAIN)】开放养成说明与正式常量引用；其余五项保持原文、原节点高度与禁用状态。</div>
