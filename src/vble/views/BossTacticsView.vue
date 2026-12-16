@@ -664,6 +664,37 @@
             <div class="text-gray-300 text-[11px]">§4.2 容量：召唤前计算网格权重；boss/large 亡魂需足够空位，否则降级 small/medium。冷却 3～4 回合；同场既往 Boss 亡魂最多同时 1 尊。</div>
             <div class="text-[10px] text-gray-500">按 VOL.19 §4.1 / §4.2 原文展示；不是可运行的召唤沙盘。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-lime-500/40 space-y-2 lg:col-span-2" data-vol19-shop-magic>
+            <div class="font-bold text-lime-200">§5 商店可购魔法技能库与形态协同施法（原文展示）</div>
+            <div class="text-gray-300 text-[11px]">魔法池涵盖城镇商店可购全系法术（文档举例城镇：晨辉王都、火矶城、沙月城、精灵城 Elfheim、米希迪亚）。</div>
+            <div class="overflow-x-auto max-h-56 overflow-y-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="text-lime-200 border-b border-slate-700 sticky top-0 bg-slate-950">
+                    <th class="py-1 pr-2">魔法分类</th>
+                    <th class="py-1 pr-2">商店可购对应法术</th>
+                    <th class="py-1">Boss 施法行为与战术意图</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="r in vol19ShopMagic" :key="r.cat" class="border-b border-slate-800/80 align-top">
+                    <td class="py-1 pr-2 text-white whitespace-nowrap">{{ r.cat }}</td>
+                    <td class="py-1 pr-2 font-mono text-cyan-300">{{ r.spells }}</td>
+                    <td class="py-1 text-gray-300">{{ r.intent }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-gray-300 text-[11px] space-y-1">
+              <div class="font-bold text-lime-100">§5.2 形态共鸣加成（原文）</div>
+              <div>火之形态：fire/fira/firaga 伤害 +50%，附加 2 回合不可驱散烈火灼烧。</div>
+              <div>水之形态：blizzard/blizzara 暴击率 +30%；cure 类对我方产生强烈吸水枯竭。</div>
+              <div>风雷形态：thunder/thundara 无视目标 40% 魔防；haste 持续回合翻倍。</div>
+              <div>大地形态：protect/shell 强化至物防/魔防提高 70%。</div>
+              <div>幽暗形态：blind/poison/silence 命中率直接提升至 90%。</div>
+            </div>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §5.1 / §5.2 原文展示；不播放实机施法。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
             <div class="font-bold text-amber-200">§3.2 / §3.3 六形态弱点加价</div>
             <div class="flex flex-wrap gap-1.5">
@@ -4536,6 +4567,15 @@ const statusDrainLines = computed(() => {
   if (lv === 2) return ['当前 Lv.2 正式比例：普通 35% / 首领 8%', '下级预览：Lv.3（未取得）', '累计升级消耗：10 + 45 = 55 SPP']
   return ['当前 Lv.3 满级正式效果：普通 50% / 首领 12%', '仅当指定削减属性为 HP 时，额外施加 20% 破甲，持续目标自身 2 次有效行动', '累计升级消耗：55 + 105 = 160 SPP', '满级：不显示 Lv.4 预览']
 })
+const vol19ShopMagic = [
+  { cat: '黑魔法·火系', spells: 'fire, fira, firaga（火炎 / 中火 / 大火）', intent: '单体高伤或全屏灼烧，压制轻甲与弱火角色' },
+  { cat: '黑魔法·冰水系', spells: 'blizzard, blizzara, blizzaga（冰冻 / 中冰 / 暴风雪）', intent: '单体穿透与降速，施加迟缓 Debuff' },
+  { cat: '黑魔法·雷电系', spells: 'thunder, thundara, thundaga（雷电 / 中雷 / 狂雷）', intent: '破除重装金属铠甲，打击机械或水生特性' },
+  { cat: '白魔法·神圣/恢复', spells: 'cure, cura, curaga（治愈 / 强疗）', intent: '对我方为治疗；对自身在幽暗/亡灵形态触发特殊机制，或为非亡灵召唤物加血' },
+  { cat: '增益与防御白魔法', spells: 'protect, shell, haste', intent: '为本体或既往 Boss 亡魂施加 50% 物防/魔抗增益，或提升 ATB 流速' },
+  { cat: '妨碍与状态黑魔法', spells: 'poison, blind, silence', intent: '封锁法系施法，使近战命中率骤降' },
+]
+
 const skrForms = [
   { n: 0, name: '默认形态', buff: '各属性绝对平均分布', boost: '基准 100%', weak: '无加价（平衡）', mult: '1.0x' },
   { n: 1, name: '火形态', buff: '火防、火伤、单体近战物理攻击', boost: '+40% 攻 / 80% 火抗', weak: '水属性 (Water)', mult: '2.5x' },
