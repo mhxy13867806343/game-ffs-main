@@ -789,6 +789,34 @@
             <input v-model.number="skrHpPct" type="range" min="1" max="100" step="1" class="w-full accent-purple-400 cursor-pointer" />
             <div class="font-mono" :class="skrHpPct < 20 ? 'text-rose-300' : 'text-gray-300'">{{ skrHpPct < 20 ? 'HP < 20%：阶段 3 终末绝境超载，所有属性提升 5 倍（500%）；体型限制分身大阵激活，战斗抉择弹窗开启' : (skrHpPct < 50 ? 'HP 50% ~ 20%：阶段 2 狂骨/死印觉醒' : 'HP 100% ~ 50%：阶段 1 常态交锋，自由随机流转 6 大形态') }}</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs lg:col-span-2" data-vol19-clones>
+            <div class="font-bold text-amber-300 text-sm">📖 VOL.19 §7 体型制约分身与伤害隔离（原文展示）</div>
+            <div class="text-gray-300">当 Boss 进入 HP &lt; 20% 绝境爆发阶段时，会立刻激活【禁忌分身秘术】。MaxClones = BODY_SIZE_VISUAL_LIMITS[body_size] − 1。</div>
+            <div class="overflow-x-auto max-h-56 overflow-y-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="text-amber-200 border-b border-slate-700 sticky top-0 bg-slate-950">
+                    <th class="py-1 pr-2">角色阶段 / 变种</th>
+                    <th class="py-1 pr-2">body_size</th>
+                    <th class="py-1 pr-2">高度基准</th>
+                    <th class="py-1 pr-2">战场最大容纳</th>
+                    <th class="py-1 pr-2">最多分身</th>
+                    <th class="py-1">战术分布</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white">游荡小骷髅 / 骷髅影卫</td><td class="py-1 pr-2 font-mono text-amber-200">small</td><td class="py-1 pr-2 text-gray-300">88.0 px</td><td class="py-1 pr-2 text-gray-300">10</td><td class="py-1 pr-2 text-amber-200">9</td><td class="py-1 text-gray-300">漫山遍野密集白骨阵</td></tr>
+                  <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white">标准战灵骷髅 / 敏捷死神</td><td class="py-1 pr-2 font-mono text-amber-200">medium</td><td class="py-1 pr-2 text-gray-300">124.0 px</td><td class="py-1 pr-2 text-gray-300">6</td><td class="py-1 pr-2 text-amber-200">5</td><td class="py-1 text-gray-300">前后交错六芒星阵列</td></tr>
+                  <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white">高阶骸骨统帅 / 巨镰死神</td><td class="py-1 pr-2 font-mono text-amber-200">large</td><td class="py-1 pr-2 text-gray-300">168.0 px</td><td class="py-1 pr-2 text-gray-300">4</td><td class="py-1 pr-2 text-amber-200">3</td><td class="py-1 text-gray-300">占据敌阵半壁江山</td></tr>
+                  <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white">巨大化死神（融合姿态）</td><td class="py-1 pr-2 font-mono text-amber-200">giant</td><td class="py-1 pr-2 text-gray-300">220.0 px</td><td class="py-1 pr-2 text-gray-300">3</td><td class="py-1 pr-2 text-amber-200">2</td><td class="py-1 text-gray-300">体型遮蔽天日</td></tr>
+                  <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 text-white">终极史诗形态（主线关底）</td><td class="py-1 pr-2 font-mono text-amber-200">boss</td><td class="py-1 pr-2 text-gray-300">260.0 px</td><td class="py-1 pr-2 text-gray-300">2</td><td class="py-1 pr-2 text-amber-200">1</td><td class="py-1 text-gray-300">双生死神镜像对称施法</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-gray-300">§7.2 绝对单向隔离：攻击分身仅扣该分身 HP/临时属性，禁止传导至本体；AOE 中分身与本体各自独立结算。分身生成时复制形态与抗性，最大生命值仅为本体 20%～30%；受击致死即移出目标列表。</div>
+            <div class="text-gray-300">§7.3 真假伪装外形一致；高阶预判/心眼可察主分身「魂火律动」；分身受击后属性衰减、攻速下滑可判虚妄分身。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §7.1～§7.3 原文展示；下方体型按钮推演仍非战役运行时。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
             <div class="font-bold text-amber-200">§7.1 / §7.2 体型分身上限与伤害隔离</div>
             <div class="flex flex-wrap gap-1.5">
