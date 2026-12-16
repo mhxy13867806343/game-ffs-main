@@ -271,6 +271,115 @@
         </div>
         <div class="text-[10px] text-gray-500">§1 原文展示。不裁定 ECO-C05 的 W11 英文名，也不把此处与《16_TAIL_EXCHANGE.md》的石板名称用字差异抹平。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-purple-500/30 space-y-2 text-xs" data-vol05-relics>
+        <div class="font-bold text-purple-300 text-sm">🗡️ §1.1 终焉超越神兵系列（原文展示）</div>
+        <div class="text-gray-300">超越十二封印神兵之上、由虚无次元深渊超神守护的至高武器矩阵：</div>
+        <div class="overflow-x-auto max-h-72 overflow-y-auto">
+          <table class="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr class="text-purple-200 border-b border-slate-700 sticky top-0 bg-slate-950">
+                <th class="py-1 pr-2">神器全名</th>
+                <th class="py-1 pr-2">武器类别</th>
+                <th class="py-1 pr-2">核心获取途径 / 守护兽</th>
+                <th class="py-1 pr-2">面板攻击与加成</th>
+                <th class="py-1">专属特殊机制与实战特效</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-800/80 align-top">
+                <td class="py-1 pr-2 text-white whitespace-nowrap">诸神之黄昏 (Ragnarok)</td>
+                <td class="py-1 pr-2 text-gray-300">终极骑士圣剑 / 漆黑大剑</td>
+                <td class="py-1 pr-2 text-gray-300">次元之隙 隐藏深渊宝箱 (神龙守护) / 月之溪谷 B7F</td>
+                <td class="py-1 pr-2 text-amber-200">攻击力 +180, 全属性 +10, 暴击率 +30%</td>
+                <td class="py-1 text-gray-300">圣/暗双属性自由共鸣；平砍 20% 概率触发【圣光核爆 (Flare)】；普通攻击无视敌方 50% 物理防御，对龙族与恶魔造成 300% 灭绝暴击。</td>
+              </tr>
+              <tr class="border-b border-slate-800/80 align-top">
+                <td class="py-1 pr-2 text-white whitespace-nowrap">终焉诸神之黄昏·改</td>
+                <td class="py-1 pr-2 text-gray-300">纳哈特专属暗黑巨剑</td>
+                <td class="py-1 pr-2 text-gray-300">49层倒序深渊竞技场 终极通关奖励</td>
+                <td class="py-1 pr-2 text-amber-200">攻击力 +200, 敏捷 +15, 吸血 +20%</td>
+                <td class="py-1 text-gray-300">纳哈特装备时暗黑战技伤害提升 50%；平砍 100% 附带伤害等量生命汲取，暴击触发【虚无湮灭波】全场冲击。</td>
+              </tr>
+              <tr class="border-b border-slate-800/80 align-top">
+                <td class="py-1 pr-2 text-white whitespace-nowrap">诸神之杖 (Rune Staff)</td>
+                <td class="py-1 pr-2 text-gray-300">传说大魔导师法杖</td>
+                <td class="py-1 pr-2 text-gray-300">孤岛斗技场 12,000 BP 终极大奖</td>
+                <td class="py-1 pr-2 text-amber-200">魔法攻击 +175, 魔力 +15, 咏唱加速 +30%</td>
+                <td class="py-1 text-gray-300">全白魔法与时空禁术效能提升 1.5 倍；普攻消耗 5 MP 自动转化为圣属性穿甲真实伤害。</td>
+              </tr>
+              <tr class="border-b border-slate-800/80 align-top">
+                <td class="py-1 pr-2 text-white whitespace-nowrap">诸神之铠 (Ragnarok Armor)</td>
+                <td class="py-1 pr-2 text-gray-300">终极重装防具</td>
+                <td class="py-1 pr-2 text-gray-300">次元之隙 机械瀑布宝箱 (欧米茄巡逻区)</td>
+                <td class="py-1 pr-2 text-amber-200">物理防御 +75, 魔法防御 +60</td>
+                <td class="py-1 text-gray-300">常驻【永久白刃战减伤 30%】与【全异常状态绝对免疫】；受到火/水/雷/冰伤害吸收 20% 为 HP。</td>
+              </tr>
+              <tr class="border-b border-slate-800/80 align-top">
+                <td class="py-1 pr-2 text-white whitespace-nowrap">正宗 (Masamune)</td>
+                <td class="py-1 pr-2 text-gray-300">传说太刀</td>
+                <td class="py-1 pr-2 text-gray-300">月之地下溪谷 8F 祭坛守护战</td>
+                <td class="py-1 pr-2 text-amber-200">攻击力 +168, 敏捷 +20</td>
+                <td class="py-1 text-gray-300">战斗先制先攻特权：装备者在任何战斗中必定开局最先行动（ATB 满格先手）；使用指令自动施放【急速 (Haste)】。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="text-[10px] text-gray-500">按 VOL.05 §1.1 原文展示；不关闭 ECO-C01～C04 / WLD-C02。</div>
+      </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-rose-500/30 space-y-2 text-xs" data-vol05-personal>
+        <div class="font-bold text-rose-300 text-sm">⚔️ §1.2 五大主角个人专属传说神兵（原文展示）</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr class="text-rose-200 border-b border-slate-700">
+                <th class="py-1 pr-2">对应主角</th>
+                <th class="py-1 pr-2">专属神兵名</th>
+                <th class="py-1 pr-2">类别</th>
+                <th class="py-1 pr-2">试炼地宫</th>
+                <th class="py-1">专属战斗共鸣与极意</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-800/80 align-top">
+                <td class="py-1 pr-2 text-white whitespace-nowrap">黎川 (Li Chuan)</td>
+                <td class="py-1 pr-2 text-amber-200">晨辉圣剑 (Excalibur Prime)</td>
+                <td class="py-1 pr-2 text-gray-300">单手圣剑</td>
+                <td class="py-1 pr-2 text-gray-300">晨辉王都始源圣所</td>
+                <td class="py-1 text-gray-300">天翔闪光斩追加破甲贯穿；全属性 +8；攻击不死系与恶魔伤害翻倍。</td>
+              </tr>
+              <tr class="border-b border-slate-800/80 align-top">
+                <td class="py-1 pr-2 text-white whitespace-nowrap">纳哈特 (Nacht)</td>
+                <td class="py-1 pr-2 text-amber-200">终焉诸神之黄昏 (Ragnarok)</td>
+                <td class="py-1 pr-2 text-gray-300">漆黑大剑</td>
+                <td class="py-1 pr-2 text-gray-300">始源虚无深渊试炼</td>
+                <td class="py-1 text-gray-300">暗黑战技伤害提升 40%，平砍附带吸魂，攻击必定破除敌方物理护盾。</td>
+              </tr>
+              <tr class="border-b border-slate-800/80 align-top">
+                <td class="py-1 pr-2 text-white whitespace-nowrap">卫珩 (Wei Heng)</td>
+                <td class="py-1 pr-2 text-amber-200">泰空神盾 (Aegis Bastion)</td>
+                <td class="py-1 pr-2 text-gray-300">巨神之盾</td>
+                <td class="py-1 pr-2 text-gray-300">泰空古陵墓守关战</td>
+                <td class="py-1 text-gray-300">舍身守护触发时自身减伤 70%，反弹 30% 伤害给攻击者。</td>
+              </tr>
+              <tr class="border-b border-slate-800/80 align-top">
+                <td class="py-1 pr-2 text-white whitespace-nowrap">昼隐 (Diana)</td>
+                <td class="py-1 pr-2 text-amber-200">全知贤者之杖 (Sage Staff)</td>
+                <td class="py-1 pr-2 text-gray-300">祭祀长杖</td>
+                <td class="py-1 pr-2 text-gray-300">米西迪亚大魔道院</td>
+                <td class="py-1 text-gray-300">施展治疗魔法时自动向全队施加【神圣护盾】；复活术变为 100% 满血复生。</td>
+              </tr>
+              <tr class="border-b border-slate-800/80 align-top">
+                <td class="py-1 pr-2 text-white whitespace-nowrap">艾吉斯 (Aegis)</td>
+                <td class="py-1 pr-2 text-amber-200">龙王极枪 (Dragon Whisker)</td>
+                <td class="py-1 pr-2 text-gray-300">双手长枪</td>
+                <td class="py-1 pr-2 text-gray-300">龙栖岭天界之巅</td>
+                <td class="py-1 text-gray-300">跳跃滞空时间减半，下坠落枪造成 400% 龙属贯穿暴击。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="text-[10px] text-gray-500">按 VOL.05 §1.2 原文展示；WLD-C02 命名与 ECO-C01 / C02 仍未裁定，不能把展示页签当成已统一。</div>
+      </div>
     </div>
 
     <!-- 焦点巨献：至高超越神兵「诸神之黄昏 (Ragnarok)」专属展示展台 -->
