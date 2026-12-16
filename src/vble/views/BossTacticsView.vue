@@ -244,7 +244,7 @@
           </div>
           <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1 text-[11px] text-gray-300">
             <div>• <strong>天平判定 (`turn % 5 == 0`)：</strong><code>max(ΔHP={{ simDeltaHpPct }}%, ΔMP={{ simDeltaMpPct }}%) = {{ Math.max(simDeltaHpPct, simDeltaMpPct) }}%</code> {{ simReaperJudgeTriggered ? '> 30% → 立即对差值偏离最大者降下【灵魂断头台】！' : '<= 30% → 全队血魔比例均衡，跳过断头台处决。' }}</div>
-            <div>• <strong>BOS-AC-04 反击堆栈熔断：</strong>单次主动行动初始化 <code>counter_depth = 0</code>，双方互反达到 <code>counter_depth == 3</code> 时强制输出 <code>COUNTER_STACK_CAP_REACHED</code> 终止死锁。</div>
+            <div>• <strong>BOS-AC-04 反击堆栈熔断：</strong>单次主动行动初始化 <code>counter_depth = 0</code>，当 <code>counter_depth &gt;= 3</code> 时，后续一切反击判定直接跳过并输出调试日志 <code>COUNTER_STACK_CAP_REACHED</code>，防止无限互反死锁。</div>
             <div class="mt-2 pt-2 border-t border-slate-800 space-y-2">
               <div class="font-bold text-rose-200">§8.1 回合计数 × 天平裁决推演</div>
               <div class="flex justify-between"><span class="text-gray-400">当前回合 turn</span><span class="font-mono text-amber-300">{{ bosTurn }}</span></div>
