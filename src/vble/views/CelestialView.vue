@@ -617,6 +617,39 @@
       </div>
     </div>
 
+    <!-- VOL.09 §3.1 / §3.2 八大属性水晶 -->
+    <div class="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-[#17112a]/95 via-[#12162d]/95 to-[#0d1122]/95 border border-fuchsia-500/40 space-y-4" data-vol09-void-crystals>
+      <div class="font-bold text-fuchsia-300 text-sm">💎 VOL.09 §3 第一阶段：虚空城八大属性水晶（原文展示）</div>
+      <div class="text-gray-300 text-xs space-y-1">
+        <div>§3.1 探索与交互：水晶以独立实体光华神像矗立于地图特定坐标；玩家移动至水晶前触发对话，确认后进入独立单体 Boss 战；8 场均为 1 对多（队伍对战单一水晶实体），击破后该区域虚空屏障消散。</div>
+        <div>层区对照：一层潮汐回廊→水；二层熔岩炉心→火；三层地脉断层→土；四层森罗树界→木；五层极光神殿→光明；六层永夜深渊→黑暗；七层风暴断崖→风；八层鸣雷天顶→雷。</div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="text-fuchsia-200 border-b border-slate-700">
+              <th class="py-1.5 pr-2">水晶名称</th>
+              <th class="py-1.5 pr-2">元素属性</th>
+              <th class="py-1.5 pr-2">HP / 双防</th>
+              <th class="py-1.5 pr-2">核心机制与特技池</th>
+              <th class="py-1.5">战斗特性与破法</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="c in vol09VoidCrystals" :key="c.name" class="border-b border-slate-800/80 align-top">
+              <td class="py-1.5 pr-2 text-white font-medium whitespace-nowrap">{{ c.name }}</td>
+              <td class="py-1.5 pr-2 text-amber-200 whitespace-nowrap">{{ c.elem }}</td>
+              <td class="py-1.5 pr-2 font-mono text-gray-200 whitespace-nowrap">{{ c.stats }}</td>
+              <td class="py-1.5 pr-2 text-gray-300">{{ c.skills }}</td>
+              <td class="py-1.5 text-gray-300">{{ c.break }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="text-gray-300 text-xs">水晶全能技能机制：除专属元素招牌技外，8 个水晶共享“游戏全特技库”，在血量降低至 50% 与 20% 时会随机抽取包括各职业究极技能在内的全能技能轰炸战场。</div>
+      <div class="text-[10px] text-gray-500">按 VOL.09 §3.1 / §3.2 原文展示；不是水晶战运行时。</div>
+    </div>
+
     <!-- VOL.09 §5.1 / §5.2 九大行星战场场景与守卫战技 -->
     <div class="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-[#17112a]/95 via-[#12162d]/95 to-[#0d1122]/95 border border-indigo-500/40 space-y-4" data-vol09-planetary-arenas>
       <div class="font-bold text-indigo-300 text-sm">🌌 VOL.09 §5.1 九大行星战场场景 · §5.2 守卫战技（原文展示）</div>
@@ -3825,6 +3858,17 @@ const copySlingshotScript = () => {
   }
 }
 
+
+const vol09VoidCrystals = [
+  { name: '水之水晶', elem: '水 (Water)', stats: '72,000 / 65', skills: '海啸冲刷、极寒冻结、泡沫守护、大回复、全特技施展', break: '具有水吸收与雷弱点；高频施放全体潮汐，需维持雷魔法剑爆发' },
+  { name: '火之水晶', elem: '火 (Fire)', stats: '75,000 / 60', skills: '烈焰轰爆、炼狱业火、热浪灼烧、狂暴增益、全特技施展', break: '吸收火属性、弱冰；狂暴状态下攻击力激增，需适时驱散 (Dispel)' },
+  { name: '土之水晶', elem: '土 (Earth)', stats: '88,000 / 90', skills: '大地震、重力压制 (Gravity)、石化吐息、金刚磐石护盾', break: '吸收土、弱风；物理防御极高，推荐魔法真伤与时空浮空术规避地震' },
+  { name: '木之水晶', elem: '木 (Wood)', stats: '70,000 / 55', skills: '荆棘缠绕 (麻痹)、森罗寄生 (吸血)、花粉剧毒、群体生机回复', break: '弱火；周期性恢复自身生命值并施加复合毒性，需火系集火压制' },
+  { name: '光明水晶', elem: '圣 (Light)', stats: '80,000 / 75', skills: '至高神圣 (Holy)、裁决之光、复原圣泉、全异常反弹 (Reflect)', break: '吸收圣、弱暗；自带高阶魔法反射壁，需依靠物理乱打或破魔武器' },
+  { name: '黑暗水晶', elem: '暗 (Dark)', stats: '82,000 / 70', skills: '终末核爆、死之宣告、深渊失明、暗影汲取、暗夜降临', break: '吸收暗、弱圣；会施放即死与高额暗属性侵蚀，全员需装备防暗与防死饰品' },
+  { name: '风之水晶', elem: '风 (Wind)', stats: '68,000 / 50', skills: '龙卷裂空、真空风刃、音速突进、全回避幻影', break: '吸收风、弱土；极高敏捷与回避率，必中物理技能与风属性抗性装为核心' },
+  { name: '雷之水晶', elem: '雷 (Thunder)', stats: '76,000 / 62', skills: '狂雷万仞、高压脉冲 (感电瘫痪)、等离子护体', break: '吸收雷、弱水；造成持续麻痹与断行动，需装备防雷饰品与水系打击' }
+]
 
 const vol09PlanetaryArenas = [
   { name: '水星战场 (Mercury Arena)', scene: 'scene/map/planetary_mercury.tscn', visual: '背靠水星超高温灼热背阳面与极寒阴影交界线，地表布满金属水银流淌的陨石坑。', audio: '高频流光粒子、极速空间折跃音效。', mech: '行动条加速 20%，攻速与施法判定极为迅猛。' },
