@@ -177,6 +177,28 @@
           </div>
         </div>
 
+        <div class="p-3.5 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-3 text-xs" data-vol11-slots>
+          <div class="font-bold text-cyan-200">§9 开战瞬间出战槽平均等级与特殊技能边界推演</div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+            <div v-for="(slot, i) in vol11Slots" :key="i" class="p-2 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1">
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="slot.inSlot" /> 出战槽 {{ i + 1 }}</label>
+              <div class="flex items-center gap-1"><span class="text-gray-400">等级</span><input type="number" min="1" v-model.number="slot.level" class="w-16 px-1 rounded bg-slate-950 border border-slate-700 text-white font-mono" :data-vol11-level="i" /></div>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="slot.ko" /> 开战即 K.O.</label>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" data-vol11-snapshot @click="vol11Snapshot">按开战瞬间计算平均等级</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-amber-500/50 bg-amber-900/40 text-amber-100 cursor-pointer" data-vol11-dragon @click="vol11Dragon">战斗中饮用「龙之力」（临时 +20 级）</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-rose-500/50 bg-rose-900/40 text-rose-100 cursor-pointer" data-vol11-black @click="vol11Black">受到「黑之冲击」（等级减半）</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-violet-500/50 bg-violet-900/40 text-violet-100 cursor-pointer" data-vol11-quick @click="vol11Quick">时魔「Quick」额外 2 次自由行动</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-500/50 bg-slate-900 text-slate-100 cursor-pointer" data-vol11-round @click="vol11Round">全局回合推进 1 回合</button>
+          </div>
+          <div class="font-mono text-gray-200" data-vol11-avg>{{ vol11AvgMsg }}</div>
+          <div class="font-mono text-gray-200" data-vol11-limits>开战锁定的 T_limit：<span v-for="b in vol11Locked" :key="b.id" class="mr-2">{{ b.name }} {{ b.limit }}</span><span v-if="!vol11Locked.length">尚未计算</span></div>
+          <div class="font-mono text-amber-200" data-vol11-msg>{{ vol11Msg }}</div>
+          <div class="text-[10px] text-gray-500">§9：仅统计开战瞬间编入出战槽（最多 4 人）的所有成员（含开战即 K.O. 者），取算术平均后向下取整。战斗中饮用「龙之力」（临时 +20 级）或受到「黑之冲击」（等级减半）不重新计算 T_limit。时魔「Quick」赋予的额外 2 次自由行动冻结全局回合推进，不额外扣除剩余回合数。黑之冲击减半后的取整方式本节未写，此处只显示减半、不取整。</div>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-h-[380px] overflow-y-auto pr-1">
           <div
             v-for="b in computedBoss16Turns"
@@ -5118,6 +5140,52 @@ const computedBoss16Turns = computed(() => {
     }
   })
 })
+
+const vol11Slots = ref([
+  { inSlot: true, level: 35, ko: false },
+  { inSlot: true, level: 35, ko: false },
+  { inSlot: true, level: 35, ko: false },
+  { inSlot: true, level: 35, ko: false }
+])
+const vol11AvgMsg = ref('尚未按开战瞬间计算')
+const vol11Locked = ref<{ id: string; name: string; limit: number }[]>([])
+const vol11LockedAvg = ref<number | null>(null)
+const vol11Msg = ref('')
+const vol11Elapsed = ref(0)
+function vol11Snapshot() {
+  const members = vol11Slots.value.filter(s => s.inSlot)
+  if (!members.length) {
+    vol11AvgMsg.value = '没有编入出战槽的成员'
+    return
+  }
+  const avg = Math.floor(members.reduce((a, s) => a + Number(s.level || 0), 0) / members.length)
+  vol11LockedAvg.value = avg
+  partyAvgLevelSim.value = avg
+  vol11Locked.value = computedBoss16Turns.value.map(b => ({ id: b.id, name: b.name, limit: b.effectiveTurnLimit }))
+  vol11Elapsed.value = 0
+  const ko = members.filter(s => s.ko).length
+  vol11AvgMsg.value = '开战瞬间出战 ' + members.length + ' 人（含开战即 K.O. ' + ko + ' 人）：floor(Party.AvgLevel) = ' + avg + '，已代入上方滑杆并锁定 T_limit'
+  vol11Msg.value = ''
+}
+function vol11Dragon() {
+  if (vol11LockedAvg.value === null) { vol11Msg.value = '请先按开战瞬间计算平均等级'; return }
+  vol11Slots.value.forEach(s => { if (s.inSlot) s.level = Number(s.level) + 20 })
+  vol11Msg.value = '战斗中饮用「龙之力」：出战成员临时 +20 级。不重新计算 T_limit，仍为开战锁定值（开战 floor(Party.AvgLevel) = ' + vol11LockedAvg.value + '）'
+}
+function vol11Black() {
+  if (vol11LockedAvg.value === null) { vol11Msg.value = '请先按开战瞬间计算平均等级'; return }
+  const halved = vol11Slots.value.filter(s => s.inSlot).map(s => Number(s.level) / 2)
+  vol11Msg.value = '受到「黑之冲击」：等级减半，当前出战成员等级的一半为 ' + halved.join(' / ') + '。不重新计算 T_limit，仍为开战锁定值（开战 floor(Party.AvgLevel) = ' + vol11LockedAvg.value + '）'
+}
+function vol11Quick() {
+  if (!vol11Locked.value.length) { vol11Msg.value = '请先按开战瞬间计算平均等级'; return }
+  vol11Msg.value = '时魔「Quick」赋予额外 2 次自由行动，冻结全局回合推进，不额外扣除剩余回合数。已推进 ' + vol11Elapsed.value + ' 回合'
+}
+function vol11Round() {
+  if (!vol11Locked.value.length) { vol11Msg.value = '请先按开战瞬间计算平均等级'; return }
+  vol11Elapsed.value += 1
+  vol11Msg.value = '全局回合推进 1 回合：已推进 ' + vol11Elapsed.value + ' 回合'
+}
 
 const slime12Blind = ref(false)
 const slime12Sure = ref(false)
