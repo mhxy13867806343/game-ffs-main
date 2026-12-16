@@ -617,6 +617,14 @@
       </div>
     </div>
 
+    <!-- VOL.09 §2.1 整体强度与全特技 -->
+    <div class="p-4 rounded-2xl bg-slate-950/90 border border-rose-500/30 space-y-2 text-xs" data-vol09-intensity>
+      <div class="font-bold text-rose-300 text-sm">⚔️ VOL.09 §2.1 整体强度定位与迷宫基调（原文展示）</div>
+      <div class="text-gray-300">难度越级：虚空城怪物数值基准（攻击力、防御力、敏捷与抗性）全面超越古代斗技场深渊 49 层（Colosseum Abyss 49F），为游戏全篇常规非隐藏迷宫的最高巅峰。</div>
+      <div class="text-gray-300">全特技掌握 (Omni-Skill Arsenal)：虚空城内的所有巡逻/遇敌小怪均拥有无限制全技能释放权限。AI 具备高阶战术逻辑：包含全阶单体/全体元素魔法（火、冰、雷、风、水、土、圣、暗）、异常状态特技（混乱、石化、即死、沉默、失明、剧毒）以及高阶物理真伤穿甲突击。</div>
+      <div class="text-[10px] text-gray-500">按 VOL.09 §2.1 原文展示；不是遇敌运行时。</div>
+    </div>
+
     <!-- VOL.09 §3.1 / §3.2 八大属性水晶 -->
     <div class="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-[#17112a]/95 via-[#12162d]/95 to-[#0d1122]/95 border border-fuchsia-500/40 space-y-4" data-vol09-void-crystals>
       <div class="font-bold text-fuchsia-300 text-sm">💎 VOL.09 §3 第一阶段：虚空城八大属性水晶（原文展示）</div>
