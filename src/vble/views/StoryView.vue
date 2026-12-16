@@ -269,6 +269,35 @@
             </div>
             <div class="text-gray-300 text-xs">§5.2 防卡死：着陆或 Teleport 脱出时射线检测落脚点；不可通行则曼哈顿发散搜索，锁定最近 0x04 平原或安全路面并矫正坐标。</div>
           </div>
+          <div class="p-3.5 rounded-xl bg-slate-950/85 border border-fuchsia-500/30 space-y-2" data-vol01-beats-early>
+            <div class="font-bold text-fuchsia-300 text-sm">📜 VOL.01 §6.1 早期阶段 Early（ch00 ~ ch03，共 13 节拍）（原文展示）</div>
+            <div class="text-gray-400 text-[11px]">权威实机口径：§2「12 章 96 节拍」为早期概念大纲；实机与 mainStoryBeatsConfig.ts 运行序章 + 12 章共 44 个标准节拍。下表按 §6.1 原文照录。</div>
+            <div class="overflow-x-auto max-h-72 overflow-y-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="text-fuchsia-200 border-b border-slate-700 sticky top-0 bg-slate-950">
+                    <th class="py-1 pr-2">节拍 ID</th>
+                    <th class="py-1 pr-2">章节与标题</th>
+                    <th class="py-1 pr-2">地图 ID</th>
+                    <th class="py-1 pr-2">地图名称</th>
+                    <th class="py-1 pr-2">绑定 NPC ID</th>
+                    <th class="py-1">坐标</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="r in vol01BeatsEarly" :key="r.id" class="border-b border-slate-800/80">
+                    <td class="py-1 pr-2 font-mono text-amber-200 whitespace-nowrap">{{ r.id }}</td>
+                    <td class="py-1 pr-2 text-white whitespace-nowrap">{{ r.title }}</td>
+                    <td class="py-1 pr-2 font-mono text-cyan-300 whitespace-nowrap">{{ r.mapId }}</td>
+                    <td class="py-1 pr-2 text-gray-300">{{ r.mapName }}</td>
+                    <td class="py-1 pr-2 font-mono text-gray-400">{{ r.npc }}</td>
+                    <td class="py-1 font-mono text-emerald-300 whitespace-nowrap">{{ r.coord }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-[10px] text-gray-500">按 VOL.01 §6.1 原文展示；与上方章节↔节拍映射桥同源对照，不关闭 WLD-C01（96 vs 44）冲突。</div>
+          </div>
           </div>
         </div>
       </div>
@@ -3514,6 +3543,22 @@ const vol01TerrainMask = [
   { type: '高峰裂隙（High Peaks）', tile: '0x20', foot: '否', chocobo: '否', ship: '否', sub: '否', air: '是' },
   { type: '毒沼与熔岩（Hazard Marsh）', tile: '0x40', foot: '扣血扣状态', chocobo: '否', ship: '否', sub: '否', air: '是' }
 ]
+const vol01BeatsEarly = [
+  { id: 'ch00_king_order', title: '序章·王命受诏', mapId: 'chen_hui_palace', mapName: '晨辉王城·谒见大厅', npc: 'npc_p_king', coord: '(960, 540)' },
+  { id: 'ch00_meet_prophet', title: '序章·荒野相遇', mapId: 'chen_hui_road', mapName: '晨辉郊外·十字路口', npc: 'npc_r_prophet', coord: '(1240, 780)' },
+  { id: 'ch00_arrive_temple', title: '序章·圣域参拜', mapId: 'origin_temple', mapName: '始源神殿·前殿大厅', npc: 'npc_t_high_priest', coord: '(960, 620)' },
+  { id: 'ch01_harmonia_prison', title: '第一章·地牢脱困', mapId: 'origin_temple', mapName: '始源神殿·底层地牢', npc: '—（地标点）', coord: '(480, 920)' },
+  { id: 'ch01_temple_clash', title: '第一章·殿堂冲突', mapId: 'origin_temple', mapName: '始源神殿·中央圣坛', npc: 'npc_t_guard_capt', coord: '(960, 420)' },
+  { id: 'ch01_crystal_shatter', title: '第一章·双界裂变', mapId: 'origin_temple', mapName: '始源神殿·水晶内室', npc: '—（地标点）', coord: '(960, 240)' },
+  { id: 'ch01_basic_jobs', title: '第一章·拂晓天职', mapId: 'origin_temple', mapName: '始源神殿·残响祭坛', npc: 'npc_t_high_priest', coord: '(960, 580)' },
+  { id: 'ch02_crash_deist', title: '第二章·天降残骸', mapId: 'longqi_ridge', mapName: '龙栖山脉·断崖隘口', npc: '—（地标点）', coord: '(640, 720)' },
+  { id: 'ch02_meet_canglan', title: '第二章·龙骑遗孤', mapId: 'longqi_nest', mapName: '龙栖高风塔·飞龙巢', npc: 'npc_l_canglan', coord: '(820, 460)' },
+  { id: 'ch02_restore_trust', title: '第二章·山脊恶战', mapId: 'longqi_ridge', mapName: '龙栖山脉·主峰祭坛', npc: '—（首领战点）', coord: '(960, 320)' },
+  { id: 'ch03_shipwreck', title: '第三章·迷雾哨兵', mapId: 'maze_wood', mapName: '迷雾森林·边境哨站', npc: 'npc_m_ranger', coord: '(520, 680)' },
+  { id: 'ch03_withered_branch', title: '第三章·枯枝异象', mapId: 'maze_wood', mapName: '迷雾森林·古木深处', npc: '—（地标点）', coord: '(1120, 540)' },
+  { id: 'ch03_false_king', title: '第三章·王座假面', mapId: 'yggdrasil', mapName: '世界树·腐化根脉', npc: '—（首领战点）', coord: '(960, 360)' },
+]
+
 
 const vol01NpcTypes = [
   { title: '1. 常驻型 NPC（Resident）', body: '商店老板、旅店前台、教会神父。始终响应基础交互。' },
