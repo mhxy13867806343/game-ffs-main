@@ -400,6 +400,24 @@
                  <div v-if="tomb12Msg" class="font-mono" :class="tomb12Msg.includes('触发') ? 'text-amber-300' : 'text-gray-300'">{{ tomb12Msg }}</div>
                  <div v-if="tomb12Log.length" class="font-mono text-[10px] text-gray-400 space-y-0.5"><div v-for="(l, i) in tomb12Log" :key="i">{{ l }}</div></div>
                  <div class="text-[10px] text-gray-500">9.1：本次访问首场必出问答；其后每 5 场以 35% 概率候选；事件后 3 场静默；成功触发后问答 / 猜拳严格交替。候选按 35% 随机。「每 5 场」按本次访问场次为 5 的倍数判定。只推演触发，不含问答题目或猜拳内容。</div>
+                 <div class="mt-2 pt-2 border-t border-slate-800 space-y-1.5" data-gentle12>
+                   <div class="font-bold text-emerald-200">9.1 古王陵答错 / 猜拳失败 · 温和惩罚矩阵推演</div>
+                   <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+                     <div v-for="(m, i) in gentle12Party" :key="i" class="p-1.5 rounded bg-slate-950 border border-slate-800 space-y-1">
+                       <div class="flex items-center justify-between"><span>出战者 {{ i + 1 }}</span><label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="m.alive" /> 存活</label></div>
+                       <div class="flex items-center gap-1"><span class="text-gray-400">HP</span><input type="number" min="0" v-model.number="m.hp" class="w-14 px-1 rounded bg-slate-900 border border-slate-700 text-white font-mono" /><span class="text-gray-400">MP</span><input type="number" min="0" v-model.number="m.mp" class="w-14 px-1 rounded bg-slate-900 border border-slate-700 text-white font-mono" /></div>
+                     </div>
+                   </div>
+                   <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="gentle12Immune" data-gentle12-immune /> 首存活者对混乱免疫</label>
+                   <div class="flex flex-wrap gap-1.5">
+                     <button type="button" class="px-2 py-0.5 rounded border border-rose-500/50 bg-rose-900/40 text-rose-100 cursor-pointer" data-gentle12-apply @click="gentle12Apply">答错 / 猜拳失败</button>
+                     <button type="button" class="px-2 py-0.5 rounded border border-slate-500/50 bg-slate-900 text-slate-100 cursor-pointer" data-gentle12-act @click="gentle12Act">首存活者完成 1 次本人行动</button>
+                     <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-300 cursor-pointer" @click="gentle12Reset">重置</button>
+                   </div>
+                   <div class="font-mono text-gray-200 space-y-0.5" data-gentle12-rows><div v-for="r in gentle12Rows" :key="r">{{ r }}</div></div>
+                   <div class="font-mono text-amber-200" data-gentle12-msg>{{ gentle12Msg }}</div>
+                   <div class="text-[10px] text-gray-500">9.1 古王陵：仅前五存活出战者当前 HP/MP 减半（保底保留至少 1 HP）、六维属性减半持续 3 次本人有效行动；首存活者附加混乱（沿原免疫规则与 2 次本人行动恢复）；首发不接即死或毒。HP/MP 与六维减半的取整方式未写，减半结果不取整。「本人有效行动」按首存活者本人行动计次展示。</div>
+                 </div>
                </div>
              </div>
              <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1">
@@ -5242,6 +5260,62 @@ function vol11EndRound(killed: boolean) {
   } else {
     vol11JumpMsg.value = '第 T_limit（' + vol11BossLimit.value + '）回合末场上无其他动作击杀首领，龙骑士未滞空'
   }
+}
+
+const gentle12Party = ref([
+  { alive: true, hp: 101, mp: 40 },
+  { alive: true, hp: 1, mp: 9 },
+  { alive: false, hp: 0, mp: 20 },
+  { alive: true, hp: 250, mp: 61 },
+  { alive: true, hp: 180, mp: 30 },
+  { alive: true, hp: 300, mp: 50 }
+])
+const gentle12Immune = ref(false)
+const gentle12Rows = ref<string[]>([])
+const gentle12Msg = ref('')
+const gentle12StatLeft = ref(0)
+const gentle12ChaosLeft = ref(0)
+const gentle12Applied = ref(false)
+function gentle12Apply() {
+  let seen = 0
+  const rows: string[] = []
+  let first = -1
+  gentle12Party.value.forEach((m, i) => {
+    if (!m.alive) { rows.push('出战者 ' + (i + 1) + '：已倒下，不计入存活出战者'); return }
+    seen += 1
+    if (seen <= 5) {
+      if (first < 0) first = i
+      const hp = Math.max(1, Number(m.hp) / 2)
+      const mp = Number(m.mp) / 2
+      rows.push('出战者 ' + (i + 1) + '（存活第 ' + seen + ' 名）：当前 HP ' + m.hp + ' → ' + hp + '，MP ' + m.mp + ' → ' + mp + '；六维属性减半，持续 3 次本人有效行动')
+    } else {
+      rows.push('出战者 ' + (i + 1) + '（存活第 ' + seen + ' 名）：不在前五存活出战者内，不受温和矩阵影响')
+    }
+  })
+  gentle12Rows.value = rows
+  gentle12Applied.value = true
+  gentle12StatLeft.value = 3
+  if (first < 0) { gentle12Msg.value = '没有存活出战者'; gentle12ChaosLeft.value = 0; return }
+  if (gentle12Immune.value) {
+    gentle12ChaosLeft.value = 0
+    gentle12Msg.value = '首存活者（出战者 ' + (first + 1) + '）对混乱免疫，沿原免疫规则不附加混乱。首发不接即死或毒。'
+  } else {
+    gentle12ChaosLeft.value = 2
+    gentle12Msg.value = '首存活者（出战者 ' + (first + 1) + '）附加混乱，2 次本人行动后恢复。首发不接即死或毒。'
+  }
+}
+function gentle12Act() {
+  if (!gentle12Applied.value) { gentle12Msg.value = '请先触发答错 / 猜拳失败'; return }
+  if (gentle12StatLeft.value > 0) gentle12StatLeft.value -= 1
+  if (gentle12ChaosLeft.value > 0) gentle12ChaosLeft.value -= 1
+  gentle12Msg.value = '首存活者完成 1 次本人行动：六维减半剩余 ' + gentle12StatLeft.value + ' 次本人有效行动' + (gentle12StatLeft.value === 0 ? '（六维减半结束）' : '') + '；混乱剩余 ' + gentle12ChaosLeft.value + ' 次本人行动' + (gentle12ChaosLeft.value === 0 && !gentle12Immune.value ? '（混乱恢复）' : '')
+}
+function gentle12Reset() {
+  gentle12Rows.value = []
+  gentle12Msg.value = ''
+  gentle12Applied.value = false
+  gentle12StatLeft.value = 0
+  gentle12ChaosLeft.value = 0
 }
 
 const slime12Blind = ref(false)
