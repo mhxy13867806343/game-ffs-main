@@ -298,6 +298,32 @@
             </div>
             <div class="text-[10px] text-gray-500">按 VOL.01 §6.1 原文展示；与上方章节↔节拍映射桥同源对照，不关闭 WLD-C01（96 vs 44）冲突。</div>
           </div>
+          <div class="p-3.5 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2" data-vol01-beats-middle>
+            <div class="font-bold text-orange-300 text-sm">📜 VOL.01 §6.2 中期阶段 Middle（ch04 ~ ch07，共 14 节拍）（原文展示）</div>
+            <div class="overflow-x-auto max-h-72 overflow-y-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="text-orange-200 border-b border-slate-700 sticky top-0 bg-slate-950">
+                    <th class="py-1 pr-2">节拍 ID</th>
+                    <th class="py-1 pr-2">章节与标题</th>
+                    <th class="py-1 pr-2">地图 ID</th>
+                    <th class="py-1 pr-2">地图名称</th>
+                    <th class="py-1">关键事件 / 门禁联动</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="r in vol01BeatsMiddle" :key="r.id" class="border-b border-slate-800/80">
+                    <td class="py-1 pr-2 font-mono text-amber-200 whitespace-nowrap">{{ r.id }}</td>
+                    <td class="py-1 pr-2 text-white whitespace-nowrap">{{ r.title }}</td>
+                    <td class="py-1 pr-2 font-mono text-cyan-300 whitespace-nowrap">{{ r.mapId }}</td>
+                    <td class="py-1 pr-2 text-gray-300">{{ r.mapName }}</td>
+                    <td class="py-1 text-gray-300">{{ r.note }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-[10px] text-gray-500">按 VOL.01 §6.2 原文展示；联动表述照录文档，不另开引擎门禁运行时。</div>
+          </div>
           </div>
         </div>
       </div>
@@ -3558,6 +3584,23 @@ const vol01BeatsEarly = [
   { id: 'ch03_withered_branch', title: '第三章·枯枝异象', mapId: 'maze_wood', mapName: '迷雾森林·古木深处', npc: '—（地标点）', coord: '(1120, 540)' },
   { id: 'ch03_false_king', title: '第三章·王座假面', mapId: 'yggdrasil', mapName: '世界树·腐化根脉', npc: '—（首领战点）', coord: '(960, 360)' },
 ]
+const vol01BeatsMiddle = [
+  { id: 'ch04_sea_route', title: '第四章·破浪出航', mapId: 'cape_town', mapName: '海角港镇·船坞栈桥', note: '获取船只航行资格（联动 23 卷 has_ship()）' },
+  { id: 'ch04_night_song', title: '第四章·夜咏海潮', mapId: 'mermaid_bay', mapName: '人鱼湾·珊瑚浅滩', note: '潮汐夜曲事件' },
+  { id: 'ch04_tragic_tide', title: '第四章·潮声石碑', mapId: 'mermaid_undersea', mapName: '人鱼湾·海底神殿', note: '水之石碑解封' },
+  { id: 'ch05_ash_keep', title: '第五章·要塞拾荒', mapId: 'ash_keep', mapName: '灰烬要塞·外围废墟', note: '突入帝国前线要塞' },
+  { id: 'ch05_father_armor', title: '第五章·空铠遗言', mapId: 'ash_keep', mapName: '灰烬要塞·中庭回廊', note: '发现先父遗留空铠' },
+  { id: 'ch05_fire_general', title: '第五章·熔火之将', mapId: 'ash_keep', mapName: '灰烬要塞·熔炉核心', note: '击败熔火将军' },
+  { id: 'ch05_prophet_missing', title: '第五章·战舰谜影', mapId: 'empire_airship', mapName: '帝国旗舰·甲板中枢', note: '预言者言昭行踪异变' },
+  { id: 'ch06_factory_city', title: '第六章·齿轮巨城', mapId: 'factory_city', mapName: '织造机械城·主街', note: '工业魔导核心调查' },
+  { id: 'ch06_memory_girl', title: '第六章·忆晶之女', mapId: 'factory_lab', mapName: '织造城·地下研究所', note: '营救忆晶少女' },
+  { id: 'ch06_warship_core', title: '第六章·核心决战', mapId: 'heliogabalus', mapName: '巨型战舰·动力炉', note: '摧毁战舰核心' },
+  { id: 'ch07_sand_moon', title: '第七章·沙海暗巷', mapId: 'sand_moon', mapName: '沙月城·自由集市', note: '沙漠绿洲情报收集' },
+  { id: 'ch07_stage_leader', title: '第七章·幕后名伶', mapId: 'sand_moon_stage', mapName: '沙月大剧院·后台', note: '结识剧团首领' },
+  { id: 'ch07_massacre', title: '第七章·血洗贫民区', mapId: 'sand_moon_slum', mapName: '沙月城·下层贫民窟', note: '帝国卫队突袭事件' },
+  { id: 'ch07_counterattack', title: '第七章·剧院反扑', mapId: 'sand_moon_stage', mapName: '沙月大剧院·中央舞台', note: '夺回沙月城控制权' },
+]
+
 
 
 const vol01NpcTypes = [
