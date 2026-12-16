@@ -228,7 +228,31 @@
           </div>
         </div>
 
-        <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2.5">
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol15-dual-wield>
+          <div class="font-bold text-teal-300 text-sm">🗡️ VOL.15 A.2 真双持首版四武器白名单与结算（原文展示）</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead>
+                <tr class="text-teal-200 border-b border-slate-700">
+                  <th class="py-1 pr-2">武器 ID</th>
+                  <th class="py-1 pr-2">武器名称</th>
+                  <th class="py-1 pr-2">攻击力</th>
+                  <th class="py-1 pr-2">命中属性</th>
+                  <th class="py-1">常驻被动与去重</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-800/80"><td class="py-1 pr-2 font-mono text-amber-200">2003</td><td class="py-1 pr-2 text-white">秘银匕首</td><td class="py-1 pr-2 text-gray-300">10</td><td class="py-1 pr-2 text-gray-300">无属性</td><td class="py-1 text-gray-300">—</td></tr>
+                <tr class="border-b border-slate-800/80"><td class="py-1 pr-2 font-mono text-amber-200">2004</td><td class="py-1 pr-2 text-white">波刃匕首</td><td class="py-1 pr-2 text-gray-300">24</td><td class="py-1 pr-2 text-gray-300">水</td><td class="py-1 text-gray-300">物理回避 10%（按 effect 去重：双持两把仍为 10%，不叠为 20%）</td></tr>
+                <tr class="border-b border-slate-800/80"><td class="py-1 pr-2 font-mono text-amber-200">2005</td><td class="py-1 pr-2 text-white">空气匕首</td><td class="py-1 pr-2 text-gray-300">26</td><td class="py-1 pr-2 text-gray-300">风</td><td class="py-1 text-gray-300">—</td></tr>
+                <tr class="border-b border-slate-800/80"><td class="py-1 pr-2 font-mono text-amber-200">2053</td><td class="py-1 pr-2 text-white">短剑</td><td class="py-1 pr-2 text-gray-300">7</td><td class="py-1 pr-2 text-gray-300">无属性</td><td class="py-1 text-gray-300">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="text-gray-300">槽位：offhand_weapon 与 shield 严格互斥；副手生效时主手也须在四名单内。普攻逐手各 1.0x，两刀攻击力不加总；主手 MISS 可继续副手。封存态：保留副手实体但 0 攻击/元素/被动，仍与盾互斥。</div>
+          <div class="text-[10px] text-gray-500">按 VOL.15 A.2 原文展示；配装推演仍见职业/兵装页，本卡不是战斗运行时。</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2.5" data-vol15-five-arts>
           <div class="font-bold text-amber-300 text-sm flex items-center justify-between">
             <span>🔥 {{ ninjaFivePermanentArts.length }} 门永久忍术合同表 (独立于卷轴 item 31/32)</span>
             <span class="font-mono text-[11px] text-teal-300">威力 90 · 18 MP · 单体存活敌方</span>
