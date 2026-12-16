@@ -242,6 +242,41 @@
             <div class="text-amber-200">二周目继承（NG+）— 可选重置：等级与装备（可勾选“继承”开启无双割草，或“重置”开启硬核限制挑战模式）。</div>
             <div class="text-[10px] text-gray-500">按 VOL.08 §4.3 原文展示；§6 分数区间与公式仍以上方计分器为准。不得把「全继承特权」写成合同。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs lg:col-span-2" data-vol08-clear-rank>
+            <div class="font-bold text-amber-300 text-sm">🏅 §6 通关评级计分公式（原文展示）</div>
+            <div class="font-mono text-cyan-200 text-[11px]">Score = 30·T + 30·R_chest + 30·R_codex + 10·W</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5">
+              <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300">T 时间分：clamp((60 − hours) / 30, 0, 1)；30 小时内满分，60 小时以上 0 分</div>
+              <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300">R_chest 宝箱率：已开宝箱 / 总宝箱（0～1）</div>
+              <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300">R_codex 图鉴率：四大图鉴平均完成率（0～1）</div>
+              <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300">W 团灭分：max(0, 1 − wipes/10)；0 次满分，10 次以上 0 分</div>
+            </div>
+            <div class="text-gray-300">评级：S ≥ 90（开启开发者客房 + 纪念神器）；A 75～89（二周目初始金币 ×2）；B 50～74（×1.5）；C &lt; 50（无）。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.08 §6 原文展示；S 级客房地点等叙述以 §4.3 为准。上方计分器仍是计算器，不是引擎通关验收。</div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-rose-500/30 space-y-2 text-xs lg:col-span-2" data-vol08-errors>
+            <div class="font-bold text-rose-300 text-sm">⚠️ §7 存档错误码约定（原文展示）</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="text-rose-200 border-b border-slate-700">
+                    <th class="py-1 pr-2">错误码</th>
+                    <th class="py-1 pr-2">含义</th>
+                    <th class="py-1 pr-2">玩家可见提示</th>
+                    <th class="py-1">处理</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 font-mono text-amber-200">SAVE-E01</td><td class="py-1 pr-2 text-white">checksum 不匹配</td><td class="py-1 pr-2 text-gray-300">「存档数据已损坏」</td><td class="py-1 text-gray-300">尝试读取 .bak，失败则标记槽位损坏</td></tr>
+                  <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 font-mono text-amber-200">SAVE-E02</td><td class="py-1 pr-2 text-white">版本过高</td><td class="py-1 pr-2 text-gray-300">「存档来自更新版本」</td><td class="py-1 text-gray-300">拒绝读取</td></tr>
+                  <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 font-mono text-amber-200">SAVE-E03</td><td class="py-1 pr-2 text-white">磁盘写入失败</td><td class="py-1 pr-2 text-gray-300">「保存失败，请检查存储空间」</td><td class="py-1 text-gray-300">保留 .tmp，不覆盖原档</td></tr>
+                  <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 font-mono text-amber-200">SAVE-E04</td><td class="py-1 pr-2 text-white">坐标非法</td><td class="py-1 pr-2 text-gray-300">无提示</td><td class="py-1 text-gray-300">触发 Safe Landing Fallback</td></tr>
+                  <tr class="border-b border-slate-800/80 align-top"><td class="py-1 pr-2 font-mono text-amber-200">SAVE-E05</td><td class="py-1 pr-2 text-white">引用了不存在的地图 / 道具 ID</td><td class="py-1 pr-2 text-gray-300">「部分数据无法识别」</td><td class="py-1 text-gray-300">丢弃无效引用并记录日志</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-[10px] text-gray-500">按 VOL.08 §7 原文展示；仍非真实读档。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs" data-vol08-encyclopedias>
             <div class="font-bold text-cyan-300 text-sm">📚 §4.1 四大图鉴卷轴（原文展示）</div>
             <div class="text-gray-300">1. 魔物图鉴（Bestiary）：记录 128 种怪物的击败次数、弱点、掉落与偷盗槽位。</div>
