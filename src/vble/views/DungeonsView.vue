@@ -236,6 +236,15 @@
               </table>
             </div>
           </div>
+          <div class="pt-2 space-y-2 text-xs" data-vol02-sunken-gogo>
+            <div class="font-bold text-sky-300 text-sm">🌊 §2.6 沉没沃鲁斯塔水下 7 分钟闭气与模仿师试炼 (Sunken Walse Tower)（原文展示）</div>
+            <div class="text-gray-300">水下氧气系统：队伍潜水进入水下 300 米的沉没水塔，全员头顶显示氧气量表（420 秒）。</div>
+            <div class="text-gray-300">模仿师高托（Gogo）的禅宗试炼：</div>
+            <div class="pl-3 text-gray-300">核心机制：绝对不动（Do Nothing）。</div>
+            <div class="pl-3 text-gray-300">战斗开始后，高托会声明“你能模仿我的一切吗？”。若玩家攻击、施法、甚至喝药，高托会以双倍圣光、流星群反击灭队。</div>
+            <div class="pl-3 text-gray-300">破解方案：全员静置等待 2 分钟不进行任何操作，高托会感叹“真乃高深的模仿之道”，主动退让并赠予最终终极职业——模仿师（Mime）水晶。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.02 §2.6 原文展示；上方沉没沃鲁斯塔说明卡的台上措辞差异仍按 §8.1 对照，本卡不改写。</div>
+          </div>
         </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2">
           <div class="font-bold text-orange-300 text-sm">🌋 DNG-AC-05 大海沟熔岩地板步损推演（每步 50 HP）</div>
