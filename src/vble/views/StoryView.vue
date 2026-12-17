@@ -501,6 +501,18 @@
           <div class="font-bold text-rose-300 text-sm">⚔️ VOL.10 §4 第 30 章虚空城五行碰撞与九大行星星轨（原文展示）</div>
           <div class="text-gray-300">第 29 章击败言昭后，非之世界坍缩，地球正五行与月球逆五行在次元虚空城产生大碰撞。</div>
           <div class="text-gray-300">§4.1 合流场景 void_elemental_sanctuary：5 尊超维灵神；对话即战、任意选项强制 5 体同台不可避。金灵反甲、木灵滋养、水灵反射/冰冻、火灵全屏烈焰、土灵嘲讽重击。</div>
+          <div class="font-bold text-cyan-100 text-[11px]">4.1 虚空城五行圣所：阴阳合一强制群战</div>
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>合流场景：void_elemental_sanctuary。</li>
+            <li>对决特性：
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>地球的“金木水火地”与月球的“地火水木金”法则在中央阵眼聚合为 5 尊超维灵神。</li>
+                <li>对话即战：玩家与之接触触发剧情，无论选择任何对话选项，五行灵神均直接强制拉起 5 体同台不可避死斗。</li>
+                <li>相生相克生态：金灵（钢铁反甲）、木灵（群体生命滋养）、水灵（法术反射/冰冻）、火灵（全屏烈焰）、土灵（嘲讽重击），必须依靠集火与破法策略攻克。</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="text-[10px] text-gray-500">以上为 VOL.10 §4.1 原文照录。</div>
           <div class="text-gray-300">§4.2 星轨顺序：水星（极速双动水银）→ 金星（硫酸温室剧毒）→ 地球（盖亚地核板块冲击）→ 火星（战神赤荒战意）→ 木星（大红斑强电离雷暴）→ 土星（冰晶光环时空停滞）→ 天王星（98 度极轴偏转绝对零度）→ 海王星（超音速大黑斑法力抽干）→ 冥王星（柯伊伯带冥界死宣）→ 日核天座太阳决战（每回合 5 动 / 25 形态 / 全技能 / 拟态心控）。</div>
           <div class="text-[10px] text-gray-500">按 VOL.10 §4.1 / §4.2 原文展示；行星环境修正推演仍见虚空天体页 §6.2 工坊。</div>
         <div class="font-bold text-gray-200 text-[11px]">§4.2 九大行星战役定位流程图（原文照录）</div>
@@ -539,6 +551,12 @@
         </div>
         <div class="lg:col-span-2 p-3.5 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-2" data-vol10-crystal-matrix>
           <div class="font-bold text-cyan-300 text-sm">💎 VOL.10 §2 八大水晶 4+4 立体分布（原文展示）</div>
+          <div class="text-gray-300">主线中的八大属性水晶严格遵循 4 颗位于地面与天空、4 颗位于地下深渊 的立体空间对偶原则：</div>
+          <div class="font-bold text-cyan-100 text-[11px]">2.1 地面与天空之四水晶 (Surface &amp; Sky: Light Ether)</div>
+          <div class="text-gray-300">轻灵与阳性的元素以太升腾聚结于地表神殿与天穹浮岛：</div>
+          <div class="font-bold text-cyan-100 text-[11px]">2.2 地下之四水晶 (Subterranean: Deep Nether)</div>
+          <div class="text-gray-300">沉重与阴性的元素以太沉降凝固于地幔裂谷、深海海沟与地心冥界：</div>
+          <div class="text-[10px] text-gray-500">以上为 VOL.10 §2 / §2.1 / §2.2 引言原文照录。</div>
           <div class="overflow-x-auto max-h-64 overflow-y-auto">
             <table class="w-full text-left border-collapse text-[11px]">
               <thead>
