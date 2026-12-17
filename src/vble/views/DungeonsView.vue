@@ -531,6 +531,43 @@
           <div v-if="fork02Msg" class="font-mono text-fuchsia-100" data-fork-msg>{{ fork02Msg }}</div>
           <div class="text-[10px] text-gray-500">§5.1 / DNG-AC-03：黑之塔（魔之塔）执行 Attack 或物理战技，立即触发全塔警报扣除施放者 9999 HP（无视护盾）；白之塔（力之塔）执行任何魔法或消耗 MP 指令，立即触发反圣光即死。另一侧指令是否违规、以及两塔同步窗口（§2.5「同一步骤」、§5.1「3 回合」、台上「10 秒」）文档口径尚未同一，此处不判定。展示台不是战斗运行时。</div>
         </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol02-portal-section8-original>
+          <div class="font-bold text-cyan-100 text-[11px]">8. 门户站点对照：特殊地宫机制卡片（非引擎运行时）</div>
+          <div class="text-gray-400 italic">官网地宫页工坊（v2.2.364，#vol02-vol23-dungeon-contract-studio）VOL.02 页签对照本卷 §2 / §5 / §7。它是五张静态说明卡，<strong class="text-gray-100">没有</strong> 600 秒倒计时、120 秒静置或熔岩步数滑杆，<strong class="text-gray-100">不是</strong>地宫或战斗运行时。卡片上印着「✅ 验收」并写上 DNG-AC 编号，<strong class="text-gray-100">不能</strong>据此写成验收已通过。DNG-C01 / C02 仍按 §6 待裁定。两座隐藏地宫与 dungeonProgression.ts 的差异仍以 <strong class="text-gray-100">§4</strong> 为准，本工坊未涉及，本批也不重开或裁定。陨星之礁对照见 《23_RUIN_METEOR_REEF.md》附录 D。</div>
+          <ul class="list-disc pl-4 space-y-1 text-gray-300">
+            <li><strong class="text-gray-100">入口</strong>：/vble/dungeons#vol02-vol23-dungeon-contract-studio</li>
+            <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/DungeonsView.vue（vol02SpecialDungeonRules）</li>
+          </ul>
+          <div class="font-bold text-cyan-100 text-[11px]">8.1 已实现（官网展示）与不得误读的口径</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">卡片（台上编号）</th><th class="py-1 pr-2">与白皮书可对上的部分</th><th class="py-1 pr-2">台上自拟或偏离处（不得写成合同修订）</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">卡尔纳克（DNG-AC-01 / 02）</td><td class="py-1 pr-2">10 分钟 / 600 秒；战斗中倒计时不暂停；归零 Game Over</td><td class="py-1 pr-2">触发写成「火之水晶碎裂」，未写清须先击败液态火焰。宝箱写成「12 个上锁箱强制 Sergeant + 3 IronClaw」，§2.2 是 15 处隐藏箱与 Gigantoad / Sorcerer。出口写成 LiquidFlame / IronClaw，§2.2 / §5.1 出口首领只有军曹铁爪。额外写了禁用 Teleport、回滚到水晶房前自动存档，本节与 §7 都没有。现已按 §2 / §2.2 / §5.1 改写该卡：触发写明须先击败液态火焰，宝箱写 15 处隐藏箱与 Gigantoad / Sorcerer，出口首领写军曹铁爪，并去掉本节与 §7 没有的禁用 Teleport 与回滚存档点</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">双子分歧之塔（DNG-AC-03）</td><td class="py-1 pr-2">左/黑为禁物理的魔之塔（Boss Omniscient），右/白为禁魔法的力之塔（Boss Minotaur）；§2.5 确有全知之神受物理会 Reset</td><td class="py-1 pr-2">写成两队各 2 人，§2.5 是 8 人分为两支 4 人队。现已把该卡分队人数改为 §2.5 的 8 人分为两支 4 人队。同步窗口「10 秒 / 同一步骤 / 3 回合」口径仍未裁定，该卡同步句未改。同步窗口写成「10 秒内摘除封印并解锁 Holy / Flare」；§2.5 写「同一步骤」，§5.1 写「3 回合」。这两处白皮书口径本身尚未完全同一，台上 10 秒也不是其中任何一句。本批不裁定</td><td class="py-1 pr-2">现于魂火推演下方加禁令推演：黑之塔「攻击」「物理战技」显示扣除施放者 9999 HP（无视护盾）；白之塔「魔法」「消耗 MP 指令」显示反圣光即死。另一侧指令与同步窗口口径不判定。</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">沉没沃鲁斯塔（DNG-AC-04）</td><td class="py-1 pr-2">420 秒氧气；高托（Gogo）静置 120 秒；破戒会遭反击；通过后得模仿师水晶</td><td class="py-1 pr-2">标题写作「沃尔斯塔」。额外允许「3 回合全员不攻击」作为通过条件，§5.1 / §7 只有 120 秒、且防御/换排也算破戒。反击写成「连续 3 发 Meteor」，§2.6 是双倍圣光与流星群。写成「直接解锁 Mime 职业」，验收原文是获得模仿师水晶。现已按 §5.1 / §7 / §2.6 改写该卡：去掉「3 回合全员不攻击」，破戒含防御/换排并清零静置计时，反击写双倍圣光与流星群，通过后写获得模仿师水晶。标题「沃尔斯塔」用字未改。现于 §2 原文展示区末尾按 §2.6 原文加沉没沃鲁斯塔水下氧气与模仿师高托试炼说明卡，说明卡本身的台上措辞不改</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">大海沟（DNG-AC-05）</td><td class="py-1 pr-2">无浮空/轻步时每步 50 HP；Float 或 Light Step 免疫</td><td class="py-1 pr-2">没有 10 步 ×50 的推演算式。现于五张说明卡下方加步损推演：「轻步」「浮空」勾选，「走 1 步」「走 10 步」按每步 50 HP 累计；无被动走 10 步扣 500 HP，有被动扣 0 HP。额外写「最低保留 1 HP 不致死」「全图杂兵均为 Undead」「持有正统石板碎片潜入」，§2.7 / §7 都没有这些作为本验收条款。现已把该卡机制栏改为 §2.7 原文：未装备轻步时全队走一步扣减 50 点 HP 并附加灼烧异常，并去掉上述三处额外写法</td><td class="py-1 pr-2">现于步损推演下方再加卡尔纳克 600 秒倒计时推演（击败液态火焰后 t = 600；移动、打开菜单停留、战斗中各推进 10 秒均递减，过场对白演出期间暂停；抵达城门后进入军曹铁爪战，击败脱出；t ≤ 0 立即 Game Over）与沉没沃鲁斯塔 420 秒氧气 / 高托 120 秒静置推演（氧气耗尽团灭；静置满 120 秒胜利并获得模仿师水晶；攻击、魔法、特技、道具、防御、换排破戒并清零静置计时、招致双倍反击）。两者都是手动按秒推进，不是真实时钟。</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">奈落地狱（DNG-AC-06）</td><td class="py-1 pr-2">常规击杀后 3 回合以 50% HP 复活；Holy / Arise 可彻底消灭</td><td class="py-1 pr-2">把 Phoenix Down（凤凰尾）写成超度手段，并省略「魂火期间不可被普攻选中」与 Life。不得把凤凰尾补进合同。现已把该卡验收栏改为 §7 原文：魂火期间不可被普攻选中，期间施放 Life / Arise / Holy 则彻底消灭</td><td class="py-1 pr-2">现于计时推演下方加魂火推演：普通击杀后进入 Soulfire 3 回合倒计时，期间「普攻选中」提示不可选中；「等待 1 回合」推进，满 3 回合以 50% HP 复活；期间施放 Life / Arise / Holy 则彻底消灭。不设凤凰尾按钮。</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">8.2 未纳入或不得误读</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">18 座战斗地宫参数总表、32 节点、2 座隐藏地宫未入库</td><td class="py-1 pr-2">§4</td><td class="py-1 pr-2">本工坊不展示；差异不在本批重开。另：§2.1 / §2.3 / §2.4 / §2.8 原先未进五张 DNG-AC 卡。现于五卡下方按 §2 原文加四张标志性地宫说明卡（沃鲁斯塔、古代大图书馆、朗卡浮空遗迹、月之地下溪谷）；并按 §2.9 原文加翡翠冥河 / 万魔魔宫 / 奈落深渊三卡与超度法则，按 §3.1 原文加重力踏板 / 镜面折射 / 时钟齿轮三大机关卡，按 §3.2 原文加隐形落穴 / 熔岩毒沼 / 尖刺翻板 / 传送魔方防护矩阵。不印「✅ 验收」，不入库两座隐藏地宫，也不裁定 DNG-C02。现于地宫工坊按 §1 原文加六大维度归类展示（非 18 座参数总表）；现于六大维度卡内按 §1 原文照录空间拓扑图的 mermaid 源码，并在卡尔纳克倒计时推演下方按 §5.1 原文照录卡尔纳克 10 分钟限时脱出状态图的 mermaid 源码；现于 §2.6 原文卡之后按 §6 / §7 原文加 DNG-C01 / DNG-C02 跨卷一致性说明表与 DNG-AC-01～06 验收标准表，只陈列，不裁定也不代表验收通过</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">DNG-C01 水晶职业归属、DNG-C02 诸神之黄昏地点</td><td class="py-1 pr-2">§6</td><td class="py-1 pr-2">仍待裁定；现于卡尔纳克 §5.1 状态图原文之后按 §5.1 原文加特殊地宫机制规则表，同步窗口只照录，不裁定</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">同页后续多元宇宙裂隙工坊</td><td class="py-1 pr-2">#dungeon-labyrinth-studio</td><td class="py-1 pr-2"><strong class="text-gray-100">不属于</strong>本契约工坊；现于 §2.6 原文卡之前按 §2.2 / §2.5 / §2.7 原文加卡尔纳克限时脱出、双子分歧之塔与大海沟机制，分叉塔同步窗口只照录，不裁定</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">8.3 门户展示验收对照</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网地宫工坊 VOL.02 页签，不是引擎，亦不关闭 DNG 清单）</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">DNG-PORTAL-01</td><td class="py-1 pr-2">五张卡覆盖 Karnak 蒸汽城、分叉塔、沉没沃尔斯塔、大海沟、冥界主题</td><td class="py-1 pr-2">可见标题「Karnak 蒸汽城 10 分钟自毁逃脱」「分叉塔 (Fork Tower) 双队物理/魔法硬隔离」「沉没沃尔斯塔 420s 氧气与 Gogo 无为试炼」「大海沟 (Great Trench) 熔岩地形与正宗封印」「冥界 (Netherworld) 魂火不死再生契约」及对应 DNG-AC 编号；不得因印有「✅ 验收」视为 AC 通过；不以标题用词改写 §2 / §5 / §7 原文合同</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">DNG-PORTAL-02</td><td class="py-1 pr-2">本页签没有可跑的状态机</td><td class="py-1 pr-2">看不到 600 秒/120 秒计时或熔岩步数滑杆；上述偏离口径仍按 §2 / §5 / §7 原文，不以卡片为准</td></tr>
+            </tbody>
+          </table></div>
+        <div class="text-[10px] text-gray-500">按 VOL.02 §8～§8.3 原文照录；门户对照说明，展示不代表 DNG-AC 或 DNG-PORTAL 验收已通过。DNG-C01 / C02 与分叉塔同步窗口仍待裁定；§4.1 的 18 座地宫参数总表按文档口径不在此展示。</div>
+      </div>
       </div>
 
       <!-- Tab 2: VOL.23 陨星之礁 (2428,320) 登礁/返海门禁模拟器与 RMR-T01~T09 用例 -->
