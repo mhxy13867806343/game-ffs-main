@@ -213,6 +213,21 @@
         </div>
       </div>
     </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol21-overview>
+      <div class="font-bold text-teal-300 text-sm">🏙️ VOL.21 §1 架构总览与新增模块（原文展示）</div>
+      <div class="text-gray-300">本文档明确三大核心系统与场景规范：</div>
+      <div class="text-gray-300">1. 城镇/村庄/大城市店铺建筑统一立面与标识系统：</div>
+      <div class="pl-3 text-gray-300">店铺实体房屋外观、顶部门面招牌印字（“大平清理”、“防盗”）、店铺类型专属图标与黑白魔法细分；</div>
+      <div class="pl-3 text-gray-300">旅馆/睡眠之店（Inn/Sleep Shop）专属独立建筑、门楣“睡觉（Zzz/月亮）”图标识别。</div>
+      <div class="text-gray-300">2. 公墓墓地六层倒悬地宫场景 (Cemetery Dungeon 6F~1F)：</div>
+      <div class="pl-3 text-gray-300">准入前置与剧情触发链；</div>
+      <div class="pl-3 text-gray-300">亡灵怪物（僵尸、野鬼等）支持使用“恢复剂/治疗药水 (Potion)”及“魔法恢复术 (Cure/Heal)”直接造成等额真实伤害消灭；</div>
+      <div class="pl-3 text-gray-300">墓穴棺椁开启机制与宝箱解谜系统（获取强力实用道具）；</div>
+      <div class="pl-3 text-gray-300">倒悬 6 层结构（地表最浅为 6F，向下深入直至最底层 1F），最深处 1F 盘踞会召唤从者的守关 Boss。</div>
+      <div class="text-gray-300">3. 天空之城全域场景落地推进 (Sky City Integration)：</div>
+      <div class="pl-3 text-gray-300">结合前置 15 个空域场景规划，完成天空之城核心神殿、云上海市、机械浮岛等层级的剧情与地图拓扑接入。</div>
+      <div class="text-[10px] text-gray-500">按 VOL.21 §1 原文展示；各模块细则见下方 §2 店铺招牌、门牌总表、公墓六层与天空之城 15 景展示。</div>
+    </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-emerald-500/30 space-y-2 text-xs" data-vol21-shop-signs>
       <div class="font-bold text-emerald-300 text-sm">🏪 VOL.21 §2 / §2.1 城镇建筑与店铺图标、门面招牌字样（原文展示）</div>
       <div class="text-gray-300">全世界所有的村落（Village）、城镇（Town）、大城市（Metropolis）中的商业设施均统一配置实体独立房屋建筑，杜绝露天无标摆摊，并在建筑门头/门楣上标注醒目的汉字与图形标识。</div>
