@@ -269,6 +269,28 @@
             <span class="font-mono text-cyan-300">{{ w.id }}</span> {{ w.text }}
           </div>
         </div>
+        <div class="font-bold text-amber-200">§1 石板与神兵解封关系图（原文照录）</div>
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol05-sealed-graph>graph TD
+    Tablets["四大远古石板 (Four Ancient Tablets)"]
+    Tablets --&gt; T1["石板一：古代金字塔 (Pyramid)&lt;br/&gt;守护神兽：梅露吉奴"]
+    Tablets --&gt; T2["石板二：孤岛神殿 (Island Shrine)&lt;br/&gt;守护神兽：温迪戈"]
+    Tablets --&gt; T3["石板三：大海沟熔岩地宫 (Great Sea Trench)&lt;br/&gt;守护神兽：三种族守护魔"]
+    Tablets --&gt; T4["石板四：伊斯特利大瀑布 (Istory Falls)&lt;br/&gt;守护神兽：海龙利维亚桑"]
+
+    T1 &amp; T2 &amp; T3 &amp; T4 --&gt; Seals["解封祭坛 (Sealed Altar)"]
+    Seals --&gt; W1["石中剑 (Excalibur) - 破邪圣光攻击力 110"]
+    Seals --&gt; W2["佐助之刀 (Sasuke's Katana) - 极高暴击与先攻速度"]
+    Seals --&gt; W3["神圣长枪 (Holy Lance) - 龙骑士对龙3倍特攻"]
+    Seals --&gt; W4["与一之弓 (Yoichi's Bow) - 乱打穿透率 100%"]
+    Seals --&gt; W5["魔导之杖 (Magus Rod) - 六大属性魔法威力提升50%"]
+    Seals --&gt; W6["符文战斧 (Rune Axe) - 消耗 MP 转化 100% 暴击真伤"]
+    Seals --&gt; W7["阿波罗之竖琴 (Apollo's Harp) - 龙与亡灵专属致命死光"]
+    Seals --&gt; W8["大地之锤 (Gaia Hammer) - 挥舞触发全屏地震裂缝"]
+    Seals --&gt; W9["暗杀短刃 (Assassin Dagger) - 25% 概率普通攻击直接即死"]
+    Seals --&gt; W10["法师之袍 (Sage's Robe) - 全异常抗性与咏唱加速"]
+    Seals --&gt; W11["防火之盾 (Aegis Shield) - 33% 概率格挡一切魔法伤害"]
+    Seals --&gt; W12["天王之剑 (Brave Blade) - 随零逃跑场次攻击力线性提升至 150"]</pre>
+        <div class="text-[10px] text-gray-500">上方为 §1 关系图的 mermaid 源码照录。</div>
         <div class="text-[10px] text-gray-500">§1 原文展示。不裁定 ECO-C05 的 W11 英文名，也不把此处与《16_TAIL_EXCHANGE.md》的石板名称用字差异抹平。</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-purple-500/30 space-y-2 text-xs" data-vol05-relics>
