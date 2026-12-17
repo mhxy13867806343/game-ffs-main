@@ -2691,6 +2691,7 @@
           <li class="pl-4">· 接入角色属性面板与剧情技能养成页签。</li>
           <li class="pl-4">· 配置首批 170+ Boss（最终 Boss 7 形态、隐藏 Boss 6 形态）的阶段数据。</li>
         </ul>
+        <div class="text-gray-300 leading-relaxed" data-vol18-drain-description-note-original><span class="text-[10px] text-gray-500">VOL.18 §七 表后说明（原文照录）：</span>2026-10-22 原已开放削减的养成说明补齐：现StatusPage仅该技能显示当前等级效果与标明“未取得”的下级预览，直接引用正式BattleAttributeDrain常量，不另设比例；Lv3指定HP限定破甲与目标两次有效行动、当前剩余值和正值保留1明确，Lv0未取得/满级不造Lv4。原说明节点字号保留，仅该项高度230并实测四等级换行，五个未开放技能原文/高度/禁用保持，SPP升级/确认/战斗不改。新4/634及原防护/确认邻域22/22执行、3070零诊断全强私，含重复继承CRT与受控私升级后夹具恢复；证据 verification/story-drain-description-20261022，非自然施术或真人视觉验收。</div>
         <div class="font-bold text-fuchsia-200 text-[11px]">§8.3 验收标准（Acceptance Criteria）</div>
         <ul class="space-y-1 text-gray-300">
           <li>MPB-AC-01（复利衰减与正值保底 1）：对当前 HP 为 3 的普通敌人施放 Lv.3【削减】（50%），计算 ⌊3 × 0.5⌋ = 1；再次施放时 max(1, ⌊1 × 0.5⌋) = 1，目标 HP 恒定保留 1，不得因削减直接触发 0 HP 死亡结算。</li>
