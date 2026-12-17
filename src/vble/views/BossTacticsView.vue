@@ -1081,6 +1081,32 @@
             </div>
             <div class="text-[10px] text-gray-500">按 VOL.19 §5.1 / §5.2 原文展示；不播放实机施法。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-lime-500/40 space-y-2 lg:col-span-2" data-vol19-shop-magic-original>
+            <div class="font-bold text-lime-200">VOL.19 §五 商店可购魔法技能库与形态协同施法（原文照录）</div>
+            <div class="text-gray-300">骷髅与死神作为存活了千百年的古老施法大师，对人类城邦贩售的所有法术了如指掌。</div>
+            <div class="font-bold text-cyan-100 text-[11px]">5.1 全城镇商店可购魔法解析与映射</div>
+            <div class="text-gray-300">Boss 的魔法技能池不仅涵盖其专属大招，还完整配置了玩家在各大城镇（如晨辉王都、火矶城、沙月城、精灵城 Elfheim、米希迪亚）道具与魔法商店中可买到的全系魔法：</div>
+            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">魔法分类</th><th class="py-1 pr-2">商店可购对应法术名（代码标识）</th><th class="py-1 pr-2">Boss 施法行为与战术意图</th></tr></thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">黑魔法·火系</td><td class="py-1 pr-2">fire, fira, firaga (火炎 / 中火 / 大火)</td><td class="py-1 pr-2">单体高伤或全屏灼烧，用于压制我方轻甲与植物/弱火角色</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">黑魔法·冰水系</td><td class="py-1 pr-2">blizzard, blizzara, blizzaga (冰冻 / 中冰 / 暴风雪)</td><td class="py-1 pr-2">单体穿透与降速，施加迟缓 Debuff</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">黑魔法·雷电系</td><td class="py-1 pr-2">thunder, thundara, thundaga (雷电 / 中雷 / 狂雷)</td><td class="py-1 pr-2">破除我方重装金属铠甲，对机械或水生特性角色造成毁灭打击</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">白魔法·神圣/恢复</td><td class="py-1 pr-2">cure, cura, curaga (治愈 / 强疗)</td><td class="py-1 pr-2">战术反转：对我方使用为治疗；对自身使用在幽暗/亡灵形态下触发特殊机制，或为召唤出的非亡灵魔物加血</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">增益与防御白魔法</td><td class="py-1 pr-2">protect (护盾), shell (魔抗), haste (加速)</td><td class="py-1 pr-2">为主分身本体或召唤出的既往 Boss 施加 50% 物防/魔抗增益，或提升 ATB 流速</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">妨碍与状态黑魔法</td><td class="py-1 pr-2">poison (猛毒), blind (失明), silence (沉默)</td><td class="py-1 pr-2">封锁我方法系角色的施法，使近战角色命中率骤降</td></tr>
+              </tbody></table></div>
+            <div class="font-bold text-cyan-100 text-[11px]">5.2 形态流变对商店魔法的增幅矩阵</div>
+            <div class="text-gray-300">当 Boss 切换不同形态时，施展这些原本普通的商店魔法将获得形态共鸣加成：</div>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>火之形态：施放 fire/fira/firaga 伤害提升 50%，并附加 2 回合不可驱散的持续烈火灼烧；</li>
+              <li>水之形态：施放 blizzard/blizzara 暴击率提升 30%，施放 cure 类法术对我方产生强烈吸水枯竭；</li>
+              <li>风雷形态：施放 thunder/thundara 无视目标 40% 魔防，施放 haste 持续回合翻倍；</li>
+              <li>大地形态：施放 protect/shell 效果强化至物防/魔防提高 70%；</li>
+              <li>幽暗形态：所有状态类魔法（blind/poison/silence）命中率直接提升至 90%。</li>
+            </ul>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §五 原文照录（§5.1 / §5.2）；上方 §5 卡为台上摘录；不播放实机施法。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-orange-500/40 space-y-2 lg:col-span-2" data-vol19-hp-phases>
             <div class="font-bold text-orange-200">§6 生命阈值双阶段狂暴机制（原文展示）</div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px]">
