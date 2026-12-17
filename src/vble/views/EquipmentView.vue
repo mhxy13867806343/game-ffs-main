@@ -503,6 +503,56 @@
         <div class="text-[10px] text-gray-500">按 VOL.05 §7 / §8 原文展示；ECO-C01～C05 仍待裁定，本表只陈列冲突与文档建议；ECO-AC-01～06 是验收清单，展示不代表已通过。</div>
       </div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol05-portal-section10-original>
+          <div class="font-bold text-cyan-100 text-[11px]">10. 门户站点对照：超越神兵、专属圣器、价格带与 ECO 消歧展示（非引擎运行时）</div>
+          <div class="text-gray-400 italic">官网神兵矩阵页工坊（v2.2.373，#vol05-equipment-contract-studio）对照本卷 §1.1 / §1.2 / §5.1 / §7。它是静态卡片与表格，<strong class="text-gray-100">不是</strong>掉落、装备或商店购买运行时，也<strong class="text-gray-100">不能</strong>当作 ECO-AC-01～06 已通过，更<strong class="text-gray-100">不能</strong>写成 §7 冲突已关闭。禁忌调合双源与战中推演仍以本卷 <strong class="text-gray-100">§9</strong> 为准，本节不重复配方。</div>
+          <ul class="list-disc pl-4 space-y-1 text-gray-300">
+            <li><strong class="text-gray-100">入口</strong>：/vble/equipment#vol05-equipment-contract-studio</li>
+            <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/EquipmentView.vue（vol05SuperbossRelics / vol05ProtagonistWeapons / vol05ShopTiers / vol05Disambiguations）</li>
+          </ul>
+          <div class="font-bold text-cyan-100 text-[11px]">10.1 已实现（官网展示）</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§1.1 五件超越神兵</td><td class="py-1 pr-2">名称、攻击/防御数值、获取途径与机制摘要与表一致（如 Ragnarok ATK+180、「·改」ATK+200、杖 +175、铠 DEF+75 / MDEF+60、正宗 +168）</td><td class="py-1 pr-2">正宗先制条多写了「甚至先于神龙大海啸」，并把「使用指令」写成「使用道具指令」。这些是台上措辞，不是对 §1.1 的改写。现已把正宗先制条改回 §1.1 原文：「战斗先制先攻特权：装备者在任何战斗中必定开局最先行动（ATB 满格先手）；使用指令自动施放【急速 (Haste)】。」</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§1.2 五件专属神兵</td><td class="py-1 pr-2">晨辉圣剑、终焉诸神之黄昏、泰空神盾、全知贤者之杖、龙王极枪的类别、试炼地宫与共鸣摘要可对上</td><td class="py-1 pr-2">昼隐试炼地宫写作「密西迪亚大魔道院」，§1.2 原文是「米西迪亚大魔道院」，只照录差异，不改名。同页下方另有「诸神之黄昏」展台，不属于本工坊</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">主角内部 ID</td><td class="py-1 pr-2">标注 sol / nahart / glaive / serah / aigis，标题写「对齐 WLD-C02」</td><td class="py-1 pr-2">这是与英雄传记台账相同的候选 ID，<strong class="text-gray-100">不是</strong> WLD-C02 已关闭。说明见《01_WORLD_BIBLE.md》§9</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§5.1 武器/防具/魔法价格带</td><td class="py-1 pr-2">T1～T5 武器、防具、魔法上下限与代表城镇一致（如 T1 武器 50～300 / 防具 30～250 / 魔法 100～300；T5 武器 20,000～60,000 / 防具 18,000～50,000 / 魔法 20,000～60,000）</td><td class="py-1 pr-2">城镇名带有「新手村」「蒸汽城」「禁忌黑市」等括注；T3 / T5 消耗品行额外写了「3阶魔法」「5～6阶至高黑白魔法」，§5.1 消耗品列没有这些字，不得当作新货架合同</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§5.1 万灵药暂处理</td><td class="py-1 pr-2">T4 写「不售卖，仅掉落/赌场 500代币」</td><td class="py-1 pr-2">与本节「暂按 T4 不出售」的提示一致，但 ECO-C04 仍待裁定</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">10.2 ECO-C01～05：展示建议，不是已裁定</div>
+          <div class="text-gray-300 leading-relaxed">页签标题作「消歧规范」，字段名为 resolution，容易被读成已经结案。下列对照必须以 §7 原文为准，<strong class="text-gray-100">全部仍待策划裁定</strong>（ECO-AC-06 要求全部关闭前不发布经济数值版本）。</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">台上 resolution 在做什么</th><th class="py-1 pr-2">不得误读为</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-C01</td><td class="py-1 pr-2">复述 §7「建议」：通用 Ragnarok +180 与纳哈特专属「·改」+200 拆成两件</td><td class="py-1 pr-2">已经完成命名统一。§1.2 纳哈特行仍写 终焉诸神之黄昏 (Ragnarok)</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-C02</td><td class="py-1 pr-2">写成「试炼态 +40%，完成 49 层「·改」后升格 +50%」；专属卡也写「40%～50%」</td><td class="py-1 pr-2"><strong class="text-gray-100">该升格路径只存在于推演台</strong>。§7 的建议只是「统一为一个数值」，白皮书没有这条升级链</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-C03</td><td class="py-1 pr-2">写成把 §2 六条禁忌灵药与 mixRecipes.ts「合并」</td><td class="py-1 pr-2">冲突仍未关闭。双源差异与合并状态见 <strong class="text-gray-100">§9</strong>，不在本工坊展开</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-C04</td><td class="py-1 pr-2">写成「统一收口」于掉落、斗技场 1→3 置换与 500 代币兑换</td><td class="py-1 pr-2">§7 只列 T4 货架 vs 赌场兑换，建议是二选一或并存。「斗技场 1→3 置换」是台上补充，本批不把它写成已裁定的第三来源</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-C05</td><td class="py-1 pr-2">把 W11 写成 Flame/Aegis Ward，并列出泰空神盾 / aigis 以作区分</td><td class="py-1 pr-2">Flame/Aegis Ward <strong class="text-gray-100">不是</strong> §1 原文（仍为「防火之盾 (Aegis Shield)」）。这是台上拟名，不是已改名合同</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">10.3 未纳入或不得误读</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">十二封印神兵 W1～W12 解封</td><td class="py-1 pr-2">§1 正文</td><td class="py-1 pr-2">本工坊不覆盖。现于神兵矩阵工坊末尾按 §1 原文加展示：封印之城库扎、四大远古石板与守护神兽、解封祭坛，以及 W1～W12 的名称与效果。现于同页按 §1.1 / §1.2 原文加终焉超越神兵五件表与五大主角专属神兵表；W11 仍写 §1 的「防火之盾 (Aegis Shield)」，不采用台上拟名；只是原文展示，不是解封交互；现于 §1 展示末尾按 §1 原文照录石板与神兵解封关系图的 mermaid 源码</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">BaseGold、回购、掷金击</td><td class="py-1 pr-2">§5.2 / §5.3 / §6</td><td class="py-1 pr-2">神兵矩阵工坊不覆盖。掷金击与 50% 回购测算、BaseGold 五档与招财猫倍率不叠加演示见本卷 <strong class="text-gray-100">§11</strong>（经济页）</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">把本展示写成商店或掉落已验收</td><td class="py-1 pr-2">ECO-AC-01～06</td><td class="py-1 pr-2">禁止；现于 §1.2 专属神兵原文卡之后按 §7 / §8 原文加 ECO-C01～C05 待裁定清单与 ECO-AC-01～06 验收标准表，只陈列，不裁定也不代表已通过</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">10.4 门户展示验收对照</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网神兵矩阵工坊，不是引擎，亦不关闭 §7）</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-PORTAL-07</td><td class="py-1 pr-2">五件超越神兵与五件专属的名称、关键数值可对上 §1.1 / §1.2</td><td class="py-1 pr-2">可见 Ragnarok +180、「·改」+200、杖 +175、铠 75/60、正宗 +168，以及五件专属名称</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-PORTAL-08</td><td class="py-1 pr-2">T1～T5 武器/防具/魔法价格带与 §5.1 一致</td><td class="py-1 pr-2">五阶三列上下限相符（含魔法：T1 100～300 … T5 20,000～60,000）</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-PORTAL-09</td><td class="py-1 pr-2">消歧页仍是待裁定清单</td><td class="py-1 pr-2">五项都在，且不能把 C02 升格链或 C05 Flame/Aegis Ward 当成已通过的裁定</td></tr>
+            </tbody>
+          </table></div>
+        <div class="text-[10px] text-gray-500">按 VOL.05 §10 原文照录；门户对照说明，展示不代表验收已通过。ECO-C01～C04 仍待裁定。</div>
+      </div>
     </div>
 
     <!-- 焦点巨献：至高超越神兵「诸神之黄昏 (Ragnarok)」专属展示展台 -->

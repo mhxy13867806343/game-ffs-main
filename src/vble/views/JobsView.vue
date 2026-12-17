@@ -558,6 +558,47 @@
           </div>
         </div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol04-portal-section14-original>
+          <div class="font-bold text-cyan-100 text-[11px]">14. 门户站点对照：水晶解锁批次、AP 阈值与继承池验算（非引擎运行时）</div>
+          <div class="text-gray-400 italic">官网职业矩阵页工坊（v2.2.365，#vol04-job-contract-studio）对照本卷 §7 / §8 / §10。它是查表与公式计算器，<strong class="text-gray-100">不是</strong>水晶解锁、战斗获 AP 或转职菜单的引擎运行时。配装页 v2.2.378 的双持与转职卸装 / HP 默认案例以本卷 <strong class="text-gray-100">§11</strong> 为准，本节不重复那些装备清单与 900/1800→1100 算例。「48 对 21」职业总数仍按 §7 待裁定，本工坊对齐的是站点 21 职表，不能写成已经统一口径。</div>
+          <ul class="list-disc pl-4 space-y-1 text-gray-300">
+            <li><strong class="text-gray-100">入口</strong>：/vble/jobs#vol04-job-contract-studio</li>
+            <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/JobsView.vue（vol04CrystalBatches / vol04ApThresholds / simJobLevelResult / simInheritedMaxBonus）</li>
+          </ul>
+          <div class="font-bold text-cyan-100 text-[11px]">14.1 已实现（官网推演）</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§7 六批 1+6+5+4+4+1=21 与站点 id</td><td class="py-1 pr-2">列出与 jobsConfig.ts / §7 相同的 21 个 id，并给出累计 1 / 7 / 12 / 16 / 20 / 21</td><td class="py-1 pr-2">静态对照表，没有「获得一块水晶后可选职业数递增」的逐步解锁操作，故不能当成已完成 JOB-AC-01 引擎验收。现于职业页按 §2 / §7 / §8.1 原文加槽位与终极特技、水晶批次 21 职表与 AP 获取档位说明；并现于批次页签下方加逐步解锁推演：按风、水、火、土依次「获得水晶」，可选职业数 1 → 7 → 12 → 16 → 20，本次递增 6 / 5 / 4 / 4；跳序或重复获得不解锁。模仿士为特殊批次，单独按钮，不计入四水晶递增。仍不能当成引擎验收</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">特殊批次来源「深渊沉没塔」</td><td class="py-1 pr-2">文案写作「深渊沉没塔 (Gogo试炼)」</td><td class="py-1 pr-2">「Gogo试炼」只出现在推演台，§7 原文没有这四个字，不是新增合同</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§8.2 阈值 0 / 10 / 30 / 60 / 100 / 160 / 250 / 400</td><td class="py-1 pr-2">八档解锁文案与表一致；滑杆 0～450，默认 399 显示 Lv 7；400 及以上显示 Lv 8 (★MASTER)</td><td class="py-1 pr-2">与 JOB-AC-02 的测试点 9 / 10 / 399 / 400 → 1 / 2 / 7 / 8 一致。450 只是滑杆上限，不是新的 Master 门槛</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§8.2 例外</td><td class="py-1 pr-2">写明自由人无职业等级、模仿士 Lv 8 为 999 AP、青魔导士技能按 §4 研习不由 AP 解锁</td><td class="py-1 pr-2">与原文一致。本计算器按标准职业阈值查表，原没有单独的 999 AP 模仿士滑杆。现于 AP 验算下方加模仿士单独滑杆：400 AP 与 998 AP 显示未达 Lv 8 门槛 999 AP，999 AP 显示 ★MASTER。模仿士 Lv 1～7 门槛文档未给出，不标中间等级</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§8.1 与 JOB-AC-03</td><td class="py-1 pr-2">文案列出杂兵 1～3、深层 4～6、首领 10～30，以及逃跑 / 团灭 / K.O. 为 0</td><td class="py-1 pr-2">另有 K.O. 开关：未勾选时「本场首领战」显示 <strong class="text-gray-100">+20 AP</strong>，勾选则为 0。+20 是档位内的推演举例，不是合同把首领战写成固定 20。该开关只改变本场实得展示，<strong class="text-gray-100">不会</strong>把 20 点加进累计 AP 滑杆或改等级</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§8.3 / JOB-AC-04 继承池取 max 不叠加</td><td class="py-1 pr-2">可选骑士 / 狂战士 / 黑魔导士 / 忍者四份 Master 示例；默认前三份，STR / MAG / AGI 分别取 max</td><td class="py-1 pr-2">骑士力量 +42 与 JOB-AC-04 示例一致。狂战士 +48、黑魔 +52、忍者三项等<strong class="text-gray-100">只是推演台示例</strong>，白皮书未给出这些数字，不得写成继承池合同值。现于继承池推演下方按 §8.3 / §9 原文加 Master 继承三款与转职六条边界展示；并按 §4.1 / §1 / §6 原文加青魔法三大金科玉律、职业拓扑摘要与 255 超限不截断公式展示</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">JOB-AC-05 / 06</td><td class="py-1 pr-2">通用滑杆：默认当前 1000 / 上限 2000（50%），新上限 1200，结果 max(1, floor(1000/2000×1200)) = 600；旁注骑士持巨盾转黑魔时「巨盾与重甲」卸入背包</td><td class="py-1 pr-2">公式与 §11 相同。当前 HP 为 naive-ui n-slider（本仓库 2.45.3）：min=1、max=simOldMaxHp（默认 2000）、:step=10。源码里 clampValue 只做 min/max，挂载不会把默认 1000 改到步进格子。鼠标点击或拖动走 getRoundValue（round((value-min)/step)*step+min），1000 对齐为 1001，floor(1001/2000×1200) 仍是 600；键盘方向键按 value/step 的相邻倍对齐，从 1000 到 990 或 1010（结果 594 / 606）。新上限滑杆 min=400、步进 50，默认 1200 已在格子上。验收以未拨动默认值为准。§11 的默认案例与可勾选卸装清单更完整（巨盾与骑士剑，保留匕首与布衣）。本台卸装只有一句文案，且示例写成「重甲」，与 §11「骑士剑」不同，不以本台改写 §9。MP 比例换算两台都未做</td></tr>
+            </tbody>
+          </table></div>
+          <div class="text-gray-300 leading-relaxed">同页还有更早的「三十职业」「二十八大职业」等其它工坊，<strong class="text-gray-100">不属于</strong>本条 §7 对照，也不得用来裁定职业总数。</div>
+          <div class="font-bold text-cyan-100 text-[11px]">14.2 未纳入或不得误读</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">把 21 职写成已裁定的全量职业数</td><td class="py-1 pr-2">§7</td><td class="py-1 pr-2">禁止。文件头「26 大」、§1「48 类」与站点 21 职的差异仍待裁定；现于职业页 §1 职业进阶拓扑摘要卡内按 §1 原文照录职业进阶分支与转职拓扑图的 mermaid 源码，不裁定职业总数</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">战斗中按区域实际发放 AP、K.O. 后改写存档熟练度</td><td class="py-1 pr-2">§8.1 / JOB-AC-03</td><td class="py-1 pr-2">仅有档位说明与本场 +20 / 0 展示。现于其下加来源按钮：普通杂兵战 1～3、迷宫深层杂兵战 4～6、首领战 10～30、逃跑 / 团灭 0、战斗不能（K.O.）的角色 0；勾选上方 K.O. 开关后任一来源显示结算 AP = 0。区间内具体点数未逐场给出。仍不改写累计 AP 或存档熟练度；现于 §8.1 AP 获取规则原文卡之后按 §10 原文加 JOB-AC-01～07 验收标准表，展示不代表已通过，职业总数不裁定</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">配装页双持白名单、战斗中禁转职、剧情锁入口</td><td class="py-1 pr-2">§11 / v2.2.378</td><td class="py-1 pr-2">本工坊不覆盖，仍以 §11 为准</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">14.3 门户推演验收对照</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网职业页推演台）</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">JOB-PORTAL-09</td><td class="py-1 pr-2">JOB-AC-02 四个测试点等级正确</td><td class="py-1 pr-2">累计 AP 为 9 / 10 / 399 / 400 时，分别显示 Lv 1 / 2 / 7 / 8（400 为 ★MASTER）</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">JOB-PORTAL-10</td><td class="py-1 pr-2">继承池按 max 不叠加</td><td class="py-1 pr-2">默认勾选骑士 +42 与狂战士 +48 时，力量加成为 48 而不是 90</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">JOB-PORTAL-11</td><td class="py-1 pr-2">默认 HP 比例向下取整</td><td class="py-1 pr-2">未拨动时默认 1000 / 2000 → 新上限 1200，结果 600 / 1200，不是回满。当前 HP 滑杆 min=1、步进 10；n-slider 挂载不改写默认 1000。鼠标对齐会把 1000 落到 1001（floor 后仍为 600），键盘则从 1000 到 990 或 1010。验收以未拨动默认值为准</td></tr>
+            </tbody>
+          </table></div>
+        <div class="text-[10px] text-gray-500">按 VOL.04 §14 原文照录；门户对照说明，展示不代表验收已通过。</div>
+      </div>
     </div>
 
     <!-- 主视图模式切换 Tabs -->
