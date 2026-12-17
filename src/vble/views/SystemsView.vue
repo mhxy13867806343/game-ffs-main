@@ -535,6 +535,19 @@
             </tbody></table></div>
           <div class="text-[10px] text-gray-500">按 VOL.25 §3 / §5 原文照录；§3 文件名只作文字展示，不新增跳转。</div>
         </div>
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-700 space-y-2 text-xs" data-vol25-reading-room-guide-original>
+          <div class="font-bold text-slate-200 text-sm">VOL.25 §8 门户阅览室使用说明（检索、跳转与验收边界）（原文照录）</div>
+          <div class="text-gray-400 italic">本节说明如何在官网白皮书阅览室找到各卷已写的「门户站点对照」，以及现有链接的实际能力。它不是新的游戏机制，也不关闭第 7 节待裁定项。存档迁移与通关评级对照仍见《08_SYSTEM_ARCHITECTURE.md》§10，本节不转抄。</div>
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>检索：目录页 /vble/docs 的搜索匹配标题、摘要、卡片「要点」标签，以及 VOL.N / 文档 CODE（如 VOL.15、TURN_LIMIT）。要筛已写对照的卷，请搜字面量「门户对照」。打开「阅读独立全卷」后，对照节多在文末或附录。</li>
+            <li>跨卷跳转：阅览室稳定路径是 #/vble/docs/{code}，例如 VOL.18。省略卷号前缀的路径（如 #/vble/docs/TURN_LIMIT_SPEC）当前也可打开对应卷。文中的「§9」「附录 D」等卷内引用，阅览室会按标题里的章节号／附录字母生成稳定锚点（不依赖标题先后序号）；点引用或打开形如 #/vble/docs/{code}#wp-sec-9 的链接会尝试滚到对应节。无对应标题时不跳转。同卷正文里的 #source-* / #chapter-N / #contents 等 HTML 锚点在哈希路由下会改写成 #/vble/docs/{code}#…，点按后留在阅览室并滚到目标。</li>
+            <li>工坊入口：以各卷正文里的「入口」链接为准（#/vble/{页}#{studio-id}）。哈希路由下会进入对应页面；第二段 #studio-id 在页面挂载后会尝试滚到该工坊（若目标节点稍晚才渲染，可能仍需在页内查找）。目录卡和阅览页上的「直达业务工坊」只指向该卷默认相关页，不一定等于文中入口：例如 VOL.01 命名台账在人物页、VOL.10 / VOL.24 的映射桥在剧情页、VOL.15 双持在配装页、VOL.16 传奇进度在经济页；VOL.04 / 05 / 07 / 08 还跨多个工坊页。</li>
+            <li>「只看附录」过滤：若开启只看附录，会留下标题中含「附录 / 验收 / 对账 / 台账 / 门户」等字的节（含「门户站点对照」与「门户展示验收对照」）。需要读入口与边界说明以外的正文时，请关闭该过滤。</li>
+            <li>验收步骤：各卷「门户展示验收对照」表（如 DRS-PORTAL、CW-PORTAL）只约束官网展示是否对得上条文，不是引擎或产品验收已通过，也不能用来关闭第 7 节冲突。</li>
+            <li>推演台输入边界：交互滑杆的可取值是从 min 起、按步进落在格子上的数；属性里写的 max 若不在格子上，并不一定能取到。验收请写明默认可复现输入，以及「刚好等于 / 小于阈值」这类边界。不要把滑杆刻度、非格子端点或翻倍后的显示值当成白皮书上限。</li>
+          </ul>
+          <div class="text-[10px] text-gray-500">按 VOL.25 §8 原文照录；链接只保留文字。不是新的游戏机制，也不关闭 §7 待裁定项。</div>
+        </div>
         <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol25-pillars-loop-original>
           <div class="font-bold text-amber-300 text-sm">VOL.25 §1 顶层设计哲学与三大核心支柱、§2 核心游玩主循环（原文照录）</div>
           <div class="font-bold text-amber-200 text-[11px]">1. 顶层设计哲学与三大核心支柱 (Core Design Pillars)</div>
