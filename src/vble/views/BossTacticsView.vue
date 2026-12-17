@@ -1813,6 +1813,58 @@
         </ul>
         <div class="text-[10px] text-gray-500">按 VOL.18 §一 / §五 / §七 / §8.3 原文展示；§五 时序逐行照录（省略参与者声明）。验收条目只是清单，不代表 MPB-AC 已通过。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol18-drain-level-table>
+        <div class="font-bold text-lime-300 text-sm">🩸 VOL.18 §8.1 削减等级、累计消耗与 StatusPage 表现表（原文展示）</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr class="text-lime-200 border-b border-slate-700">
+                <th class="py-1 pr-2">等级 (current_level)</th>
+                <th class="py-1 pr-2">累计升级消耗 (SPP)</th>
+                <th class="py-1 pr-2">普通敌人单次削减比例 r_normal</th>
+                <th class="py-1 pr-2">Boss 单次削减比例 r_boss</th>
+                <th class="py-1 pr-2">Lv.3 专属附加效果</th>
+                <th class="py-1 pr-2">StatusPage 说明面板表现（节点高度 230）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">Lv.0（未取得）</td>
+                <td class="py-1 pr-2">0</td>
+                <td class="py-1 pr-2">—</td>
+                <td class="py-1 pr-2">—</td>
+                <td class="py-1 pr-2">—</td>
+                <td class="py-1 pr-2">显示“未取得”状态及 Lv.1（未取得）下级效果预览</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">Lv.1</td>
+                <td class="py-1 pr-2">10</td>
+                <td class="py-1 pr-2">25%</td>
+                <td class="py-1 pr-2">5%</td>
+                <td class="py-1 pr-2">无</td>
+                <td class="py-1 pr-2">显示当前 Lv.1 正式比例，并标明 Lv.2（未取得）下级预览</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">Lv.2</td>
+                <td class="py-1 pr-2">10 + 45 = 55</td>
+                <td class="py-1 pr-2">35%</td>
+                <td class="py-1 pr-2">8%</td>
+                <td class="py-1 pr-2">无</td>
+                <td class="py-1 pr-2">显示当前 Lv.2 正式比例，并标明 Lv.3（未取得）下级预览</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">Lv.3（满级）</td>
+                <td class="py-1 pr-2">55 + 105 = 160</td>
+                <td class="py-1 pr-2">50%</td>
+                <td class="py-1 pr-2">12%</td>
+                <td class="py-1 pr-2">仅当指定削减属性为 HP 时，额外对目标施加 20% 破甲（防御力降低 20%），持续时间为目标自身的 2 次有效行动</td>
+                <td class="py-1 pr-2">仅显示当前 Lv.3 满级正式效果，不构造或显示虚构的 Lv.4 预览</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="text-[10px] text-gray-500">按 VOL.18 §8.1 复利衰减表原文展示；上方 StatusPage 四档仍是展示台。</div>
+      </div>
     </div>
 
     <!-- 难度分层筛选与检索 -->
