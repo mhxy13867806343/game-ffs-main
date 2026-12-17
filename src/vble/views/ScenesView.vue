@@ -150,6 +150,7 @@
         </div>
         <div class="font-mono" :class="sky21Allowed ? 'text-emerald-300' : 'text-rose-300'">{{ sky21Verdict }}</div>
         <div class="text-[10px] text-gray-500">§4 准入验证：依赖飞空艇（或救出并驾驭飞龙）实现世界云层突破；必须通过暴风绝壁气流验证（剧情里程碑完成）。该里程碑的具体旗标文档未给出，只用勾选表示。展示台不是进场运行时。</div>
+        <div class="text-gray-400 italic">官网 15 景交付矩阵对照见本卷 §7。那是可筛选的静态状态卡，不是进场、互连或四店交易运行时，也不能把页眉上的「30/30、110,923 断言通过」写成在网页上重新通过。</div>
       </div>
 
       <!-- Tab 2: 10 批次 29 位居民双选回复台账 -->
@@ -223,6 +224,7 @@
     Choice_Panel --&gt; Reply_Dialogue: 独立新按压选中回应 1 或 2 (先脱离旧窗，移交锁归属)
     Reply_Dialogue --&gt; Retired: 单句反馈读完或取消 (不再循环弹窗，释放 modal_lock_token)</pre>
           <div class="text-gray-400">modal_lock_token 状态机以本图为准。官网工坊只在页眉提到该锁名，没有做成会话推演，见 附录 B。</div>
+        <div class="text-gray-400 italic">官网双选台账对照见本卷 附录 B。那是可筛选的选项文本卡，不是会话锁或双选运行时。附录标题写 29 位，本表实列 28 行；差异以附录 B 记录为准，本批不改写本表。</div>
         </div>
       </div>
     </div>
