@@ -762,6 +762,12 @@
 
     <div class="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-[#2a1a10]/95 via-[#1a1210]/95 to-[#0d1122]/95 border border-orange-500/40 space-y-3" data-vol09-sol>
       <div class="font-bold text-orange-300 text-sm">☀️ VOL.09 §6 终焉绝对核心 —— 太阳 Sol Invictus（原文展示）</div>
+      <div class="space-y-1 text-xs" data-vol09-sol-intro-original>
+        <div class="font-bold text-cyan-100 text-[11px]">VOL.09 §6 第四阶段导语与 §6.3 心控触发条件（原文照录）</div>
+        <div class="text-gray-300">直通九大行星后，星轨光桥汇入虚空最核心的超巨型炽热日冕圣殿——虚空日核·太阳天座 (The Solar Core Zenith)。</div>
+        <div class="font-bold text-cyan-100 text-[11px]">6.3 核心机制：太阳镜拟态心控 (Solar Mirror Mimicry &amp; Mind Control)</div>
+        <div class="text-gray-300">当太阳在随机变换中转变为形态 21 ~ 24（长成与我方其中一个主角一模一样）时，触发特权绝技【太阳镜·同调心控】：</div>
+      </div>
       <div class="text-gray-300 text-xs">§6.1：HP 360,000（多相共用动态核心血池）；每回合固定 5 次行动；无论形态均可调用游戏中所有攻击特技、辅助魔法、禁忌奥义。</div>
       <div class="text-gray-300 text-xs">§6.2：每回合初或关键创伤时在 25 种形态中随机变换。01 日冕初生态～20 始源奇点态；21～24 四大主角拟态（触发 §6.3）；25 终焉神威绝对态（日轮神冠与十二光翼，攻防全属性顶峰、全技能连发）。</div>
       <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-1 text-[10px]">
@@ -824,6 +830,12 @@
     <!-- VOL.09 §5.1 / §5.2 九大行星战场场景与守卫战技 -->
     <div class="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-[#17112a]/95 via-[#12162d]/95 to-[#0d1122]/95 border border-indigo-500/40 space-y-4" data-vol09-planetary-arenas>
       <div class="font-bold text-indigo-300 text-sm">🌌 VOL.09 §5.1 九大行星战场场景 · §5.2 守卫战技（原文展示）</div>
+      <div class="space-y-1 text-xs" data-vol09-planets-intro-original>
+        <div class="font-bold text-cyan-100 text-[11px]">VOL.09 §5 第三阶段导语与 §5.1 导语（原文照录）</div>
+        <div class="text-gray-300">突破五行圣所后，虚空城穹顶碎裂，显现出太阳系维度的异次元轨道——天球星轨战场 (Celestial Planetary Orbit)。在直面虚空核心“太阳”之前，队伍必须依次击溃九大行星守卫者。</div>
+        <div class="font-bold text-cyan-100 text-[11px]">5.1 九大行星战场场景概念与生成规范 (Scene Environments)</div>
+        <div class="text-gray-300">每个行星决战具有专属的场景拓扑结构、背景特效（Shader / Parallax）与环境氛围：</div>
+      </div>
       <div class="text-gray-300 text-xs">按《09_VOID_CASTLE.md》§5.1 / §5.2 原文照录。VOL.10 §6.2 引力修正矩阵仍见下方独立工坊；本区不改写守卫数值卡，也不关闭 VOID-C01 / C02。</div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
         <div v-for="a in vol09PlanetaryArenas" :key="a.name" class="p-2.5 rounded-lg bg-slate-950/85 border border-slate-800 space-y-1">

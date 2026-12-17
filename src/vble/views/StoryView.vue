@@ -531,6 +531,10 @@
             </li>
           </ul>
           <div class="text-[10px] text-gray-500">以上为 VOL.10 §4.1 原文照录。</div>
+          <div class="space-y-1 text-xs" data-vol10-planets-intro-original>
+            <div class="font-bold text-cyan-100 text-[11px]">VOL.10 §4.2 天球异次元星轨：九大行星战役定位导语（原文照录）</div>
+            <div class="text-gray-300">五行圣所击破后，异界天幕展开，进入超脱地球与月球的九大行星星轨战场：</div>
+          </div>
           <div class="text-gray-300">§4.2 星轨顺序：水星（极速双动水银）→ 金星（硫酸温室剧毒）→ 地球（盖亚地核板块冲击）→ 火星（战神赤荒战意）→ 木星（大红斑强电离雷暴）→ 土星（冰晶光环时空停滞）→ 天王星（98 度极轴偏转绝对零度）→ 海王星（超音速大黑斑法力抽干）→ 冥王星（柯伊伯带冥界死宣）→ 日核天座太阳决战（每回合 5 动 / 25 形态 / 全技能 / 拟态心控）。</div>
           <div class="text-[10px] text-gray-500">按 VOL.10 §4.1 / §4.2 原文展示；行星环境修正推演仍见虚空天体页 §6.2 工坊。</div>
         <div class="font-bold text-gray-200 text-[11px]">§4.2 九大行星战役定位流程图（原文照录）</div>

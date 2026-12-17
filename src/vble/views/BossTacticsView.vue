@@ -2192,6 +2192,10 @@
       </div>
       <div class="p-3 rounded-lg bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol18-spp-curve>
         <div class="font-bold text-violet-300 text-sm">📈 §3.1 / §4 剧情技能获取与 SPP 养成曲线（原文展示）</div>
+        <div class="space-y-1 text-xs" data-vol18-spp-intro-original>
+          <div class="font-bold text-cyan-100 text-[11px]">VOL.18 §4.1 升级消耗表导语（原文照录）</div>
+          <div class="text-gray-300">所有剧情技能初始均为 Lv.0（未激活/未领悟）。</div>
+        </div>
         <div class="text-gray-300">§3.1 不可售卖。获取：主线史诗事件解锁；远古遗迹壁画领悟；隐藏剧情高道德/高难度抉择奖励；击败特定 170+ 多形态 Boss 阶段掉落专属技能秘典。</div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-[11px]">

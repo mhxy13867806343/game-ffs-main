@@ -393,6 +393,10 @@
           </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol07-piano>
             <div class="font-bold text-amber-300 text-sm">🎹 VOL.07 §3 全球城镇钢琴大师考级（原文展示）</div>
+            <div class="space-y-1 text-xs" data-vol07-piano-intro-original>
+              <div class="font-bold text-cyan-100 text-[11px]">VOL.07 §3 全球城镇钢琴大师考级导语（原文照录）</div>
+              <div class="text-gray-300">在世界各大城镇的酒馆或民宅中，摆放着 8 架不同年代的名贵钢琴。主角每弹奏一架钢琴，钢琴造诣提升一阶：</div>
+            </div>
             <div class="text-gray-300">世界各大城镇酒馆或民宅中摆放 8 架名贵钢琴；每弹奏一架，造诣提升一阶：</div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px]">
               <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">Tier 1（宁静村）：断断续续的单音练习曲</div>

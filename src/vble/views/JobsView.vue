@@ -270,6 +270,10 @@
           </div>
           <div class="p-2.5 rounded-lg bg-slate-950/85 border border-violet-500/30 space-y-1 text-[11px]" data-vol04-job-tree>
             <div class="font-bold text-violet-200">§1 职业进阶拓扑摘要（原文展示）</div>
+            <div class="space-y-1 text-xs" data-vol04-job-tree-intro-original>
+              <div class="font-bold text-cyan-100 text-[11px]">VOL.04 §1 48 类职业进阶分支与转职拓扑导语（原文照录）</div>
+              <div class="text-gray-300">本体系融合了《最终幻想5》(FFV) 与《最终幻想：传奇/时空之轮》(FFD) 的职业精髓，采用光之水晶与暗之水晶阵营对立演进模型：</div>
+            </div>
             <div class="text-gray-300">融合 FFV 与 FFD 精髓，光暗水晶阵营对立演进。自由人（Freelancer）为终极全能底座，吸纳所有 Master 属性；经基础五职（战士/武僧/盗贼/白魔/黑魔）分支至骑士、狂战士、武士、忍者、游侠、魔兽使、时魔、药师、赤魔、召唤等，终局汇入模仿师（Mime）与回忆士（Memorist）。</div>
             <div class="font-bold text-gray-200 text-[11px]">§1 职业进阶分支与转职拓扑图（mermaid 源码照录）</div>
             <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol04-job-tree-graph>graph TD

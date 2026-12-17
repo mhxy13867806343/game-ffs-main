@@ -754,6 +754,11 @@
         </div>
         <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol12-events-scope>
           <div class="font-bold text-lime-300 text-sm">🎲 VOL.12 §2 章节范围与特殊场景突发随机事件（原文展示）</div>
+          <div class="space-y-1 text-xs" data-vol12-whitelist-intro-original>
+            <div class="font-bold text-cyan-100 text-[11px]">VOL.12 §2.2 触发场景白名单与动态触发判定模型导语（原文照录）</div>
+            <div class="font-bold text-cyan-100 text-[11px]">2.2 触发场景白名单与动态触发判定模型</div>
+            <div class="text-gray-300">突发事件决不在平原、普通道路或每次暗雷中无脑弹出，而是遵循环境白名单与情境蓄积判定：</div>
+          </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
             <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 space-y-1">
               <div class="font-bold text-white">§2.1 第 1 章 ~ 第 5 章（含序章）：绝对封禁期</div>
