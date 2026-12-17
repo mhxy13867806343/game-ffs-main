@@ -303,6 +303,28 @@
           <div class="text-gray-400 italic">必须区分两套实现状态：文首与本附录 A.1–A.3 所述「忍者传承 v1 已批准并完成隔离实现」，指的是 2026-10-18 引擎侧隔离实现与验收（保存格式、授课窗口、六旗、库存守恒、封存态、战斗时序等）。官网文档站在 2026-11-07（v2.2.378） 另外交付了一座规则推演台，只演示首版四武器校验与部分转职规则，不是把引擎运行时搬到网页，也不是五门忍术或授课流程已在官网可玩。</div>
           <div class="text-gray-400 italic">传授页同工坊另有 VOL.15 页签（v2.2.362，#vol13-15-teaching-contract-studio），同样是门户推演而非引擎运行时。四武器与五遁的对照细则仍以本 A.4 与《04_JOB_SYSTEM.md》§11 为准，本批不重写清单。该页签上的五门忍术是静态合同卡，不能据此改写 A.3，也不能写成可玩验收。同工坊 VOL.14 / VOL.13 页签见各卷新对照节。</div>
         </div>
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol15-appendix-a4-original>
+          <div class="font-bold text-violet-300 text-sm">🧭 VOL.15 附录 A.4 门户站点推演台对照（原文照录）</div>
+  <div class="font-bold text-cyan-100 text-[11px]">A.4 门户站点推演台对照（非引擎运行时）</div>
+  <div class="text-gray-400 italic"><strong class="text-gray-100">必须区分两套实现状态</strong>：文首与本附录 A.1–A.3 所述「忍者传承 v1 已批准并完成隔离实现」，指的是 <strong class="text-gray-100">2026-10-18 引擎侧隔离实现与验收</strong>（保存格式、授课窗口、六旗、库存守恒、封存态、战斗时序等）。官网文档站在 <strong class="text-gray-100">2026-11-07（v2.2.378）</strong> 另外交付了一座<strong class="text-gray-100">规则推演台</strong>，只演示首版四武器校验与部分转职规则，<strong class="text-gray-100">不是</strong>把引擎运行时搬到网页，也不是五门忍术或授课流程已在官网可玩。</div>
+  <ul class="list-disc pl-4 space-y-1 text-gray-300">
+    <li><strong class="text-gray-100">入口</strong>：/vble/armory#vol04-vol15-dualwield-jobswitch-studio</li>
+    <li><strong class="text-gray-100">对照细则、示例数据与未覆盖条款</strong>以《04_JOB_SYSTEM.md》<strong class="text-gray-100">§11</strong> 为官网文档的权威台账，避免在本卷重复维护两份清单。</li>
+  </ul>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+    <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">本卷合同</th><th class="py-1 pr-2">官网推演台（v2.2.378）</th><th class="py-1 pr-2">引擎隔离实现（文首 / A.1–A.3）</th></tr></thead>
+    <tbody>
+      <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§3 / A.2 四武器白名单（2003 秘银匕首 10、2004 波刃匕首 24、2005 空气匕首 26、2053 短剑 7）</td><td class="py-1 pr-2"><strong class="text-gray-100">已对照</strong>：名称与攻击力一致；名单外单手武器与 2010（two_hand=true）作为拒绝样例</td><td class="py-1 pr-2">已作为首版政策实现</td></tr>
+      <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§3 / A.2 offhand_weapon 与盾互斥；无二刀流资格不得装配副手</td><td class="py-1 pr-2"><strong class="text-gray-100">已对照</strong>：盾槽、二刀流被动均为可勾选校验项</td><td class="py-1 pr-2">已实现（含封存态仍与盾互斥）</td></tr>
+      <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§3 / A.2 普攻逐手 1.0x、两刀攻击力不加总</td><td class="py-1 pr-2"><strong class="text-gray-100">已部分对照</strong>：通过校验后分别展示两手 ATK，不加总</td><td class="py-1 pr-2">已实现完整战斗时序（含 MISS 后续、目标已死停副手）</td></tr>
+      <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§3 / A.2 库存实扣、9999 拒绝、读档不重复扣补、封存态 0 攻/0 元素/0 被动</td><td class="py-1 pr-2"><strong class="text-gray-100">未纳入</strong>官网推演台</td><td class="py-1 pr-2">已实现</td></tr>
+      <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§2 / §4 / A.1 / A.3 授课窗口、六严格 bool 旗、五门忍术 90/18</td><td class="py-1 pr-2"><strong class="text-gray-100">未纳入</strong>本推演台。现于传授页 VOL.15 页签按 A.2 原文加四武器白名单与结算摘要，并为五门忍术合同表加 data-vol15-five-arts；现于五门忍术合同表下方加授课窗口推演：勾选 ch09_two_stories 已完成且 ch09_leave_unconfirmed 未完成时窗口开放，显示「学习传承／继续原剧情／离开」；学习免费（0 G、不耗卷轴、不改职业），学习或取消均直接返回；告别完成后显示导师隐藏、旧离场档不补授。旗值按钮覆盖 true、缺失、false、数字、字符串、null、数组、字典，仅 true 视为已掌握。五门忍术 90/18 仍以合同表展示。展示台不写存档</td><td class="py-1 pr-2">已实现</td></tr>
+    </tbody>
+  </table></div>
+  <div class="text-gray-300 leading-relaxed">正文中带「候选 / 尚未实现」的段落仍是批准前合同快照，按文首说明<strong class="text-gray-100">不是当前未答问题</strong>；不要把这些历史措辞误读成「引擎仍未实现」，也不要把它写成「官网已实装引擎运行时」。</div>
+  <div class="text-gray-400 italic">传授页同工坊另有 VOL.15 页签（v2.2.362，#vol13-15-teaching-contract-studio），同样是门户推演而非引擎运行时。四武器与五遁的对照细则仍以本 A.4 与《04_JOB_SYSTEM.md》<strong class="text-gray-100">§11</strong> 为准，本批<strong class="text-gray-100">不重写</strong>清单。该页签上的五门忍术是静态合同卡，不能据此改写 A.3，也不能写成可玩验收。同工坊 VOL.14 / VOL.13 页签见各卷新对照节。</div>
+          <div class="text-[10px] text-gray-500">原文照录 VOL.15 附录 A.4 全节，含此前未展示的入口、VOL.04 §11 台账指引、三列对照表与候选快照说明。照录不表示推演台或引擎验收已通过。</div>
+        </div>
         <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol15-closure-original>
             <div class="font-bold text-cyan-100 text-[11px]">2026-10-18 最新闭合：忍者完整v1已实现并通过隔离保存续读</div>
             <div class="text-gray-300 leading-relaxed">真人已实际批准完整v1，不再待参数或方向选择。真实刃无在ch09_two_stories完成、ch09_leave_unconfirmed未完窗口，以游戏内三选授予本档共享二刀流与火水风土雷五术；免费、学习/取消不推进原剧情，旧离场档不补授。六strictbool旗独立，五术新身份canonical单敌魔法90/18，实际菜单显示费用、当前Story撤权即刷新；直接magic及job_skill同样重核，自动失败回退合法普攻，不重记成功。原职业/卷轴/英灵两术保持。</div>
