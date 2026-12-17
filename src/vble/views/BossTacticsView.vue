@@ -2050,6 +2050,36 @@
         </div>
         <div class="text-[10px] text-gray-500">按 VOL.03 §3.1～§3.3 原文展示。</div>
       </div>
+      <div class="p-3 rounded-lg bg-slate-950/85 border border-fuchsia-500/30 space-y-2 text-xs" data-vol03-superboss-original>
+        <div class="font-bold text-fuchsia-300 text-sm">VOL.03 §3 至尊超级隐藏首领（原文照录）</div>
+        <div class="font-bold text-cyan-100 text-[11px]">3. 至尊超级隐藏首领 (Superboss Encounters)</div>
+        <div class="font-bold text-cyan-100 text-[11px]">3.1 欧米茄 (Omega) — 机械杀戮兵器</div>
+        <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+          <li>属性与机制：
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>物理防御 254，魔法防御 150，常驻反射结界。</li>
+            <li>每回合行动 2 次，首回合施展“波动炮”（Wave Cannon），按全员最大 HP 的 50% 造成真实伤害，并伴随剧毒。</li>
+            <li>受到物理攻击必定反击“火箭飞拳”（濒死混乱）；受到雷电以外魔法攻击反击核爆。</li>
+          </ul>
+          </li>
+          <li>战术终极解法：装备“火焰之戒”吸收火属性；使用吟游诗人“爱之歌”或诱导其停止；二刀流魔法剑·雷电乱打连续穿甲斩杀。</li>
+        </ul>
+        <div class="font-bold text-cyan-100 text-[11px]">3.2 神龙 (Shinryu) — 封印宝箱中的龙神</div>
+        <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+          <li>属性与机制：
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>开局先制行动（无论玩家速度多高），必定打出全屏“大海啸”（Tidal Wave），造成 7000~8000 水属性灭顶伤害。</li>
+            <li>后续行动包含“吹雪”、“原子射线”、“毒气吐息”与“轮盘赌”（即死）。</li>
+          </ul>
+          </li>
+          <li>战术终极解法：入场前全员必须装备“珊瑚之戒”（Coral Ring）将大海啸全额转化为生命吸收；使用龙骑士飞龙神枪（对龙 3 倍伤害）配合龙剑与连续狂暴战斧终结战斗；胜利必掉终极神兵“诸神之黄昏”（Ragnarok）。</li>
+        </ul>
+        <div class="font-bold text-cyan-100 text-[11px]">3.3 八岐大蛇 (Yamata-no-Orochi) — 鬼子岛九层深渊</div>
+        <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+          <li>机制：八个头颅轮流苏醒，分别掌控：火、冰、雷、毒、地、风、光、暗八大属性。当前苏醒头颅对本体赋予对应属性 100% 伤害吸收，同时对对极属性呈现 4 倍致命弱点。必须按属性轮转矩阵逐一破头。</li>
+        </ul>
+        <div class="text-[10px] text-gray-500">按 VOL.03 §3 原文照录；上方卡为台上摘录。</div>
+      </div>
       <div class="p-3 rounded-lg bg-slate-950/85 border border-slate-500/30 space-y-2 text-xs" data-vol03-ai-counter>
         <div class="font-bold text-slate-200 text-sm">🧠 VOL.03 §4 怪物 AI 决策树与反击堆栈（原文展示）</div>
         <div class="text-gray-300">回合开始：若停止/麻痹/睡眠则跳过并衰减状态；否则生命值 &lt; 20% 时施展专属狂暴终极技，正常时按仇恨选目标——前排标准物理高伤，后排贯穿魔法或全体化法术。</div>
@@ -2068,6 +2098,17 @@
     RangedMagic --&gt; ExecuteAction</pre>
         <div class="text-[10px] text-gray-500">上方为 §4 决策树的 mermaid 源码照录。</div>
         <div class="text-[10px] text-gray-500">按 VOL.03 §4 原文展示。</div>
+      </div>
+      <div class="p-3 rounded-lg bg-slate-950/85 border border-slate-500/30 space-y-2 text-xs" data-vol03-ai-counter-original>
+        <div class="font-bold text-slate-200 text-sm">VOL.03 §4 反击反应熔断堆栈（原文照录）</div>
+        <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+          <li>反击反应熔断堆栈（Counter Loop Breaker）：
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>为防止“玩家攻击 -&gt; 怪物反击 -&gt; 玩家白刃取反击 -&gt; 怪物再次反击”产生死循环崩溃，引擎层设置单回合反击堆栈上限为 3 深度。超过 3 层直接熔断当前序列。</li>
+          </ul>
+          </li>
+        </ul>
+        <div class="text-[10px] text-gray-500">按 VOL.03 §4 原文照录；§4 决策树 mermaid 源码见上方原块。</div>
       </div>
       <div class="p-3 rounded-lg bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol03-turn-limits>
         <div class="font-bold text-orange-300 text-sm">⏱ VOL.03 §5 限回合决算与宝箱怪三回合（原文展示）</div>
