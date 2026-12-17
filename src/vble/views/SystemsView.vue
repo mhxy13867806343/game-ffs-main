@@ -617,6 +617,48 @@
           <div class="text-[10px] text-gray-500">按 VOL.25 §6 / §6.1 原文照录（含 mermaid 源码）；上方五层卡片与裁决铁律为台上摘录；不裁定 §7 待裁定条目。</div>
         </div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol08-portal-section10-original>
+          <div class="font-bold text-cyan-100 text-[11px]">10. 门户站点对照：存档迁移链与通关评级推演（非引擎运行时）</div>
+          <div class="text-gray-400 italic">官网系统架构页工坊（v2.2.368，#vol08-vol25-contract-studio）的「VOL.08」页签对照本卷 §5.1 / §6 / §7。它是迁移步骤与错误码的展示，加上通关分数的计算器，<strong class="text-gray-100">不是</strong>真实读档、写盘、校验和或自动存档运行时，也<strong class="text-gray-100">不能</strong>代替 §8 SYS-AC-01～06 的引擎验收。跳字徽章推演仍见本卷 <strong class="text-gray-100">§9</strong>，此处不重复。同一工坊另有 VOL.25 页签，只作交叉入口，细节以《25_MASTER_GAME_DESIGN_DOCUMENT.md》为准，本卷不转抄五层 DAG 或一致性总账。</div>
+          <ul class="list-disc pl-4 space-y-1 text-gray-300">
+            <li><strong class="text-gray-100">入口</strong>：/vble/systems#vol08-vol25-contract-studio</li>
+            <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/SystemsView.vue（vol08SaveMigrations / vol08SaveErrors / simClearRankResult）</li>
+          </ul>
+          <div class="font-bold text-cyan-100 text-[11px]">10.1 已实现（官网推演）</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§5.1 四级迁移 v1→v2→v3→v4→v5</td><td class="py-1 pr-2">列出四步及补写字段：checksum、quest_progress = {}、vehicle_positions、mognet_letters_delivered = 0 / piano_tier = 0</td><td class="py-1 pr-2">与迁移表一致。这是静态说明，原没有载入 v1～v4 样本或写出 slot_N.v{old}.bak。现于版本闸门下方加逐级迁移推演：载入 v1～v4 样本，「迁移下一级」每次只升一级并按迁移表补字段，到 v5 显示字段齐全；首次迁移前显示复制出 slot_N.v{old}.bak 并保留最近 1 份。checksum 算法仍不写。仍不能当成已完成 SYS-AC-02</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">checksum 算法</td><td class="py-1 pr-2">步骤文案写「补写 SHA-256 checksum」</td><td class="py-1 pr-2">§3.1 / §5.1 只规定存在 checksum 字段并在 v1→v2 补写，<strong class="text-gray-100">未规定</strong>哈希算法。SHA-256 只是推演台措辞，不是新合同</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">高于当前版本拒绝读取</td><td class="py-1 pr-2">SAVE-E02 行注明 schema_version &gt; 5 拒绝降级（当前链以 v5 为最新）；页内有版本滑杆</td><td class="py-1 pr-2">默认可取 99 显示拒绝；1～5 显示可进入迁移链。仍非真实读档，不能当成已完成 SYS-AC-03</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§7 SAVE-E01～E03 提示语</td><td class="py-1 pr-2">「存档数据已损坏」「存档来自更新版本」「保存失败，请检查存储空间」与表一致</td><td class="py-1 pr-2">E01 处理写「自动读取 .bak」，未写表中「失败则标记槽位损坏」。现已按 §7 改为「尝试读取 .bak，失败则标记槽位损坏」。E03 旁注 SYS-AC-01，但 SYS-AC-01 是杀进程不坏档，与磁盘写失败不是同一项验收</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SAVE-E04</td><td class="py-1 pr-2">展示标签「静默安全区回弹」，并写触发 Safe Landing Fallback</td><td class="py-1 pr-2">§7 规定玩家可见提示为 <strong class="text-gray-100">「无提示」</strong>。推演台这行是说明标签，不得改写成「引擎会弹出该提示」。现已把该行展示标签改为 §7 的「无提示」</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SAVE-E05</td><td class="py-1 pr-2">列出「部分数据无法识别」与丢弃无效地图/道具引用说明</td><td class="py-1 pr-2">与 §7 提示语一致。列表行本身仍是静态的；下方已另加可勾选坏引用并读档的 SAVE-E05 推演</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§6 公式与评级区间</td><td class="py-1 pr-2">Score = 30·T + 30·R_chest + 30·R_codex + 10·W；S≥90、A≥75、B≥50、否则 C。滑杆：耗时 15～75 小时、宝箱/图鉴 0～100%、团灭 0～15。分数按十分位四舍五入显示</td><td class="py-1 pr-2">默认 28h、收集 100%、团灭 0，因 T 在 ≤30h 时为 1，得分 100.0、评级 S。将耗时调到 30h 同样是 100.0 / S，可对照 SYS-AC-06 的公式边界，但这是计算器结果，不是引擎通关验收</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§6 / §4.3 奖励文案</td><td class="py-1 pr-2">S：开发者客房 + 纪念神器；A / B：二周目金币 ×2 / ×1.5；C：无额外金币倍率</td><td class="py-1 pr-2">S 文案补充「幻影之村后院」，地点与客房见 <strong class="text-gray-100">§4.3</strong>。推演台还写「全继承特权」，不能替代 §4.3 允许继承 / 可选重置清单。现已从 S 奖励文案去掉「全继承特权」，保留开发者客房与纪念神器。C 在 §6 表为「无」。现于通关评级计分器下方按 §4.3 原文加 NG+ 允许继承与可选重置清单展示；并按 §6 / §7 原文加计分公式与 SAVE-E01～E05 错误码表；并按 §4.1 / §4.2 原文加四大图鉴卷轴与四语 i18n 排版规范展示；并按 §2.1 / §2.2 原文加混音总线树与首领战独立 BGM 规则展示；并按 §1.1 / §1.2 原文加视口蓝金规范与血条阻尼/跳字条文展示；并按 §3.1 / §3.2 原文加 3 槽位字段示例与容灾写盘/Safe Landing Fallback 条文展示</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">10.2 未纳入或不得误读</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SAVE-E05（无效地图 / 道具 ID）</td><td class="py-1 pr-2">§7</td><td class="py-1 pr-2">推演台已列出 E05 与提示语「部分数据无法识别」；仍无真实读档丢弃交互，不能当成引擎已验收。现于自动存档推演下方加 SAVE-E05 推演：勾选「存档引用了不存在的地图 ID / 道具 ID」后点「读档」，有无效引用时提示「部分数据无法识别」，丢弃该引用并写日志，有效引用保留。引用只用泛称。仍不是真实读档</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">自动存档 Slot 0、30 秒节流、战斗/过场/Boarding 禁写</td><td class="py-1 pr-2">§5.2 / SYS-AC-04 / SYS-AC-05</td><td class="py-1 pr-2">现于容灾卡下方按 §5.1 / §5.2 原文加迁移链与 Slot 0 触发/节流说明；VOL.08 页签另有上下文按钮、距上次秒数滑杆与四类触发；仍非真实 I/O；现于 §5.1 迁移链说明卡内按 §5.1 原文照录存档版本迁移链流程图的 mermaid 源码</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">写盘中杀进程不坏档</td><td class="py-1 pr-2">SYS-AC-01</td><td class="py-1 pr-2">无实际 I/O；现于 §5.2 自动存档原文卡之后按 §8 原文加 SYS-AC-01～06 验收标准表，展示不代表已通过</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">把 VOL.25 页签的「当前兜底」写成已关闭冲突</td><td class="py-1 pr-2">VOL.25 §7</td><td class="py-1 pr-2">禁止。尤其职业总数、WLD-C02 等仍待裁定；完整条目与兜底以 VOL.25 本节表格为准（VOL.25 页签已含 DNG-C01～02，个别措辞仍可能更绝对）</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">10.3 门户推演验收对照</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网系统页推演台）</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SYS-PORTAL-06</td><td class="py-1 pr-2">SYS-AC-06 公式边界在计算器上成立</td><td class="py-1 pr-2">耗时 30h、宝箱与图鉴 100%、团灭 0 时，显示 100.0 分、评级 S</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SYS-PORTAL-07</td><td class="py-1 pr-2">默认值因 T 已封顶同为 S</td><td class="py-1 pr-2">默认 28h、全收集、0 团灭，同样是 100.0 / S</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SYS-PORTAL-08</td><td class="py-1 pr-2">时间与团灭下限为 C</td><td class="py-1 pr-2">耗时 60h 或 75h、收集 0%、团灭 10 或以上时，T 与 W 均为 0，得分 0.0、评级 C</td></tr>
+            </tbody>
+          </table></div>
+        <div class="text-[10px] text-gray-500">按 VOL.08 §10 原文照录；门户对照说明，展示不代表验收已通过。</div>
+      </div>
     </div>
 
     <!-- 🛠️ Godot 4.6 LTS 全局引擎拓扑、分帧性能剖析器与音频 DSP 混音工坊 -->
