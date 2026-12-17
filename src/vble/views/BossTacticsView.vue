@@ -903,6 +903,86 @@
             </div>
             <div class="text-[10px] text-gray-500">按 VOL.19 §3.2 / §3.3 原文展示；只列出变相触发契机、抽取规则与弱点加价表，不执行随机抽取，也不播放粒子动画。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-purple-500/40 space-y-2 lg:col-span-2" data-vol19-hexa-form-original>
+            <div class="font-bold text-purple-200">VOL.19 §三 六大形态随机流变系统（原文照录）</div>
+            <div class="text-gray-300">骷髅与死神均掌握古老的原质塑形秘术，在战斗中拥有 6 大形态（1 个初始默认平衡形态 + 5 个元素/战术特化形态）。</div>
+            <div class="font-bold text-cyan-100 text-[11px]">3.1 默认形态与 5 大元素特化形态定义</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+    Default["【形态 0：默认形态（均质平衡态）】&lt;br/&gt;全属性均等 · 无明显短板亦无额外属性偏向"] 
+    Default &lt;--&gt; Form1["【形态 1：火之形态 (Pyre Form)】&lt;br/&gt;烈焰骸骨 / 狱火镰刃"]
+    Default &lt;--&gt; Form2["【形态 2：水之形态 (Abyssal Form)】&lt;br/&gt;冥水幽骨 / 霜渊死神"]
+    Default &lt;--&gt; Form3["【形态 3：风雷形态 (Storm Form)】&lt;br/&gt;迅疾疾风 / 雷霆骨刃"]
+    Default &lt;--&gt; Form4["【形态 4：大地形态 (Geode Form)】&lt;br/&gt;坚岩骨盾 / 重力死神"]
+    Default &lt;--&gt; Form5["【形态 5：幽暗形态 (Erebus Form)】&lt;br/&gt;暗影骨刺 / 虚无死神"]</pre>
+            <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+              <li>形态 0：默认形态（平衡均质态 / Neutral Balance）</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>特点：全属性（物攻、物防、魔攻、魔防、速度、精神）按标准数值模型平均分配，无特别极端的偏向；</li>
+                <li>抗性：全元素抗性均为基准 1.0 倍（受到火、水、风、地、暗、圣等属性伤害均不放大亦不缩减）。</li>
+              </ul>
+              <li>形态 1：火之形态 (Pyre Form - 烈焰焚尽)</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>特化提升：火属性防御大幅提升（火抗承受倍率降低至 0.2，物攻与火魔攻提升 40%）；</li>
+                <li>代价加价：水属性受到克制惩罚——水属性伤害承受倍率“加价”至 2.5 倍！</li>
+              </ul>
+              <li>形态 2：水之形态 (Abyssal Form - 冥水激荡)</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>特化提升：水/冰属性防御提升（水抗承受倍率降至 0.2，魔防与生命缓回能力提升 35%）；</li>
+                <li>代价加价：雷/风属性弱点加价——雷风系伤害承受倍率“加价”至 2.5 倍！</li>
+              </ul>
+              <li>形态 3：风雷形态 (Storm Form - 疾风奔雷)</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>特化提升：敏捷、闪避率与行动条（ATB）流速提升 60%，雷风属性抗性降至 0.2；</li>
+                <li>代价加价：大地/重力属性弱点加价——地属性物理与魔法伤害承受倍率“加价”至 2.5 倍！</li>
+              </ul>
+              <li>形态 4：大地形态 (Geode Form - 磐石重铠)</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>特化提升：物理防御（PDEF）与地属性抗性大幅提高 80%，免疫击退与破甲；</li>
+                <li>代价加价：烈火与侵蚀弱点加价——火属性与熔解类伤害承受倍率“加价”至 2.5 倍！</li>
+              </ul>
+              <li>形态 5：幽暗形态 (Erebus Form - 极恶暗影)</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>特化提升：暗属性伤害完全吸收并转化为自身 HP，吸血特技效果与暴击率提升 50%；</li>
+                <li>代价加价：圣属性（Holy）与净化治疗弱点超级加价——圣属性攻击承伤“加价”至 3.0 倍，且不死系治疗反转伤害（Cure/Life）结算提高 50%！</li>
+              </ul>
+            </ol>
+            <div class="font-bold text-cyan-100 text-[11px]">3.2 战斗内全随机变相机制与属性流转算法</div>
+            <div class="text-gray-300">为了避免固定脚本循环导致的“套路化背板打法”，Boss 的形态切换引入动态随机抽取机制：</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart LR
+    TriggerCheck{变相触发契机} --&gt;|开战初始/行动轮次/受击阈值| RollPhase[🎲 随机形态抽取器: roll_random_form]
+    RollPhase --&gt; ExcludeCurrent[从 6 大形态候选池中排除当前形态]
+    ExcludeCurrent --&gt; PickRandom[等概率均匀随机抽取新形态 (1/5)]
+    PickRandom --&gt; ApplyShift[更新立绘滤镜/粒子特效/属性增益]
+    ApplyShift --&gt; RefreshTax[即刻刷新对应属性防御与弱点加价]</pre>
+            <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+              <li>随机变相触发契机（Triggers）：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>开局随机：战斗开始瞬间，Boss 在 6 大形态中完全随机 roll 出初始登场形态（默认为平衡态权重略高，但各特化态均可首发）；</li>
+                <li>回合流转随机：Boss 每次行动开始时，有 35% 基础概率触发变相指令；若处于 HP &lt; 50% 觉醒阶段，该概率提升至 60%；</li>
+                <li>受击应激随机：若在单回合内承受超过最大生命值 10% 的高额伤害，必定在回合末尾随机 roll 入下一个形态。</li>
+              </ul>
+              <li>随机抽取规则（Random Roll Logic）：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>每次切换从排除当前正在生效形态的其余 5 个候选形态中完全等概率随机选取（或加入反向克制权重的伪随机算法）；</li>
+                <li>每次随机成功后，战场画面立即播放原质重组粒子动画，顶层 UI 状态栏实时更新当前元素图标；</li>
+                <li>玩家必须眼明手快，实时观察 Boss 变相结果，迅速切出克制属性打出“弱点加价 2.5x”的巨额伤害。</li>
+              </ul>
+            </ol>
+            <div class="font-bold text-cyan-100 text-[11px]">3.3 克制惩罚机制（“弱点加价”公式）</div>
+            <div class="text-gray-300">当骷髅或死神随机切换到某一特化形态时，必须承担对应的法则代价（即“加价机制”）：</div>
+            <div class="font-mono text-amber-100">FinalDamage = BaseDamage × FormResistanceMultiplier × WeaknessPenaltySurcharge</div>
+            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">当前随机形态</th><th class="py-1 pr-2">增益属性与强化方向</th><th class="py-1 pr-2">提升幅度</th><th class="py-1 pr-2">对应受罚（加价）属性</th><th class="py-1 pr-2">加价受伤倍率</th><th class="py-1 pr-2">战术克制弱点提示</th></tr></thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">0. 默认形态</td><td class="py-1 pr-2">各属性绝对平均分布</td><td class="py-1 pr-2">基准 100%</td><td class="py-1 pr-2">无加价（平衡）</td><td class="py-1 pr-2">1.0x</td><td class="py-1 pr-2">无明显弱点，稳扎稳打</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">1. 火形态</td><td class="py-1 pr-2">火防、火伤、单体近战物理攻击</td><td class="py-1 pr-2">+40% 攻 / 80% 火抗</td><td class="py-1 pr-2">水属性 (Water)</td><td class="py-1 pr-2">2.5x</td><td class="py-1 pr-2">切换水系魔法/珊瑚剑实施爆发打击</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">2. 水形态</td><td class="py-1 pr-2">水防、魔防、每回合再生愈合</td><td class="py-1 pr-2">+35% 魔防 / 80% 水抗</td><td class="py-1 pr-2">雷/风属性 (Thunder)</td><td class="py-1 pr-2">2.5x</td><td class="py-1 pr-2">切换雷电系技能集火打断愈合</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">3. 风雷形态</td><td class="py-1 pr-2">速度、ATB流速、多段连击率</td><td class="py-1 pr-2">+60% 速度 / 80% 风雷抗</td><td class="py-1 pr-2">地属性 (Earth)</td><td class="py-1 pr-2">2.5x</td><td class="py-1 pr-2">使用落石/地震/重力系法术破其高速</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">4. 大地形态</td><td class="py-1 pr-2">物防、坚韧度、护甲反震</td><td class="py-1 pr-2">+80% 物防 / 80% 地抗</td><td class="py-1 pr-2">火属性 (Fire)</td><td class="py-1 pr-2">2.5x</td><td class="py-1 pr-2">切换高温熔火/烈焰焚身融化重甲</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">5. 幽暗形态</td><td class="py-1 pr-2">暗吸、吸血特技、暴击率与诅咒</td><td class="py-1 pr-2">暗吸收 / +50% 暴击</td><td class="py-1 pr-2">圣属性 (Holy) / 治愈</td><td class="py-1 pr-2">3.0x</td><td class="py-1 pr-2">圣水、圣光魔法及反转治疗精准爆破</td></tr>
+              </tbody></table></div>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §三 原文照录（§3.1～§3.3，含 mermaid 源码）；上方 §3 卡为台上摘录；弱点加价推演仍在推演台。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-cyan-500/40 space-y-2 lg:col-span-2" data-vol19-summon-pools>
             <div class="font-bold text-cyan-200">§4 全图鉴怪物与既往 Boss 召唤体系（原文展示）</div>
             <div class="text-gray-300 text-[11px]">除分身外，掌握【万象唤灵与往昔因果召徕】。战斗中可通过特技《冥门大开》、《唤骨集众》或《因果回响》从三大池库召唤：</div>
