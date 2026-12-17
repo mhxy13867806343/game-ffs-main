@@ -626,6 +626,16 @@
         </div>
         <div class="text-[10px] text-gray-500">按 VOL.05 §5.3 原文展示；不关闭 ECO-C01～C04。下方 BaseGold 推演仍非掉落运行时。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol05-price-buyback-notes-original>
+        <div class="font-bold text-orange-300 text-sm">VOL.05 §5.1 / §5.2 / §5.3 表后官网对照说明（原文照录）</div>
+        <div class="font-bold text-cyan-100 text-[11px]">§5.1 表后说明</div>
+        <div class="text-gray-400 italic">官网 T1～T5 价格带展示对照见本卷 §10（含魔法价格带列）。ECO-C04 仍待裁定，本表「T4 不出售」只是暂处理。</div>
+        <div class="font-bold text-cyan-100 text-[11px]">§5.2 表后说明</div>
+        <div class="text-gray-400 italic">官网经济页工坊（#vol05-vol16-contract-studio）已展示本表 BaseGold 五档与招财猫倍率不叠加滑杆；掷金击与 50% 回购对照见本卷 §11。那是展示台，ECO-AC-03 / 04 不能据此写成引擎已通过。</div>
+        <div class="font-bold text-cyan-100 text-[11px]">§5.3 表后说明</div>
+        <div class="text-gray-400 italic">官网 50% 向下取整回购测算对照见本卷 §11。非卖品均价回购、禁售列表与 ★4 弹窗在台上只有条文或未实现，不能写成 ECO-AC-01 / 02 已在引擎通过。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.05 §5.1 / §5.2 / §5.3 表后说明原文照录；ECO-C04 仍待裁定。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol05-gil-toss-original>
         <div class="font-bold text-orange-300 text-sm">VOL.05 §6 掷金击消耗公式（原文照录）</div>
         <div class="font-mono text-amber-100">Damage_per_target = GilSpent / N_targets,&nbsp;&nbsp;GilSpent = CasterLevel × 50</div>
