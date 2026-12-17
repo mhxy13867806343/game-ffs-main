@@ -363,6 +363,7 @@
             </table>
           </div>
           <div class="text-[10px] text-gray-500">按 VOL.14 A.1 原文展示；剩余五课不在此覆盖或裁定。下方三卡与事务台仍是展示。</div>
+          <div class="text-gray-400 italic">官网传授工坊对首版四课的展示对照见本卷 §9。那是三张导师说明卡，不是购买事务运行时，也不覆盖其余五课。</div>
         </div>
         <div
           v-for="course in mysidiaFourCourses"

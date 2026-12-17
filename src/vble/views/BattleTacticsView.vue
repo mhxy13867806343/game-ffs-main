@@ -1069,6 +1069,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ff1_pr_044</td><td class="py-1 pr-2">黄果冻</td><td class="py-1 pr-2">attack + attack_bonus + hero_stat_bonus("attack") ≥ 320</td><td class="py-1 pr-2">1%（99% 触发胶质滑移 MISS）</td><td class="py-1 pr-2">同上</td><td class="py-1 pr-2">fire、hail、fira</td><td class="py-1 pr-2">弱火、冰；四条件同时匹配时最终弱点倍率提高至 3.0；不覆盖三来源既有身份、17 项事实或抗性</td></tr>
             </tbody></table></div>
           <div class="text-[10px] text-gray-500">按 VOL.12 附录 A（§9.1 / §9.2）原文照录；§9.3 见下方卡片。问答题目与选项不补写；达到阈值后的命中口径不裁定。</div>
+          <div class="text-gray-400 italic">官网首发三软泥阈值与双场景条文对照见本卷 §10。那是滑杆标签和说明卡，不是猜拳或问答运行时，也不覆盖尚未授权的四色软泥与其余场景。</div>
         </div>
         <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol12-slime-miss-counter>
           <div class="font-bold text-lime-300 text-sm">🫠 VOL.12 §9.3 胶质 MISS 与嵌套反击动画时序契约（原文展示）</div>
