@@ -1231,6 +1231,25 @@
           <div class="text-gray-400 italic">官网页签虽列出 SCN-AC-01 / 02 / 05 与 WLD-AC，对照见 八：映射被合并成 10 行，色盘与切图只是卡片和条文，不能写成验收已通过。</div>
           <div class="text-[10px] text-gray-500">按 VOL.24 文首设计定位、§2.2 与 §七 原文展示；本表与第五节 30 章↔44 节拍桥是不同的表；SCN-AC-01～05 是验收清单，展示不代表已通过。</div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-yellow-500/30 space-y-2 text-xs" data-vol24-diagrams>
+          <div class="font-bold text-yellow-300 text-sm">🌗 VOL.24 三大阶段划分图与第六节切图状态机图（原文照录）</div>
+          <div class="font-bold text-yellow-200 text-[11px]">§一 宏观三大阶段划分图</div>
+          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">graph LR
+    P1["【第一阶段：光明篇】&lt;br/&gt;第 1 ～ 10 章&lt;br/&gt;光之纪元 · 永昼秩序与裂解之兆"] --&gt; P2["【第二阶段：黑暗篇】&lt;br/&gt;第 11 ～ 20 章&lt;br/&gt;暗之纪元 · 永夜侵蚀与深渊试炼"]
+    P2 --&gt; P3["【第三阶段：综合结局篇】&lt;br/&gt;第 21 ～ 30 章&lt;br/&gt;合流纪元 · 双界拼贴与终焉湮灭"]</pre>
+          <div class="font-bold text-yellow-200 text-[11px]">第六节 场景动态实例化与切图状态机图</div>
+          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">stateDiagram-v2
+    [*] --&gt; RequestTransition: 触发传送门 / 剧情跳章 (target_map_id, spawn_pos)
+    RequestTransition --&gt; ValidateGate: 校验章节门禁与载具资格 (can_enter_scene)
+    ValidateGate --&gt; Rejected: 门禁未满足 (保留原场景与输入)
+    ValidateGate --&gt; UnloadPrevious: 门禁通过 (锁定输入, 0.3s 黑幕淡出)
+    UnloadPrevious --&gt; InstantiateMap: 释放旧节点池, 载入 story_map.tscn 或专属根场景
+    InstantiateMap --&gt; ApplyPalette: 按章节属性注入 PALETTE_CONFIGS &amp; HUD 主题
+    ApplyPalette --&gt; SpawnEntities: 生成 NPC / 宝箱 / 传送点 + 执行 resolve_spawn()
+    SpawnEntities --&gt; CrossfadeAudio: BGM 0.8s 交叉淡入 + 0.3s 画面淡入
+    CrossfadeAudio --&gt; Ready: 解锁输入, 触发 Autosave Slot 0 (若满足节流间隔)</pre>
+          <div class="text-[10px] text-gray-500">按 VOL.24 §一 与第六节 mermaid 源码原文照录；切图状态机逐步推演仍在上方演示中。</div>
+        </div>
       </div>
     </div>
 
