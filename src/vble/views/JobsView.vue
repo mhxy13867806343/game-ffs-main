@@ -373,6 +373,58 @@
             <div class="text-gray-300">普通杂兵战 1～3（按区域档位）；迷宫深层杂兵战 4～6；首领战 10～30；逃跑 / 团灭 0；战斗不能（K.O.）的角色 0。</div>
             <div class="text-[10px] text-gray-500">按 VOL.04 §8.1 原文展示；§8.2 阈值与 §8.3 继承见既有推演/说明卡。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs lg:col-span-2" data-vol04-acceptance>
+            <div class="font-bold text-lime-300 text-sm">✅ VOL.04 §10 验收标准（原文展示）</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="text-lime-200 border-b border-slate-700">
+                    <th class="py-1 pr-2">编号</th>
+                    <th class="py-1 pr-2">验收项</th>
+                    <th class="py-1 pr-2">判定方式</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">JOB-AC-01</td>
+                    <td class="py-1 pr-2">四块水晶依次解锁对应批次职业</td>
+                    <td class="py-1 pr-2">每获得一块水晶，可选职业数按 6 / 5 / 4 / 4 递增</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">JOB-AC-02</td>
+                    <td class="py-1 pr-2">职业等级按 §8.2 阈值提升</td>
+                    <td class="py-1 pr-2">注入 AP 至 9 / 10 / 399 / 400，等级分别为 1 / 2 / 7 / 8</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">JOB-AC-03</td>
+                    <td class="py-1 pr-2">K.O. 角色不获得 AP</td>
+                    <td class="py-1 pr-2">战斗中 K.O. 一名角色，结算 AP = 0</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">JOB-AC-04</td>
+                    <td class="py-1 pr-2">继承池取最大值不叠加</td>
+                    <td class="py-1 pr-2">骑士 Master（力量 +42）+ 狂战士 Master，自由人力量加成 = 两者较大值</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">JOB-AC-05</td>
+                    <td class="py-1 pr-2">转职后不兼容装备回背包</td>
+                    <td class="py-1 pr-2">骑士持巨盾转黑魔导士，巨盾出现在背包</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">JOB-AC-06</td>
+                    <td class="py-1 pr-2">转职 HP 按比例换算</td>
+                    <td class="py-1 pr-2">50% HP 转职后仍为新上限的 50%（向下取整，≥1）</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">JOB-AC-07</td>
+                    <td class="py-1 pr-2">UI 不出现未裁定的职业总数</td>
+                    <td class="py-1 pr-2">全站检索「48 职业」，0 处命中（裁定前）</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-[10px] text-gray-500">按 VOL.04 §10 原文展示；JOB-AC-01～07 是验收清单，展示不代表已通过；JOB-AC-07 涉及的职业总数仍待裁定。</div>
+          </div>
         </div>
 
         <!-- 转职 HP 按比例换算与装备自动回背包 -->
