@@ -220,6 +220,12 @@
         </div>
       </div>
     </div>
+    <div class="mt-4 p-4 rounded-xl bg-slate-950/85 border border-slate-700 space-y-2 text-xs" data-vol26-appendix-b-pointers-original>
+      <div class="font-bold text-slate-200 text-sm">🔗 VOL.26 附录 A 指向附录 B 的对照短注（原文照录）</div>
+      <div class="text-gray-400 italic">官网十五线程提交台账对照见本卷 <strong class="text-gray-100">附录 B</strong>。那是可筛选的历史提交摘录卡，不是本批重新跑过的独验，也不能改写本表保留的诊断。</div>
+      <div class="text-gray-400 italic">官网北窟 / 风祀台对照卡见本卷 <strong class="text-gray-100">附录 B</strong>。那是静态条文摘录，不是进场或存档运行时；风祀台仍以本表「下一阶段独立实施中」为准，本批不裁定已交付。</div>
+      <div class="text-[10px] text-gray-500">原文照录 VOL.26 附录 A.1 与 A.2 表后的两条门户对照短注。照录不表示独验已重跑，也不裁定风祀台已交付。</div>
+    </div>
     <div class="mt-4 p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol26-portal-appendix-b-original>
       <div class="font-bold text-violet-300 text-sm">🧭 VOL.26 附录 B 门户站点对照（原文照录）</div>
   <div class="font-bold text-cyan-100 text-[11px]">附录 B：门户站点对照：十五线程提交摘录与门禁对照卡（非引擎运行时）</div>

@@ -147,6 +147,11 @@
         </table></div>
       <div class="text-[10px] text-gray-500">按 VOL.17 门户站点对照原文照录；门户对照说明，展示不代表验收已通过。650 条编目卡片不在此展示。</div>
     </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-700 space-y-2 text-xs" data-vol27-portal-pointer-original>
+      <div class="font-bold text-slate-200 text-sm">🔗 VOL.27 门户对照短指针（原文照录）</div>
+      <div class="text-gray-400 italic"><strong class="text-gray-100">门户对照短指针（非本卷重复正文）</strong>：官网 <code>#cross-world-index-studio</code> 的 14 章索引卡对照写在《17_CROSS_WORLD_BOSSES.md》附录 D 之后的「门户站点对照」（CW-PORTAL-01–02）。本卷附录 D 及此前正文与 VOL.17 相同，本批不删除、不合并、不重命名两卷，也不在此重写对照。那是检索用索引卡，不是 650 条可玩图鉴，跨卷标签不作合同裁定。</div>
+      <div class="text-[10px] text-gray-500">原文照录 VOL.27 文末门户对照短指针。本页不据此新增 650 条图鉴卡片。</div>
+    </div>
     </div>
 
     <!-- 🌴 VOL.22 §7-§8 亚马逊雨林十大生境生物 (AMZ-01~10)、电影误区辟谣与库鲁皮拉 Eco_Damage 状态机工坊 (v2.2.370) -->
