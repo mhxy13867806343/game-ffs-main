@@ -1108,6 +1108,52 @@
             </ol>
             <div class="text-[10px] text-gray-500">按 VOL.19 §8.2 原文展示；殉爆结算推演仍非战役结算运行时。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-rose-500/40 space-y-2 lg:col-span-2" data-vol19-detonation-original>
+            <div class="font-bold text-rose-200">VOL.19 §八 亡语绝杀机制：临界自爆（原文照录）</div>
+            <div class="text-gray-300">骷髅与死神的肉身/灵体在战败瞬间不会平静溃散，而是引爆毕生积攒的怨念与死寂之力。</div>
+            <div class="font-bold text-cyan-100 text-[11px]">8.1 自爆触发条件与结算规则</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+    BossDying[Boss HP 归零 / 触发致命一击] --&gt; CheckChoice{是否为和解抉择【是】?}
+    CheckChoice --&gt;|是| PeacefulEnd[和平化解: 魂火熄灭, 不触发自爆!]
+    CheckChoice --&gt;|否: 武力击杀/选项【否】| TriggerExplode[💥 触发亡语绝杀: 临界殉爆!]
+    
+    TriggerExplode --&gt; ScanParty[遍历我方全员状态]
+    ScanParty --&gt; HeroFilter{成员是否存活 (HP &gt; 0)?}
+    HeroFilter --&gt;|已倒地/死亡| Immune[已阵亡成员不受二次伤害]
+    HeroFilter --&gt;|存活中 (Alive)| ApplyDamage[强制施加全屏殉爆巨额真实伤害!]
+    
+    ApplyDamage --&gt; WipeCheck{我方全员是否在此刻全部阵亡?}
+    WipeCheck --&gt;|是: 团灭| Defeat[⚠️ 同归于尽! 战斗判定战败 Game Over]
+    WipeCheck --&gt;|否: 仍有人存活| FinalVictory[🎉 险胜! 进入胜利结算与战利品发放]</pre>
+            <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+              <li>触发契机：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>当武力将 Boss 的最后 1 点 HP 扣除、宣告击倒时；</li>
+                <li>若此前在 3 剧情选项中选择了【是】（契约和解），则 Boss 平静消散，不触发自爆；</li>
+                <li>若选择了【否】（正面斩灭）或直接跳过剧情武力击破，必定 100% 触发自爆！</li>
+              </ul>
+              <li>全存活成员全员波及法则（Living Heroes Hit Rule）：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>只要主角及队友当前活着（Alive，HP &gt; 0），每一个存活角色都会受到伤害！</li>
+                <li>伤害公式：</li>
+                <li><span class="font-mono text-amber-100">ExplodeDamage = TargetMaxHP × 0.40 + BossMagicAttack × 1.2</span></li>
+                <li><span class="italic">（附注：受全员 Protect/Shell、防御姿态与减伤装备加成削减，保底扣除当前存活角色大量血量）</span></li>
+              </ul>
+              <li>倒地阵亡的队友不追加受创。</li>
+            </ol>
+            <div class="font-bold text-cyan-100 text-[11px]">8.2 全员波及逻辑与战术博弈应对</div>
+            <div class="text-gray-300">这一设计彻底杜绝了玩家“残血拼刀、赌命最后一击”的侥幸打法：</div>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>致命同归于尽风险：若玩家全队处于残血状态强行斩杀 Boss，Boss 自爆将直接带走全队存活角色，导致同归于尽判定为 Game Over（战斗失败）！</li>
+              <li>破局战术指引：</li>
+              <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+                <li>控血与斩杀前抬血：在打出致死一击前，必须由白魔法师施放全队大回血（Curaga）；</li>
+                <li>防御减伤准备：全队提前铺设 Protect（护盾）、Shell（魔抗壁障）或开启防御姿态（Defend）；</li>
+                <li>保命被动活用：依赖圣骑士的舍身守护、刺客的假死、或【坚毅不倒 (Last Stand)】锁 1 血被动抵挡殉爆冲击。</li>
+              </ol>
+            </ul>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §八 原文照录（§8.1 / §8.2，含 mermaid 源码）；上方 §8 卡为台上摘录；殉爆结算推演仍非战役结算运行时。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-yellow-500/40 space-y-2 lg:col-span-2" data-vol19-story-choices>
             <div class="font-bold text-yellow-200">§9 战斗内三项剧情抉择（原文展示）</div>
             <div class="text-gray-300 text-[11px]">触发：默认 HP&lt;20% 绝境爆发后的第 1 个回合；ATB 挂起；classic_window 浮现三选项。</div>
