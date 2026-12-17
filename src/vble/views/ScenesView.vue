@@ -152,6 +152,41 @@
         <div class="text-[10px] text-gray-500">§4 准入验证：依赖飞空艇（或救出并驾驭飞龙）实现世界云层突破；必须通过暴风绝壁气流验证（剧情里程碑完成）。该里程碑的具体旗标文档未给出，只用勾选表示。展示台不是进场运行时。</div>
         <div class="text-gray-400 italic">官网 15 景交付矩阵对照见本卷 §7。那是可筛选的静态状态卡，不是进场、互连或四店交易运行时，也不能把页眉上的「30/30、110,923 断言通过」写成在网页上重新通过。</div>
       </div>
+      <div v-if="skyNpcStudioTab === 'sky15'" class="mt-3 p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol21-portal-section7-original>
+          <div class="font-bold text-cyan-100 text-[11px]">7. 门户站点对照：天空之城 15 景交付矩阵（非引擎运行时）</div>
+          <div class="text-gray-400 italic">官网场景页工坊（v2.2.358，#sky-city-npc-studio）天空之城页签对照本卷 §6.2。它是 15 张可过滤状态卡，<strong class="text-gray-100">不是</strong>进场、暴风前置、飞空艇/飞龙准入或四店购买的可玩运行时。页眉把「15 景 14 双向边（30/30、110,923 断言通过）」写在展示标签上，这是本节御座行与互连记录的摘录，<strong class="text-gray-100">不是</strong>本工坊重新跑过的验收。§4 正文仍保留「正式接入曾为规划」的历史表述，与文首 2026-10-24 交付说明及本节并存；本批不裁定覆盖关系。29 居民双选对照见《20_NPC_INTERACTIONS.md》附录 B。30 处大陆门牌（§6.1）与公墓六层（§3）不在本工坊。</div>
+          <ul class="list-disc pl-4 space-y-1 text-gray-300">
+            <li><strong class="text-gray-100">入口</strong>：天空之城页签 /vble/scenes#vol21-sky-city-studio</li>
+            <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/ScenesView.vue（skyCity15Scenes / filteredSkyCity15Scenes）</li>
+          </ul>
+          <div class="font-bold text-cyan-100 text-[11px]">7.1 已实现（官网展示）</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§6.2 十五景 ID 与名称</td><td class="py-1 pr-2">15 个 sky_city_* 与中文名均可对上；过滤框只做本地筛选</td><td class="py-1 pr-2"><strong class="text-gray-100">不在此重复总表</strong>。多数「身体数 / 路线数」与状态原文一致</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">港口与云市交付摘录</td><td class="py-1 pr-2">港口卡写正式入口 7ea243143；云市卡写四店 a36a8cc33、24 项商品、门头交易、白黑选系与西南楼 100G 住宿</td><td class="py-1 pr-2">与本节方向一致，但是摘录。港口指标栏写成「正式入口已验」，本节该栏仍是「独立组件原型已验」，正式入口在状态栏；港口状态还多了「双向安全往返」，本节未用这五字。现已把港口指标栏改回本节的「独立组件原型已验」，并去掉状态栏本节未用的「双向安全往返」。云市卡未写「原价、首次到访营业」以及「复用原宿屋规则、未增加内室或新战斗」。现已在云市卡状态栏补上这些原文。本批不以卡片改写本节</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">广场与御座</td><td class="py-1 pr-2">广场把「14 双向边」放在指标栏，组件描述放在状态栏（本节两栏刚好对调）。现已按本节把广场指标栏改为「四向石台 + 四白金柱 + 两花坛」，状态栏改为「十五景 14 条双向边互连核心枢纽」；御座卡有 96×64 宝座与「30/30、110,923」，未写「南口单入口室内景」。现已在御座卡状态栏补上「南口单入口室内景」</td><td class="py-1 pr-2">事实来源仍是本节，栏位对调与省略只是展示</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">7.2 未纳入或不得误读</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">飞空艇 / 飞龙与暴风绝壁准入</td><td class="py-1 pr-2">§4</td><td class="py-1 pr-2">现于公墓卡之后按 §4 原文加准入验证与 15 场景 ID/中文名录；已在 15 景卡片下方加门禁推演：勾选「持有飞空艇」「已救出并驾驭飞龙」「暴风绝壁气流验证完成」；（飞空艇或飞龙）且里程碑完成才显示准入通过，否则列出缺少项。里程碑旗标文档未给出。仍只是展示台</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">30 处统一门牌、公墓倒悬六层与不死治愈反转</td><td class="py-1 pr-2">§6.1、§3</td><td class="py-1 pr-2">不在本工坊。现于场景页工坊之后按 §6.1 原文加 30 处统一门牌落地总表（序号区间、设施名称、用途牌字样、经营与内室规则、验证证据路径）。公墓倒悬六层与不死治愈反转仍未展示。现于门牌总表之后按 §3 原文加展示：3.1 剧情触发条件、3.2 恢复道具与白魔法恢复术的治愈反转、3.3 墓穴与宝箱解谜、3.4 倒悬六层表与 1F 关底 Boss 召唤机制。现于门牌总表之前按 §2 / §2.1 原文加城镇建筑与店铺图标示意、门面“大平清理”“防盗”字样与六类店铺图标映射表，不新增商品或价格；并在店铺招牌卡之前按 §1 原文加架构总览与三大核心模块说明</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">同页后续港口几何、位面穿梭、天气漫游等工坊</td><td class="py-1 pr-2">本页后续区块</td><td class="py-1 pr-2"><strong class="text-gray-100">不属于</strong>本契约工坊（本工坊在模板第 163 行结束）</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">7.3 门户展示验收对照</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网 15 景页签，不是引擎，亦不重跑 30/30 断言）</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SKY-PORTAL-01</td><td class="py-1 pr-2">15 个场景 ID 与名称可对上 §6.2</td><td class="py-1 pr-2">可见 15 张卡；指标 / 状态摘录差异见上表，不以卡片改写本节</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SKY-PORTAL-02</td><td class="py-1 pr-2">港口正式入口与云市四店作为说明可见</td><td class="py-1 pr-2">可见 7ea243143 / a36a8cc33 摘录，没有可玩的进场或购物</td></tr>
+            </tbody>
+          </table></div>
+        <div class="text-[10px] text-gray-500">按 VOL.21 §7～§7.3 原文照录；门户对照说明，展示不代表验收已通过。</div>
+      </div>
 
       <!-- Tab 2: 10 批次 29 位居民双选回复台账 -->
       <div v-else class="space-y-3">
@@ -227,6 +262,40 @@
           <div class="text-gray-400">modal_lock_token 状态机以本图为准。官网工坊只在页眉提到该锁名，没有做成会话推演，见 附录 B。</div>
         <div class="text-gray-400 italic">官网双选台账对照见本卷 附录 B。那是可筛选的选项文本卡，不是会话锁或双选运行时。附录标题写 29 位，本表实列 28 行；差异以附录 B 记录为准，本批不改写本表。</div>
         </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol20-portal-appendix-b-original>
+          <div class="font-bold text-cyan-100 text-[11px]">附录 B：门户站点对照：10 批次双选台账（非引擎运行时）</div>
+          <div class="text-gray-400 italic">官网场景页工坊（v2.2.358，#sky-city-npc-studio）居民页签对照本卷 A.1。它是可过滤的选项文本卡，<strong class="text-gray-100">不是</strong>原对白结束后的双选窗、modal_lock_token 交接或单句反馈运行时，也不能把「58 条回应」或页签上的「(29)」写成已在网页可玩。合同仍是：回应只改变本次交谈接下来显示哪句话，不建立关系值或任务义务。docs 索引里若出现「好感度」字样，不能据此写成关系系统已实现。天空之城 15 景对照见《21_SKY_CITY_TOWNS.md》<strong class="text-gray-100">§7</strong>。</div>
+          <ul class="list-disc pl-4 space-y-1 text-gray-300">
+            <li><strong class="text-gray-100">入口</strong>：居民页签 /vble/scenes#vol20-npc-ledger-studio</li>
+            <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/ScenesView.vue（resident29Ledger / filteredResident29Ledger）</li>
+          </ul>
+          <div class="font-bold text-cyan-100 text-[11px]">B.1 已实现（官网展示）</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">A.1 二十八行身份与双选项</td><td class="py-1 pr-2">与本表对应的 28 人：批次、名称、npc_id（第 9–10 批标 LOCAL）、地点键、选项 1 / 选项 2 文本均可对上</td><td class="py-1 pr-2"><strong class="text-gray-100">不在此重复总表</strong>。宿主栏有缩写：查理、灯塔老人未附脚本名，两名侍童写 origin_temple (Cave)，本表仍是带脚本名 / 「Cave 宿主」的写法。过滤框只做本地筛选</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">台上第 29 张卡</td><td class="py-1 pr-2">数组在第 4 批之后多出「第4批补」海角老船匠 npc_c_shipwright（cape_town / OldShipwright，选项为「木料闻着还有海风味。」「这艘船一定很结实。」）</td><td class="py-1 pr-2">附录标题与声明写 <strong class="text-gray-100">29 位 / 58 条</strong>，A.1 实列 <strong class="text-gray-100">28 行</strong>。正文第四批只写港内两位（领班、老水手），<strong class="text-gray-100">没有</strong>此条。本批不把该补行写入合同，也不把 28 改写成已统一的 29</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">B.2 未纳入或不得误读</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">原对白后选择窗、「先告辞」、锁交接与单句 NPC 反馈</td><td class="py-1 pr-2">A.2、文首目的</td><td class="py-1 pr-2">卡片只列出玩家选项，不播放反馈句，也没有会话状态机。现于每张居民卡加会话推演：「原对白自然结束」后显示「想再说点什么？」及两句回应与「先告辞」；选回应后显示本卷各批正文记录的该选项反馈句，读完退出；「取消原对白」不弹选择窗；告辞结束且不追加台词。海角老船匠的反馈句本卷未收录，选其选项时只提示未收录。锁交接原不在此演示。现于居民卡下方加 modal_lock_token 锁交接推演：按 A.2 状态图逐步推进，「原对白自然结束」进入等待释放并显示本会话持有锁；旧按压未完全释放时仍停在等待释放；完全释放后进入选择窗并默认聚焦「先告辞」；独立新按压选回应时先脱离旧窗、移交锁归属，「旧窗口退树」不清掉新会话的锁；反馈读完或取消后释放锁。取消原对白、等待释放阶段取消 / 换档 / 换图 / 节点离树、告辞或取消关闭均进入 Retired。锁只显示持有或已释放，不给 token 取值。仍只是展示台；锁交接推演下方按 A.2 原文照录会话状态机 mermaid 源码（只展示源码，不裁定 28 与 29）</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">关系值、任务旗、奖励、时间冻结</td><td class="py-1 pr-2">附录合同边界、文首</td><td class="py-1 pr-2">居民页签顶部合同边界条已写明不建立关系值/任务义务、不发奖励、不冻结时间；仍无好感度交互</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">同页后续城镇对白沙盘等工坊</td><td class="py-1 pr-2">本页后续区块</td><td class="py-1 pr-2"><strong class="text-gray-100">不属于</strong>本契约工坊</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">B.3 门户展示验收对照</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网居民页签，不是引擎，亦不裁定 28 与 29 的统一个数）</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">NPC-PORTAL-01</td><td class="py-1 pr-2">A.1 二十八人的 ID、地点与双选项可对上</td><td class="py-1 pr-2">可见对应卡片；宿主缩写见上，不以卡片改写本表</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">NPC-PORTAL-02</td><td class="py-1 pr-2">会话锁与「不建立关系值」保持为设计合同</td><td class="py-1 pr-2">页眉可见 modal_lock_token 字样，没有可玩的双选或好感度</td></tr>
+            </tbody>
+          </table></div>
+        <div class="text-[10px] text-gray-500">按 VOL.20 附录 B～B.3 原文照录；门户对照说明，展示不代表验收已通过。居民 28 与 29 的统一个数仍不裁定。</div>
+      </div>
       </div>
     </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol21-overview>
