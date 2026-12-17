@@ -220,6 +220,12 @@
         </div>
       </div>
     </div>
+    <div class="mt-4 p-4 rounded-xl bg-slate-950/85 border border-slate-700 space-y-2 text-xs" data-vol26-appendix-a-boundary-original>
+      <div class="font-bold text-cyan-100 text-[11px]">VOL.26 附录 A 合同边界声明（原文照录）</div>
+      <div class="text-gray-400 italic"><strong class="text-gray-100">合同边界声明</strong></div>
+      <div class="text-gray-300 leading-relaxed">本附录严格归纳上文《2026-10-27 新建15聊天持续开发》正文中已核定的提交记录、北窟三层可玩合同与风祀台下一阶段接线参数，不修改任何既有 owner 独占写域或验收状态。</div>
+      <div class="text-[10px] text-gray-500">原文照录 VOL.26 附录 A 开头的合同边界声明。照录不表示独验已重跑，也不裁定风祀台已交付。</div>
+    </div>
     <div class="mt-4 p-4 rounded-xl bg-slate-950/85 border border-slate-700 space-y-2 text-xs" data-vol26-appendix-b-pointers-original>
       <div class="font-bold text-slate-200 text-sm">🔗 VOL.26 附录 A 指向附录 B 的对照短注（原文照录）</div>
       <div class="text-gray-400 italic">官网十五线程提交台账对照见本卷 <strong class="text-gray-100">附录 B</strong>。那是可筛选的历史提交摘录卡，不是本批重新跑过的独验，也不能改写本表保留的诊断。</div>
