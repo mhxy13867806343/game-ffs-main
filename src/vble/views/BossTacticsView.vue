@@ -1388,6 +1388,59 @@
             <div class="text-gray-300 text-[11px]">§11.3 真钥匙宝库二次爆发：VaultBonus = { SPP: +50, Team_AP: +100, Gold: +20,000 }。</div>
             <div class="text-[10px] text-gray-500">按 VOL.19 §11.1 / §11.2 / §11.3 原文展示；不是真实结算发奖。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-indigo-500/40 space-y-2 lg:col-span-2" data-vol19-reward-points-original>
+            <div class="font-bold text-indigo-200">VOL.19 §十一 养成资源结算与点数获取体系（原文照录）</div>
+            <div class="text-gray-300">骷髅与死神战役是全游戏最重要的养成资源爆发点之一。</div>
+            <div class="font-bold text-cyan-100 text-[11px]">11.1 核心概念对齐：SPP、AP (JP)、EXP 与金币定义</div>
+            <div class="text-gray-300">为了与现有系统契约保持绝对统一，对本战涉及的四项核心点数进行明确对齐：</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart LR
+    BossClear[Boss 结算与宝库开启] --&gt; SPP["【SPP (Story Skill Point) 剧情技能点】&lt;br/&gt;用于解锁和升级 6 大剧情技能 (克隆/预判/削减等)&lt;br/&gt;专属于高阶 Boss 战与史诗抉择的战略点数"]
+    BossClear --&gt; AP["【AP (Ability Point) / 经典 JP 职业点数】&lt;br/&gt;底层的 ap 字段 (即经典 JRPG/FF 的 Job Points)&lt;br/&gt;全队职业升级 (1~20级) 及被动特技树学习货币"]
+    BossClear --&gt; EXP["【EXP 经验值】&lt;br/&gt;提升角色基础等级 (Base Level 1~170+)"]
+    BossClear --&gt; Gold["【Gold (G) 流通金币】&lt;br/&gt;购买城邦物资、高级消耗品与黑市军备"]</pre>
+            <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+              <li>剧情技能点（SPP - Story Skill Points）：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>专属于《170+ 多形态 Boss 连战与剧情技能设计规范》设定的专属货币；</li>
+                <li>仅用于剧情专属六大神技（克隆、预判、削减、重载、阵线交接、战意共鸣）从 Lv.0 升级至 Lv.3（升级消耗分别为 10、45、105 点）；</li>
+                <li>不受常规野外杀怪影响，仅在重大剧情分支与高阶 Boss 战后结算。</li>
+              </ul>
+              <li>职业能力点（AP - Ability Points / 等同经典 JP）：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>术语统一说明：在经典日式回合制 RPG（如 FF 系列）中常被称为 JP（Job Points / 职业点），在本项目底层架构（如 BattleRewardHelper、GameState 及数据库）中统一使用 ap 字段进行承载；</li>
+                <li>核心消耗方向：专门用于战士、黑魔法师、白魔法师、盗贼等各职业的职业等级提升（当前最高 20 级）以及技能树专精解锁；</li>
+                <li>骷髅与死神战后结算发放的 AP 远超普通小怪，直接支持队伍实现多职业跨越式满级进阶。</li>
+              </ul>
+              <li>EXP 与金币：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>对应角色的基础属性等级成长（HP、MP、基础力量等）及经济购买力。</li>
+              </ul>
+            </ol>
+            <div class="font-bold text-cyan-100 text-[11px]">11.2 三大抉择路线的点数产出倾斜矩阵表</div>
+            <div class="text-gray-300">玩家在战中作出的 3 个剧情抉择不仅改变战斗走向与自爆风险，还将决定养成资源的倾斜分配模式：</div>
+            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">抉择路线</th><th class="py-1 pr-2">战后结算 SPP (剧情点)</th><th class="py-1 pr-2">战后结算 AP (即 JP 职业点)</th><th class="py-1 pr-2">战后结算 EXP</th><th class="py-1 pr-2">战后结算金币 (G)</th><th class="py-1 pr-2">养成倾斜与战术定位</th></tr></thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">路线 1：【是】(和平和解 / 免除自爆)</td><td class="py-1 pr-2">+40 点 (极高)</td><td class="py-1 pr-2">+80 点 (稳健)</td><td class="py-1 pr-2">12,000</td><td class="py-1 pr-2">5,000 G</td><td class="py-1 pr-2">剧情神技导向：规避了危险的自爆死伤，直接获取巨额 SPP，可立即将某项剧情技能连升两阶。</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">路线 2：【否】(死战歼灭 / 迎战自爆)</td><td class="py-1 pr-2">+20 点 (基础)</td><td class="py-1 pr-2">+160 点 (超巨额 JP)</td><td class="py-1 pr-2">30,000</td><td class="py-1 pr-2">15,000 G</td><td class="py-1 pr-2">职业战力导向：承受了 5 倍暴走与全员殉爆自爆的高风险回报，全员 AP 瞬间暴涨，推动职业极速升至满级。</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">路线 3：【第三解】(战术封印 / 弱化自爆)</td><td class="py-1 pr-2">+30 点 (均衡)</td><td class="py-1 pr-2">+120 点 (充沛)</td><td class="py-1 pr-2">20,000</td><td class="py-1 pr-2">8,000 G</td><td class="py-1 pr-2">智取均衡导向：分身反噬破敌，剧情点与职业点均衡兼得。</td></tr>
+              </tbody></table></div>
+            <div class="font-bold text-cyan-100 text-[11px]">11.3 真钥匙宝库的二次点数大爆发</div>
+            <div class="text-gray-300">若玩家成功识破 4 把伪造钥匙，使用随机抽取的真钥匙【冥玉原质真匙】解开【远古幽冥原质宝库】，系统将在宝库界面发放二次点数大爆发奖励：</div>
+            <div class="font-mono text-amber-100">VaultBonus = { SPP: +50, Team_AP: +100, Gold: +20,000 }</div>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>SPP 额外 +50 点：配合战斗结算收益，足以支撑将任一核心剧情技能（如【克隆】或【预判】）直接突破至 Lv.3 终极质变态！</li>
+              <li>全队全员 AP 额外 +100 点：无论出战还是备选角色，均获得 100 AP 的职业点数巨幅注入，瞬间掌握中高阶职业招式。</li>
+            </ul>
+            <div class="font-bold text-cyan-100 text-[11px]">11.4 队伍分配与结算资格规范</div>
+            <div class="text-gray-300">依循项目已有的 BattleRewardHelper 与状态异常限制规则：</div>
+            <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+              <li>存活参战角色：全额享受 EXP 与 AP 收益；</li>
+              <li>阵亡/石化角色：依据项目既有规范（DEFAULT_REWARD_BLOCKING_STATUSES），若战后处于倒地或石化状态未被救赎，无法获得当场 EXP 与 AP（但团队共享的 SPP 剧情点不受个人状态影响，全额入库）；</li>
+              <li>后备队伍（Sub-Party）分摊：后备未出战角色享受 50% 的 AP（JP）协同领悟加成（例如结算 160 AP，后备队员各自获得 80 AP），确保多小队轮换体系下的全员同步成长。</li>
+            </ol>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §十一 原文照录（§11.1～§11.4，含 mermaid 源码与倾斜矩阵）；上方 §11 卡为台上摘录；不是结算运行时。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
             <div class="font-bold text-amber-200">§3.2 / §3.3 六形态弱点加价</div>
             <div class="flex flex-wrap gap-1.5">
