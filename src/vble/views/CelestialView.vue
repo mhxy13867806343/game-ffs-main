@@ -828,6 +828,46 @@
                 │ • 队友集火击破太阳镜/迫退形态 ──&gt; │
                 │   同调解除，受控主角恢复自由      │
                 └───────────────────────────────────┘</pre>
+      <div class="space-y-1 text-xs" data-vol09-solar-mind-control-rules-original>
+        <div class="font-bold text-cyan-100 text-[11px]">§6.3 规则与运行逻辑明细（原文照录）</div>
+        <div class="text-gray-300">规则与运行逻辑明细：</div>
+        <ol class="list-decimal pl-5 space-y-1 text-gray-300">
+          <li>心控触发判定：
+            <ul class="list-disc pl-5 space-y-0.5">
+              <li>当太阳随机转变为与主角 A（如塞拉、索尔、纳哈特、格雷夫等）相等的拟态时，场上主角 A 瞬间获得 SOLAR_ENTHRALLED（太阳镜控心）状态。</li>
+            </ul>
+          </li>
+          <li>被控能力升华：
+            <ul class="list-disc pl-5 space-y-0.5">
+              <li>被控制的主角能力面板直接同步飙升至太阳神级水平（物攻、魔攻与敏捷获得巨大倍率加成）。</li>
+              <li>被控主角会利用其全部学会的技能、融合技及太阳级能力无差别攻击其他在场队友。</li>
+            </ul>
+          </li>
+          <li>攻击靶向与锁定约束：
+            <ul class="list-disc pl-5 space-y-0.5">
+              <li>必中特性：心控角色的攻击判定必中（Cannot Miss），无法通过常规闪避或幻影躲避。</li>
+              <li>绝不自伤：心控角色不会受到自身攻击波及，行动目标严格排除自身，仅向其余我方存活队友倾泻火力。</li>
+            </ul>
+          </li>
+          <li>即时团灭失败裁决：
+            <ul class="list-disc pl-5 space-y-0.5">
+              <li>一旦在场的其余所有未受控队友全部阵亡，即便受控主角当前仍存活，战斗系统立即判定全队沦陷，直接触发 Game Over 结算画面。</li>
+            </ul>
+          </li>
+          <li>破解策略与解除机制（遵循正常战斗博弈）：
+            <ul class="list-disc pl-5 space-y-0.5">
+              <li>心控状态不可被常规解异常道具（如万灵药/清醒剂）直接秒解，其核心绑定在“太阳本体的拟态投影”上。</li>
+              <li>破法路径：
+                <ul class="list-disc pl-5 space-y-0.5">
+                  <li>打破拟态：其余存活队友集中爆发火力输出太阳本体，当在 1 轮行动内对其造成累计达到生命阈值（如当前形态最大 HP 的 5%~10%）或施加破盾特技时，太阳的镜像拟态被强行击碎，自动切换至其他恒星形态，主角 A 的心控状态随之自然解除。</li>
+                  <li>队友抢救与复原：战斗中不幸被击倒的队友，依然支持使用正规复活手段（不死鸟之尾、转生之炎、白魔法复活术）进行救治与拉起，维持团队作战韧性。</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ol>
+        <div class="text-[10px] text-gray-500">按 VOL.09 §6.3「规则与运行逻辑明细」原文照录；上方摘录不改写本条。括号内主角名仅为举例，WLD-C02 命名不在此裁定。</div>
+      </div>
       <div class="text-[10px] text-gray-500">按 VOL.09 §6.1～§6.3 原文展示；形态被动细节见白皮书全表。WLD-C02 命名不在此重开。</div>
     </div>
 
