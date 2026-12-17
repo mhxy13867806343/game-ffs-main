@@ -212,12 +212,12 @@
             </tr>
           </tbody>
         </table>
-      </div>
-      <div class="p-3 rounded-lg bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol03-section7-notes-original>
-        <div class="font-bold text-orange-300 text-sm">VOL.03 §7 全域首领数值总表前后说明（原文照录）</div>
-        <div class="text-gray-400 italic">门户数据源 src/vble/config/bossTactics.ts 共收录 核心首领（含主线、隐藏超神、酒馆悬赏与跨界首领）：</div>
-        <div class="text-gray-400 italic">官网首领表展示对照见本卷 §11。那是静态表格，不复制替代本表，也不关闭 §9。BOS-AC 编号若出现在弱点列，只是标注，不是验收已通过。</div>
-        <div class="text-[10px] text-gray-500">按 VOL.03 §7 表前与表后说明原文照录；不关闭 §9。</div>
+        <div class="p-3 rounded-lg bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol03-section7-notes-original>
+          <div class="font-bold text-orange-300 text-sm">VOL.03 §7 全域首领数值总表前后说明（原文照录）</div>
+          <div class="text-gray-400 italic">门户数据源 src/vble/config/bossTactics.ts 共收录 核心首领（含主线、隐藏超神、酒馆悬赏与跨界首领）：</div>
+          <div class="text-gray-400 italic">官网首领表展示对照见本卷 §11。那是静态表格，不复制替代本表，也不关闭 §9。BOS-AC 编号若出现在弱点列，只是标注，不是验收已通过。</div>
+          <div class="text-[10px] text-gray-500">按 VOL.03 §7 表前与表后说明原文照录；不关闭 §9。</div>
+        </div>
       </div>
 
       <!-- Tab 2: 死神判官天平断头台、3层反击熔断与吉尔伽美什 6 战偷盗矩阵 -->
