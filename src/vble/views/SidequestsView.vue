@@ -466,6 +466,18 @@
             <div class="text-gray-400 italic">官网页签虽列出 SQ-AC-01～06，对照见 §9：多数验收项只是条文复述或四鸟公式演示，不能写成引擎或门户验收已通过。</div>
             <div class="text-[10px] text-gray-500">按 VOL.07 §7 原文展示；SQ-AC-01～06 是验收清单，展示不代表引擎或门户验收已通过。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs" data-vol07-save-fields>
+            <div class="font-bold text-cyan-300 text-sm">💾 VOL.07 §5.2 存档字段约定（JSON 原文照录）</div>
+            <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">{
+  "quests": {
+    "SQ-04": { "state": "active", "step": 2, "total_steps": 3, "deadline_chapter": 18 },
+    "SQ-10": { "state": "active", "step": 9, "total_steps": 14 }
+  },
+  "mognet_letters_delivered": 11,
+  "piano_tier": 6
+}</pre>
+            <div class="text-[10px] text-gray-500">按 VOL.07 §5.2 JSON 原文照录；不是存档运行时。</div>
+          </div>
         </div>
       </div>
     </div>
