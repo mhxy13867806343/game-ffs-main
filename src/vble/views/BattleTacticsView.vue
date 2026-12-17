@@ -784,6 +784,32 @@
           <div class="text-gray-300">§5.3 软泥类怪物只能由对应属性的特殊魔法克制打击；正确属性法术享受属性相性 2.0x ~ 3.0x 暴击级加成，且无视胶质减伤。</div>
           <div class="text-[10px] text-gray-500">按 VOL.12 §5.1～§5.3 原文展示；首发三来源（绿软泥 / 灰软泥 / 黄果冻）的阈值推演仍见上方，四色规划条目不与首发来源混同。问答题目与选项文档未给出，不补写。</div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-fuchsia-500/30 space-y-2 text-xs" data-vol12-slime-original>
+          <div class="font-bold text-fuchsia-300 text-sm">VOL.12 §5 软泥怪谱系（黑/黄/红/紫）克制与物抗法则 (Slime Ecology & Affinity)（原文照录）</div>
+          <div class="font-bold text-cyan-100 text-[11px]">5.1 涵盖对象谱系 (Slime / Ooze Family)</div>
+          <div class="text-gray-300">本规则覆盖所有属于胶质生物谱系（category == "slime" 或带有胶质/软泥标签）的四色核心怪物及其变体：</div>
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>黑软泥 (Black Slime / Ooze)：暗黑胶质，物理抗性极高，惧怕高阶圣光与雷电。</li>
+            <li>黄软泥 (Yellow Slime / Jelly)：导电凝胶，具备极度绝缘的物理流体缓冲，惧怕寒冰与烈火。</li>
+            <li>红软泥 (Red Slime / Flan)：高热酸液胶质，物理打击会如陷泥沼，惧怕极度深寒冰系法术。</li>
+            <li>紫软泥 (Purple Slime / Pudding)：剧毒异变胶体，常规刀剑物理无效，惧怕神圣与驱魔纯净法术。</li>
+          </ul>
+          <div class="font-bold text-cyan-100 text-[11px]">5.2 物理 99% 未命中（MISS）判定法则</div>
+          <div class="text-gray-300">由于软泥怪具备非牛顿流体特性，任何常规物理刀刃、钝击、箭矢接触瞬间均会被其凝胶身躯化解或穿透滑移：</div>
+          <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">SlimeHitRate_physical = 1.0   若 Attacker.ATK ≥ Threshold_pierce(Slime)
+SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre>
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>默认判定：常规角色攻击力未达到破壳阈值时，强制仅有 1% 命中率，即 99% 的概率无法击中！</li>
+            <li>判定结果：凡未命中的攻击，直接判定为 MISS 效果，不产生 0 伤害扣血或受击硬直，而是触发闪避与落空反馈。</li>
+            <li>极端高攻击力特权（Extreme ATK Pierce）：只有极度后期的神兵力量型角色（如装备顶级神剑、狂战士破界、二刀流极值），攻击力突破软泥怪的破壳阈值 Threshold_pierce 时，才能撕裂胶质造成实体物理创伤。</li>
+          </ul>
+          <div class="font-bold text-cyan-100 text-[11px]">5.3 特种属性魔法克制（Damage Maximization）</div>
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>软泥类怪物只能由对应属性的特殊魔法（Special Spells）进行克制打击。</li>
+            <li>当使用正确属性法术时，享受属性相性 2.0x ~ 3.0x 暴击级加成，且无视胶质减伤，实现伤害最大化秒杀。</li>
+          </ul>
+          <div class="text-[10px] text-gray-500">按 VOL.12 §5 原文照录；上方软泥谱系卡为台上摘录；四色规划条目不与首发来源混同；不是战斗命中运行时。</div>
+        </div>
         <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-rose-500/30 space-y-2 text-xs" data-vol12-quiz-penalty>
           <div class="font-bold text-rose-300 text-sm">❓ VOL.12 §3 敌方怪物四选一致命问答机制（规则与惩罚矩阵原文展示）</div>
           <div class="text-gray-300">§3.1 发起方：由当前战场中的首领怪、精英怪或指定主脑怪物代表敌方阵营发起。</div>
