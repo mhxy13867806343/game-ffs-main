@@ -2316,6 +2316,9 @@
             </tbody>
           </table>
         </div>
+        <div class="space-y-1" data-vol18-spp-total-original>
+          <div class="text-gray-400 italic">养成总量：单技能升满需 160 点，6 个技能全部修满共需 960 点。</div>
+        </div>
         <div class="text-gray-300 text-[11px]">单技能升满 160 点；6 技能全满共 960 点。产出：主线大章 30～50；形态首通 10～25；秘境石碑/宝箱 5～15；关键抉择 20。</div>
         <div class="space-y-1" data-vol18-spp-sources-original>
           <div class="font-bold text-violet-200 text-[11px]">VOL.18 §4.2 技能点产出途径规划（原文照录）</div>
