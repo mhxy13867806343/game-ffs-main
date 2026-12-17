@@ -309,6 +309,136 @@
           <div v-if="dual11Msg" class="font-mono" data-dual-msg :class="dual11Msg.includes('Game Over') ? 'text-rose-300' : 'text-emerald-300'">{{ dual11Msg }}</div>
           <div class="text-[10px] text-gray-500">§8.1：卡尔纳克逃生战中的 15 处宝箱怪同时受 3 回合宝箱吞噬上限与卡尔纳克 10 分钟全局倒计时（VOL.02 §2.2）双重约束，任一归零即刻触发 Game Over。倒计时按手动秒数推进，不是真实时钟；宝箱怪战斗期间倒计时继续（VOL.02 §5.1）。展示台不是战斗运行时。</div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol11-design-timeout-cases>
+          <div class="font-bold text-amber-300 text-sm">⏱️ VOL.11 §1 核心设计哲学、§4 超时判定与裁决流程、§4.1 核心裁决铁律、§5 UI/UX 视觉与警示规范、§7 验收测试用例矩阵（原文展示）</div>
+          <div class="font-bold text-amber-200 text-[11px]">§1 核心设计哲学与机制意图</div>
+          <div class="text-gray-300">为了彻底根除传统回合制 JRPG 中依靠全辅助套盾、极度苟活拖延回合、毫无操作张力的无脑磨血战术，本规范正式引入“硬限回合生存与歼灭决算体系”：</div>
+          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+    Encounter["切入战斗 (Encounter Start)"] --&gt; CheckType{"遭遇战类型判定"}
+    
+    CheckType --&gt;|剧情 Boss 战| StoryBoss["读取 Boss 基准推荐等级与基准回合数&lt;br/&gt;(最低保底 2 次，最多封顶 9999 次)"]
+    StoryBoss --&gt; CheckLevel{"玩家队伍平均等级 &gt; 推荐等级?"}
+    CheckLevel --&gt;|是 (等级过高)| CalcReduction["应用逆向削减算法：&lt;br/&gt;回合上限 = max(2, 基准回合 - 等级差惩罚)"]
+    CheckLevel --&gt;|否 (平级/越级挑战)| KeepBase["保持完整基准回合数"]
+    
+    CheckType --&gt;|宝箱怪物 (Chest Monster)| ChestMonster["无视等级差异：&lt;br/&gt;严格统一定格为 3 回合 (Exact 3 Turns)"]
+    
+    CalcReduction --&gt; BattleLoop["进入战斗循环 (每回合末判定)"]
+    KeepBase --&gt; BattleLoop
+    ChestMonster --&gt; BattleLoop
+    
+    BattleLoop --&gt; CheckVictory{"限制回合内全歼目标?"}
+    CheckVictory --&gt;|是| Victory["战斗胜利！获取战利品与剧情推进"]
+    CheckVictory --&gt;|否| TurnOver{"达到指定上限回合仍未击杀?"}
+    TurnOver --&gt;|是| DirectGameOver["【触发绝对败北裁决】&lt;br/&gt;首领狂暴清屏 / 宝箱放逐吞噬&lt;br/&gt;游戏直接失败结束 (Game Over)"]</pre>
+          <div class="text-[10px] text-gray-500">上方为图示的 mermaid 源码照录。</div>
+          <div class="font-bold text-amber-200 text-[11px]">§4 超时判定与游戏失败裁决流程</div>
+          <div class="text-gray-300">当剧情 Boss 战或宝箱怪战的回合计数递增超过限制上限时，触发系统终极制裁：</div>
+          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">sequenceDiagram
+    autonumber
+    participant TM as TurnManager / Bars
+    participant BS as BattleSceneRuntime
+    participant BM as BattleModel
+    participant UI as BattleUI / DefeatLayer
+
+    Note over TM: 战斗回合结束结算 (_advance_round)
+    TM-&gt;&gt;BS: 回合数递增: current_round &gt; max_allowed_turns
+    alt 敌方仍有目标存活 (enemies_alive &gt; 0)
+        BS-&gt;&gt;BS: 拦截常规指令输入 (_set_command_input_enabled(false))
+        BS-&gt;&gt;UI: 播放 Boss 狂暴清屏大招 / 宝箱吞噬全屏黑幕特写
+        BS-&gt;&gt;BM: 强制触发全队阵亡裁决 (force_party_wipe)
+        BS-&gt;&gt;UI: 弹出【全军覆没 / 任务失败】结算面板 (Game Over)
+        UI-&gt;&gt;BS: 终止战斗，返回主标题或读取最近存档
+    else 敌方已全灭
+        BS-&gt;&gt;BS: 判定玩家在最后回合完成极限斩杀，正常进入胜利结算
+    end</pre>
+          <div class="text-[10px] text-gray-500">上方为图示的 mermaid 源码照录。</div>
+          <div class="font-bold text-amber-200 text-[11px]">§4.1 核心裁决铁律</div>
+          <ul class="space-y-1 text-gray-300">
+            <li>极限同局判定：若在最后一回合（例如第 2 回合或第 3 回合）的最后一动中，玩家成功将 Boss/宝箱怪击杀，判定为玩家压哨胜利，正常获得全部经验与稀有掉落。</li>
+            <li>绝对不可逃避性：在限回合剧情 Boss 战与宝箱怪战斗中，全员指令菜单中的“逃跑”（Escape）指令被全局灰色禁用（Disabled），无法逃避时限惩罚。</li>
+            <li>无免死护盾豁免：超时触发的 Game Over 是剧情法则级别的败北，不被任何装备被动（如“天使之羽”免死一次）或白魔法“预言复活”（Reraise）抵消，全队强制判负。</li>
+          </ul>
+          <div class="font-bold text-amber-200 text-[11px]">§5 UI/UX 视觉与警示规范</div>
+          <div class="text-gray-300">为了给玩家提供清晰的战场时间压力反馈，战斗界面必须实时呈现倒计时状态：</div>
+          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">┌─────────────────────────────────────────────────────────────┐
+│  [战斗主视口]                                               │
+│                                                             │
+│  ┌──────────────────────────────┐                           │
+│  │ ⚡ 剧情首领决战             │                           │
+│  │ 剩余回合：[ 02 / 05 ] (紧迫) │ &lt;── 动态红金警示面板     │
+│  └──────────────────────────────┘                           │
+│                                                             │
+│                                           [首领 Boss]       │
+│                                                             │
+│  [我方队员 1]  [我方队员 2]  [我方队员 3]  [我方队员 4]     │
+└─────────────────────────────────────────────────────────────┘</pre>
+          <ul class="space-y-1 text-gray-300">
+            <li>左上角回合指示器 (Round Indicator)：</li>
+            <li>常规战斗显示：“第 X 回合”。</li>
+            <li>剧情 Boss 战显示：“决战剩余：X 回合 / 限制：Y 回合”。</li>
+            <li>宝箱怪战显示：“宝箱吞噬倒计时：X / 3 回合”。</li>
+            <li>临界色调渐变与警报：</li>
+            <li>剩余回合 &gt; 3：字体为标准淡金黄色 (#FFEAA0)。</li>
+            <li>剩余回合 = 2：字体变为橙红色发光 (#FF7043)，面板边框轻微脉冲缩放。</li>
+            <li>剩余回合 = 1（最后一回合）：字体变为赤红色急促闪烁 (#FF1744)，伴随急促的心跳重音警报音效 (sfx_heartbeat_alarm)。</li>
+            <li>入场开战横幅 (Encounter Banner)：</li>
+            <li>若检测到我方等级过高触发削减，战斗开场时弹出持续 2.5 秒的半透明暗红警告条：</li>
+          </ul>
+          <div class="text-gray-400 italic">⚠️ 【战意压迫】队伍等级过高，首领警惕度提升！决战回合削减至 T 回合！</div>
+          <div class="font-bold text-amber-200 text-[11px]">§7 验收测试用例矩阵</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead>
+                <tr class="text-amber-200 border-b border-slate-700">
+                  <th class="py-1 pr-2">编号</th>
+                  <th class="py-1 pr-2">测试场景</th>
+                  <th class="py-1 pr-2">前置条件</th>
+                  <th class="py-1 pr-2">预期决算结果</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">TC-01</td>
+                  <td class="py-1 pr-2">标准平级剧情 Boss 战</td>
+                  <td class="py-1 pr-2">队伍 Lv.20，Boss 推荐 Lv.20，基准 15 回合</td>
+                  <td class="py-1 pr-2">允许挑战回合为 15 回合，界面正确显示剩余计数</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">TC-02</td>
+                  <td class="py-1 pr-2">高等级压制剧情 Boss 战</td>
+                  <td class="py-1 pr-2">队伍 Lv.35，Boss 推荐 Lv.20，基准 15 回合</td>
+                  <td class="py-1 pr-2">触发等级惩罚（超 15 级扣 10 回合），实战限制为 5 回合</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">TC-03</td>
+                  <td class="py-1 pr-2">极端超高等级保底测试</td>
+                  <td class="py-1 pr-2">队伍 Lv.99，Boss 推荐 Lv.10，基准 15 回合</td>
+                  <td class="py-1 pr-2">削减触发硬性保底，实际限制严格定格为 2 回合</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">TC-04</td>
+                  <td class="py-1 pr-2">剧情 Boss 超时判负测试</td>
+                  <td class="py-1 pr-2">达到最大回合数后敌方 HP &gt; 0</td>
+                  <td class="py-1 pr-2">第 X+1 回合初直接判定败北，触发 Game Over 结算</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">TC-05</td>
+                  <td class="py-1 pr-2">剧情 Boss 压哨绝杀测试</td>
+                  <td class="py-1 pr-2">在最后回合的最后一动击杀 Boss</td>
+                  <td class="py-1 pr-2">判定玩家正常获胜，不触发 Game Over</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">TC-06</td>
+                  <td class="py-1 pr-2">全域宝箱怪物战测试</td>
+                  <td class="py-1 pr-2">任意等级打开宝箱触发遭遇</td>
+                  <td class="py-1 pr-2">限制回合严格显示为 3 回合，3 回合未击杀直接全队败北</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="text-[10px] text-gray-500">按 VOL.11 §1 / §4 / §4.1 / §5 / §7 原文展示；§6 为引擎接入参考伪代码，不在此展示；TC-01～TC-06 是测试用例，展示不代表已通过。</div>
+        </div>
         </div>
       </div>
 
