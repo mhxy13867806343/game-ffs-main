@@ -525,6 +525,11 @@
         </div>
         <div class="lg:col-span-2 p-3.5 rounded-xl bg-slate-950/85 border border-rose-500/30 space-y-2" data-vol10-ch30-climax>
           <div class="font-bold text-rose-300 text-sm">⚔️ VOL.10 §4 第 30 章虚空城五行碰撞与九大行星星轨（原文展示）</div>
+          <div class="space-y-1" data-vol10-ch30-intro-original>
+            <div class="font-bold text-cyan-100 text-[11px]">VOL.10 §4 第 30 章次元虚空城：五行碰撞与终焉行星星轨流转 (Chapter 30 Climax) 导语（原文照录）</div>
+            <div class="text-gray-300">在第 29 章击败帝国皇帝（言昭）后，非之世界坍缩，地球正五行与月球逆五行在 次元虚空城 (Chapter 30) 产生大碰撞！</div>
+            <div class="text-[10px] text-gray-500">按 VOL.10 §4 导语原文照录；下方首行是摘录。</div>
+          </div>
           <div class="text-gray-300">第 29 章击败言昭后，非之世界坍缩，地球正五行与月球逆五行在次元虚空城产生大碰撞。</div>
           <div class="text-gray-300">§4.1 合流场景 void_elemental_sanctuary：5 尊超维灵神；对话即战、任意选项强制 5 体同台不可避。金灵反甲、木灵滋养、水灵反射/冰冻、火灵全屏烈焰、土灵嘲讽重击。</div>
           <div class="font-bold text-cyan-100 text-[11px]">4.1 虚空城五行圣所：阴阳合一强制群战</div>
