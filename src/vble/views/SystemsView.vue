@@ -241,6 +241,10 @@
             <div class="text-amber-200">二周目继承（NG+）— 允许继承：全部图鉴进度、成就徽章、累计金币、已领悟的青魔法与回忆士记忆碎片。</div>
             <div class="text-amber-200">二周目继承（NG+）— 可选重置：等级与装备（可勾选“继承”开启无双割草，或“重置”开启硬核限制挑战模式）。</div>
             <div class="text-[10px] text-gray-500">按 VOL.08 §4.3 原文展示；§6 分数区间与公式仍以上方计分器为准。不得把「全继承特权」写成合同。</div>
+            <div class="font-bold text-violet-200 text-[11px]">§4.3 段落后 2026-10-22 跳字表现首段接入备忘（原文照录）</div>
+            <div class="text-gray-400 italic">2026-10-22 跳字表现首段接入：现有逐hit正HP结果strict critical放大150%与金轮廓，finite element_multiplier&gt;1附WEAK，同根数字生命周期；calculated显示值不作实伤资格。原数字接口/计时/伤害/AI/ATB/random不改，正伤反击缺原数字及状态/反射/合批放电未扩。新4/4、467与邻域30/31、1026/1027零引擎诊断；旧吸魔结算hits空一项在改前三源baseline仍3/4同败，不称邻域全过。证据 docs/verification/damage-number-badges-20261022，未自然战斗或真人视觉验收。</div>
+            <div class="text-gray-400 italic">说明：上一段是 2026-10-22 引擎跳字徽章首段接入备忘，紧接在 §4.3 通关评价条文之后，不属于「S/A/B/C 通关徽章」或二周目继承规则。官网推演台对照见 §9；本备忘原文不改。</div>
+            <div class="text-[10px] text-gray-500" data-vol08-note-original>以上按 VOL.08 原文照录。</div>
           </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs lg:col-span-2" data-vol08-clear-rank>
             <div class="font-bold text-amber-300 text-sm">🏅 §6 通关评级计分公式（原文展示）</div>
@@ -253,6 +257,8 @@
             </div>
             <div class="text-gray-300">评级：S ≥ 90（开启开发者客房 + 纪念神器）；A 75～89（二周目初始金币 ×2）；B 50～74（×1.5）；C &lt; 50（无）。</div>
             <div class="text-[10px] text-gray-500">按 VOL.08 §6 原文展示；S 级客房地点等叙述以 §4.3 为准。上方计分器仍是计算器，不是引擎通关验收。</div>
+            <div class="text-gray-400 italic">官网通关评级推演器对照见本卷 §10。S 级客房地点等叙述以 §4.3 为准；§6 分数区间与公式以本节为准。</div>
+            <div class="text-[10px] text-gray-500" data-vol08-note-original>以上按 VOL.08 原文照录。</div>
           </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-rose-500/30 space-y-2 text-xs lg:col-span-2" data-vol08-errors>
             <div class="font-bold text-rose-300 text-sm">⚠️ §7 存档错误码约定（原文展示）</div>
@@ -318,6 +324,8 @@
             <div class="text-gray-300">血条阻尼双层渲染（HP Damper）：顶层瞬间掉落至真实生命值（绿色/黄色）；底层红白警示缓冲条以 1.5s 线性阻尼缓动回退，给玩家直观的受创沉浸感。</div>
             <div class="text-gray-300">跳字系统：暴击伤害字体放大 150%，带金黄轮廓；弱点伤害标记“WEAK”标签；受到吸收伤害显示绿色向上浮动。</div>
             <div class="text-[10px] text-gray-500">按 VOL.08 §1.2 原文展示；跳字徽章资格推演仍见属性页 §9 工坊，勿与通关 S/A/B/C 徽章混读。</div>
+            <div class="text-gray-400 italic">官网跳字徽章推演台对照见本卷 §9。2026-10-22 引擎首段实装备忘位于 §4.3 段落后（不是通关评级「徽章」条款），勿把两处「徽章」读成同一对象。</div>
+            <div class="text-[10px] text-gray-500" data-vol08-note-original>以上按 VOL.08 原文照录。</div>
           </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-indigo-500/30 space-y-2 text-xs" data-vol08-save-slots>
             <div class="font-bold text-indigo-300 text-sm">💾 §3.1 3 槽位数据结构与校验和（原文字段展示）</div>
@@ -363,6 +371,8 @@
             </div>
             <div class="text-gray-300">节流：两次自动存档间隔不少于 30 秒（首领战前写入不受节流）。战斗中、过场动画中、载具 Boarding 状态中禁止写入。</div>
             <div class="text-[10px] text-gray-500">按 VOL.08 §5.2 原文展示；仍非真实 I/O。</div>
+            <div class="text-gray-400 italic">官网系统页对迁移链、错误码与通关评级的推演对照见本卷 §10。那是查表与公式计算器，不是读档迁移或自动存档运行时。跳字徽章对照仍见 §9，本节不重复。</div>
+            <div class="text-[10px] text-gray-500" data-vol08-note-original>以上按 VOL.08 原文照录。</div>
           </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs lg:col-span-2" data-vol08-acceptance>
             <div class="font-bold text-lime-300 text-sm">✅ VOL.08 §8 验收标准（原文展示）</div>
