@@ -401,6 +401,7 @@
           </table>
         </div>
         <div class="text-[10px] text-gray-500">按 VOL.05 §1.2 原文展示；WLD-C02 命名与 ECO-C01 / C02 仍未裁定，不能把展示页签当成已统一。</div>
+        <div class="text-gray-400 italic">官网神兵矩阵页对 §1.1 / §1.2 的展示对照见本卷 §10。那是卡片陈列，不是战斗或掉落运行时。WLD-C02 命名与 ECO-C01 / C02 仍未裁定，不能把展示页签当成已统一。</div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol05-consistency-acceptance>
         <div class="font-bold text-lime-300 text-sm">⚖️ VOL.05 §7 跨文档一致性待裁定清单与 §8 验收标准（原文展示）</div>
         <div class="font-bold text-lime-200 text-[11px]">§7 跨文档一致性待裁定清单</div>
