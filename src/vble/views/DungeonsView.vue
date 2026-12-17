@@ -386,6 +386,13 @@
             <div class="text-gray-400 italic">官网页签虽列出 DNG-AC-01～06，对照见 §8：五张卡片是条文展示，若干口径与本节或 §2 / §5 并不相同，不能写成验收已通过。</div>
             <div class="text-[10px] text-gray-500">按 VOL.02 §6 / §7 原文展示；DNG-C01 / DNG-C02 仍待裁定，本表只陈列差异；DNG-AC-01～06 是验收清单，展示不代表已通过。</div>
           </div>
+          <div class="pt-2 space-y-2 text-xs" data-vol02-section4-notes-original>
+            <div class="font-bold text-sky-300 text-sm">📜 VOL.02 §4 / §4.1 站点拓扑数据源对照说明（原文照录）</div>
+            <div class="text-gray-400 italic">门户站点 src/vble/config/dungeonProgression.ts 共收录 32 个节点（含 18 座主战地宫与 14 处安全观览 / 研习子区），按四大世界阶段（T1~T4）编排：</div>
+            <div class="text-gray-400 italic">站点未收录的 2 座隐藏地宫：§1 拓扑图中的 鬼子岛 八岐神殿 (Oni Isle Yamata) 与 封印神殿 EX (Sealed Temple EX) 尚未写入 dungeonProgression.ts；反之，站点中的 14 处安全观览 / 研习子区（如 longqi-inner 飞龙巢内巢、mermaid-trench 珊瑚海沟、mysidia-* 米西迪亚四区等）无随机遇敌与首领战，不计入 18 座战斗地宫。</div>
+            <div class="text-gray-400 italic">官网特殊机制工坊见本卷 §8，不包含本表 18 座参数，也不改写上述 2 座隐藏地宫尚未入库的差异。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.02 §4 引言与 §4.1 表后两条说明原文照录；§4.1 的 18 座参数总表按文档说明不在本工坊展示；DNG-C01 / DNG-C02 仍待裁定。</div>
+          </div>
         </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2">
           <div class="font-bold text-orange-300 text-sm">🌋 DNG-AC-05 大海沟熔岩地板步损推演（每步 50 HP）</div>
