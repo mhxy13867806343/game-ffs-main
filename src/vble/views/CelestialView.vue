@@ -375,6 +375,16 @@
         <div>• <strong>VOID-C02（双层终局首领）</strong>：第 4 阶表层终局为 <code>neo_exdeath</code>（新·艾克斯德斯，HP 500,000），击败虚空法则后的日核真终局根源首领为 <code>boss_sol_invictus</code>（太阳·终焉神威，HP 360,000，25 形态轮换 + 拟态心控）。两者分别对应“次元裂隙表层终局”与“虚空城日核真终局”两个递进层级。本批不裁定、不关闭。</div>
         <div class="text-gray-400 italic">官网工坊把 VOID-C01 / VOID-C02 作为说明文展示，见本卷 §10。条文本身仍未关闭，本批不裁定。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-purple-500/30 space-y-2 text-xs" data-vol09-section93-original>
+        <div class="font-bold text-purple-300 text-sm">📌 VOL.09 §9.3 跨卷与跨配置差异说明（原文照录）</div>
+  <div class="font-bold text-cyan-100 text-[11px]">9.3 跨卷与跨配置差异说明（Cross-Doc Consistency Notes）</div>
+  <ul class="list-disc pl-4 space-y-1 text-gray-300">
+    <li><strong class="text-gray-100">VOID-C01（五大始源元素命名差异）</strong>：本卷 §4 与《VOL.10 三十章八大水晶与正逆五行》采用东方五行 <strong class="text-gray-100">「金、木、水、火、土（地）」</strong>；门户配置 celestialConfig.ts 中的 fiveElements 展示数组则采用西方四元素加虚空 <strong class="text-gray-100">「风、水、火、土、虚」</strong>。工程实现中，虚空城第二阶段阵眼群战严格以本卷 SQLite 注册的 element_metal / wood / water / fire / earth 五灵同台为准。</li>
+    <li><strong class="text-gray-100">VOID-C02（终局总首领叙事分层）</strong>：门户配置 bossTactics.ts / celestialConfig.ts 将次元之隙第 4 阶首领标注为 neo_exdeath（新·艾克斯德斯，HP 500,000），而本卷与《VOL.01 世界观圣经》将击败皇帝/虚空法则后的真终局根源首领定义为 <strong class="text-gray-100">「太阳·终焉神威 (boss_sol_invictus，HP 360,000，25 形态 5 动)」</strong>。两者分别对应“次元裂隙表层终局”与“虚空城日核真终局”两个递进层级。</li>
+  </ul>
+  <div class="text-gray-400 italic">官网工坊把 VOID-C01 / VOID-C02 作为说明文展示，见本卷 <strong class="text-gray-100">§10</strong>。条文本身仍未关闭，本批不裁定。</div>
+        <div class="text-[10px] text-gray-500">原文照录 VOL.09 §9.3。上方是台上改写的口径提示；VOID-C01 / VOID-C02 条文仍未关闭，照录不表示已裁定。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol09-portal-section10-original>
         <div class="font-bold text-cyan-100 text-[11px]">10. 门户站点对照：23 首领数值卡与日核对账说明（非引擎运行时）</div>
         <div class="text-gray-400 italic">官网虚空天体页工坊（v2.2.360，#void-castle-23boss-studio）对照本卷 §9.2 / §9.3。它是按阶段筛选的 23 张参数卡和一段跨卷说明，<strong class="text-gray-100">不是</strong>太阳 25 形态 / 每回合 5 动或拟态心控的战斗沙盘，标题中的「对账沙盘」只是展示用词。§8 验收项不能据此写成已通过。VOID-C01 / VOID-C02 在台上原文展示，本批不裁定、不关闭。九大行星在本工坊只出现守卫数值；战场环境修正见《10_CRYSTALS_ELEMENTS.md》<strong class="text-gray-100">§6.2</strong>，不在此重复，也不改写已有的地月五行门户对照。</div>
