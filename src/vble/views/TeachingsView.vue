@@ -372,6 +372,56 @@
             </div>
           </div>
         </div>
+        <div class="md:col-span-3 p-4 rounded-xl bg-slate-950/85 border border-violet-500/25 space-y-2" data-vol14-purchase-flow>
+          <div class="font-bold text-violet-200 text-sm">🔀 A.2 教材购买与共享资格事务流程图（原文照录）</div>
+          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+    A["玩家在真实地图与导师 NPC 实际交互"] --&gt; B{"真实地图 + 真实 NPC + 有效访问上下文?"}
+    B -- 否 --&gt; X1["拒绝打开或拒绝购买 (不写学习记录)"]
+    B -- 是 --&gt; C["打开对应单系商店货架"]
+    C --&gt; D{"检查共享记录 player_magic 是否已购?"}
+    D -- 已购 --&gt; X2["同 ID 所有渠道统一显示已购, 禁止二次购买"]
+    D -- 未购 --&gt; E{"金币 &gt;= SQL 正式价格?"}
+    E -- 否 --&gt; X3["余额不足拒绝, 不扣款不写旗"]
+    E -- 是 --&gt; F["开启 SAVEPOINT: 扣款 + 写售罄 + 写共享 player_magic + 授予请求角色"]
+    F --&gt; G{"必需步骤全部成功?"}
+    G -- 否 --&gt; X4["回滚 SAVEPOINT + 钱包补偿"]
+    G -- 是 --&gt; H["提交事务; 其余 active=1 同伴写入 character_magic 缓存 (允许读取目录时补齐)"]</pre>
+          <div class="font-bold text-violet-200 text-sm pt-1">📋 A.3 合同边界与禁止项速查（原文展示）</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead>
+                <tr class="text-violet-200 border-b border-slate-700">
+                  <th class="py-1 pr-2">维度</th>
+                  <th class="py-1 pr-2">合同规定</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">购买与共享模型</td>
+                  <td class="py-1 pr-2">一次购买、全队共享教材（player_magic 为共享资格，character_magic 为角色等级/开关缓存）；不设每人重复缴费或 9 个独立教学 flag</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">同伴缓存容错</td>
+                  <td class="py-1 pr-2">必需成功项仅为「共享 player_magic + 请求角色（缺省 nahart）」；其他 active=1 同伴缓存失败不影响交易成功与实际施放</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">价格唯一真源</td>
+                  <td class="py-1 pr-2">展示与实际扣款同源读取正式 SQL 价格；不得通过 service.prices 另立学费</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">跨渠道同源互斥</td>
+                  <td class="py-1 pr-2">复用既有 magic_id，从密西迪亚或精灵之里/幻影后店任一渠道购入后，其余同 ID 货架同步显示已购</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">无额外前置门槛</td>
+                  <td class="py-1 pr-2">首版不追加角色 Lv、JLV 或「攻城战后」门槛；观测旗、108 手稿、主线节拍均不等于已学课程</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="text-gray-400 italic">共享资格、SAVEPOINT 与跨渠道已购等事务规则以本节为准；官网卡片只摘录部分条文，见 §9。</div>
+          <div class="text-[10px] text-gray-500">按 VOL.14 A.2 mermaid 源码与 A.3 原文展示；事务展示台仍非商店或钱包运行时。</div>
+        </div>
       </div>
 
       <!-- Tab 3: VOL.13 勇者圣所双技合同 -->
@@ -461,6 +511,21 @@
           <div class="font-bold text-amber-200 text-sm">📌 A.1 来源保留 · A.5 明确不在范围内</div>
           <div class="text-slate-300">• <strong>原职业 / JLV</strong>：Cover 仍沿用骑士 <code>tech_knight_cover_ally</code>（JLV1）与「守护换位」原结算；英灵教学只补授该 ID，不另开第二掩护技能，也不成为其他骑士技能通行证。</div>
           <div class="text-slate-300">• <strong>不改写既有圣骑士术</strong>：不改变任何角色职业 / JLV，不解锁整套骑士或圣骑士技能；不修改「制裁击」<code>tech_paladin_smite</code>、「圣护」<code>tech_paladin_holy_cover</code> 及普攻；不新建「英灵圣所」独立地图。</div>
+        </div>
+        <div class="md:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-amber-500/25 space-y-2" data-vol13-teaching-flow-graph>
+          <div class="font-bold text-amber-200 text-sm">🔀 A.2 授课资格判定流程图（原文照录）</div>
+          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+    A["玩家与 npc_o_ghost_hero 交互"] --&gt; B{"真实 NPC + old_kingdom_tomb + 近距?"}
+    B -- 否 --&gt; X1["拒绝: 不授课"]
+    B -- 是 --&gt; C{"ch08_knight_returns 已 COMPLETED?"}
+    C -- 否 --&gt; X2["拒绝: 前置未满足"]
+    C -- 是 --&gt; D["原子写入两个 bool 旗 = true"]
+    D --&gt; E["幂等: 重复交谈不扣钱 / 不复制 / 不加 AP"]
+    A --&gt; F["旧徽章赠礼流程 (独立)"]
+    F --&gt; G{"背包有空位?"}
+    G -- 是 --&gt; H["发放 item 2045 并写 npc_o_knight_crest_received"]
+    G -- 否 --&gt; I["保留补领机会 (不影响授课)"]</pre>
+          <div class="text-[10px] text-gray-500">按 VOL.13 A.2 mermaid 源码原文照录；页签底部条件勾选展示台仍非授课运行时。</div>
         </div>
       </div>
     </div>
