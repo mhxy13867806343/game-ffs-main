@@ -179,6 +179,41 @@
             <div class="text-gray-300 text-[11px]">{{ t.sites }}</div>
           </div>
         </div>
+        <div class="font-bold text-sky-200 text-[11px]">§1 空间拓扑图（原文照录）</div>
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol02-topology-graph>graph TB
+    subgraph 苍穹与宇宙层 (Sky &amp; Space Tier)
+        DF["天空要塞 浮游城&lt;br/&gt;(Flying Fortress)"]
+        LM["月之地下溪谷 12层&lt;br/&gt;(Lunar Subterrane)"]
+        RR["朗卡浮空遗迹&lt;br/&gt;(Ronka Ruins)"]
+    end
+    subgraph 地表层 (Overworld Tier)
+        WS["风之神殿&lt;br/&gt;(Wind Shrine)"]
+        WT["沃鲁斯水之塔&lt;br/&gt;(Walse Tower)"]
+        KC["卡尔纳克城堡与火力船&lt;br/&gt;(Karnak Castle &amp; Fire Ship)"]
+        AL["古代大图书馆 封印回廊&lt;br/&gt;(Ancient Library)"]
+        FT["双子分歧之塔&lt;br/&gt;(Fork Tower)"]
+        MF["穆亚大森林与长老之树&lt;br/&gt;(Elder Tree &amp; Moore Forest)"]
+        EC["艾克斯德斯要塞&lt;br/&gt;(Exdeath's Castle)"]
+    end
+    subgraph 深海与海沟层 (Abyssal Ocean Tier)
+        TC["托尔纳水闸运河&lt;br/&gt;(Torna Canal)"]
+        SWT["沉没沃鲁斯塔&lt;br/&gt;(Sunken Walse Tower)"]
+        GST["大海沟熔岩地宫&lt;br/&gt;(Great Sea Trench)"]
+    end
+    subgraph 地狱与冥界层 (Netherworld &amp; Hell Tier)
+        JP["翡翠冥河通道&lt;br/&gt;(Jade Passage)"]
+        PD["万魔殿 潘地曼尼南&lt;br/&gt;(Pandemonium Keep)"]
+        AV["奈落地狱 虚无裂隙&lt;br/&gt;(Abyssal Void Chamber)"]
+    end
+    subgraph 终局虚无层 (Void &amp; Dimensional Rift)
+        DR["次元之隙 复合地宫&lt;br/&gt;(Dimensional Rift)"]
+        VC["终焉虚无核心&lt;br/&gt;(Void Core)"]
+        OI["鬼子岛 八岐神殿&lt;br/&gt;(Oni Isle Yamata)"]
+        ST["封印神殿 EX隐藏地宫&lt;br/&gt;(Sealed Temple EX)"]
+    end
+
+    WS --&gt; TC --&gt; WT --&gt; KC --&gt; AL --&gt; RR --&gt; EC --&gt; MF --&gt; FT --&gt; GST --&gt; SWT --&gt; JP --&gt; PD --&gt; AV --&gt; DF --&gt; LM --&gt; DR --&gt; VC</pre>
+        <div class="text-[10px] text-gray-500">上方为 §1 拓扑图的 mermaid 源码照录。</div>
         <div class="text-[10px] text-gray-500">按 VOL.02 §1 原文维度归类展示；18 座参数总表 / 32 节点仍按 §8.2 本工坊不展示。不裁定 DNG-C01/C02。</div>
       </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-3" data-vol02-landmarks>
@@ -278,6 +313,17 @@
           <div class="font-mono text-gray-200" data-karnak-state>状态：{{ karnakState }} · 剩余 {{ karnakT }} 秒</div>
           <div v-if="karnakMsg" class="font-mono text-amber-100" data-karnak-msg>{{ karnakMsg }}</div>
           <div class="text-[10px] text-gray-500">§5.1：击败液态火焰后 t = 600 秒；移动、开菜单、战斗中持续递减；仅过场对白演出期间暂停；抵达城门且 t &gt; 0 进入军曹铁爪战，击败后脱出；t ≤ 0 城堡引爆 Game Over。按钮按秒数手动推进，不是真实时钟。展示台不是地宫运行时。</div>
+          <div class="font-bold text-amber-200 text-[11px]">§5.1 卡尔纳克 10 分钟限时脱出状态图（原文照录）</div>
+          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol02-karnak-state-graph>stateDiagram-v2
+    state "卡尔纳克 10 分钟限时脱出" as Karnak {
+        [*] --&gt; TimerRunning: 击败液态火焰 (t = 600.0s)
+        TimerRunning --&gt; TimerRunning: 移动 / 开菜单 / 战斗中持续递减
+        TimerRunning --&gt; BossGate: 抵达城门 (t &gt; 0)
+        BossGate --&gt; Escaped: 击败军曹铁爪 (t &gt; 0)
+        TimerRunning --&gt; GameOver: t &lt;= 0 (城堡引爆)
+        BossGate --&gt; GameOver: 战斗中 t &lt;= 0
+    }</pre>
+          <div class="text-[10px] text-gray-500">上方为 §5.1 状态图的 mermaid 源码照录；上方倒计时仍是展示台。</div>
         </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-sky-500/30 space-y-2">
           <div class="font-bold text-sky-300 text-sm">🫧 沉没沃鲁斯塔 420 秒氧气与高托 120 秒静置推演（DNG-AC-04）</div>
