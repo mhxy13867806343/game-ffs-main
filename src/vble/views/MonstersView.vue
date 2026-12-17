@@ -112,6 +112,11 @@
           </div>
         </div>
       </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-700 space-y-2 text-xs" data-vol17-appendix-d-pointer-original>
+      <div class="font-bold text-slate-200 text-sm">🔗 VOL.17 附录 D 表后的门户对照短注（原文照录）</div>
+      <div class="text-gray-400 italic">官网 14 章总目索引卡对照见本卷 <strong class="text-gray-100">附录 D 之后的「门户站点对照」</strong>。那是检索用索引卡，不是 650 条可玩图鉴，也不把跨卷标签写成已实现战斗联动。《27_CROSS_WORLD_BOSSES_AND_MONSTERS_SPEC.md》附录 D 及此前正文与本卷相同；其门户说明只保留短指针，避免两份对照正文。</div>
+      <div class="text-[10px] text-gray-500">原文照录 VOL.17 附录 D 表后的门户对照短注。本页不据此新增 650 条图鉴卡片，也不把跨卷标签写成已实现战斗联动。</div>
+    </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol17-portal-index-original>
         <div class="font-bold text-cyan-100 text-[11px]">门户站点对照：14 主题章编号区间索引卡（非引擎运行时）</div>
         <div class="text-gray-400 italic">官网魔物页工坊（#cross-world-index-studio）对照本卷附录 D。它是 14 张可过滤的章节索引卡，<strong class="text-gray-100">不是</strong> 650 条编目的可玩图鉴，也不是条目级验收。文首已说明：全篇 650 条分为 14 章，不是「650 种真实生物」，也不是战斗力排行。卡片不能写成 650 只怪物已在游戏中可遇或已通过验收。《27_CROSS_WORLD_BOSSES_AND_MONSTERS_SPEC.md》附录 D 及此前正文与本卷相同；本批不删除、不合并、不重命名这两卷，完整对照只写在本卷，VOL.27 仅保留短指针。</div>
