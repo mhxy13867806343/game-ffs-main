@@ -1561,6 +1561,20 @@
         <div class="p-3 rounded-lg bg-slate-950/85 border border-emerald-500/30 space-y-2 text-xs" data-vol05-mix-notes-original>
           <div class="font-bold text-emerald-300 text-sm">VOL.05 §2 调合引言与表后官网对照说明（原文照录）</div>
           <div class="text-gray-300">药师通过“调合（Mix）”指令，可在战斗中将两件普通道具瞬时融合为逆转战局的生体灵药：</div>
+          <div class="space-y-1" data-vol05-mix-table-original>
+            <div class="font-bold text-emerald-200 text-[11px]">§2 药师禁忌调合配方矩阵（原文照录）</div>
+            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-emerald-200 border-b border-slate-700"><th class="py-1 pr-2">调合素材 A</th><th class="py-1 pr-2">调合素材 B</th><th class="py-1 pr-2">产出终极灵药</th><th class="py-1 pr-2">功效与战斗判定机制</th></tr></thead>
+              <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">回复药 (Potion)</td><td class="py-1 pr-2">龙之牙 (Dragon Fang)</td><td class="py-1 pr-2">生体龙之灵药</td><td class="py-1 pr-2">单体 HP 上限提升 100%，并瞬时补满全部 HP</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">圣水 (Holy Water)</td><td class="py-1 pr-2">龙之牙 (Dragon Fang)</td><td class="py-1 pr-2">龙之力 (Dragon Power)</td><td class="py-1 pr-2">使目标在战斗中当前等级临时提升 20 级（突破攻防极限）</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">凤凰尾羽 (Phoenix Down)</td><td class="py-1 pr-2">圣水 (Holy Water)</td><td class="py-1 pr-2">生命祝福 (Life Shield)</td><td class="py-1 pr-2">复活倒地队员，并赋予“自动复活（Reraise）”状态</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">以太 (Ether)</td><td class="py-1 pr-2">龙之牙 (Dragon Fang)</td><td class="py-1 pr-2">法力超频 (Dragon MP)</td><td class="py-1 pr-2">MP 上限提升 100%，法术 MP 消耗减半，持续整场</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">毒消 (Antidote)</td><td class="py-1 pr-2">龟壳 (Turtle Shell)</td><td class="py-1 pr-2">生铁硬化 (Iron Wall)</td><td class="py-1 pr-2">物理防御力提升 200%，免疫击飞与打退硬直</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">眼药 (Eyedrop)</td><td class="py-1 pr-2">龙之牙 (Dragon Fang)</td><td class="py-1 pr-2">黑暗之光 (Dark Mist)</td><td class="py-1 pr-2">敌全场 80% 概率赋予盲目、沉默与减速三重压制</td></tr>
+              </tbody></table></div>
+            <div class="text-[10px] text-gray-500">按 VOL.05 §2 配方表原文照录；上方秘方卡与双源对账不改写本表。ECO-C03 仍待策划裁定。</div>
+          </div>
           <div class="text-gray-400 italic">官网推演台对照（非引擎运行时、亦不关闭 §7 ECO-C03）见本卷 §9。本节 6 条仍是白皮书配方原文；与 mixRecipes.ts 名称、素材均不同的冲突仍待策划裁定，不得把任一表单方面写成已经统一。</div>
           <div class="text-[10px] text-gray-500">按 VOL.05 §2 表前引言与表后说明原文照录；ECO-C03 仍待策划裁定。</div>
         </div>
