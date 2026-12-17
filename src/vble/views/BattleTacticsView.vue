@@ -957,6 +957,15 @@
           </ul>
           <div class="text-[10px] text-gray-500">按 VOL.12 §1 / §6.1 / §6.2 / §7.2 / §7.3 / §8 原文展示；§7.1 数据结构草案含问答题目与选项，不在此展示，问答题目与选项仍不补写；§8 清单不代表已验收。</div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol12-slime-miss-counter>
+          <div class="font-bold text-lime-300 text-sm">🫠 VOL.12 §9.3 胶质 MISS 与嵌套反击动画时序契约（原文展示）</div>
+          <ul class="space-y-1 text-gray-300">
+            <li>反馈复用：胶质滑移未命中直接复用现有全局 MISS 浮字、闪避音效与基于阵营站位朝向的撤步身法（默认我方右撤 +28px / 敌方左撤 -28px，反向阵型互换）。</li>
+            <li>嵌套反击时序保护：当攻击触发敌方嵌套反击时，反击反馈严格安排在敌方挥击动作完成之后执行，避免被攻击方的后撤步动画被紧随其后的挥击动作打断或取消。</li>
+          </ul>
+          <div class="text-gray-400 italic">官网工坊对 9.1 / 9.2 的展示对照见本卷 §10。达到阈值后的命中口径以文首授权与 9.2 为准，不能把台上「100%常规」写成必中合同。</div>
+          <div class="text-[10px] text-gray-500">按 VOL.12 §9.3 原文展示；不是战斗动画运行时。</div>
+        </div>
       </div>
     </div>
 
