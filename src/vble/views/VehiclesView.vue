@@ -269,6 +269,20 @@
             </div>
           </div>
         </div>
+        <div class="lg:col-span-2 p-3 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol06-acceptance-original>
+          <div class="font-bold text-amber-300 text-sm">VOL.06 §7 验收标准（原文照录）</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-amber-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">VH-01</td><td class="py-1 pr-2">骑乘陆行鸟 / 飞空艇期间 0 次随机遇敌</td><td class="py-1 pr-2">连续移动 2000 步，遇敌计数 = 0</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">VH-02</td><td class="py-1 pr-2">黑色陆行鸟只能在密林降落</td><td class="py-1 pr-2">在其他 8 类地形尝试下车，全部被拒绝</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">VH-03</td><td class="py-1 pr-2">飞空艇无法飞越高山禁飞区</td><td class="py-1 pr-2">碰撞后停在边缘，不穿模</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">VH-04</td><td class="py-1 pr-2">存档 / 读档后载具位置一致</td><td class="py-1 pr-2">坐标误差 = 0 格</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">VH-05</td><td class="py-1 pr-2">剧情强制下车后载具可找回</td><td class="py-1 pr-2">剧情结束后世界地图图标存在且可交互</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">VH-06</td><td class="py-1 pr-2">陆行鸟下车后返巢</td><td class="py-1 pr-2">3 秒后原坐标无载具，森林中可重新捕捉</td></tr>
+            </tbody></table></div>
+          <div class="text-[10px] text-gray-500">按 VOL.06 §7 验收表原文照录；上方验收清单的台上措辞不改写本表。展示不等于引擎验收已通过。</div>
+        </div>
         <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-3 text-xs">
           <div class="font-bold text-lime-300 text-sm">🧪 §7 VH-01 / VH-02 / VH-04 / VH-05 验收推演</div>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
