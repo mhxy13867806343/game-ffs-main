@@ -901,6 +901,10 @@
           <div class="font-bold text-yellow-300 text-sm">🌗 VOL.24 §一 宏观三大阶段划分（原文展示）</div>
           <div class="text-gray-300">整个游戏主线严格规划为 全 30 章节，划分为三大宏观篇章阶段：</div>
           <div class="font-mono text-[11px] text-yellow-100">【第一阶段：光明篇】第 1 ～ 10 章 · 光之纪元 · 永昼秩序与裂解之兆 → 【第二阶段：黑暗篇】第 11 ～ 20 章 · 暗之纪元 · 永夜侵蚀与深渊试炼 → 【第三阶段：综合结局篇】第 21 ～ 30 章 · 合流纪元 · 双界拼贴与终焉湮灭</div>
+          <div class="font-bold text-yellow-200 text-[11px]">§一 宏观三大阶段划分流程图（mermaid 源码照录）</div>
+          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto whitespace-pre" data-vol24-macro-eras-diagram>graph LR
+    P1["【第一阶段：光明篇】&lt;br/&gt;第 1 ～ 10 章&lt;br/&gt;光之纪元 · 永昼秩序与裂解之兆"] --&gt; P2["【第二阶段：黑暗篇】&lt;br/&gt;第 11 ～ 20 章&lt;br/&gt;暗之纪元 · 永夜侵蚀与深渊试炼"]
+    P2 --&gt; P3["【第三阶段：综合结局篇】&lt;br/&gt;第 21 ～ 30 章&lt;br/&gt;合流纪元 · 双界拼贴与终焉湮灭"]</pre>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-[11px]">
               <thead>
