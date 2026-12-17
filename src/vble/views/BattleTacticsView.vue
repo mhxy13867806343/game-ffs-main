@@ -529,6 +529,36 @@
           </div>
           <div class="text-[10px] text-gray-500">按 VOL.11 §2.2 实例表与 §9 原文展示；不是战斗回合运行时。</div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol11-bounds-chest-rules>
+          <div class="font-bold text-lime-300 text-sm">⏳ VOL.11 §2.1 回合参数边界与 §3 宝箱怪物三回合绝杀规则（原文展示）</div>
+          <div class="font-bold text-lime-200 text-[11px]">§2.1 回合参数边界与保底约束</div>
+          <div class="text-gray-300">所有被标记为 is_story_boss: true 的遭遇战，系统强制赋予全局回合上限参数 T_limit：</div>
+          <ul class="space-y-1 text-gray-300">
+            <li>绝对保底下限：最低默认为 2 回合（T_limit ≥ 2）。即无论等级高出多少，系统决不缩减至低于 2 次回合，保证玩家具备至少 1 轮整备与 1 轮爆发的操作空间。</li>
+            <li>绝对最高上限：最高封顶为 9999 回合（T_limit ≤ 9999）。用于特定史诗持久战或漫长连战的大型首领设定。</li>
+          </ul>
+          <div class="font-bold text-lime-200 text-[11px]">§3 全域宝箱怪物三回合绝杀规则</div>
+          <div class="text-gray-300">在全游戏所有迷宫、地穴与隐藏藏宝点中，所有通过打开宝箱所触发的怪物遭遇（包括但不限于：魔术宝箱怪 Mimic、潘多拉魔盒、封印宝箱守护巨兽等）：</div>
+          <div class="font-bold text-lime-200 text-[11px]">3.1 统一固定 3 回合原则</div>
+          <ul class="space-y-1 text-gray-300">
+            <li>无视等级修正：宝箱怪物不适用等级递减公式，全域严格锁定限制回合为 3 次（T_chest = 3）。</li>
+          </ul>
+          <div class="text-gray-400 italic">官网限回合工坊对照见本卷 §10。普通迷宫宝箱怪的 3 回合锁没有单独推演，只有神龙硬核开关演示 §8.1 的强制 3 回合；二者不得混同。</div>
+          <ul class="space-y-1 text-gray-300">
+            <li>设计初衷：宝箱怪物是地下城探险中的突发高风险/高收益事件。开启宝箱代表玩家贪婪的博弈，必须在 3 回合内集中最强火力（二刀流、魔法剑爆发、风魔手里剑投掷、神圣核爆）完成速杀。</li>
+          </ul>
+          <div class="font-bold text-lime-200 text-[11px]">3.2 超时即死败北演出</div>
+          <ul class="space-y-1 text-gray-300">
+            <li>如果战斗进入到第 4 回合初，场上仍有宝箱怪存活：
+              <ol class="list-decimal pl-5 space-y-0.5">
+                <li>宝箱怪触发无法打断的优先行动：【宝箱合拢·时空吞噬 (Chest Devour)】。</li>
+                <li>宝箱大口张开释放黑暗漩涡，将全队瞬间吸入并彻底粉碎。</li>
+                <li>战斗系统立即跳过普通濒死与结算，游戏直接失败结束（Direct Game Over）！</li>
+              </ol>
+            </li>
+          </ul>
+          <div class="text-[10px] text-gray-500">按 VOL.11 §2.1 与 §3 原文展示；不是战斗回合运行时。普通迷宫宝箱怪与神龙硬核 3 回合不得混同。</div>
+        </div>
         </div>
       </div>
 
