@@ -357,6 +357,7 @@
           </table>
         </div>
         <div class="text-[10px] text-gray-500">按 VOL.09 §9.1 原文照录，只是台账展示；不裁定 VOID-C01 / VOID-C02。</div>
+        <div class="text-gray-400 italic">官网 23 首领数值卡对照见本卷 §10。那是可筛选的静态参数卡，不是 25 形态 / 5 动或心控运行时，也不能写成 §8 验收已通过。</div>
       </div>
 
       <!-- 跨卷口径一致性提示 -->
@@ -364,6 +365,7 @@
         <div class="font-bold text-purple-300">📌 VOL.09 §9.3 跨卷与跨配置一致性口径说明 (VOID-C01 / VOID-C02)：</div>
         <div>• <strong>VOID-C01（五行 vs 四元虚空）</strong>：虚空城第二阶段 SQLite 阵眼群战严格采用东方五行 <code>element_metal / wood / water / fire / earth</code> 五灵同台；门户星象仪则展示西方四元素加虚空（风/水/火/土/虚）。</div>
         <div>• <strong>VOID-C02（双层终局首领）</strong>：第 4 阶表层终局为 <code>neo_exdeath</code>（新·艾克斯德斯，HP 500,000），击败虚空法则后的日核真终局根源首领为 <code>boss_sol_invictus</code>（太阳·终焉神威，HP 360,000，25 形态轮换 + 拟态心控）。两者分别对应“次元裂隙表层终局”与“虚空城日核真终局”两个递进层级。本批不裁定、不关闭。</div>
+        <div class="text-gray-400 italic">官网工坊把 VOID-C01 / VOID-C02 作为说明文展示，见本卷 §10。条文本身仍未关闭，本批不裁定。</div>
       </div>
     </div>
 

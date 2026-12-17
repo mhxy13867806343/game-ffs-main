@@ -422,6 +422,7 @@
           </div>
           <div class="text-gray-300">§5.1 地形通行矩阵：● 可通行并可停靠，○ 可通行但不可停靠，✘ 不可通行。九类地形（平原/草地、沙漠、密林、低山、高山禁飞区、河流、浅滩、外海、深海海沟）× 七载具对照见下方推演台矩阵；本卡不重复整表以免与推演台双源漂移。</div>
           <div class="text-[10px] text-gray-500">按 VOL.06 §5 原文展示；9×7 矩阵以推演台 / §5.1 为准。</div>
+          <div class="text-gray-400 italic">官网载具推演对照见本卷 §8。参数表与 9×7 矩阵以本节原文为准；也不能代替 §7 的引擎验收。</div>
         </div>
         <div class="p-3 rounded-lg bg-slate-950/85 border border-sky-500/30 space-y-2 text-xs" data-vol06-boarding>
           <div class="font-bold text-sky-300 text-sm">🎫 §6.1 乘降状态规则（原文展示）</div>
