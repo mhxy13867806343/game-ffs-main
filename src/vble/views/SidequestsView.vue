@@ -195,6 +195,13 @@
           <li v-for="d in vol07QuestDescriptions" :key="d.id"><span class="font-mono text-amber-300">{{ d.id }}</span> <strong class="text-white">{{ d.title }}</strong>：{{ d.text }}</li>
         </ol>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol07-quest-notes-original>
+        <div class="font-bold text-amber-300 text-sm">VOL.07 §5 十大史诗支线总表后说明（原文照录）</div>
+        <div class="text-gray-400 italic">「可错过」=✔ 的支线必须在世界地图 UI 上以红色沙漏图标提示截止章节，避免玩家无感错过。</div>
+        <div class="text-gray-400 italic">SQ-01 在官网召唤兽页有一张数据卡（非可玩支线），对照见本卷 §8。融合技推演同页宿主，合同在《04_JOB_SYSTEM.md》§12，此处不重复。</div>
+        <div class="text-gray-400 italic">官网支线页对 §5 十行总表与 SQ-04 截止标签的对照见本卷 §9。那是章节滑杆上的状态标签，不是 §5.1 状态机，也不可接取。召唤兽页 SQ-01 只读卡仍见 §8，不要把两处写成同一张卡。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.07 §5 表后三条说明原文照录；上方状态标签是章节滑杆上的展示。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs">
         <div class="font-bold text-violet-300 text-sm">🔁 §5.1 支线状态机推演：Locked → Available → Active → ReadyToTurnIn → Completed / Expired</div>
         <div class="flex flex-wrap gap-1.5">
