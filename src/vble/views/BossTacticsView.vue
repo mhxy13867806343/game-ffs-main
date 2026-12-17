@@ -432,6 +432,45 @@
         </div>
       </div>
     </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol03-portal-section11-original>
+        <div class="font-bold text-cyan-100 text-[11px]">11. 门户站点对照：首领表、天平阈值与源氏偷盗卡（非引擎运行时）</div>
+        <div class="text-gray-400 italic">官网首领页工坊（v2.2.371，#vol03-boss-contract-studio）对照本卷 §7 / §8 / §10。它是 16 行静态表、ΔHP/ΔMP 滑杆和 6 张偷盗卡，<strong class="text-gray-100">不是</strong>战斗或偷盗运行时。页签写着 BOS-AC-01～06，<strong class="text-gray-100">不能</strong>据此写成验收已通过。BOS-C01～03 仍按 §9 待裁定。同页另有 #drain-reaper-studio（VOL.18 削减 / VOL.19 亡语），<strong class="text-gray-100">不属于</strong>本契约工坊；联合对照见《18_MULTI_PHASE_BOSS_SKILLS.md》<strong class="text-gray-100">§9</strong>，本卷不重复。</div>
+        <ul class="list-disc pl-4 space-y-1 text-gray-300">
+          <li><strong class="text-gray-100">入口</strong>：/vble/bosses#vol03-boss-contract-studio</li>
+          <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/BossTacticsView.vue（vol03BossSheet / simReaperJudgeTriggered / vol03GilgameshBattles）</li>
+        </ul>
+        <div class="font-bold text-cyan-100 text-[11px]">11.1 已实现（官网展示）</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§7 十六行总表</td><td class="py-1 pr-2">16 个站点 ID、阶位、名称、地点、标称 HP、阶段数与本表一致</td><td class="py-1 pr-2"><strong class="text-gray-100">不在此重复整表</strong>。弱点列常加验收或冲突编号，例如翼手龙写成「闭翼100%反击 (BOS-AC-01)」、克拉肯写成「(BOS-C03)」。这些是标注，不是 AC 已通过，也不关闭 C03。死神判官弱点写成「每5回合天平裁决」，本表原文是「弱物理贯穿、弱时空逆流」；天平规则在 §8.1，不能用它替换弱点列。吉尔伽美什掉落顺序写成护手/盔/盾/铠（对应该偷盗场次），本表是盾/铠/兜/护手。现已把总表死神判官弱点列改回本表原文「弱物理贯穿、弱时空逆流」，吉尔伽美什掉落列改回本表「源氏盾/铠/兜/护手、伪石中剑」</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">BOS-C02 翼手龙弱点</td><td class="py-1 pr-2">总表与 bossTactics.ts 一样写「弱雷」</td><td class="py-1 pr-2">§1.1 仍是「弱点火魔法」。台上跟随总表，<strong class="text-gray-100">不是</strong>已裁定</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">BOS-C01 场次</td><td class="py-1 pr-2">标题与偷盗卡均按 6 战陈列</td><td class="py-1 pr-2">与 §7 及 §2 表格一致，但 §2 导语仍写「8 次战役」，冲突未关闭</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§8.1 灵魂断头台阈值</td><td class="py-1 pr-2">默认 ΔHP 35%、ΔMP 20%，max &gt; 30 显示触发；两者都不超过 30 显示安全</td><td class="py-1 pr-2">滑杆范围 0～95（步进 5）只是台上范围。说明下方有回合滑杆（1～20），仅 turn % 5 == 0 时按阈值给出裁决结果；仍不指定「差值最大者」是哪一名队员。现于回合裁决下方加出战位 1～4 的个人 ΔHP% / ΔMP% 滑杆：仅 turn % 5 == 0 且个人 max(ΔHP%, ΔMP%) &gt; 30% 时，把【灵魂断头台】指向个人 max 最大的出战位；并列最大时条文未给出决胜规则，列出全部并列位。这不是战斗回合运行时</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§8.2 / BOS-AC-04 反击熔断</td><td class="py-1 pr-2">同一栏复述 counter_depth 与 COUNTER_STACK_CAP_REACHED</td><td class="py-1 pr-2">说明下方有「受击触发反击」按钮的堆栈推演，&gt;= 3 后输出 COUNTER_STACK_CAP_REACHED。原说明文案写达到 == 3 时终止，§8.2 是 &gt;= 3 后跳过后续反击。现已把说明文案改为 §8.2 原文：「当 counter_depth &gt;= 3 时，后续一切反击判定直接跳过并输出调试日志 COUNTER_STACK_CAP_REACHED，防止无限互反死锁。」不能写成 AC-04 已通过</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">BOS-AC-06 源氏四件</td><td class="py-1 pr-2">6 张卡：第 1/3/5/6 战分别标源氏护手、盔、盾、铠</td><td class="py-1 pr-2">与验收要偷的四件一致，第 1/3/5/6 战卡上有「100% 偷盗测试」按钮，同场再次点击显示每场限偷 1 次。第 1 战地点写作「艾克斯德斯城地牢」，§2 是「卡尔纳克地牢阻击」；第 3 战「泽扎」对 §2「泽萨」；第 5 战「幻影回廊」对「钟楼」。第 4 战卡面写成「偷盗伪石中剑」，§2 写的是「掉落」。现已把第 1 / 3 / 5 战地点改回 §2 的「卡尔纳克地牢阻击」「泽萨舰队袭击船舷」「次元之隙 钟楼」，第 4 战卡面标签改为「掉落」。各战 HP（2,000 / 6,500 / 12,000 / 24,000 / 38,000 / 55,000）只在推演台给出，§7 只有总区间 2,000～55,000，不得当作新的分战合同。英文 Glove/Gloves 只是括注</td></tr>
+          </tbody>
+        </table></div>
+        <div class="font-bold text-cyan-100 text-[11px]">11.2 未纳入或不得误读</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">闭翼反击、液态火焰切形态、始祖龙第 5 形态、神龙开局大海啸</td><td class="py-1 pr-2">BOS-AC-01 / 02 / 03 / 05</td><td class="py-1 pr-2">只在总表弱点列加了编号，没有对应推演 。现于机制页签按 §1.1～§1.6 原文加翼龙幼龙 / 卡鲁拉博斯 / 液态火焰 / 原型防卫者 / 艾克斯德斯 / 新艾克斯德斯说明卡；并按 §2 / §3 原文加吉尔伽美什六场战役表与欧米茄 / 神龙 / 八岐大蛇说明卡；并按 §4～§6 原文加 AI 反击堆栈、限回合/宝箱怪三回合与战斗突发事件说明；并按 §8 原文加阶段切换优先级与反击熔断堆栈说明；并现于机制页签下方加四组推演：翼手龙选开翼 / 闭翼，单次普攻或「闭翼期执行普攻 20 次」计数爪击反击，闭翼 20 次反击 20 次；液态火焰三形态按钮与物理 / 冰属性 / 火属性 / 其他攻击，人形受物理攻击的变身概率文档未给出，不自动切换，手掌形受击变龙卷形，龙卷形受击必反击「吸血」或全体火炎风暴，受冰属性攻击必定切回人形，火属性伤害被吸收；始祖龙 Form 1～5 按钮与「当前形态 HP 归零」，Form 4 归零不进胜利结算，锁血 1 并切换至独立 HP 池 2,500 HP、不死系标签生效；神龙「入场 · 开局」按敏捷 9999 与正宗先攻特权勾选给出行动先后，4 名队员各自勾选珊瑚之戒，佩戴者吸收为治疗。仍只是展示台</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">阶段阈值 70% / 40%、始祖龙锁血切池</td><td class="py-1 pr-2">§8.1 第 1～2 条</td><td class="py-1 pr-2">本工坊无阶段切换演示。现于机制页签四组推演下方加两组演示：首领 HP 百分比滑杆与睡眠 / 麻痹 / 沉默勾选，「执行一次行动并完全结算」后若跨过 70% / 40% 则插入阶段转换演出、清除短期控制、回合限制计数器不重置；始祖龙前四形态总 HP 6,400，「对当前形态造成伤害」归零时不进入胜利结算，锁血 1 并切换至独立 HP 池 2,500，不死系标签生效</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">VOL.18 削减、VOL.19 亡语与抉择</td><td class="py-1 pr-2">同页 #drain-reaper-studio</td><td class="py-1 pr-2">不属于本工坊；对照见《18_MULTI_PHASE_BOSS_SKILLS.md》§9，此处不重复；现于机制页签 §8 原文卡之后按 §9 / §10 原文加 BOS-C01～C03 跨卷一致性待裁定事项表与 BOS-AC-01～06 验收标准表，只陈列，不裁定也不代表验收通过；现于机制页签 §4 说明卡内按 §4 原文照录怪物 AI 决策树的 mermaid 源码</td></tr>
+          </tbody>
+        </table></div>
+        <div class="font-bold text-cyan-100 text-[11px]">11.3 门户展示验收对照</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网首领工坊，不是引擎，亦不关闭 §9）</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">BOS-PORTAL-01</td><td class="py-1 pr-2">16 行 ID 与关键列可对上 §7</td><td class="py-1 pr-2">16 个站点 ID 均在；不以本页复制或替代总表，也不因弱点列标注而关闭 BOS-C01～03</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">BOS-PORTAL-02</td><td class="py-1 pr-2">天平阈值按 max(ΔHP, ΔMP) &gt; 30 显示</td><td class="py-1 pr-2">默认 35 / 20 显示触发；调到均 ≤ 30 显示安全。回合滑杆仅在 5 / 10 / 15 / 20 时给出裁决结果</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">BOS-PORTAL-03</td><td class="py-1 pr-2">第 1/3/5/6 战卡片标出对应源氏部件</td><td class="py-1 pr-2">四件名称可对上 BOS-AC-06 的对象；这不是 100% 偷盗测试，地点与第 4 战「偷盗/掉落」口径仍以 §2 为准</td></tr>
+          </tbody>
+        </table></div>
+      <div class="text-[10px] text-gray-500">按 VOL.03 §11～§11.3 原文照录；门户对照说明，展示不代表 BOS-AC 或 BOS-PORTAL 验收已通过。BOS-C01～03 仍待裁定。</div>
+    </div>
 
     <!-- 💀 VOL.18 剧情技能【削减 (BattleAttributeDrain)】复利衰减 & VOL.19 冥界骨王/死神亡语殉爆与三向抉择联合测算工坊 -->
     <div id="drain-reaper-studio" class="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-[#181124]/95 via-[#121629]/95 to-[#0f1322]/95 border border-rose-500/40 shadow-[0_0_30px_rgba(244,63,94,0.15)] space-y-6">
