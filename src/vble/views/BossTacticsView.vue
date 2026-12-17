@@ -1208,6 +1208,94 @@
             <div class="text-gray-300">§7.3 真假伪装外形一致；高阶预判/心眼可察主分身「魂火律动」；分身受击后属性衰减、攻速下滑可判虚妄分身。</div>
             <div class="text-[10px] text-gray-500">按 VOL.19 §7.1～§7.3 原文展示；下方体型按钮推演仍非战役运行时。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-orange-500/40 space-y-2 lg:col-span-2" data-vol19-rage-clone-originals>
+            <div class="font-bold text-orange-200">VOL.19 §六 生命阈值双阶段狂暴机制 与 §七 体型制约分身机制（原文照录）</div>
+            <div class="font-bold text-orange-100 text-[11px]">六、生命阈值双阶段狂暴机制</div>
+            <div class="text-gray-300">骷髅与死神的生命值变化将触发不可逆的深度暴走狂暴，形成阶梯式的战力爆发：</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart LR
+    Phase1["阶段 1：常态交锋&lt;br/&gt;HP: 100% ~ 50%&lt;br/&gt;自由随机流转 6 大形态 · 试探与博弈"] --&gt;|HP 跌破 50%| Phase2["阶段 2：狂骨/死印觉醒&lt;br/&gt;HP: 50% ~ 20%&lt;br/&gt;全属性提升 30%~50% · 召唤与中阶魔法"]
+    Phase2 --&gt;|HP 跌破 20%| Phase3["阶段 3：终末绝境超载&lt;br/&gt;HP &lt; 20%&lt;br/&gt;所有属性提升 5 倍 (500%)！&lt;br/&gt;体型限制分身大阵激活 · 战斗抉择弹窗开启"]</pre>
+            <div class="font-bold text-cyan-100 text-[11px]">6.1 HP &lt; 50%：属性强化觉醒</div>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>触发判定：Boss 当前生命值首次满足 CurrentHP ≤ MaxHP × 0.5。</li>
+              <li>状态演出：全场音效突变，播放骨骼重组轰鸣声（骷髅）或深渊死钟长鸣（死神），身周附带血色战意光环。</li>
+              <li>属性提升：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>基础物攻、物防、魔攻、魔防全面提升 35%；</li>
+                <li>行动速度提升 25%，形态随机切换冷却回合缩短为 0（允许每回合变身）；</li>
+                <li>激活往昔 Boss 亡魂召徕与高阶商店魔法连发（二连咏唱）。</li>
+              </ul>
+            </ul>
+            <div class="font-bold text-cyan-100 text-[11px]">6.2 HP &lt; 20%：5 倍属性绝境爆发</div>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>触发判定：Boss 当前生命值首次满足 CurrentHP &lt; MaxHP × 0.2。</li>
+              <li>核心规则：所有核心战斗属性瞬间提升 5 倍（500%）！</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>Attack = BaseAttack × 5.0</li>
+                <li>Defense = BaseDefense × 5.0</li>
+                <li>MagicAttack = BaseMagicAttack × 5.0</li>
+                <li>MagicDefense = BaseMagicDefense × 5.0</li>
+                <li>Speed = BaseSpeed × 2.0（速度做平滑限制，避免敌方单方面持续无间断走条）。</li>
+              </ul>
+              <li>绝境压迫感：普攻足以击穿非防守角色护甲，魔法招式具备全队濒死威胁；此时唯有利用对应随机形态的弱点加价机制（2.5x ~ 3.0x）、剧情技能或战中抉择方能化险为夷。</li>
+            </ul>
+            <div class="font-bold text-orange-100 text-[11px]">七、体型制约分身机制与绝对伤害隔离</div>
+            <div class="text-gray-300">当 Boss 进入 HP &lt; 20% 绝境爆发阶段时，会立刻激活【禁忌分身秘术】。</div>
+            <div class="font-bold text-cyan-100 text-[11px]">7.1 体型规格（Body Size）与分身上限算法</div>
+            <div class="text-gray-300">分身制造并非无止境的画面堆叠，必须严格依循实体模型体型（Body Size）与战场排布网格的物理容量进行限制。本项目沿用底层已有的 BODY_SIZE_VISUAL_LIMITS 约束契约：</div>
+            <div class="font-mono text-amber-100">MaxClones = BODY_SIZE_VISUAL_LIMITS[body_size] - 1</div>
+            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">角色阶段 / 变种</th><th class="py-1 pr-2">设定体型类别 (body_size)</th><th class="py-1 pr-2">单体视觉高度基准</th><th class="py-1 pr-2">战场最大容纳总数</th><th class="py-1 pr-2">最多可制造分身数</th><th class="py-1 pr-2">战术分布形态说明</th></tr></thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">游荡小骷髅 / 骷髅影卫</td><td class="py-1 pr-2">small</td><td class="py-1 pr-2">88.0 px</td><td class="py-1 pr-2">10</td><td class="py-1 pr-2">9 个分身</td><td class="py-1 pr-2">漫山遍野的密集白骨阵，极难快速找出真身</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">标准战灵骷髅 / 敏捷死神</td><td class="py-1 pr-2">medium</td><td class="py-1 pr-2">124.0 px</td><td class="py-1 pr-2">6</td><td class="py-1 pr-2">5 个分身</td><td class="py-1 pr-2">呈前后交错六芒星阵列站位，均衡护卫本体</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">高阶骸骨统帅 / 巨镰死神</td><td class="py-1 pr-2">large</td><td class="py-1 pr-2">168.0 px</td><td class="py-1 pr-2">4</td><td class="py-1 pr-2">3 个分身</td><td class="py-1 pr-2">占据敌阵半壁江山，极具威慑力与压制感</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">巨大化死神（融合姿态）</td><td class="py-1 pr-2">giant</td><td class="py-1 pr-2">220.0 px</td><td class="py-1 pr-2">3</td><td class="py-1 pr-2">2 个分身</td><td class="py-1 pr-2">体型遮蔽天日，战场空位仅容 2 个分身共存</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">终极史诗形态（主线关底）</td><td class="py-1 pr-2">boss</td><td class="py-1 pr-2">260.0 px</td><td class="py-1 pr-2">2</td><td class="py-1 pr-2">1 个分身</td><td class="py-1 pr-2">双生死神镜像，彼此对称施法，压迫感极致</td></tr>
+              </tbody></table></div>
+            <div class="font-bold text-cyan-100 text-[11px]">7.2 分身与主分身（本体）伤害隔离法则</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+    PlayerAtk[主角团队发起攻击] --&gt; TargetCheck{攻击目标判定}
+    TargetCheck --&gt;|目标为: 分身 (Clone)| CloneHit[命中分身]
+    TargetCheck --&gt;|目标为: 主分身/本体 (Original)| BodyHit[命中本体]
+
+    CloneHit --&gt; DmgClone[扣除该分身当前血量/属性]
+    DmgClone --&gt; CheckDead{分身 HP &lt;= 0?}
+    CheckDead --&gt;|是| DestroyClone[分身溃散破碎消亡]
+    CheckDead --&gt;|否| Remain[分身属性衰减但仍存活]
+    DmgClone -.-&gt;|绝对物理隔离! 0 伤害传导| SafeBody[主分身本体 HP 与属性毫发无损!]
+
+    BodyHit --&gt; DmgBody[真实扣除 Boss 核心总血量!]
+    DmgBody --&gt; BossDefeatCheck{Boss HP &lt;= 0?}
+    BossDefeatCheck --&gt;|是| Victory[Boss 彻底被击溃 进入自爆阶段]</pre>
+            <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+              <li>绝对单向隔离原则：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>主角攻击分身时，仅扣除被击中分身自身的 HP 与临时属性；</li>
+                <li>绝对禁止任何将分身伤害传导、溅射或折算至主分身（本体）的逻辑。主分身的生命槽不会因此减少哪怕 1 点 HP。</li>
+              </ul>
+              <li>全屏/群攻技能（AOE）结算规则：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>当主角施放群体攻击魔法或大范围斩击时，所有被卷入的分身与本体各自独立跑伤害结算判定；</li>
+                <li>分身承受其应受的群攻伤害，本体承受其应受的群攻伤害，两者数值互不相干、互不干涉。</li>
+              </ul>
+              <li>分身属性继承规范：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>分身生成时复制本体当前的形态与抗性，但分身的最大生命值仅为本体的 20% ～ 30%；</li>
+                <li>分身受击致死后即刻化为骨粉/黑烟散去，移出战场目标列表。</li>
+              </ul>
+            </ol>
+            <div class="font-bold text-cyan-100 text-[11px]">7.3 分身战术行为与真假识别博弈</div>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>真假伪装：分身与主分身在外形、名字、动作上完全一致，防止玩家单纯通过肉眼一眼识破；</li>
+              <li>破绽感知机制：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>行动条与预判：拥有高阶【预判】剧情技能或心眼状态的角色，可观察到主分身带有极细微的“魂火律动”标识；</li>
+                <li>属性削弱战术：分身受到攻击后属性会衰减，若一个目标受击后攻速明显下滑，则玩家可判定其为虚妄分身。</li>
+              </ul>
+            </ul>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §六 / §七 原文照录（含 mermaid 源码）；台上 §6、§7 卡为摘录；不是可运行的战斗结算。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-cyan-500/40 space-y-2 lg:col-span-2" data-vol19-diagrams>
             <div class="font-bold text-cyan-200">VOL.19 各节示意图与流程图（原文照录）</div>
             <div class="font-bold text-cyan-100 text-[11px]">§3.1 六大形态关系图</div>
