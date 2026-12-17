@@ -704,6 +704,41 @@
           </div>
         </div>
       </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol16-portal-section11-original>
+        <div class="font-bold text-cyan-100 text-[11px]">11. 门户站点对照：29 件分类卡与四石板额度演示（非引擎运行时）</div>
+        <div class="text-gray-400 italic">官网经济页工坊（v2.2.363，#vol05-vol16-contract-studio）左栏对照本卷 §3、§7 与附录 A。本卷正文仍是<strong class="text-gray-100">只规划合同</strong>（无实施授权、无运行资格）。该栏只演示「解封数不得超过已获额度」这一条，<strong class="text-gray-100">不是</strong> legendary_acquisition_progress 的完整校验器，更不是存档/钱包/SQL 运行时。掷金击与回购测算见《05_EQUIPMENT_ECONOMY.md》<strong class="text-gray-100">§11</strong>。</div>
+        <ul class="list-disc pl-4 space-y-1 text-gray-300">
+          <li><strong class="text-gray-100">入口</strong>：/vble/economy#vol05-vol16-contract-studio</li>
+          <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/EconomyView.vue（tabletConfigs / earnedTabletCredits / isUnsealSchemaValid / legendary29Categories）</li>
+        </ul>
+        <div class="font-bold text-cyan-100 text-[11px]">11.1 已实现（官网展示）</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">四石板逻辑键与 3/3/3/2 额度</td><td class="py-1 pr-2">按钮键为 pyramid / island_shrine / great_trench / istory_falls，额度 3 / 3 / 3 / 2</td><td class="py-1 pr-2">显示名写作「金字塔石板」「孤岛神殿石板」「大海沟石板」「伊斯托利石板」。§3 文案候选是「伊斯托里瀑布」；只照录用字，不改逻辑键</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">解封数不超过已获额度</td><td class="py-1 pr-2">默认三块石板开启、瀑布关闭（额度 9），已领滑杆默认 6，显示「校验通过 (6/9 额度)」；已领 &gt; 额度时显示「整份拒绝」</td><td class="py-1 pr-2">默认开哪些石板、默认已领 6 只是台上初值，不是附录 A.2 的全 false 示例，也不是真实收据。重复提交不加额度、未绑定 provider 不授凭据等规则<strong class="text-gray-100">没有</strong>做成交互。现于七色兑换推演下方加四石板收据提交推演：四块石板各有「提交收据」；provider 未绑定时显示未开放且不授凭据；勾选「provider 已绑定」（仅展示用假设）后，首次提交按 3/3/3/2 增加已获额度，同一石板重复提交额度不增</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">附录 A.1 29 件分类</td><td class="py-1 pr-2">四张卡合计 3+11+7+8=29</td><td class="py-1 pr-2">台上把「两件遗物 / 五件专属 / 暂缓护身符」合成一张「8 件」卡，区间只写 2111..2112 / 2120..2124；英雄护身符仍无正式 ID，状态仍为暂缓。银尾只读线索有写到，但没有 7 色兑换交互（同页后续尾巴沙盘不属于本工坊）。现于严格 bool 推演下方加七色兑换推演：粉 / 灰 / 红 / 金 / 蓝 / 黄 / 绿各一「兑换」按钮，按 §4 给固定奖励 2113～2119，当前周目各换 1 次，再点提示已换过；「新周目」清空记录。银尾不设按钮</td></tr>
+          </tbody>
+        </table></div>
+        <div class="font-bold text-cyan-100 text-[11px]">11.2 未纳入或不得误读</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">完整 v1 组件（format_version、cycle_index、11 个 unsealed bool、7 色 tail_claims、遗物/专属领取、严格 bool 类型）</td><td class="py-1 pr-2">§7、附录 A.2 / A.3</td><td class="py-1 pr-2">台上没有 JSON、没有 1 / "true" / null 拒件演示。现于分类卡下方加严格 bool 校验推演：样例按钮「全部 bool」「值为 1」「值为 "true"」「值为 null」「值为数组」「未知身份」「瞬时字段 owner」「整个组件缺失（旧档）」，坏值显示整份拒绝，旧档缺失显示补完整 false 默认表。样例只列被检查字段。所谓「原子校验器」只检查件数</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">生产地图、敌组、币 ID 绑定</td><td class="py-1 pr-2">§3、附录 A.1</td><td class="py-1 pr-2">仍为 null。开关石板不等于已授凭据。现于左右两栏之后按 §1 / §2 原文加 3 身份／4 渠道取得证据表、其余 25 项说明与五条默认选择决议；并在其后按 §5 / §8 原文加两遗物、五专属与未绑定来源说明及 NG+ 与唯一性规则；并在其后按 §3 / §4 / §6 / §7 / §9 与附录 A.1～A.3 原文加封印11件与石板额度协议、七色兑换完整配方与银色例外、事务核源与回滚、新组件三档与旧档、实施前缺项与未来 QA、29 项分类总表、v1 组件结构草案与严格校验铁律展示</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">把本演示写成引擎已实现领取</td><td class="py-1 pr-2">正文「只规划」</td><td class="py-1 pr-2">禁止。active_runtime_entries 仍为空</td></tr>
+          </tbody>
+        </table></div>
+        <div class="font-bold text-cyan-100 text-[11px]">11.3 门户展示验收对照</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网经济工坊左栏，不是引擎，亦不授予实施）</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">LEG-PORTAL-01</td><td class="py-1 pr-2">四键额度与 29 件分类可对上附录 A.1</td><td class="py-1 pr-2">可见 3/3/3/2 与逻辑键；四卡件数之和为 29，护身符仍标暂缓</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">LEG-PORTAL-02</td><td class="py-1 pr-2">仅演示「解封数 &gt; 额度则拒绝」</td><td class="py-1 pr-2">默认前三石板已持、瀑布未持（额度 9）、已领 6，显示通过（6/9）；把已领调到 10 显示整份拒绝。不得据此声称 A.3 全套校验已落地</td></tr>
+          </tbody>
+        </table></div>
+      <div class="text-[10px] text-gray-500">按 VOL.16 §11～§11.3 原文照录；门户对照说明，展示不代表验收已通过。本卷正文仍是只规划合同。</div>
+    </div>
     </div>
 
     <!-- 核心统计概览卡片 -->

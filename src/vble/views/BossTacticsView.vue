@@ -2771,6 +2771,42 @@
           </tbody></table></div>
         <div class="text-[10px] text-gray-500">按 VOL.18 §8.1 原文照录；公式改写为单行可读形式。其余五项剧情技能仍保持未开放养成。</div>
       </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol18-portal-section9-original>
+        <div class="font-bold text-cyan-100 text-[11px]">九、门户站点对照：削减复利与亡语抉择推演（非引擎运行时）</div>
+        <div class="text-gray-400 italic">官网首领页工坊（#drain-reaper-studio）左栏对照本卷 §8.1，右栏对照《19_SKELETON_REAPER_MYTH.md》§8 / §11.2 / §15.1。它是削减次数滑杆和亡语 / 抉择数值预览，<strong class="text-gray-100">不是</strong>剧情技能战斗、StatusPage 养成页或骷髅 / 死神战役运行时。不得把推演结果写成 MPB-AC / SKR-AC 已通过。本工坊也<strong class="text-gray-100">不是</strong> VOL.03 深渊死神判官的天平裁决（那是 #vol03-boss-contract-studio，对照见《03_BOSS_TACTICS.md》§11），二者不得混同。同页首领工坊已有对照，此处不重复。文首「待落地」与 §8「削减已实装」的分层本批不裁定。</div>
+        <ul class="list-disc pl-4 space-y-1 text-gray-300">
+          <li><strong class="text-gray-100">入口</strong>：/vble/bosses#drain-reaper-studio</li>
+          <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/BossTacticsView.vue（drainSequence / reaperExplosionDamage / reaperChoiceOptions）</li>
+        </ul>
+        <div class="font-bold text-cyan-100 text-[11px]">9.1 已实现（官网展示）</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§8.1 复利公式与比例</td><td class="py-1 pr-2">默认 Lv.3、首领目标、初值 50,000、连放 5 次；V_next = max(1, floor(V_cur * (1 - r)))；Lv.1/2/3 普通 25%/35%/50%，首领 5%/8%/12%；累计 SPP 显示 10 / 55 / 160</td><td class="py-1 pr-2">与本节常量和公式一致，可演示保底 1（例如初值 3、Lv.3 普通）。滑杆 1～120,000 与 1～10 次是台上范围。没有属性下拉，不能演示「指定 HP 才破甲」。现于序列下方增加指定削减属性按钮（HP / MP / 攻击 / 防御 / 魔力 / 精神 / 速度）与「施放【削减】」：仅 Lv.3 且指定 HP 时显示破甲 20% 生效；「目标有效行动」计 1 次，第 2 次后移除；「眩晕/麻痹跳过回合」不计。再次施放是否刷新持续期文档未写，台上重新从 0 计。仍只是展示台</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§8.1 StatusPage / Lv.3 破甲说明</td><td class="py-1 pr-2">Lv.1–2 旁注写显示当前比例及下一级「未取得」预览；Lv.3 写指定 HP 时附加 20% 破甲、持续目标自身 2 次有效行动，且不显示虚构 Lv.4</td><td class="py-1 pr-2">只是文案。没有 StatusPage 四档节点，也没有 Lv.0。现于破甲推演上方加 StatusPage 四档切换（Lv.0 ~ Lv.3）：Lv.0 显示未取得与 Lv.1（未取得）预览，Lv.1 / Lv.2 显示当前比例与下一级（未取得）预览，Lv.3 不显示 Lv.4，并附 §8.1 表中的比例与累计 SPP。§3.2 曾写破甲「持续 2 回合」，本节写「2 次有效行动」；台上跟随本节，两处口径未在此抹平</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">VOL.19 §15.1 亡语公式与三向奖励</td><td class="py-1 pr-2">默认英雄 MaxHP 4,500、Boss MATK 1,200、护盾开、抉择「死战」。和解伤害为 0；死战 / 封印按 floor(0.40×MaxHP)+floor(1.20×MATK)，护盾再乘 0.60，封印再乘 0.50。奖励为和解 40/80/12,000/5,000、死战 20/160/30,000/15,000、封印 30/120/20,000/8,000；后备 AP 显示为出战值的一半</td><td class="py-1 pr-2">与 VOL.19 §15.1 / §11.2 方向一致。护盾是单一开关，未演示防御姿态或其他减伤。封印乘 0.50 跟随 §15.1「伤害减半」；§9.2 写的是「自爆伤害削减 60%」。两处未裁定，不以滑杆改写 VOL.19</td></tr>
+          </tbody>
+        </table></div>
+        <div class="font-bold text-cyan-100 text-[11px]">9.2 未纳入或不得误读</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">其余五项剧情技能、多形态小队接力与阶段锁血</td><td class="py-1 pr-2">本卷 §8.1 声明、§8.2、MPB-AC-04/05</td><td class="py-1 pr-2">不在本工坊。现于削减 / 亡语工坊末尾按 §3.2 原文加 CLONE / PREDICTION / RELOAD / TACTICAL_SWITCH / SOUL_RESONANCE 五张说明卡（定位、机制、Lv.1～3），并写明按 §8 保持未开放养成。现于阶段表上方按 §2.1～§2.4 原文加 170+ 形态门槛、车轮战继承、15 人三队与整顿/团灭接力规则展示；并按 §3.1 / §4.1 / §4.2 原文加获取途径与 SPP 升级消耗/产出展示。现于五项说明卡之后按 §8.2 原文加四类首领阶段/小队接力总表，并按 MPB-AC-04 验收例加阶段锁血与伤害溢出隔离推演（默认 9999 / 500 → 归零、拦截 9499、下一阶段 100% 满血）。现于同区按 MPB-AC-05 加三队接力推演：total_phases 2/4/6/7 切换（仅 &gt;5 开启 3 队 15 人），击破阶段打开【战区整顿面板】可上移/下移调换 Team A/B/C 出战顺序，当前出战小队团灭时切入下一存活队并保留 Boss 当前阶段剩余 HP，三队全灭判定 DEFEAT；并在削减 / 亡语工坊末尾按 §一 原文加系统概述、按 §五 原文逐行照录多形态多小队战斗时序、按 §七 原文加四阶段实施分期、按 §8.3 原文加 MPB-AC-01～05 验收清单；现于 §8.2 阶段接力卡末尾按 §2.4 原文照录队伍轮换、阶段整顿与团灭接力流程图的 mermaid 源码；现于 VOL.18 §一 / §五 / §七 / §8.3 原文卡之后按 §8.1 原文加削减等级、累计消耗与 StatusPage 表现表；§2 摘录卡之后按 VOL.18 §二 原文照录多形态战斗机制（§2.1～§2.4，含 §2.4 mermaid 源码）</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">六形态弱点加价、HP&amp;lt;20% 的 500% 超载、分身隔离、五匙洗牌</td><td class="py-1 pr-2">VOL.19 文首页眉、§6 / §7 / §10、SKR-AC-01/02/05</td><td class="py-1 pr-2">现于体型推演上方按 VOL.19 §7.1～§7.3 原文加分身上限表与隔离/真假识别说明；已在本工坊两栏下方加推演：形态 0～5 按钮与「随机变相」，显示 §3.2 加价属性与倍率；现于该推演上方按 VOL.19 §3.1 原文加六形态定义与外观/加价条文展示；并按 VOL.19 §4.1 / §4.2 原文加三大召徕池与容量/冷却规则展示；并按 VOL.19 §5.1 / §5.2 原文加商店可购魔法表与形态共鸣加成展示；并按 VOL.19 §6 / §8.1 原文加双阶段狂暴阈值与临界自爆结算条文展示；并按 VOL.19 §9.1 / §9.2 / §10.1 原文加三项剧情抉择矩阵与三大掉落/五匙之谜展示；并按 VOL.19 §11.1～§11.3 原文加 SPP/AP/EXP/金币倾斜矩阵与真钥匙宝库二次爆发展示；HP 百分比滑杆，&lt; 20% 显示 500% 超载与分身大阵；体型 small～boss 显示 §7.1 分身上限，攻击分身 / 本体 / 群体攻击按 §7.2 隔离；五匙 Slot 0～4 每次洗牌随机真钥匙。仍只是展示台；并按 VOL.19 §2 原文加双重身份对照表，按 §10.2～§10.5、§11.4 原文加五匙洗牌规则、暗喻线索表、误用惩罚、鉴别途径与结算资格说明；并在三项剧情抉择卡之后按 VOL.19 §9.3 原文加剧情标志位与章节场景联动说明，不建立好感度关系值；并在 §3.1 六形态卡之后按 VOL.19 §3.2 / §3.3 原文加随机变相触发契机、抽取规则与弱点加价表展示，不执行随机抽取；并在双重身份表之前按 VOL.19 §1 原文加系统概述十条、§12.1 完整生命周期时序逐行照录，以及 §15.1 八子系统公式速查表、§15.2 SKR-AC-01～05 与 §14 七阶段实施路线；并在 §8.1 亡语卡之后按 VOL.19 §8.2 原文加全员波及逻辑与战术博弈应对（同归于尽风险与三条破局战术指引）；并在 §7.1～§7.3 分身卡之后按 VOL.19 §3.1、§3.2、§4.1、§六、§7.2、§8.1、§9.2、§10.1、§10.2、§10.4、§11.1 原文照录各节示意图与流程图源码；现于 VOL.19 示意图原文卡之后按 §九 三项分支结算矩阵表与 §11.2 原文加两张抉择矩阵表（上方抉择表与点数表为台上摘录）；现于 §4 召唤体系摘录卡之后按 VOL.19 §四 原文照录全图鉴怪物与既往 Boss 召唤体系（含 §4.1 mermaid 源码）；分身卡之后按 VOL.19 §六 / §七 原文照录双阶段狂暴与体型制约分身机制；§3.2 / §3.3 卡之后按 VOL.19 §三 原文照录六大形态随机流变系统（§3.1～§3.3，含 mermaid 源码与弱点加价表）；§10.2～§10.5 卡之后按 VOL.19 §十 原文照录战利品掉落与五匙辨真（§10.1～§10.5，含 mermaid 源码与钥匙特征表）；§11 卡之后按 VOL.19 §十一 原文照录养成资源结算与点数获取体系（§11.1～§11.4）；§5 卡之后按 VOL.19 §五 原文照录商店可购魔法与形态协同施法（§5.1 / §5.2）</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">全队殉爆团灭、party_wiped_out、专属掉落与 NPC 去向</td><td class="py-1 pr-2">VOL.19 §8.1、SKR-AC-04、§9.2</td><td class="py-1 pr-2">只显示单人承伤与奖励数字，不是战役结算。现于结算器下方加全员推演：4 名队员各有 HP 滑杆与 protect / shell 勾选，「Boss HP 归零 · 结算殉爆」按 §8.1 只波及存活队员、已倒地不追加受创，全员归零发 party_wiped_out 判战败，否则 survived_explosion 险胜；和解不触发自爆并按 §9.2 恢复 50% HP/MP；三向抉择的专属掉落与 NPC 状态按 §9.2 表列出；§8.2 卡之后按 VOL.19 §八 原文照录亡语绝杀临界自爆（§8.1 / §8.2，含 mermaid 源码）</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">同页 #vol03-boss-contract-studio</td><td class="py-1 pr-2">《03_BOSS_TACTICS.md》§11</td><td class="py-1 pr-2"><strong class="text-gray-100">不属于</strong>本工坊，不在此重复首领 / 天平 / 源氏</td></tr>
+          </tbody>
+        </table></div>
+        <div class="font-bold text-cyan-100 text-[11px]">9.3 门户展示验收对照</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对本联合推演工坊，不是引擎，亦不关闭条文冲突）</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">DRS-PORTAL-01</td><td class="py-1 pr-2">削减比例、累计 SPP 与保底 1 的公式可对上 §8.1</td><td class="py-1 pr-2">默认 Lv.3 / 首领 / 初值 50,000 / 连放 5 次：比例 12%、SPP 160，序列为 44,000 → 38,720 → 34,073 → 29,984 → 26,385。初值 3、Lv.3 普通连续两次均为 1。不能把旁注写成 StatusPage 或 MPB-AC 已通过</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">DRS-PORTAL-02</td><td class="py-1 pr-2">亡语承伤与三向奖励可对上 VOL.19 §15.1 / §11.2</td><td class="py-1 pr-2">默认 MaxHP 4,500、MATK 1,200、护盾开、死战时承伤 1,944；和解为 0；切到封印为 972（先 ×0.60 再 ×0.50）。三向奖励数字与 §11.2 一致。§9.2「削减 60%」仍以 VOL.19 正文并存，本批不裁定</td></tr>
+          </tbody>
+        </table></div>
+      <div class="text-[10px] text-gray-500">按 VOL.18 §九～§9.3 原文照录；门户对照说明，展示不代表验收已通过。条文冲突不在此关闭。</div>
+    </div>
     </div>
 
     <!-- 难度分层筛选与检索 -->
