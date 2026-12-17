@@ -2169,6 +2169,23 @@
         </div>
         <div class="text-[10px] text-gray-500">按 VOL.18 §3.2 原文照录五项；削减仍以左栏推演为准。不把五项写成已开放养成。</div>
       </div>
+      <div class="p-3 rounded-lg bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol18-drain-skill-detail-original>
+        <div class="font-bold text-violet-300 text-sm">VOL.18 §3.2 第 3 项【削减】定位、机制与等级成长（原文照录）</div>
+          <div class="font-bold text-cyan-100 text-[11px]">3. 【削减 (Attribute Drain / 维度崩解)】</div>
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>定位：复利衰减百分比削弱。</li>
+            <li>基本机制：按目标当前剩余值扣除 HP/MP 或攻、防、速、精神等属性。每次削弱均基于当前前一次剩余值计算，避免数值归零。</li>
+            <li>Boss 战平衡方案：对普通怪满额削减；对 Boss 生效时转为“抗性衰减模型”，保证数值不被秒杀。</li>
+            <li>等级成长：
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>Lv.1：随机削弱目标 1 项属性当前值的 25%（Boss 生效时衰减为 5%）。</li>
+              <li>Lv.2：可手动指定削减某项特定属性（如定向削攻击或防），削减幅度提升至 35%（Boss 为 8%）。</li>
+              <li>Lv.3 (质变)：削减幅度提升至 50%（Boss 为 12%），若指定削减 HP，额外附加破甲 20% 效果（持续 2 回合）。</li>
+            </ul>
+            </li>
+          </ul>
+        <div class="text-[10px] text-gray-500">按 VOL.18 §3.2 第 3 项原文照录；削减养成仍以左栏推演为准。</div>
+      </div>
       <div class="p-3 rounded-lg bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol18-spp-curve>
         <div class="font-bold text-violet-300 text-sm">📈 §3.1 / §4 剧情技能获取与 SPP 养成曲线（原文展示）</div>
         <div class="text-gray-300">§3.1 不可售卖。获取：主线史诗事件解锁；远古遗迹壁画领悟；隐藏剧情高道德/高难度抉择奖励；击败特定 170+ 多形态 Boss 阶段掉落专属技能秘典。</div>
