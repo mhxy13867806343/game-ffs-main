@@ -309,6 +309,54 @@
         </div>
       </div>
 
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol16-identity-defaults>
+        <div class="font-bold text-amber-300 text-sm">🗿 VOL.16 §1 当前 29 项身份与取得证据 &amp; §2 默认选择决议与优先级（原文展示）</div>
+        <div class="text-gray-300">111条装备目录中，原稿29项为：十二封印12、彩尾8、四遗物4、主角专属5。28项有实际身份，英雄护身符尚无身份且伤害上限方案继续暂缓。只有下列 3身份／4种取得渠道 在本轮所审生产文本中确认；25项未找到取得消费者。这不是对未读动态DB或所有自然路线“绝无来源”的证明。</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr class="text-amber-200 border-b border-slate-700">
+                <th class="py-1 pr-2">身份</th>
+                <th class="py-1 pr-2">当前实际取得消费者</th>
+                <th class="py-1 pr-2">门禁／领取状态</th>
+                <th class="py-1 pr-2">本合同决定</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">2077 apollo_harp 阿波罗之琴</td>
+                <td class="py-1 pr-2">幻影之村地下游吟琴师或新月镇诗人，共用piano_master_reward.gd</td>
+                <td class="py-1 pr-2">8琴mask255、2077/2078/143整套容量预检、piano_master_reward_claimed</td>
+                <td class="py-1 pr-2">保原琴圣整套来源与效果3倍；两位NPC不是两份礼包</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">2079 hermes_sandals 赫尔墨斯靴</td>
+                <td class="py-1 pr-2">phantom_cellar/HermesArmorer，30000G；另oni_palace_2/BlockHermesCoffer</td>
+                <td class="py-1 pr-2">商贩精确purchase_source；宝箱chest_oni_mist_hermes</td>
+                <td class="py-1 pr-2">两渠道与价格保持，不能把“传奇”统一改成全球唯一</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">2086 oni_muramasa 村正</td>
+                <td class="py-1 pr-2">oni_palace_5/BlockMuramasaCoffer</td>
+                <td class="py-1 pr-2">oni_muramasa_defeated只为前置；chest_oni_tomb_muramasa才是领取状态</td>
+                <td class="py-1 pr-2">保原鬼宫单次宝箱，不迁走或用胜利冒领取</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="text-gray-300">其余25项：2100–2110封印11、2111/2112遗物2、2113–2119彩尾7、2120–2124专属5。它们有已批准装备效果，不等于玩家自然可得。2100出现在Boss构造中的HP值、数值 2110 等非身份引用均不算奖励。逐项ID/source/全部静态命中及排除理由见原件，29行CSV保英雄护符null。</div>
+        <div class="text-gray-300">旧一般礼物和琴圣领取消费者使用bool真值转换，不是新严格收据；本轮不偷偷改变旧历史兼容。已有物品、赢Boss、职业解锁、当前持有或私seed均不自动转为新领取凭据。满包重试仍须先真正交付再标记。</div>
+        <div class="font-bold text-amber-200 text-[11px]">§2 默认选择决议与优先级</div>
+        <div class="text-gray-300">采用“保真实旧来源，新增规则只在新命名空间”的路线：</div>
+        <ol class="space-y-1 text-gray-300">
+          <li>1. 保阿波罗琴圣、靴子两来源、村正鬼宫；不改已批准面板、效果、职业、价格或四副手白名单。</li>
+          <li>2. 新彩尾首版只规划7条兑换；银色保留原稿第8映射和村正线索，不创建可消费币或新2086领取渠道。它不是另一种宝箱补领，不拿旧持有或旧胜利兑换银尾。</li>
+          <li>3. 封印祭坛只规划11件新神兵。阿波罗石台作为琴圣来源说明，不扣解封点、不发琴；四石板新增额度 3/3/3/2，总11。这是为保既有阿波罗来源明确作出的项目适配，原文“每块3／共12”不冒称被原样实现，也不留一个无用途点数。</li>
+          <li>4. 首版按 当前周目一次 管理新领取与每色兑换；不擅加账号／跨周目唯一池。不新增刷取概率、八场吉尔伽美什、月球重复神兵、强制新资产或新菜单。</li>
+          <li>5. 当前选择仍是只规划。完整交易/三档/周目协议先固定；物理来源、数值币ID、地图/NPC/遭遇绑定未获证实的部分作为实施前缺项，不能用合同直接生成生产掉落或奖励。</li>
+        </ol>
+        <div class="text-[10px] text-gray-500">按 VOL.16 §1 / §2 原文展示；本卷仍是只规划合同，展示不代表已授予实施。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-emerald-500/30 space-y-3 text-xs" data-vol05-macro-shops>
         <div class="font-bold text-emerald-300 text-sm">🏪 VOL.05 §3 宏观经济与城镇商店进阶货架（原文展示）</div>
         <div class="text-gray-300">§3.1 Gold Drop = BaseGold × (1 + BattleDangerLevel / 10) × Multiplier。普通战斗平均：前中期 20～200 Gil，后期 500～2000 Gil，虚无与 EX 迷宫可达 5000～10000 Gil。全域回购折旧按原购入价 50%。掷金击为终局通货紧缩调控阀。</div>
