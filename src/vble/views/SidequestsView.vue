@@ -428,6 +428,22 @@
             </div>
             <div class="text-gray-300">大师回报：成为钢琴大师后，前往巴利亚城镇拜访隐退的吟游诗人，正式传授「英雄之歌」（Hero's Song，战斗中全员攻防精神与等级每轮持续自动递增）。</div>
             <div class="text-[10px] text-gray-500">按 VOL.07 §3 原文展示；上方顺序考级仍是展示台。</div>
+            <div class="space-y-1 text-xs pt-1" data-vol07-piano-section-original>
+              <div class="font-bold text-cyan-100 text-[11px]">VOL.07 §3 全球城镇钢琴大师考级（原文照录）</div>
+    <div class="text-gray-300 leading-relaxed">在世界各大城镇的酒馆或民宅中，摆放着 8 架不同年代的名贵钢琴。主角每弹奏一架钢琴，钢琴造诣提升一阶：</div>
+    <ol class="list-decimal pl-4 space-y-1 text-gray-300">
+      <li><strong class="text-gray-100">Tier 1 (宁静村)</strong>：断断续续的单音练习曲。</li>
+      <li><strong class="text-gray-100">Tier 2 (沃鲁斯王都)</strong>：基础和弦奏鸣。</li>
+      <li><strong class="text-gray-100">Tier 3 (卡尔纳克)</strong>：欢快的民间舞曲。</li>
+      <li><strong class="text-gray-100">Tier 4 (贾科尔城镇)</strong>：优美的行板小夜曲。</li>
+      <li><strong class="text-gray-100">Tier 5 (雷格斯要塞)</strong>：复杂的快板变奏曲。</li>
+      <li><strong class="text-gray-100">Tier 6 (穆亚村庄)</strong>：深沉的哀伤挽歌。</li>
+      <li><strong class="text-gray-100">Tier 7 (幻影隐秘之村)</strong>：高难度即兴交响华彩。</li>
+      <li><strong class="text-gray-100">Tier 8 (海盗密窟深处)</strong>：<strong class="text-gray-100">达到 Piano Master 最高境界！</strong></li>
+    </ol>
+    <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">大师回报</strong>：成为钢琴大师后，前往巴利亚城镇拜访隐退的吟游诗人，他将惊叹于你的琴艺，正式传授吟游诗人的最强绝技——<strong class="text-gray-100">“英雄之歌”（Hero's Song，战斗中全员攻防精神与等级每轮持续自动递增）</strong>。</div>
+              <div class="text-[10px] text-gray-500">原文照录 VOL.07 §3 导语、八阶考级与大师回报全文，含上方摘录省略的「他将惊叹于你的琴艺」与「吟游诗人的最强绝技」。上方卡片仍是顺序考级展示台。</div>
+            </div>
           </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-rose-500/30 space-y-2 text-xs" data-vol07-coliseum-casino>
             <div class="font-bold text-rose-300 text-sm">🏟️ VOL.07 §4 古代斗技场与娱乐城博彩系统（原文展示）</div>
