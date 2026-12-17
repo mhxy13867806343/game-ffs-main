@@ -1452,6 +1452,63 @@
       </div>
 
 
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-fuchsia-500/30 space-y-2 text-xs" data-vol18-overview-acceptance>
+        <div class="font-bold text-fuchsia-300 text-sm">📜 VOL.18 §一 系统概述、§五 战斗时序、§七 实施分期与 §8.3 验收标准（原文展示）</div>
+        <div class="font-bold text-fuchsia-200 text-[11px]">§一 系统概述与设计目标</div>
+        <div class="text-gray-300">为了支撑游戏后期（170 级及以上）的长线养成体验与高阶战术策略深度，本项目引入：</div>
+        <ol class="space-y-1 text-gray-300">
+          <li>1. 多形态 Boss 连战系统：将高难 Boss 战升级为跨越 2~7 个形态的持久车轮战，形态数量大于 5 的战斗需调配 3 支队伍（共 15 人）轮番接力，打破单一主力阵容通关的固化思维。</li>
+          <li>2. 剧情专属技能系统：提供具有极高战术价值（克隆、重载、预判、削减、阵线交接、战意共鸣）的特殊能力，并配套专属剧情技能点（Story Skill Point），实现剧情探索度直接转化为战斗战术维度的正向反馈。</li>
+        </ol>
+        <div class="font-bold text-fuchsia-200 text-[11px]">§五 多形态多小队战斗时序图</div>
+        <ol class="space-y-0.5 font-mono text-[11px] text-gray-300">
+          <li>Player-&gt;&gt;BM: 发起 170+ Boss 挑战 (指定 TeamA 首发)</li>
+          <li>BM-&gt;&gt;Boss: 载入形态 1 (Phase 1)</li>
+          <li>BM-&gt;&gt;TeamA: 部署入场</li>
+          <li>loop Phase 1 激战</li>
+          <li>TeamA-&gt;&gt;Boss: 技能与攻击</li>
+          <li>Boss-&gt;&gt;TeamA: 模组攻击 / AOE</li>
+          <li>（结束）</li>
+          <li>Note over BM: Phase 1 血量归零</li>
+          <li>BM-&gt;&gt;Boss: 播放阶段转换动画</li>
+          <li>BM-&gt;&gt;UI: 呼出【战区整顿面板】</li>
+          <li>alt 玩家选择保留当前队伍</li>
+          <li>Player-&gt;&gt;UI: 确认保持 TeamA 出战 (使用药品补给)</li>
+          <li>UI-&gt;&gt;BM: 继承 TeamA 当前 HP/MP</li>
+          <li>else 玩家选择轮换生力军</li>
+          <li>Player-&gt;&gt;UI: 切换为 TeamB (备用生力军)</li>
+          <li>UI-&gt;&gt;BM: 唤出 TeamB (全满状态进场)</li>
+          <li>（结束）</li>
+          <li>BM-&gt;&gt;Boss: 激活形态 2 (Phase 2, 强化攻击模组)</li>
+          <li>BM-&gt;&gt;TeamB: 战斗开始</li>
+        </ol>
+        <div class="font-bold text-fuchsia-200 text-[11px]">§七 实施分期规划 (Roadmap)</div>
+        <ul class="space-y-0.5 text-gray-300">
+          <li class="font-bold text-gray-200">1. 第一阶段：核心战斗状态机与多形态切换</li>
+          <li class="pl-4">· 扩充 BattleManager，支持 Phase 1 -&gt; Phase N 连续切换不重置战斗。</li>
+          <li class="pl-4">· 实现伤害结算、血条阶段刷新与转场动画播放。</li>
+          <li class="font-bold text-gray-200">2. 第二阶段：多小队编成与整顿交互</li>
+          <li class="pl-4">· 构建 3 队 15 人阵型配置数据模型。</li>
+          <li class="pl-4">· 制作阶段通关后的【战区整顿面板】（队伍轮换、背包快速补给UI）。</li>
+          <li class="pl-4">· 实现队伍全灭时的“团灭接力”进场逻辑。</li>
+          <li class="font-bold text-gray-200">3. 第三阶段：六大剧情技能机制与 UI 呈现</li>
+          <li class="pl-4">· 编写克隆技能的“技能窃取”解析器。</li>
+          <li class="pl-4">· 编写预判系统的“AI 意图透视”浮层。</li>
+          <li class="pl-4">· 编写削减系统的“当前值复利衰减”计算器。</li>
+          <li class="font-bold text-gray-200">4. 第四阶段：剧情技能点与升级界面</li>
+          <li class="pl-4">· 接入角色属性面板与剧情技能养成页签。</li>
+          <li class="pl-4">· 配置首批 170+ Boss（最终 Boss 7 形态、隐藏 Boss 6 形态）的阶段数据。</li>
+        </ul>
+        <div class="font-bold text-fuchsia-200 text-[11px]">§8.3 验收标准（Acceptance Criteria）</div>
+        <ul class="space-y-1 text-gray-300">
+          <li>MPB-AC-01（复利衰减与正值保底 1）：对当前 HP 为 3 的普通敌人施放 Lv.3【削减】（50%），计算 ⌊3 × 0.5⌋ = 1；再次施放时 max(1, ⌊1 × 0.5⌋) = 1，目标 HP 恒定保留 1，不得因削减直接触发 0 HP 死亡结算。</li>
+          <li>MPB-AC-02（Lv.3 破甲触发条件与持续期）：仅当 Lv.3【削减】指定属性为 HP 时才挂载 20% 破甲状态，且在目标完成第 2 次有效行动（眩晕/麻痹跳过回合不计为有效行动）后立即移除；指定 MP 或其他五维属性时不得误挂破甲。</li>
+          <li>MPB-AC-03（StatusPage 削减养成说明四等级换行与边界）：StatusPage 中仅 ATTR_DRAIN 节点高度设为 230 并动态渲染 Lv.0~Lv.3 四档文本（直接读取 BattleAttributeDrain 常量，Lv.3 满级不生成 Lv.4 预览）；其余 5 个未开放剧情技能保持原文本、原高度与禁用态不变。</li>
+          <li>MPB-AC-04（阶段锁血与伤害溢出隔离）：在多形态 Boss 战中，若玩家单次攻击造成 9999 伤害而当前阶段剩余 HP 仅为 500，当前阶段 HP 归零并立即拦截剩余 9499 伤害，下一阶段新血条必须以 100% 满血初始化。</li>
+          <li>MPB-AC-05（&gt;5 阶段三队接力与阶段整顿）：当且仅当 total_phases &gt; 5 时开启 3 队 15 人编制；任一阶段击破后弹出【战区整顿面板】允许调换 Team A/B/C 出战顺序；当前出战小队团灭时自动切入下一支存活小队并保留 Boss 当前阶段剩余 HP。</li>
+        </ul>
+        <div class="text-[10px] text-gray-500">按 VOL.18 §一 / §五 / §七 / §8.3 原文展示；§五 时序逐行照录（省略参与者声明）。验收条目只是清单，不代表 MPB-AC 已通过。</div>
+      </div>
     </div>
 
     <!-- 难度分层筛选与检索 -->
