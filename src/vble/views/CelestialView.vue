@@ -799,6 +799,26 @@
         <div class="p-1.5 rounded bg-slate-900/90 border border-amber-600/50 text-amber-200 md:col-span-2">25 终焉神威绝对态</div>
       </div>
       <div class="text-gray-300 text-xs">§6.3 太阳镜·同调心控：变为形态 21～24 时长成主角 A 外貌，该主角获 SOLAR_ENTHRALLED；能力同步太阳级，攻击必中、不自残、专攻其余队友。其余队友全灭则即时 Game Over；不可用常规解异常秒解。破法：集火太阳本体在 1 轮内造成当前形态最大 HP 的 5%～10% 或破盾，拟态击碎后心控解除。倒地队友仍可用正规复活手段拉起。</div>
+      <div class="space-y-1 text-xs" data-vol09-solar-core-rules-original>
+        <div class="font-bold text-cyan-100 text-[11px]">§6.1 核心战斗参数与行动规则、§6.2 形态系统导语（原文照录）</div>
+        <div class="font-bold text-cyan-100 text-[11px]">6.1 核心战斗参数与行动规则</div>
+        <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+          <li>HP 规格：360,000（阶段多形态共用动态核心血池）。</li>
+          <li>行动次数 (Action Economy)：每回合拥有独立 5 次行动点数（5 Actions Per Turn）。
+            <ul class="list-disc pl-5 space-y-0.5">
+              <li>可以连续编织普通物理特技、大范围神阶法术、状态诅咒、形态变换与形态特权技。</li>
+            </ul>
+          </li>
+          <li>全技能库 (Omniscient Skill Library)：
+            <ul class="list-disc pl-5 space-y-0.5">
+              <li>无论处于何种形态，太阳均拥有调用游戏中所有攻击特技、辅助魔法、禁忌奥义的权限。</li>
+            </ul>
+          </li>
+        </ul>
+        <div class="font-bold text-cyan-100 text-[11px]">6.2 25 种多相动态形态系统 (25 Shifting Forms)</div>
+        <div class="text-gray-300">在战斗回合推进中，太阳在每回合初或受到关键创伤时，会在 25 种形态中随机变换：</div>
+        <div class="text-[10px] text-gray-500">按 VOL.09 §6.1 与 §6.2 导语原文照录；25 形态表见上方形态卡。上方摘录不改写本条。</div>
+      </div>
       <div class="font-bold text-gray-200 text-[11px]">§6 终焉神威：太阳概览图（原文照录）</div>
       <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol09-solar-overview-diagram>              ┌──────────────────────────────────────────────┐
               │          终焉神威：太阳 (Sol Invictus)       │
