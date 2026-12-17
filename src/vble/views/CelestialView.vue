@@ -672,6 +672,13 @@
         <div class="font-bold text-cyan-100 text-[11px]">VOL.09 §3 第一阶段导语（原文照录）</div>
         <div class="text-gray-300">八大水晶是维持虚空城空间稳定的古代核心，散布于虚空城迷宫的不同深度区域，需要玩家逐一探索探明。</div>
       </div>
+        <div class="font-bold text-cyan-100 text-[11px]">3.1 探索与交互机制（原文照录）</div>
+        <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+          <li>非踩雷遇敌：水晶以独立的实体光华神像形态矗立于地图特定坐标，作为地图可见交互对象。</li>
+          <li>对话触发：玩家必须移动至水晶前触发对话剧情。水晶发出低鸣警示，确认后进入独立单体 Boss 战。</li>
+          <li>单兵突破：8 场战斗均为 1 对多（主角队伍对战单一水晶实体）的单体决战，击破一个水晶后该区域虚空屏障消散，开启通往更深层的甬道。</li>
+        </ul>
+        <div class="text-[10px] text-gray-500">按 VOL.09 §3.1 原文照录；下方 §3.1 一行是摘录。</div>
       <div class="text-gray-300 text-xs space-y-1">
         <div>§3.1 探索与交互：水晶以独立实体光华神像矗立于地图特定坐标；玩家移动至水晶前触发对话，确认后进入独立单体 Boss 战；8 场均为 1 对多（队伍对战单一水晶实体），击破后该区域虚空屏障消散。</div>
         <div>层区对照：一层潮汐回廊→水；二层熔岩炉心→火；三层地脉断层→土；四层森罗树界→木；五层极光神殿→光明；六层永夜深渊→黑暗；七层风暴断崖→风；八层鸣雷天顶→雷。</div>
@@ -751,6 +758,42 @@
           <div class="font-bold text-white">土之守护 (Earth)</div>
           <div class="text-gray-300">重力控制 / 破阵强攻。强制嘲讽我方单体攻击，释放大地震与单体濒死重力压制。</div>
         </div>
+      </div>
+      <div class="space-y-1 text-xs" data-vol09-element-guardians-original>
+        <div class="font-bold text-cyan-100 text-[11px]">§4.2 五位五行守护（原文照录）</div>
+        <ul class="list-disc pl-5 space-y-1 text-gray-300">
+          <li>金之守护 (Metal)：
+            <ul class="list-disc pl-5 space-y-0.5">
+              <li>定位：重甲盾卫 / 反击之壁。</li>
+              <li>特性：常驻高额物理减伤与物理反弹；为全队提供钢铁护盾。</li>
+            </ul>
+          </li>
+          <li>木之守护 (Wood)：
+            <ul class="list-disc pl-5 space-y-0.5">
+              <li>定位：阵眼核心治疗 / 解除负面。</li>
+              <li>特性：每回合为全体五行回复固定百分比生命，并定期净化全场负面状态（优先集火击杀目标）。</li>
+            </ul>
+          </li>
+          <li>水之守护 (Water)：
+            <ul class="list-disc pl-5 space-y-0.5">
+              <li>定位：法术屏障 / 寒冰控制。</li>
+              <li>特性：为全队提供魔法反射与护盾，释放群体冰冻与降速迟缓 (Slow)。</li>
+            </ul>
+          </li>
+          <li>火之守护 (Fire)：
+            <ul class="list-disc pl-5 space-y-0.5">
+              <li>定位：极意狂暴炮台。</li>
+              <li>特性：随着队伍减员或木灵滋养，法术爆发伤害递增，施展全屏地狱业火。</li>
+            </ul>
+          </li>
+          <li>土之守护 (Earth)：
+            <ul class="list-disc pl-5 space-y-0.5">
+              <li>定位：重力控制 / 破阵强攻。</li>
+              <li>特性：强制嘲讽我方单体攻击，释放大地震与单体濒死重力压制。</li>
+            </ul>
+          </li>
+        </ul>
+        <div class="text-[10px] text-gray-500">按 VOL.09 §4.2 五行守护条目原文照录；上方守护卡为摘录。</div>
       </div>
       <div class="font-bold text-gray-200 text-[11px]">§4.2 五行相生生克环示意图（原文照录）</div>
       <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol09-five-elements-diagram>           [木灵 (Wood)] ──(生命滋养)──&gt; [火灵 (Fire)]
