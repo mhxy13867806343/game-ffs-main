@@ -1788,6 +1788,78 @@
         <div class="text-gray-300">§2.4 击破形态后进入战区整顿：可保留当前队、切换待命队、或背包补给。当前队全灭时待命队接力且 Boss 保持残血；仅 15 人全灭才 Game Over。</div>
         <div class="text-[10px] text-gray-500">按 VOL.18 §2.1～§2.4 原文展示；下方 §8.2 阶段表与推演仍以合同表为准。</div>
       </div>
+      <div class="p-3 rounded-lg bg-slate-950/85 border border-sky-500/30 space-y-2 text-xs" data-vol18-phase-rules-original>
+        <div class="font-bold text-sky-300 text-sm">VOL.18 §二 170+ 级高阶多形态 Boss 战斗机制（原文照录）</div>
+        <div class="font-bold text-cyan-100 text-[11px]">2.1 形态与触发规则</div>
+        <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+          <li>生效门槛：Boss 等级 ≥ 170 级。</li>
+          <li>涵盖范围：</li>
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>主线最终 Boss（Final Boss）</li>
+            <li>隐藏世界 Boss（Secret / Hidden Boss）</li>
+            <li>重大高难度剧情分支 Boss（Scenario Boss）</li>
+          </ul>
+          <li>形态阶级：</li>
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>范围：最低 2 形态，最高 7 形态。</li>
+            <li>强度规则：形态逐阶递增。每一阶形态拥有独立的血量槽、行动点数（AP）、攻击模组、被动抗性机制及专属演出。</li>
+          </ul>
+        </ul>
+        <div class="font-bold text-cyan-100 text-[11px]">2.2 车轮战与状态继承</div>
+        <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+          <li>连战机制：击败形态 N 后，战斗不脱离场景，即刻触发形态转换动画并进入形态 N+1 的对决。</li>
+          <li>状态持久化（不自动回满）：</li>
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>我方状态：全员的当前生命值（HP）、魔法值（MP）、怒气/战意值、正负面持续 Buff/Debuff 均完整继承至下一形态。</li>
+            <li>阵中恢复要求：玩家必须依靠战斗内的技能治愈、药品道具使用或特定换人被动，在战斗过程中维持团队续航。</li>
+          </ul>
+        </ul>
+        <div class="font-bold text-cyan-100 text-[11px]">2.3 三队 15 人多小队编组体系</div>
+        <div class="text-gray-300">当 Boss 的形态总数 &gt; 5（即 6 形态或 7 形态顶级 Boss）时，自动强制启用【多小队战区编组】：</div>
+        <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+          <li>编队规模：3 支小队（Team A、Team B、Team C），每小队 5 名角色，共计 15 名参战角色。</li>
+          <li>首发出战选择：开战前弹出战术编组面板，玩家可自由挑选由哪一支小队担任首发。</li>
+        </ul>
+        <div class="font-bold text-cyan-100 text-[11px]">2.4 队伍轮换、阶段整顿与团灭接力机制</div>
+        <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+    Start([Boss 开战: 选定首发队伍]) --&gt; Combat[当前形态战斗中]
+    Combat --&gt;|当前小队全灭| WipeCheck{是否还有待命队伍?}
+    WipeCheck --&gt;|是: 团灭接力| ForceSwap[待命队伍立刻进场接力&lt;br/&gt;Boss 保持当前形态残血]
+    WipeCheck --&gt;|否: 全军覆没| GameOver([战斗失败 Game Over])
+    ForceSwap --&gt; Combat
+
+    Combat --&gt;|成功击破当前形态| PhaseClear[阶段通关结算]
+    PhaseClear --&gt; FinalCheck{是否为最终形态?}
+    FinalCheck --&gt;|是| Victory([彻底胜利 结算奖励])
+    FinalCheck --&gt;|否| RestUI[战前整顿与换人决策]
+    
+    RestUI --&gt; Choice{玩家决策}
+    Choice --&gt;|保持当前队| NextPhase1[继承状态 迎战下一形态]
+    Choice --&gt;|切换待命队伍| NextPhase2[换上新满状态队伍 迎战]
+    Choice --&gt;|战前补给| Inventory[使用非战斗消耗品回血/回蓝]
+    Inventory --&gt; RestUI
+    NextPhase1 --&gt; Combat
+    NextPhase2 --&gt; Combat</pre>
+        <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+          <li>击破后战术决策（整顿面板）：</li>
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>每当击破 Boss 一个形态后，游戏暂停并进入【战区整顿】界面。</li>
+            <li>玩家可选择：</li>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>保留当前队伍继续进攻；</li>
+              <li>切换为待命队伍（Team B 或 Team C）接力迎战；</li>
+              <li>背包补给：可使用背包内的补给品（绷带、灵药等）对上阵或待命队员进行治疗。</li>
+            </ul>
+          </ul>
+          <li>团灭接力机制（容错保障）：</li>
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>若当前场上队伍不幸全灭，不直接判定 Game Over。</li>
+            <li>系统将自动呼叫下一支存活的备用队伍进场，Boss 保持当前形态所剩的残余血量，形成前仆后继的史诗救援战。</li>
+            <li>仅当 3 支队伍（15 人）全部阵亡时，判定最终战败。</li>
+          </ul>
+        </ol>
+        <div class="text-[10px] text-gray-500">按 VOL.18 §二 原文照录（含 §2.4 mermaid 源码）；上方 §2 卡为台上摘录；不是可运行的战斗。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-3 text-xs" data-vol18-phase-relay>
         <div class="font-bold text-cyan-300 text-sm">⚔️ §8.2 多形态 Boss 阶段数与小队接力 · MPB-AC-04 阶段锁血（原文展示）</div>
         <div class="text-gray-300">根据第三章规则，当 BossEncounterData.total_phases &gt; 5 时，BattleManager 自动激活 3 小队 15 人车轮战接力模式（enable_multi_party_relay = true）。</div>
