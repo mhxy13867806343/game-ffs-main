@@ -497,6 +497,17 @@
               </tbody></table></div>
           <div class="text-[10px] text-gray-500">按 VOL.25 §7 原文照录；各项仍为待裁定，展示原文不表示冲突已关闭。上方卡片是台上摘录，完整条目与当前兜底以本节原文为准。</div>
         </div>
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-700 space-y-2 text-xs" data-vol25-ledger-portal-notes-original>
+          <div class="font-bold text-cyan-300 text-sm">VOL.25 §7 总账下方门户对照说明（原文照录）</div>
+          <div class="font-bold text-cyan-100 text-[11px]">25_MASTER_GAME_DESIGN_DOCUMENT.md §7</div>
+          <div class="text-gray-400 italic">官网系统页工坊（v2.2.368，#vol25-ledger-studio）有本表的展示页签，完整条目与「当前兜底」仍以<strong class="text-gray-100">本节表格</strong>为准。现于页签总账卡片下方按 §7 原文照录本表，各项仍为待裁定，照录不表示冲突已关闭。并在其后再按 §3 / §5 原文照录主干白皮书导航索引与 27 卷编目矩阵。页签已列入 DNG-C01～02；个别兜底措辞若更绝对，<strong class="text-gray-100">不得</strong>当作本表冲突已关闭。同一工坊的存档迁移与通关评级对照写在《08_SYSTEM_ARCHITECTURE.md》<strong class="text-gray-100">§10</strong>，本节不转抄。阅览室检索与跳转用法见本卷 <strong class="text-gray-100">§8</strong>。；同一页签两栏下方按 §1 / §2 原文照录三大核心支柱与核心游玩主循环（含 ASCII 图与 mermaid 源码）；其后按 §6 / §6.1 原文照录五层架构依赖有向无环图（mermaid 源码）与规范优先级裁决铁律</div>
+          <ul class="list-disc pl-4 space-y-1 text-gray-300">
+            <li><strong class="text-gray-100">入口</strong>：一致性总账页签 /vble/systems#vol25-ledger-studio</li>
+          </ul>
+          <div class="font-bold text-cyan-100 text-[11px]">MASTER_GAME_DESIGN_DOCUMENT.md §7（同名别名文件中的较早说明）</div>
+          <div class="text-gray-400 italic">官网系统页工坊（v2.2.368）有本表的展示页签，完整条目与「当前兜底」仍以<strong class="text-gray-100">本节表格</strong>为准。页签未列入 DNG-C01～02，且个别兜底措辞更绝对，<strong class="text-gray-100">不得</strong>当作本表冲突已关闭。同一工坊的存档迁移与通关评级对照写在《08_SYSTEM_ARCHITECTURE.md》<strong class="text-gray-100">§10</strong>，本节不转抄。阅览室检索与跳转用法见本卷 <strong class="text-gray-100">§8</strong>。</div>
+          <div class="text-[10px] text-gray-500">两份文件的说明原文并排列出；「页签已列入 DNG-C01～02」与「页签未列入 DNG-C01～02」的差异照录保留，不作裁决。展示原文不表示 §7 冲突已关闭。</div>
+        </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-700 space-y-2 text-xs" data-vol25-catalog-index-original>
           <div class="font-bold text-cyan-300 text-sm">VOL.25 §3 新世界主干白皮书矩阵与导航索引、§5 全域 27 卷白皮书完整编目矩阵（原文照录）</div>
           <div class="font-bold text-cyan-100 text-[11px]">3. 新世界主干白皮书矩阵与导航索引 (Master Whitepapers Index)</div>
