@@ -631,6 +631,14 @@
         <li class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300"><span class="text-violet-200 font-bold">7. 【尾声演出】光暗双界法则回流</span> (两界秩序复苏 / 终极通关结算)</li>
       </ol>
       <div class="text-[10px] text-gray-500">按 VOL.09 §1 原文与流转图展示；各阶段数值与机制见本页对应展台。</div>
+      <div class="font-bold text-gray-200 text-[11px]">§1 剧情衔接与关卡流转图（mermaid 源码照录）</div>
+      <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol09-phase-flow-graph>flowchart TD
+    EmperorDefeat["【剧情前置】帝国皇帝决战落幕&lt;br/&gt;(言昭肉身崩解 / 次元边界坍塌撕裂)"] --&gt; VoidCastleEntry["【第一阶段】坠入次元虚空城&lt;br/&gt;(超绝难度地宫 / 怪物全特技 / 1%~5%最大HP削减诅咒)"]
+    VoidCastleEntry --&gt; EightCrystals["【第一阶段·核心探索】八大水晶封印破除&lt;br/&gt;(分散在虚空城各处 / 地图对话单挑 / 全特技技能库)"]
+    EightCrystals --&gt; FiveElements["【第二阶段·阵眼决战】五行圣所&lt;br/&gt;(金木水火土同台群战 / 遭遇对话即战 / 相生相克)"]
+    FiveElements --&gt; NinePlanets["【第三阶段·星轨决战】九大行星异次元星轨&lt;br/&gt;(水/金/地/火/木/土/天王/海王/冥王专属星体场景连战)"]
+    NinePlanets --&gt; SolarCore["【第四阶段·终焉决战】日核天座：太阳 (Sol Invictus)&lt;br/&gt;(每回合5动 / 25种随机形态 / 全技能掌握 / 拟态主角心控)"]
+    SolarCore --&gt; TrueEnding["【尾声演出】光暗双界法则回流&lt;br/&gt;(两界秩序复苏 / 终极通关结算)"]</pre>
     </div>
     <!-- VOL.09 §2.1 整体强度与全特技 -->
     <div class="p-4 rounded-2xl bg-slate-950/90 border border-rose-500/30 space-y-2 text-xs" data-vol09-intensity>
