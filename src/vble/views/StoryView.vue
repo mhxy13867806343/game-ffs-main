@@ -883,6 +883,10 @@
 
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2.5">
           <div class="font-bold text-cyan-300 text-sm">🎨 VOL.24 §六 场景动态实例化状态机 &amp; 补充色盘 (`CRYSTAL` / `EMPIRE`)</div>
+          <div class="space-y-1 text-xs" data-vol24-palette-intro-original>
+            <div class="font-bold text-cyan-100 text-[11px]">VOL.24 §6.1 补充色盘参数导语（原文照录）</div>
+            <div class="text-gray-300">§2.2 表格第 27、28 章引用了 PALETTE_CRYSTAL 与 PALETTE_EMPIRE，在此补齐其 CanvasModulate 标准值：</div>
+          </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div
               v-for="pal in vol24ExtraPalettes"
