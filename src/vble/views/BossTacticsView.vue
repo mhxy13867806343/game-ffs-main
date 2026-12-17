@@ -2166,6 +2166,24 @@
         <div class="text-[10px] text-gray-500">按 VOL.03 §8.1～§8.2 原文展示。</div>
         <div class="text-gray-400 italic">官网天平阈值与反击熔断条文对照见本卷 §11。推演台只有 ΔHP/ΔMP 滑杆，没有回合计数或反击堆栈交互，不能写成 BOS-AC-04 已通过。</div>
       </div>
+      <div class="p-3 rounded-lg bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs" data-vol03-phase-shift-original>
+        <div class="font-bold text-cyan-300 text-sm">VOL.03 §8 阶段切换与反击熔断规则（原文照录）</div>
+        <div class="font-bold text-cyan-100 text-[11px]">8.1 阶段切换（Phase Shift）判定优先级</div>
+        <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+          <li>生命阈值触发：当首领当前 HP 跨过阶段阈值（如 70% / 40%）时，在当前行动完全结算完毕后立即插入阶段转换演出，清除首领身上的短期控制状态（睡眠/麻痹/沉默），但不重置回合限制计数器。</li>
+          <li>形态复活触发（如古代始祖龙 Form 5）：前四形态总 HP 6,400 归零时不进入战斗胜利结算，而是锁血 1 并切换至独立 HP 池（2,500 HP，不死系标签生效）。</li>
+          <li>天平裁决触发（深渊死神判官）：每满 5 回合（turn % 5 == 0）在回合初比对全队存活成员的 HP% 最大差值 Δ_HP 与 MP% 最大差值 Δ_MP：
+            <div class="font-mono text-amber-100">max(Δ_HP, Δ_MP) &gt; 30% ⟹ 立即对差值最大者施放【灵魂断头台】</div>
+          </li>
+        </ol>
+        <div class="font-bold text-cyan-100 text-[11px]">8.2 反击熔断堆栈规则（对齐 §4）</div>
+        <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+          <li>每次主动行动初始化 counter_depth = 0。</li>
+          <li>任意一方因受击触发反击时，counter_depth += 1。</li>
+          <li>当 counter_depth &gt;= 3 时，后续一切反击判定直接跳过并输出调试日志 COUNTER_STACK_CAP_REACHED，防止无限互反死锁。</li>
+        </ul>
+        <div class="text-[10px] text-gray-500">按 VOL.03 §8.1 / §8.2 原文照录；公式改写为单行可读形式。上方卡片为摘录。</div>
+      </div>
       <div class="p-3 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol03-cross-acceptance>
         <div class="font-bold text-amber-300 text-sm">⚖️ VOL.03 §9 跨卷一致性待裁定事项与 §10 验收标准（原文展示）</div>
         <div class="font-bold text-amber-200 text-[11px]">§9 跨卷一致性待裁定事项</div>
