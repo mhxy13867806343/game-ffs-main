@@ -455,6 +455,21 @@
             </div>
           </div>
         </div>
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-700 space-y-2 text-xs" data-vol25-consistency-ledger-original>
+          <div class="font-bold text-cyan-300 text-sm">VOL.25 §7 全域跨卷一致性待裁定总账（原文照录）</div>
+            <div class="text-gray-300">汇总本轮各卷审查发现的跨文档口径差异，供策划与主程统一裁定：</div>
+            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">类别</th><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">所在卷</th><th class="py-1 pr-2">核心差异摘要</th><th class="py-1 pr-2">当前兜底规则</th></tr></thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">叙事</td><td class="py-1 pr-2">WLD-C01</td><td class="py-1 pr-2">VOL.01 / VOL.10</td><td class="py-1 pr-2">12 章 96 节拍（FF5 致敬稿）vs 30 章编年（VOL.10）vs 实机 12 章 44 节拍（mainStoryBeatsConfig.ts）</td><td class="py-1 pr-2">实机节拍与门禁以 44 节拍为唯一真源</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">叙事</td><td class="py-1 pr-2">WLD-C02</td><td class="py-1 pr-2">VOL.01 / VOL.05 / VOL.13</td><td class="py-1 pr-2">主角中英命名混用（Sol/黎川、Nacht/纳哈特、Sarah/塞拉/昼隐、Aigis/艾吉斯）</td><td class="py-1 pr-2">以内部角色 ID（nahart/serah/aigis）映射</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">职业</td><td class="py-1 pr-2">JOB-C01</td><td class="py-1 pr-2">VOL.04 / VOL.14</td><td class="py-1 pr-2">职业总数存在 48 类（VOL.04 §1）、49 职（VOL.14 §2）、26 大（注释）、21 个（jobsConfig.ts 实录）四种说法</td><td class="py-1 pr-2">裁定前 UI 不展示未核实的固定职业总数</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">经济</td><td class="py-1 pr-2">ECO-C01~05</td><td class="py-1 pr-2">VOL.05 / VOL.07</td><td class="py-1 pr-2">诸神之黄昏通用/专属同名、纳哈特加成 50% vs 40%、调合配方表与 mixRecipes.ts 不同源、万灵药商店 vs 赌场</td><td class="py-1 pr-2">见 VOL.05 §7 逐项建议</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">地宫</td><td class="py-1 pr-2">DNG-C01~02</td><td class="py-1 pr-2">VOL.02 / VOL.04 / VOL.05</td><td class="py-1 pr-2">水晶解锁职业归属与 jobsConfig.ts 批次差异；诸神之黄昏神龙守护 vs 暗黑巴哈姆特守护</td><td class="py-1 pr-2">以 jobsConfig.ts 为准</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">首领</td><td class="py-1 pr-2">BOS-C01~03</td><td class="py-1 pr-2">VOL.03 / VOL.23</td><td class="py-1 pr-2">吉尔伽美什 8 战 vs 6 战；翼手龙弱火 vs 弱雷；克拉肯水下大殿属远期规划，不入 VOL.23 首版坠星礁</td><td class="py-1 pr-2">VOL.23 首版严格维持无战斗陆地礁岛</td></tr>
+              </tbody></table></div>
+          <div class="text-[10px] text-gray-500">按 VOL.25 §7 原文照录；各项仍为待裁定，展示原文不表示冲突已关闭。上方卡片是台上摘录，完整条目与当前兜底以本节原文为准。</div>
+        </div>
         <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol25-pillars-loop-original>
           <div class="font-bold text-amber-300 text-sm">VOL.25 §1 顶层设计哲学与三大核心支柱、§2 核心游玩主循环（原文照录）</div>
           <div class="font-bold text-amber-200 text-[11px]">1. 顶层设计哲学与三大核心支柱 (Core Design Pillars)</div>
