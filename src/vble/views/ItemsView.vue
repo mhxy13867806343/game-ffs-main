@@ -1558,6 +1558,12 @@
           </div>
         </div>
       </div>
+        <div class="p-3 rounded-lg bg-slate-950/85 border border-emerald-500/30 space-y-2 text-xs" data-vol05-mix-notes-original>
+          <div class="font-bold text-emerald-300 text-sm">VOL.05 §2 调合引言与表后官网对照说明（原文照录）</div>
+          <div class="text-gray-300">药师通过“调合（Mix）”指令，可在战斗中将两件普通道具瞬时融合为逆转战局的生体灵药：</div>
+          <div class="text-gray-400 italic">官网推演台对照（非引擎运行时、亦不关闭 §7 ECO-C03）见本卷 §9。本节 6 条仍是白皮书配方原文；与 mixRecipes.ts 名称、素材均不同的冲突仍待策划裁定，不得把任一表单方面写成已经统一。</div>
+          <div class="text-[10px] text-gray-500">按 VOL.05 §2 表前引言与表后说明原文照录；ECO-C03 仍待策划裁定。</div>
+        </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs">
         <div class="font-bold text-lime-300 text-sm">🧪 MIX-F01 / F03 / F04 / F05 / F06 独立效果窗（不改写上方三个数字栏）</div>
         <div class="font-mono text-gray-200">当前激活秘方：{{ currentForbiddenMix.id }} {{ currentForbiddenMix.product }}</div>
