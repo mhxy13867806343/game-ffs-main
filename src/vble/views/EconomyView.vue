@@ -448,6 +448,7 @@
         <div class="text-gray-300">未来分阶段：先做只读注册表/组件与受控原子服务；再核已存在场景是否有可复用真实交互位置；最后按已明确的来源绑定分别恢复取得流程。未绑定节点不能签票、无合法producer不能掉币、没有地图不挂入口。需要新图或自然主线/遭遇时保持原暂停边界，不借隔离名义推进。</div>
         <div class="text-gray-300">13组未来验收合同见qa-contract.json，均runtime_executed=false：取消/不足/满包/注入失败/信号重入/旧票、7精确配方与假币、重复/点数/旧三来源、四源不同提交顺序、封存/同值B/坏组件前置拒、NG+、actual三档及闭producer→4原件SHA→新PID consumer不重授，并完整恢复私DB/SQL8/GS变量meta/Story/9bytes/auto/场景/ownedPID-profile-project。不得用离线模拟当自然经济、真实UI或Ready。</div>
         <div class="font-bold text-pink-200 text-[11px]">附录 A.1 29 项传奇装备分类与状态总表</div>
+        <div class="text-gray-400 italic">本附录仅对正文已确定的只规划合同（无实施授权、无运行资格）做结构化速查整理；所有未绑定的生产字段保持 null，不分配占位 SQL 数字或虚构地图。</div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-[11px]">
             <thead>

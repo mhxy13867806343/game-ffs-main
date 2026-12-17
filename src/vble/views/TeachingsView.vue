@@ -300,6 +300,8 @@
             <li>与消耗品火卷轴（item 31）、水卷轴（item 32）完全独立；走魔攻/魔防、魔法屏障、元素耐弱免吸与反射规则；单次行动扣 1 次 18 MP，不受双持影响。</li>
           </ul>
           <div class="text-[10px] text-gray-500">按 VOL.15 附录 A.3 原文照录。</div>
+          <div class="text-gray-400 italic">必须区分两套实现状态：文首与本附录 A.1–A.3 所述「忍者传承 v1 已批准并完成隔离实现」，指的是 2026-10-18 引擎侧隔离实现与验收（保存格式、授课窗口、六旗、库存守恒、封存态、战斗时序等）。官网文档站在 2026-11-07（v2.2.378） 另外交付了一座规则推演台，只演示首版四武器校验与部分转职规则，不是把引擎运行时搬到网页，也不是五门忍术或授课流程已在官网可玩。</div>
+          <div class="text-gray-400 italic">传授页同工坊另有 VOL.15 页签（v2.2.362，#vol13-15-teaching-contract-studio），同样是门户推演而非引擎运行时。四武器与五遁的对照细则仍以本 A.4 与《04_JOB_SYSTEM.md》§11 为准，本批不重写清单。该页签上的五门忍术是静态合同卡，不能据此改写 A.3，也不能写成可玩验收。同工坊 VOL.14 / VOL.13 页签见各卷新对照节。</div>
         </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol15-teaching-entry-original>
           <div class="font-bold text-teal-300 text-sm">VOL.15 附录 A.1 授课入口、窗口与六个严格布尔旗（原文照录）</div>
