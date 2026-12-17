@@ -252,6 +252,17 @@
           <div class="text-gray-300">槽位：offhand_weapon 与 shield 严格互斥；副手生效时主手也须在四名单内。普攻逐手各 1.0x，两刀攻击力不加总；主手 MISS 可继续副手。封存态：保留副手实体但 0 攻击/元素/被动，仍与盾互斥。</div>
           <div class="text-[10px] text-gray-500">按 VOL.15 A.2 原文展示；配装推演仍见职业/兵装页，本卡不是战斗运行时。</div>
         </div>
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol15-dualwield-rules-original>
+          <div class="font-bold text-teal-300 text-sm">VOL.15 附录 A.2 槽位、库存、逐手结算、中途停止与封存态（原文照录）</div>
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>槽位与互斥：party_runtime 成员字段 offhand_weapon（规范 String ID 或空串），与 shield 严格互斥（有副手含封存态时盾必为空）；副手生效时主手也须在四名单内。</li>
+            <li>库存守恒：穿戴副手从背包实扣 1（同 ID 双持需 2 份实体）；换装退回旧 1（满 9999 堆叠放不回则整笔拒绝）；读档直接恢复库存与两槽，不重复扣减或补发。</li>
+            <li>逐手独立结算：仅普通「攻击」触发主手 → 副手两击（各 1.0x 倍率、0 MP，合耗 1 次 ATB 行动 / 1 次反击收尾）；每手按 共同裸基础 + 非武器装备攻击 + 本手武器攻击 独立投影并只读本手元素，绝不把两把武器攻击力相加后再打两次。</li>
+            <li>中途停止条件：主手 MISS 可继续出副手；若首击后目标已死、施术者反弹倒地/无法行动或资格失效，立即停止副手。</li>
+            <li>封存态（Sealed State）：存档含合法副手但当前 Story 缺二刀流严格 true 旗时，以封存态加载——保留副手槽实体、可正常卸下，但提供 0 攻击 / 0 元素 / 0 被动，且仍与盾槽互斥。</li>
+          </ul>
+          <div class="text-[10px] text-gray-500">按 VOL.15 附录 A.2 表后五条原文照录；本卡不是战斗运行时。</div>
+        </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2.5" data-vol15-five-arts>
           <div class="font-bold text-amber-300 text-sm flex items-center justify-between">
             <span>🔥 {{ ninjaFivePermanentArts.length }} 门永久忍术合同表 (独立于卷轴 item 31/32)</span>
@@ -272,6 +283,23 @@
               </span>
             </div>
           </div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol15-five-arts-original>
+          <div class="font-bold text-amber-300 text-sm">VOL.15 附录 A.3 五门永久忍术参数表（原文照录）</div>
+          <div class="font-bold text-cyan-100 text-[11px]">A.3 五门永久忍术参数表</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">技能 ID</th><th class="py-1 pr-2">名称</th><th class="py-1 pr-2">元素</th><th class="py-1 pr-2">目标范围</th><th class="py-1 pr-2">结算路由</th><th class="py-1 pr-2">威力</th><th class="py-1 pr-2">MP 消耗</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">tech_ninja_fire_art</td><td class="py-1 pr-2">火遁术</td><td class="py-1 pr-2">fire</td><td class="py-1 pr-2">单个存活敌方</td><td class="py-1 pr-2">专用 canonical 元素魔法</td><td class="py-1 pr-2">90</td><td class="py-1 pr-2">18</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">tech_ninja_water_art</td><td class="py-1 pr-2">水遁术</td><td class="py-1 pr-2">water</td><td class="py-1 pr-2">单个存活敌方</td><td class="py-1 pr-2">专用 canonical 元素魔法</td><td class="py-1 pr-2">90</td><td class="py-1 pr-2">18</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">tech_ninja_wind_art</td><td class="py-1 pr-2">风遁术</td><td class="py-1 pr-2">wind</td><td class="py-1 pr-2">单个存活敌方</td><td class="py-1 pr-2">专用 canonical 元素魔法</td><td class="py-1 pr-2">90</td><td class="py-1 pr-2">18</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">tech_ninja_earth_art</td><td class="py-1 pr-2">土遁术</td><td class="py-1 pr-2">earth</td><td class="py-1 pr-2">单个存活敌方</td><td class="py-1 pr-2">专用 canonical 元素魔法</td><td class="py-1 pr-2">90</td><td class="py-1 pr-2">18</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">tech_ninja_thunder_art</td><td class="py-1 pr-2">雷遁术</td><td class="py-1 pr-2">thunder</td><td class="py-1 pr-2">单个存活敌方</td><td class="py-1 pr-2">专用 canonical 元素魔法</td><td class="py-1 pr-2">90</td><td class="py-1 pr-2">18</td></tr>
+            </tbody></table></div>
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>与消耗品火卷轴（item 31）、水卷轴（item 32）完全独立；走魔攻/魔防、魔法屏障、元素耐弱免吸与反射规则；单次行动扣 1 次 18 MP，不受双持影响。</li>
+          </ul>
+          <div class="text-[10px] text-gray-500">按 VOL.15 附录 A.3 原文照录。</div>
         </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol15-teaching-entry-original>
           <div class="font-bold text-teal-300 text-sm">VOL.15 附录 A.1 授课入口、窗口与六个严格布尔旗（原文照录）</div>
