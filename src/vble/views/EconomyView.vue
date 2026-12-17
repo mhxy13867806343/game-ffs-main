@@ -367,6 +367,186 @@
         <div class="text-gray-300">普通读档A→B不是NG+，必须精确恢复B的币/实体/收据，不重领也不扣第二次。数量与背包9999容量照旧；未来如要跨周目唯一属于独立经济改动，本版不包含。</div>
         <div class="text-[10px] text-gray-500">按 VOL.16 §5 / §8 原文展示；本卷仍是只规划合同，未绑定的来源不补写。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-pink-500/30 space-y-2 text-xs" data-vol16-seals-tails-components>
+        <div class="font-bold text-pink-300 text-sm">🔑 VOL.16 §3 封印11件与石板额度、§4 七色兑换与银色例外、§6 事务与回滚、§7 新组件与旧档、§9 实施前缺项、附录 A 速查（原文展示）</div>
+        <div class="font-bold text-pink-200 text-[11px]">§3 封印11件与石板额度协议</div>
+        <div class="text-gray-300">奖励集合固定2100..2110，与实际source逐项相符。四来源用稳定逻辑键pyramid/island_shrine/great_trench/istory_falls，不用相互冲突的“海火土虚无”元素名决定实际关卡。原稿穆亚金字塔／孤岛神殿／大海沟／伊斯托里瀑布为文案候选，当前生产map/receipt/敌组均未绑定。沉没水神殿另称第四石板，月之地下溪谷另称十二神兵，均不自动变成新增副本或第二份奖励。</div>
+        <div class="text-gray-300">未来活动需worlds_merged_twilight严格true，再通过已注册的真实来源完成收据；world_split、章节编号、完成ch11某节拍或读旧胜利档都不是四石板。首版石板以领取组件的四个严格bool收据表示，不先发未知数字ID实体；任意唯一石板首次提交增加对应3/3/3/2额度，重复提交不增。未绑定provider只能显示未开放，不授凭据。</div>
+        <div class="text-gray-300">available = earned_credits - count(unsealed_true)，始终0..11；无权威独立可改点数字段。所有新11奖励各当前周目一次，任意顺序；选择已领取、取消、没有额度、身份不符或该奖励背包9999均不扣点、不写收据。成功交付1实体与标记一条unsealed必须在同一事务提交；不需要能当下装备，职业封存不妨碍真实持有。</div>
+        <div class="text-gray-300">解封11/11与原琴圣实际领取是独立事实；若未来展示“12神兵全收集”，需两者都成立。本轮不增加成就/召唤兽/魔法/隐藏入口等奖励，也不新增原稿金光VFX。</div>
+        <div class="font-bold text-pink-200 text-[11px]">§4 七色兑换完整配方与银色例外</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr class="text-pink-200 border-b border-slate-700">
+                <th class="py-1 pr-2">颜色／逻辑币键</th>
+                <th class="py-1 pr-2">固定奖励</th>
+                <th class="py-1 pr-2">花费／产出</th>
+                <th class="py-1 pr-2">原稿魔物／区域（仅线索，未绑定ID）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">粉 legend_tail_v1_pink</td>
+                <td class="py-1 pr-2">2113 Axel</td>
+                <td class="py-1 pr-2">1尾→1件，当前周目一次</td>
+                <td class="py-1 pr-2">公主布丁／斗技场西侧孤岛</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">灰 legend_tail_v1_grey</td>
+                <td class="py-1 pr-2">2114 Valhalla</td>
+                <td class="py-1 pr-2">1尾→1件，当前周目一次</td>
+                <td class="py-1 pr-2">远古岩兽／叹息之壁</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">红 legend_tail_v1_red</td>
+                <td class="py-1 pr-2">2115 Blood Lance</td>
+                <td class="py-1 pr-2">1尾→1件，当前周目一次</td>
+                <td class="py-1 pr-2">奇美拉／迪斯特</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">金 legend_tail_v1_gold</td>
+                <td class="py-1 pr-2">2116 Ultima Blade</td>
+                <td class="py-1 pr-2">1尾→1件，当前周目一次</td>
+                <td class="py-1 pr-2">黄金龙／伯特冈雪原</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">蓝 legend_tail_v1_blue</td>
+                <td class="py-1 pr-2">2117 Mermaid</td>
+                <td class="py-1 pr-2">1尾→1件，当前周目一次</td>
+                <td class="py-1 pr-2">水皇兽／卢萨尔卡水域</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">黄 legend_tail_v1_yellow</td>
+                <td class="py-1 pr-2">2118 Rocket Punch</td>
+                <td class="py-1 pr-2">1尾→1件，当前周目一次</td>
+                <td class="py-1 pr-2">黄金巨兽／荒野沙漠</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">绿 legend_tail_v1_green</td>
+                <td class="py-1 pr-2">2119 Tail Auto Crossbow</td>
+                <td class="py-1 pr-2">1尾→1件，当前周目一次</td>
+                <td class="py-1 pr-2">密林毒龙／穆亚深林</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="text-gray-300">1:1与当前周目一次是本轮推荐适配，原稿没有给数量/重复政策，不能伪称原值。七逻辑键不是已注册item.id：数值ID、真实SQL命名空间、怪物源ID、掉落组/概率、位置、收藏家节点均null。实际分配前须核JSON+真实私SQL冲突，禁止顺延猜号或占用2100–2124等装备保留空间。莫古利洞穴收藏家目前只有文案，不能把同名Mog/邮差、密西迪亚导师或珍珠商直接改成收藏家。</div>
+        <div class="text-gray-300">不拿不死鸟之尾7、蜥蜴尾42、珍珠107、Rat Tail、FF4粉尾铠甲混充FFD彩尾；黄和金分开，灰和银分开；交换ID/source不由调用者文字决定。先展示实际拥有数量、1:1与本周目一次，再用既有游戏内确认交互；取消完全不变。已换色显示已领取，不再次扣尾或提供补领；未来取得更多同色尾也不能重开该周目收据。无G币、赌场币、教师旗或暗改价格。</div>
+        <div class="text-gray-300">银尾只显示“村正现由鬼宫5F遗宝取得”的只读关联，不接当前版本数值币、不收尾、不发2086、不把鬼宫boss胜利转兑换收据。若未来必须开银色替代渠道，须先定义与宝箱的共享领取/迁移协议；本合同不预先写旧领取旗或吞旧实例。</div>
+        <div class="font-bold text-pink-200 text-[11px]">§6 事务、核源与回滚</div>
+        <div class="text-gray-300">当前add_item为void饱和加到9999，remove_item后add没有可回滚事务；现珍珠兑换可重复且没有本合同收据，不能直接复制就称原子交换。未来最小窄服务只接受实际当前场景/近距交互签发的一次性来源票与选择键，从只读配方表重建花费/奖励/收据；不接受caller传amount、item_id、旗或“已经胜利”布尔来授物。</div>
+        <div class="text-gray-300">预检真实票/场景/当前party容器代际/周目、合法源配置/装备命名空间、严格有限整数币数和奖励容量、尚未领取、可用石板额度。get_item_count会int/clamp，不能用它证明原始bool、文字、负数/NaN的非法库存是合法数；新事务针对精确币键检查原值，不借机收紧所有旧物品。</div>
+        <div class="text-gray-300">快照仅此次将改变的完整inventory与Story（含百科取得旗）、新组件及现相关状态；进入单个重入锁，私下计算新状态，检查“币精确−1、奖励精确+1、收据false→true”后一次发布，最后仅一次inventory/Story通知。失败恢复全部快照、无消费无领取，不吞已装备或封存实体，不临时把装备卸入包。原动态装备资格仍读当前来源。已排队旧票、同值B换档、退树、重复确认及信号回调重入均拒；不在信号回调中发半份奖励。</div>
+        <div class="text-gray-300">成功只保证同一内存提交，保持现有正式保存/中断/切图自动档节奏；不自动创建正式槽，不宣称同图兑换后CFG已刷新。切图自动档的两物理帧与当前剧情变化不是同一时间点；未来若要强制即时checkpoint，必须一并定义磁盘双份原子替换和失败补偿，本版不暗加。SQL行/玩家档外文件变更不属于这次纯库存事务。</div>
+        <div class="font-bold text-pink-200 text-[11px]">§7 新组件、三档与旧档</div>
+        <div class="text-gray-300">未来三个真实入口共用可选legendary_acquisition_progress，内部format_version=1、严格有限整数cycle_index、四tablet bool、11项unsealed bool、7色tail_claims bool、2111/2112/2120..2124领取bool。present v1要求这些集合完整且键精确匹配，每值都为bool；只在整个组件缺失的旧档情形补完整false默认表（见EMPTY_PROGRESS.json，cycle_index=1仅新游戏示例；旧档补空按B自身有效周目重建）。不接受1/"true"/null/数组、未知身份或瞬时票/owner/锁/actor字段。新组件present坏整段在钱包、SQL、Story写入前整份拒，不能truthiness或清空后假装读成功。旧dual/mastery版本不改。</div>
+        <div class="text-gray-300">incoming仅据B自身周目和收据核对派生额度，unsealed数量不能超过获得额度；不借A当前物品/旗/演员或NPC票。新组件缺失的旧档继续原入口验证，独立补空新组件、无奖励无消耗，不凭库存/击杀/旧琴圣自动迁移新领取。原modern坏currentjob仍沿原精通validator整份拒；新传奇组件不放宽。旧来源领取旗不被新组件重写。组件是本地进度合同，不冒充防篡改签名。</div>
+        <div class="text-gray-300">正式JSON重读与实际LoadSave回调、interrupt/auto真实CFGload+resume分别检验；记录同图剧情/交易后正式槽与切图自动档可以不同，不再错误要求字节或全部CFG相等。验证保存时刻完整payload/CFG分项后再断言，避免失败后丢关键字段。</div>
+        <div class="font-bold text-pink-200 text-[11px]">§9 实施前缺项与未来QA</div>
+        <div class="text-gray-300">本合同可评审交易、额度和持久化协议，尚非可直接部署的取得包。实施前必需：7真实币ID与私SQL冲突检查、7掉落producer绑定（包含明确概率及敌组/区域）、Collector实际地图/节点/位置/门禁、四tablet真实provider、11石台实体来源、两遗物与五个人trial真实完成/领取绑定。未知项全为null，不通过选择推荐来伪造源事实；用户当前只规划的范围也没有因此扩大。</div>
+        <div class="text-gray-300">未来分阶段：先做只读注册表/组件与受控原子服务；再核已存在场景是否有可复用真实交互位置；最后按已明确的来源绑定分别恢复取得流程。未绑定节点不能签票、无合法producer不能掉币、没有地图不挂入口。需要新图或自然主线/遭遇时保持原暂停边界，不借隔离名义推进。</div>
+        <div class="text-gray-300">13组未来验收合同见qa-contract.json，均runtime_executed=false：取消/不足/满包/注入失败/信号重入/旧票、7精确配方与假币、重复/点数/旧三来源、四源不同提交顺序、封存/同值B/坏组件前置拒、NG+、actual三档及闭producer→4原件SHA→新PID consumer不重授，并完整恢复私DB/SQL8/GS变量meta/Story/9bytes/auto/场景/ownedPID-profile-project。不得用离线模拟当自然经济、真实UI或Ready。</div>
+        <div class="font-bold text-pink-200 text-[11px]">附录 A.1 29 项传奇装备分类与状态总表</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr class="text-pink-200 border-b border-slate-700">
+                <th class="py-1 pr-2">分类</th>
+                <th class="py-1 pr-2">装备 ID 区间</th>
+                <th class="py-1 pr-2">数量</th>
+                <th class="py-1 pr-2">当前状态与合同规定</th>
+                <th class="py-1 pr-2">生产来源绑定</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">已确认旧来源（保留）</td>
+                <td class="py-1 pr-2">2077 阿波罗之琴；2079 赫尔墨斯靴；2086 村正</td>
+                <td class="py-1 pr-2">3</td>
+                <td class="py-1 pr-2">保持原琴圣整套来源（piano_master_reward_claimed）、靴子双渠道（30,000G 商贩 + 鬼宫宝箱）、村正鬼宫 5F 单次宝箱（chest_oni_tomb_muramasa）</td>
+                <td class="py-1 pr-2">已在生产文本确认</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">封印祭坛新神兵</td>
+                <td class="py-1 pr-2">2100..2110</td>
+                <td class="py-1 pr-2">11</td>
+                <td class="py-1 pr-2">四石板逻辑键 pyramid / island_shrine / great_trench / istory_falls 额度 3 / 3 / 3 / 2（总 11）；阿波罗石台仅作琴圣说明不扣点；当前周目各领 1 次</td>
+                <td class="py-1 pr-2">null（未绑定地图/敌组）</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">七色尾巴兑换</td>
+                <td class="py-1 pr-2">2113..2119（粉/灰/红/金/蓝/黄/绿）</td>
+                <td class="py-1 pr-2">7</td>
+                <td class="py-1 pr-2">逻辑币键 legend_tail_v1_* 按 1 尾 → 1 件、当前周目各换 1 次；银尾仅显示村正鬼宫 5F 只读线索，不建币不发 2086</td>
+                <td class="py-1 pr-2">null（币 ID / 掉落 / 收藏家均 null）</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">两件终极遗物</td>
+                <td class="py-1 pr-2">2111 Ribbon；2112 Genji</td>
+                <td class="py-1 pr-2">2</td>
+                <td class="py-1 pr-2">规划未来独立试炼 / 源氏挑战后各实际领取 1 件；不复制八场遭遇或额外投放</td>
+                <td class="py-1 pr-2">null</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">五件主角专属</td>
+                <td class="py-1 pr-2">2120..2124</td>
+                <td class="py-1 pr-2">5</td>
+                <td class="py-1 pr-2">逻辑试炼 origin_void / palace_prayer / dragon_peak / dragoon_tomb / light_crystal 完成后各领 1 件；满包保留资格可重试</td>
+                <td class="py-1 pr-2">null</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">暂缓项</td>
+                <td class="py-1 pr-2">英雄护身符</td>
+                <td class="py-1 pr-2">1</td>
+                <td class="py-1 pr-2">尚无正式身份 ID，伤害上限方案继续暂缓</td>
+                <td class="py-1 pr-2">null</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">合计</td>
+                <td class="py-1 pr-2"></td>
+                <td class="py-1 pr-2">29</td>
+                <td class="py-1 pr-2">28 项有正式身份 + 1 项 null</td>
+                <td class="py-1 pr-2"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="text-gray-400 italic">官网经济页对四石板额度与 29 件分类卡的对照见本卷 §11。那是额度滑杆演示，不是领取或兑换运行时，也不能把未绑定来源写成已经落地。</div>
+        <div class="font-bold text-pink-200 text-[11px]">附录 A.2 legendary_acquisition_progress v1 组件结构草案</div>
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">{
+  "format_version": 1,
+  "cycle_index": 1,
+  "tablets": {
+    "pyramid": false,
+    "island_shrine": false,
+    "great_trench": false,
+    "istory_falls": false
+  },
+  "unsealed": {
+    "2100": false, "2101": false, "2102": false, "2103": false,
+    "2104": false, "2105": false, "2106": false, "2107": false,
+    "2108": false, "2109": false, "2110": false
+  },
+  "tail_claims": {
+    "pink": false, "grey": false, "red": false, "gold": false,
+    "blue": false, "yellow": false, "green": false
+  },
+  "relic_claims": {
+    "2111": false, "2112": false
+  },
+  "personal_claims": {
+    "2120": false, "2121": false, "2122": false, "2123": false, "2124": false
+  }
+}</pre>
+        <div class="font-bold text-pink-200 text-[11px]">附录 A.3 严格校验与事务铁律速查</div>
+        <ul class="space-y-1 text-gray-300">
+          <li>严格类型校验：present 的 v1 组件要求所有集合完整且键精确匹配、值严格为 bool；出现 1、&quot;true&quot;、null、数组、未知键或 count(unsealed_true) &gt; earned_credits 时，在写入钱包 / SQL / Story 前整份拒绝。</li>
+          <li>旧档缺省补齐：仅在整个 legendary_acquisition_progress 组件缺失的旧档上补全 false 默认表（cycle_index 取该档自身有效周目），不凭库存或旧击杀自动迁移领取状态。</li>
+          <li>原子交换与重入锁：单次兑换在重入锁内校验「币精确 -1、奖励精确 +1、收据 false -&gt; true」，任一步失败则完整恢复快照，不在信号回调中发放半份奖励。</li>
+        </ul>
+        <div class="text-[10px] text-gray-500">按 VOL.16 §3 / §4 / §6 / §7 / §9 与附录 A.1～A.3 原文展示；本卷仍是只规划合同，未绑定的来源保持 null，不补写。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-emerald-500/30 space-y-3 text-xs" data-vol05-macro-shops>
         <div class="font-bold text-emerald-300 text-sm">🏪 VOL.05 §3 宏观经济与城镇商店进阶货架（原文展示）</div>
         <div class="text-gray-300">§3.1 Gold Drop = BaseGold × (1 + BattleDangerLevel / 10) × Multiplier。普通战斗平均：前中期 20～200 Gil，后期 500～2000 Gil，虚无与 EX 迷宫可达 5000～10000 Gil。全域回购折旧按原购入价 50%。掷金击为终局通货紧缩调控阀。</div>
