@@ -336,6 +336,10 @@
 
       <div class="p-3 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs" data-vol09-stages>
         <div class="font-bold text-cyan-300 text-sm">🌀 §9.1 次元之隙四大前置阶层对照表（原文）</div>
+        <div class="space-y-1 text-xs" data-vol09-rift-stages-intro-original>
+          <div class="font-bold text-cyan-100 text-[11px]">VOL.09 §9.1 次元之隙四大前置阶层对照表导语（原文照录）</div>
+          <div class="text-gray-300">在踏入上文所述“次元虚空城”核心四阶段（八大水晶 → 五行圣所 → 九大行星 → 终焉太阳）之前，门户配置 celestialConfig.ts 定义了次元之隙（Interdimensional Rift）四大外围前置阶层：</div>
+        </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
