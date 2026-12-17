@@ -447,6 +447,26 @@
             </div>
             <div class="text-[10px] text-gray-500">按 VOL.07 §4.1 / §4.2 原文展示；不是下注或博彩运行时。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol07-coliseum-original>
+            <div class="font-bold text-amber-200 text-sm">VOL.07 §6.1 斗技场下注置换表（节选）与规则（原文照录）</div>
+            <div class="font-bold text-amber-100 text-[11px]">6.1 斗技场下注置换表（节选）</div>
+            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-amber-200 border-b border-slate-700"><th class="py-1 pr-2">下注道具</th><th class="py-1 pr-2">对手（AI 托管）</th><th class="py-1 pr-2">胜利置换</th><th class="py-1 pr-2">失败结果</th></tr></thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">伪石中剑</td><td class="py-1 pr-2">吉尔伽美什（幻影）</td><td class="py-1 pr-2">圣剑</td><td class="py-1 pr-2">道具消失</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">源氏之盔</td><td class="py-1 pr-2">铁巨人</td><td class="py-1 pr-2">终极缎带</td><td class="py-1 pr-2">道具消失</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">火炎盾</td><td class="py-1 pr-2">炎之巨人</td><td class="py-1 pr-2">冰之盾</td><td class="py-1 pr-2">道具消失</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">万灵药 ×1</td><td class="py-1 pr-2">仙人掌王</td><td class="py-1 pr-2">万灵药 ×3</td><td class="py-1 pr-2">道具消失</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">精灵之弓</td><td class="py-1 pr-2">黑暗骑士</td><td class="py-1 pr-2">毁灭之弓</td><td class="py-1 pr-2">道具消失</td></tr>
+              </tbody></table></div>
+            <div class="text-gray-300">规则：</div>
+            <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+              <li>下注前弹出二次确认框，明示「失败将永久失去该道具」。</li>
+              <li>稀有度 ★5 以上的唯一道具（全游戏仅 1 件）禁止下注，柜台直接拒收。</li>
+              <li>出战角色等级低于对手 15 级以上时，柜台给出红色警告但不阻止。</li>
+            </ol>
+            <div class="text-[10px] text-gray-500">按 VOL.07 §6.1 表格与三条规则原文照录；上方置换卡与禁注推演是展示台，展示不等于可下注。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-rose-500/30 space-y-2 text-xs" data-vol07-race-casino-original>
             <div class="font-bold text-rose-300 text-sm">VOL.07 §6.2 陆行鸟赛跑赔率公式与 §6.3 赌场代币兑换表（原文照录）</div>
             <div class="font-bold text-cyan-100 text-[11px]">6.2 陆行鸟赛跑赔率公式</div>
