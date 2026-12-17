@@ -341,6 +341,39 @@
 }</div>
             <div class="text-[10px] text-gray-500">按 VOL.08 §3.1 原文示例字段展示；checksum 算法未在本卷规定，不得写成 SHA-256 合同。本块不是真实读档写盘。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-indigo-500/30 space-y-2 text-xs" data-vol08-save-json-full-original>
+            <div class="font-bold text-indigo-300 text-sm">💾 §3.1 3 槽位数据结构与校验和（JSON 原文照录）</div>
+            <div class="font-mono text-[11px] text-cyan-200 whitespace-pre overflow-x-auto leading-relaxed">{
+  "slot_id": 1,
+  "save_time": "2026-09-07T20:30:00",
+  "checksum": "a1b2c3d4e5f6...",
+  "current_beat": 42,
+  "play_time_seconds": 38400,
+  "gold": 125000,
+  "map_context": {
+    "map_id": "res://scene/map/other_cave_scene.tscn",
+    "player_position": [440.0, 550.0],
+    "facing_direction": "down"
+  },
+  "party": [
+    {
+      "id": "sol",
+      "level": 255,
+      "job_id": "freelancer",
+      "hp": 65535,
+      "max_hp": 65535,
+      "mp": 9999,
+      "max_mp": 9999,
+      "stats": {"str": 9999, "agi": 9999, "vit": 9999, "spr": 9999, "mag": 9999},
+      "equipment": {"r_hand": "excalibur", "l_hand": "genji_shield", "head": "genji_helm", "body": "genji_armor", "acc": "ribbon"}
+    }
+  ],
+  "inventory": {"items": {}, "key_items": []},
+  "bestiary_flags": {},
+  "quest_progress": {}
+}</div>
+            <div class="text-[10px] text-gray-500">以上按 VOL.08 §3.1 原文照录完整 JSON 示例，含上方摘录未展开的 party（含 stats 与 equipment）、inventory、bestiary_flags 与 quest_progress。checksum 算法未在本卷规定，不得写成 SHA-256 合同。本块不是真实读档写盘。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-fuchsia-500/30 space-y-2 text-xs" data-vol08-save-failover>
             <div class="font-bold text-fuchsia-300 text-sm">🛡️ §3.2 容灾备份与防卡模回弹（原文展示）</div>
             <div class="text-gray-300">每次写盘采用“写临时文件 .tmp -> 校验完整性 -> 原子重命名覆盖”机制，杜绝断电坏档。</div>
