@@ -271,6 +271,39 @@
               </table>
             </div>
           </div>
+          <div class="pt-2 space-y-2 text-xs" data-vol02-landmark-originals>
+            <div class="font-bold text-cyan-300 text-sm">📜 VOL.02 §2.2 / §2.5 / §2.7 标志性地宫机制（原文展示）</div>
+            <div class="font-bold text-cyan-200 text-[11px]">§2.2 卡尔纳克城堡 10 分钟限时脱出战</div>
+            <ul class="space-y-1 text-gray-300">
+              <li>时序触发：击败火力船引擎 Boss 液态火焰后，火之水晶因魔导过载过热引爆，卡尔纳克城堡启动 10 分钟毁灭倒计时。</li>
+              <li>极限制约：
+              <ul class="list-disc pl-5 space-y-0.5">
+                <li>屏幕右上角常驻显示红色发光倒计时 HUD：09:59:99。</li>
+                <li>倒计时在开菜单与战斗过程中继续计时，极度考验玩家的战斗抉择效率与逃跑果断性。</li>
+                <li>沿途分布 15 处隐藏宝箱（包含丝带、精灵斗篷、火之杖等神器），每个宝箱均潜伏强力宝箱怪（Gigantoad / Sorcerer）。</li>
+                <li>脱离城堡大门时触发关卡终极 Boss“军曹铁爪”（Iron Claw）截杀，必须在倒计时归零前将其击败。</li>
+              </ul>
+            </li>
+            </ul>
+            <div class="font-bold text-cyan-200 text-[11px]">§2.5 双子分歧之塔两翼分队战役</div>
+            <ul class="space-y-1 text-gray-300">
+              <li>分队机制：进入塔前，玩家必须将 8 人阵容分为两支 4 人分队，分别进入黑之塔（左）与白之塔（右）。</li>
+              <li>规则绝对制约：
+              <ul class="list-disc pl-5 space-y-0.5">
+                <li>黑之塔（纯魔法之塔）：严禁使用任何物理攻击指令（若选择“攻击”或物理战技，直接触发全塔反噬警报扣除 9999 HP）；必须全员配备黑魔法师、召唤士、时魔道士等施法职业，Boss 为“全知之神”（Omniscient），施展物理攻击会立刻触发其无敌咏唱并重置战斗。</li>
+                <li>白之塔（纯物理之塔）：严禁使用任何魔法指令与 MP 技能；必须全员配备狂战士、骑士、武僧、忍者，Boss 为“加戈亚”（Minotaur），受到魔法会触发反圣光即死惩罚。</li>
+              </ul>
+            </li>
+              <li>同步通关判定：两座塔的 Boss 必须在同一步骤被击败，若黑塔击败而白塔团灭，两座塔均发生虚空湮灭重置。</li>
+            </ul>
+            <div class="font-bold text-cyan-200 text-[11px]">§2.7 大海沟熔岩迷宫与三种族 Boss 连携</div>
+            <ul class="space-y-1 text-gray-300">
+              <li>环境危害：迷宫全域覆盖熔岩流，未装备风水师特性“轻步（Light Step）”时，全队走一步扣减 50 点 HP 并附加灼烧异常。</li>
+              <li>矮人王国：迷宫深处坐落着古矮人锻造所，可消耗远古矿石重铸矮人重斧。</li>
+              <li>三巨头连战：三种族石板守护兽（Phobos, Nereid, Triton），拥有地、水、火三种属性吸收，且死后 3 回合未全灭会相互无限复活，必须使用全体多属性复合魔法同一回合集体清场。</li>
+            </ul>
+            <div class="text-[10px] text-gray-500">按 VOL.02 §2.2 / §2.5 / §2.7 原文展示；分叉塔同步窗口仍未裁定，本卡只照录原文，不作裁定。</div>
+          </div>
           <div class="pt-2 space-y-2 text-xs" data-vol02-sunken-gogo>
             <div class="font-bold text-sky-300 text-sm">🌊 §2.6 沉没沃鲁斯塔水下 7 分钟闭气与模仿师试炼 (Sunken Walse Tower)（原文展示）</div>
             <div class="text-gray-300">水下氧气系统：队伍潜水进入水下 300 米的沉没水塔，全员头顶显示氧气量表（420 秒）。</div>
