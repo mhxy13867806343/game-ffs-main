@@ -1494,6 +1494,41 @@
     CrossfadeAudio --&gt; Ready: 解锁输入, 触发 Autosave Slot 0 (若满足节流间隔)</pre>
           <div class="text-[10px] text-gray-500">按 VOL.24 §一 与第六节 mermaid 源码原文照录；切图状态机逐步推演仍在上方演示中。</div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol10-portal-section8-original>
+          <div class="font-bold text-cyan-100 text-[11px]">8. 门户站点对照：地月正逆五行乘区推演（非引擎运行时）</div>
+          <div class="text-gray-400 italic">官网剧情页工坊（v2.2.369，#vol01-10-24-story-contract-studio）五行页签对照本卷 §6.1。它是天体/攻击/目标三个下拉和一条 2000 基准预览，<strong class="text-gray-100">不是</strong>战斗伤害运行时，也<strong class="text-gray-100">不能</strong>把 CEL-AC-02 写成已通过。映射桥与补充色盘见《24_SCENE_GENERATION.md》<strong class="text-gray-100">八</strong>。§6.2 九大行星修正不在本工坊。</div>
+          <ul class="list-disc pl-4 space-y-1 text-gray-300">
+            <li><strong class="text-gray-100">入口</strong>：/vble/story#vol10-wuxing-contract-studio</li>
+            <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/StoryView.vue（simWuxingRealm / simWuxingResult）</li>
+          </ul>
+          <div class="font-bold text-cyan-100 text-[11px]">8.1 已实现（官网展示）</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§6.1 地球正五行</td><td class="py-1 pr-2">默认地球、金攻木，显示 1.50x、预览 2000 × 1.50 = 3,000；金生水等相生显示 0.75x（1,500）；无关系显示 1.00x</td><td class="py-1 pr-2">与本节矩阵及 CEL-AC-02 的地球示例一致。2000 只是台上预览基数，不是合同伤害；推演器下方按 §6.1 原文照录地球正五行 vs 月球逆五行伤害乘区矩阵与月球逆五行反转规则</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§6.1 / CEL-AC-02 月球反转</td><td class="py-1 pr-2">同一金攻木在月球显示 1.00x（不触发克制）；木攻金在月球显示 1.50x</td><td class="py-1 pr-2">与验收示例及「木反克金…金反克火」方向一致。相生也按对称方向反转；正文没有逐对相生反转表，本批不另定新表。徽标写作「双月逆五行倒悬」，不是实战 HUD</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">第 30 章圣所相生回血</td><td class="py-1 pr-2">天体选「Ch.30 五行圣所」且构成相生时，显示目标灵神恢复 2000 × 25% = 500 HP</td><td class="py-1 pr-2">文案标签写成 -0.25x。本节写的是恢复 25% 伤害值的 HP，<strong class="text-gray-100">没有</strong>写清圣所相生是否仍结算 0.75x 伤害。台上只显示回血、不显示伤害。本批不裁定「只回血」还是「回血加伤害」</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">圣所相克 / 中性</td><td class="py-1 pr-2">圣所页签沿用地球的相克 1.50x 与中性 1.00x</td><td class="py-1 pr-2">本节未单列圣所相克表，台上做法不得写成对相克规则的改写；阵眼卡与镜像图之后按 §3 原文照录地球与月球镜像五行宇宙学体系（含 ASCII 镜像图源码）</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">8.2 未纳入或不得误读</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">九大行星环境修正</td><td class="py-1 pr-2">§6.2、CEL-AC-04</td><td class="py-1 pr-2">不在本（剧情页五行）工坊；对照见虚空天体页 /vble/celestial#vol10-planetary-mods-studio，矩阵文案对齐 §6.2 / celestialConfig.ts；现于 §5 剧情脚本与地图对照表原文卡内按 §7 原文加 CEL-AC-01～04 验收标准表，展示不代表已通过</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">接触灵碑任意对话强制 5 体群战</td><td class="py-1 pr-2">CEL-AC-03</td><td class="py-1 pr-2">已在五行乘区下方加推演：「接触五行聚合灵碑」触发对话，再选「对话分支 1～3」任一分支，都显示五行灵神强制拉起 5 体同台战斗、不可逃跑。分支文案与数量文档未列出，按钮只是占位。仍只是展示台。现于五行页签上方按 §1 / §2.1 / §2.2 / §3.1 / §3.2 / §4.1 / §4.2 原文加 30 章演进三篇、八大水晶分布表、地月阵眼清单与第 30 章虚空城/九大行星星轨展示；并按 §5 原文加剧情脚本与地图对照表（系统、章号、map_id、Theme、NPC/光圈）；现于 §1、§2、§3、§4 原文卡内分别按原文照录三篇演进流程图（mermaid 源码）、八大水晶立体分布图、地球正五行与月球逆五行镜像图、§4.2 九大行星战役定位流程图</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">8.3 门户展示验收对照</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网五行下拉，不是引擎，亦不关闭未写清的圣所伤害口径）</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">CEL-PORTAL-01</td><td class="py-1 pr-2">地球金克木为 1.50x，月球金攻木不克制、木攻金为 1.50x</td><td class="py-1 pr-2">切换天体与属性后，三条预览与 CEL-AC-02 示例一致</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">CEL-PORTAL-02</td><td class="py-1 pr-2">圣所相生显示 25% 伤害值回血</td><td class="py-1 pr-2">将天体切到五行圣所（void），并把攻/防改为一对相生（例如金攻水）时，预览 +500 HP（台上按 2000×25%）。默认仍是地球金克木，不会出现该预览。不得把界面上的 -0.25x 或「不造成伤害」写成合同</td></tr>
+            </tbody>
+          </table></div>
+          <div class="text-[10px] text-gray-500">按 VOL.10 §8～§8.3 原文照录；门户对照说明，展示不代表 CEL-AC 或 CEL-PORTAL 验收已通过。WLD-C01 / WLD-C02 仍待裁定。</div>
+        </div>
       </div>
     </div>
 
