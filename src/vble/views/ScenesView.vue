@@ -211,6 +211,19 @@
           </ol>
           <div class="text-[10px] text-gray-500">按 A.2 状态图推进。锁以「本会话持有 / 已释放」表示，文档没有给出 token 的具体取值，不编造。「旧窗口退树」只在回应反馈阶段检查：旧选择窗退树不得清掉已移交给新会话的锁。展示台不是引擎会话锁运行时。</div>
         </div>
+        <div class="p-3 rounded-xl bg-slate-950/85 border border-violet-500/30 text-xs text-slate-300 space-y-2" data-vol20-lock-state-diagram>
+          <div class="font-bold text-violet-300">VOL.20 A.2 会话状态机与 modal_lock_token 锁交接契约（mermaid 源码照录）</div>
+          <pre class="p-2.5 rounded bg-slate-900/90 border border-slate-800 font-mono text-[11px] text-violet-100 overflow-x-auto whitespace-pre">stateDiagram-v2
+    [*] --&gt; Original_Dialogue: 走近候选普通 NPC 触发原对白
+    Original_Dialogue --&gt; Retired: 中途取消原对白 (不弹选择窗)
+    Original_Dialogue --&gt; Wait_Input_Release: 原对白自然结束 (_on_ended 同步捕获 modal_lock_token)
+    Wait_Input_Release --&gt; Retired: 按取消键 / 换档 / 换图 / 节点离树
+    Wait_Input_Release --&gt; Choice_Panel: 确认/E/鼠标旧按压完全释放 (默认聚焦第 3 项「先告辞」)
+    Choice_Panel --&gt; Retired: 选择「先告辞」或取消关闭
+    Choice_Panel --&gt; Reply_Dialogue: 独立新按压选中回应 1 或 2 (先脱离旧窗，移交锁归属)
+    Reply_Dialogue --&gt; Retired: 单句反馈读完或取消 (不再循环弹窗，释放 modal_lock_token)</pre>
+          <div class="text-gray-400">modal_lock_token 状态机以本图为准。官网工坊只在页眉提到该锁名，没有做成会话推演，见 附录 B。</div>
+        </div>
       </div>
     </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol21-overview>
