@@ -213,6 +213,7 @@
           <div class="text-[10px] text-gray-500">按 A.2 状态图推进。锁以「本会话持有 / 已释放」表示，文档没有给出 token 的具体取值，不编造。「旧窗口退树」只在回应反馈阶段检查：旧选择窗退树不得清掉已移交给新会话的锁。展示台不是引擎会话锁运行时。</div>
         </div>
         <div class="p-3 rounded-xl bg-slate-950/85 border border-violet-500/30 text-xs text-slate-300 space-y-2" data-vol20-lock-state-diagram>
+          <div class="text-gray-400 italic">本附录严格汇总上文第一至第十批已获准实施的 29 位普通无服务 NPC（共 58 条可选回应）及 npc_optional_reply_session.gd 会话锁/来源守卫规范，不新增任何关系值、任务旗标、奖励或时间冻结效果。</div>
           <div class="font-bold text-violet-300">VOL.20 A.2 会话状态机与 modal_lock_token 锁交接契约（mermaid 源码照录）</div>
           <pre class="p-2.5 rounded bg-slate-900/90 border border-slate-800 font-mono text-[11px] text-violet-100 overflow-x-auto whitespace-pre">stateDiagram-v2
     [*] --&gt; Original_Dialogue: 走近候选普通 NPC 触发原对白
@@ -318,6 +319,7 @@
     </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol21-signs>
       <div class="font-bold text-amber-300 text-sm">🪧 VOL.21 §6.1 大陆与裂口 30 处统一门牌落地总表（原文）</div>
+      <div class="text-gray-400 italic">本附录严格依据《2026-10-24 当前交付状态》及 §2.2、§4.1~4.2 逐条核验记录整理，如实反映已落地的 30 处大陆/裂口商业标牌与 天空之城 15 景（含正式入口 7ea243143 及云上海市四店 a36a8cc33 + 西南道具楼兼营 100G 住宿） 的真实工程边界。</div>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead><tr class="border-b border-slate-800 text-gray-400"><th class="py-1 pr-2">序号区间</th><th class="py-1 pr-2">所属区域与设施名称</th><th class="py-1 pr-2">原生用途牌字样与图标</th><th class="py-1 pr-2">经营与内室规则（严格保持原价/原货）</th><th class="py-1">验证证据路径</th></tr></thead>
