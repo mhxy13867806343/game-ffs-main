@@ -2057,6 +2057,57 @@
           </div>
         </div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol08-portal-section9-original>
+          <div class="font-bold text-cyan-100 text-[11px]">9. 门户站点对照：跳字徽章首段契约推演台（非引擎运行时）</div>
+          <div class="text-gray-400 italic"><strong class="text-gray-100">必须区分三层</strong>：§1.2 是表现设计；§4.3 段落后的 2026-10-22 备忘是<strong class="text-gray-100">引擎首段接入记录</strong>（含未扩展范围与测试证据）；官网属性页推演台是对该首段规则的<strong class="text-gray-100">静态预览与资格判定</strong>，不是自然战斗跳字，也不是把引擎验收改写成「已全部通过」。</div>
+          <div class="font-bold text-cyan-100 text-[11px]">9.1 已实现（官网推演台，v2.2.376）</div>
+          <ul class="list-disc pl-4 space-y-1 text-gray-300">
+            <li><strong class="text-gray-100">入口</strong>：属性计算页 /vble/attributes#vol08-damage-badge-contract-studio</li>
+            <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/AttributesView.vue（badgeVerdict / badgeContractEvidence）</li>
+          </ul>
+          <div class="text-gray-300 leading-relaxed">可切换结果来源（逐 hit / calculated）、HP 变化值（正=伤害，负=吸收/回复）、strict critical，以及 element_multiplier（有限值滑杆 0～2、Infinity、NaN、缺省）。源码判定：</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">条件</th><th class="py-1 pr-2">源码</th><th class="py-1 pr-2">官网表现</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">徽章资格</td><td class="py-1 pr-2">source === 'hit' &amp;&amp; value &gt; 0</td><td class="py-1 pr-2">仅逐 hit 正 HP 可挂徽章；calculated 或非正 HP（吸收/回复/0）不挂</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">CRIT</td><td class="py-1 pr-2">具备资格且 strict critical === true</td><td class="py-1 pr-2">根数字 scale = 1.5，金色描边；否则 scale = 1</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">WEAK</td><td class="py-1 pr-2">具备资格且 Number.isFinite(m) &amp;&amp; m &gt; 1</td><td class="py-1 pr-2">在数字上方显示 WEAK；m ≤ 1、Infinity、NaN、缺省均不挂</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">吸收/回复显示</td><td class="py-1 pr-2">value &lt; 0</td><td class="py-1 pr-2">文案为 +绝对值，绿色。这是静态颜色预览，原没有 §1.2 所写的向上浮动动画，也没有 §1.2 血条阻尼。现于预览下方加推演：HP 变化值为负时播放绿色「+绝对值」向上浮动；「受到伤害」让顶层瞬间落到真实 HP，底层缓冲条以 1.5s 线性阻尼回退。浮动距离与时长文档未给出</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">空值 / 无法得到非 0 数字的 HP 变化值</td><td class="py-1 pr-2">预览为 Number(badgeHitValue)，若结果为 0 或 NaN 则回落为 0</td><td class="py-1 pr-2">输入框是无 min/max 的 type="number" + v-model.number。清空后 Vue 3.5.44 的 looseToNumber 对空字符串保持原值，再经上述回落按 0 显示且不挂徽章，与手填 0 相同。没有单独的空值提示。</td></tr>
+            </tbody>
+          </table></div>
+          <div class="text-gray-300 leading-relaxed">预设样例（与源码一致）：暴击+弱点（4820，crit，1.5x）、纯暴击（2610，1.0x）、纯弱点（1740，2.0x）、抗性 0.5x、Infinity 倍率、吸收回复（-650，即使勾选暴击也不挂徽章）、calculated 预估（3300，不挂徽章）。</div>
+          <div class="text-gray-300 leading-relaxed">若挂上 CRIT 或 WEAK，提示「徽章作为根数字子节点，共享浮动计时与销毁，不新增独立计时器」——这是对引擎合同的说明文案，推演台本身是静止预览。</div>
+          <div class="text-gray-300 leading-relaxed">官网同时原样展示 2026-10-22 备忘中的范围与证据，<strong class="text-gray-100">不夸大结论</strong>：</div>
+          <ul class="list-disc pl-4 space-y-1 text-gray-300">
+            <li>未改动：原跳字接口、浮动计时、伤害公式、敌方 AI、ATB、random</li>
+            <li>尚未扩展：正伤反击缺原数字、状态异常跳字、反射魔法跳字、合批放电跳字</li>
+            <li>证据：新增用例 4/4、回归 467 通过、邻域 30/31 与 1026/1027 未全过、引擎诊断 0 条、旧吸魔结算 hits 空项 3/4（改前 baseline 同败）、自然战斗 / 真人视觉验收未进行；路径 docs/verification/damage-number-badges-20261022</li>
+          </ul>
+          <div class="font-bold text-cyan-100 text-[11px]">9.2 未纳入或不得误读</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">吸收伤害绿色向上浮动、血条 1.5s 底层阻尼</td><td class="py-1 pr-2">§1.2</td><td class="py-1 pr-2">原只有负值绿色 +N 静态字，无浮动与血条阻尼。现已在跳字预览下方加向上浮动与 1.5s 阻尼推演</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">反击 / 状态 / 反射 / 合批放电徽章</td><td class="py-1 pr-2">2026-10-22 备忘</td><td class="py-1 pr-2">引擎标明未扩展；官网也不模拟这些路径</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">邻域套件与吸魔 3/4</td><td class="py-1 pr-2">同上</td><td class="py-1 pr-2">不得写成「引擎验收已全部通过」</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">通关 S/A/B/C 徽章、开发者客房、NG+ 继承</td><td class="py-1 pr-2">§4.3 / §6</td><td class="py-1 pr-2">与跳字徽章无关，本推演台不涉及</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">9.3 门户推演验收对照</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网推演台）</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SYS-PORTAL-01</td><td class="py-1 pr-2">暴击+弱点预设同时挂 CRIT 与 WEAK</td><td class="py-1 pr-2">默认样例 4820 / crit / 1.5x，scale=150%，出现 WEAK 与金轮廓</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SYS-PORTAL-02</td><td class="py-1 pr-2">calculated 不挂徽章</td><td class="py-1 pr-2">选「calculated 预估」后资格判定失败，无 150% 与 WEAK</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SYS-PORTAL-03</td><td class="py-1 pr-2">吸收回复不挂徽章，数字为绿色 + 值</td><td class="py-1 pr-2">选「吸收回复」(-650) 显示 +650 且无徽章</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SYS-PORTAL-04</td><td class="py-1 pr-2">Infinity / NaN / 缺省不挂 WEAK</td><td class="py-1 pr-2">切换这三项时 WEAK 判定失败</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SYS-PORTAL-05</td><td class="py-1 pr-2">证据面板不隐瞒未全过项</td><td class="py-1 pr-2">可见 30/31、1026/1027、吸魔 3/4，以及「自然战斗 / 真人视觉验收 未进行」</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SYS-PORTAL-09</td><td class="py-1 pr-2">清空 HP 变化值按 0 预览、不挂徽章</td><td class="py-1 pr-2">清空该数字框后显示 0，无 CRIT / WEAK，与填 0 相同。这不是引擎对非法输入的校验</td></tr>
+            </tbody>
+          </table></div>
+        <div class="text-[10px] text-gray-500">按 VOL.08 §9 原文照录；门户对照说明，展示不代表验收已通过。</div>
+      </div>
     </div>
       <div class="p-3 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-1 text-xs" data-vol08-three-layers-original>
         <div class="font-bold text-amber-200 text-[11px]">VOL.08 §9 必须区分三层（原文照录）</div>
