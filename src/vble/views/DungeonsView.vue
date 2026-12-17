@@ -280,6 +280,79 @@
             <div class="pl-3 text-gray-300">破解方案：全员静置等待 2 分钟不进行任何操作，高托会感叹“真乃高深的模仿之道”，主动退让并赠予最终终极职业——模仿师（Mime）水晶。</div>
             <div class="text-[10px] text-gray-500">按 VOL.02 §2.6 原文展示；上方沉没沃鲁斯塔说明卡的台上措辞差异仍按 §8.1 对照，本卡不改写。</div>
           </div>
+          <div class="pt-2 space-y-2 text-xs" data-vol02-consistency-acceptance>
+            <div class="font-bold text-amber-300 text-sm">⚖️ VOL.02 §6 跨卷一致性说明与 §7 验收标准（原文展示）</div>
+            <div class="font-bold text-amber-200 text-[11px]">§6 跨卷一致性说明</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="text-amber-200 border-b border-slate-700">
+                    <th class="py-1 pr-2">编号</th>
+                    <th class="py-1 pr-2">关联点</th>
+                    <th class="py-1 pr-2">说明</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">DNG-C01</td>
+                    <td class="py-1 pr-2">水晶解锁职业归属与 04 卷存在差异</td>
+                    <td class="py-1 pr-2">本卷 §2.1 写沃鲁斯水之塔觉醒「时魔道士、骑士、狂战士」，§2.4 写朗卡遗迹觉醒「游侠、忍者、风水师」；而 04 卷 §7（对齐 jobsConfig.ts）中骑士属风之水晶、猎人(游侠)/忍者/风水士属火之水晶。以 jobsConfig.ts 为准或待策划统一</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">DNG-C02</td>
+                    <td class="py-1 pr-2">诸神之黄昏守护地点</td>
+                    <td class="py-1 pr-2">本卷 §2.8 写月之地下溪谷 B7F 由「暗黑巴哈姆特」守护诸神之黄昏；05 卷 §1.1 写「次元之隙（神龙守护）/ 月之溪谷 B7F」双途径，需明确是唯一掉落还是两处各一把</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="font-bold text-amber-200 text-[11px]">§7 验收标准 (Acceptance Criteria)</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="text-amber-200 border-b border-slate-700">
+                    <th class="py-1 pr-2">编号</th>
+                    <th class="py-1 pr-2">验收项</th>
+                    <th class="py-1 pr-2">判定方式</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">DNG-AC-01</td>
+                    <td class="py-1 pr-2">卡尔纳克倒计时在菜单与战斗中不停止</td>
+                    <td class="py-1 pr-2">打开菜单停留 10 秒，HUD 倒计时减少 10 秒</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">DNG-AC-02</td>
+                    <td class="py-1 pr-2">卡尔纳克倒计时归零立即触发团灭</td>
+                    <td class="py-1 pr-2">在地图或铁爪战中令 t = 0，立即进入 Game Over</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">DNG-AC-03</td>
+                    <td class="py-1 pr-2">双子分歧之塔黑塔禁物理、白塔禁魔法</td>
+                    <td class="py-1 pr-2">黑塔选「攻击」扣 9999 HP；白塔选任意魔法触发反圣光</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">DNG-AC-04</td>
+                    <td class="py-1 pr-2">沉没水塔 420 秒氧气耗尽触发团灭，静置 120 秒通过高托战</td>
+                    <td class="py-1 pr-2">高托战全员不操作满 120 秒，战斗直接胜利并获得模仿师水晶</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">DNG-AC-05</td>
+                    <td class="py-1 pr-2">大海沟熔岩地板每步扣 50 HP，装备「轻步」或「浮空」后扣 0 HP</td>
+                    <td class="py-1 pr-2">无被动走 10 步扣 500 HP；有被动走 10 步扣 0 HP</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">DNG-AC-06</td>
+                    <td class="py-1 pr-2">奈落地狱亡灵未超度 3 回合后复活</td>
+                    <td class="py-1 pr-2">普通击杀亡灵后等待 3 回合，目标以 50% HP 复活；用神圣/转生则直接消灭</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-gray-400 italic">官网页签虽列出 DNG-AC-01～06，对照见 §8：五张卡片是条文展示，若干口径与本节或 §2 / §5 并不相同，不能写成验收已通过。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.02 §6 / §7 原文展示；DNG-C01 / DNG-C02 仍待裁定，本表只陈列差异；DNG-AC-01～06 是验收清单，展示不代表已通过。</div>
+          </div>
         </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2">
           <div class="font-bold text-orange-300 text-sm">🌋 DNG-AC-05 大海沟熔岩地板步损推演（每步 50 HP）</div>
