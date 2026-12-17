@@ -364,6 +364,53 @@
             <div class="text-gray-300">节流：两次自动存档间隔不少于 30 秒（首领战前写入不受节流）。战斗中、过场动画中、载具 Boarding 状态中禁止写入。</div>
             <div class="text-[10px] text-gray-500">按 VOL.08 §5.2 原文展示；仍非真实 I/O。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs lg:col-span-2" data-vol08-acceptance>
+            <div class="font-bold text-lime-300 text-sm">✅ VOL.08 §8 验收标准（原文展示）</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="text-lime-200 border-b border-slate-700">
+                    <th class="py-1 pr-2">编号</th>
+                    <th class="py-1 pr-2">验收项</th>
+                    <th class="py-1 pr-2">判定方式</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">SYS-AC-01</td>
+                    <td class="py-1 pr-2">写盘过程中强制杀进程不产生坏档</td>
+                    <td class="py-1 pr-2">1000 次随机时刻中断，原档 100% 可读</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">SYS-AC-02</td>
+                    <td class="py-1 pr-2">v1 存档可逐级迁移到 v5</td>
+                    <td class="py-1 pr-2">准备 v1~v4 样本各 1 份，全部读档成功且字段齐全</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">SYS-AC-03</td>
+                    <td class="py-1 pr-2">版本过高存档被拒绝</td>
+                    <td class="py-1 pr-2">构造 schema_version = 99，提示 SAVE-E02 且不崩溃</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">SYS-AC-04</td>
+                    <td class="py-1 pr-2">自动存档 30 秒节流生效</td>
+                    <td class="py-1 pr-2">10 秒内连续切换 3 张地图，只产生 1 次写入</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">SYS-AC-05</td>
+                    <td class="py-1 pr-2">战斗 / 过场中不触发自动存档</td>
+                    <td class="py-1 pr-2">在战斗中获得关键道具，存档时间戳不变</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">SYS-AC-06</td>
+                    <td class="py-1 pr-2">评级公式边界正确</td>
+                    <td class="py-1 pr-2">30h / 全收集 / 0 团灭 = 100 分 = S</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-[10px] text-gray-500">按 VOL.08 §8 原文展示；SYS-AC-01～06 是验收清单，展示不代表已通过。</div>
+          </div>
         </div>
       </div>
 
