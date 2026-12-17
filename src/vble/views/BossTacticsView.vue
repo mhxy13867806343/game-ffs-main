@@ -2313,6 +2313,21 @@
           <div class="font-bold text-cyan-100 text-[11px]">VOL.18 §4.1 升级消耗表导语（原文照录）</div>
           <div class="text-gray-300">所有剧情技能初始均为 Lv.0（未激活/未领悟）。</div>
         </div>
+        <div class="space-y-1" data-vol18-acquisition-original>
+          <div class="font-bold text-cyan-100 text-[11px]">3.1 基础定位与获取规则（原文照录）</div>
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>不可售卖：各大常规城镇道具店、黑市商人均无法购买。</li>
+            <li>获取途径：
+              <ul class="list-disc pl-5 space-y-0.5">
+                <li>主线章节史诗事件解锁；</li>
+                <li>远古遗迹壁画领悟；</li>
+                <li>隐藏剧情分支高道德/高难度抉择奖励；</li>
+                <li>击败特定 170+ 多形态 Boss 阶段形态掉落专属技能秘典。</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="text-[10px] text-gray-500">按 VOL.18 §3.1 原文照录；下方 §3.1 一行是摘录。</div>
+        </div>
         <div class="text-gray-300">§3.1 不可售卖。获取：主线史诗事件解锁；远古遗迹壁画领悟；隐藏剧情高道德/高难度抉择奖励；击败特定 170+ 多形态 Boss 阶段掉落专属技能秘典。</div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-[11px]">
