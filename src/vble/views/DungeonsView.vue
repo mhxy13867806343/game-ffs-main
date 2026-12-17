@@ -492,6 +492,79 @@
             </div>
           </div>
         </div>
+         <div class="p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs lg:col-span-2" data-vol23-appendix-c-original>
+           <div class="font-bold text-lime-300 text-sm">📋 VOL.23 附录 C：测试用例清单（原文展示）</div>
+           <div class="overflow-x-auto">
+             <table class="w-full text-left border-collapse text-[11px]">
+               <thead>
+                 <tr class="text-lime-200 border-b border-slate-700">
+                   <th class="py-1 pr-2">编号</th>
+                   <th class="py-1 pr-2">场景</th>
+                   <th class="py-1 pr-2">步骤</th>
+                   <th class="py-1 pr-2">期望</th>
+                 </tr>
+               </thead>
+               <tbody>
+                 <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                   <td class="py-1 pr-2">RMR-T01</td>
+                   <td class="py-1 pr-2">正常登礁返海</td>
+                   <td class="py-1 pr-2">船态近身 → 登礁 → 走到返回点 → 返海</td>
+                   <td class="py-1 pr-2">回到 (2428,320) 船态</td>
+                 </tr>
+                 <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                   <td class="py-1 pr-2">RMR-T02</td>
+                   <td class="py-1 pr-2">三处调查</td>
+                   <td class="py-1 pr-2">依次触发三处调查并取消一次</td>
+                   <td class="py-1 pr-2">文本正确，取消无副作用，可再次调查</td>
+                 </tr>
+                 <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                   <td class="py-1 pr-2">RMR-T03</td>
+                   <td class="py-1 pr-2">碰撞</td>
+                   <td class="py-1 pr-2">尝试走入坑体、海水、礁壁</td>
+                   <td class="py-1 pr-2">全部被阻挡</td>
+                 </tr>
+                 <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                   <td class="py-1 pr-2">RMR-T04</td>
+                   <td class="py-1 pr-2">礁内存档冷读</td>
+                   <td class="py-1 pr-2">礁内存档 → 退出进程 → 读档</td>
+                   <td class="py-1 pr-2">位置保持，可正常返海</td>
+                 </tr>
+                 <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                   <td class="py-1 pr-2">RMR-T05</td>
+                   <td class="py-1 pr-2">非法坐标冷读</td>
+                   <td class="py-1 pr-2">手改存档坐标到坑体内 → 读档</td>
+                   <td class="py-1 pr-2">回退到登岸点，不是入口外或坑内</td>
+                 </tr>
+                 <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                   <td class="py-1 pr-2">RMR-T06</td>
+                   <td class="py-1 pr-2">低等级合法船档</td>
+                   <td class="py-1 pr-2">Lv13 以下合法船档登礁 → 返海</td>
+                   <td class="py-1 pr-2">返海不被二次等级检查困住</td>
+                 </tr>
+                 <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                   <td class="py-1 pr-2">RMR-T07</td>
+                   <td class="py-1 pr-2">错误载具</td>
+                   <td class="py-1 pr-2">飞空艇 / 黑鸟靠近</td>
+                   <td class="py-1 pr-2">无交互</td>
+                 </tr>
+                 <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                   <td class="py-1 pr-2">RMR-T08</td>
+                   <td class="py-1 pr-2">防自动往返</td>
+                   <td class="py-1 pr-2">返海后立即靠近登礁点</td>
+                   <td class="py-1 pr-2">需离开触发圈后才可再次登礁</td>
+                 </tr>
+                 <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                   <td class="py-1 pr-2">RMR-T09</td>
+                   <td class="py-1 pr-2">无关状态隔离</td>
+                   <td class="py-1 pr-2">登礁返海前后对比存档</td>
+                   <td class="py-1 pr-2">除位置与地图上下文外无字段变化</td>
+                 </tr>
+               </tbody>
+             </table>
+           </div>
+           <div class="text-gray-400 italic">官网也列出名为 RMR-T01～T09 的清单，对照见 附录 D：台上标题与期望与本表不是同一套，尤其不得用台上的遇敌/奖励条覆盖正文「无战斗、无奖励」。</div>
+           <div class="text-[10px] text-gray-500">按 VOL.23 附录 C 原文展示；上方台上 RMR-T01～T09 列表与本表不是同一套，以本表原文为准；展示不代表用例已通过。</div>
+         </div>
 
         <!-- VOL.23 附录 A/B/C 调查、碰撞、冷读、回调拒绝、取消、防自动往返推演 -->
         <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-3 text-xs">
