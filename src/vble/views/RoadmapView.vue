@@ -220,6 +220,44 @@
         </div>
       </div>
     </div>
+    <div class="mt-4 p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol26-portal-appendix-b-original>
+      <div class="font-bold text-violet-300 text-sm">🧭 VOL.26 附录 B 门户站点对照（原文照录）</div>
+  <div class="font-bold text-cyan-100 text-[11px]">附录 B：门户站点对照：十五线程提交摘录与门禁对照卡（非引擎运行时）</div>
+  <div class="text-gray-400 italic">官网路线图页工坊（v2.2.359，#dev-spec-vol26-studio）对照本卷 A.1 / A.2。它是可过滤的历史提交摘录卡和四张门禁对照卡，<strong class="text-gray-100">不是</strong>引擎进场、存档冷读或独验运行时。卡片上的「✅」和页签计数<strong class="text-gray-100">不是</strong>本批重新验证，也不能改写 A.1 保留的诊断或 A.2 的交付分层。附录声明「不修改任何既有 owner 独占写域或验收状态」仍然有效。</div>
+  <ul class="list-disc pl-4 space-y-1 text-gray-300">
+    <li><strong class="text-gray-100">入口</strong>：/vble/roadmap#dev-spec-vol26-studio</li>
+    <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/RoadmapView.vue（vol26CommitLedger / vol26RouteContracts）</li>
+  </ul>
+  <div class="font-bold text-cyan-100 text-[11px]">B.1 已实现（官网展示）</div>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+    <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+    <tbody>
+      <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">A.1 十二行本地收录</td><td class="py-1 pr-2">默认展示 12 张卡；SHA、owner 组合与核心交付方向均可对上</td><td class="py-1 pr-2"><strong class="text-gray-100">不在此重复总表</strong>。页签写作「15 线程提交审计台账」，未过滤时计数是 <strong class="text-gray-100">12 条提交</strong>，不是 15 个线程各一行。过滤框只做本地筛选</td></tr>
+      <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">A.1 独验摘录</td><td class="py-1 pr-2">各卡底部用「✅」展示一句核验摘录</td><td class="py-1 pr-2">这是展示前缀，不是本批重跑。至少两处比本表更短或更满：637dc376f 未写「原 D09 选人 expected 与 D10 NOT NULL 夹具红保留」；671259492 / 63169aebd 写成「全链路……验证通过」，未写 T02 SavePage producer 退出的未归因 ObjectDB warning。45496ba72 另加「独验通过」，本表该格只写保留未发现遮蔽。上述诊断仍以本表为准。现已把三处摘录改回本表原文：637dc376f 补上「原 D09 选人 expected 与 D10 NOT NULL 夹具红保留」；671259492 / 63169aebd 改为本表的 T02 SavePage producer 未归因 ObjectDB warning 原文；45496ba72 去掉本表没有的「独验通过」</td></tr>
+      <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">A.2 门禁要点</td><td class="py-1 pr-2">四张卡把七行合同合并为：地图 ID 与区域等级、Gate 与返场坐标、层间门户与出生、调查与冷读闭门撤离</td><td class="py-1 pr-2">北窟三层 ID、[7, 10] / [3, 5]、ch02_restore_trust / ch00_arrive_temple、世界门 (1200, 180) / (720, 200)、WORLD_RETURN = (1232, 268)、风祀台<strong class="text-gray-100">候选</strong>返场 (800, 180)、1F→2F→3F 下行点、闭门仍可 3F→2F→1F→大陆 等与本表方向一致，但是摘录</td></tr>
+    </tbody>
+  </table></div>
+  <div class="font-bold text-cyan-100 text-[11px]">B.2 未纳入或不得误读</div>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+    <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+    <tbody>
+      <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">北窟「已收录独验」与风祀台「下一阶段独立实施中」</td><td class="py-1 pr-2">A.2 表头、附录声明、正文续作实时点</td><td class="py-1 pr-2">两列在台上用同一套卡片样式。不得把风祀台写成已收录独验，也不得用 5bc606791 组件收录卡宣称北窟正式可玩已在网页验收</td></tr>
+      <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">2F 西口、3F 南口返层坐标；撞旧门 / 碰山已弃用坐标；validator 预检清单</td><td class="py-1 pr-2">A.2 层间门户、返场、存档行</td><td class="py-1 pr-2">北窟拓扑卡已写 2F 西口 (200, 520) → 1F (1008, 360) 与 3F 南口 (640, 880) → 2F (1008, 280)。弃用坐标与预检拒绝项多未展示。现于闭门撤离推演下方加对照：北窟最终返大陆 WORLD_RETURN = (1232, 268)，已弃用原 (1200, 268) 撞旧门；风祀台候选返大陆 (800, 180)，原 (720, 288) / (800, 200) 静态碰山。预检按钮可选合法存档或坏格式 / 非有限 / 错场景 / 错误载具 / 不安全几何 / 门户圈，后六项显示预检拒绝。展示台不读写存档</td></tr>
+      <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">风祀台「仅隐藏未接方向」</td><td class="py-1 pr-2">正文 D02 wrapper 说明，不是 A.2 出生行原文</td><td class="py-1 pr-2">台上写在出生 / 南口卡上。本批不把它补进 A.2 合同行</td></tr>
+      <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">进场门禁、六门往返、调查或冷读的可玩推演</td><td class="py-1 pr-2">A.2、A.1 末行</td><td class="py-1 pr-2">已在门禁对照卡下方加推演：两个 Gate 勾选决定能否从世界门进入；按 A.2 坐标列出 1F 下行 / 1F 南口 / 2F 西口 / 2F 东北口 / 3F 南口 / 风祀台南口的出口按钮；Gate 关闭时已在场仍可撤离；冷读按钮保持在场位置；北窟调查只写已到访旗（具体文本 A.2 未给出），风祀台晶石台显示 A.2 对白。仍只是展示台</td></tr>
+      <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">同页后续纪元甘特、投票等工坊</td><td class="py-1 pr-2">本页后续区块</td><td class="py-1 pr-2"><strong class="text-gray-100">不属于</strong>本契约工坊（本工坊在模板第 180 行结束）</td></tr>
+    </tbody>
+  </table></div>
+  <div class="font-bold text-cyan-100 text-[11px]">B.3 门户展示验收对照</div>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+    <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网 VOL.26 工坊，不是引擎，亦不重跑历史独验）</th></tr></thead>
+    <tbody>
+      <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">DEV-PORTAL-01</td><td class="py-1 pr-2">12 条提交的 SHA 与 owner 可对上 A.1</td><td class="py-1 pr-2">可见 12 张卡；「✅」与省略的夹具红 / ObjectDB 警告不以卡片为准</td></tr>
+      <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">DEV-PORTAL-02</td><td class="py-1 pr-2">北窟与风祀台对照可对上 A.2 方向，且分层仍可见</td><td class="py-1 pr-2">可见四张摘录卡；风祀台返场仍作候选，实施状态以 A.2 表头为准</td></tr>
+    </tbody>
+  </table></div>
+      <div class="text-[10px] text-gray-500">原文照录 VOL.26 附录 B。照录不表示门户展示验收或历史独验已通过，也不改写 A.1 保留的诊断或 A.2 的交付分层。</div>
+    </div>
 
     <!-- 模式切换标签页 -->
     <div class="flex items-center gap-2 border-b border-slate-800 pb-2 overflow-x-auto scrollbar-none">
