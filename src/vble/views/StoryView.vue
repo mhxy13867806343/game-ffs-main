@@ -758,6 +758,372 @@
           </div>
           <div class="text-[10px] text-gray-500">按 VOL.24 §3.2 / §四 原文展示；路径为文档所列的落地文件，不是本站页面。</div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol24-chapter-palette-acceptance>
+          <div class="font-bold text-lime-300 text-sm">🌗 VOL.24 设计定位、§2.2 全 30 章节光暗属性与场景生成映射总表与 §七 验收标准（原文展示）</div>
+          <div class="text-gray-400 italic">设计定位与核心法则：</div>
+          <div class="text-gray-400 italic">本规范统摄游戏全 30 章节的宏观大篇章划分、微观章节光暗交替流转逻辑，以及基于此规则驱动的地图场景动态生成与渲染规范。</div>
+          <div class="text-gray-400 italic">游戏主线承载核心灵魂：光与暗双线视点交错并进、黄昏合流、终焉决战。</div>
+          <div class="font-bold text-lime-200 text-[11px]">§2.2 全 30 章节光暗属性与场景生成映射总表</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead>
+                <tr class="text-lime-200 border-b border-slate-700">
+                  <th class="py-1 pr-2">章号</th>
+                  <th class="py-1 pr-2">宏观篇章</th>
+                  <th class="py-1 pr-2">交替轮次</th>
+                  <th class="py-1 pr-2">章节篇章属性</th>
+                  <th class="py-1 pr-2">队伍视点</th>
+                  <th class="py-1 pr-2">场景环境与地貌类型</th>
+                  <th class="py-1 pr-2">渲染色盘规范</th>
+                  <th class="py-1 pr-2">核心地图 ID 范例</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">01</td>
+                  <td class="py-1 pr-2">光明篇</td>
+                  <td class="py-1 pr-2">轮次 1 (光 1)</td>
+                  <td class="py-1 pr-2">光明篇</td>
+                  <td class="py-1 pr-2">光之队</td>
+                  <td class="py-1 pr-2">晨辉王都、神殿原野、启程通路</td>
+                  <td class="py-1 pr-2">永昼暖金调 (PALETTE_LIGHT)</td>
+                  <td class="py-1 pr-2">chen_hui_palace, origin_temple</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">02</td>
+                  <td class="py-1 pr-2">光明篇</td>
+                  <td class="py-1 pr-2">轮次 1 (暗 2)</td>
+                  <td class="py-1 pr-2">黑暗篇</td>
+                  <td class="py-1 pr-2">暗之队</td>
+                  <td class="py-1 pr-2">谐律囚牢、外城废墟、帝国边境哨站</td>
+                  <td class="py-1 pr-2">永夜幽紫调 (PALETTE_DARK)</td>
+                  <td class="py-1 pr-2">harmonia, harmonia_camp</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">03</td>
+                  <td class="py-1 pr-2">光明篇</td>
+                  <td class="py-1 pr-2">轮次 1 (暗 2)</td>
+                  <td class="py-1 pr-2">黑暗篇</td>
+                  <td class="py-1 pr-2">暗之队</td>
+                  <td class="py-1 pr-2">潜行荒原、帝国飞空艇甲板渗透</td>
+                  <td class="py-1 pr-2">永夜幽紫调 (PALETTE_DARK)</td>
+                  <td class="py-1 pr-2">harmonia_airship</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">04</td>
+                  <td class="py-1 pr-2">光明篇</td>
+                  <td class="py-1 pr-2">轮次 2 (光 2)</td>
+                  <td class="py-1 pr-2">光明篇</td>
+                  <td class="py-1 pr-2">光之队</td>
+                  <td class="py-1 pr-2">龙栖险岭、苍茫山道、飞龙巢穴</td>
+                  <td class="py-1 pr-2">永昼暖金调 (PALETTE_LIGHT)</td>
+                  <td class="py-1 pr-2">longqi_ridge, longqi_nest</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">05</td>
+                  <td class="py-1 pr-2">光明篇</td>
+                  <td class="py-1 pr-2">轮次 2 (光 2)</td>
+                  <td class="py-1 pr-2">光明篇</td>
+                  <td class="py-1 pr-2">光之队</td>
+                  <td class="py-1 pr-2">高风之塔、北脊天险、晨曦哨所</td>
+                  <td class="py-1 pr-2">永昼暖金调 (PALETTE_LIGHT)</td>
+                  <td class="py-1 pr-2">gaofeng_tower, north_ridge</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">06</td>
+                  <td class="py-1 pr-2">光明篇</td>
+                  <td class="py-1 pr-2">轮次 2 (暗 2)</td>
+                  <td class="py-1 pr-2">黑暗篇</td>
+                  <td class="py-1 pr-2">暗之队</td>
+                  <td class="py-1 pr-2">迷雾幽林、永夜世界树根须通路</td>
+                  <td class="py-1 pr-2">永夜幽紫调 (PALETTE_DARK)</td>
+                  <td class="py-1 pr-2">maze_wood, yggdrasil</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">07</td>
+                  <td class="py-1 pr-2">光明篇</td>
+                  <td class="py-1 pr-2">轮次 2 (暗 2)</td>
+                  <td class="py-1 pr-2">黑暗篇</td>
+                  <td class="py-1 pr-2">暗之队</td>
+                  <td class="py-1 pr-2">枯枝密营、仙林西径、隐秘树窟</td>
+                  <td class="py-1 pr-2">永夜幽紫调 (PALETTE_DARK)</td>
+                  <td class="py-1 pr-2">yggdrasil_roots, withered_camp</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">08</td>
+                  <td class="py-1 pr-2">光明篇</td>
+                  <td class="py-1 pr-2">轮次 3 (光 2)</td>
+                  <td class="py-1 pr-2">光明篇</td>
+                  <td class="py-1 pr-2">光之队</td>
+                  <td class="py-1 pr-2">海角港镇、远洋码头、阳光海岸</td>
+                  <td class="py-1 pr-2">永昼暖金调 (PALETTE_LIGHT)</td>
+                  <td class="py-1 pr-2">cape_town</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">09</td>
+                  <td class="py-1 pr-2">光明篇</td>
+                  <td class="py-1 pr-2">轮次 3 (光 2)</td>
+                  <td class="py-1 pr-2">光明篇</td>
+                  <td class="py-1 pr-2">光之队</td>
+                  <td class="py-1 pr-2">人鱼之湾、南湾船闸、蔚蓝浅海</td>
+                  <td class="py-1 pr-2">永昼暖金调 (PALETTE_LIGHT)</td>
+                  <td class="py-1 pr-2">mermaid_bay, mermaid_undersea</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">10</td>
+                  <td class="py-1 pr-2">光明篇</td>
+                  <td class="py-1 pr-2">轮次 3 (暗 2)</td>
+                  <td class="py-1 pr-2">黑暗篇</td>
+                  <td class="py-1 pr-2">暗之队</td>
+                  <td class="py-1 pr-2">焦黑残骸、烬堡废墟、焦土前哨</td>
+                  <td class="py-1 pr-2">永夜幽紫调 (PALETTE_DARK)</td>
+                  <td class="py-1 pr-2">ash_keep</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">11</td>
+                  <td class="py-1 pr-2">黑暗篇</td>
+                  <td class="py-1 pr-2">轮次 3 (暗 2)</td>
+                  <td class="py-1 pr-2">黑暗篇</td>
+                  <td class="py-1 pr-2">暗之队</td>
+                  <td class="py-1 pr-2">火矶城外围、黑甲军阵、熔岩暗室</td>
+                  <td class="py-1 pr-2">永夜幽紫调 (PALETTE_DARK)</td>
+                  <td class="py-1 pr-2">ash_keep_inner, fire_rock_city</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">12</td>
+                  <td class="py-1 pr-2">黑暗篇</td>
+                  <td class="py-1 pr-2">轮次 4 (光 2)</td>
+                  <td class="py-1 pr-2">光明篇</td>
+                  <td class="py-1 pr-2">光之队</td>
+                  <td class="py-1 pr-2">帝国飞空艇夹层、浮云甲板（表面牺牲）</td>
+                  <td class="py-1 pr-2">永昼暖金调 (PALETTE_LIGHT)</td>
+                  <td class="py-1 pr-2">empire_airship, airship_deck</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">13</td>
+                  <td class="py-1 pr-2">黑暗篇</td>
+                  <td class="py-1 pr-2">轮次 4 (光 2)</td>
+                  <td class="py-1 pr-2">光明篇</td>
+                  <td class="py-1 pr-2">光之队</td>
+                  <td class="py-1 pr-2">织造城西门、魔导轻工外围、斗技场</td>
+                  <td class="py-1 pr-2">永昼暖金调 (PALETTE_LIGHT)</td>
+                  <td class="py-1 pr-2">factory_city, factory_gate</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">14</td>
+                  <td class="py-1 pr-2">黑暗篇</td>
+                  <td class="py-1 pr-2">轮次 4 (暗 2)</td>
+                  <td class="py-1 pr-2">黑暗篇</td>
+                  <td class="py-1 pr-2">暗之队</td>
+                  <td class="py-1 pr-2">织造机密工坊、人体记忆回廊、深层冷库</td>
+                  <td class="py-1 pr-2">永夜幽紫调 (PALETTE_DARK)</td>
+                  <td class="py-1 pr-2">factory_lab, memory_hall</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">15</td>
+                  <td class="py-1 pr-2">黑暗篇</td>
+                  <td class="py-1 pr-2">轮次 4 (暗 2)</td>
+                  <td class="py-1 pr-2">黑暗篇</td>
+                  <td class="py-1 pr-2">暗之队</td>
+                  <td class="py-1 pr-2">巨型战舰核心动力室、舰底管道</td>
+                  <td class="py-1 pr-2">永夜幽紫调 (PALETTE_DARK)</td>
+                  <td class="py-1 pr-2">heliogabalus</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">16</td>
+                  <td class="py-1 pr-2">黑暗篇</td>
+                  <td class="py-1 pr-2">轮次 5 (光 2)</td>
+                  <td class="py-1 pr-2">光明篇</td>
+                  <td class="py-1 pr-2">光之队</td>
+                  <td class="py-1 pr-2">沙漠绿洲外围、治外法权都市外街</td>
+                  <td class="py-1 pr-2">永昼暖金调 (PALETTE_LIGHT)</td>
+                  <td class="py-1 pr-2">sand_moon_gate, sand_moon_outer</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">17</td>
+                  <td class="py-1 pr-2">黑暗篇</td>
+                  <td class="py-1 pr-2">轮次 5 (光 2)</td>
+                  <td class="py-1 pr-2">光明篇</td>
+                  <td class="py-1 pr-2">光之队</td>
+                  <td class="py-1 pr-2">喧闹市集、沙月华丽舞厅与舞台</td>
+                  <td class="py-1 pr-2">永昼暖金调 (PALETTE_LIGHT)</td>
+                  <td class="py-1 pr-2">sand_moon_stage</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">18</td>
+                  <td class="py-1 pr-2">黑暗篇</td>
+                  <td class="py-1 pr-2">轮次 5 (暗 2)</td>
+                  <td class="py-1 pr-2">黑暗篇</td>
+                  <td class="py-1 pr-2">暗之队</td>
+                  <td class="py-1 pr-2">沙月贫民黑街、地下赌场下水道</td>
+                  <td class="py-1 pr-2">永夜幽紫调 (PALETTE_DARK)</td>
+                  <td class="py-1 pr-2">sand_moon_slum, sand_moon_drain</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">19</td>
+                  <td class="py-1 pr-2">黑暗篇</td>
+                  <td class="py-1 pr-2">轮次 5 (暗 2)</td>
+                  <td class="py-1 pr-2">黑暗篇</td>
+                  <td class="py-1 pr-2">暗之队</td>
+                  <td class="py-1 pr-2">古王国废都边陲、风化石林</td>
+                  <td class="py-1 pr-2">永夜幽紫调 (PALETTE_DARK)</td>
+                  <td class="py-1 pr-2">old_kingdom</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">20</td>
+                  <td class="py-1 pr-2">黑暗篇</td>
+                  <td class="py-1 pr-2">阶段过渡收束</td>
+                  <td class="py-1 pr-2">黑暗篇</td>
+                  <td class="py-1 pr-2">暗之队</td>
+                  <td class="py-1 pr-2">古王陵寝深处、圣堂占领军据点</td>
+                  <td class="py-1 pr-2">永夜幽紫调 (PALETTE_DARK)</td>
+                  <td class="py-1 pr-2">old_kingdom_tomb</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">21</td>
+                  <td class="py-1 pr-2">综合结局篇</td>
+                  <td class="py-1 pr-2">终局合流篇</td>
+                  <td class="py-1 pr-2">综合篇 (暗启)</td>
+                  <td class="py-1 pr-2">暗之队</td>
+                  <td class="py-1 pr-2">影之孤岛、静谧渔村、黑水浅滩</td>
+                  <td class="py-1 pr-2">永夜幽紫调 (PALETTE_DARK)</td>
+                  <td class="py-1 pr-2">shadow_isle</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">22</td>
+                  <td class="py-1 pr-2">综合结局篇</td>
+                  <td class="py-1 pr-2">终局合流篇</td>
+                  <td class="py-1 pr-2">综合篇 (暗终)</td>
+                  <td class="py-1 pr-2">暗之队</td>
+                  <td class="py-1 pr-2">影乡禁地深渊、寄生寄宿石窟</td>
+                  <td class="py-1 pr-2">幽暗裂变调 (PALETTE_DARK)</td>
+                  <td class="py-1 pr-2">shadow_isle_cave</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">23</td>
+                  <td class="py-1 pr-2">综合结局篇</td>
+                  <td class="py-1 pr-2">终局合流篇</td>
+                  <td class="py-1 pr-2">综合篇 (合流)</td>
+                  <td class="py-1 pr-2">全队合流</td>
+                  <td class="py-1 pr-2">浮空秘法都米希迪亚、古代星台</td>
+                  <td class="py-1 pr-2">黄昏融合调 (PALETTE_TWILIGHT)</td>
+                  <td class="py-1 pr-2">mysidia</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">24</td>
+                  <td class="py-1 pr-2">综合结局篇</td>
+                  <td class="py-1 pr-2">终局合流篇</td>
+                  <td class="py-1 pr-2">综合篇 (合流)</td>
+                  <td class="py-1 pr-2">全队合流</td>
+                  <td class="py-1 pr-2">鲁菲尼亚浮岛遗迹、半面镜殿</td>
+                  <td class="py-1 pr-2">黄昏融合调 (PALETTE_TWILIGHT)</td>
+                  <td class="py-1 pr-2">lufenia_ruins</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">25</td>
+                  <td class="py-1 pr-2">综合结局篇</td>
+                  <td class="py-1 pr-2">终局合流篇</td>
+                  <td class="py-1 pr-2">综合篇 (合流)</td>
+                  <td class="py-1 pr-2">全队合流</td>
+                  <td class="py-1 pr-2">黄昏之界断裂带、双界交界原野</td>
+                  <td class="py-1 pr-2">黄昏融合调 (PALETTE_TWILIGHT)</td>
+                  <td class="py-1 pr-2">twilight_world</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">26</td>
+                  <td class="py-1 pr-2">综合结局篇</td>
+                  <td class="py-1 pr-2">终局决战篇</td>
+                  <td class="py-1 pr-2">综合篇 (决战)</td>
+                  <td class="py-1 pr-2">自由组队</td>
+                  <td class="py-1 pr-2">世界八大裂口、撕裂虚空地带</td>
+                  <td class="py-1 pr-2">裂隙混沌调 (PALETTE_VOID)</td>
+                  <td class="py-1 pr-2">world_rifts</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">27</td>
+                  <td class="py-1 pr-2">综合结局篇</td>
+                  <td class="py-1 pr-2">终局决战篇</td>
+                  <td class="py-1 pr-2">综合篇 (决战)</td>
+                  <td class="py-1 pr-2">自由组队</td>
+                  <td class="py-1 pr-2">原初祭坛、新晶石重铸神域</td>
+                  <td class="py-1 pr-2">超然圣辉调 (PALETTE_CRYSTAL)</td>
+                  <td class="py-1 pr-2">new_crystal</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">28</td>
+                  <td class="py-1 pr-2">综合结局篇</td>
+                  <td class="py-1 pr-2">终局决战篇</td>
+                  <td class="py-1 pr-2">综合篇 (决战)</td>
+                  <td class="py-1 pr-2">自由组队</td>
+                  <td class="py-1 pr-2">永曜空甲帝都、魔导主炮核心防线</td>
+                  <td class="py-1 pr-2">钢铁焦土调 (PALETTE_EMPIRE)</td>
+                  <td class="py-1 pr-2">empire_capital</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">29</td>
+                  <td class="py-1 pr-2">综合结局篇</td>
+                  <td class="py-1 pr-2">终局决战篇</td>
+                  <td class="py-1 pr-2">综合篇 (决战)</td>
+                  <td class="py-1 pr-2">自由组队</td>
+                  <td class="py-1 pr-2">次元之隙裂隙海、非之神殿王座</td>
+                  <td class="py-1 pr-2">虚无深渊调 (PALETTE_VOID)</td>
+                  <td class="py-1 pr-2">rift, nil_palace</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">30</td>
+                  <td class="py-1 pr-2">综合结局篇</td>
+                  <td class="py-1 pr-2">终局决战篇</td>
+                  <td class="py-1 pr-2">综合篇 (决战)</td>
+                  <td class="py-1 pr-2">自由组队</td>
+                  <td class="py-1 pr-2">终焉虚无核心 → 恢复的始源世界</td>
+                  <td class="py-1 pr-2">虚无 → 晨辉重生</td>
+                  <td class="py-1 pr-2">nil_world → restored_world</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="font-bold text-lime-200 text-[11px]">§七 验收标准 (Acceptance Criteria)</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead>
+                <tr class="text-lime-200 border-b border-slate-700">
+                  <th class="py-1 pr-2">编号</th>
+                  <th class="py-1 pr-2">验收项</th>
+                  <th class="py-1 pr-2">判定方式</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">SCN-AC-01</td>
+                  <td class="py-1 pr-2">1~20 章严格按 [1光 -&gt; 2暗 -&gt; 2光 -&gt; 2暗...] 规律切换色盘与队伍视点</td>
+                  <td class="py-1 pr-2">遍历 Ch.01~20，核对 PALETTE_CONFIGS 与激活队伍（光之队 / 暗之队）100% 匹配 §2.2</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">SCN-AC-02</td>
+                  <td class="py-1 pr-2">第 23 章（ch10_mysidia）起解除单队锁定，开放 8 人自由编成</td>
+                  <td class="py-1 pr-2">进入 mysidia 后打开编队菜单，光暗 8 名角色均可自由调入前排 4 人出战槽</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">SCN-AC-03</td>
+                  <td class="py-1 pr-2">剧情 Boss 遭遇战（带 encounter_id）100% 禁止逃跑</td>
+                  <td class="py-1 pr-2">在任意剧情首领战尝试执行逃跑指令或烟雾弹，返回「无法逃离」提示</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">SCN-AC-04</td>
+                  <td class="py-1 pr-2">场景切换黑幕过渡与音频交叉淡入无泄漏、无残留旧图触发器</td>
+                  <td class="py-1 pr-2">连续切换 story_map.tscn 50 次，节点树中无孤儿触发器，内存占用稳定</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">SCN-AC-05</td>
+                  <td class="py-1 pr-2">30 章编号与 44 节拍追踪 ID 按 §五 映射一致</td>
+                  <td class="py-1 pr-2">任意节拍推进时，世界地图 HUD 显示的篇章色盘与目标地图完全吻合</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="text-gray-400 italic">官网页签虽列出 SCN-AC-01 / 02 / 05 与 WLD-AC，对照见 八：映射被合并成 10 行，色盘与切图只是卡片和条文，不能写成验收已通过。</div>
+          <div class="text-[10px] text-gray-500">按 VOL.24 文首设计定位、§2.2 与 §七 原文展示；本表与第五节 30 章↔44 节拍桥是不同的表；SCN-AC-01～05 是验收清单，展示不代表已通过。</div>
+        </div>
       </div>
     </div>
 
