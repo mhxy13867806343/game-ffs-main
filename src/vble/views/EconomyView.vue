@@ -357,6 +357,16 @@
         </ol>
         <div class="text-[10px] text-gray-500">按 VOL.16 §1 / §2 原文展示；本卷仍是只规划合同，展示不代表已授予实施。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-fuchsia-500/30 space-y-2 text-xs" data-vol16-relics-ngplus>
+        <div class="font-bold text-fuchsia-300 text-sm">🎀 VOL.16 §5 两遗物、五专属与未绑定来源 &amp; §8 NG+ 与唯一性（原文展示）</div>
+        <div class="font-bold text-fuchsia-200 text-[11px]">§5 两遗物、五专属与未绑定来源</div>
+        <div class="text-gray-300">2111 Ribbon只规划一次未来侧试炼后另行实际领取1件；2112 Genji只规划一次未来源氏挑战后实际领取1件，不在本版复制八场遭遇或稀有偷盗。原稿SQ-10、石板附奖、EX缎带×2、吉尔伽美什终战偷护手的来源有冲突，本版统一不实施这些额外投放；具体map/encounter/provider未绑定，不凭章节名推定为现有Boss。已批准缎带九免、源氏四武器双持不改，英雄护身符身份与来源继续null。</div>
+        <div class="text-gray-300">2120–2124各本人记忆试炼一次后领取1件，logical trial为 origin_void / palace_prayer / dragon_peak / dragoon_tomb / light_crystal。原稿五处地名与88–92节拍不是实际关卡ID；当前王宫/陵墓/龙巢名字相近也不能顶替。各trial的真实地图、胜利/非战斗完成事件及领奖对象未定义，故没有活动领奖源。没有新Boss战、主线动作或新自然存档。未来试炼完成只产生资格，成功入包才标领取；背包满保资格可重试，重新查看已领不补发；不写职业或教学权限。</div>
+        <div class="font-bold text-fuchsia-200 text-[11px]">§8 NG+ 与唯一性</div>
+        <div class="text-gray-300">采用当前周目一次，不加全账号池。沿现NG+保留真实背包/已装备传奇（封存仍是实体）；将来已注册的未消费彩尾按普通非关键物品保留，不自动生成。四石板/解封点和新领取组件在新周目清零，设置新cycle；这允许完成新周目条件后再次合法领取，不把“曾持有”当领取、不跨周目给免费奖。原槽不改，旧琴圣／宝箱随现Story reset规则，不为2079两来源加全球互斥。</div>
+        <div class="text-gray-300">普通读档A→B不是NG+，必须精确恢复B的币/实体/收据，不重领也不扣第二次。数量与背包9999容量照旧；未来如要跨周目唯一属于独立经济改动，本版不包含。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.16 §5 / §8 原文展示；本卷仍是只规划合同，未绑定的来源不补写。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-emerald-500/30 space-y-3 text-xs" data-vol05-macro-shops>
         <div class="font-bold text-emerald-300 text-sm">🏪 VOL.05 §3 宏观经济与城镇商店进阶货架（原文展示）</div>
         <div class="text-gray-300">§3.1 Gold Drop = BaseGold × (1 + BattleDangerLevel / 10) × Multiplier。普通战斗平均：前中期 20～200 Gil，后期 500～2000 Gil，虚无与 EX 迷宫可达 5000～10000 Gil。全域回购折旧按原购入价 50%。掷金击为终局通货紧缩调控阀。</div>
