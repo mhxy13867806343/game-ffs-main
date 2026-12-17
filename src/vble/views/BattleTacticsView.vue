@@ -618,6 +618,43 @@
           <div class="text-[10px] text-gray-500">按 VOL.11 §2.2 原文照录（公式按原文单行改写）；台上跟随 §8 的每阶扣 2 回合，§2.2 写「1～2 回合」的口径差异未在此抹平；不是战斗回合运行时。</div>
         </div>
         </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol11-portal-section10-original>
+          <div class="font-bold text-cyan-100 text-[11px]">10. 门户站点对照：首领回合递减与神龙硬核 3 回合（非引擎运行时）</div>
+          <div class="text-gray-400 italic">官网战斗页工坊（v2.2.361，#vol11-vol12-contract-studio）VOL.11 页签对照本卷 §2 / §3 / §8。它是队伍平均等级滑杆、首领回合预览卡，以及 §4 / §5 超时裁决与 HUD 色阶展示台，<strong class="text-gray-100">不是</strong>限回合战斗运行时。§7 用例不能据此写成已通过。软泥与猜拳对照见《12_BATTLE_EVENTS_RPS.md》<strong class="text-gray-100">§10</strong>。</div>
+          <ul class="list-disc pl-4 space-y-1 text-gray-300">
+            <li><strong class="text-gray-100">入口</strong>：/vble/battle-tactics#vol11-vol12-contract-studio</li>
+            <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/BattleTacticsView.vue（boss16BaseTable / computedBoss16Turns / shinryuHardcore3Turn）</li>
+          </ul>
+          <div class="font-bold text-cyan-100 text-[11px]">10.1 已实现（官网展示）</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§8 十六首领 k=3、C=2 公式</td><td class="py-1 pr-2">默认平均等级 35；T_limit = max(2, T_base - floor(max(0, AvgLv - RecLv) / 3) * 2)</td><td class="py-1 pr-2">与本节规定的步长 3、每阶扣 2 及硬保底 2 一致，可对上 §2.2 速查表示例（如推荐 20 / 基准 15、队伍 35 时为 5 回合）。默认未开硬核时，可用非吉尔伽美什卡复核同一公式：远古翠绿羽蛇神（推荐 34 / 基准 18）显示 18（越级 1，不足一阶）；古代始祖龙（28 / 22）显示 18；液态火焰（18 / 15）显示 5；翼手龙触到保底 2。滑杆 1～150 是台上范围，且直接当作已向下取整的平均等级，没有 4 人出战槽计算。现于滑杆下方加 4 个出战槽输入（是否编入、等级、开战即 K.O.），「按开战瞬间计算平均等级」只统计编入者（含开战即 K.O.），向下取整后代入滑杆并锁定各首领 T_limit。「龙之力 / 黑之冲击不重算、Quick 不扣回合」只写在公式旁，没有对应推演。§9 的加速与跳跃滞空原没有对应推演。现于同一推演再加：首领下拉、「加速 (Haste)」勾选（只注明提升个人行动频率，不加速全局回合上限流逝）、「龙骑士在当前回合跃起滞空」与两个回合末按钮；在第 T_limit 回合滞空且回合末无其他动作击杀首领时，显示进入第 T_limit+1 回合初先触发超时 Game Over、滞空下坠不再结算。不在第 T_limit 回合的跳跃不推演。现于同一推演加按钮：战斗中饮用「龙之力」（临时 +20 级）或受到「黑之冲击」（等级减半）后，T_limit 仍为开战锁定值；「Quick」额外 2 次自由行动不增加已推进回合数。黑之冲击减半后的取整方式 §9 未写，只显示减半、不取整。公式未写出 9999 上限；在本节基准下也演示不到该上限。吉尔伽美什仍以本节区间为准，不以台上单值改写</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§8 十六行基准</td><td class="py-1 pr-2">16 个站点 ID、多数推荐等级与基准回合可对上</td><td class="py-1 pr-2"><strong class="text-gray-100">不在此重复总表</strong>。吉尔伽美什被写成单一推荐 22、基准 14；本节是推荐 22～65、基准 12～20、硬保底「动态 +27 级」。本批不把 22 / 14 写成已统一口径</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§8.1 神龙双轨</td><td class="py-1 pr-2">默认按超神规则以基准 20 回合参与递减；打开「神龙宝箱硬核 3 回合速杀挑战」后锁定 3 回合</td><td class="py-1 pr-2">与「默认 is_chest_monster: false、硬核模式可强制 3 回合」一致。硬核开启时卡片也套用保底高亮，只是台上样式，不要与 2 回合硬保底混淆；卡尔纳克双重锁推演之后按 §8.1 原文照录神龙与卡尔纳克宝箱怪特殊边界裁定</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">卡尔纳克液态火焰备注</td><td class="py-1 pr-2">卡片写「受卡尔纳克 10 分钟实表双重约束」</td><td class="py-1 pr-2">10 分钟约束有写到；§8.1 的 15 处宝箱怪「3 回合 + 10 分钟」双重锁没有单独推演。现于普通宝箱怪推演下方加双重锁推演：宝箱怪回合从第 1 回合起，「进入下一回合」到第 4 回合初仍存活即 3 回合上限归零 Game Over；「倒计时经过 10 秒」「倒计时走完剩余秒数」从 600 秒递减，归零即刻 Game Over，即使宝箱怪回合未到上限；「本回合击杀宝箱怪」在两项都未归零时结束本场。倒计时手动推进，不是真实时钟</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">10.2 未纳入或不得误读</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">普通迷宫宝箱怪全域锁 3 回合、第 4 回合初吞噬</td><td class="py-1 pr-2">§3、TC-06</td><td class="py-1 pr-2">本工坊没有独立的宝箱怪计算器，不得用神龙硬核 3 回合替代。现于超时裁决推演下方加独立宝箱怪推演：举例三类宝箱怪按钮；队伍平均等级滑杆不改变限制回合，恒为 3；「本回合击杀宝箱怪」在第 3 回合判压哨胜利；「进入下一回合」到第 4 回合初仍存活则触发【宝箱合拢·时空吞噬】直接 Game Over；「逃跑指令」显示全局禁用；现于 §2.2 实例表与 §9 原文卡之后按 §2.1 原文加回合参数边界与保底约束，并按 §3 原文加宝箱怪物三回合绝杀规则与超时即死演出</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">超时败北、压哨击杀、逃跑禁用、HUD 色阶</td><td class="py-1 pr-2">§4 / §5、TC-04 / 05</td><td class="py-1 pr-2">VOL.11 页签下方有剩余回合色阶与三种裁决场景按钮；仍是展示台，不是战斗运行时；现于 VOL.11 页签末尾按 §1 原文加核心设计哲学与机制流程图源码、按 §4 / §4.1 原文加超时裁决时序图源码与三条裁决铁律、按 §5 原文加 HUD 示意图与指示器 / 色阶 / 开战横幅条文、按 §7 原文加 TC-01～TC-06 验收测试用例矩阵；§6 伪代码不展示</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§2.2 把每阶扣减写成「1～2 回合」</td><td class="py-1 pr-2">§2.2 参数说明 vs §8 的 C=2</td><td class="py-1 pr-2">台上跟随 §8 的 2。两处口径未在此抹平；现于 VOL.11 页签原文卡之后按 §2.2 原文加等级削减实例速查表（基准 Lv.20、初始 15 回合），并按 §9 原文加回合计数定义与特殊技能边界规则表；§2.1 / §3 原文卡之后按 §2.2 原文照录等级过高逆向削减计算公式与参数定义（公式按原文单行改写）</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">同页后续 ATB 工坊、另处猜拳实机卡</td><td class="py-1 pr-2">本页其他区块</td><td class="py-1 pr-2"><strong class="text-gray-100">不属于</strong>本契约工坊（本工坊在模板第 253 行结束）</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">10.3 门户展示验收对照</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网限回合页签，不是引擎，亦不改写吉尔伽美什区间）</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">TL-PORTAL-01</td><td class="py-1 pr-2">各 ID 的推荐等级 / 基准回合多数可对上 §8</td><td class="py-1 pr-2">预览卡均在；吉尔伽美什仍以本节区间为准，不以台上单值替代</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">TL-PORTAL-02</td><td class="py-1 pr-2">递减公式与神龙硬核开关可演示</td><td class="py-1 pr-2">默认平均等级 35、硬核关闭：远古翠绿羽蛇神（推荐 34 / 基准 18）显示 18；古代始祖龙（28 / 22）显示 18；液态火焰（18 / 15）显示 5；翼手龙为保底 2。神龙默认仍为 20（推荐 75，不递减）；打开硬核后仅神龙改为 3。不以本式改写吉尔伽美什区间。这不是战斗回合验收</td></tr>
+            </tbody>
+          </table></div>
+        <div class="text-[10px] text-gray-500">按 VOL.11 §10～§10.3 原文照录；门户对照说明，展示不代表验收已通过。§2.2 与 §8 的每阶扣减口径未在此抹平。</div>
+      </div>
       </div>
 
       <!-- Tab 2: VOL.12 首发三软泥与双场景突发事件合同 -->
@@ -1173,6 +1210,40 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
           <div class="text-gray-400 italic">官网工坊对 9.1 / 9.2 的展示对照见本卷 §10。达到阈值后的命中口径以文首授权与 9.2 为准，不能把台上「100%常规」写成必中合同。</div>
           <div class="text-[10px] text-gray-500">按 VOL.12 §9.3 原文展示；不是战斗动画运行时。</div>
         </div>
+      <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol12-portal-section10-original>
+          <div class="font-bold text-cyan-100 text-[11px]">10. 门户站点对照：首发三软泥阈值与双场景条文（非引擎运行时）</div>
+          <div class="text-gray-400 italic">官网战斗页工坊（v2.2.361，#vol11-vol12-contract-studio）VOL.12 页签对照本卷文首授权口径与附录 A（9.1 / 9.2）。它是攻击力滑杆和两张场景说明卡，<strong class="text-gray-100">不是</strong>猜拳三局两胜、四选一问答或胶质 MISS 动画运行时。页签写「320 穿透」<strong class="text-gray-100">不能</strong>当成必中或已通过验收。限回合测算见《11_TURN_LIMIT_SPEC.md》<strong class="text-gray-100">§10</strong>。四色软泥规划与未授权场景仍是后续设计，本批不扩展。</div>
+          <ul class="list-disc pl-4 space-y-1 text-gray-300">
+            <li><strong class="text-gray-100">入口</strong>：/vble/battle-tactics#vol12-rps-contract-studio</li>
+            <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/BattleTacticsView.vue（slime3Contracts / slimeTestAttack）</li>
+          </ul>
+          <div class="font-bold text-cyan-100 text-[11px]">10.1 已实现（官网展示）</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">9.2 三来源与 320 阈值</td><td class="py-1 pr-2">默认有效攻击 280，显示「未达 320：99% 胶质滑移 MISS / 命中率 1%」；&gt;= 320 显示「已破阈值」。三张卡为 ff1_pr_027 绿软泥、029 灰软泥、044 黄果冻，专属法术 ID 与弱点（火冰 / 雷 / 火冰）可对上</td><td class="py-1 pr-2">滑杆 50～500（步进 5）是台上范围。达标后文案写作「100%常规」，容易读成必中。§5.2 公式在达标时写命中率 1.0，而文首授权与 9.2 写「达到阈值不新增该抽签」（改走常规命中，失明等仍可 MISS）。两处口径未完全同一，本批不裁定，也<strong class="text-gray-100">不能</strong>把必中写成合同。失明先判、必中不能绕过胶质滑移、四条件同时匹配才把倍率提到 3.0（不是 2×3=6）均未做成交互。现于三张软泥卡下方加推演：勾选「施术者失明」「瞄准 / 必中」「目标为非软泥」，失明且未瞄准时先判失明挥空；瞄准免除失明后，软泥未达 320 仍按命中率 1% 胶质滑移，必中不能绕过；非软泥或已达 320 不新增该抽签。另选目标与 magic_id，并勾选属性匹配、当前弱点倍率匹配、已有更高倍率：四条件同时匹配时显示最终倍率提高至 3.0（不是原 2 倍再乘成 6 倍），已有更高倍率则保留；否则保持原合同</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">9.1 古王陵首发</td><td class="py-1 pr-2">说明卡写：本次访问首场必出问答；其后每 5 场 35% 候选；事件后 3 场静默；问答/猜拳严格交替；温和矩阵（前五存活者 HP/MP 减半保 1、六维减半 3 次本人行动、首存活者混乱 2 次本人行动；首发不接即死或毒）</td><td class="py-1 pr-2">与 9.1 方向一致。未写「产品第 19–20 章起、运行时篇章 ID 不等同产品章号」。现已在古王陵卡标题下补上「首发仅古王陵 old_kingdom_tomb 普通可见/随机遭遇，产品第 19–20 章起（运行时篇章 ID 不等同产品章号）」，也没有问答/猜拳交互。现于古王陵卡内加「进入下一场遭遇」步频推演：首场必出问答，其后场次为 5 的倍数且不在静默期时按 35% 随机候选，触发后 3 场静默，事件类型问答 / 猜拳交替。「每 5 场」按场次为 5 的倍数判定是台上理解。仍不含问答题目或猜拳对局。现于步频推演下方加温和惩罚矩阵推演：6 名出战者各有存活勾选与 HP / MP 输入，「答错 / 猜拳失败」只对前五存活出战者把当前 HP/MP 减半（HP 保底 1）、六维减半持续 3 次本人有效行动；首存活者附加混乱，勾选免疫则沿原免疫规则不附加；「首存活者完成 1 次本人行动」计次，混乱 2 次后恢复、六维 3 次后结束；首发不接即死或毒。减半取整方式未写，不取整；另于 §9.3 卡片之前按附录 A 原文照录 §9.1 双场景实装参数对照表与 §9.2 三来源物理穿透合同表，问答题目与选项不补写</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">9.1 第 28 章神将</td><td class="py-1 pr-2">我方获胜：左卫扣当前 HP 40%（保底 1）、跳过 2 次充能、期间有效物防为 0，右卫不动。失败：先走温和矩阵，再对首存活者即死（尊重免疫与一次不屈），随后存活前五中毒</td><td class="py-1 pr-2">与 9.1 方向一致。页签内有「我方猜拳获胜 / 失败」结果按钮与首存活者免疫 / 一次不屈勾选，按条文列出结果；不是猜拳对局运行时，基础 DEF 增减益保持与到期恢复仍未演示。现于猜拳对局下方加左卫物防推演：「我方获胜 · 左卫开始跳过充能」后整项有效物理防御为 0，基础 DEF 及勾选的独立增益 / 减益显示保持；「左卫跳过 1 次本人充能行动机会」计次，第 2 次后到期自然恢复。增减益名称与数值文档未给出，只记有 / 无。结果推演下方另加可玩的「开局一次猜拳对局」：剪刀 / 石头 / 布三键，按 §4.1 三局两胜、平局不计分自动加赛，显示比分；先到 2 局后结束本场对局并把上方结果推演切到对应胜负。敌方隐藏决策权重文档未给出，台上敌方随机出招。仍不是猜拳运行时</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">10.2 未纳入或不得误读</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">黑/黄/红/紫四色软泥谱系</td><td class="py-1 pr-2">§5.1</td><td class="py-1 pr-2">首发只覆盖三个来源 ID，不覆盖四色规划条目。现于 VOL.12 页签末尾按 §2.1 / §2.2、§4.1 / §4.2、§5.1～§5.3 原文加章节准入与场景白名单、生死猜拳规则与胜负结算、四色软泥谱系说明卡；问答题目与选项不补写。另于四色软泥卡之后按 §3.1 / §3.2 原文加四选一问答规则与六行严厉惩罚决算矩阵、战斗不强制终止保护原则；问答题目与选项仍不补写，不做问答交互；软泥谱系摘录卡之后按 §5 原文照录四色软泥谱系、§5.2 物理 99% 未命中判定（命中率公式按原文分段改写为两行）与 §5.3 特种属性魔法克制</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">三局两胜猜拳流程、MISS 撤步动画</td><td class="py-1 pr-2">§4、§6、9.3</td><td class="py-1 pr-2">本工坊无对局。同页稍后另有 battle_rps_duel.gd 展台，<strong class="text-gray-100">不属于</strong>本契约工坊。现于三软泥穿透测试器下方加 §6 MISS 推演：选我方默认 / 我方反向 / 敌方默认 / 敌方反向四种站位后「触发 MISS」，受击点上方跳出银灰 MISS 浮字并斜向上浮渐隐，目标按 §6.2 分别后撤 +28px / -28px / -28px / +28px，再按快速后撤、滞空瞬停、平滑归位回到原位。展示台不播放闪避音效，不是战斗运行时；另于 §3 问答规则卡之后按 §1 原文加核心设计哲学与机制流程图源码、按 §6.1 / §6.2 原文加全局 MISS 视觉音频规范与撤步身法流程图源码及精确坐标位移对照表、按 §7.2 / §7.3 原文照录猜拳决斗与软泥怪特质数据结构、按 §8 原文加五阶段实施与测试验收清单；§7.1 草案含问答题目与选项，不展示；现于 §4 猜拳规则卡内按 §4.2 原文照录双方胜负结算流程图的 mermaid 源码；现于 VOL.12 页签原文卡之后按 §9.3 原文加胶质 MISS 与嵌套反击动画时序契约</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">10.3 门户展示验收对照</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网软泥/场景页签，不是引擎，亦不裁定达标后必中与否）</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">EVT-PORTAL-01</td><td class="py-1 pr-2">三来源与 320 阈值标签可对上 9.2</td><td class="py-1 pr-2">默认有效攻击 280（滑杆 50～500、步进 5）显示未达阈值、命中率 1%；调到 320 显示台上「已破阈值 / 100%常规」标签。三个来源 ID 可见。分界按 9.2「达标后不再套用胶质抽签」阅读，不以「100%常规」改写合同</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">EVT-PORTAL-02</td><td class="py-1 pr-2">双场景说明可对上 9.1 的触发与惩罚方向</td><td class="py-1 pr-2">可见古王陵步频/温和矩阵，以及神将胜负两条。没有可玩的问答或猜拳</td></tr>
+            </tbody>
+          </table></div>
+        <div class="text-[10px] text-gray-500">按 VOL.12 §10～§10.3 原文照录；门户对照说明，展示不代表验收已通过。四色软泥与其余场景仍未授权。</div>
+      </div>
       </div>
     </div>
 
