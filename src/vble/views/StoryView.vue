@@ -428,6 +428,37 @@
             </div>
           </div>
           <div class="text-[10px] text-gray-500">按 VOL.10 §1 原文展示；与 VOL.01 §6 的 44 节拍实机稿并存，不关闭 WLD-C01。</div>
+        <div class="font-bold text-gray-200 text-[11px]">§1 三篇演进流程图（mermaid 源码照录）</div>
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol10-arcs-diagram>flowchart TD
+    subgraph 地球母界篇 (Chapters 0 ~ 22)
+        P1["【序~4章】始源与永昼龙 (地面·风之水晶)"]
+        P2["【5~6章】世界树仙林 (天空·木之水晶 / 地球·木之位)"]
+        P3["【7~9章】航路与人鱼湾 (地下·水之水晶 / 地球·水之位)"]
+        P4["【10~12章】烬堡火矶 (地面·火之水晶 / 地球·火之位)"]
+        P5["【13~15章】织造工城 (天空·木之水晶高台 / 地球·金之位)"]
+        P6["【16~18章】沙月治外法权都市"]
+        P7["【19~20章】古王陵墓深穴 (地下·土之水晶 / 地球·土之位)"]
+        P8["【21~22章】影乡裂谷永夜 (地下·黑暗水晶)"]
+    end
+
+    subgraph 浮空与月球界篇 (Chapters 23 ~ 29)
+        M1["【23~25章】浮空秘法都密西迪亚 (天空·光明水晶)"]
+        M2["【26章】八道世界裂口 (地下·雷之水晶)"]
+        M3["【27章】新晶石与月面静海 (月球·土之位)"]
+        M4["【28章】帝都屏障与红月裂谷 (月球·火之位 &amp; 水之位)"]
+        M5["【29章】预言者皇帝决战与苍月神殿 (月球·木之位 &amp; 金之位)"]
+    end
+
+    subgraph 虚空终焉决战篇 (Chapter 30)
+        V1["【30章·第一阶段】次元虚空城八大水晶探索战 (全特技 / 1%~5%削血)"]
+        V2["【30章·第二阶段】五行圣所合流群战 (金木水火土 5体同台不可避)"]
+        V3["【30章·第三阶段】九大行星异次元星轨决战 (水/金/地/火/木/土/天王/海王/冥王)"]
+        V4["【30章·第四阶段】虚空日核：终焉太阳 (5动 / 25形态 / 拟态心控)"]
+    end
+
+    P8 --&gt; M1
+    M5 --&gt; V1
+    V1 --&gt; V2 --&gt; V3 --&gt; V4</pre>
         </div>
         <div class="lg:col-span-2 p-3.5 rounded-xl bg-slate-950/85 border border-rose-500/30 space-y-2" data-vol10-ch30-climax>
           <div class="font-bold text-rose-300 text-sm">⚔️ VOL.10 §4 第 30 章虚空城五行碰撞与九大行星星轨（原文展示）</div>
@@ -435,6 +466,39 @@
           <div class="text-gray-300">§4.1 合流场景 void_elemental_sanctuary：5 尊超维灵神；对话即战、任意选项强制 5 体同台不可避。金灵反甲、木灵滋养、水灵反射/冰冻、火灵全屏烈焰、土灵嘲讽重击。</div>
           <div class="text-gray-300">§4.2 星轨顺序：水星（极速双动水银）→ 金星（硫酸温室剧毒）→ 地球（盖亚地核板块冲击）→ 火星（战神赤荒战意）→ 木星（大红斑强电离雷暴）→ 土星（冰晶光环时空停滞）→ 天王星（98 度极轴偏转绝对零度）→ 海王星（超音速大黑斑法力抽干）→ 冥王星（柯伊伯带冥界死宣）→ 日核天座太阳决战（每回合 5 动 / 25 形态 / 全技能 / 拟态心控）。</div>
           <div class="text-[10px] text-gray-500">按 VOL.10 §4.1 / §4.2 原文展示；行星环境修正推演仍见虚空天体页 §6.2 工坊。</div>
+        <div class="font-bold text-gray-200 text-[11px]">§4.2 九大行星战役定位流程图（原文照录）</div>
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol10-planets-diagram>[虚空城穹顶碎裂]
+       │
+       ▼
+ [水星战场 (Mercury)] ──(极速双动水银)
+       │
+       ▼
+ [金星战场 (Venus)]   ──(硫酸温室剧毒)
+       │
+       ▼
+ [地球战场 (Earth)]   ──(盖亚地核板块冲击)
+       │
+       ▼
+ [火星战场 (Mars)]    ──(战神赤荒战意)
+       │
+       ▼
+ [木星战场 (Jupiter)] ──(大红斑强电离雷暴)
+       │
+       ▼
+ [土星战场 (Saturn)]  ──(冰晶光环时空停滞)
+       │
+       ▼
+ [天王星战场 (Uranus)]──(98度极轴偏转绝对零度)
+       │
+       ▼
+ [海王星战场 (Neptune)]──(超音速大黑斑法力抽干)
+       │
+       ▼
+ [冥王星战场 (Pluto)] ──(柯伊伯带冥界死宣)
+       │
+       ▼
+【日核天座·太阳决战 (Sol Invictus)】
+ (每回合5动 / 25形态随机切换 / 全技能掌握 / 拟态主角心控)</pre>
         </div>
         <div class="lg:col-span-2 p-3.5 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-2" data-vol10-crystal-matrix>
           <div class="font-bold text-cyan-300 text-sm">💎 VOL.10 §2 八大水晶 4+4 立体分布（原文展示）</div>
@@ -463,6 +527,23 @@
             </table>
           </div>
           <div class="text-[10px] text-gray-500">按 VOL.10 §2.1 / §2.2 原文展示。</div>
+        <div class="font-bold text-gray-200 text-[11px]">§2 八大水晶立体分布图（原文照录）</div>
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol10-crystal-diagram>                    【天空与穹顶】
+                          ▲
+         [天空·木之水晶]  │  [天空·光明水晶]
+         (世界树天顶)     │  (浮空秘法都)
+  ───────────────────────┼───────────────────────【地表基准线】
+         [地面·风之水晶]  │  [地面·火之水晶]
+         (龙栖岭高风塔)   │  (烬堡火矶熔炉)
+                          ▼
+  ═══════════════════════╪═══════════════════════【地下分界线】
+         [地下·水之水晶]  │  [地下·土之水晶]
+         (人鱼湾海底海沟) │  (古王陵墓第七层)
+                          │
+         [地下·黑暗水晶]  │  [地下·雷之水晶]
+         (影乡地心永夜穴) │  (世界裂口深层地缝)
+                          ▼
+                    【地下深渊核心】</pre>
         </div>
         <div class="lg:col-span-2 p-3.5 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2" data-vol10-wuxing-nodes>
           <div class="font-bold text-lime-300 text-sm">🌍 VOL.10 §3 地球正五行与月球逆五行阵眼（原文展示）</div>
@@ -477,6 +558,26 @@
             </div>
           </div>
           <div class="text-[10px] text-gray-500">按 VOL.10 §3.1 / §3.2 原文展示；下方乘区推演仍只演算 §6.1。</div>
+        <div class="font-bold text-gray-200 text-[11px]">§3 地球正五行与月球逆五行镜像图（原文照录）</div>
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol10-wuxing-diagram>  ┌─────────────────────────────────────────────────────────────┐
+  │                 【地球母界：正五行生生之环】                │
+  │                                                             │
+  │      [金 (Metal)] ───&gt; [木 (Wood)] ───&gt; [水 (Water)]        │
+  │           ▲                                    │            │
+  │           │                                    ▼            │
+  │      [地/土 (Earth)] &lt;──────────────────── [火 (Fire)]      │
+  └──────────────────────────────┬──────────────────────────────┘
+                                 │
+                            【镜像倒悬】
+                                 │
+  ┌──────────────────────────────▼──────────────────────────────┐
+  │                 【月球双月界：逆五行倒悬之轨】              │
+  │                                                             │
+  │      [地/土 (Earth)] ───&gt; [火 (Fire)] ───&gt; [水 (Water)]     │
+  │           ▲                                    │            │
+  │           │                                    ▼            │
+  │      [金 (Metal)] &lt;─────────────────────── [木 (Wood)]      │
+  └─────────────────────────────────────────────────────────────┘</pre>
         </div>
         <div class="lg:col-span-2 p-3.5 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2" data-vol10-map-catalog>
           <div class="font-bold text-orange-300 text-sm">🗺️ VOL.10 §5 剧情脚本与地图对照表（story_map_catalog.gd 挂接规范 · 原文展示）</div>
