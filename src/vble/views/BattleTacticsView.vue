@@ -1046,6 +1046,30 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
           </ul>
           <div class="text-[10px] text-gray-500">按 VOL.12 §1 / §6.1 / §6.2 / §7.2 / §7.3 / §8 原文展示；§7.1 数据结构草案含问答题目与选项，不在此展示，问答题目与选项仍不补写；§8 清单不代表已验收。</div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol12-appendix-a-original>
+          <div class="font-bold text-lime-300 text-sm">VOL.12 §9 附录 A：2026-10-11 已授权首批实现合同速查表（原文照录）</div>
+          <div class="text-gray-400 italic">合同边界声明</div>
+          <div class="text-gray-400 italic">本附录严格依据文首《2026-10-11 已授权首批实现口径》整理结构化速查表，不新增未授权场景、不改写既有来源身份与 17 项事实或抗性。四色软泥条目与其余规划未实装题库仍属后续设计 backlog，不参与生产处罚。</div>
+          <div class="font-bold text-cyan-100 text-[11px]">9.1 突发问答 / 猜拳事件双场景实装参数对照表</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">维度</th><th class="py-1 pr-2">普通地图首发：古王陵 (old_kingdom_tomb)</th><th class="py-1 pr-2">显式非波次剧情白名单：第 28 章神将左右卫 (divine_generals)</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">场景与篇章绑定</td><td class="py-1 pr-2">old_kingdom_tomb 普通可见/随机遭遇；产品第 19–20 章起（运行时篇章 ID 不等同产品章号）</td><td class="py-1 pr-2">divine_generals / empire_capital / ch11_finale_one 显式非波次剧情战</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">触发步频与交替规则</td><td class="py-1 pr-2">本次地图访问首场必出问答；其后每 5 场以 35% 概率候选；事件后 3 场静默；成功触发后问答 / 猜拳严格交替</td><td class="py-1 pr-2">开局固定一次猜拳；不消费普通地图访问计数；其余剧情、波次和 Boss 保留原门禁</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">我方获胜奖励</td><td class="py-1 pr-2">问答选对直接进入常规战斗；普通代表猜拳败北沿真实 HP 归零和原胜利收尾，无额外奖励</td><td class="py-1 pr-2">左卫：扣减当前 HP 40%（保底保留 1 HP），跳过 2 次本人充能行动机会，期间整项有效物理防御为 0（基础 DEF 及各独立增减益保持，到期自然恢复）；右卫不动</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">答错 / 猜拳失败惩罚（温和矩阵）</td><td class="py-1 pr-2">仅前五存活出战者当前 HP/MP 减半（保底保留至少 1 HP）、六维属性减半持续 3 次本人有效行动；首存活者附加混乱（沿原免疫规则与 2 次本人行动恢复）；首发不接即死或毒</td><td class="py-1 pr-2">在执行温和矩阵（前五存活者 HP/MP 减半保 1、六维减半 3 次本人有效行动、首存活者混乱 2 次本人行动恢复）之后：<br/>1. 对首存活者判即死（尊重免疫及一次不屈）<br/>2. 随后存活前五沿原异常入口判中毒（既有固定毒不重置，死亡对象不转移混乱给他人）</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">战斗连续性与结算收尾</td><td class="py-1 pr-2">题库保留外部常识并在答题前明确标注；规划未实装题不参与生产处罚</td><td class="py-1 pr-2">高级代价和真实处罚结果均可见；正常全灭走既有 GameOver，胜利/奖励/剧情返图只沿原路径执行一次</td></tr>
+            </tbody></table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">9.2 首发软泥三来源 (ff1_pr_027 / 029 / 044) 物理穿透与专属法术合同表</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">来源 ID</th><th class="py-1 pr-2">正式名称</th><th class="py-1 pr-2">有效物理攻击穿透阈值公式</th><th class="py-1 pr-2">未达阈值物理命中率</th><th class="py-1 pr-2">失明 / 必中交互规则</th><th class="py-1 pr-2">专属弱点倍率提升法术 (magic_id)</th><th class="py-1 pr-2">来源弱点匹配与最终倍率规则</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ff1_pr_027</td><td class="py-1 pr-2">绿软泥</td><td class="py-1 pr-2">attack + attack_bonus + hero_stat_bonus("attack") ≥ 320</td><td class="py-1 pr-2">1%（99% 触发胶质滑移 MISS）</td><td class="py-1 pr-2">1. 失明先判<br/>2. 瞄准/必中仅免除失明，不能绕过胶质滑移<br/>3. 技能倍率不影响 320 阈值<br/>4. 非软泥及达到阈值者不新增该抽签</td><td class="py-1 pr-2">fire、hail、fira</td><td class="py-1 pr-2">弱火、冰；仅当正确 magic_id、属性、该来源弱点与当前弱点倍率同时匹配时，最终弱点倍率直接提高至 3.0（不是原 2 倍再乘成 6 倍；已有更高倍率保留）</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ff1_pr_029</td><td class="py-1 pr-2">灰软泥</td><td class="py-1 pr-2">attack + attack_bonus + hero_stat_bonus("attack") ≥ 320</td><td class="py-1 pr-2">1%（99% 触发胶质滑移 MISS）</td><td class="py-1 pr-2">同上</td><td class="py-1 pr-2">thundara</td><td class="py-1 pr-2">弱雷；四条件同时匹配时最终弱点倍率提高至 3.0；免疫、吸收、魔盾、耐性及普通元素武器保持原合同</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ff1_pr_044</td><td class="py-1 pr-2">黄果冻</td><td class="py-1 pr-2">attack + attack_bonus + hero_stat_bonus("attack") ≥ 320</td><td class="py-1 pr-2">1%（99% 触发胶质滑移 MISS）</td><td class="py-1 pr-2">同上</td><td class="py-1 pr-2">fire、hail、fira</td><td class="py-1 pr-2">弱火、冰；四条件同时匹配时最终弱点倍率提高至 3.0；不覆盖三来源既有身份、17 项事实或抗性</td></tr>
+            </tbody></table></div>
+          <div class="text-[10px] text-gray-500">按 VOL.12 附录 A（§9.1 / §9.2）原文照录；§9.3 见下方卡片。问答题目与选项不补写；达到阈值后的命中口径不裁定。</div>
+        </div>
         <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol12-slime-miss-counter>
           <div class="font-bold text-lime-300 text-sm">🫠 VOL.12 §9.3 胶质 MISS 与嵌套反击动画时序契约（原文展示）</div>
           <ul class="space-y-1 text-gray-300">
