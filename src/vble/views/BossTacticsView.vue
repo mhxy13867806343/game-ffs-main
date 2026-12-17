@@ -822,6 +822,7 @@
               <li>SKR-AC-04（亡语自爆全灭与护盾减伤判定）：在选项 2（死战）路线击杀 Boss 触发 execute_death_throes_explosion 时，挂有 protect 或 shell 的角色承伤精确乘以 0.6；若自爆后我方存活人数为 0，必须发出 party_wiped_out 信号而非判定胜利。</li>
               <li>SKR-AC-05（五匙随机洗牌与陷阱触发验证）：多次生成战利品时，is_genuine == true 的钥匙在 0..4 槽位间均匀随机分布且每次恰有 1 把为真；使用假钥匙开锁时必定扣除存活队员 35% MaxHP、挂载 3 回合中毒并触发伏兵。</li>
             </ul>
+            <div class="text-gray-400 italic">门户对照短指针（非本卷重复正文）：官网 #drain-reaper-studio 右栏对亡语公式与三向奖励的展示对照，写在《18_MULTI_PHASE_BOSS_SKILLS.md》§9（DRS-PORTAL-01–02）。那是单人承伤与奖励数字预览，不是战役运行时，也不能写成 SKR-AC 已通过。§9.2「自爆伤害削减 60%」与 §15.1「伤害减半」仍并存，本批不裁定。本工坊不是 VOL.03 天平裁决。六形态、分身、五匙不在该工坊。</div>
             <div class="font-bold text-amber-200 text-[11px]">§14 实施规划与落地路线（Roadmap）</div>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-[11px]">
@@ -2446,6 +2447,7 @@
           <li>MPB-AC-05（&gt;5 阶段三队接力与阶段整顿）：当且仅当 total_phases &gt; 5 时开启 3 队 15 人编制；任一阶段击破后弹出【战区整顿面板】允许调换 Team A/B/C 出战顺序；当前出战小队团灭时自动切入下一支存活小队并保留 Boss 当前阶段剩余 HP。</li>
         </ul>
         <div class="text-[10px] text-gray-500">按 VOL.18 §一 / §五 / §七 / §8.3 原文展示；§五 时序逐行照录（省略参与者声明）。验收条目只是清单，不代表 MPB-AC 已通过。</div>
+        <div class="text-gray-400 italic">官网削减复利推演对照见本卷 §9。那是属性滑杆上的公式预览，不是战斗施术或 StatusPage 运行时，也不能写成 MPB-AC 已通过。同工坊右侧亡语 / 抉择的权威条文在《19_SKELETON_REAPER_MYTH.md》，对照一并写在 §9，VOL.19 只保留短指针。</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol18-drain-level-table>
         <div class="font-bold text-lime-300 text-sm">🩸 VOL.18 §8.1 削减等级、累计消耗与 StatusPage 表现表（原文展示）</div>

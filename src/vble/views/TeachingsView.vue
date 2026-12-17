@@ -343,6 +343,7 @@
       <div v-else-if="teachingContractTab === 'vol14'" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs" data-vol14-four-courses>
         <div class="md:col-span-3 p-3 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2" data-vol14-a1-table>
           <div class="font-bold text-violet-300 text-sm">📜 VOL.14 A.1 首版四课与三位导师绑定总表（原文展示）</div>
+          <div class="text-gray-400 italic">本附录仅对正文已批准并实现的合同条款做结构化速查整理，不修改任何既有法术 ID、价格、MP、分档或保存代际。</div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-[11px]">
               <thead>
@@ -571,6 +572,7 @@
         </div>
         <div class="md:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-amber-500/25 space-y-2" data-vol13-truth-archive-original>
           <div class="font-bold text-amber-200 text-sm">VOL.13 附录 A.3 学习记录取值真值表 与 A.4 存档与周目边界（原文照录）</div>
+          <div class="text-gray-400 italic">本附录只把上文第 4–6 节已批准并实现的规则整理成可快速查阅的形式，不新增产品规则、不改动任何参数。</div>
           <div class="font-bold text-cyan-100 text-[11px]">A.3 学习记录取值真值表</div>
           <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">旗存储值</th><th class="py-1 pr-2">是否视为已掌握</th></tr></thead>
