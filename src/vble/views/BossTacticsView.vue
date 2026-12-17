@@ -2492,6 +2492,23 @@
         </div>
         <div class="text-[10px] text-gray-500">按 VOL.18 §8.1 复利衰减表原文展示；上方 StatusPage 四档仍是展示台。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol18-drain-contract-original>
+        <div class="font-bold text-lime-300 text-sm">VOL.18 §八 / §8.1 已实装「削减」合同细则与复利衰减公式（原文照录）</div>
+        <div class="font-bold text-cyan-100 text-[11px]">8.1 BattleAttributeDrain 正式常量与复利衰减公式</div>
+        <div class="text-gray-300">依据 2026-10-22 已实装合同（证据 verification/story-drain-description-20261022），六大剧情技能中目前仅 【削减 (Attribute Drain / ATTR_DRAIN)】 开放养成说明与正式常量引用，其余五项（CLONE、PREDICTION、RELOAD、TACTICAL_SWITCH、SOUL_RESONANCE）保持原文、原节点高度与禁用状态。</div>
+        <div class="font-bold text-cyan-100 text-[11px]">复利衰减计算公式</div>
+        <div class="text-gray-300">每次对目标单一指定属性（HP / MP / 攻击 / 防御 / 魔力 / 精神 / 速度）施放【削减】时，嚴格基于目标当前剩余值 V_cur（而非基础上限 V_max）执行向下取整衰减，并强制保留正值下限 1（绝不直接因削减归零致死）：</div>
+        <div class="font-mono text-amber-100">V_next = max(1, ⌊ V_cur × (1 - r_level, target) ⌋)</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">等级 (current_level)</th><th class="py-1 pr-2">累计升级消耗 (SPP)</th><th class="py-1 pr-2">普通敌人单次削减比例 r_normal</th><th class="py-1 pr-2">Boss 单次削减比例 r_boss</th><th class="py-1 pr-2">Lv.3 专属附加效果</th><th class="py-1 pr-2">StatusPage 说明面板表现（节点高度 230）</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">Lv.0（未取得）</td><td class="py-1 pr-2">0</td><td class="py-1 pr-2">—</td><td class="py-1 pr-2">—</td><td class="py-1 pr-2">—</td><td class="py-1 pr-2">显示“未取得”状态及 Lv.1（未取得） 下级效果预览</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">Lv.1</td><td class="py-1 pr-2">10</td><td class="py-1 pr-2">25%</td><td class="py-1 pr-2">5%</td><td class="py-1 pr-2">无</td><td class="py-1 pr-2">显示当前 Lv.1 正式比例，并标明 Lv.2（未取得） 下级预览</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">Lv.2</td><td class="py-1 pr-2">10 + 45 = 55</td><td class="py-1 pr-2">35%</td><td class="py-1 pr-2">8%</td><td class="py-1 pr-2">无</td><td class="py-1 pr-2">显示当前 Lv.2 正式比例，并标明 Lv.3（未取得） 下级预览</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">Lv.3（满级）</td><td class="py-1 pr-2">55 + 105 = 160</td><td class="py-1 pr-2">50%</td><td class="py-1 pr-2">12%</td><td class="py-1 pr-2">仅当指定削减属性为 HP 时，额外对目标施加 20% 破甲（防御力降低 20%），持续时间为目标自身的 2 次有效行动</td><td class="py-1 pr-2">仅显示当前 Lv.3 满级正式效果，不构造或显示虚构的 Lv.4 预览</td></tr>
+          </tbody></table></div>
+        <div class="text-[10px] text-gray-500">按 VOL.18 §8.1 原文照录；公式改写为单行可读形式。其余五项剧情技能仍保持未开放养成。</div>
+      </div>
     </div>
 
     <!-- 难度分层筛选与检索 -->
