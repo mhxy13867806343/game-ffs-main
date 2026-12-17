@@ -809,7 +809,7 @@
             <li>相生（Generate / 同源滋养）：若攻击属性生助目标属性，伤害衰减为 0.75x；在第 30 章「五行圣所（void_five_phases）」5 体同台战中，相生属性攻击会为对应灵神恢复 25% 伤害值 的 HP。</li>
           </ul>
           <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">攻击属性 \攻击属性 \ 目标属性#92; 目标属性</th><th class="py-1 pr-2">金 (Metal)</th><th class="py-1 pr-2">木 (Wood)</th><th class="py-1 pr-2">水 (Water)</th><th class="py-1 pr-2">火 (Fire)</th><th class="py-1 pr-2">土/地 (Earth)</th></tr></thead>
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">攻击属性 \ 目标属性</th><th class="py-1 pr-2">金 (Metal)</th><th class="py-1 pr-2">木 (Wood)</th><th class="py-1 pr-2">水 (Water)</th><th class="py-1 pr-2">火 (Fire)</th><th class="py-1 pr-2">土/地 (Earth)</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">金 (Metal)</td><td class="py-1 pr-2">1.00x</td><td class="py-1 pr-2">1.50x (金克木)</td><td class="py-1 pr-2">0.75x (金生水)</td><td class="py-1 pr-2">1.00x</td><td class="py-1 pr-2">1.00x</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">木 (Wood)</td><td class="py-1 pr-2">1.00x</td><td class="py-1 pr-2">1.00x</td><td class="py-1 pr-2">1.00x</td><td class="py-1 pr-2">0.75x (木生火)</td><td class="py-1 pr-2">1.50x (木克土)</td></tr>
