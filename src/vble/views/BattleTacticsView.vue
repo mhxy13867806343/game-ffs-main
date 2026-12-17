@@ -439,6 +439,96 @@
           </div>
           <div class="text-[10px] text-gray-500">按 VOL.11 §1 / §4 / §4.1 / §5 / §7 原文展示；§6 为引擎接入参考伪代码，不在此展示；TC-01～TC-06 是测试用例，展示不代表已通过。</div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol11-level-edge-rules>
+          <div class="font-bold text-lime-300 text-sm">⏳ VOL.11 §2.2 等级削减实例速查表与 §9 回合计数边界规则（原文展示）</div>
+          <div class="font-bold text-lime-200 text-[11px]">等级削减实例速查表（以某基准 Lv.20、初始 15 回合的 Boss 为例）</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead>
+                <tr class="text-lime-200 border-b border-slate-700">
+                  <th class="py-1 pr-2">玩家队伍平均等级</th>
+                  <th class="py-1 pr-2">等级差 ΔLv</th>
+                  <th class="py-1 pr-2">惩罚阶梯数</th>
+                  <th class="py-1 pr-2">扣减回合</th>
+                  <th class="py-1 pr-2">实际允许挑战回合</th>
+                  <th class="py-1 pr-2">难度体验评估</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">Lv. 15 ~ 20</td>
+                  <td class="py-1 pr-2">0 级（未超标）</td>
+                  <td class="py-1 pr-2">0</td>
+                  <td class="py-1 pr-2">0 回合</td>
+                  <td class="py-1 pr-2">15 回合</td>
+                  <td class="py-1 pr-2">标准开荒，宽裕战术容错</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">Lv. 23</td>
+                  <td class="py-1 pr-2">+3 级</td>
+                  <td class="py-1 pr-2">1 阶</td>
+                  <td class="py-1 pr-2">-2 回合</td>
+                  <td class="py-1 pr-2">13 回合</td>
+                  <td class="py-1 pr-2">适度压迫，要求提高输出效率</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">Lv. 29</td>
+                  <td class="py-1 pr-2">+9 级</td>
+                  <td class="py-1 pr-2">3 阶</td>
+                  <td class="py-1 pr-2">-6 回合</td>
+                  <td class="py-1 pr-2">9 回合</td>
+                  <td class="py-1 pr-2">严重压迫，必须熟练运用属性弱点</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">Lv. 35</td>
+                  <td class="py-1 pr-2">+15 级</td>
+                  <td class="py-1 pr-2">5 阶</td>
+                  <td class="py-1 pr-2">-10 回合</td>
+                  <td class="py-1 pr-2">5 回合</td>
+                  <td class="py-1 pr-2">极限速杀，严苛爆发检验</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">Lv. 50+ (极端碾压)</td>
+                  <td class="py-1 pr-2">+30 级及以上</td>
+                  <td class="py-1 pr-2">10 阶+</td>
+                  <td class="py-1 pr-2">-20 回合</td>
+                  <td class="py-1 pr-2">2 回合（触发硬保底）</td>
+                  <td class="py-1 pr-2">绝对极限制约：最低保底 2 回合必须斩杀！</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="font-bold text-lime-200 text-[11px]">§9 回合计数定义与特殊技能边界规则</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead>
+                <tr class="text-lime-200 border-b border-slate-700">
+                  <th class="py-1 pr-2">边界场景</th>
+                  <th class="py-1 pr-2">计数规则</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">队伍平均等级 Party.AvgLevel 计算</td>
+                  <td class="py-1 pr-2">仅统计开战瞬间编入出战槽（最多 4 人）的所有成员（含开战即 K.O. 者），取算术平均后向下取整（floor）；战斗中饮用「龙之力」（临时 +20 级）或受到「黑之冲击」（等级减半）不重新计算 T_limit</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">ATB 模式下的「1 回合」定义</td>
+                  <td class="py-1 pr-2">以战场全局基准时钟走完 1 个标准周期（或所有存活参战单位完成 1 轮基准行动）触发一次 _advance_round；时魔「加速 (Haste)」提升个人行动频率，不加速全局回合上限流逝</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">连续魔 / 模仿 / 时空停止 (Quick)</td>
+                  <td class="py-1 pr-2">赤魔「连续魔」算作同一次行动内的 2 次施法；模仿士「模仿」消耗本人 1 次行动；时魔「Quick」赋予的额外 2 次自由行动冻结全局回合推进，不额外扣除剩余回合数</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">龙骑士「跳跃」滞空跨回合</td>
+                  <td class="py-1 pr-2">若龙骑士在第 T_limit 回合跃起滞空，且回合末场上无其他动作击杀首领，则进入第 T_limit+1 回合初时先触发超时 Game Over，滞空下坠不再结算</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="text-[10px] text-gray-500">按 VOL.11 §2.2 实例表与 §9 原文展示；不是战斗回合运行时。</div>
+        </div>
         </div>
       </div>
 
