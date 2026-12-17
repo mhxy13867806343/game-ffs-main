@@ -496,6 +496,32 @@
           <div class="text-gray-400 italic">共享资格、SAVEPOINT 与跨渠道已购等事务规则以本节为准；官网卡片只摘录部分条文，见 §9。</div>
           <div class="text-[10px] text-gray-500">按 VOL.14 A.2 mermaid 源码与 A.3 原文展示；事务展示台仍非商店或钱包运行时。</div>
         </div>
+      <div class="md:col-span-3 p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol14-contract-sections-original>
+            <div class="font-bold text-cyan-100 text-[11px]">4. 学习与交易合同</div>
+            <div class="text-gray-300 leading-relaxed">建议沿现有“一次购买，队伍共享教材”模型；不引入每人重复缴费、课程经验、导师职业或平行技能树。player_magic是共享资格，character_magic保存角色等级/开关；不是9个教学flag。</div>
+            <div class="text-gray-300 leading-relaxed">源码细节以ROOT核对为准：_grant_purchased_magic的必需授予是传入角色（缺省nahart）与共享PM记录；其余来自SQL player.active=1 的角色行，并可在读取目录时补齐，是缓存。<strong class="text-gray-100">不是固定写死五人，也不是所有同伴缓存失败都使交易失败。</strong> 原审计中的“five fixed characters”概括不作为本合同；已有test_peer_cache_failure_keeps_shared_purchase_and_actual_cast_available明确保留缓存失败仍成功的规则，不借新课程改掉它。</div>
+            <div class="text-gray-300 leading-relaxed">付费建议继承正式SQL价格，展示与实际扣款同源。现service.prices只能改展示，不能用它另设学费。必需扣款/售罄/共享资格及请求角色授予沿既有SAVEPOINT失败回滚和钱包补偿；重复购买、余额不足、无有效来源拒绝时不写“学会”旗。成功后的备份策略、其他角色缓存容错和已保存等级/禁用历史均沿既有合同，不扩大事务范围。</div>
+            <div class="text-gray-300 leading-relaxed">本轮已选择共享付费教材，不采用免费传授。</div>
+            <div class="font-bold text-cyan-100 text-[11px]">5. 来源与保存合同</div>
+            <div class="text-gray-300 leading-relaxed">建议采用同一magic_id的新增合法来源，保留精灵之里/幻影后店原渠道；从任一来源已购，所有同ID货架沿共享记录显示已购。不能复制ID产生第二次购买或绕开后店锁，也不能直接把三卷加入stock后跳过allows_purchase。</div>
+            <div class="text-gray-300 leading-relaxed">若选新增密西迪亚来源，后续实现须绑定真实地图、NPC、服务kind、实际交互产生的访问上下文；旧后店票据与路径检查仍保留，只在已批准的密西迪亚分支授权。任意服务字典、旧访问或伪NPC不能仿造来源。真人已明确批准本城新增真实来源；实现绑定一次实际教师交互到单系商店，保留原渠道。</div>
+            <div class="text-gray-300 leading-relaxed">复用4个已有ID不新增SQL货架身份，也不因此建立新保存代际。若新增5门真正的新ID，则必须设计新的MagicPurchaseProgress代际：旧v1–v3缺新行合法投影为未购，新旧档往返不继承另一档学习，角色等级/enabled原值保留；不能不兼容地给旧恢复器添行，也不能将价格/效果写进进度回滚。普通/中断/自动档都沿现有三表进度通道，不另建全局账号奖池。</div>
+            <div class="font-bold text-cyan-100 text-[11px]">6. 数据记录的明确分层</div>
+            <div class="text-gray-300 leading-relaxed">草案机器表proposal.json只供审阅，不被生产读取。</div>
+            <ul class="list-disc pl-4 space-y-1 text-gray-300">
+              <li>规划记录保留规范术名、原文学校和缺项原因；未开课项的canonical_magic_id为空，不能注册为可售行。</li>
+              <li>正式课程必须明确规范magic_id、真实source_map_id/source_npc_id、实际学校/使用映射、开课predicate、购买模型、SQL价格来源、归属和保存代际。</li>
+              <li>不把未知门槛设成“总能通过”，也不把未定义数值填0；缺失必需字段、重复身份、无消费者学校或伪来源均拒绝开课。</li>
+              <li>新增5门另需目标侧/范围、效果语义与数值、MP、售价、学校和保存身份全部确定，才进入实现；不在现五门缺项上预发学习旗。</li>
+            </ul>
+            <div class="font-bold text-cyan-100 text-[11px]">8. 真人已确定的两项范围</div>
+            <ul class="list-disc pl-4 space-y-1 text-gray-300">
+              <li>1. 先接通curaga、mirage_holy、mirage_flare、mirage_meteor，缺5门暂不开课；大回复3阶、陨石沿黑系不变。</li>
+              <li>2. 队伍共享付费教材，新增本城真实NPC来源并保留原来源；无新法术身份、价/MP/效果、职业门槛或保存代际。</li>
+            </ul>
+            <div class="text-gray-300 leading-relaxed">本轮所选4门已实现及验证，未开5门保持不注册；价格/MP/效果和保存代际不变。源审原件及25源SHA保留为实施前快照，实际运行源SHA与分组结果见运行证据。分支codex/minimal-2d-scene-foundation，本轮本地提交，origin最后核同步648e0148，未自动推送新工作。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.14 §4 / §5 / §6 / §8 原文照录；§1～§3 为实施前现状与清单，§7 为验证记录，不在此展示。剩余五课清单不在此补写。</div>
+      </div>
       <div class="md:col-span-3 p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol14-portal-section9-original>
           <div class="font-bold text-cyan-100 text-[11px]">9. 门户站点对照：首版四课导师说明卡（非引擎运行时）</div>
           <div class="text-gray-400 italic">官网传授页工坊（v2.2.362，#vol13-15-teaching-contract-studio）VOL.14 页签对照本卷 A.1。它是三张导师说明卡，<strong class="text-gray-100">不是</strong>教材购买、SAVEPOINT 回滚或跨渠道货架运行时，也不能把 §7 隔离验证写成已在网页通过。文首 2026-10-18 说明剩余五课另有独立合同，且未改旧四定义；本工坊只展示首版四课，<strong class="text-gray-100">不能</strong>写成九课已在此覆盖。其余五课状态以文首与 MYSIDIA_REMAINING_FIVE_CONTRACT_2026-10-18.md 为准，本批不裁定、不转抄。同工坊 VOL.13 页签见《13_HERO_SANCTUARY.md》<strong class="text-gray-100">§8</strong>。VOL.15 真双持 / 五遁仍以《15_NINJA_TEACHING.md》<strong class="text-gray-100">A.4</strong> 与《04_JOB_SYSTEM.md》<strong class="text-gray-100">§11</strong> 为准，本批不重写。</div>
