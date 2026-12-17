@@ -142,7 +142,7 @@ flowchart TB
 | 地宫 | `DNG-C01~02` | VOL.02 / VOL.04 / VOL.05 | 水晶解锁职业归属与 `jobsConfig.ts` 批次差异；诸神之黄昏神龙守护 vs 暗黑巴哈姆特守护 | 以 `jobsConfig.ts` 为准 |
 | 首领 | `BOS-C01~03` | VOL.03 / VOL.23 | 吉尔伽美什 8 战 vs 6 战；翼手龙弱火 vs 弱雷；克拉肯水下大殿属远期规划，不入 VOL.23 首版坠星礁 | VOL.23 首版严格维持无战斗陆地礁岛 |
 
-> 官网系统页工坊（v2.2.368，`#vol25-ledger-studio`）有本表的展示页签，完整条目与「当前兜底」仍以**本节表格**为准。页签已列入 DNG-C01～02；个别兜底措辞若更绝对，**不得**当作本表冲突已关闭。同一工坊的存档迁移与通关评级对照写在[《08_SYSTEM_ARCHITECTURE.md》](https://mhxy13867806343.github.io/game-ffs-main/#/vble/docs/08_SYSTEM_ARCHITECTURE)**§10**，本节不转抄。阅览室检索与跳转用法见本卷 **§8**。
+> 官网系统页工坊（v2.2.368，`#vol25-ledger-studio`）有本表的展示页签，完整条目与「当前兜底」仍以**本节表格**为准。页签已列入 DNG-C01～02；个别兜底措辞若更绝对，**不得**当作本表冲突已关闭。同一工坊的存档迁移与通关评级对照写在[《08_SYSTEM_ARCHITECTURE.md》](https://mhxy13867806343.github.io/game-ffs-main/#/vble/docs/08_SYSTEM_ARCHITECTURE)**§10**，本节不转抄。阅览室检索与跳转用法见本卷 **§8**。；同一页签两栏下方按 §1 / §2 原文照录三大核心支柱与核心游玩主循环（含 ASCII 图与 mermaid 源码）
 
 - **入口**：一致性总账页签 [`/vble/systems#vol25-ledger-studio`](https://mhxy13867806343.github.io/game-ffs-main/#/vble/systems#vol25-ledger-studio)
 
