@@ -401,6 +401,106 @@
           </table>
         </div>
         <div class="text-[10px] text-gray-500">按 VOL.05 §1.2 原文展示；WLD-C02 命名与 ECO-C01 / C02 仍未裁定，不能把展示页签当成已统一。</div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol05-consistency-acceptance>
+        <div class="font-bold text-lime-300 text-sm">⚖️ VOL.05 §7 跨文档一致性待裁定清单与 §8 验收标准（原文展示）</div>
+        <div class="font-bold text-lime-200 text-[11px]">§7 跨文档一致性待裁定清单</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr class="text-lime-200 border-b border-slate-700">
+                <th class="py-1 pr-2">编号</th>
+                <th class="py-1 pr-2">冲突点</th>
+                <th class="py-1 pr-2">位置 A</th>
+                <th class="py-1 pr-2">位置 B</th>
+                <th class="py-1 pr-2">建议</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">ECO-C01</td>
+                <td class="py-1 pr-2">「诸神之黄昏」同时是超越神兵（+180）和纳哈特专属神兵</td>
+                <td class="py-1 pr-2">§1.1</td>
+                <td class="py-1 pr-2">§1.2</td>
+                <td class="py-1 pr-2">拆分为两件：通用版 Ragnarok / 纳哈特专属「终焉诸神之黄昏·改」</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">ECO-C02</td>
+                <td class="py-1 pr-2">纳哈特专属暗黑战技加成 50% vs 40%</td>
+                <td class="py-1 pr-2">§1.1「终焉诸神之黄昏·改」</td>
+                <td class="py-1 pr-2">§1.2 纳哈特行</td>
+                <td class="py-1 pr-2">统一为一个数值</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">ECO-C03</td>
+                <td class="py-1 pr-2">调合配方与站点数据源完全不同</td>
+                <td class="py-1 pr-2">§2（6 条）</td>
+                <td class="py-1 pr-2">src/vble/config/mixRecipes.ts（6 条，名称与素材均不同）</td>
+                <td class="py-1 pr-2">合并为一张权威配方表，站点与文档同源</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">ECO-C04</td>
+                <td class="py-1 pr-2">万灵药获取途径</td>
+                <td class="py-1 pr-2">§3.2 T4 货架</td>
+                <td class="py-1 pr-2">07 卷 §6.3 赌场兑换</td>
+                <td class="py-1 pr-2">二选一或明确两者并存</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">ECO-C05</td>
+                <td class="py-1 pr-2">「防火之盾」英文写作 Aegis Shield，与主角「艾吉斯 (Aegis)」及其神盾重名</td>
+                <td class="py-1 pr-2">§1 W11</td>
+                <td class="py-1 pr-2">§1.2</td>
+                <td class="py-1 pr-2">改英文名避免检索混淆</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="text-gray-400 italic">官网消歧展示对照见本卷 §10。页签上的「resolution」是把本节「建议」及部分台上自拟口径拿来陈列，不是已裁定；ECO-C01～05 与 ECO-AC-06 仍按本节与 §8 处理。禁忌调合双源对照仍见 §9，此处不重复配方表。</div>
+        <div class="font-bold text-lime-200 text-[11px]">§8 验收标准</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr class="text-lime-200 border-b border-slate-700">
+                <th class="py-1 pr-2">编号</th>
+                <th class="py-1 pr-2">验收项</th>
+                <th class="py-1 pr-2">判定方式</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">ECO-AC-01</td>
+                <td class="py-1 pr-2">回购价恒为购入价 50%（向下取整）</td>
+                <td class="py-1 pr-2">抽检每阶商店 10 件，回购价 = floor(价格 × 0.5)</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">ECO-AC-02</td>
+                <td class="py-1 pr-2">关键道具 / 封印神兵 / 专属神兵不可出售</td>
+                <td class="py-1 pr-2">出售列表中不出现</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">ECO-AC-03</td>
+                <td class="py-1 pr-2">金币产出符合 §5.2 档位</td>
+                <td class="py-1 pr-2">每档模拟 500 场，均值误差 ≤ 10%</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">ECO-AC-04</td>
+                <td class="py-1 pr-2">招财猫类饰品不叠加</td>
+                <td class="py-1 pr-2">装备 2 件，Multiplier 仍为 2.0</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">ECO-AC-05</td>
+                <td class="py-1 pr-2">掷金击金币不足时不可释放</td>
+                <td class="py-1 pr-2">金币 &lt; Lv×50，指令置灰</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">ECO-AC-06</td>
+                <td class="py-1 pr-2">§7 冲突清单全部关闭前不发布经济数值版本</td>
+                <td class="py-1 pr-2">清单状态全部为「已裁定」</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="text-[10px] text-gray-500">按 VOL.05 §7 / §8 原文展示；ECO-C01～C05 仍待裁定，本表只陈列冲突与文档建议；ECO-AC-01～06 是验收清单，展示不代表已通过。</div>
+      </div>
       </div>
     </div>
 
