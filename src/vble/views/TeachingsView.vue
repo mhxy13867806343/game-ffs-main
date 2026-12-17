@@ -332,6 +332,11 @@
             <div class="text-gray-300 leading-relaxed">以下为批准前完整合同正文，原批准快照见 ninja-teaching-v1/APPROVED_CONTRACT.md；正文“候选/待批”仅保留原决策历史，不是当前未答问题。</div>
           <div class="text-[10px] text-gray-500">按 VOL.15 文首「2026-10-18 最新闭合」两段规则原文与其后说明句照录；中间的测试与提交记录段是实现日志，不在此展示。</div>
         </div>
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol15-appendix-a-intro-original>
+          <div class="font-bold text-teal-300 text-sm">VOL.15 附录 A：忍者传承 v1 已实现合同速查表（说明原文照录）</div>
+          <div class="text-gray-400 italic">本附录仅对正文已批准并完成隔离实现的 <strong class="text-gray-100">忍者传承 v1</strong> 合同条款做结构化速查整理，不修改任何武器范围、倍率、威力、MP 或保存版本。</div>
+          <div class="text-[10px] text-gray-500">原文照录 VOL.15 附录 A 标题下的说明句。照录不表示本页重新核验了隔离实现。</div>
+        </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol15-teaching-entry-original>
           <div class="font-bold text-teal-300 text-sm">VOL.15 附录 A.1 授课入口、窗口与六个严格布尔旗（原文照录）</div>
           <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
