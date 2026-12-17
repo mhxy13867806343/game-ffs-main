@@ -1917,6 +1917,64 @@
         </div>
         <div class="text-[10px] text-gray-500">按 VOL.03 §1.4～§1.6 原文展示。</div>
       </div>
+      <div class="p-3 rounded-lg bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol03-core-bosses-original>
+        <div class="font-bold text-orange-300 text-sm">VOL.03 §1.1～§1.6 核心首领机制（原文照录）</div>
+        <div class="font-bold text-cyan-100 text-[11px]">1.1 翼龙幼龙 (Wing Raptor) — 风之神殿</div>
+        <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+          <li>阶段转换机制：
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>开翼形态（Open Wings）：物理防御低，受到攻击正常受创。主要释放单体爪击与风刃。</li>
+            <li>闭翼形态（Closed Wings）：展开双翼包裹躯体，物理/魔法防御提升 1000%，任何受到攻击均会触发必杀反击“爪击风暴”（Claw Storm）反噬打残攻击者。</li>
+          </ul>
+          </li>
+          <li>战术破法：闭翼形态全员执行“防御”或喝药，待其展开双翼后集火弱点火魔法与重击。</li>
+        </ul>
+        <div class="font-bold text-cyan-100 text-[11px]">1.2 海兽卡鲁拉博斯 (Karlabos) — 托尔纳运河</div>
+        <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+          <li>战术机制：拥有高水属性吸收，周期性施展“尾针缠绕”（触电麻痹状态）与“水流大喷射”。</li>
+          <li>雷电弱点：雷属性受到 3 倍弱点伤害。黑魔法师雷电术（Thunder）与雷之魔法剑可在 2 回合内将其破防击溃。</li>
+        </ul>
+        <div class="font-bold text-cyan-100 text-[11px]">1.3 液态火焰 (Liquid Flame) — 卡尔纳克蒸汽火力船</div>
+        <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+          <li>三形态轮转机制：
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>人形（Human Form）：施展单体强力火拳；受到物理攻击后概率变为手掌形。</li>
+            <li>手掌形（Hand Form）：物理防御极高，常驻反射魔法（Reflect），施展“指火点燃”与“治疗自身”；受到攻击后变为龙卷形。</li>
+            <li>龙卷形（Tornado Form）：防御归零，但受到攻击必反击“吸血”或全体火炎风暴；受到冰属性攻击必定切换回人形。</li>
+          </ul>
+          </li>
+          <li>战术破法：冰属性（Blizzard）全面克制，手掌形态使用无视反射的时空魔法或物理技能，龙卷形态立刻以冰魔法制导。</li>
+        </ul>
+        <div class="font-bold text-cyan-100 text-[11px]">1.4 原型防卫者 (Archeoaevis) — 朗卡浮空遗迹</div>
+        <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+          <li>五形态属性连击：
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>Form 1 (风属性) -&gt; Form 2 (黄沙地属性) -&gt; Form 3 (火属性) -&gt; Form 4 (冰属性) -&gt; Form 5 (不死复活形态)。</li>
+            <li>每转换一次形态，清除所有弱化 Debuff，并改变弱点与吸收属性。</li>
+            <li>最终复活形态免疫一切常规异常，施展全屏“灼热吐息”。需依靠圣属性白魔法与药师生体突破快速斩杀。</li>
+          </ul>
+          </li>
+        </ul>
+        <div class="font-bold text-cyan-100 text-[11px]">1.5 艾克斯德斯 (Exdeath) — 第二世界城堡决战</div>
+        <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+          <li>阶段一（魔人形态）：常驻“真空波”（即死/狂暴附带），周期性施展四属性高阶魔法（三级火/冰/雷）。</li>
+          <li>阶段二（虚无召唤形态，HP &lt; 30%）：蓄力“连续魔”（Dualcast），一回合打出两次终极魔法或施展“黑洞”直接放逐一名队员离开战场。</li>
+          <li>战术克制：必须装备卡邦库尔（Carbuncle）赋予全队反射结界，将魔王的高阶法术全额弹回。</li>
+        </ul>
+        <div class="font-bold text-cyan-100 text-[11px]">1.6 新艾克斯德斯 (Neo Exdeath) — 终焉虚无核心</div>
+        <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+          <li>四部位多目标独立判定：
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>右上部位（魔法核心）：施展流星群（Meteor）、至高核爆（Flare）。</li>
+            <li>左上部位（物理核心）：施展真空裂斩、狂暴冲击。</li>
+            <li>右下部位（异常核心）：施展三角封印（即死/石化/缩小）、大震荡。</li>
+            <li>左下部位（虚无核心）：施展终极湮灭光束“Grand Cross”（全宇宙随机赋予全员混乱/石化/盲目/濒死等致命状态）。</li>
+          </ul>
+          </li>
+          <li>战术制胜法：全员必须配备“缎带”（Ribbon）完全免疫状态异常；利用游侠“乱打”（Rapid Fire）配合魔法剑核爆或二刀流，优先集火摧毁施展 Grand Cross 的下部位。</li>
+        </ul>
+        <div class="text-[10px] text-gray-500">按 VOL.03 §1.1～§1.6 原文照录；上方两张卡为台上摘录。</div>
+      </div>
       <div class="p-3 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol03-gilgamesh>
         <div class="font-bold text-amber-300 text-sm">⚔️ VOL.03 §2 吉尔伽美什宿命战役全录（原文展示）</div>
         <div class="text-gray-300">传奇武人吉尔伽美什是横跨全流程的关键战术宿命对手，贯穿 8 次战役：</div>
