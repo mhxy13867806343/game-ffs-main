@@ -1316,6 +1316,93 @@
         <div class="text-gray-300">§8.2 反击熔断：每次主动行动初始化 counter_depth = 0；受击触发反击时 +1；counter_depth ≥ 3 时后续反击判定直接跳过并输出 COUNTER_STACK_CAP_REACHED。</div>
         <div class="text-[10px] text-gray-500">按 VOL.03 §8.1～§8.2 原文展示。</div>
       </div>
+      <div class="p-3 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol03-cross-acceptance>
+        <div class="font-bold text-amber-300 text-sm">⚖️ VOL.03 §9 跨卷一致性待裁定事项与 §10 验收标准（原文展示）</div>
+        <div class="font-bold text-amber-200 text-[11px]">§9 跨卷一致性待裁定事项</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr class="text-amber-200 border-b border-slate-700">
+                <th class="py-1 pr-2">编号</th>
+                <th class="py-1 pr-2">差异点</th>
+                <th class="py-1 pr-2">位置 A</th>
+                <th class="py-1 pr-2">位置 B</th>
+                <th class="py-1 pr-2">说明与建议</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">BOS-C01</td>
+                <td class="py-1 pr-2">吉尔伽美什战役总场次</td>
+                <td class="py-1 pr-2">§2 导语写「贯穿 8 次战役」</td>
+                <td class="py-1 pr-2">§2 表格与 bossTactics.ts 均为「共 6 战」</td>
+                <td class="py-1 pr-2">建议统一将 §2 导语修正为 6 次战役</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">BOS-C02</td>
+                <td class="py-1 pr-2">翼手龙弱点属性</td>
+                <td class="py-1 pr-2">§1.1 写「弱点火魔法」</td>
+                <td class="py-1 pr-2">bossTactics.ts 写「弱雷属性」</td>
+                <td class="py-1 pr-2">需统一为火或雷（FF5 原作翼手龙无元素弱点，卡鲁拉博斯弱雷）</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">BOS-C03</td>
+                <td class="py-1 pr-2">陨星之礁（坠星礁）克拉肯首领与 23 卷首版范围</td>
+                <td class="py-1 pr-2">bossTactics.ts 收录「深渊海怪·克拉肯（陨星之礁水下大殿）」</td>
+                <td class="py-1 pr-2">23_RUIN_METEOR_REEF.md 明确首版「不建设潜艇、深海氧气、地下层及新首领」</td>
+                <td class="py-1 pr-2">克拉肯属于远期水下扩展规划，不纳入 23 卷首版登礁范围</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="text-gray-400 italic">官网总表把克拉肯标为「远期」并写上 BOS-C03，对照见 §11。这只是把本节待裁定项陈列出来，不是已关闭。BOS-C01 / C02 同样仍待裁定。</div>
+        <div class="font-bold text-amber-200 text-[11px]">§10 验收标准 (Acceptance Criteria)</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr class="text-amber-200 border-b border-slate-700">
+                <th class="py-1 pr-2">编号</th>
+                <th class="py-1 pr-2">验收项</th>
+                <th class="py-1 pr-2">判定方式</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">BOS-AC-01</td>
+                <td class="py-1 pr-2">翼手龙闭翼状态受击 100% 触发爪击反击</td>
+                <td class="py-1 pr-2">闭翼期执行普攻 20 次，反击触发 20 次</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">BOS-AC-02</td>
+                <td class="py-1 pr-2">液态火焰三形态受击切换与冰属性克制正确</td>
+                <td class="py-1 pr-2">龙卷态受冰击切回人形，火属性伤害被吸收</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">BOS-AC-03</td>
+                <td class="py-1 pr-2">古代始祖龙四形态击败后无缝进入 2,500 HP 亡灵第 5 形态</td>
+                <td class="py-1 pr-2">第 4 形态 HP 归零不触发胜利界面，第 5 形态吃不死系克制</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">BOS-AC-04</td>
+                <td class="py-1 pr-2">反击堆栈上限严格限制为 3 层</td>
+                <td class="py-1 pr-2">构造双方 100% 反击配置，单次主动攻击最多产生 3 次反击后正常结束回合</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">BOS-AC-05</td>
+                <td class="py-1 pr-2">神龙开局必定先制施放「大海啸」，佩戴珊瑚之戒可吸收为治疗</td>
+                <td class="py-1 pr-2">敏捷 9999 角色入场仍在神龙之后行动（正宗先攻特权除外），珊瑚之戒角色受击回血</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">BOS-AC-06</td>
+                <td class="py-1 pr-2">吉尔伽美什第 1/3/5/6 战可分别偷出源氏护手/盔/盾/铠</td>
+                <td class="py-1 pr-2">四场战斗各执行 100% 偷盗测试，产出对应源氏部件且每场限偷 1 次</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="text-gray-400 italic">官网页签虽列出 BOS-AC-01～06，对照见 §11：多数验收项只是总表标注或静态卡片，不能写成引擎或门户验收已通过。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.03 §9 / §10 原文展示；BOS-C01 / C02 / C03 仍待裁定，本表只陈列差异；BOS-AC-01～06 是验收清单，展示不代表已通过。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-3 text-xs" data-vol18-five>
         <div class="font-bold text-violet-300 text-sm">📜 §3.2 / §8 其余五项剧情技能（原文展示；保持未开放养成）</div>
         <div class="text-gray-300">依据 §8：六大剧情技能中目前仅【削减 (Attribute Drain / ATTR_DRAIN)】开放养成说明与正式常量引用；其余五项保持原文、原节点高度与禁用状态。</div>
