@@ -273,6 +273,19 @@
             </div>
           </div>
         </div>
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol15-teaching-entry-original>
+          <div class="font-bold text-teal-300 text-sm">VOL.15 附录 A.1 授课入口、窗口与六个严格布尔旗（原文照录）</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">项目</th><th class="py-1 pr-2">合同规定</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">真实导师与坐标</td><td class="py-1 pr-2">shadow_isle / 节点 RenWu / npc_i_gekkoh (640, 400)</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">唯一授课时间窗</td><td class="py-1 pr-2">ch09_two_stories 已完成 且 ch09_leave_unconfirmed 未完成（告别完成后导师隐藏，旧离场档不补授）</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">交互分支与费用</td><td class="py-1 pr-2">对白窄选择「学习传承／继续原剧情／离开」；学习免费（0 G、不耗卷轴、不改职业），学习或取消均直接返回，不触发原剧情推进</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">六个独立严格 bool 旗</td><td class="py-1 pr-2">ninja_teaching_v1_dual_wield<br/>ninja_teaching_v1_fire、ninja_teaching_v1_water、ninja_teaching_v1_wind、ninja_teaching_v1_earth、ninja_teaching_v1_thunder</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">真值判定</td><td class="py-1 pr-2">仅 bool == true 视为已掌握；缺失、false、数字、字符串、null、数组、字典均视为未学</td></tr>
+            </tbody></table></div>
+          <div class="text-[10px] text-gray-500">按 VOL.15 附录 A.1 原文照录；下方授课窗口推演为展示台，不是引擎运行时。</div>
+        </div>
               <div class="md:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs">
           <div class="font-bold text-teal-200">🥷 VOL.15 A.1 授课窗口、交互分支与六个严格 bool 旗推演</div>
           <div class="text-gray-400">导师 shadow_isle / 节点 RenWu / npc_i_gekkoh (640, 400)</div>
