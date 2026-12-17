@@ -632,6 +632,187 @@
       <div class="p-4 rounded-xl bg-slate-950/85 border border-purple-500/30 space-y-3 text-xs">
         <div class="font-bold text-purple-300 text-sm">☠️ VOL.19 六形态弱点加价 · HP&lt;20% 500% 超载 · 分身隔离 · 五匙洗牌推演</div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-purple-500/40 space-y-2 lg:col-span-2" data-vol19-overview>
+            <div class="font-bold text-purple-200">§1 系统概述与设计定位（原文展示）</div>
+            <div class="text-gray-300 text-[11px]">在本作的暗黑奇幻史诗架构中，骷髅（Skeleton） 与 死神（Reaper） 承担了极具张力的“双重镜像”生态位。它们既不是单纯的刷怪木桩，也不是扁平的恶魔傀儡，而是贯穿世界观主暗线的重要存在：</div>
+            <ol class="space-y-1 text-[11px] text-gray-300">
+              <li>1. 双重身份深度（Dual Role）：在探索场景中，他们是掌握古老禁忌知识、引渡亡魂、设立试炼的 NPC；在特定主线转折、深渊暗门或誓约崩坏时，他们将化身为压迫感极强的 场景/剧情 Boss。</li>
+              <li>2. 六大形态全随机流变（Randomized Hexa-Form Shift）：具有 1 个属性均衡的默认基础形态，以及 5 个特化属性形态（火、水、风雷、地、暗）。开战初始形态与战斗过程中的变身皆采用动态完全随机抽取机制，变身带来针对性属性强化的同时，亦遵循严苛的“弱点加价”惩罚法则。</li>
+              <li>3. 全图鉴与既往 Boss 召唤能力（Summoning Master）：除分身外，他们掌握跨越时间与冥界的召唤大权，能唤醒自身骨卫、常规魔物乃至前期已被击败的剧情 Boss 亡魂重临战场。</li>
+              <li>4. 商店魔法精通（Shop Magic Repertoire）：娴熟施展凡间各大城镇商店贩售的全部白/黑魔法，并与自身当前随机抽取出的元素形态产生协同增幅。</li>
+              <li>5. 阶梯式濒死压迫（Double HP Thresholds）：血量跌破 50% 属性激活强化；跌破 20% 触发绝境潜能，全属性跃升 5 倍，将战斗紧张度推向峰值。</li>
+              <li>6. 体型约束分身与严格伤害隔离（Size-Capped Clones &amp; Damage Isolation）：分身数量由生物体型（body_size）与战场空间容积共同决定；更关键的是，主角击中分身只会削减分身自身的生命与属性，绝不波及主分身（本体），迫使玩家运用洞察、走位与群体驱散进行真假博弈。</li>
+              <li>7. 临界亡语自爆绝杀（Death Throes Detonation）：死亡绝非终结，Boss 阵亡瞬间触发毁灭性灵魂大自爆，主角方只要活着的所有队员全员承受巨额伤害，贪刀残血将面临灭顶之灾。</li>
+              <li>8. 战中剧情三向抉择（In-Battle 3-Choice Decision）：打破“遇怪即砍”的单一体验，在战斗激烈交锋中直接插入关键的剧情抉择弹窗，提供 3 个具有深远走向的“是否/特殊”分支，将战斗结果转化为剧情分水岭。</li>
+              <li>9. 战后五匙动态随机解谜系统（Randomized Five Keys Mystery）：战利品掉落专属剧情道具、高阶稀有锻造材料及 5 把神秘钥匙；哪 1 把是真钥匙、哪 4 把是陷阱假钥匙完全由系统伪随机种子动态洗牌决定，彻底杜绝死记硬背与背板解密。</li>
+              <li>10. 双轨高阶养成资源释放（SPP &amp; AP/JP Pipeline）：击溃或化解对决将释放丰厚的剧情技能点（SPP）与职业能力点（AP / 即经典 JP），不同决策路线产生明确的养成资源倾斜，真钥匙宝库更提供二次点数飞跃。</li>
+            </ol>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §1 原文展示；各项细则见下方对应章节卡。</div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-sky-500/40 space-y-2 lg:col-span-2" data-vol19-lifecycle>
+            <div class="font-bold text-sky-200">§12.1 完整生命周期时序（含随机形态、召唤、魔法、自爆、动态五匙与点数结算 · 原文展示）</div>
+            <ol class="space-y-0.5 font-mono text-[11px] text-gray-300">
+              <li>Note over Boss: 开局：🎲 随机抽取初始形态；HP 100%</li>
+              <li>Player-&gt;&gt;BM: 发起战役</li>
+              <li>BM-&gt;&gt;Boss: 初始部署 (施加随机形态抗性与加价)</li>
+              <li>loop 常态交锋 (HP &gt; 50%)</li>
+              <li>Boss-&gt;&gt;Boss: 🎲 动态随机抽取下一个形态 0~5 (火/水/风/地/暗)</li>
+              <li>Boss-&gt;&gt;SummonMgr: 召唤常规魔物/从者 (依空位排布)</li>
+              <li>Boss-&gt;&gt;Player: 施放商店黑/白魔法 (火/冰/雷/猛毒等)</li>
+              <li>Player-&gt;&gt;Boss: 针对实时 roll 出形态弱点加价 (2.5x 结算)</li>
+              <li>（结束）</li>
+              <li>Note over Boss: HP 跌破 50% 觉醒</li>
+              <li>Boss-&gt;&gt;Boss: 全属性提升 35% · 随机变身频率提高</li>
+              <li>Boss-&gt;&gt;SummonMgr: 召徕往昔 Boss 亡魂 (Garland/Astos 幻影)</li>
+              <li>loop 激战阶段 (50% &gt; HP &gt; 20%)</li>
+              <li>Player-&gt;&gt;Boss: 集火突破</li>
+              <li>（结束）</li>
+              <li>Note over Boss: HP 跌破 20% 绝境爆发!</li>
+              <li>Boss-&gt;&gt;Boss: 全属性超载提升 5 倍 (500%)!</li>
+              <li>Boss-&gt;&gt;SummonMgr: 依据 body_size 生成受限分身 (伤害绝对隔离)</li>
+              <li>BM-&gt;&gt;UI: 挂起战斗时钟，弹出 3 个剧情抉择</li>
+              <li>UI--&gt;&gt;Player: 展示【是否/特殊】3 选项</li>
+              <li>Player-&gt;&gt;UI: 做出选择 (例如选择【选项 2: 决绝斩灭】)</li>
+              <li>UI-&gt;&gt;BM: 派发抉择数据 (弱点加价 4.0x, 保持 5 倍)</li>
+              <li>Player-&gt;&gt;Boss: 命中主分身本体, HP 降至 0!</li>
+              <li>critical 临界亡语大自爆</li>
+              <li>Boss-&gt;&gt;BM: 触发自爆绝技 (Death Detonation)</li>
+              <li>BM-&gt;&gt;Player: 扫描主角方全部存活成员</li>
+              <li>Player--&gt;&gt;Player: 存活全员强制承受巨额 AOE 伤害!</li>
+              <li>（结束）</li>
+              <li>alt 仍有队员存活 (HP &gt; 0)</li>
+              <li>BM-&gt;&gt;RewardHelper: 结算养成资源 (发放 SPP +20, AP +160, EXP +30,000)</li>
+              <li>BM-&gt;&gt;LootMgr: 触发战利品洗牌算法</li>
+              <li>LootMgr--&gt;&gt;Player: 🎲 随机指定 1 真 4 假发放 5 把古钥匙与材料</li>
+              <li>else 全员阵亡</li>
+              <li>BM--&gt;&gt;Player: 同归于尽, 战斗失败 Game Over!</li>
+              <li>（结束）</li>
+            </ol>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §12.1 时序图逐行照录（省略参与者声明），不是战斗运行时。</div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-amber-500/40 space-y-2 lg:col-span-2" data-vol19-formula-matrix>
+            <div class="font-bold text-amber-200">§15.1 八大核心战斗/结算子系统公式速查表 &amp; §15.2 验收标准（原文展示）</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="text-amber-200 border-b border-slate-700">
+                    <th class="py-1 pr-2">子系统模块</th>
+                    <th class="py-1 pr-2">触发条件 / 阶段阈值</th>
+                    <th class="py-1 pr-2">核心数学公式与数值常量</th>
+                    <th class="py-1 pr-2">护栏与边界约束</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">1. 六形态弱点加价</td>
+                    <td class="py-1 pr-2">开局随机 / 行动前 35%（HP &lt;50% 时 60%）/ 单回合受创 &gt;10% MaxHP</td>
+                    <td class="py-1 pr-2">• 本系抗性：0.2x（幽暗形态暗属性吸收）；• 克制弱点加价：火/水/风雷/地形态为 2.5x，幽暗形态圣属性为 3.0x（反转治疗 +50%）</td>
+                    <td class="py-1 pr-2">每次随机变相必定排除当前形态（从其余 5 个形态中 1/5 等概率抽取）</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">2. 往昔 Boss 亡魂召徕</td>
+                    <td class="py-1 pr-2">施放《冥门大开》/《因果回响》且 GameState.has_defeated_boss(id) == true</td>
+                    <td class="py-1 pr-2">• 继承血量：HP_echo = ⌊HP_orig × 0.40⌋；• 冷却：3 ~ 4 回合</td>
+                    <td class="py-1 pr-2">同场最多同时存在 1 尊往昔 Boss 亡魂；受 BODY_SIZE_LIMITS 网格容量限制</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">3. HP &lt; 50% 狂骨/死印觉醒</td>
+                    <td class="py-1 pr-2">CurrentHP ≤ 0.50 × MaxHP（首次跌破）</td>
+                    <td class="py-1 pr-2">• 物攻/物防/魔攻/魔防 ×1.35，速度 ×1.25；• 变相冷却降为 0 回合，解锁二连咏唱</td>
+                    <td class="py-1 pr-2">不可逆单向阶段跃迁，回血超过 50% 不退回阶段 1</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">4. HP &lt; 20% 绝境超载</td>
+                    <td class="py-1 pr-2">CurrentHP &lt; 0.20 × MaxHP（首次跌破）</td>
+                    <td class="py-1 pr-2">• 物攻/物防/魔攻/魔防 ×5.00（500%）；• 速度平滑限制为 ×2.00</td>
+                    <td class="py-1 pr-2">同步触发【禁忌分身秘术】与【战中三向剧情抉择弹窗】</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">5. 体型制约分身与伤害隔离</td>
+                    <td class="py-1 pr-2">进入 HP &lt; 20% 阶段或主动施放分身技</td>
+                    <td class="py-1 pr-2">MaxClones = BODY_SIZE_LIMITS[size] - 1；（small: 9 / medium: 5 / large: 3 / giant: 2 / boss: 1）</td>
+                    <td class="py-1 pr-2">绝对单向伤害隔离：命中分身时本体 ΔHP ≡ 0</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">6. 亡语临界殉爆</td>
+                    <td class="py-1 pr-2">本体 HP ≤ 0 且非选项 1（和解）收尾</td>
+                    <td class="py-1 pr-2">Dmg_explode = ⌊0.40 × Hero.MaxHP⌋ + ⌊1.20 × Boss.MATK⌋；• 挂有 protect/shell 时乘以 0.60；选选项 3（封印）时伤害减半</td>
+                    <td class="py-1 pr-2">波及所有在场存活队员；若全员因此归零则触发 party_wiped_out 判负</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">7. 战中三向抉择奖励倾斜</td>
+                    <td class="py-1 pr-2">HP &lt; 20% 抉择分支结算</td>
+                    <td class="py-1 pr-2">• 选项 1（和解）：40 SPP / 80 AP / 12,000 EXP / 5,000 G；• 选项 2（死战）：20 SPP / 160 AP / 30,000 EXP / 15,000 G；• 选项 3（封印）：30 SPP / 120 AP / 20,000 EXP / 8,000 G</td>
+                    <td class="py-1 pr-2">后备未出战队员固定获得出战队员 50% 的 AP 共享</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">8. 动态随机五匙洗牌</td>
+                    <td class="py-1 pr-2">战利品生成阶段 (generate_boss_rewards)</td>
+                    <td class="py-1 pr-2">• 真钥匙槽位：active_true_key_index = randi() % 5（1 真 4 假）；• 真钥匙开启宝库：额外奖励 +50 SPP / +100 全队 AP / +20,000 G 及传世神装；• 假钥匙防爆陷阱：全员存活者扣除 35% MaxHP + 附加 3 回合 poison + 刷出 2 具黑铁骷髅伏兵</td>
+                    <td class="py-1 pr-2">严禁写死固定槽位编号；必须通过线索词缀（“双蛇衔尾骨纹 / 冰凉彻骨”）或鉴定道具辨真</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="font-bold text-amber-200 text-[11px]">§15.2 验收标准（Acceptance Criteria）</div>
+            <ul class="space-y-1 text-[11px] text-gray-300">
+              <li>SKR-AC-01（分身伤害绝对隔离验证）：在 boss 体型（1 本体 + 1 分身）或 small 体型（1 本体 + 9 分身）下，对任意分身造成 99,999 溢出伤害，分身消散而主分身（本体）的 hp 与属性面板变化量必须严格为 0。</li>
+              <li>SKR-AC-02（随机变相无原地踏步验证）：连续调用 roll_random_form() 100 次，每次返回的新形态 next_form 均不得等于调用前的 current_form，且形态切换后立即刷新 FORM_ELEMENT_TAX 弱点加价表（2.5x / 3.0x）。</li>
+              <li>SKR-AC-03（往昔 Boss 亡魂未击败防剧透门禁）：当 GameState.has_defeated_boss(past_boss_id) 为 false 时，summon_past_boss_echo(past_boss_id) 必须返回 null，绝不在战斗中提前召唤玩家尚未在主线交手过的 Boss。</li>
+              <li>SKR-AC-04（亡语自爆全灭与护盾减伤判定）：在选项 2（死战）路线击杀 Boss 触发 execute_death_throes_explosion 时，挂有 protect 或 shell 的角色承伤精确乘以 0.6；若自爆后我方存活人数为 0，必须发出 party_wiped_out 信号而非判定胜利。</li>
+              <li>SKR-AC-05（五匙随机洗牌与陷阱触发验证）：多次生成战利品时，is_genuine == true 的钥匙在 0..4 槽位间均匀随机分布且每次恰有 1 把为真；使用假钥匙开锁时必定扣除存活队员 35% MaxHP、挂载 3 回合中毒并触发伏兵。</li>
+            </ul>
+            <div class="font-bold text-amber-200 text-[11px]">§14 实施规划与落地路线（Roadmap）</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="text-amber-200 border-b border-slate-700">
+                    <th class="py-1 pr-2">阶段</th>
+                    <th class="py-1 pr-2">周期目标</th>
+                    <th class="py-1 pr-2">交付物与检验标准</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">第一阶段</td>
+                    <td class="py-1 pr-2">全随机六形态数据契约与商店魔法库</td>
+                    <td class="py-1 pr-2">• 完成 BossFormController 动态随机抽取与 6 套形态配置；• 接入全系商店黑/白魔法映射及动态弱点加价公式（2.5x 承伤）；• 验证战斗内随机变相触发与抗性实时更新。</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">第二阶段</td>
+                    <td class="py-1 pr-2">双重 HP 阈值暴走逻辑 (50% / 20%)</td>
+                    <td class="py-1 pr-2">• 实现 HP &lt; 50% 觉醒数值增幅与随机变相概率提升；• 实现 HP &lt; 20% 时 5 倍属性乘算与 UI 濒死特效。</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">第三阶段</td>
+                    <td class="py-1 pr-2">体型容积约束与分身绝对伤害隔离</td>
+                    <td class="py-1 pr-2">• 接入 BODY_SIZE_VISUAL_LIMITS 计算小型 (9)、中型 (5)、大型 (3)、巨大 (2)、Boss (1) 分身上限；• 单元测试验证：攻击分身本体 HP 严格为 0 变化；分身死亡后移出目标队列。</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">第四阶段</td>
+                    <td class="py-1 pr-2">战斗内 3 剧情抉择与自爆分支网关</td>
+                    <td class="py-1 pr-2">• 实现战斗时钟安全暂停与 3 选项弹窗；• 接入【是（免自爆）/ 否（迎战自爆）/ 封印（自爆减半）】逻辑；• 验证死亡时主角全存活成员全员承伤及同归于尽判定。</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">第五阶段</td>
+                    <td class="py-1 pr-2">动态随机五匙洗牌与解谜落地</td>
+                    <td class="py-1 pr-2">• 接入 FiveKeysMysteryResolver 的 randi() % 5 动态真钥匙抽取与 4 假洗牌逻辑；• 编写假钥匙锁孔防爆陷阱与真钥匙幽冥宝库二次大爆发结算。</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">第六阶段</td>
+                    <td class="py-1 pr-2">养成资源管道：SPP 与 AP (JP) 结算接入</td>
+                    <td class="py-1 pr-2">• 接入剧情抉择分支的 SPP（+20~40）与 AP（+80~160）阶梯化发放；• 接入宝库二次点数大爆发（SPP +50、全队 AP +100）及后备队伍 50% AP 共享。</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">第七阶段</td>
+                    <td class="py-1 pr-2">全链路回归验收测试</td>
+                    <td class="py-1 pr-2">• 与不死系反转（Cure 扣血）、耐火斗篷、170+ 多形态车轮战系统进行全套联调回归；• 产出完整验证日志与用例。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §15.1 / §15.2 / §14 原文展示；验收条目只是清单，不代表已通过验收。§15.1 第 6 行“封印时伤害减半”与 §9.2“自爆伤害削减 60%”仍并存，本卡不裁定。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-500/40 space-y-2 lg:col-span-2" data-vol19-dual-identity>
             <div class="font-bold text-slate-200">§2 双重身份设计：NPC 探索与 Boss 战役（原文展示）</div>
             <div class="text-gray-300 text-[11px]">骷髅与死神在游戏内具备完整的生命周期与身份转换逻辑：</div>
