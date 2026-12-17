@@ -382,6 +382,21 @@
           <div class="text-[10px] text-gray-500">按 VOL.14 A.1 原文展示；剩余五课不在此覆盖或裁定。下方三卡与事务台仍是展示。</div>
           <div class="text-gray-400 italic">官网传授工坊对首版四课的展示对照见本卷 §9。那是三张导师说明卡，不是购买事务运行时，也不覆盖其余五课。</div>
         </div>
+        <div class="md:col-span-3 p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol14-a1-original>
+            <div class="font-bold text-cyan-100 text-[11px]">A.1 首版已接通四课与三位导师绑定总表</div>
+            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">导师 NPC ID</th><th class="py-1 pr-2">所在地图</th><th class="py-1 pr-2">新增可购教材 (magic_id)</th><th class="py-1 pr-2">既有基础货架 / 功能（保留）</th><th class="py-1 pr-2">正式价格 / MP / 阶位</th><th class="py-1 pr-2">实际使用体系 (magic_type)</th><th class="py-1 pr-2">原渠道保留</th></tr></thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">npc_my_white（白眉）</td><td class="py-1 pr-2">mysidia</td><td class="py-1 pr-2">curaga（大回复）<br>mirage_holy（神圣）</td><td class="py-1 pr-2">cure、esuna</td><td class="py-1 pr-2">300 G / 20 MP / 3 阶<br>45,000 G / 45 MP / 5 阶</td><td class="py-1 pr-2">白魔法</td><td class="py-1 pr-2">精灵之里白店 / 幻影后店白系</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">npc_my_black（黑袍导师）</td><td class="py-1 pr-2">mysidia</td><td class="py-1 pr-2">mirage_flare（核爆）</td><td class="py-1 pr-2">fire、hail</td><td class="py-1 pr-2">45,000 G / 45 MP / 5 阶</td><td class="py-1 pr-2">黑魔法</td><td class="py-1 pr-2">幻影后店黑系</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">npc_my_time（星术师）</td><td class="py-1 pr-2">mysidia_observatory</td><td class="py-1 pr-2">mirage_meteor（陨石）</td><td class="py-1 pr-2">观测线索及原对白</td><td class="py-1 pr-2">60,000 G / 60 MP / 5 阶</td><td class="py-1 pr-2"><strong class="text-gray-100">沿现黑系 (magic_type=1)</strong></td><td class="py-1 pr-2">幻影后店</td></tr>
+              </tbody>
+            </table></div>
+            <ul class="list-disc pl-4 space-y-1 text-gray-300">
+              <li><strong class="text-gray-100">剩余五课状态说明</strong>：正文顶部已注明 2026-10-18 剩余五课（Arise / Firaga / Blizzaga / Hastega / Gravity）独立合同见 MYSIDIA_REMAINING_FIVE_CONTRACT_2026-10-18.md；本表只记录首版四课参数，旧四课定义与渠道保持不变。</li>
+            </ul>
+          <div class="text-[10px] text-gray-500">按 VOL.14 附录 A.1 表格与表后说明原文照录，含「原渠道保留」列；上方表格是缩写展示。剩余五课清单不在此补写。</div>
+        </div>
         <div
           v-for="course in mysidiaFourCourses"
           :key="course.npcId"
