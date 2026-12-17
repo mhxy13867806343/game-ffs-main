@@ -459,6 +459,20 @@
             <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300"><span class="text-white font-bold">Disembark</span>：黄/黑陆行鸟下车后 3 秒返巢；帆船/潜艇/飞空艇留在坐标并标记 ⚓ / ✈。</div>
             <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300"><span class="text-white font-bold">Cutscene</span>：载具坐标写入 vehicle_positions，剧情结束后按原坐标恢复。</div>
           </div>
+          <div class="space-y-1" data-vol06-boarding-rules-original>
+            <div class="font-bold text-sky-200 text-[11px]">§6.1 状态规则（原文照录）</div>
+            <ol class="list-decimal pl-5 space-y-1 text-gray-300">
+              <li><strong class="text-gray-100">Boarding（上车）</strong>：锁定玩家输入 0.4 秒，切换 BGM 至载具主题，地图遇敌计步器暂停。</li>
+              <li><strong class="text-gray-100">LandingCheck（停靠判定）</strong>：读取主角脚下 Tile 的 terrain_type，查询 §5.1 矩阵；不可停靠时保持 Riding 并在 HUD 闪烁提示「此处无法降落」。</li>
+              <li><strong class="text-gray-100">Disembark（下车）</strong>：
+                <ul class="list-disc pl-4 space-y-0.5">
+                  <li>黄色 / 黑色陆行鸟：下车后 3 秒自动跑回 / 飞回出生森林（返巢）。</li>
+                  <li>帆船 / 潜艇 / 飞空艇：留在下车坐标，并在世界地图标记 ⚓ / ✈ 图标。</li>
+                </ul>
+              </li>
+              <li><strong class="text-gray-100">Cutscene（剧情强制下车）</strong>：载具坐标写入存档 vehicle_positions 字典，剧情结束后按原坐标恢复。</li>
+            </ol>
+          </div>
           <div class="font-bold text-gray-200 text-[11px]">§6 乘降状态机（mermaid 源码照录）</div>
           <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol06-boarding-graph>stateDiagram-v2
     [*] --&gt; OnFoot
