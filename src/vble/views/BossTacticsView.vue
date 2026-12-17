@@ -1261,6 +1261,103 @@
             <div class="text-gray-300 text-[11px]">3. 后备队伍（Sub-Party）分摊：后备未出战角色享受 50% 的 AP（JP）协同领悟加成（例如结算 160 AP，后备队员各自获得 80 AP），确保多小队轮换体系下的全员同步成长。</div>
             <div class="text-[10px] text-gray-500">按 VOL.19 §10.2～§10.5、§11.4 原文展示；下方五匙洗牌推演仍是展示台，不是掉落或结算运行时。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-teal-500/40 space-y-2 lg:col-span-2" data-vol19-five-keys-original>
+            <div class="font-bold text-teal-200">VOL.19 §十 战利品掉落与动态随机「五匙辨真」解谜机制（原文照录）</div>
+            <div class="text-gray-300">战斗胜利（或和解成功）结算时，骷髅与死神将提供极其丰厚但暗藏凶险的战利品池。</div>
+            <div class="font-bold text-cyan-100 text-[11px]">10.1 三大掉落类别：剧情道具、高阶材料与五匙之谜</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart LR
+    VictoryLoot[Boss 战利品结算] --&gt; CatA[【第一类：剧情信物】&lt;br/&gt;死生引渡灵石 / 不朽圣骨 / 冥界路标]
+    VictoryLoot --&gt; CatB[【第二类：高阶锻造材料】&lt;br/&gt;幽冥骨尘 / 死神灵魄残片 / 深渊秘银 / 虚无结晶]
+    VictoryLoot --&gt; CatC[【第三类：动态五匙之谜】&lt;br/&gt;获得 5 把古墓钥匙&lt;br/&gt;🎲 4 假 1 真完全随机决定!]</pre>
+            <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+              <li>剧情核心信物（Story Key Items）：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>【死生引渡灵石 (Stone of Transmigration)】或【不朽先祖骨 (Sacred Forebear Bone)】；</li>
+                <li>对应章节主线通行权或进入下一区域大门的硬性钥匙。</li>
+              </ul>
+              <li>稀有高阶素材（Rare Materials）：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>幽冥骨尘 (Nether Bone Dust) × 3 ～ 5：打造 170+ 级顶级骨装武器与骨盾的核心催化剂；</li>
+                <li>死神灵魄残片 (Reaper Soul Fragment) × 1 ～ 2：为防具赋予 20% 暗属性吸收与即死免疫附魔；</li>
+                <li>深渊秘银丝 (Abyssal Mithril Thread) × 4 ～ 8：法袍开孔与高阶披风强化素材；</li>
+                <li>虚无结晶 (Void Crystal) × 1：融合世界神级药剂配方必备素材。</li>
+              </ul>
+              <li>「五匙之谜」掉落套组（The Five Keys Mystery）：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>战后玩家背包将收到一组共计 5 把古钥匙；</li>
+                <li>核心法则：5 把钥匙中哪 1 把是真钥匙、哪 4 把是陷阱假钥匙，完全由系统在结算瞬间动态随机洗牌决定（Random Shuffle）！</li>
+              </ul>
+            </ol>
+            <div class="font-bold text-cyan-100 text-[11px]">10.2 动态随机洗牌算法（4 假 1 真完全随机分配）</div>
+            <div class="text-gray-300">为了杜绝固定攻略背板，掉落生成器采用伪随机洗牌模型：</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+    StartGen[触发掉落生成] --&gt; SlotPool["准备 5 个钥匙槽位 [Slot 0, 1, 2, 3, 4]"]
+    SlotPool --&gt; RandomPick["🎲 随机抽取真钥匙槽位: true_index = randi() % 5"]
+    RandomPick --&gt; AssignTrue["将 Slot[true_index] 标记为【真钥匙】&lt;br/&gt;动态注入: 双蛇衔尾骨纹与冰凉彻骨暗语"]
+    RandomPick --&gt; AssignFakes["将其余 4 个 Slot 标记为【假钥匙】&lt;br/&gt;动态随机赋予: 镀金轻浮/血腥发烫/微雕符文/虚无幻影陷阱特征"]
+    AssignTrue &amp; AssignFakes --&gt; PackItems[打包发放进玩家背包]</pre>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>随机性保障：即使同一玩家读档或在多周目重战 Boss，真钥匙的位置（Index 0~4）与外观载体全部重新随机生成，无法通过死记硬背通关。</li>
+              <li>暗号动态依附：真钥匙的核心判定特征（“触感冰凉彻骨，正面刻有双蛇衔尾骨纹”）始终动态且唯一地绑定在被随机选中的真钥匙实例上。</li>
+            </ul>
+            <div class="font-bold text-cyan-100 text-[11px]">10.3 五把钥匙暗喻线索与动态真伪破绽特征</div>
+            <div class="text-gray-300">所有钥匙在背包中均命名为古钥匙，但在详细检查（Inspect）与文本暗号中暗藏玄机：</div>
+            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">动态分配属性</th><th class="py-1 pr-2">随机生成特征名称</th><th class="py-1 pr-2">物品详情暗语与材质特征（动态绑定）</th><th class="py-1 pr-2">鉴别破绽点</th></tr></thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">随机假钥匙 A</td><td class="py-1 pr-2">镀金铅铸钥</td><td class="py-1 pr-2">“表面泛着璀璨的金芒，但掂在手心却异常轻浮，隐约能闻到硫磺与铅矿的气味。”</td><td class="py-1 pr-2">重量轻、镀层接缝有铅斑</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">随机假钥匙 B</td><td class="py-1 pr-2">血沁脆骨钥</td><td class="py-1 pr-2">“通体布满干涸血渍，齿痕参差不齐，握住时掌心发烫，仿佛有怨灵微弱嘶嚎。”</td><td class="py-1 pr-2">齿槽过脆、温度异常发烫</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">随机假钥匙 C</td><td class="py-1 pr-2">锈铁符文钥</td><td class="py-1 pr-2">“极不起眼的铁质锈钥匙，齿槽磨损严重，但其铁锈内侧似乎雕刻着微小的聚能符文。”</td><td class="py-1 pr-2">锈迹为符文伪装的陷阱触媒</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">随机假钥匙 D</td><td class="py-1 pr-2">幽火幻影钥</td><td class="py-1 pr-2">“通体幽蓝半透明，如鬼火般跳动，靠近锁孔时有虚无的寒气冒出。”</td><td class="py-1 pr-2">纯灵体投影，无法受物理扭矩</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">🎲 随机选中的真钥匙</td><td class="py-1 pr-2">冥玉原质真匙</td><td class="py-1 pr-2">“通体由远古冥玉雕琢，无浮夸金芒亦无血腥，入手冰凉彻骨，正面刻有双蛇衔尾骨纹。靠近深渊宝库大门时产生温和恒定共鸣。”</td><td class="py-1 pr-2">触感冰冷彻骨、双蛇骨纹、恒温共鸣</td></tr>
+              </tbody></table></div>
+            <div class="font-bold text-cyan-100 text-[11px]">10.4 假钥匙误用惩罚与开锁陷阱</div>
+            <div class="text-gray-300">若玩家未仔细鉴别，贸然使用假钥匙去尝试开启【远古幽冥原质宝库】或场景大门，将触发严苛的陷阱反制：</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+    PlayerUnlock[玩家在古墓主门选择消耗 1 把钥匙] --&gt; CheckAuthenticity{该钥匙是否为当前随机生成的真钥匙?}
+    CheckAuthenticity --&gt;|是: 真钥匙| SuccessUnlock[✨ 机关顺畅转动! 宝库主门缓缓开启, 获得传世神兵与秘宝]
+    CheckAuthenticity --&gt;|否: 假钥匙| TriggerTrap[⚠️ 锁芯卡死! 触发古墓自卫防爆陷阱]
+
+    TriggerTrap --&gt; TrapResult1[1. 剧毒尸气/毒液喷射: 全队扣除 35% HP 并附加持续猛毒]
+    TriggerTrap --&gt; TrapResult2[2. 唤醒伏兵: 墓穴两侧跳出 2 具精英黑铁骷髅展开突袭战]
+    TriggerTrap --&gt; TrapResult3[3. 道具损坏: 该假钥匙当场折断碎裂, 化为废品骨渣]</pre>
+            <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+              <li>锁孔反噬陷阱：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>锁芯内部机关剧烈震荡卡死，喷射【冥界死雾】，我方全员瞬间扣除当前 35% 生命值，并附加 3 回合不可驱散的中毒与致盲状态；</li>
+                <li>触发警报唤醒 2 具精英骷髅守卫进战突袭。</li>
+              </ul>
+              <li>钥匙损毁：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>误用的假钥匙在锁孔内应声碎裂，从背包中移除，转换为杂物垃圾【碎裂的古骨残渣】（售价 1 G）。</li>
+              </ul>
+              <li>黑市套现旁支（灰产利用）：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>未使用的假钥匙虽无法开门，但由于外观古朴精美，可前往沙月城或织造城地下黑市，以每把 800 G 的价格典当给不明真相的黑市走私商人，转化为额外经济收益。</li>
+              </ul>
+            </ol>
+            <div class="font-bold text-cyan-100 text-[11px]">10.5 真钥匙鉴别途径与终极宝库收益</div>
+            <div class="text-gray-300">玩家无需盲目试错，游戏内提供多种严谨的真伪鉴别线索与交互链路：</div>
+            <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+              <li>线索一：仔细阅读物品说明（高智商博弈）：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>只有当前 roll 中的真钥匙明确注明“触感冰凉彻骨，正面刻有双蛇衔尾骨纹”，其余 4 把在重量、温度、符文上均有明显破绽；</li>
+              </ul>
+              <li>线索二：战后 NPC 亲口指点（和解收益）：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>若此前在战斗抉择中选择了【选项 1：是（契约和解）】，化为营地 NPC 的骷髅/死神在对话中会动态读取本局真钥匙的特征并向主角揭秘：“*吾留下的钥匙中仅有一枚是真货……记住，真正能触动幽冥之门的力量，绝无喧嚣金芒，唯有刺骨冰凉与衔尾古蛇……*”；</li>
+              </ul>
+              <li>线索三：城镇鉴定大师（常规消耗途径）：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>前往城邦鉴定所支付 500 G，由老学者进行魔法共鸣测试，可 100% 精准鉴定出当前随机到的真钥匙；</li>
+              </ul>
+              <li>线索四：剧情专属技能【预判】探测：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>若角色拥有 Lv.2 以上的【预判 (Prediction)】剧情技能，在背包选中钥匙时，当前被选为真钥匙的道具图标周围会流转金色神韵光辉。</li>
+              </ul>
+            </ol>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §十 原文照录（§10.1～§10.5，含 mermaid 源码与钥匙特征表）；上方 §10 卡为台上摘录；五匙洗牌推演仍是展示台。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-indigo-500/40 space-y-2 lg:col-span-2" data-vol19-spp-matrix>
             <div class="font-bold text-indigo-200">§11 养成资源结算：SPP / AP / EXP / 金币（原文展示）</div>
             <div class="text-gray-300 text-[11px]">SPP：专属剧情六技（克隆/预判/削减/重载/阵线交接/战意共鸣）Lv.0→3，升级消耗 10 / 45 / 105。AP：底层 ap 字段（经典 JP），职业 1～20 级与被动树。EXP / 金币：基础等级与购买力。</div>
