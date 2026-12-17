@@ -239,6 +239,22 @@
             </div>
             <div class="text-gray-300 text-xs">超度法则：亡灵系魔物被常规击杀会留下魂火在 3 回合内复活，需使用白魔法【转生 (Life/Arise)】或圣属性神圣攻击超度净化。</div>
           </div>
+          <div class="pt-2 space-y-2 text-xs" data-vol02-nether-original>
+            <div class="font-bold text-rose-300 text-sm">VOL.02 §2.9 地狱与冥界·万魔殿与奈落深渊（原文照录）</div>
+            <div class="font-bold text-cyan-100 text-[11px]">2.9 地狱与冥界·万魔殿与奈落深渊 (Netherworld &amp; Pandemonium)</div>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>拓扑规格：对标 FF2 翡翠通道与地狱魔宫潘地曼尼南，以及 FFD 奈落地狱与虚无圣所：
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>翡翠冥河 (Jade Passage)：生者渡河，全境禁止逃跑，忘川暗流与吸魂结界（每回合汲取 MP）。</li>
+                <li>万魔魔宫 (Pandemonium)：反重力阶梯与镜面传送阵，潜伏着铁巨人冥界将、红莲魔神别西卜与地狱三头犬。</li>
+                <li>奈落深渊 (Abyssal Void)：冥皇·哈迪斯（三形态对决），守护着吸血神兵【血之剑 (Blood Sword)】与 8 阶终极黑魔法【至高核爆 (Flare Tier 8)】。</li>
+                <li>超度法则：亡灵系魔物被常规击杀会留下魂火在 3 回合内复活，需使用白魔法【转生 (Life/Arise)】或圣属性神圣攻击超度净化。</li>
+              </ul>
+              </li>
+              <li>详见专规：NETHERWORLD_AND_PANDEMONIUM_HELL_SPEC.md（game/world 有同步副本）。</li>
+            </ul>
+            <div class="text-[10px] text-gray-500">按 VOL.02 §2.9 原文照录；上方卡为台上摘录。专规文件名只作文字展示。</div>
+          </div>
           <div class="pt-2 space-y-3" data-vol02-traps>
             <div class="font-bold text-amber-300 text-sm">⚙️ §3.1 三大核心机关题型（原文展示）</div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
