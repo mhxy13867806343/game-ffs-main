@@ -389,6 +389,18 @@
             <div>• 雷达声光脉冲：当玩家距离未开启宝箱在 5 格半径以内，罗盘指针发出急促的微弱金光，并伴随清脆的“嘀——嘀——”声呐脉冲反馈。</div>
           </div>
         </div>
+        <div class="p-3 rounded-lg bg-slate-950/85 border border-emerald-500/30 space-y-2 text-xs" data-vol06-dungeon-completion-calc>
+          <div class="font-bold text-emerald-300 text-sm">🧭 §3.2 地宫完成度公式推演（展示台）</div>
+          <div class="font-mono text-cyan-200 text-[11px]">Dungeon Completion = (Opened Chests + Discovered Secret Rooms) / (Total Chests + Total Secret Rooms) × 100%</div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+            <label class="space-y-0.5"><span class="text-gray-400">Opened Chests</span><input v-model.number="dc06Opened" type="number" min="0" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200" /></label>
+            <label class="space-y-0.5"><span class="text-gray-400">Discovered Secret Rooms</span><input v-model.number="dc06Secret" type="number" min="0" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200" /></label>
+            <label class="space-y-0.5"><span class="text-gray-400">Total Chests</span><input v-model.number="dc06TotalChests" type="number" min="0" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200" /></label>
+            <label class="space-y-0.5"><span class="text-gray-400">Total Secret Rooms</span><input v-model.number="dc06TotalSecret" type="number" min="0" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200" /></label>
+          </div>
+          <div class="font-mono text-amber-200" data-dc06-result>{{ dc06Result }}</div>
+          <div class="text-[10px] text-gray-500">按 VOL.06 §3.2 公式计算；四个输入为展示用输入，初始 0 非文档规定。总数为 0 或输入不是有效数字时不计算。§3.2 写「两项统计值」但只给出这一条完成度公式，另一项文档未给出，不补写。展示台不是罗盘运行时。</div>
+        </div>
         <div class="font-bold text-emerald-300 text-sm pt-2">🛏️ §4 休息与恢复系统（Rest &amp; Recovery System）（原文）</div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
           <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-0.5 text-gray-300">
@@ -2567,6 +2579,20 @@
 </template>
 
 <script setup lang="ts">
+
+// VOL.06 §3.2 地宫完成度公式推演（展示台；输入为展示用）
+const dc06Opened = ref(0)
+const dc06Secret = ref(0)
+const dc06TotalChests = ref(0)
+const dc06TotalSecret = ref(0)
+const dc06Result = computed(() => {
+  const vals = [dc06Opened.value, dc06Secret.value, dc06TotalChests.value, dc06TotalSecret.value]
+  if (vals.some(v => typeof v !== 'number' || !Number.isFinite(v) || v < 0)) return '请输入不小于 0 的数字'
+  const denom = dc06TotalChests.value + dc06TotalSecret.value
+  if (denom === 0) return 'Total Chests + Total Secret Rooms = 0，无法计算'
+  const pct = (dc06Opened.value + dc06Secret.value) / denom * 100
+  return `Dungeon Completion = (${dc06Opened.value} + ${dc06Secret.value}) / (${dc06TotalChests.value} + ${dc06TotalSecret.value}) × 100% = ${pct.toFixed(2)}%`
+})
 import { ref, computed, onUnmounted } from 'vue'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
