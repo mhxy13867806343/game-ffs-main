@@ -702,6 +702,32 @@
                           ▼
                     【地下深渊核心】</pre>
         </div>
+        <div class="mt-2 p-3 rounded-lg bg-slate-900/60 border border-cyan-500/20 space-y-2 text-xs" data-vol10-crystal-tables-original>
+          <div class="font-bold text-cyan-200 text-[11px]">VOL.10 §2.1 / §2.2 八大水晶分布两表（原文照录）</div>
+          <div class="font-bold text-cyan-100 text-[11px]">2.1 地面与天空之四水晶 (Surface &amp; Sky: Light Ether)</div>
+          <div class="text-gray-300 leading-relaxed">轻灵与阳性的元素以太升腾聚结于地表神殿与天穹浮岛：</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">水晶名称</th><th class="py-1 pr-2">空间维度</th><th class="py-1 pr-2">所属主线章节</th><th class="py-1 pr-2">遭遇地图/场景</th><th class="py-1 pr-2">剧情节点与守护者</th><th class="py-1 pr-2">战利品与觉醒职业</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><strong class="text-gray-100">风之水晶</strong></td><td class="py-1 pr-2"><strong class="text-gray-100">地面 (Surface)</strong></td><td class="py-1 pr-2"><strong class="text-gray-100">第 1 ~ 4 章</strong><br>(始源与龙骑篇)</td><td class="py-1 pr-2">origin_temple<br>longqi_nest</td><td class="py-1 pr-2">帝国猎龙队封锁高风天顶，风之以太激荡</td><td class="py-1 pr-2">龙骑士 (Dragoon)、白魔道士</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><strong class="text-gray-100">火之水晶</strong></td><td class="py-1 pr-2"><strong class="text-gray-100">地面 (Surface)</strong></td><td class="py-1 pr-2"><strong class="text-gray-100">第 10 ~ 12 章</strong><br>(黑甲与烬堡篇)</td><td class="py-1 pr-2">ash_keep<br>火矶要塞熔炉</td><td class="py-1 pr-2">火将鲍高芬在此借火之水晶熔炼魔剑</td><td class="py-1 pr-2">魔剑士 (Dark Knight)、赤魔道士</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><strong class="text-gray-100">木之水晶</strong></td><td class="py-1 pr-2"><strong class="text-gray-100">天空 (Sky)</strong></td><td class="py-1 pr-2"><strong class="text-gray-100">第 5 ~ 6 章 / 13 ~ 15 章</strong><br>(世界树与织造篇)</td><td class="py-1 pr-2">yggdrasil<br>factory_lab 浮空天阶</td><td class="py-1 pr-2">生机之树穿透云霄，水晶驻留于最高天冠</td><td class="py-1 pr-2">猎人 (Ranger)、学者/记忆师</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><strong class="text-gray-100">光明水晶</strong></td><td class="py-1 pr-2"><strong class="text-gray-100">天空 (Sky)</strong></td><td class="py-1 pr-2"><strong class="text-gray-100">第 23 ~ 25 章</strong><br>(浮空秘法都篇)</td><td class="py-1 pr-2">mysidia<br>密西迪亚极光天坛</td><td class="py-1 pr-2">浮空古都在万米高空以光明水晶维系浮力</td><td class="py-1 pr-2">贤者 (Sage)、至高光之守护</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">2.2 地下之四水晶 (Subterranean: Deep Nether)</div>
+          <div class="text-gray-300 leading-relaxed">沉重与阴性的元素以太沉降凝固于地幔裂谷、深海海沟与地心冥界：</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">水晶名称</th><th class="py-1 pr-2">空间维度</th><th class="py-1 pr-2">所属主线章节</th><th class="py-1 pr-2">遭遇地图/场景</th><th class="py-1 pr-2">剧情节点与守护者</th><th class="py-1 pr-2">战利品与觉醒职业</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><strong class="text-gray-100">水之水晶</strong></td><td class="py-1 pr-2"><strong class="text-gray-100">地下 (Subterranean)</strong></td><td class="py-1 pr-2"><strong class="text-gray-100">第 7 ~ 9 章</strong><br>(航路与诗人篇)</td><td class="py-1 pr-2">mermaid_bay<br>mermaid_undersea 海沟</td><td class="py-1 pr-2">沉入万仞海底古裂隙，水将斯提克斯守护</td><td class="py-1 pr-2">吟游诗人 (Bard)、潜水通行证</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><strong class="text-gray-100">土之水晶</strong></td><td class="py-1 pr-2"><strong class="text-gray-100">地下 (Subterranean)</strong></td><td class="py-1 pr-2"><strong class="text-gray-100">第 19 ~ 20 章</strong><br>(古王国与骑士篇)</td><td class="py-1 pr-2">old_kingdom_tomb<br>地底王陵第 7 层</td><td class="py-1 pr-2">埋葬于远古先王地下玄宫最深处，土崩地陷</td><td class="py-1 pr-2">圣骑士 (Paladin)、大地护符</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><strong class="text-gray-100">黑暗水晶</strong></td><td class="py-1 pr-2"><strong class="text-gray-100">地下 (Subterranean)</strong></td><td class="py-1 pr-2"><strong class="text-gray-100">第 21 ~ 22 章</strong><br>(影乡与绝影篇)</td><td class="py-1 pr-2">shadow_isle<br>影乡地底地心暗穴</td><td class="py-1 pr-2">处于暗之世界的地下根须裂缝中，寄生妖魔盘踞</td><td class="py-1 pr-2">忍者 (Ninja)、暗夜披风</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><strong class="text-gray-100">雷之水晶</strong></td><td class="py-1 pr-2"><strong class="text-gray-100">地下 (Subterranean)</strong></td><td class="py-1 pr-2"><strong class="text-gray-100">第 26 章</strong><br>(世界裂口篇)</td><td class="py-1 pr-2">world_rifts<br>裂口深层断裂带</td><td class="py-1 pr-2">八道裂口向地心挤压产生的超高压电离水晶</td><td class="py-1 pr-2">雷神之威、暗物质收集开启</td></tr>
+            </tbody>
+          </table></div>
+          <div class="text-[10px] text-gray-500">上方表格为节选展示，维度、章节与部分剧情节点写法有缩略。此处按 public/vble-docs/10_CRYSTALS_ELEMENTS.md §2.1 与 §2.2 两张表原文照录，保留空间维度英文、英文职业名和被缩略的措辞。照录不表示水晶分布已在引擎实现。</div>
+        </div>
         <div class="lg:col-span-2 p-3.5 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2" data-vol10-wuxing-nodes>
           <div class="font-bold text-lime-300 text-sm">🌍 VOL.10 §3 地球正五行与月球逆五行阵眼（原文展示）</div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
