@@ -305,6 +305,26 @@
           </div>
           <div class="p-2.5 rounded-lg bg-slate-950/85 border border-rose-500/30 space-y-1 text-[11px]" data-vol04-level-cap>
             <div class="font-bold text-rose-200">§6 等级突破 255 与数值不截断（原文展示）</div>
+            <div class="space-y-1 text-xs" data-vol04-level-cap-original>
+              <div class="font-bold text-cyan-100 text-[11px]">VOL.04 §6 等级突破 255 级与数值不截断平滑成长模型（原文照录）</div>
+              <div class="font-bold text-cyan-100 text-[11px]">6. 等级突破 255 级与数值不截断平滑成长模型</div>
+              <div class="text-gray-300">在最新战斗内核中，本引擎突破了传统 JRPG 255 级的硬上限：</div>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>Lv 1 ~ Lv 255 成长区间：
+                  <div>按照 S 型平滑曲线递增，满级 255 级基础属性标称值为 9999，满血标称值为 65535。</div>
+                </li>
+                <li>Lv &gt; 255 超限成长区间（Post-255 Uncapped Growth）：
+                  <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                    <li>彻底废除 9999 clamp 强制截断。</li>
+                    <li>采用末步线性延伸推算公式：
+                      <div class="font-mono text-amber-100">Stat(L) = Stat(255) + max(1, Δ_last) × (L - 255)</div>
+                      <div>其中 Δ_last = Stat(255) - Stat(254)。</div>
+                    </li>
+                    <li>无论 HP、MP 还是攻防精神，数值均随着超限等级平滑跃升，无断崖崩溃，为通关后 EX 隐藏深渊与八岐大蛇连战提供坚实支撑。</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
             <div class="text-gray-300">Lv 1～255：S 型平滑曲线；满级 255 基础属性标称 9999，满血标称 65535。</div>
             <div class="text-gray-300">Lv &gt; 255：废除 9999 clamp；Stat(L) = Stat(255) + max(1, Δ_last) × (L − 255)，其中 Δ_last = Stat(255) − Stat(254)。HP/MP/攻防精神随超限等级平滑跃升。</div>
             <div class="text-[10px] text-gray-500">按 VOL.04 §6 原文展示；超限计算器见 §13，HP×6 只属于推演台，不是本公式附加合同。</div>

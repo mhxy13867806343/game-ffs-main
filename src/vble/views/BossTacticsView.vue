@@ -1879,6 +1879,10 @@
       </div>
       <div class="p-3 rounded-lg bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol03-core-bosses>
         <div class="font-bold text-orange-300 text-sm">📖 VOL.03 §1 核心首领机制节选（原文展示）</div>
+        <div class="space-y-1 text-xs" data-vol03-core-intro-original>
+          <div class="font-bold text-cyan-100 text-[11px]">VOL.03 §1 核心首领机制与阶段战役全解导语（原文照录）</div>
+          <div class="text-gray-300">本白皮书统一规范了游戏全流程 14 场核心战役的阶段转换（Phase Shift）、反击机制、伤害公式与克制要诀：</div>
+        </div>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-2">
           <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 space-y-1">
             <div class="font-bold text-white">§1.1 翼龙幼龙 — 风之神殿</div>
