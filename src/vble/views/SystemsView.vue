@@ -455,6 +455,35 @@
             </div>
           </div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol25-pillars-loop-original>
+          <div class="font-bold text-amber-300 text-sm">VOL.25 §1 顶层设计哲学与三大核心支柱、§2 核心游玩主循环（原文照录）</div>
+          <div class="font-bold text-amber-200 text-[11px]">1. 顶层设计哲学与三大核心支柱 (Core Design Pillars)</div>
+          <div class="text-gray-300">本游戏以《最终幻想：传奇 / 时空之轮》(Final Fantasy Dimensions) 与《最终幻想5》(Final Fantasy V) 为核心范本，深度融合《最终幻想4》的宇宙双月宏大叙事与现代 Godot 4.6 2D 引擎技术架构。</div>
+          <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">                    ┌──────────────────────────────────────┐
+                    │    核心支柱一：深度晶石与职业进化    │
+                    │  48类职业分支 + 跨职业融合技 + 自由人│
+                    └──────────────────┬───────────────────┘
+                                       │
+                    ┌──────────────────┴───────────────────┐
+                    │    核心支柱二：全维立体探索与地貌变迁│
+                    │  海陆空深海宇宙五维交通 + 世界融合浩劫│
+                    └──────────────────┬───────────────────┘
+                                       │
+                    ┌──────────────────┴───────────────────┐
+                    │    核心支柱三：高策略机制Boss战役    │
+                    │  多阶段转换 + 属性克制 + 极致穿甲连携│
+                    └──────────────────────────────────────┘</pre>
+          <div class="font-bold text-amber-200 text-[11px]">2. 核心游玩主循环 (Core Gameplay Loop)</div>
+          <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">graph TD
+    Town["城镇整备与补给&lt;br/&gt;(宿屋、买卖货架、酒馆打听传闻、钢琴演奏)"] --&gt; Overworld["大地图全维探险&lt;br/&gt;(徒步、陆行鸟穿山、帆船跨海、潜艇海沟巡航)"]
+    Overworld --&gt; Dungeon["地下城攻坚与机关解谜&lt;br/&gt;(重力踏板、隐藏暗道穿透、水下闭气倒计时)"]
+    Dungeon --&gt; Combat["ATB/回合制战术决算&lt;br/&gt;(二刀流、魔法剑弱点、乱打穿甲、连续魔调合)"]
+    Combat --&gt; Rewards["战斗胜利与成长结算&lt;br/&gt;(AP职业精通、全属性成长、掉落与稀有偷盗)"]
+    Rewards --&gt; Fusion["晶石觉醒与技能连携&lt;br/&gt;(新职业解锁、跨职业融合技融合、十二神兵解封)"]
+    Fusion --&gt; Story["推动剧情与世界变迁&lt;br/&gt;(第一世界 -&gt; 第二世界 -&gt; 融合世界 -&gt; 宇宙双月)"]
+    Story --&gt; Town</pre>
+          <div class="text-[10px] text-gray-500">按 VOL.25 §1 / §2 原文照录（含三大核心支柱 ASCII 图与主循环 mermaid 源码）；不是可运行的玩法流程。</div>
+        </div>
       </div>
     </div>
 
