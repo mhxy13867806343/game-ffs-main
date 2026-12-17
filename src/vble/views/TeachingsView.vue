@@ -379,6 +379,11 @@
             <div class="text-gray-300 leading-relaxed">真人已恢复剩余五课的清单与完整合同，见MYSIDIA_REMAINING_FIVE_CONTRACT_2026-10-18.md。仅规划，所有候选新参数待审、生产仍只开放本文件原四课；下文“缺5暂不开”作为当时实施边界保留，不代表现在未获规划授权。原四课身份／数值／渠道与验证历史均不改。</div>
           <div class="text-[10px] text-gray-500">按 VOL.14 文首两段状态说明原文照录；本页签仍只展示首版四课，剩余五课的清单不在此补写。</div>
         </div>
+        <div class="md:col-span-3 p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol14-contract-status-original>
+          <div class="font-bold text-violet-300 text-sm">📜 VOL.14 文首状态（原文照录）</div>
+          <div class="text-gray-300 leading-relaxed">状态：<strong class="text-gray-100">真人已选择4门既有身份、队伍共享付费教材、本城新增来源并保留原来源；实现及隔离验证已完成。</strong> 真人已恢复本方向，要求先明确清单与数据合同。起点c26362c0（旧档初始节拍修复已本地提交）；主线暂停、历史累计16场边界、无新增资产保持。</div>
+          <div class="text-[10px] text-gray-500">原文照录 VOL.14 正文开头的「状态」行。上方两段是 2026-10-18 的后续状态说明；本页签仍只展示首版四课，剩余五课的清单不在此补写。</div>
+        </div>
         <div class="md:col-span-3 p-3 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2" data-vol14-a1-table>
           <div class="font-bold text-violet-300 text-sm">📜 VOL.14 A.1 首版四课与三位导师绑定总表（原文展示）</div>
           <div class="text-gray-400 italic">本附录仅对正文已批准并实现的合同条款做结构化速查整理，不修改任何既有法术 ID、价格、MP、分档或保存代际。</div>
@@ -583,6 +588,11 @@
 
       <!-- Tab 3: VOL.13 勇者圣所双技合同 -->
       <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs" data-vol13-skills>
+        <div class="md:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol13-header-status-original>
+          <div class="font-bold text-violet-300 text-sm">📜 VOL.13 文首状态（原文照录）</div>
+          <div class="text-gray-300 leading-relaxed">状态：真人已明确批准<strong class="text-gray-100">当前档全队共享、跨职业仅两术＋第4节完整方案并进入实现</strong>，本轮已完成。清单核源起点2c34093d，实施起点ddcf5e1c；下方实施前事实保留为设计依据。必要隔离验证已运行，无自然剧情/遭遇/Boss或真人存档操作，主线暂停和累计16场边界不变。</div>
+          <div class="text-[10px] text-gray-500">原文照录 VOL.13 文首「状态」。下方 §1～§3 是实施前快照，不表示当前仍未实现。</div>
+        </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2">
           <div class="font-bold text-amber-300 text-sm">🛡️ 舍身掩护 (Cover) · 守护换位 (`hero_teaching_v1_cover`)</div>
           <div class="text-slate-300">• <strong>目标与消耗</strong>：指定一名<strong>其他</strong>存活同伴，0 MP，正常一次行动，无低 HP 门槛。</div>
