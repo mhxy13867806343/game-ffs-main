@@ -203,6 +203,46 @@
             <div class="text-gray-300">3. 被动特性（二刀流、白刃取、持盾格挡等）在自由人 / 模仿士上常驻，但仍须满足装备前置（例如二刀流需空置盾槽）。</div>
             <div class="text-[10px] text-gray-500">真双持四武器白名单与逐手结算见 VOL.15 §3；配装推演见本卷 §11。</div>
           </div>
+          <div class="p-2.5 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-1 text-[11px]" data-vol04-ap-rules-original>
+            <div class="font-bold text-amber-200">VOL.04 §8 熟练度 (AP) 与职业等级表（原文照录）</div>
+            <div class="text-gray-300">战斗胜利后，队伍中每名存活角色获得该场战斗的 AP，计入当前职业的熟练度。</div>
+            <div class="font-bold text-cyan-100 text-[11px]">8.1 AP 获取规则</div>
+            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">来源</th><th class="py-1 pr-2">AP</th></tr></thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">普通杂兵战</td><td class="py-1 pr-2">1 ~ 3（按区域档位）</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">迷宫深层杂兵战</td><td class="py-1 pr-2">4 ~ 6</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">首领战</td><td class="py-1 pr-2">10 ~ 30</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">逃跑 / 团灭</td><td class="py-1 pr-2">0</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">战斗不能（K.O.）的角色</td><td class="py-1 pr-2">0</td></tr>
+              </tbody></table></div>
+            <div class="font-bold text-cyan-100 text-[11px]">8.2 职业等级阈值（标准职业）</div>
+            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">职业等级</th><th class="py-1 pr-2">累计 AP</th><th class="py-1 pr-2">本级解锁</th></tr></thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">Lv 1</td><td class="py-1 pr-2">0</td><td class="py-1 pr-2">本职固定指令</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">Lv 2</td><td class="py-1 pr-2">10</td><td class="py-1 pr-2">第 1 个可装配特技</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">Lv 3</td><td class="py-1 pr-2">30</td><td class="py-1 pr-2">第 2 个可装配特技</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">Lv 4</td><td class="py-1 pr-2">60</td><td class="py-1 pr-2">被动特性 1</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">Lv 5</td><td class="py-1 pr-2">100</td><td class="py-1 pr-2">第 3 个可装配特技</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">Lv 6</td><td class="py-1 pr-2">160</td><td class="py-1 pr-2">被动特性 2</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">Lv 7</td><td class="py-1 pr-2">250</td><td class="py-1 pr-2">第 4 个可装配特技</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">Lv 8 (Master)</td><td class="py-1 pr-2">400</td><td class="py-1 pr-2">职业精通：属性加成写入自由人 / 模仿士继承池</td></tr>
+              </tbody></table></div>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>青魔导士、模仿士、自由人不使用本表：自由人无职业等级；模仿士 Lv 8 门槛为 999 AP；青魔导士技能来自 §4 研习，不由 AP 解锁。</li>
+              <li>AP 超出 Master 门槛后继续累计但不再产生收益，UI 显示「★MASTER」。</li>
+            </ul>
+            <div class="text-gray-400 italic">官网职业页对 §8.2 阈值与 §8.1 获取档位的验算见本卷 §14。它是累计 AP 查表，不是战斗结算运行时。</div>
+            <div class="font-bold text-cyan-100 text-[11px]">8.3 Master 继承规则</div>
+            <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+              <li>某职业达成 Master 后，其 masteryBonus 中的属性加成写入全队共享的继承池。</li>
+              <li>自由人 / 模仿士的基础属性 = 各属性在继承池中的最大值（不叠加）。</li>
+              <li>被动特性（二刀流、白刃取、持盾格挡等）在自由人 / 模仿士上常驻，但仍须满足装备前置（例如二刀流需空置盾槽）。</li>
+            </ol>
+            <div class="text-gray-400 italic">说明：本款只规定「继承后的被动仍须满足装备前置」。真双持首版四武器白名单、offhand_weapon 与盾互斥、逐手 1.0x 独立结算的完整合同见《15_NINJA_TEACHING.md》§3 / 附录 A.2。官网配装推演台对照见本卷 §11。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.04 §8 / §8.1～§8.3 原文照录；上方卡片与查表推演为摘录。</div>
+          </div>
           <div class="p-2.5 rounded-lg bg-slate-950/85 border border-emerald-500/30 space-y-1 text-[11px]" data-vol04-jobswitch-rules>
             <div class="font-bold text-emerald-200">§9 转职规则与边界（原文展示）</div>
             <div class="text-gray-300">转职时机：仅在非战斗状态下，于菜单「职业」页切换。</div>
@@ -341,6 +381,41 @@
               <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300 md:col-span-2"><span class="text-white font-bold">神圣跳跃</span>（龙骑士）：半空无敌 1 回合，下落 2.5 倍贯穿；配合神圣长枪对龙族 5.0 倍真实杀伤。</div>
             </div>
             <div class="text-[10px] text-gray-500">按 VOL.04 §2.1～§2.2 原文展示。</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-950/85 border border-teal-500/30 space-y-1 text-[11px] lg:col-span-2" data-vol04-slots-ultimates-original>
+            <div class="font-bold text-teal-200">VOL.04 §2 核心特技、被动继承与槽位机制（原文照录）</div>
+            <div class="font-bold text-cyan-100 text-[11px]">2.1 槽位配置规则（Ability Slot Architecture）</div>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>自由人（Freelancer）：拥有 2 个自由特技槽位，并默认继承所有已达成 Master（职业满级）职业的被动特性（如二刀流、白刃取、轻步、药学等）。</li>
+              <li>模仿师（Mime）：拥有 3 个自由特技槽位，默认附带指令“模仿”（以 0 消耗复刻上一个队友的任意行动）。</li>
+              <li>常规特化职业：拥有本职固定指令（如黑魔法、跳跃、偷盗）+ 1 个通用衍生槽位。</li>
+            </ul>
+            <div class="font-bold text-cyan-100 text-[11px]">2.2 核心终极特技列表与结算算式</div>
+            <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+              <li>二刀流（Dual Wield - 忍者 Master）：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>允许左右手各装备一把单手武器，普通攻击与特技连续挥动两次。</li>
+                <li>伤害判定两次独立计算护甲与暴击率。</li>
+              </ul>
+              <li>乱打（Rapid Fire - 游侠 Master）：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>连续打出 4 次单体物理突击。</li>
+                <li>特性：100% 必定命中，且完全无视目标的物理防御力（Def = 0 计算）；每次伤害系数为常规攻击的 50%。</li>
+              </ul>
+              <li>连续魔（Dualcast - 赤魔 Master）：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>单回合内连续引导并释放两门魔法。可组合“白魔法+黑魔法”、“召唤+时空魔法”。</li>
+              </ul>
+              <li>魔法剑（Spellblade - 魔剑士）：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>将黑魔法（火/冰/雷/核爆/即死/生物）附魔于剑刃，持续整场战斗。击中弱点目标触发 3.0 倍 暴击乘区。</li>
+              </ul>
+              <li>神圣跳跃（Holy Jump - 龙骑士）：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>跃升至半空绝对滞空无敌 1 回合，下落造成 2.5 倍贯穿贯刺伤害；配合神圣长枪对龙族目标造成 5.0 倍 真实杀伤。</li>
+              </ul>
+            </ol>
+            <div class="text-[10px] text-gray-500">按 VOL.04 §2.1 / §2.2 原文照录；上方卡片为摘录。</div>
           </div>
           <div class="p-2.5 rounded-lg bg-slate-950/85 border border-indigo-500/30 space-y-1.5 text-[11px] lg:col-span-2" data-vol04-crystal-batches>
             <div class="font-bold text-indigo-200">§7 水晶解锁批次（原文展示 · 站点 21 职）</div>
