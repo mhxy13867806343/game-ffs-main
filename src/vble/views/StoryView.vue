@@ -467,6 +467,10 @@
       <div v-else class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
         <div class="lg:col-span-2 p-3.5 rounded-xl bg-slate-950/85 border border-sky-500/30 space-y-2" data-vol10-chapter-arcs>
           <div class="font-bold text-sky-300 text-sm">🗺️ VOL.10 §1 宏观世界与 30 章节演进（原文展示）</div>
+        <div class="space-y-1 text-xs" data-vol10-cosmology-intro-original>
+          <div class="font-bold text-cyan-100 text-[11px]">VOL.10 §1 宏观世界架构与 30 章节演进体系导语（原文照录）</div>
+          <div class="text-gray-300">本游戏的宏观世界空间划分为地球母界 (Earth/Overworld)、月球双月界 (The Twin Moons: Pale &amp; Vermilion) 以及最终收敛的 次元虚空城与星轨 (Void Castle &amp; Astral Orbit)。</div>
+        </div>
           <div class="text-gray-300">宏观空间：地球母界 (Earth/Overworld)、月球双月界 (The Twin Moons: Pale &amp; Vermilion)、次元虚空城与星轨 (Void Castle &amp; Astral Orbit)。</div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px]">
             <div class="p-2 rounded bg-slate-900/90 border border-slate-800">
