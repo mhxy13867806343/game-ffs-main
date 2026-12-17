@@ -688,6 +688,60 @@
               <li>BM--&gt;&gt;Player: 同归于尽, 战斗失败 Game Over!</li>
               <li>（结束）</li>
             </ol>
+            <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto whitespace-pre" data-vol19-lifecycle-source>sequenceDiagram
+    autonumber
+    actor Player as 玩家队伍
+    participant BM as BattleManager (战斗调度)
+    participant Boss as SkeletonReaperBoss (主分身/本体)
+    participant SummonMgr as SummonManager (召唤与分身调度)
+    participant UI as BattleStoryUI (剧情抉择)
+    participant RewardHelper as BattleRewardHelper (点数结算)
+    participant LootMgr as FiveKeysResolver (战利品与动态五匙)
+
+    Note over Boss: 开局：🎲 随机抽取初始形态&lt;br/&gt;HP 100%
+    Player-&gt;&gt;BM: 发起战役
+    BM-&gt;&gt;Boss: 初始部署 (施加随机形态抗性与加价)
+
+    loop 常态交锋 (HP &gt; 50%)
+        Boss-&gt;&gt;Boss: 🎲 动态随机抽取下一个形态 0~5 (火/水/风/地/暗)
+        Boss-&gt;&gt;SummonMgr: 召唤常规魔物/从者 (依空位排布)
+        Boss-&gt;&gt;Player: 施放商店黑/白魔法 (火/冰/雷/猛毒等)
+        Player-&gt;&gt;Boss: 针对实时 roll 出形态弱点加价 (2.5x 结算)
+    end
+
+    Note over Boss: HP 跌破 50% 觉醒
+    Boss-&gt;&gt;Boss: 全属性提升 35% · 随机变身频率提高
+    Boss-&gt;&gt;SummonMgr: 召徕往昔 Boss 亡魂 (Garland/Astos 幻影)
+    
+    loop 激战阶段 (50% &gt; HP &gt; 20%)
+        Player-&gt;&gt;Boss: 集火突破
+    end
+
+    Note over Boss: HP 跌破 20% 绝境爆发!
+    Boss-&gt;&gt;Boss: 全属性超载提升 5 倍 (500%)!
+    Boss-&gt;&gt;SummonMgr: 依据 body_size 生成受限分身 (伤害绝对隔离)
+    
+    BM-&gt;&gt;UI: 挂起战斗时钟，弹出 3 个剧情抉择
+    UI--&gt;&gt;Player: 展示【是否/特殊】3 选项
+    Player-&gt;&gt;UI: 做出选择 (例如选择【选项 2: 决绝斩灭】)
+    UI-&gt;&gt;BM: 派发抉择数据 (弱点加价 4.0x, 保持 5 倍)
+
+    Player-&gt;&gt;Boss: 命中主分身本体, HP 降至 0!
+    
+    critical 临界亡语大自爆
+        Boss-&gt;&gt;BM: 触发自爆绝技 (Death Detonation)
+        BM-&gt;&gt;Player: 扫描主角方全部存活成员
+        Player--&gt;&gt;Player: 存活全员强制承受巨额 AOE 伤害!
+    end
+
+    alt 仍有队员存活 (HP &gt; 0)
+        BM-&gt;&gt;RewardHelper: 结算养成资源 (发放 SPP +20, AP +160, EXP +30,000)
+        BM-&gt;&gt;LootMgr: 触发战利品洗牌算法
+        LootMgr--&gt;&gt;Player: 🎲 随机指定 1 真 4 假发放 5 把古钥匙与材料
+    else 全员阵亡
+        BM--&gt;&gt;Player: 同归于尽, 战斗失败 Game Over!
+    end</pre>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §12.1 原文照录完整生命周期时序图 mermaid 源码；上方列表是同一时序的消息摘录。</div>
             <div class="text-[10px] text-gray-500">按 VOL.19 §12.1 时序图逐行照录（省略参与者声明），不是战斗运行时。</div>
           </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-amber-500/40 space-y-2 lg:col-span-2" data-vol19-formula-matrix>
@@ -2274,6 +2328,39 @@
           <li>2. 剧情专属技能系统：提供具有极高战术价值（克隆、重载、预判、削减、阵线交接、战意共鸣）的特殊能力，并配套专属剧情技能点（Story Skill Point），实现剧情探索度直接转化为战斗战术维度的正向反馈。</li>
         </ol>
         <div class="font-bold text-fuchsia-200 text-[11px]">§五 多形态多小队战斗时序图</div>
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto whitespace-pre" data-vol18-sequence-source>sequenceDiagram
+    autonumber
+    actor Player as 玩家
+    participant BM as BattleManager(战斗核心)
+    participant UI as BattleUI / 整顿面板
+    participant Boss as MultiPhaseBoss(170+)
+    participant TeamA as 首发第1队(5人)
+    participant TeamB as 备用第2队(5人)
+
+    Player-&gt;&gt;BM: 发起 170+ Boss 挑战 (指定 TeamA 首发)
+    BM-&gt;&gt;Boss: 载入形态 1 (Phase 1)
+    BM-&gt;&gt;TeamA: 部署入场
+    
+    loop Phase 1 激战
+        TeamA-&gt;&gt;Boss: 技能与攻击
+        Boss-&gt;&gt;TeamA: 模组攻击 / AOE
+    end
+
+    Note over BM: Phase 1 血量归零
+    BM-&gt;&gt;Boss: 播放阶段转换动画
+    BM-&gt;&gt;UI: 呼出【战区整顿面板】
+    
+    alt 玩家选择保留当前队伍
+        Player-&gt;&gt;UI: 确认保持 TeamA 出战 (使用药品补给)
+        UI-&gt;&gt;BM: 继承 TeamA 当前 HP/MP
+    else 玩家选择轮换生力军
+        Player-&gt;&gt;UI: 切换为 TeamB (备用生力军)
+        UI-&gt;&gt;BM: 唤出 TeamB (全满状态进场)
+    end
+    
+    BM-&gt;&gt;Boss: 激活形态 2 (Phase 2, 强化攻击模组)
+    BM-&gt;&gt;TeamB: 战斗开始</pre>
+        <div class="text-[10px] text-gray-500">按 VOL.18 §五 原文照录时序图 mermaid 源码；下方列表是同一时序的消息摘录。</div>
         <ol class="space-y-0.5 font-mono text-[11px] text-gray-300">
           <li>Player-&gt;&gt;BM: 发起 170+ Boss 挑战 (指定 TeamA 首发)</li>
           <li>BM-&gt;&gt;Boss: 载入形态 1 (Phase 1)</li>
