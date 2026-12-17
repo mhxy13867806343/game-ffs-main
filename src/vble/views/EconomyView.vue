@@ -591,6 +591,15 @@
         <div class="text-gray-300">环球长跑：地下与神秘学者对话，骑黄色陆行鸟绕世界一周返回，获「长跑大师之证」与「赫尔墨斯之靴（Hermes Sandals - 常驻加速）」。</div>
         <div class="text-[10px] text-gray-500">按 VOL.05 §4.1 原文展示；不是可进入的黑市运行时。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-fuchsia-500/30 space-y-2 text-xs" data-vol05-mirage-village-original>
+        <div class="font-bold text-fuchsia-300 text-sm">VOL.05 §4.1 幻影之村（Mirage Village）的时空异化暗门（原文照录）</div>
+        <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+          <li>空间特征：表面上是一座被时钟齿轮冻结、居民全是羊与猪的死寂废墟。</li>
+          <li>暗门探索：从酒馆吧台后方的隐形穿透墙面绕到酒馆老板身后，可开启禁忌魔导黑市；从民宅烟囱滑入地下室，可进入盗贼隐秘黑市（售卖小偷手套与烟雾弹）。</li>
+          <li>环球长跑挑战：在村庄地下与神秘学者对话，骑乘黄色陆行鸟完成绕世界一周长跑后返回，可获得“长跑大师之证”与顶级饰品“赫尔墨斯之靴（Hermes Sandals - 常驻加速）”。</li>
+        </ul>
+        <div class="text-[10px] text-gray-500">按 VOL.05 §4.1 原文照录；上方卡片为摘录。不是可进入的黑市运行时。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol05-price-bands>
         <div class="font-bold text-teal-300 text-sm">🏷 VOL.05 §5.1 五阶商店价格带（原文展示）</div>
         <div class="overflow-x-auto max-h-64 overflow-y-auto">
