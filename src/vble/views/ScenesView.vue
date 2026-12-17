@@ -391,6 +391,14 @@
       </div>
       <div class="text-[10px] text-gray-500">按 VOL.21 §2 / §2.1 原文展示；§2.2 落地记录与下方 §6.1 三十处门牌总表仍以各自原文为准，本卡不新增商品或价格。</div>
     </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol21-authority-memo-original>
+      <div class="font-bold text-violet-300 text-sm">📌 VOL.21 §5 跨界权威仲裁备忘（原文照录）</div>
+      <ul class="list-disc pl-4 space-y-1 text-gray-300">
+        <li><strong class="text-gray-100">唯一权威基准</strong>：本项目若涉及跨世界 Boss、怪物设定与名称定义，<strong class="text-gray-100">严格以用户提供的《跨世界Boss与怪物图鉴_650条扩展版.md》为唯一权威基准文档</strong>。</li>
+        <li><strong class="text-gray-100">数据契约保护</strong>：严禁随意迁移现有 SQLite 结构，所有新场景与建筑均通过 <code>story_map_catalog.gd</code> 与地图元数据规范平滑注册。</li>
+      </ul>
+      <div class="text-[10px] text-gray-500">原文照录 VOL.21 §5。本页不据此新增 650 条图鉴卡片。</div>
+    </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol21-signs>
       <div class="font-bold text-amber-300 text-sm">🪧 VOL.21 §6.1 大陆与裂口 30 处统一门牌落地总表（原文）</div>
       <div class="text-gray-400 italic">本附录严格依据《2026-10-24 当前交付状态》及 §2.2、§4.1~4.2 逐条核验记录整理，如实反映已落地的 30 处大陆/裂口商业标牌与 天空之城 15 景（含正式入口 7ea243143 及云上海市四店 a36a8cc33 + 西南道具楼兼营 100G 住宿） 的真实工程边界。</div>
@@ -467,6 +475,38 @@
       </div>
       <div class="text-gray-400 text-[10px]">§4.1 / §4.2：港口与中央广场等静态组件原型已验；不把本卡写成可进场交易运行时。云市「24 项商品与价格」正文未逐条列出，本卡不编造商品表。居民 28/29 不在此重开。</div>
       <div class="text-[10px] text-gray-500">按 VOL.21 §4 原文展示；15 景交付细节见既有天空之城工坊与 §6.2。</div>
+    </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-sky-500/30 space-y-2 text-xs" data-vol21-sky-city-original>
+      <div class="font-bold text-sky-300 text-sm">☁️ VOL.21 §4 天空之城场景与空域全面接入（原文照录）</div>
+      <div class="text-gray-300 leading-relaxed">配合前置规范，天空之城（Sky City）作为终盘高阶空域，正式完成 15 个场景的编目与地图注册：</div>
+      <ol class="list-decimal pl-5 space-y-1 text-gray-300">
+        <li><strong class="text-gray-100">准入验证</strong>：
+          <ul class="list-disc pl-4 space-y-0.5 text-gray-300">
+            <li>依赖飞空艇（或救出并驾驭飞龙）实现世界云层突破；</li>
+            <li>必须通过暴风绝壁气流验证（剧情里程碑完成）。</li>
+          </ul>
+        </li>
+        <li><strong class="text-gray-100">15 独立场景拓扑网络</strong>：
+          <ul class="list-disc pl-4 space-y-0.5 text-gray-300 font-mono text-[11px]">
+            <li><code>sky_city_port</code> (天空港码头)</li>
+            <li><code>sky_city_market</code> (云上海市 - 配备带标牌的武器/防具/道具/魔法/旅馆建筑)</li>
+            <li><code>sky_city_residential</code> (云霄民居街)</li>
+            <li><code>sky_city_central_plaza</code> (中央光之广场)</li>
+            <li><code>sky_city_temple_foyer</code> (天空圣殿前厅)</li>
+            <li><code>sky_city_temple_altar</code> (圣殿大祭坛)</li>
+            <li><code>sky_city_observatory</code> (星辰观测台)</li>
+            <li><code>sky_city_gear_dock</code> (齿轮动力坞)</li>
+            <li><code>sky_city_aether_core</code> (以太动力核心)</li>
+            <li><code>sky_city_storm_corridor</code> (暴风回廊)</li>
+            <li><code>sky_city_cloud_garden</code> (云端浮空花园)</li>
+            <li><code>sky_city_dragon_roost</code> (飞龙栖息圣所)</li>
+            <li><code>sky_city_archive</code> (天界失落大图书馆)</li>
+            <li><code>sky_city_council_chamber</code> (长老议事厅)</li>
+            <li><code>sky_city_zenith_throne</code> (苍穹之巅御座)</li>
+          </ul>
+        </li>
+      </ol>
+      <div class="text-[10px] text-gray-500">原文照录 VOL.21 §4，含上方卡片略去的开篇「配合前置规范」与云上海市括注。照录不表示进场、互连或四店交易已在网页运行。</div>
     </div>
 
     <!-- 大陆·北境通路九图互联拓扑图谱 -->
