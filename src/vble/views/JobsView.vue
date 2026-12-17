@@ -448,6 +448,8 @@
           <div class="p-2.5 rounded-lg bg-slate-950/85 border border-indigo-500/30 space-y-1.5 text-[11px] lg:col-span-2" data-vol04-crystal-batches>
             <div class="font-bold text-indigo-200">§7 水晶解锁批次（原文展示 · 站点 21 职）</div>
             <div class="text-amber-200/90 text-[10px]">口径差异待裁定：§1 标题「48 类」与站点 jobsConfig.ts 实际 21 职（注释「26 大」）未统一；本卡按站点表展示，UI 不出现「48 职业」字样。</div>
+            <div class="text-amber-100/90 text-[11px]" data-vol04-job-count-note-original><strong>⚠️ 口径差异待裁定</strong>：本卷 §1 标题写「48 类职业」，门户站点数据源 src/vble/config/jobsConfig.ts 当前实际录入 <strong>21 个职业</strong>（文件头注释写「26 大」）。下表以站点数据源为准列出；§1 拓扑图中的圣骑士、暗黑骑士、吟游诗人、学者、回忆士等尚未进入数据源。在策划裁定统一口径前，UI 文案不得出现「48 职业」字样。</div>
+            <div class="text-[10px] text-gray-500">上一行为 VOL.04 §7 口径差异说明原文照录；「48 对 21」仍待裁定，照录不表示已裁定。</div>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
