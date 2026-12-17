@@ -195,6 +195,24 @@
           <li v-for="d in vol07QuestDescriptions" :key="d.id"><span class="font-mono text-amber-300">{{ d.id }}</span> <strong class="text-white">{{ d.title }}</strong>：{{ d.text }}</li>
         </ol>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol07-quest-table-original>
+        <div class="font-bold text-amber-300 text-sm">VOL.07 §5 十大史诗支线数据总表（原文照录）</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">ID</th><th class="py-1 pr-2">支线</th><th class="py-1 pr-2">开放条件</th><th class="py-1 pr-2">推荐等级</th><th class="py-1 pr-2">关键步骤数</th><th class="py-1 pr-2">主奖励</th><th class="py-1 pr-2">可错过</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SQ-01</td><td class="py-1 pr-2">海龙西尔多拉的长眠</td><td class="py-1 pr-2">进入第三世界 + 持有帆船</td><td class="py-1 pr-2">38</td><td class="py-1 pr-2">3</td><td class="py-1 pr-2">召唤兽「西尔多拉」</td><td class="py-1 pr-2">✘</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SQ-02</td><td class="py-1 pr-2">矮人锻造大师的遗愿</td><td class="py-1 pr-2">第 9 章后 + 精金矿石 ×4</td><td class="py-1 pr-2">30</td><td class="py-1 pr-2">5</td><td class="py-1 pr-2">符文之斧</td><td class="py-1 pr-2">✘</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SQ-03</td><td class="py-1 pr-2">古代贤者吉多的预言</td><td class="py-1 pr-2">持有潜水艇</td><td class="py-1 pr-2">42</td><td class="py-1 pr-2">4</td><td class="py-1 pr-2">时空魔法「流星群」</td><td class="py-1 pr-2">✘</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SQ-04</td><td class="py-1 pr-2">飞龙最后的孤雏</td><td class="py-1 pr-2">第 10 章后 + 飞龙草</td><td class="py-1 pr-2">35</td><td class="py-1 pr-2">3</td><td class="py-1 pr-2">圣白飞龙坐骑</td><td class="py-1 pr-2">✔（第 18 章前）</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SQ-05</td><td class="py-1 pr-2">幻影之村环球马拉松</td><td class="py-1 pr-2">黄色陆行鸟 + 幻影之村开放</td><td class="py-1 pr-2">25</td><td class="py-1 pr-2">1（限时）</td><td class="py-1 pr-2">极速之靴</td><td class="py-1 pr-2">✘</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SQ-06</td><td class="py-1 pr-2">狼人凯鲁卡的故乡誓言</td><td class="py-1 pr-2">凯鲁卡入队记录</td><td class="py-1 pr-2">45</td><td class="py-1 pr-2">3</td><td class="py-1 pr-2">暗黑剑圣心法</td><td class="py-1 pr-2">✘</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SQ-07</td><td class="py-1 pr-2">莫古利村庄大营救</td><td class="py-1 pr-2">第 6 章后</td><td class="py-1 pr-2">20</td><td class="py-1 pr-2">4</td><td class="py-1 pr-2">莫古利通信网解锁</td><td class="py-1 pr-2">✘</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SQ-08</td><td class="py-1 pr-2">沉睡的欧米茄遗骸</td><td class="py-1 pr-2">电路板碎片 ×3</td><td class="py-1 pr-2">55</td><td class="py-1 pr-2">4</td><td class="py-1 pr-2">欧米茄弱点数据（首领战伤害 +15%）</td><td class="py-1 pr-2">✘</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SQ-09</td><td class="py-1 pr-2">神龙封印的真相</td><td class="py-1 pr-2">飞空艇 + 天空圣所</td><td class="py-1 pr-2">50</td><td class="py-1 pr-2">2</td><td class="py-1 pr-2">水神项圈（水属性吸收）</td><td class="py-1 pr-2">✘</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SQ-10</td><td class="py-1 pr-2">大图书馆禁断十四卷</td><td class="py-1 pr-2">学者职业解锁</td><td class="py-1 pr-2">48</td><td class="py-1 pr-2">14（每卷 1 战）</td><td class="py-1 pr-2">学者特技「深度解析」</td><td class="py-1 pr-2">✘</td></tr>
+          </tbody></table></div>
+        <div class="text-[10px] text-gray-500">按 VOL.07 §5 表格原文照录；台上十行表的缩写措辞不改写本表。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol07-quest-notes-original>
         <div class="font-bold text-amber-300 text-sm">VOL.07 §5 十大史诗支线总表后说明（原文照录）</div>
         <div class="text-gray-400 italic">「可错过」=✔ 的支线必须在世界地图 UI 上以红色沙漏图标提示截止章节，避免玩家无感错过。</div>
