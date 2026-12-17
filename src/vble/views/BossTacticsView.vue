@@ -1302,6 +1302,19 @@
         <div class="font-bold text-slate-200 text-sm">🧠 VOL.03 §4 怪物 AI 决策树与反击堆栈（原文展示）</div>
         <div class="text-gray-300">回合开始：若停止/麻痹/睡眠则跳过并衰减状态；否则生命值 &lt; 20% 时施展专属狂暴终极技，正常时按仇恨选目标——前排标准物理高伤，后排贯穿魔法或全体化法术。</div>
         <div class="text-gray-300">反击反应熔断堆栈：单回合反击堆栈上限为 3 深度，超过 3 层直接熔断当前序列，防止反击死循环。</div>
+        <div class="font-bold text-slate-200 text-[11px]">§4 怪物 AI 决策树（原文照录）</div>
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol03-ai-graph>graph TD
+    Start["怪物回合开始"] --&gt; CheckCC{"是否处于停止/麻痹/睡眠?"}
+    CheckCC --&gt;|是| Skip["跳过行动，维持状态量表衰减"]
+    CheckCC --&gt;|否| CheckHP{"生命值 &lt; 20%?"}
+    CheckHP --&gt;|是 濒死狂暴| DesperateAction["施展专属狂暴终极技 (大自爆 / 龙卷风)"]
+    CheckHP --&gt;|否 正常循环| SelectTarget["AI 仇恨轮询与目标选择"]
+    SelectTarget --&gt; CheckPartyRow{"目标位于前排还是后排?"}
+    CheckPartyRow --&gt;|前排| PhysAttack["执行标准物理高伤技能"]
+    CheckPartyRow --&gt;|后排| RangedMagic["执行贯穿魔法或全体化法术"]
+    PhysAttack --&gt; ExecuteAction["指令执行"]
+    RangedMagic --&gt; ExecuteAction</pre>
+        <div class="text-[10px] text-gray-500">上方为 §4 决策树的 mermaid 源码照录。</div>
         <div class="text-[10px] text-gray-500">按 VOL.03 §4 原文展示。</div>
       </div>
       <div class="p-3 rounded-lg bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol03-turn-limits>
