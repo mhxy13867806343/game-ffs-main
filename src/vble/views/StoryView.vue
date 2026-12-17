@@ -201,6 +201,37 @@
     C --&gt;|终极突破 宇宙跃迁| D["终焉决战：虚无核心 / 月之地下溪谷&lt;br/&gt;新艾克斯德斯湮灭战"]</pre>
           <div class="text-[10px] text-gray-500">上方为 §1.2 流程图的 mermaid 源码照录。</div>
           <div class="text-[10px] text-gray-500">按 VOL.01 §1.1 / §1.2 原文展示。WLD-C02 命名台账见英雄页，本批不裁定。</div>
+          <div class="pt-2 space-y-2" data-vol01-cosmology-original>
+            <div class="font-bold text-violet-200 text-xs">VOL.01 §1.1 双月世界观与原初水晶神话、§1.2 世界的三阶段演变历程（原文照录）</div>
+            <div class="font-bold text-cyan-100 text-[11px]">1.1 双月世界观与原初水晶神话</div>
+            <div class="text-gray-300">本游戏世界建立在双月并立的宇宙学拓扑之上：</div>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>青之月（The Pale Moon / Crystal Moon）：孕育了原始的大地生命、四元素以太（地、水、火、风）与光之意志。原初水晶作为稳定地脉秩序的引力核心，坐落于星球的四极节点。</li>
+              <li>红之月（The Vermilion Moon / Void Moon）：沉睡着远古高维意识与“虚无”（The Void）的引力潮汐。当光之秩序过载或被贪欲扰乱，红之月的重力锁链将拉扯原初水晶产生共振崩解。</li>
+              <li>光暗双极宿命：光之战士（Sol、Sarah、Aigis、Glaive）与暗之战士（Nacht 及暗阵营同伴）并非正邪对立，而是双月引力在人间的两种具象投射。水晶破碎不是终结，而是光与暗跨越世界隔阂、重建宇宙平衡的必由试炼。</li>
+            </ul>
+            <div class="font-bold text-cyan-100 text-[11px]">1.2 世界的三阶段演变历程（Three-Phase World Progression）</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">graph TD
+    A["第一阶段：第一世界 (Light World)&lt;br/&gt;四元素水晶驻留，地表繁荣"] --&gt;|水晶碎裂 混沌失衡| B["第二阶段：第二世界 (Dark World)&lt;br/&gt;暗之水晶侵蚀，魔王爪牙肆虐"]
+    B --&gt;|次元裂隙 绝对重组| C["第三阶段：第三世界 (Merged World)&lt;br/&gt;双界拼贴融合，次元裂隙开启"]
+    C --&gt;|终极突破 宇宙跃迁| D["终焉决战：虚无核心 / 月之地下溪谷&lt;br/&gt;新艾克斯德斯湮灭战"]</pre>
+            <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+              <li>第一世界（光之世界）：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>繁华的城镇、四座元素神殿（风之神殿、沃鲁斯水之塔、卡尔纳克火之船、朗卡浮空土之遗迹）。</li>
+                <li>水晶逐渐出现裂痕并依次粉碎，每一次粉碎均伴随地貌巨变与职业晶石碎片觉醒。</li>
+              </ul>
+              <li>第二世界（暗之世界）：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>水晶粉碎后的对极镜像世界。艾克斯德斯城堡拔地而起，穆亚大森林遭遇火海，封印之树破裂，暗之战士与光之战士遭遇命运交汇。</li>
+              </ul>
+              <li>第三世界（融合世界 / Merged World）：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>两界合二为一，产生大规模地貌断裂拼接。曾经被大海阻隔的区域出现陆桥，曾经的深海海沟浮现古遗迹，中央出现通往“次元之隙”（Dimensional Rift）的虚无风暴。</li>
+              </ul>
+            </ol>
+            <div class="text-[10px] text-gray-500">按 VOL.01 §1.1 / §1.2 原文照录（含 mermaid 源码）；上方卡片为台上摘录。WLD-C02 命名台账见英雄页，此处不裁定。</div>
+          </div>
           <div class="pt-2 space-y-2" data-vol01-act1>
             <div class="font-bold text-cyan-300 text-sm">📖 VOL.01 §2 篇章一：水晶异变与破碎之声（Chapters 1 ~ 3 原文）</div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
