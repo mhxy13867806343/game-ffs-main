@@ -575,6 +575,23 @@
           </ul>
           <div class="text-[10px] text-gray-500">按 VOL.11 §2.1 与 §3 原文展示；不是战斗回合运行时。普通迷宫宝箱怪与神龙硬核 3 回合不得混同。</div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol11-formula-params-original>
+          <div class="font-bold text-lime-300 text-sm">VOL.11 §2.2 等级过高逆向削减计算公式（原文照录）</div>
+          <div class="text-gray-300">系统通过对比我方参战队伍的等级与当前剧情 Boss 的设计基准等级，动态修正可用回合数：</div>
+          <div class="font-mono text-amber-100">ΔLv = max(0, Party.AvgLevel - Boss.RecommendedLevel)</div>
+          <div class="font-mono text-amber-100">T_limit = clamp( T_base - ⌊ ΔLv / k_step ⌋ × C_reduce, 2, 9999 )</div>
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>参数定义：</li>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>T_base：Boss 的初始设计基准回合数（常规主线 Boss 基准范围通常为 10 ～ 30 回合，极限制约战为 5 ～ 8 回合）。</li>
+              <li>ΔLv：玩家队伍超出基准的等级差额。</li>
+              <li>k_step：等级梯度步长（默认设定为每超出 3 级判定一个惩罚阶梯）。</li>
+              <li>C_reduce：每阶梯扣减回合数（默认每超出 1 个梯度扣减 1 ～ 2 回合）。</li>
+              <li>clamp(·, 2, 9999)：硬性双端截断，确保最低决不低于 2 次，最高决不超过 9999 次。</li>
+            </ul>
+          </ul>
+          <div class="text-[10px] text-gray-500">按 VOL.11 §2.2 原文照录（公式按原文单行改写）；台上跟随 §8 的每阶扣 2 回合，§2.2 写「1～2 回合」的口径差异未在此抹平；不是战斗回合运行时。</div>
+        </div>
         </div>
       </div>
 
