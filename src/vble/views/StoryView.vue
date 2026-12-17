@@ -579,6 +579,92 @@
   │      [金 (Metal)] &lt;─────────────────────── [木 (Wood)]      │
   └─────────────────────────────────────────────────────────────┘</pre>
         </div>
+        <div class="lg:col-span-2 p-3.5 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol10-wuxing-original>
+          <div class="font-bold text-lime-300 text-sm">VOL.10 §3 地球与月球镜像五行宇宙学体系（原文照录）</div>
+          <div class="text-gray-300">在《始源晶石》的世界哲学中，地球与月球互为阴阳互补的共生天体：</div>
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>地球法则：顺生正五行（万物生长演化，金生水、水生木、木生火、火生土、土生金之循环基点，排布序列为：金 → 木 → 水 → 火 → 地）。</li>
+            <li>月球法则：逆转镜像五行（虚空与反重力之镜，法则恰好完全反向颠倒，排布序列为：地 → 火 → 水 → 木 → 金）。</li>
+          </ul>
+          <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">  ┌─────────────────────────────────────────────────────────────┐
+  │                 【地球母界：正五行生生之环】                │
+  │                                                             │
+  │      [金 (Metal)] ───&gt; [木 (Wood)] ───&gt; [水 (Water)]        │
+  │           ▲                                    │            │
+  │           │                                    ▼            │
+  │      [地/土 (Earth)] &lt;──────────────────── [火 (Fire)]      │
+  └──────────────────────────────┬──────────────────────────────┘
+                                 │
+                            【镜像倒悬】
+                                 │
+  ┌──────────────────────────────▼──────────────────────────────┐
+  │                 【月球双月界：逆五行倒悬之轨】              │
+  │                                                             │
+  │      [地/土 (Earth)] ───&gt; [火 (Fire)] ───&gt; [水 (Water)]     │
+  │           ▲                                    │            │
+  │           │                                    ▼            │
+  │      [金 (Metal)] &lt;─────────────────────── [木 (Wood)]      │
+  └─────────────────────────────────────────────────────────────┘</pre>
+          <div class="font-bold text-cyan-100 text-[11px]">3.1 地球母界五行阵眼（正五行：金·木·水·火·地）</div>
+          <div class="text-gray-300">对应地球表层文明与主线 30 章上半程的自然节点：</div>
+          <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+            <li>【金之阵眼 (Metal)】— 第 13 ~ 15 章（织造工业城）：</li>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>地点：factory_city、工城大齿轮核心。</li>
+              <li>概念：重工业与蒸汽核心，精金与机关齿轮所凝聚的物理绝对防御阵位。</li>
+            </ul>
+            <li>【木之阵眼 (Wood)】— 第 5 ~ 6 章（世界树与仙林西径）：</li>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>地点：maze_wood、yggdrasil 枯枝与古林。</li>
+              <li>概念：大自然生生不息的原始生机，林海脉动与生命回流阵位。</li>
+            </ul>
+            <li>【水之阵眼 (Water)】— 第 8 ~ 9 章（托尔纳水闸与人鱼湾）：</li>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>地点：mermaid_bay、托南水闸蒸汽坞。</li>
+              <li>概念：洋流潮汐与深海寒冰的流动智慧，全屏水幕与润物之位。</li>
+            </ul>
+            <li>【火之阵眼 (Fire)】— 第 11 ~ 12 章（烬堡废墟与火矶城）：</li>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>地点：ash_keep 熔岩回廊。</li>
+              <li>概念：烈火焚尽一切的狂暴毁灭之力，赤色业火爆发之位。</li>
+            </ul>
+            <li>【地之阵眼 (Earth / 土)】— 第 19 ~ 20 章（古王陵墓与古王国）：</li>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>地点：old_kingdom、先王古陵磐石墓穴。</li>
+              <li>概念：承载一切的厚重地脉与坚不可摧的大地之脊。</li>
+            </ul>
+          </ol>
+          <div class="font-bold text-cyan-100 text-[11px]">3.2 月球镜像界五行阵眼（逆五行：地·火·水·木·金）</div>
+          <div class="text-gray-300">对应青之月/红之月及主线 30 章下半程的登月与虚空前夜：</div>
+          <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+            <li>【地之镜像 (Earth / 土)】— 第 27 章（月面静海）：</li>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>地点：lunar_mare 月岩风暴洋。</li>
+              <li>概念：月球引力失衡形成的重力倒悬断崖，逆向五行的起始锚点。</li>
+            </ul>
+            <li>【火之镜像 (Fire)】— 第 28 章（红之月裂谷）：</li>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>地点：vermilion_crevasse 反物质耀斑源。</li>
+              <li>概念：冰冷虚空中的反常虚火，灼烧精神与以太的暗物质火核。</li>
+            </ul>
+            <li>【水之镜像 (Water)】— 第 28 章（月下冰结海）：</li>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>地点：lunar_frozen_sea 固态水冰洞穴。</li>
+              <li>概念：零下两百度的结晶死寂深水，封冻时空流动。</li>
+            </ul>
+            <li>【木之镜像 (Wood)】— 第 29 章（苍月古树逆生根）：</li>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>地点：pale_moon_roots 虚空生机胚芽。</li>
+              <li>概念：在无氧月面上依靠古代魔导绽放的逆向结晶花与树根。</li>
+            </ul>
+            <li>【金之镜像 (Metal)】— 第 29 章（月之神殿白金王座）：</li>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>地点：lunar_palace 皇帝前殿。</li>
+              <li>概念：高维神族遗留的超合金白金外壳，封锁非之世界的终极金属大门。</li>
+            </ul>
+          </ol>
+          <div class="text-[10px] text-gray-500">按 VOL.10 §3 原文照录（含 ASCII 镜像图源码）；上方阵眼卡为台上摘录；下方乘区推演仍只演算 §6.1。</div>
+        </div>
         <div class="lg:col-span-2 p-3.5 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2" data-vol10-map-catalog>
           <div class="font-bold text-orange-300 text-sm">🗺️ VOL.10 §5 剧情脚本与地图对照表（story_map_catalog.gd 挂接规范 · 原文展示）</div>
           <div class="overflow-x-auto max-h-72 overflow-y-auto">
