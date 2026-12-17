@@ -269,6 +269,122 @@
           <div class="text-[10px] text-gray-500">AMZ-03：常态物理减伤 +50%；浮水换气期间物理减伤归零。AMZ-AC-02：第 1、2 回合保持 50% 物理减伤，第 3 回合浮水换气且当回合物理减伤降为 0%，第 4 回合恢复。结算按基准 × (1 − 减伤) 计算，取整方式文档未写。基准是展示用输入。</div>
         </div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol22-summary-sources>
+        <div class="font-bold text-lime-300 text-sm">🌴 VOL.22 §五 场景遇敌与特征汇总矩阵 &amp; §六 参考资料与溯源链接（原文展示）</div>
+        <div class="font-bold text-lime-200 text-[11px]">§五 场景遇敌与特征汇总矩阵</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr class="text-lime-200 border-b border-slate-700">
+                <th class="py-1 pr-2">场景划分</th>
+                <th class="py-1 pr-2">生物/传说怪物</th>
+                <th class="py-1 pr-2">真实/传说</th>
+                <th class="py-1 pr-2">核心生态武器/本领</th>
+                <th class="py-1 pr-2">危险评级</th>
+                <th class="py-1 pr-2">电影误区 vs 现实事实</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">深水与湖泊</td>
+                <td class="py-1 pr-2">电鳗</td>
+                <td class="py-1 pr-2">真实</td>
+                <td class="py-1 pr-2">弱电感知、强电数百伏击晕</td>
+                <td class="py-1 pr-2">★★★☆☆</td>
+                <td class="py-1 pr-2">误以为通电整条河；实为近距离自卫与捕食</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">深水与湖泊</td>
+                <td class="py-1 pr-2">食人鱼</td>
+                <td class="py-1 pr-2">真实</td>
+                <td class="py-1 pr-2">锋利三角形牙齿、群聚撕咬食腐</td>
+                <td class="py-1 pr-2">★★☆☆☆</td>
+                <td class="py-1 pr-2">误以为几秒啃成白骨；实多为偶发自卫单次咬伤</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">深水与湖泊</td>
+                <td class="py-1 pr-2">巨骨舌鱼</td>
+                <td class="py-1 pr-2">真实</td>
+                <td class="py-1 pr-2">厚重鳞甲、吸入式捕食、浮水换气</td>
+                <td class="py-1 pr-2">★★☆☆☆</td>
+                <td class="py-1 pr-2">误以为史前水怪吃人；实为食鱼巨鱼无主动伤人</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">浅滩与沼泽</td>
+                <td class="py-1 pr-2">绿森蚺</td>
+                <td class="py-1 pr-2">真实</td>
+                <td class="py-1 pr-2">水底潜行、肌肉粗壮绞杀窒息</td>
+                <td class="py-1 pr-2">★★★★☆</td>
+                <td class="py-1 pr-2">误以为沿途追吞人类；实为可信伤人吞人记录极少</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">浅滩与沼泽</td>
+                <td class="py-1 pr-2">黑凯门鳄</td>
+                <td class="py-1 pr-2">真实</td>
+                <td class="py-1 pr-2">暗色伪装、超过 5 米巨躯、强咬合</td>
+                <td class="py-1 pr-2">★★★★★</td>
+                <td class="py-1 pr-2">误以为电影无脑嗜血；实为岸边与巢穴极度危险需敬畏</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">密林与灌木</td>
+                <td class="py-1 pr-2">美洲豹</td>
+                <td class="py-1 pr-2">真实</td>
+                <td class="py-1 pr-2">水陆树三栖、潜行伏击、咬穿头骨</td>
+                <td class="py-1 pr-2">★★★★★</td>
+                <td class="py-1 pr-2">误以为见人就猎杀；实为高智能猫科，保持安全距离</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">密林与灌木</td>
+                <td class="py-1 pr-2">巨人食鸟蛛</td>
+                <td class="py-1 pr-2">真实</td>
+                <td class="py-1 pr-2">地穴伏击、螯牙恐吓、腹部刺激刚毛</td>
+                <td class="py-1 pr-2">★★☆☆☆</td>
+                <td class="py-1 pr-2">误以为鸟类为主食见即死；实为踢毛刺激过敏为主</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">密林与灌木</td>
+                <td class="py-1 pr-2">箭毒蛙</td>
+                <td class="py-1 pr-2">真实</td>
+                <td class="py-1 pr-2">警戒色、皮肤分泌神经生物碱毒素</td>
+                <td class="py-1 pr-2">★★★☆☆</td>
+                <td class="py-1 pr-2">误以为碰触即死；实为食性积累毒性且品类悬殊</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">远古禁区</td>
+                <td class="py-1 pr-2">马平瓜里</td>
+                <td class="py-1 pr-2">传说</td>
+                <td class="py-1 pr-2">浓密长毛、独眼利爪、腹生巨口、恶臭</td>
+                <td class="py-1 pr-2">★★★★★</td>
+                <td class="py-1 pr-2">远古巨型地懒传闻映射；非现代生物学实体</td>
+              </tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                <td class="py-1 pr-2">远古禁区</td>
+                <td class="py-1 pr-2">库鲁皮拉</td>
+                <td class="py-1 pr-2">传说</td>
+                <td class="py-1 pr-2">红发反向脚印、林间迷踪、守护戒律</td>
+                <td class="py-1 pr-2">★★★★☆</td>
+                <td class="py-1 pr-2">守护自然惩戒贪婪之神；非食人凶兽，展现自然敬畏</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="font-bold text-lime-200 text-[11px]">§六 参考资料与溯源链接</div>
+        <ol class="space-y-0.5 text-[11px] text-gray-300">
+          <li>1. 亚马逊地理与生态背景：WWF · The Amazon <a href="https://www.wwf.org.uk/learn/places/amazon" target="_blank" rel="noopener noreferrer" class="text-lime-300 underline break-all">https://www.wwf.org.uk/learn/places/amazon</a></li>
+          <li>2. 绿森蚺：史密森尼国家动物园 · Green anaconda <a href="https://nationalzoo.si.edu/animals/green-anaconda" target="_blank" rel="noopener noreferrer" class="text-lime-300 underline break-all">https://nationalzoo.si.edu/animals/green-anaconda</a></li>
+          <li>3. 黑凯门鳄：IUCN 鳄类专家组 · Caimans <a href="https://www.iucncsg.org/pages/Caimans" target="_blank" rel="noopener noreferrer" class="text-lime-300 underline break-all">https://www.iucncsg.org/pages/Caimans</a></li>
+          <li>4. 美洲豹：圣迭戈动物园 · Jaguar <a href="https://animals.sandiegozoo.org/animals/jaguar" target="_blank" rel="noopener noreferrer" class="text-lime-300 underline break-all">https://animals.sandiegozoo.org/animals/jaguar</a></li>
+          <li>5. 电鳗：史密森尼国家动物园 · Electric eel <a href="https://nationalzoo.si.edu/animals/electric-eel" target="_blank" rel="noopener noreferrer" class="text-lime-300 underline break-all">https://nationalzoo.si.edu/animals/electric-eel</a></li>
+          <li>6. 红腹食人鱼：史密森尼国家动物园 · Red-bellied piranha <a href="https://nationalzoo.si.edu/animals/red-bellied-piranha" target="_blank" rel="noopener noreferrer" class="text-lime-300 underline break-all">https://nationalzoo.si.edu/animals/red-bellied-piranha</a></li>
+          <li>7. 巨骨舌鱼：史密森尼国家动物园 · Creature Feature 2024 <a href="https://nationalzoo.si.edu/animals/news/creature-feature-meet-freshwater-giant-arapaima" target="_blank" rel="noopener noreferrer" class="text-lime-300 underline break-all">https://nationalzoo.si.edu/animals/news/creature-feature-meet-freshwater-giant-arapaima</a></li>
+          <li>8. 巨人食鸟蛛：圣迭戈动物园 · Goliath bird-eating spider <a href="https://sdzwildlifeexplorers.org/animals/goliath-bird-eating-spider" target="_blank" rel="noopener noreferrer" class="text-lime-300 underline break-all">https://sdzwildlifeexplorers.org/animals/goliath-bird-eating-spider</a></li>
+          <li>9. 箭毒蛙：史密森尼国家动物园 · Poison frogs <a href="https://nationalzoo.si.edu/animals/poison-frogs" target="_blank" rel="noopener noreferrer" class="text-lime-300 underline break-all">https://nationalzoo.si.edu/animals/poison-frogs</a></li>
+          <li>10. 马平瓜里传说：MultiRio · Mapinguari <a href="https://multi.rio/index.php/conteudo-geral/13067-mapinguari" target="_blank" rel="noopener noreferrer" class="text-lime-300 underline break-all">https://multi.rio/index.php/conteudo-geral/13067-mapinguari</a></li>
+          <li>11. 库鲁皮拉传说：MultiRio · Curupira <a href="https://multi.rio/index.php/conteudo-geral/13064-curupira" target="_blank" rel="noopener noreferrer" class="text-lime-300 underline break-all">https://multi.rio/index.php/conteudo-geral/13064-curupira</a></li>
+          <li>12. 食人鱼伤人模式：Haddad &amp; Sazima · Piranha Attacks on Humans in Southeast Brazil 2003 <a href="https://journals.sagepub.com/doi/10.1580/1080-6032(2003)14%5B249:PAOHIS%5D2.0.CO;2" target="_blank" rel="noopener noreferrer" class="text-lime-300 underline break-all">https://journals.sagepub.com/doi/10.1580/1080-6032(2003)14%5B249:PAOHIS%5D2.0.CO;2</a></li>
+        </ol>
+        <div class="text-[10px] text-gray-500">按 VOL.22 §五 / §六 原文展示；误区栏是设计要求的展示栏，不代表已完成外部科学核验。</div>
+      </div>
     </div>
 
     <!-- 已击败首领全域游荡遭遇与强度缩放测算工作台 (基于桌面 Godot roaming_boss_rules.json 实机规范) -->
