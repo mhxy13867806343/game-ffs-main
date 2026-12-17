@@ -611,6 +611,44 @@
             </table>
           </div>
           <div class="text-[10px] text-gray-500">按 VOL.10 §5 原文展示；不是地图加载运行时。</div>
+        <div class="p-3 rounded-lg bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs lg:col-span-2" data-vol10-acceptance>
+          <div class="font-bold text-lime-300 text-sm">✅ VOL.10 §7 验收标准（原文展示）</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead>
+                <tr class="text-lime-200 border-b border-slate-700">
+                  <th class="py-1 pr-2">编号</th>
+                  <th class="py-1 pr-2">验收项</th>
+                  <th class="py-1 pr-2">判定方式</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">CEL-AC-01</td>
+                  <td class="py-1 pr-2">八大水晶按「4 地面/天空 + 4 地下」立体分布精确挂载</td>
+                  <td class="py-1 pr-2">核对 §2.1、§2.2 共 8 座水晶场景的章节门禁与觉醒奖励</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">CEL-AC-02</td>
+                  <td class="py-1 pr-2">地球正五行与月球逆五行乘区反转正确</td>
+                  <td class="py-1 pr-2">同一金属性技能攻击木属性目标，在地球造成 1.50x 伤害，在月球逆五行区不触发克制；木攻金在月球造成 1.50x</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">CEL-AC-03</td>
+                  <td class="py-1 pr-2">第 30 章五行圣所接触灵碑后任意对话选项均强制拉起 5 体群战</td>
+                  <td class="py-1 pr-2">逐一测试所有对话分支，100% 进入不可逃跑的 5 体同台战斗</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">CEL-AC-04</td>
+                  <td class="py-1 pr-2">九大行星星轨战场环境修正与 celestialConfig.ts 完全一致</td>
+                  <td class="py-1 pr-2">依次进入 planetary_orbit_1~9，验证每颗行星的增减益与 MP 折算</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="text-gray-400 italic">官网可用下拉演示本条地球/月球示例，对照见 §8。演示不等于引擎验收已通过；圣所相生回血与 0.75x 伤害是否并存，本批不裁定。</div>
+          <div class="text-[10px] text-gray-500">按 VOL.10 §7 原文展示；CEL-AC-01～04 是验收清单，展示不代表已通过；圣所相生回血与 0.75x 伤害是否并存不裁定。</div>
+        </div>
         </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-3">
           <div class="flex items-center justify-between">

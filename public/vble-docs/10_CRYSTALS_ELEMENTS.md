@@ -306,7 +306,7 @@ flowchart TD
 
 | 对象 | 出处 | 当前状态 |
 | :--- | :--- | :--- |
-| 九大行星环境修正 | §6.2、CEL-AC-04 | 不在本（剧情页五行）工坊；对照见虚空天体页 [`/vble/celestial#vol10-planetary-mods-studio`](https://mhxy13867806343.github.io/game-ffs-main/#/vble/celestial#vol10-planetary-mods-studio)，矩阵文案对齐 §6.2 / `celestialConfig.ts` |
+| 九大行星环境修正 | §6.2、CEL-AC-04 | 不在本（剧情页五行）工坊；对照见虚空天体页 [`/vble/celestial#vol10-planetary-mods-studio`](https://mhxy13867806343.github.io/game-ffs-main/#/vble/celestial#vol10-planetary-mods-studio)，矩阵文案对齐 §6.2 / `celestialConfig.ts`；现于 §5 剧情脚本与地图对照表原文卡内按 §7 原文加 CEL-AC-01～04 验收标准表，展示不代表已通过 |
 | 接触灵碑任意对话强制 5 体群战 | CEL-AC-03 | 已在五行乘区下方加推演：「接触五行聚合灵碑」触发对话，再选「对话分支 1～3」任一分支，都显示五行灵神强制拉起 5 体同台战斗、不可逃跑。分支文案与数量文档未列出，按钮只是占位。仍只是展示台。现于五行页签上方按 §1 / §2.1 / §2.2 / §3.1 / §3.2 / §4.1 / §4.2 原文加 30 章演进三篇、八大水晶分布表、地月阵眼清单与第 30 章虚空城/九大行星星轨展示；并按 §5 原文加剧情脚本与地图对照表（系统、章号、map_id、Theme、NPC/光圈）；现于 §1、§2、§3、§4 原文卡内分别按原文照录三篇演进流程图（mermaid 源码）、八大水晶立体分布图、地球正五行与月球逆五行镜像图、§4.2 九大行星战役定位流程图 |
 
 ### 8.3 门户展示验收对照
