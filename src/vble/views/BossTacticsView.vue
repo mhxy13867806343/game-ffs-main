@@ -213,6 +213,12 @@
           </tbody>
         </table>
       </div>
+      <div class="p-3 rounded-lg bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol03-section7-notes-original>
+        <div class="font-bold text-orange-300 text-sm">VOL.03 §7 全域首领数值总表前后说明（原文照录）</div>
+        <div class="text-gray-400 italic">门户数据源 src/vble/config/bossTactics.ts 共收录 核心首领（含主线、隐藏超神、酒馆悬赏与跨界首领）：</div>
+        <div class="text-gray-400 italic">官网首领表展示对照见本卷 §11。那是静态表格，不复制替代本表，也不关闭 §9。BOS-AC 编号若出现在弱点列，只是标注，不是验收已通过。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.03 §7 表前与表后说明原文照录；不关闭 §9。</div>
+      </div>
 
       <!-- Tab 2: 死神判官天平断头台、3层反击熔断与吉尔伽美什 6 战偷盗矩阵 -->
       <div v-else class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
@@ -2034,6 +2040,7 @@
         <div class="text-gray-300">§8.1 天平裁决（深渊死神判官）：每满 5 回合（turn % 5 == 0）在回合初比对存活成员 ΔHP% 与 ΔMP% 最大差值；max(ΔHP, ΔMP) &gt; 30% 则立即对差值最大者施放【灵魂断头台】。</div>
         <div class="text-gray-300">§8.2 反击熔断：每次主动行动初始化 counter_depth = 0；受击触发反击时 +1；counter_depth ≥ 3 时后续反击判定直接跳过并输出 COUNTER_STACK_CAP_REACHED。</div>
         <div class="text-[10px] text-gray-500">按 VOL.03 §8.1～§8.2 原文展示。</div>
+        <div class="text-gray-400 italic">官网天平阈值与反击熔断条文对照见本卷 §11。推演台只有 ΔHP/ΔMP 滑杆，没有回合计数或反击堆栈交互，不能写成 BOS-AC-04 已通过。</div>
       </div>
       <div class="p-3 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol03-cross-acceptance>
         <div class="font-bold text-amber-300 text-sm">⚖️ VOL.03 §9 跨卷一致性待裁定事项与 §10 验收标准（原文展示）</div>
