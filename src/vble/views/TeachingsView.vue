@@ -350,6 +350,13 @@
 
       <!-- Tab 2: VOL.14 米西迪亚首版四课合同 -->
       <div v-else-if="teachingContractTab === 'vol14'" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs" data-vol14-four-courses>
+        <div class="md:col-span-3 p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol14-header-status-original>
+            <div class="font-bold text-cyan-100 text-[11px]">2026-10-18 九课当前状态</div>
+            <div class="text-gray-300 leading-relaxed">剩余五课整包已获实际批准并实现及必要隔离验证；当前为九课，不再只四课。见MYSIDIA_REMAINING_FIVE_CONTRACT_2026-10-18.md顶部闭合与docs/verification/mysidia-five；下文四课参数/渠道与旧证据保持历史，新五未改旧四定义。</div>
+            <div class="font-bold text-cyan-100 text-[11px]">2026-10-18 五课规划恢复说明</div>
+            <div class="text-gray-300 leading-relaxed">真人已恢复剩余五课的清单与完整合同，见MYSIDIA_REMAINING_FIVE_CONTRACT_2026-10-18.md。仅规划，所有候选新参数待审、生产仍只开放本文件原四课；下文“缺5暂不开”作为当时实施边界保留，不代表现在未获规划授权。原四课身份／数值／渠道与验证历史均不改。</div>
+          <div class="text-[10px] text-gray-500">按 VOL.14 文首两段状态说明原文照录；本页签仍只展示首版四课，剩余五课的清单不在此补写。</div>
+        </div>
         <div class="md:col-span-3 p-3 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2" data-vol14-a1-table>
           <div class="font-bold text-violet-300 text-sm">📜 VOL.14 A.1 首版四课与三位导师绑定总表（原文展示）</div>
           <div class="text-gray-400 italic">本附录仅对正文已批准并实现的合同条款做结构化速查整理，不修改任何既有法术 ID、价格、MP、分档或保存代际。</div>
