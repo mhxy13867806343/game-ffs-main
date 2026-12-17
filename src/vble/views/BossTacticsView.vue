@@ -969,6 +969,18 @@
             <div class="text-gray-300 text-[11px]">仅存活成员（HP&gt;0）受创；已倒地不追加。ExplodeDamage = TargetMaxHP × 0.40 + BossMagicAttack × 1.2（可受 Protect/Shell/防御姿态/减伤装备削减）。全员归零则同归于尽 Game Over。</div>
             <div class="text-[10px] text-gray-500">按 VOL.19 §8.1 原文展示；下方全员殉爆推演仍非战役结算运行时。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-rose-500/40 space-y-2 lg:col-span-2" data-vol19-detonation-tactics>
+            <div class="font-bold text-rose-200">§8.2 全员波及逻辑与战术博弈应对（原文展示）</div>
+            <div class="text-gray-300 text-[11px]">这一设计彻底杜绝了玩家“残血拼刀、赌命最后一击”的侥幸打法：</div>
+            <div class="text-gray-300 text-[11px]">• 致命同归于尽风险：若玩家全队处于残血状态强行斩杀 Boss，Boss 自爆将直接带走全队存活角色，导致同归于尽判定为 Game Over（战斗失败）！</div>
+            <div class="text-gray-300 text-[11px]">• 破局战术指引：</div>
+            <ol class="pl-4 space-y-0.5 text-gray-300 text-[11px] list-decimal list-inside">
+              <li>控血与斩杀前抬血：在打出致死一击前，必须由白魔法师施放全队大回血（Curaga）；</li>
+              <li>防御减伤准备：全队提前铺设 Protect（护盾）、Shell（魔抗壁障）或开启防御姿态（Defend）；</li>
+              <li>保命被动活用：依赖圣骑士的舍身守护、刺客的假死、或【坚毅不倒 (Last Stand)】锁 1 血被动抵挡殉爆冲击。</li>
+            </ol>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §8.2 原文展示；殉爆结算推演仍非战役结算运行时。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-yellow-500/40 space-y-2 lg:col-span-2" data-vol19-story-choices>
             <div class="font-bold text-yellow-200">§9 战斗内三项剧情抉择（原文展示）</div>
             <div class="text-gray-300 text-[11px]">触发：默认 HP&lt;20% 绝境爆发后的第 1 个回合；ATB 挂起；classic_window 浮现三选项。</div>
