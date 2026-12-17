@@ -344,6 +344,14 @@
               <span v-if="i < vol06TransportLadder.length - 1" class="text-sky-400 font-mono">→</span>
             </template>
           </div>
+          <div class="font-bold text-gray-200 text-[11px]">§1 全维立体交通跃迁图（mermaid 源码照录）</div>
+          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol06-transport-graph>graph TD
+    Feet["双腿徒步探索 (步行/平原)"] --&gt; YChocobo["黄色平原陆行鸟&lt;br/&gt;(无遇敌高速巡航，平原河流限制)"]
+    YChocobo --&gt; Ship["龙首帆船 / 蒸汽火力船&lt;br/&gt;(外海航行，沿岸浅滩停靠)"]
+    Ship --&gt; BChocobo["黑色飞行陆行鸟&lt;br/&gt;(越过山脉与密林，仅可降落于森林)"]
+    BChocobo --&gt; Submarine["潜水艇 (Submersible)&lt;br/&gt;(深海下潜，深海海沟航道与沉船遗迹)"]
+    Submarine --&gt; Airship["魔导飞空艇 (Airship)&lt;br/&gt;(全高度平原/高空飞行，机舱移动生活基地)"]
+    Airship --&gt; SpaceAirship["双月星际改造飞空艇&lt;br/&gt;(突破大气层，航向青之月与红之月)"]</pre>
         </div>
         <div class="font-bold text-emerald-300 text-sm">🐥 §2 陆行鸟四大生态族群与森林网络（原文）</div>
         <div class="text-gray-300">全域分布有 7 处隐秘陆行鸟森林（Chocobo Forests），四大族群各司其职：</div>
@@ -436,6 +444,15 @@
     Riding --&gt; Cutscene: 进入剧情触发区
     Cutscene --&gt; OnFoot: 剧情强制下车</pre>
           <div class="text-[10px] text-gray-500">按 VOL.06 §6.1 原文展示；§6.2 存档字段示例见白皮书，本卡不另造字段。</div>
+          <div class="font-bold text-gray-200 text-[11px]">§6.2 存档字段约定（JSON 原文照录）</div>
+          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol06-save-fields>{
+  "vehicle_unlocks": ["chocobo_yellow", "ship", "chocobo_black", "submarine", "airship"],
+  "vehicle_positions": {
+    "ship": { "map": "world_1", "x": 128, "y": 64 },
+    "airship": { "map": "world_2", "x": 40, "y": 211 }
+  },
+  "current_vehicle": "airship"
+}</pre>
         </div>
         <div class="text-[10px] text-gray-500">以上为 §1～§6 原文展示，不是骑乘、雷达或休息的运行时。</div>
       </div>
