@@ -628,6 +628,12 @@
               <div class="text-gray-300">我方承受与四选一错误惩罚完全相同的极刑矩阵（HP/MP 减半、全属性 50% 压制、即死或混乱剧毒）。</div>
             </div>
           </div>
+          <div class="font-bold text-gray-200 text-[11px]">§4.2 双方胜负结算流程图（mermaid 源码照录）</div>
+          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol12-rps-result-graph>flowchart LR
+    RpsResult{"猜拳对决最终胜负"}
+    
+    RpsResult --&gt;|我方率先胜 2 局| PlayerWin["【我方获胜】&lt;br/&gt;1. 直接击杀目标敌人 (Instant Defeat)&lt;br/&gt;或 2. 造成敌方巨额真伤与全破防瘫痪"]
+    RpsResult --&gt;|敌方率先胜 2 局| EnemyWin["【敌方获胜】&lt;br/&gt;承受等同问答失败的极刑惩罚：&lt;br/&gt;HP/MP折半 + 全属性-50% + 即死/混乱/剧毒"]</pre>
           <div class="text-[10px] text-gray-500">按 VOL.12 §4.1 / §4.2 原文展示；上方对局推演仍是展示台。</div>
         </div>
         <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-fuchsia-500/30 space-y-2 text-xs" data-vol12-slime-family>

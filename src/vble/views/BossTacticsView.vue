@@ -1561,6 +1561,26 @@
           <div class="font-mono text-gray-200 whitespace-pre-wrap text-xs" data-vol18-ac05-note>{{ vol18Ac05Note }}</div>
         </div>
         <div class="text-[10px] text-gray-500">按 VOL.18 §8.2 / MPB-AC-04 / MPB-AC-05 原文展示；不是战斗运行时，也不把 MPB-AC 写成已通过。</div>
+        <div class="font-bold text-gray-200 text-[11px]">§2.4 队伍轮换、阶段整顿与团灭接力流程图（mermaid 源码照录）</div>
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol18-relay-graph>flowchart TD
+    Start([Boss 开战: 选定首发队伍]) --&gt; Combat[当前形态战斗中]
+    Combat --&gt;|当前小队全灭| WipeCheck{是否还有待命队伍?}
+    WipeCheck --&gt;|是: 团灭接力| ForceSwap[待命队伍立刻进场接力&lt;br/&gt;Boss 保持当前形态残血]
+    WipeCheck --&gt;|否: 全军覆没| GameOver([战斗失败 Game Over])
+    ForceSwap --&gt; Combat
+
+    Combat --&gt;|成功击破当前形态| PhaseClear[阶段通关结算]
+    PhaseClear --&gt; FinalCheck{是否为最终形态?}
+    FinalCheck --&gt;|是| Victory([彻底胜利 结算奖励])
+    FinalCheck --&gt;|否| RestUI[战前整顿与换人决策]
+    
+    RestUI --&gt; Choice{玩家决策}
+    Choice --&gt;|保持当前队| NextPhase1[继承状态 迎战下一形态]
+    Choice --&gt;|切换待命队伍| NextPhase2[换上新满状态队伍 迎战]
+    Choice --&gt;|战前补给| Inventory[使用非战斗消耗品回血/回蓝]
+    Inventory --&gt; RestUI
+    NextPhase1 --&gt; Combat
+    NextPhase2 --&gt; Combat</pre>
       </div>
 
 
