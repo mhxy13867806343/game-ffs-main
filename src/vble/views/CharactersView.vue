@@ -270,6 +270,44 @@
           </div>
         </div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol04-portal-section13-original>
+          <div class="font-bold text-cyan-100 text-[11px]">13. 门户站点对照：回忆士碎片池与 Lv&gt;255 推演（非引擎运行时）</div>
+          <div class="text-gray-400 italic">官网英雄传记工坊（v2.2.374）的「成长」页签对照本卷 §5 / §6。它是计算器，<strong class="text-gray-100">不是</strong>战斗内核或存档成长运行时。主角命名对照见《01_WORLD_BIBLE.md》§9，WLD-C02 仍未裁定；本卷 §1「48 职业」与站点职业数差异仍按 §7 口径处理，本批不讨论、不裁定。</div>
+          <ul class="list-disc pl-4 space-y-1 text-gray-300">
+            <li><strong class="text-gray-100">入口</strong>：成长页签 /vble/characters#vol04-hero-growth-studio</li>
+            <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/CharactersView.vue（simCollectedFragments / simPost255StatResult）</li>
+          </ul>
+          <div class="font-bold text-cyan-100 text-[11px]">13.1 已实现（官网推演）</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§5：128 枚碎片，每枚 5 点</td><td class="py-1 pr-2">滑杆 0～128，默认 128；自由点 = 枚数 × 5（满额 640）</td><td class="py-1 pr-2">与 §5 点数规则一致</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§5：五维自由分配</td><td class="py-1 pr-2">界面用一组固定比例做<strong class="text-gray-100">预览折算</strong>：STR = floor(点×0.35)，AGI = floor(点×0.30)，余量合在 VIT/SPR/MAG</td><td class="py-1 pr-2">该 35/30/余量拆分<strong class="text-gray-100">只存在于推演台</strong>，不是 §5 合同。白皮书允许纯敏捷或纯精神等自由分配，推演未提供分维手调。现于职业页按 §5 原文加回忆士定义 / 128 枚碎片 / 5 点自由分配说明；并现于预览下方增加「五维自由分配手调」：按 §5 名称 Strength / Agility / Stamina / Spirit / Magic 各一滑杆与 ± 按钮，合计不得超过可用自由点，超出时截到剩余额度并提示；提供「全部投入」某一维（含纯敏捷、纯精神）与清零。碎片减少导致已分配超过可用时只提示，不自动回收。手调与 35/30 预览互不影响，仍只是展示台</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§5 维度名称</td><td class="py-1 pr-2">预览写 STR / AGI / VIT / SPR / MAG</td><td class="py-1 pr-2">白皮书写 Strength / Agility / Stamina / Spirit / Magic。Stamina 与 VIT 是否同一维，未裁定，只照录</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">VOL.08 §4.3 二周目可继承记忆碎片</td><td class="py-1 pr-2">文案写「NG+ 100% 完整继承，无需重复搜寻」</td><td class="py-1 pr-2">这是对设计条款的说明，不是官网或引擎已跑通二周目的验收</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§6 公式 Stat(L) = Stat(255) + max(1, Δ_last) × (L-255)</td><td class="py-1 pr-2">等级滑杆 255～500、步进 5，默认 320；Δ_last 滑杆 1～80，默认 42；主属性 = 9999 + Δ_last × (L-255)</td><td class="py-1 pr-2">与公式一致。500 只是滑杆上限，不是合同等级帽。未模拟 Lv1～255 的 S 型曲线</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§6：Lv255 标称属性 9999、HP 65535，废除 9999 截断</td><td class="py-1 pr-2">主属性从 9999 起算；HP 显示为 65535 + Δ_last × 6 × (L-255)</td><td class="py-1 pr-2"><strong class="text-gray-100">HP 的 ×6 只在推演台里</strong>，§6 要求各属性用各自的 Δ_last，并未规定 HP 增量等于主属性增量的 6 倍。默认 L=320、Δ=42 时，主属性 12,729、HP 81,915，其中 HP 含该推演乘数</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">13.2 未纳入或不得误读</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">128 枚碎片的具体分布（古战场、墓碑等）</td><td class="py-1 pr-2">§5</td><td class="py-1 pr-2">官网只有枚数滑杆，无地图点位</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">引擎是否已废除 9999 截断并接入该公式</td><td class="py-1 pr-2">§6 正文称「本引擎」</td><td class="py-1 pr-2">本推演台不能代替引擎验收</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">把 35/30 预览或 HP×6 写成成长合同</td><td class="py-1 pr-2">无</td><td class="py-1 pr-2">禁止</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">13.3 门户推演验收对照</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网推演台）</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">MEM-PORTAL-01</td><td class="py-1 pr-2">128 枚对应 640 点</td><td class="py-1 pr-2">滑杆到 128 时显示 640 pts；到 0 时为 0</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">MEM-PORTAL-02</td><td class="py-1 pr-2">默认超限算例按源码公式</td><td class="py-1 pr-2">L=320、Δ=42 时主属性为 12,729；HP 栏为 81,915（含推演用的 ×6，不是 §6 另给的合同乘数）</td></tr>
+            </tbody>
+          </table></div>
+        <div class="text-[10px] text-gray-500">按 VOL.04 §13 原文照录；门户对照说明，展示不代表验收已通过。</div>
+      </div>
     </div>
 
     <!-- 阵营切换 -->

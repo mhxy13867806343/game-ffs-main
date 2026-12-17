@@ -1858,6 +1858,80 @@
           </div>
         </div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol04-portal-section12-original>
+          <div class="font-bold text-cyan-100 text-[11px]">12. 门户站点对照：跨职业融合技与青魔法研习推演台（非引擎运行时）</div>
+          <div class="text-gray-400 italic"><strong class="text-gray-100">口径必须分开</strong>：本节只记录官网已交付的规则推演台，用于对照本卷 §3 / §4。它们<strong class="text-gray-100">不是</strong>战斗引擎运行时。调合配方双源与 ECO-C03 已在《05_EQUIPMENT_ECONOMY.md》§9 交代，此处不重复。同页更早的「跨职业羁绊融合技」展台不属于本条 §3 对照。</div>
+          <div class="font-bold text-cyan-100 text-[11px]">12.1 已实现：融合技 6 式觉醒与倍率推演（v2.2.377）</div>
+          <ul class="list-disc pl-4 space-y-1 text-gray-300">
+            <li><strong class="text-gray-100">入口</strong>：召唤兽页 /vble/summons#vol04-fusion-sq01-studio</li>
+            <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/SummonsView.vue（vol04FusionAbilities / fusionVerdict）</li>
+          </ul>
+          <div class="text-gray-300 leading-relaxed">六式名称、前置、消耗与效果文案与 §3 表一致。觉醒判定为：前置 A、前置 B（界面标明「同场战斗触发」）均勾选，且资源足够。</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">融合技</th><th class="py-1 pr-2">资源检查（源码）</th><th class="py-1 pr-2">倍率伤害推演</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">FUS-01</td><td class="py-1 pr-2">魔法剑·核爆乱打</td><td class="py-1 pr-2">当前 MP ≥ 40（滑杆 0～120，默认 80）</td><td class="py-1 pr-2"><strong class="text-gray-100">有</strong>：round(基准 × 8.0)。基准滑杆 100～9,999，步进 100，默认 2,000 → 显示 16,000</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">FUS-02</td><td class="py-1 pr-2">至高终焉核爆</td><td class="py-1 pr-2">当前 MP ≥ 64</td><td class="py-1 pr-2"><strong class="text-gray-100">无</strong>：白皮书未给数值倍率，只展示效果文案</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">FUS-03</td><td class="py-1 pr-2">天使圣灵洗礼</td><td class="py-1 pr-2">当前 MP ≥ 50</td><td class="py-1 pr-2">无数值倍率，只展示效果文案</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">FUS-04</td><td class="py-1 pr-2">虚空百裂居合</td><td class="py-1 pr-2">mpCost 为 0，走 MP 滑杆；当前 MP &lt; 0 永假，故只要前置成立即通过</td><td class="py-1 pr-2">无数值倍率，只展示效果文案</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">FUS-05</td><td class="py-1 pr-2">龙王破灭击</td><td class="py-1 pr-2">当前 MP ≥ 75</td><td class="py-1 pr-2"><strong class="text-gray-100">有</strong>：round(基准 × 5.5)。默认 2,000 → 显示 11,000</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">FUS-06</td><td class="py-1 pr-2">神丹破限</td><td class="py-1 pr-2">不走 MP，改为勾选「背包持有 圣水 ×1 + 龙牙 ×1」</td><td class="py-1 pr-2">无数值倍率，只展示效果文案</td></tr>
+            </tbody>
+          </table></div>
+          <div class="text-gray-300 leading-relaxed">界面注明：推演值 = 基准伤害 × 白皮书倍率，<strong class="text-gray-100">未计入</strong>防御、属性抗性与伤害上限；也未把 8.0x 拆成 4 段逐击。</div>
+          <div class="text-gray-300 leading-relaxed">同工坊底部有 VOL.07 §5 SQ-01「海龙西尔多拉」数据卡，合同在《07_SIDEQUESTS_SECRETS.md》，本卷不展开。</div>
+          <div class="font-bold text-cyan-100 text-[11px]">12.2 已实现：青魔法研习规则与等级链（v2.2.375，经 v2.2.377 按 §4 原文校正）</div>
+          <ul class="list-disc pl-4 space-y-1 text-gray-300">
+            <li><strong class="text-gray-100">入口</strong>：道具与炼金页同一工坊的后半段 /vble/items#vol04-vol05-alchemy-bluemagic-studio（前半调合账本见 VOL.05 §9，不在此重复）</li>
+            <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/ItemsView.vue（blueMagicCoreSpells / blueLearnValidation / blueComboResult）</li>
+            <li><strong class="text-gray-100">校正要点</strong>（v2.2.377）：研习规则改为「装备学习的队员亲身受击 + 当前行动结算后存活 + 辅助类须魔兽使操纵」；效果名称对齐 §4.2；去掉无出处的来源怪物与「吸血」条目</li>
+          </ul>
+          <div class="text-gray-300 leading-relaxed">精选 5 门（不是 §4.2 所说的全部 30 门）与白皮书代表技一致：白风、强力守护 为辅助类，须勾选「魔兽使【操纵】诱导」才能形成受击；千针刺、黑之冲击、等级5即死 为常规受击。§4.1 举例的「生体突破」未出现在本推演台。现已加入，见 §12.3。</div>
+          <div class="text-gray-300 leading-relaxed">开关与源码判定顺序：</div>
+          <ul class="list-disc pl-4 space-y-1 text-gray-300">
+            <li>1. 未装备【学习】→ 失败（对应 §4.1 第 1 款的装备前提）</li>
+            <li>2. 若该术 requiresControl 且未勾选【操纵】→ 「无法触发受击」（对应 §4.1 第 3 款）</li>
+            <li>3. 未被该法术亲身命中 → 失败（§4.1 第 1 款的受击）</li>
+            <li>4. 当前行动结算后未存活 → 失败（§4.1 第 2 款）</li>
+            <li>5. 以上均满足 → 习得成功</li>
+          </ul>
+          <div class="text-gray-300 leading-relaxed">界面把「装备学习」与「亲身命中」分成两个开关，是推演拆分，不是把 §4.1 改写成四条合同。</div>
+          <div class="text-gray-300 leading-relaxed">等级链推演（默认初始 Lv.62、龙之力 1 次、黑之冲击 1 次）：</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">项目</th><th class="py-1 pr-2">源码行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">初始等级</td><td class="py-1 pr-2">滑杆 10～99，默认 62</td><td class="py-1 pr-2">仅用于本推演，不是敌人官方等级表</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">药师【龙之力】</td><td class="py-1 pr-2">0～2 次，每次 +20</td><td class="py-1 pr-2">引用 VOL.05 §2 的 +20，配方对照见该卷 §9</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">【黑之冲击】</td><td class="py-1 pr-2">0～3 次，每次 max(1, floor(Lv / 2))</td><td class="py-1 pr-2">「向下取整且不低于 1」是推演约定；§4.2 只写「减半」，未规定取整</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><strong class="text-gray-100">实际计算顺序</strong></td><td class="py-1 pr-2"><strong class="text-gray-100">先</strong>按次数做龙之力 +20，<strong class="text-gray-100">再</strong>按次数做黑之冲击减半</td><td class="py-1 pr-2">默认轨迹为 62 → 82 → 41（41 mod 5 = 1，不触发必杀）。界面导语先写黑之冲击再写龙之力，但轨迹以源码顺序为准</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">必杀判定</td><td class="py-1 pr-2">最终 Lv % 5 === 0</td><td class="py-1 pr-2">对齐 §4.2「等级为 5 的倍数」</td></tr>
+            </tbody>
+          </table></div>
+          <div class="text-gray-300 leading-relaxed">§4.2 并未规定「先加 20 再减半」或相反顺序是战斗合同；不得把上述源码顺序写成已裁定的引擎规则。</div>
+          <div class="font-bold text-cyan-100 text-[11px]">12.3 未纳入本批推演台（勿当成官网已可玩或已裁定）</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">条款或对象</th><th class="py-1 pr-2">权威出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">战斗中「同时触发技能即自动觉醒」、真实 MP/道具扣除、防御与抗性、即死概率、HP 上限永久翻倍至 99999 等运行时</td><td class="py-1 pr-2">§3</td><td class="py-1 pr-2">官网只做条件勾选与倍率乘法，无战斗时序。现于职业页按 §3 原文加六式融合技表；并现于倍率推演下方加战斗时序推演：「在战斗中结算一次」按前置是否同时触发决定是否自动觉醒；觉醒后扣除对应 MP 或 1 圣水 + 1 龙牙并显示扣后余量，再按 §3 表结算效果。FUS-01 写明无视防御；FUS-04 可勾选不死免疫者，改为受 9999 物理贯穿伤，否则只说明 70% 概率即死判定、不掷随机；FUS-06 显示 HP 上限永久翻倍至 99999。防御与抗性的减免数值文档未给出</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">其余约 25 门青魔法、以及 §4.1 举例但未列入 §4.2 精选的「生体突破」</td><td class="py-1 pr-2">§4.1 / §4.2</td><td class="py-1 pr-2">未进入本验证器。现于精选 5 门按钮后加「生体突破」按钮：按 §4.1 归为辅助类，须勾选「魔兽使【操纵】诱导」才能形成受击；效果与参数文档未给出，不补写。其余约 25 门仍未进入。现于职业页 §4.1 说明卡下方按 §4.2 原文加列出的 5 门精选代表说明卡；其余门数文档未列出，不补写</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">黑之冲击「减半」的取整方式，以及与龙之力的施放顺序</td><td class="py-1 pr-2">§4.2；龙之力在 VOL.05 §2</td><td class="py-1 pr-2">仅有推演实现，尚未裁定为合同</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SQ-01 西尔多拉支线步骤与验收</td><td class="py-1 pr-2">VOL.07 §5</td><td class="py-1 pr-2">本卷只指出同工坊有数据卡，不在此扩写</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">12.4 门户推演验收对照</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网推演台，而非引擎）</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">FUS-PORTAL-01</td><td class="py-1 pr-2">六式名称、前置与消耗与 §3 一致</td><td class="py-1 pr-2">六张卡片可对上 §3 表，含 40 / 64 / 50 / 0 / 75 MP 与「1 圣水 + 1 龙牙」</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">FUS-PORTAL-02</td><td class="py-1 pr-2">仅 8.0x 与 5.5x 做伤害乘法</td><td class="py-1 pr-2">核爆乱打、龙王破灭击显示倍率结果；其余四式提示白皮书未给数值倍率</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">FUS-PORTAL-03</td><td class="py-1 pr-2">缺前置或资源不足则不觉醒</td><td class="py-1 pr-2">取消前置 A/B，或 MP 低于消耗，或神丹破限未持有素材，均显示未觉醒 / 资源不足</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">BLUE-PORTAL-01</td><td class="py-1 pr-2">辅助类无【操纵】不能形成受击</td><td class="py-1 pr-2">选白风或强力守护，取消「操纵」后提示无法触发受击</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">BLUE-PORTAL-02</td><td class="py-1 pr-2">结算后死亡不能领悟</td><td class="py-1 pr-2">装备学习且已受击，但取消「结算后存活」，提示习得失败</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">BLUE-PORTAL-03</td><td class="py-1 pr-2">默认等级链按源码顺序计算</td><td class="py-1 pr-2">默认 62、+20 一次、减半一次，轨迹为 62→82→41，判定为尚未命中 5 的倍数</td></tr>
+            </tbody>
+          </table></div>
+        <div class="text-[10px] text-gray-500">按 VOL.04 §12 原文照录；门户对照说明，展示不代表验收已通过。</div>
+      </div>
     </div>
 
   </div>

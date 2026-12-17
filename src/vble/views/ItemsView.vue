@@ -1767,6 +1767,66 @@
           </div>
         </div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol05-portal-section9-original>
+          <div class="font-bold text-cyan-100 text-[11px]">9. 门户站点对照：禁忌调合双源账本与战中推演台（非引擎运行时）</div>
+          <div class="text-gray-400 italic"><strong class="text-gray-100">口径必须分开</strong>：本节只记录官网文档站已交付的<strong class="text-gray-100">规则对照与数值推演台</strong>，用于展示本卷 §2 六条禁忌调合、以及它们与站点数据源 src/vble/config/mixRecipes.ts 的差异。它<strong class="text-gray-100">不是</strong>战斗引擎中的调合运行时，也<strong class="text-gray-100">不得</strong>被读成已经关闭 §7 <strong class="text-gray-100">ECO-C03</strong>（该冲突仍待策划裁定「合并为一张权威配方表」）。</div>
+          <div class="text-gray-300 leading-relaxed">同页另有更早的「药剂师调合大典 / 即时调合反应炉」等工坊，其配方与个别「Lv.255」等表述<strong class="text-gray-100">不属于</strong>本条 §2 合同对照；读者应以锚点 vol04-vol05-alchemy-bluemagic-studio 为准，勿与那些旧工坊混读。</div>
+          <div class="font-bold text-cyan-100 text-[11px]">9.1 已实现（官网推演台，v2.2.375，并经 v2.2.377 按原文校正）</div>
+          <ul class="list-disc pl-4 space-y-1 text-gray-300">
+            <li><strong class="text-gray-100">入口</strong>：道具与炼金页 /vble/items#vol04-vol05-alchemy-bluemagic-studio</li>
+            <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/ItemsView.vue（常量 vol05ForbiddenMixes / mixSimResult）</li>
+            <li><strong class="text-gray-100">站点对照源</strong>：src/vble/config/mixRecipes.ts（6 条，与 §2 名称、素材均不同，见 ECO-C03）</li>
+            <li><strong class="text-gray-100">发布记录</strong>：站点更新日志 v2.2.375（2026-11-07）首次交付；v2.2.377 按本卷 §2 原文校正效果文案，并去掉无出处的 Lv.255、19,998 上限等表述</li>
+          </ul>
+          <div class="text-gray-300 leading-relaxed">推演台以白皮书 §2 为卡片主数据，逐条标注与 mixRecipes.ts 的关系，<strong class="text-gray-100">不擅自合并两表</strong>：</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">推演台编号</th><th class="py-1 pr-2">白皮书 §2 产出</th><th class="py-1 pr-2">素材 A + B（与 §2 一致）</th><th class="py-1 pr-2">官网对站点源的标注</th><th class="py-1 pr-2">点击后实际改写的数字</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">MIX-F01</td><td class="py-1 pr-2">生体龙之灵药</td><td class="py-1 pr-2">回复药 + 龙之牙</td><td class="py-1 pr-2">近似：巨人之药（巨人之血 + 圣水）；效果相近，名称与素材不同，待合并</td><td class="py-1 pr-2">战中 HP 上限 = 基础最大 HP × 2</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">MIX-F02</td><td class="py-1 pr-2">龙之力 (Dragon Power)</td><td class="py-1 pr-2">圣水 + 龙之牙</td><td class="py-1 pr-2">站点无对应条目</td><td class="py-1 pr-2">战中生效 Lv = 基础等级 + 20</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">MIX-F03</td><td class="py-1 pr-2">生命祝福 (Life Shield)</td><td class="py-1 pr-2">凤凰尾羽 + 圣水</td><td class="py-1 pr-2">近似：诸神护佑药剂（万灵药 + 凤凰尾羽）；同为复活系，但效果与素材不同</td><td class="py-1 pr-2">三个数字栏不改写，只保留文案：「复活倒地队员并挂上自动复活」</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">MIX-F04</td><td class="py-1 pr-2">法力超频 (Dragon MP)</td><td class="py-1 pr-2">以太 + 龙之牙</td><td class="py-1 pr-2">站点无对应条目</td><td class="py-1 pr-2">三个数字栏不改写，只保留文案：「MP 上限翻倍、法术 MP 消耗减半，持续整场」</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">MIX-F05</td><td class="py-1 pr-2">生铁硬化 (Iron Wall)</td><td class="py-1 pr-2">毒消 + 龟壳</td><td class="py-1 pr-2">站点无对应条目</td><td class="py-1 pr-2">战中 DEF 倍率显示为 3.00x (+200%)</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">MIX-F06</td><td class="py-1 pr-2">黑暗之光 (Dark Mist)</td><td class="py-1 pr-2">眼药 + 龙之牙</td><td class="py-1 pr-2">近似：暗影死神毒雾（毒眼泪 + 黑暗之粉；致盲 / 猛毒 / 沉默，与本条不同）</td><td class="py-1 pr-2">三个数字栏不改写，只保留文案：敌全场 80% 盲目 + 沉默 + 减速</td></tr>
+            </tbody>
+          </table></div>
+          <div class="text-gray-300 leading-relaxed">滑动控件与显示范围（以校正后源码为准，不是白皮书公式）：</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">控件 / 显示</th><th class="py-1 pr-2">源码行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">受调合目标基础等级</td><td class="py-1 pr-2">滑杆 1～99，默认 52</td><td class="py-1 pr-2">仅 MIX-F02 在显示上 +20；<strong class="text-gray-100">没有</strong> Lv.255 上限</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">基础最大 HP</td><td class="py-1 pr-2">滑杆 min=1,000、属性 max=9,999、步进 250，默认 6,500</td><td class="py-1 pr-2">仅 MIX-F01 在显示上 ×2。步进格子最右为 9,750（翻倍显示 19,500）。9,999 不在 1,000+250n 格子上，因而 19,998 不是默认可复现输入；即便个别浏览器把端点拖到 9,999，也只是「当前值×2」的显示，<strong class="text-gray-100">不是</strong>白皮书规定的 HP 上限。滑杆不能低于 1,000</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">基础最大 MP</td><td class="py-1 pr-2">Math.round(基础最大 HP × 0.14)，只读</td><td class="py-1 pr-2">该 0.14 换算只存在于推演台，本卷未给出此公式，不得写成合同</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">三个结果栏</td><td class="py-1 pr-2">战中生效 Lv、战中 HP 上限、战中 DEF 倍率</td><td class="py-1 pr-2">只对 F01 / F02 / F05 改数字；F03 / F04 / F06 的复活、MP 减半、80% 三重压制等效果目前只有文案，没有独立数值窗。现于模拟器下方加独立效果窗：「对目标使用」在目标倒地时复活并挂上自动复活；F04 显示 MP 上限为基础最大 MP 的 2 倍、示例法术消耗减半、持续整场（奇数减半的取整方式不裁定）；F06 显示对敌全场 80% 概率附加盲目 + 沉默 + 减速，不掷随机。上方三个数字栏不改写</td></tr>
+            </tbody>
+          </table></div>
+          <div class="text-gray-300 leading-relaxed">同页该工坊后半还有 VOL.04 §4 青魔法研习验证器与「黑之冲击 ÷2 × 龙之力 +20 → 等级5即死」推演，合同正文在《04_JOB_SYSTEM.md》，不在本卷展开，以免两卷重复维护。</div>
+          <div class="font-bold text-cyan-100 text-[11px]">9.2 未纳入本推演台或仍待裁定（勿当成官网已可玩或已经统一口径）</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">条款或对象</th><th class="py-1 pr-2">权威出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">将 §2 与 mixRecipes.ts 合并为一张权威配方表</td><td class="py-1 pr-2">§7 ECO-C03</td><td class="py-1 pr-2"><strong class="text-gray-100">仍待策划裁定</strong>。推演台只展示差异，不关闭清单；ECO-AC-06 仍要求全部冲突关闭前不发布经济数值版本</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">站点源其余 3 条：圣水炸弹（圣水 + 以太）、龙之吐息（龙之牙 + 烈火之卷）、生命灵药（恢复药 + 以太）</td><td class="py-1 pr-2">mixRecipes.ts</td><td class="py-1 pr-2">推演台卡片未做反向映射；不得把它们写成 §2 的别名，也不得在裁定前删除或改写任一侧。现于 §2 六卡矩阵下方加反向映射三卡：名称、素材、效果与 tier 按 mixRecipes.ts 原文照录，并标注 §2 无同名同素材条目</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">「恢复药」与本卷「回复药」用字是否同一道具</td><td class="py-1 pr-2">站点生命灵药 vs §2 回复药</td><td class="py-1 pr-2">未裁定，本对照只按原文照录</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">生体龙之灵药「瞬时补满全部 HP」、生命祝福的复活 / Reraise、法力超频的 MP 上限与消耗减半、黑暗之光 80% 判定、生铁硬化的免疫击飞 / 打退硬直</td><td class="py-1 pr-2">§2 功效栏</td><td class="py-1 pr-2">官网目前主要是文案对照；数字栏只覆盖 HP 上限翻倍、等级 +20、物防 3.00x。现于独立效果窗补上 MIX-F01：当前 HP 滑杆 +「使用生体龙之灵药」后显示上限翻倍并瞬时补满；MIX-F05：「使用生铁硬化」后「受到击飞 / 打退硬直」显示免疫。F03 / F04 / F06 已有独立效果窗。展示台不改写上方三个数字栏</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">战斗中实际消耗两件素材、成功率、持续回合、能否对敌人施放等战斗时序</td><td class="py-1 pr-2">本卷未另给引擎合同；§2 只写「战斗中将两件普通道具瞬时融合」</td><td class="py-1 pr-2">官网推演台无背包扣减与战斗时序</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">同页更早调合工坊中的 Lv.255、其他配方名与「即时反应炉」演示</td><td class="py-1 pr-2">ItemsView.vue 其他区块</td><td class="py-1 pr-2">不属于本条 §2 对照，不在此追认或改写</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">9.3 门户推演验收对照</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网推演台，而非引擎，亦不视为关闭 ECO-C03）</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-PORTAL-01</td><td class="py-1 pr-2">六条 §2 配方名称、素材、效果与白皮书一致</td><td class="py-1 pr-2">六张卡片分别显示生体龙之灵药、龙之力、生命祝福、法力超频、生铁硬化、黑暗之光，素材与功效可对上 §2 表</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-PORTAL-02</td><td class="py-1 pr-2">双源差异被显式标出且保持「待合并」</td><td class="py-1 pr-2">横幅写明两边各 6 条、名称与素材不同、待合并；F02 / F04 / F05 标注站点无对应；F01 / F03 / F06 标注近似但素材或效果不同</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-PORTAL-03</td><td class="py-1 pr-2">生体龙之灵药只把 HP 上限翻倍显示</td><td class="py-1 pr-2">默认基础 6,500 时，战中 HP 上限显示 13,000；切换到其他秘方后回到 6,500</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-PORTAL-04</td><td class="py-1 pr-2">龙之力只把战中等级 +20</td><td class="py-1 pr-2">默认基础 Lv.52 时，生效等级为 72；不是 255，也没有截断到 99</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-PORTAL-05</td><td class="py-1 pr-2">生铁硬化显示 3.00x（+200%）</td><td class="py-1 pr-2">选中 MIX-F05 时 DEF 栏为 3.00x (+200%)，其余秘方为 1.00x (基准)</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-PORTAL-06</td><td class="py-1 pr-2">无出处上限不得作为合同出现</td><td class="py-1 pr-2">等级滑杆 1～99。HP 滑杆 min=1,000、步进 250，默认 6,500（F01 显示 13,000）；步进最右为 9,750（翻倍 19,500）。属性虽写 max=9,999，但该值不在格子上，不得把 9,999 或 19,998 写成可稳定复现的输入，更不能当成白皮书上限</td></tr>
+            </tbody>
+          </table></div>
+        <div class="text-[10px] text-gray-500">按 VOL.05 §9 原文照录；门户对照说明，展示不代表验收已通过。ECO-C01～C04 仍待裁定。</div>
+      </div>
     </div>
   </div>
 </template>

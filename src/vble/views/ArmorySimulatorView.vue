@@ -2802,6 +2802,67 @@
         </div>
         <div class="text-[10px] text-gray-500">主手与副手 ATK 沿用上方双持校验的分开展示（默认主手 2005 为 26、副手 2004 为 24），不加总。伤害数值、命中判定不在本推演计算。展示台不是战斗运行时。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol04-portal-section11-original>
+          <div class="font-bold text-cyan-100 text-[11px]">11. 门户站点对照：真双持与转职推演台（非引擎运行时）</div>
+          <div class="text-gray-400 italic"><strong class="text-gray-100">口径必须分开</strong>：本节只记录官网文档站已交付的<strong class="text-gray-100">规则推演台</strong>，用于对照本卷 §8.3 / §9 / §10 与《15_NINJA_TEACHING.md》§3。它<strong class="text-gray-100">不是</strong> Godot / 引擎战斗运行时，也不能替代忍者传承 v1 在引擎侧的隔离实现（该实现状态以 VOL.15 文首与附录 A 为准）。</div>
+          <div class="font-bold text-cyan-100 text-[11px]">11.1 条款出处（避免章节号误引）</div>
+          <div class="text-gray-300 leading-relaxed">官网更新日志与推演台标题曾把「二刀流须空置盾槽」写成「VOL.04 §8.3」。准确出处如下，后续引用应写清款次，不要把 §8.3 整节当成双持专章。</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">读者看到的规则</th><th class="py-1 pr-2">权威出处</th><th class="py-1 pr-2">说明</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">二刀流等被动在自由人 / 模仿士上常驻，但仍须空置盾槽</td><td class="py-1 pr-2">本卷 <strong class="text-gray-100">§8.3 第 3 款</strong></td><td class="py-1 pr-2">§8.3 标题是「Master 继承规则」，盾槽只是装备前置示例</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">转职仅限非战斗；不兼容装备卸入背包不丢失；HP/MP 按比例换算、向下取整且 ≥1；剧情锁定入口置灰；无金币代价；AP 按职业独立保存</td><td class="py-1 pr-2">本卷 <strong class="text-gray-100">§9</strong>，验收 <strong class="text-gray-100">JOB-AC-05 / JOB-AC-06</strong></td><td class="py-1 pr-2">推演台以骑士持巨盾转黑魔导士为默认案例</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">主副手均须位于 2003 / 2004 / 2005 / 2053；offhand_weapon 与盾互斥；普攻逐手 1.0x、两刀攻击力不加总</td><td class="py-1 pr-2"><strong class="text-gray-100">VOL.15 §3 / 附录 A.2</strong></td><td class="py-1 pr-2">这是首版政策，不是所有 two_hand=false 的单手武器都已开放双持</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">11.2 已实现（官网推演台，v2.2.378）</div>
+          <ul class="list-disc pl-4 space-y-1 text-gray-300">
+            <li><strong class="text-gray-100">入口</strong>：配装模拟器 /vble/armory#vol04-vol15-dualwield-jobswitch-studio</li>
+            <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/ArmorySimulatorView.vue（锚点 vol04-vol15-dualwield-jobswitch-studio）</li>
+            <li><strong class="text-gray-100">发布记录</strong>：站点更新日志 v2.2.378（2026-11-07）</li>
+          </ul>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">模块</th><th class="py-1 pr-2">官网已交付的对照能力</th><th class="py-1 pr-2">对应合同</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">双持装配校验</td><td class="py-1 pr-2">须同时满足：已习得【二刀流】、盾槽空置、主副手都在四 ID 白名单内；任一项失败则拒绝装配、维持单持</td><td class="py-1 pr-2">VOL.15 §3；本卷 §8.3 第 3 款</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">白名单与反例</td><td class="py-1 pr-2">四件首版武器名称 / 攻击力与 VOL.15 一致：2003 秘银匕首 10、2004 波刃匕首 24、2005 空气匕首 26、2053 短剑 7；提供「其他单手武器」与 2010（two_hand=true）作为拒绝样例，不得凭名称、类型或 two_hand=false 自动纳入</td><td class="py-1 pr-2">VOL.15 §3</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">逐手展示</td><td class="py-1 pr-2">校验通过后分别展示主手 ATK 与副手 ATK，并写明两刀<strong class="text-gray-100">不加总</strong>为单一攻击力；各手倍率按 1.0x 文案展示</td><td class="py-1 pr-2">VOL.15 §3「两手结算与行动」</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">转职时机与剧情锁</td><td class="py-1 pr-2">勾选「处于战斗中」则拒绝，提示仅可在非战斗状态下于菜单「职业」页转职；勾选「剧情段落锁定职业」则入口置灰并提示原因</td><td class="py-1 pr-2">本卷 §9</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">装备卸入背包</td><td class="py-1 pr-2">默认案例：骑士穿戴巨盾、骑士剑、2003 秘银匕首、布衣 → 转黑魔导士时，巨盾与骑士剑卸入背包且不丢失，匕首与布衣保留</td><td class="py-1 pr-2">本卷 §9、JOB-AC-05</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">HP 比例换算</td><td class="py-1 pr-2">按 floor(当前HP × 新上限 / 旧上限) 且结果 ≥ 1，不回满。默认 50%：骑士上限 1800（900/1800）→ 黑魔导士上限 1100（550/1100）</td><td class="py-1 pr-2">本卷 §9、JOB-AC-06</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">代价与 AP</td><td class="py-1 pr-2">成功转职后提示：无金币代价，各职业 AP 独立保存</td><td class="py-1 pr-2">本卷 §9</td></tr>
+            </tbody>
+          </table></div>
+          <div class="text-gray-400 italic">职业 HP 上限与装备可用职业是推演示例数据（界面已注明），用于演示 JOB-AC-05 / JOB-AC-06 与 VOL.15 job_limit 为空的 2003，<strong class="text-gray-100">不是</strong>全量职业数值表。</div>
+          <div class="font-bold text-cyan-100 text-[11px]">11.3 未纳入本推演台（仍属设计或引擎合同，勿当成官网已可玩）</div>
+          <div class="text-gray-300 leading-relaxed">下列条款在白皮书或引擎隔离实现中有效，但 <strong class="text-gray-100">v2.2.378 官网推演台尚未覆盖</strong>。读者或后续批次不得把它们写成「门户已实装」。</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">条款</th><th class="py-1 pr-2">权威出处</th><th class="py-1 pr-2">当前官网状态</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">MP 按新旧上限比例换算、向下取整且 ≥ 1</td><td class="py-1 pr-2">本卷 §9</td><td class="py-1 pr-2">转职卡下方有独立 MP 三滑杆（当前/旧上限/新上限）；默认 100/200→120 得 60。输入不是职业合同上限</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">副手从背包实扣 1、同 ID 双持需 2 份实体；满 9999 堆叠放不回则整笔拒绝；读档不重复扣减或补发</td><td class="py-1 pr-2">VOL.15 §3 / A.2</td><td class="py-1 pr-2">未做库存记账。现于双持与转职两栏下方加库存记账推演：主手 / 副手装备所选武器时背包实扣 1，换装退旧 1，旧武器堆叠满 9999 放不回则整笔拒绝；同 ID 双持演示背包 2→主手后 1→副手后 0，背包不足则拒绝；卸下不要求仍已学；「保存」后「读档」直接恢复库存和两槽，不再次扣 / 补发；同槽同 ID 为幂等</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">封存态：缺二刀流严格 true 旗时保留副手实体、可卸下，但提供 0 攻击 / 0 元素 / 0 被动，且仍与盾互斥</td><td class="py-1 pr-2">VOL.15 A.2</td><td class="py-1 pr-2">未做封存态开关。现于库存记账推演下方加封存态推演：「加载存档」在缺二刀流严格 true 旗时以封存态加载，显示保留副手槽实体、0 攻击 / 0 元素 / 0 被动；可正常卸下，背包满 9999 则不卸不丢；有封存副手时装盾被拒；封存态下尝试新穿戴被拒；Story 切换旗值后状态按严格 bool 动态变化</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">普攻中途停止：主手 MISS 可出副手；目标已死、施术者反弹倒地或资格失效时停止副手</td><td class="py-1 pr-2">VOL.15 §3 / A.2</td><td class="py-1 pr-2">仅展示通过校验后的 ATK 数字，无战斗时序。现于封存态推演下方加普攻逐手时序推演：命令选普通「攻击」/ 非普攻命令 / 反击 / 混乱攻击，主手结果选命中、MISS、目标首击已死、施术者反弹倒地、不能行动、资格或装备计划失效；MISS 且双方仍有效可出副手，目标已死或施术者倒地等停止副手；非普攻、反击、混乱不自动双击；整次只花一次 ATB 行动</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">授课窗口、六个严格 bool 旗、五门永久忍术 90 / 18</td><td class="py-1 pr-2">VOL.15 §2 / §4 / A.1 / A.3</td><td class="py-1 pr-2">本推演台不涉及教学与忍术</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">真实全量职业 HP/MP 上限与装备兼容总表</td><td class="py-1 pr-2">本卷 §1 / 站点 jobsConfig.ts</td><td class="py-1 pr-2">仅 4 个示例职业（骑士、黑魔导士、忍者、白魔法师）</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">11.4 门户推演验收对照</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网推演台，而非引擎）</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">JOB-PORTAL-01</td><td class="py-1 pr-2">四 ID 白名单拒绝名单外武器</td><td class="py-1 pr-2">主手或副手选「其他单手武器」或 2010，装配校验失败</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">JOB-PORTAL-02</td><td class="py-1 pr-2">盾槽与副手互斥</td><td class="py-1 pr-2">勾选「盾槽已装备盾牌」后，即使四 ID 合法且已习得二刀流，仍拒绝双持</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">JOB-PORTAL-03</td><td class="py-1 pr-2">未习得二刀流不可副手</td><td class="py-1 pr-2">取消「已习得【二刀流】」后拒绝装配</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">JOB-PORTAL-04</td><td class="py-1 pr-2">两刀攻击力不加总</td><td class="py-1 pr-2">默认主手 2005(26) / 副手 2004(24) 通过校验时，分别显示 26 与 24，而不是 50</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">JOB-PORTAL-05</td><td class="py-1 pr-2">战斗中不可转职</td><td class="py-1 pr-2">勾选「处于战斗中」后转职被拒绝</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">JOB-PORTAL-06</td><td class="py-1 pr-2">剧情锁入口置灰</td><td class="py-1 pr-2">勾选「剧情段落锁定职业」后提示入口置灰</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">JOB-PORTAL-07</td><td class="py-1 pr-2">骑士巨盾转黑魔导士卸入背包</td><td class="py-1 pr-2">默认骑士 → 黑魔导士时，巨盾与骑士剑显示「卸入背包」，匕首与布衣「保留装备」</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">JOB-PORTAL-08</td><td class="py-1 pr-2">HP 50% 向下取整不回满</td><td class="py-1 pr-2">骑士 1800 的 50%（900）转为黑魔导士 1100 后为 550 / 1100，不是 1100 / 1100</td></tr>
+            </tbody>
+          </table></div>
+        <div class="text-[10px] text-gray-500">按 VOL.04 §11 原文照录；门户对照说明，展示不代表验收已通过。</div>
+      </div>
     </div>
 
 

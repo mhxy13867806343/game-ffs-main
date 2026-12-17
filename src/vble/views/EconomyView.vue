@@ -739,6 +739,44 @@
         </table></div>
       <div class="text-[10px] text-gray-500">按 VOL.16 §11～§11.3 原文照录；门户对照说明，展示不代表验收已通过。本卷正文仍是只规划合同。</div>
     </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol05-portal-section11-original>
+          <div class="font-bold text-cyan-100 text-[11px]">11. 门户站点对照：掷金击与 50% 回购测算（非引擎运行时）</div>
+          <div class="text-gray-400 italic">官网经济页工坊（v2.2.363，#vol05-vol16-contract-studio）右栏对照本卷 §5.3 / §6。它是滑杆计算器，<strong class="text-gray-100">不是</strong>战斗指令或商店出售运行时，也<strong class="text-gray-100">不能</strong>把台上的 ECO-AC-01 / 02 / 05 标签写成验收已通过。左栏 29 件传奇与四石板额度演示见《16_TAIL_EXCHANGE.md》<strong class="text-gray-100">§11</strong>，本节不重复那张分类卡，也不改写本卷 <strong class="text-gray-100">§9</strong> 调合或 <strong class="text-gray-100">§10</strong> 神兵矩阵。ECO-C01～05 仍待裁定。</div>
+          <ul class="list-disc pl-4 space-y-1 text-gray-300">
+            <li><strong class="text-gray-100">入口</strong>：/vble/economy#vol05-vol16-contract-studio</li>
+            <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/EconomyView.vue（gilTossSpent / gilTossDamagePerTarget / gilTossCanCast / shopSamplePrice）</li>
+          </ul>
+          <div class="font-bold text-cyan-100 text-[11px]">11.1 已实现（官网展示）</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§6 消耗与分摊</td><td class="py-1 pr-2">默认 Lv.80、目标 3，消耗 80×50=4,000，单目标 floor(4000/3)=1,333</td><td class="py-1 pr-2">与本节示例一致。伤害在可释放时才计算，并 min(9999, floor(GilSpent / N))</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§6 金币不足置灰</td><td class="py-1 pr-2">钱包 &lt; Lv×50 时显示「金币不足置灰」，伤害栏为 0</td><td class="py-1 pr-2">这是台上标签，不是引擎指令置灰。伤害为 0 只表示未释放，<strong class="text-gray-100">不是</strong>按剩余金币打折</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§6 无视防御、不可暴击、单目标上限 9,999</td><td class="py-1 pr-2">标题写明这些规则</td><td class="py-1 pr-2">等级滑杆最大为 99，此时消耗最多 4,950，本计算器<strong class="text-gray-100">演示不到</strong> 9,999 上限。目标数 1～6、钱包 0～10,000（步进 250）只是台上范围</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§5.3 / ECO-AC-01 回购 50% 向下取整</td><td class="py-1 pr-2">默认购入价 45,000 → 回购 22,500；公式为 floor(购入价 × 0.5)</td><td class="py-1 pr-2">购入价滑杆 15～60,000（步进 15）是台上范围，不是新的价格带合同</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-AC-02 禁售与 ★4 确认</td><td class="py-1 pr-2">下拉可选关键/封印 2105/专属 2121/★4/普通；禁售项拒绝，★4 点出售弹出确认框</td><td class="py-1 pr-2">文案仍把「十二封印」与区间 2100..2110 写在一起，而《16_TAIL_EXCHANGE.md》该区间是 11 件；本批不把 12 与 11 写成已经统一。弹窗是展示台，不是商店运行时</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">11.2 未纳入或不得误读</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">BaseGold 档位、招财猫倍率不叠加</td><td class="py-1 pr-2">§5.2、ECO-AC-03 / 04</td><td class="py-1 pr-2">工坊底部已列出五档表；招财猫件数 0～3 时 Multiplier 仅在 1.0 / 2.0 间切换（多件不叠加）。仍非掉落运行时。现于五档表上方按 §3.1 / §3.2 / §4.1 原文加通胀公式摘要、五阶货架商品清单与幻影之村暗门/长跑展示；不关闭 ECO-C01～C04。现于幻影之村卡下方按 §5.1 / §5.3 原文加五阶价格带表与回购规则；</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">非卖品按同阶同类均价 ×50% 回购</td><td class="py-1 pr-2">§5.3</td><td class="py-1 pr-2">右栏增加均价滑杆，显示 floor(均价 × 0.5)；有标价回购滑杆仍保留</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">同页后续七色尾巴兑换沙盘、黑市汇率等</td><td class="py-1 pr-2">本页其他区块</td><td class="py-1 pr-2"><strong class="text-gray-100">不属于</strong>本契约工坊</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">11.3 门户展示验收对照</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网经济工坊右栏，不是引擎，亦不关闭 ECO 清单）</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-PORTAL-10</td><td class="py-1 pr-2">默认示例与 §6 一致</td><td class="py-1 pr-2">Lv.80、3 目标时消耗 4,000、单目标伤害 1,333</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-PORTAL-11</td><td class="py-1 pr-2">金币不足时不可按余额释放</td><td class="py-1 pr-2">默认钱包 5,000 ≥ 消耗 4,000，可释放。把钱包调到 3,750（步进 250）显示置灰、伤害栏为 0；调到刚好等于消耗 4,000 仍可释放（钱包 &gt;= Lv×50）。不得按剩余金币打折</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-PORTAL-12</td><td class="py-1 pr-2">回购为购入价 50% 向下取整</td><td class="py-1 pr-2">可见 floor(价 × 0.5)；45,000 显示 22,500</td></tr>
+            </tbody>
+          </table></div>
+        <div class="text-[10px] text-gray-500">按 VOL.05 §11 原文照录；门户对照说明，展示不代表验收已通过。单目标 9999 上限不作为新规则实现。</div>
+      </div>
     </div>
 
     <!-- 核心统计概览卡片 -->
