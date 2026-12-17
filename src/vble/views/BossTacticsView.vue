@@ -1986,6 +1986,25 @@
         <div class="text-gray-300">全域宝箱怪统一定格 3 回合；未击杀则时空吞噬，Game Over。详细公式见 VOL.11。</div>
         <div class="text-[10px] text-gray-500">按 VOL.03 §5 原文展示。</div>
       </div>
+      <div class="p-3 rounded-lg bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol03-turn-limits-original>
+        <div class="font-bold text-orange-300 text-sm">VOL.03 §5 剧情首领限回合决算与宝箱怪三回合绝杀法则（原文照录）</div>
+        <div class="text-gray-300">为强化高阶战术压迫感与破局输出效率，所有剧情 Boss 战与宝箱怪战均纳入严格的回合时限控制：</div>
+        <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+          <li>剧情 Boss 战限回合与等级压制递减：</li>
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>设定最低默认为 2 回合、最高上限为 9999 回合 的刚性边界。</li>
+            <li>若玩家队伍等级过高，系统将根据超出等级的阶梯动态削减挑战回合数，最低保底 2 回合。</li>
+            <li>达到规定回合上限若未击败 Boss，直接判定游戏失败（Game Over）。</li>
+          </ul>
+          <li>全域宝箱怪 3 回合绝杀：</li>
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>全游戏所有宝箱怪物战统一定格为 3 回合。</li>
+            <li>3 回合内未完成击杀，宝箱怪触发时空吞噬，直接判定游戏失败（Game Over）。</li>
+          </ul>
+          <li>详细计算公式与状态面板表现：详见专项白皮书 11_BOSS_AND_CHEST_TURN_LIMIT_SPEC.md。</li>
+        </ol>
+        <div class="text-[10px] text-gray-500">按 VOL.03 §5 原文照录；上方卡片为摘录。专项白皮书文件名只作文字展示。</div>
+      </div>
       <div class="p-3 rounded-lg bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol03-battle-events>
         <div class="font-bold text-lime-300 text-sm">🎲 VOL.03 §6 战斗突发事件与闪避身法（原文展示）</div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
@@ -1995,6 +2014,18 @@
           <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300">全局 MISS 浮字与朝向后撤闪避：未命中跳出 MISS；目标按站位与朝向向身体后方后撤再复位。</div>
         </div>
         <div class="text-[10px] text-gray-500">按 VOL.03 §6 原文展示；细则见 VOL.12。</div>
+      </div>
+      <div class="p-3 rounded-lg bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol03-battle-events-original>
+        <div class="font-bold text-orange-300 text-sm">VOL.03 §6 战斗突发随机事件、生死猜拳、软泥怪克制与全局闪避身法（原文照录）</div>
+        <div class="text-gray-300">在第 6 章至第 30 章的特定地下城与精英战场中，引入深度情境交互与物理特化机制：</div>
+        <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+          <li>敌方怪物致命问答（四选一）：由敌怪发起 4 选 1 试炼，选错将遭受当前 HP/MP 折半、全属性削弱 50%、即死处决或严重混乱/剧毒惩罚，但战斗不强制中断，继续决战。</li>
+          <li>生死剪刀石头布（三局两胜）：我方获胜可直接斩杀敌怪或造成瘫痪重创；敌方获胜我方承受等同问答失败的极刑削弱。</li>
+          <li>软泥怪谱系（黑/黄/红/紫）特化克制：软泥怪具备非牛顿流体特性，普通物理攻击除非达到超高穿透阈值，否则 99% 概率强制 MISS；必须使用专属弱点魔法才能实现伤害最大化。</li>
+          <li>全局 MISS 浮字与朝向后撤闪避身法：未命中时跳出 MISS 浮字与音效；目标角色根据自身在战场中的站位方位与朝向，自适应执行向身体“后方”后撤再复位的身法补间动画。</li>
+          <li>详细数据结构与表现算法：详见专项白皮书 12_BATTLE_EVENTS_CHOICE_RPS_SLIME_AND_MISS_EVASION_SPEC.md。</li>
+        </ol>
+        <div class="text-[10px] text-gray-500">按 VOL.03 §6 原文照录；上方卡片为摘录。专项白皮书文件名只作文字展示。</div>
       </div>
       <div class="p-3 rounded-lg bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs" data-vol03-phase-shift>
         <div class="font-bold text-cyan-300 text-sm">🔄 VOL.03 §8 阶段切换与反击熔断（原文展示）</div>
