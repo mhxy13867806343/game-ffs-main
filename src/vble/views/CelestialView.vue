@@ -375,6 +375,44 @@
         <div>• <strong>VOID-C02（双层终局首领）</strong>：第 4 阶表层终局为 <code>neo_exdeath</code>（新·艾克斯德斯，HP 500,000），击败虚空法则后的日核真终局根源首领为 <code>boss_sol_invictus</code>（太阳·终焉神威，HP 360,000，25 形态轮换 + 拟态心控）。两者分别对应“次元裂隙表层终局”与“虚空城日核真终局”两个递进层级。本批不裁定、不关闭。</div>
         <div class="text-gray-400 italic">官网工坊把 VOID-C01 / VOID-C02 作为说明文展示，见本卷 §10。条文本身仍未关闭，本批不裁定。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol09-portal-section10-original>
+        <div class="font-bold text-cyan-100 text-[11px]">10. 门户站点对照：23 首领数值卡与日核对账说明（非引擎运行时）</div>
+        <div class="text-gray-400 italic">官网虚空天体页工坊（v2.2.360，#void-castle-23boss-studio）对照本卷 §9.2 / §9.3。它是按阶段筛选的 23 张参数卡和一段跨卷说明，<strong class="text-gray-100">不是</strong>太阳 25 形态 / 每回合 5 动或拟态心控的战斗沙盘，标题中的「对账沙盘」只是展示用词。§8 验收项不能据此写成已通过。VOID-C01 / VOID-C02 在台上原文展示，本批不裁定、不关闭。九大行星在本工坊只出现守卫数值；战场环境修正见《10_CRYSTALS_ELEMENTS.md》<strong class="text-gray-100">§6.2</strong>，不在此重复，也不改写已有的地月五行门户对照。</div>
+        <ul class="list-disc pl-4 space-y-1 text-gray-300">
+          <li><strong class="text-gray-100">入口</strong>：/vble/celestial#void-castle-23boss-studio</li>
+          <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/CelestialView.vue（void23BossesList / filteredVoid23Bosses）</li>
+        </ul>
+        <div class="font-bold text-cyan-100 text-[11px]">10.1 已实现（官网展示）</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§9.2 二十三行数值</td><td class="py-1 pr-2">页签计数 8+5+9+1=23；23 个首领 ID、名称、HP / ATK / DEF / MDEF / SPD、EXP/Gold/AP 与 AI 标识均可对上本节总表</td><td class="py-1 pr-2"><strong class="text-gray-100">不在此重复总表</strong>。过滤框只按名称 / ID / 阶段名 / AI 做本地筛选，没有战斗推演</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§9.3 VOID-C01 / VOID-C02</td><td class="py-1 pr-2">工坊底部说明：第二阶段阵眼采用东方五行 element_metal / wood / water / fire / earth；星象仪另有西方四元加虚空。第 4 阶表层终局为 neo_exdeath（HP 500,000），日核真终局为 boss_sol_invictus（HP 360,000，25 形态轮换 + 拟态心控）</td><td class="py-1 pr-2">与本节方向一致，是展示文案。五行命名差异与双层终局分层仍保持未决。现已把底部 VOID-C02 说明中的「HP 未收录 / 形态轮换与拟态心控未收录」改回 §9.3 原文：neo_exdeath HP 500,000，boss_sol_invictus HP 360,000、25 形态轮换 + 拟态心控</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">太阳参数卡</td><td class="py-1 pr-2">boss_sol_invictus 卡片高亮，数值为 HP 360,000、ATK 260、DEF/MDEF 130、SPD 88、奖励 50,000 / 99,999 / 100</td><td class="py-1 pr-2">与 §6.1 / §9.2 一致。页眉另写「25形态5动」，卡片本身没有形态表或行动条</td></tr>
+          </tbody>
+        </table></div>
+        <div class="font-bold text-cyan-100 text-[11px]">10.2 未纳入或不得误读</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">25 形态轮换、每回合 5 动、太阳镜拟态心控</td><td class="py-1 pr-2">§6.2 / §6.3、§8 第 4–5 项</td><td class="py-1 pr-2">已在 VOID-C02 说明下方加推演：01~25 形态按钮与「随机变换形态」，显示 §6.2 外观与专精；「太阳行动一次」按每回合 5 次计数；选 21~24 时所选主角 A（塞拉 / 索尔 / 纳哈特 / 格雷夫，§6.3 举例）进入 SOLAR_ENTHRALLED；万灵药 / 清醒剂不解、集火打破拟态后解除、其余未受控队友全部倒地判 Game Over。21~24 与具体主角的对应、破拟态阈值的具体数值文档未定，未取数。仍只是展示台，§8 验收不据此通过；现于 §5.1 九大行星路线图原文之后按 §8 原文加验收基准与测试验证要点清单，展示不代表已通过；现于 §1 流转总览原文卡内按 §1 mermaid 源码原文照录剧情衔接与关卡流转图</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">虚空侵蚀 1%～5% 最大生命真实伤害、五行五体同台</td><td class="py-1 pr-2">§2.2 / §4.2、§8 第 1–2 项</td><td class="py-1 pr-2">工坊已加侵蚀比例滑杆与五灵同台摘录卡；仍无技能命中结算或 5 Boss AI 推演。现于侵蚀卡内加「结算一次技能命中」：按公式列出 Damage_Skill 与 MaxHP × P 两段，勾选高额防御 / 格挡时说明侵蚀段仍作为真实伤害结算。防御与格挡对技能段的减免数值文档未给出，不合计。5 Boss AI 推演仍无。现于五灵同台摘录卡下方加推演：§4.1 四个对话选项「迎战 / 探究 / 谈判 / 保持沉默」任一都切入 5 体同台战斗；金 / 木 / 水 / 火 / 土五个守护按钮与「让所选守护行动」按 §4.2 显示各自定位与特性；木灵行动记为生命滋养，火灵行动按队伍减员数与是否受木灵滋养显示法术爆发伤害是否递增。回复百分比与递增幅度文档未给出，不补数字</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§2.1 难度越级与全特技掌握</td><td class="py-1 pr-2">§2.1</td><td class="py-1 pr-2">原先未在本工坊展示。现于八水晶展台上方按 §2.1 原文加难度越级（超越斗技场深渊 49 层）与 Omni-Skill Arsenal 说明；并按 §2.2 原文加虚空侵蚀公式与 1%～5% 真实伤害说明；并在 §2.1 卡之前按 §1 原文加剧情衔接导语与七步关卡流转（剧情前置 → 尾声演出）</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">八大属性水晶探索与机制矩阵</td><td class="py-1 pr-2">§3.1 / §3.2</td><td class="py-1 pr-2">原先未在本工坊展示。现于九行星战场展台上方按 §3.1 / §3.2 原文加探索规则、八层对照与八水晶 HP/双防/特技/破法表，并照录 50%/20% 全能技能机制；并现于八水晶与九行星之间按 §4 / §6 原文加五行五灵说明与太阳 Sol Invictus 参数/25 形态名录/心控规则；现于 §3、§4、§6、§5.1 原文卡内分别按原文照录八层水晶分布图、§4.2 五行相生生克环示意图、§6 太阳概览图与 §6.3 拟态心控流程图、§5.1 九大行星与太阳天座路线图</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">九大行星战场环境修正</td><td class="py-1 pr-2">VOL.10 §6.2</td><td class="py-1 pr-2">本工坊只有守卫数值卡。同页稍后的引力演算、双月潮汐、奇点封印等工坊<strong class="text-gray-100">不属于</strong>本契约工坊（本工坊在模板第 233 行结束）。另：§5.1 战场场景与 §5.2 守卫战技表原先未展示。现于 VOL.10 引力矩阵工坊上方按 §5.1 原文加九大行星战场场景卡（视觉 / 氛围 / 机制），并按 §5.2 原文加九守卫 HP / 核心招式 / 战术应对表</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">次元之隙四大前置阶层</td><td class="py-1 pr-2">§9.1</td><td class="py-1 pr-2">不在本工坊根节点内。现于 VOID-C01 / VOID-C02 说明上方按 §9.1 原文加四阶对照表（阶层 ID、名称、主题、zoneType、首领、环境法则）。同页稍后「次元之隙阶层全景展台」亦按 §9.1 对齐文案；只是展示</td></tr>
+          </tbody>
+        </table></div>
+        <div class="font-bold text-cyan-100 text-[11px]">10.3 门户展示验收对照</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网 23 首领工坊，不是引擎，亦不关闭 VOID-C01 / C02）</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">VOID-PORTAL-01</td><td class="py-1 pr-2">23 个 ID 与数值可对上 §9.2</td><td class="py-1 pr-2">四个阶段页签计数为 8 / 5 / 9 / 1，太阳卡数值与总表一致</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">VOID-PORTAL-02</td><td class="py-1 pr-2">VOID-C01 / VOID-C02 作为说明可见</td><td class="py-1 pr-2">可见五行注册名与双层终局分层文案；不是已裁定结论</td></tr>
+          </tbody>
+        </table></div>
+        <div class="text-[10px] text-gray-500">按 VOL.09 §10～§10.3 原文照录；门户对照说明，展示不代表验收已通过。VOID-C01 / VOID-C02 仍待裁定。</div>
+      </div>
     </div>
 
     <!-- 次元之隙阶层全景展台 -->
