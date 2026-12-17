@@ -217,6 +217,19 @@
         <div v-if="sm07Log.length" class="font-mono text-gray-200 space-y-0.5 max-h-44 overflow-auto">
           <div v-for="(l, i) in sm07Log" :key="i">{{ l }}</div>
         </div>
+        <div class="font-bold text-violet-200 text-[11px]">§5.1 支线状态机（原文照录）</div>
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol07-quest-state-graph>stateDiagram-v2
+    [*] --&gt; Locked
+    Locked --&gt; Available: 开放条件全部满足
+    Available --&gt; Active: 与发起 NPC 对话接取
+    Active --&gt; Active: 完成中间步骤 (step += 1)
+    Active --&gt; ReadyToTurnIn: step == total_steps
+    ReadyToTurnIn --&gt; Completed: 回报 NPC, 发放奖励
+    Available --&gt; Expired: 超过截止章节 (仅可错过支线)
+    Active --&gt; Expired: 超过截止章节 (仅可错过支线)
+    Completed --&gt; [*]
+    Expired --&gt; [*]</pre>
+        <div class="text-[10px] text-gray-500">上方为 §5.1 状态机的 mermaid 源码照录；推演仍是展示台。</div>
         <div class="text-[10px] text-gray-500">章节沿用上方章节滑杆；SQ-04 截止按表中「第 18 章前」，当前章节 ≥ 18 视为超过截止。各步具体内容文档未逐条列出，这里只推进 step。展示台不是支线运行时。</div>
       </div>
       </div>
@@ -355,6 +368,20 @@
             <div class="font-bold text-emerald-300 text-sm">📮 VOL.07 §2 莫古利通信网与邮差信使（原文展示）</div>
             <div class="text-gray-300">全流程信件，串联起光暗两界莫古利一族的亲情羁绊。向邮差莫古领取信件与信差包，穿越大地图跨界送达边境莫古，拆信触发隐藏背景剧情对话并解锁信使成就徽章；奖励含盗贼极速斗篷 / 缎带护符。</div>
             <div class="text-gray-300">送达全部信件后，莫古利长老将亲自授予「传奇邮差徽章」（逃跑率提升 25%，迷宫中步数遇敌间隔翻倍）。</div>
+            <div class="font-bold text-emerald-200 text-[11px]">§2 莫古利通信时序图（原文照录）</div>
+            <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol07-mognet-sequence>sequenceDiagram
+    participant Player as 玩家主角
+    participant MogPost as 邮差莫古 (Postman Mog)
+    participant RemoteMog as 边境莫古 (Target Mog)
+    participant QuestReward as 支线奖励发放
+
+    Player-&gt;&gt;MogPost: 对话领取信件与信差包
+    MogPost--&gt;&gt;Player: 交付包裹: "致穆亚森林的莫古林"
+    Player-&gt;&gt;RemoteMog: 穿越大地图跨界递送信件
+    RemoteMog--&gt;&gt;Player: 拆信触发隐藏背景剧情对话
+    RemoteMog-&gt;&gt;QuestReward: 解锁信使成就徽章
+    QuestReward--&gt;&gt;Player: 奖励: 盗贼极速斗篷 / 缎带护符</pre>
+            <div class="text-[10px] text-gray-500">上方为 §2 时序图的 mermaid 源码照录。</div>
             <div class="text-[10px] text-gray-500">按 VOL.07 §2 原文展示；上方送达计数仍是展示台。</div>
           </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol07-piano>
