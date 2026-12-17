@@ -484,6 +484,28 @@
     Story --&gt; Town</pre>
           <div class="text-[10px] text-gray-500">按 VOL.25 §1 / §2 原文照录（含三大核心支柱 ASCII 图与主循环 mermaid 源码）；不是可运行的玩法流程。</div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs" data-vol25-architecture-dag-original>
+          <div class="font-bold text-cyan-300 text-sm">VOL.25 §6 五层架构依赖有向无环图与 §6.1 规范优先级裁决铁律（原文照录）</div>
+          <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TB
+    L0["顶层总纲与工程规程层&lt;br/&gt;VOL.25 设计总纲 · VOL.26 研发规程 · VOL.08 系统架构 · VOL.24 场景生成"]
+    L1["叙事编年与世界观层&lt;br/&gt;VOL.01 世界圣经 · VOL.07 支线秘闻 · VOL.10 三十章编年 · VOL.19 骨王死神 · VOL.20 NPC 交互"]
+    L2["关卡地貌与立体交通层&lt;br/&gt;VOL.02 地宫拓扑 · VOL.06 载具探索 · VOL.09 虚空天体 · VOL.21 天空之城 · VOL.22 亚马逊生态 · VOL.23 坠星礁"]
+    L3["职业导师与神装经济层&lt;br/&gt;VOL.04 职业成长 · VOL.05 神兵经济 · VOL.13 英灵圣所 · VOL.14 密西迪亚 · VOL.15 忍者秘传 · VOL.16 七色尾巴"]
+    L4["战斗数值与首领生态层&lt;br/&gt;VOL.03 首领攻坚 · VOL.11 回合限制 · VOL.12 突发抉择 · VOL.17/27 跨界魔物大典 · VOL.18 多阶段首领"]
+
+    L0 --&gt; L1
+    L1 --&gt; L2
+    L2 --&gt; L3
+    L3 --&gt; L4</pre>
+          <div class="font-bold text-cyan-100 text-[11px]">6.1 规范优先级裁决铁律 (Precedence Rules)</div>
+          <div class="text-gray-300">当不同文档之间出现表述或数值差异时，按以下优先级从高到低裁决：</div>
+          <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+            <li>已批准并带运行验证证据的专项数据合同（VOL.13 英灵圣所、VOL.14 密西迪亚、VOL.15 忍者教学、VOL.16 七色尾巴、VOL.23 坠星礁、VOL.26 研发规程）。</li>
+            <li>实机 Godot 数据表与门户同源配置（mainStoryBeatsConfig.ts、jobsConfig.ts、dungeonProgression.ts、bossTactics.ts）。</li>
+            <li>主干设计白皮书与专规（VOL.01~12、VOL.17~22、VOL.24）。</li>
+          </ol>
+          <div class="text-[10px] text-gray-500">按 VOL.25 §6 / §6.1 原文照录（含 mermaid 源码）；上方五层卡片与裁决铁律为台上摘录；不裁定 §7 待裁定条目。</div>
+        </div>
       </div>
     </div>
 
