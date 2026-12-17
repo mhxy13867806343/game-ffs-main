@@ -923,6 +923,53 @@
             <div class="text-gray-300 text-[11px]">§4.2 容量：召唤前计算网格权重；boss/large 亡魂需足够空位，否则降级 small/medium。冷却 3～4 回合；同场既往 Boss 亡魂最多同时 1 尊。</div>
             <div class="text-[10px] text-gray-500">按 VOL.19 §4.1 / §4.2 原文展示；不是可运行的召唤沙盘。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-cyan-500/40 space-y-2 lg:col-span-2" data-vol19-summon-original>
+            <div class="font-bold text-cyan-200">VOL.19 §四 全图鉴怪物与既往 Boss 召唤体系（原文照录）</div>
+            <div class="text-gray-300">除了分身（自身复制）之外，骷髅与死神还掌握着冥界招徕的终极权柄——【万象唤灵与往昔因果召徕】。</div>
+            <div class="font-bold text-cyan-100 text-[11px]">4.1 深渊召徕范围：从者自身、常规魔物与既往 Boss 亡魂</div>
+            <div class="text-gray-300">Boss 在战斗中可通过特技《冥门大开》、《唤骨集众》或《因果回响》从以下三大池库中进行召唤：</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+    SummonSkill["【召徕权柄】&lt;br/&gt;冥门大开 / 因果回响"] --&gt; PoolA["【从者自身池 (Self &amp; Minions)】&lt;br/&gt;骷髅刀客、白骨护卫、暗影镰灵、飞颅幽火"]
+    SummonSkill --&gt; PoolB["【全图鉴常规魔物池 (Normal Bestiary)】&lt;br/&gt;徘徊黑铁骷髅、荒野毒狼、石化蜥蜴、深海鱼人、帝国斥候等"]
+    SummonSkill --&gt; PoolC["【往昔英灵/既往 Boss 亡魂池 (Defeated Bosses)】&lt;br/&gt;加兰 (Garland)、阿斯托斯 (Astos)、海盗船长、熔岩巨兽等往昔宿敌"]</pre>
+            <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+              <li>从者自身池（Self &amp; Kin）：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>召唤忠诚的亡灵眷属（如 black_skeleton 徘徊黑铁骷髅、reaper_shadow 影镰精魄）。</li>
+                <li>具备辅助护卫、嘲讽、替死或自爆小范围骚扰功能。</li>
+              </ul>
+              <li>常规魔物图鉴池（Normal Bestiary Catalog）：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>从项目已有的普通怪物库（如 json/monsters/normal_monsters.json）中随机或定向拉取 1~2 只魔物；</li>
+                <li>继承怪物原本的攻击特性与异常状态（如毒、麻痹、石化）。</li>
+              </ul>
+              <li>往昔 Boss 亡魂重现（Past Defeated Boss Echoes）：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>唤醒前置条件：仅在玩家于当前周目或先前剧情中已经击败过的 Boss 才会进入召徕候选池（避免剧透与逻辑错乱）；</li>
+                <li>Boss 亡魂属性规范：</li>
+                <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                  <li>以“幽冥残影 / Phantom Echo”形式显化，身披半透明暗色滤镜；</li>
+                  <li>最大生命值为原本 Boss 的 30% ～ 50%，但完全保留其标志性攻击技能与 AI 行为（例如加兰的剑技、阿斯托斯的黑暗魔法）；</li>
+                  <li>极大地增加战场应对维度的复杂度，迫使玩家重温过往的战术博弈。</li>
+                </ul>
+              </ul>
+            </ol>
+            <div class="font-bold text-cyan-100 text-[11px]">4.2 战场空位与体型排布动态调度</div>
+            <div class="text-gray-300">召唤机制不是无上限堆砌，必须受底层排布与体型容量约束：</div>
+            <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+              <li>容量限制联动：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>每次召唤前，系统自动遍历战场现存怪物，计算当前占用的网格权重；</li>
+                <li>若要召唤 boss 或 large 级别的往昔 Boss 亡魂，战场必须有足够的空闲槽位；若槽位已满，则降级召唤 small 或 medium 的常规怪物或骨卫。</li>
+              </ul>
+              <li>召唤冷却与波次限制：</li>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>常规召唤技能设定固定冷却（3~4 回合）；</li>
+                <li>同一场战斗中，既往 Boss 亡魂最多只能同时存在 1 尊，击溃后方可隔轮重新唤醒。</li>
+              </ul>
+            </ol>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §四 原文照录（含 §4.1 召徕池 mermaid 源码）；上方 §4 卡为台上摘录；不是可运行的召唤沙盘。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-lime-500/40 space-y-2 lg:col-span-2" data-vol19-shop-magic>
             <div class="font-bold text-lime-200">§5 商店可购魔法技能库与形态协同施法（原文展示）</div>
             <div class="text-gray-300 text-[11px]">魔法池涵盖城镇商店可购全系法术（文档举例城镇：晨辉王都、火矶城、沙月城、精灵城 Elfheim、米希迪亚）。</div>
