@@ -2058,6 +2058,10 @@
         </div>
       </div>
     </div>
+      <div class="p-3 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-1 text-xs" data-vol08-three-layers-original>
+        <div class="font-bold text-amber-200 text-[11px]">VOL.08 §9 必须区分三层（原文照录）</div>
+        <div class="text-gray-400 italic">必须区分三层：§1.2 是表现设计；§4.3 段落后的 2026-10-22 备忘是引擎首段接入记录（含未扩展范围与测试证据）；官网属性页推演台是对该首段规则的静态预览与资格判定，不是自然战斗跳字，也不是把引擎验收改写成「已全部通过」。</div>
+      </div>
 
   </div>
 </template>
