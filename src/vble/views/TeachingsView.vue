@@ -303,6 +303,13 @@
           <div class="text-gray-400 italic">必须区分两套实现状态：文首与本附录 A.1–A.3 所述「忍者传承 v1 已批准并完成隔离实现」，指的是 2026-10-18 引擎侧隔离实现与验收（保存格式、授课窗口、六旗、库存守恒、封存态、战斗时序等）。官网文档站在 2026-11-07（v2.2.378） 另外交付了一座规则推演台，只演示首版四武器校验与部分转职规则，不是把引擎运行时搬到网页，也不是五门忍术或授课流程已在官网可玩。</div>
           <div class="text-gray-400 italic">传授页同工坊另有 VOL.15 页签（v2.2.362，#vol13-15-teaching-contract-studio），同样是门户推演而非引擎运行时。四武器与五遁的对照细则仍以本 A.4 与《04_JOB_SYSTEM.md》§11 为准，本批不重写清单。该页签上的五门忍术是静态合同卡，不能据此改写 A.3，也不能写成可玩验收。同工坊 VOL.14 / VOL.13 页签见各卷新对照节。</div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol15-closure-original>
+            <div class="font-bold text-cyan-100 text-[11px]">2026-10-18 最新闭合：忍者完整v1已实现并通过隔离保存续读</div>
+            <div class="text-gray-300 leading-relaxed">真人已实际批准完整v1，不再待参数或方向选择。真实刃无在ch09_two_stories完成、ch09_leave_unconfirmed未完窗口，以游戏内三选授予本档共享二刀流与火水风土雷五术；免费、学习/取消不推进原剧情，旧离场档不补授。六strictbool旗独立，五术新身份canonical单敌魔法90/18，实际菜单显示费用、当前Story撤权即刷新；直接magic及job_skill同样重核，自动失败回退合法普攻，不重记成功。原职业/卷轴/英灵两术保持。</div>
+            <div class="text-gray-300 leading-relaxed">四武器2003/2004/2005/2053新增offhand_weapon与盾互斥；背包实扣退/满9999原子拒绝，同ID两实体，撤权封存可卸且零攻击/元素/被动。仅普攻逐手1.0，从裸基+非武器+本手完整投影，不加总两刀；MISS可继续，目标死/反弹倒地/同步撤权停副手，一次行动/体力/事件/反击收尾。被动回避去重并动态撤权，百科持有证据认合法封存副手。三档及新生成正式记录写dual_wield_format_version1，读入前整份校验，不借A旗放B；legacy显式清副手，恢复不重复扣/补物。</div>
+            <div class="text-gray-300 leading-relaxed">以下为批准前完整合同正文，原批准快照见 ninja-teaching-v1/APPROVED_CONTRACT.md；正文“候选/待批”仅保留原决策历史，不是当前未答问题。</div>
+          <div class="text-[10px] text-gray-500">按 VOL.15 文首「2026-10-18 最新闭合」两段规则原文与其后说明句照录；中间的测试与提交记录段是实现日志，不在此展示。</div>
+        </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol15-teaching-entry-original>
           <div class="font-bold text-teal-300 text-sm">VOL.15 附录 A.1 授课入口、窗口与六个严格布尔旗（原文照录）</div>
           <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
