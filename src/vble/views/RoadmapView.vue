@@ -226,6 +226,41 @@
       <div class="text-gray-300 leading-relaxed">本附录严格归纳上文《2026-10-27 新建15聊天持续开发》正文中已核定的提交记录、北窟三层可玩合同与风祀台下一阶段接线参数，不修改任何既有 owner 独占写域或验收状态。</div>
       <div class="text-[10px] text-gray-500">原文照录 VOL.26 附录 A 开头的合同边界声明。照录不表示独验已重跑，也不裁定风祀台已交付。</div>
     </div>
+    <div class="mt-4 p-4 rounded-xl bg-slate-950/85 border border-slate-700 space-y-2 text-xs" data-vol26-appendix-a-tables-original>
+      <div class="font-bold text-slate-200 text-sm">📋 VOL.26 附录 A.1 / A.2 提交总表与门禁合同对照表（原文照录）</div>
+    <div class="font-bold text-cyan-100 text-[11px]">A.1 13 开发 + 2 测试（D01~D13 / T01~T02）本地收录提交总表</div>
+    <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+      <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">提交 SHA</th><th class="py-1 pr-2">涉及模块 Owner</th><th class="py-1 pr-2">核心交付内容与独验状态</th><th class="py-1 pr-2">保留的已知边界 / 诊断记录</th></tr></thead>
+      <tbody>
+        <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">264b8dbbd</td><td class="py-1 pr-2">D01 / D02 / D06 / D11</td><td class="py-1 pr-2">主线居民 marker 新方位、机关练习增量、任务焦点、地理百科拖移首项</td><td class="py-1 pr-2">T01 规则 21/21、任务焦点 16/16、地区拖移 15/15 全 exit0</td></tr>
+        <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">45496ba72</td><td class="py-1 pr-2">D03</td><td class="py-1 pr-2">怪物百科物理/全状态免疫展示</td><td class="py-1 pr-2">保留未发现遮蔽规则</td></tr>
+        <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">637dc376f</td><td class="py-1 pr-2">D04 / D05 / D08 / D09 / D10 / D12</td><td class="py-1 pr-2">首项功能增量及 SAVE_LOAD_AND_PERSISTENCE_SPEC 30 条真实槽位同步</td><td class="py-1 pr-2">T02 六项独验 8/9/9/7/7/8 各自 exit0；原 D09 选人 expected 与 D10 NOT NULL 夹具红保留</td></tr>
+        <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">550b6f6e4</td><td class="py-1 pr-2">D07 / D11</td><td class="py-1 pr-2">酒馆首购收据 120px 拆两对白事件修复、地理百科画布右缘父框修复</td><td class="py-1 pr-2">T01 收据修复 28 与地区新框 14 各 exit0</td></tr>
+        <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">e5c1937d2</td><td class="py-1 pr-2">D08</td><td class="py-1 pr-2">职业页技能说明导航及 popup.show 同步切人关闭修复</td><td class="py-1 pr-2">T02 最终 fix 7/7、exit0 零诊断</td></tr>
+        <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">d2f36032f</td><td class="py-1 pr-2">D09</td><td class="py-1 pr-2">道具页内显式目标切换（切塞拉仅治该人并扣 1）</td><td class="py-1 pr-2">T02 16/16、exit0 零诊断</td></tr>
+        <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">0020cf7a7</td><td class="py-1 pr-2">D04 / D12</td><td class="py-1 pr-2">正式装备比较拒绝原因及悬赏预览消费安全回退</td><td class="py-1 pr-2">最终 guard 8/8、exit0 零诊断（未知 status/key 不回显任意字串）</td></tr>
+        <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">5bc606791 → df5f73165</td><td class="py-1 pr-2">D13 / D02 / D11 / D01</td><td class="py-1 pr-2">北窟 5 独立组件（5bc606791）与中央 7 源（df5f73165）及作者证据（a1b8a25ea）</td><td class="py-1 pr-2">12 源 SHA 冻结；D01 失败回滚 delta 7/7 exit0</td></tr>
+        <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">7f7efc76d</td><td class="py-1 pr-2">D03</td><td class="py-1 pr-2">怪物招式阅读同步 hide 边界修复（三源及完整证据）</td><td class="py-1 pr-2">T01 opensync 6/6 与 close/back 9/9 各 exit0 零诊断</td></tr>
+        <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">bd69679be → 03898da79</td><td class="py-1 pr-2">D04 / T02</td><td class="py-1 pr-2">王冠委托接取 ff1_crown_quest.gd 修复与 T02 独验</td><td class="py-1 pr-2">T02 王冠独验 14/14、exit0 零诊断，28 表 SQL/金币/库存守恒</td></tr>
+        <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">c5148acbb</td><td class="py-1 pr-2">D06</td><td class="py-1 pr-2">北境路线查询三 ID（north_cave / _2 / _3）白名单增量</td><td class="py-1 pr-2">Headless / Metal 各 29/29 零诊断通过</td></tr>
+        <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">671259492 / 63169aebd</td><td class="py-1 pr-2">T01 / T02</td><td class="py-1 pr-2">北窟三层实机 6 门往返 + 3 处调查（T01）与真实 SavePage + 双进程冷读独验（T02）</td><td class="py-1 pr-2">T02 SavePage producer 退出有一条未归因 ObjectDB warning（仅排最多 1 次 verbose 定位，不改生产）</td></tr>
+      </tbody>
+    </table></div>
+    <div class="font-bold text-cyan-100 text-[11px]">A.2 北窟三层 (north_cave ~ north_cave_3) 与风祀台 (wind_altar_in) 空间坐标及门禁合同对照表</div>
+    <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+      <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">维度</th><th class="py-1 pr-2">北窟三层可玩路线（已收录独验）</th><th class="py-1 pr-2">风祀台单室路线（下一阶段独立实施中）</th></tr></thead>
+      <tbody>
+        <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><strong class="text-gray-100">地图 ID 集合</strong></td><td class="py-1 pr-2">north_cave（1F）、north_cave_2（2F）、north_cave_3（3F）</td><td class="py-1 pr-2">wind_altar_in（单室室内）</td></tr>
+        <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><strong class="text-gray-100">区域等级 (area_levels.json)</strong></td><td class="py-1 pr-2">与 glacial / ridge / north_pass 同组 <strong class="text-gray-100">[7, 10]</strong></td><td class="py-1 pr-2">复用 origin_temple 同组 <strong class="text-gray-100">[3, 5]</strong></td></tr>
+        <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><strong class="text-gray-100">开放前置 (is_open Gate)</strong></td><td class="py-1 pr-2">ch02_restore_trust 已完成</td><td class="py-1 pr-2">序章最后节拍 ch00_arrive_temple 已完成</td></tr>
+        <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><strong class="text-gray-100">大世界入口与返场坐标</strong></td><td class="py-1 pr-2">世界门 loc_north_cave (1200, 180)；最终返大陆坐标 <strong class="text-gray-100">WORLD_RETURN = (1232, 268)</strong>（原 (1200, 268) 撞旧门已弃用）</td><td class="py-1 pr-2">世界门 loc_wind_altar (720, 200)；候选返大陆坐标 <strong class="text-gray-100">(800, 180)</strong>（原 (720, 288) / (800, 200) 静态碰山）</td></tr>
+        <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><strong class="text-gray-100">层间门户与出生坐标</strong></td><td class="py-1 pr-2">• <strong class="text-gray-100">1F</strong>：出生 (640, 800)，南口 (640, 880) 返大陆；下行 (1080, 360) → <strong class="text-gray-100">2F</strong> (272, 520)<br>• <strong class="text-gray-100">2F</strong>：西口 (200, 520) → <strong class="text-gray-100">1F</strong> (1008, 360)；东北口 (1080, 280) → <strong class="text-gray-100">3F</strong> (640, 800)<br>• <strong class="text-gray-100">3F</strong>：南口 (640, 880) → <strong class="text-gray-100">2F</strong> (1008, 280)</td><td class="py-1 pr-2">• <strong class="text-gray-100">室内</strong>：出生 (640, 780)，南口 (640, 880) 返大陆</td></tr>
+        <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><strong class="text-gray-100">景物调查 (investigations)</strong></td><td class="py-1 pr-2">三层各 1 处可见岩地/晶簇纯文本调查，写入 encyclopedia_place_north_cave* 已到访旗，无战斗/奖励推进</td><td class="py-1 pr-2">(640, 512) 调查晶石台，对白：*“风声从石柱间穿过，在晶石台旁回荡。\n南口可返回大陆。”* 并触发局部 draft1.ogg（SFX bus、-20dB、关 loop、最长 2 秒，退出/取消立即停播）</td></tr>
+        <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><strong class="text-gray-100">存档与冷读安全合同</strong></td><td class="py-1 pr-2">新写存档须 Gate 开放；预检拒绝坏格式/非有限/错场景/错误载具/不安全几何/门户圈；<strong class="text-gray-100">恢复合法在场档不借当前旧 Story Gate 否决</strong>（Gate 关闭时已在场的 3F→2F→1F→大陆 仍可正常撤离）</td><td class="py-1 pr-2">沿用相同严格 validator 与闭门撤离规则（合法旧在场 closed gate 仍可由南口返回大陆）</td></tr>
+      </tbody>
+    </table></div>
+      <div class="text-[10px] text-gray-500">原文照录 VOL.26 附录 A.1 十二行提交总表与 A.2 七行门禁合同对照表。上方台账卡与门禁卡是摘录，个别措辞更短或合并了行；照录不表示独验已重跑，也不裁定风祀台已交付。</div>
+    </div>
     <div class="mt-4 p-4 rounded-xl bg-slate-950/85 border border-slate-700 space-y-2 text-xs" data-vol26-appendix-b-pointers-original>
       <div class="font-bold text-slate-200 text-sm">🔗 VOL.26 附录 A 指向附录 B 的对照短注（原文照录）</div>
       <div class="text-gray-400 italic">官网十五线程提交台账对照见本卷 <strong class="text-gray-100">附录 B</strong>。那是可筛选的历史提交摘录卡，不是本批重新跑过的独验，也不能改写本表保留的诊断。</div>
