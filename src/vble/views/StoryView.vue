@@ -801,6 +801,26 @@
             <div><strong>实战结算 (基准 2000 伤)：</strong><span class="font-mono font-bold text-emerald-300">{{ simWuxingResult.damagePreview }}</span></div>
           </div>
         </div>
+        <div class="p-3.5 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol10-wuxing-matrix-original>
+          <div class="font-bold text-amber-300 text-sm">VOL.10 §6.1 地球正五行 vs 月球逆五行伤害乘区矩阵（原文照录）</div>
+          <div class="text-gray-300">在地球母界（Ch.01~22）与月球双月界（Ch.27~29）战斗时，五行属性遵循各自的生克乘区：</div>
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>相克（Counter）：造成 1.50x 弱点伤害（标记 WEAK）。</li>
+            <li>相生（Generate / 同源滋养）：若攻击属性生助目标属性，伤害衰减为 0.75x；在第 30 章「五行圣所（void_five_phases）」5 体同台战中，相生属性攻击会为对应灵神恢复 25% 伤害值 的 HP。</li>
+          </ul>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">攻击属性 \攻击属性 \ 目标属性#92; 目标属性</th><th class="py-1 pr-2">金 (Metal)</th><th class="py-1 pr-2">木 (Wood)</th><th class="py-1 pr-2">水 (Water)</th><th class="py-1 pr-2">火 (Fire)</th><th class="py-1 pr-2">土/地 (Earth)</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">金 (Metal)</td><td class="py-1 pr-2">1.00x</td><td class="py-1 pr-2">1.50x (金克木)</td><td class="py-1 pr-2">0.75x (金生水)</td><td class="py-1 pr-2">1.00x</td><td class="py-1 pr-2">1.00x</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">木 (Wood)</td><td class="py-1 pr-2">1.00x</td><td class="py-1 pr-2">1.00x</td><td class="py-1 pr-2">1.00x</td><td class="py-1 pr-2">0.75x (木生火)</td><td class="py-1 pr-2">1.50x (木克土)</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">水 (Water)</td><td class="py-1 pr-2">1.00x</td><td class="py-1 pr-2">0.75x (水生木)</td><td class="py-1 pr-2">1.00x</td><td class="py-1 pr-2">1.50x (水克火)</td><td class="py-1 pr-2">1.00x</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">火 (Fire)</td><td class="py-1 pr-2">1.50x (火克金)</td><td class="py-1 pr-2">1.00x</td><td class="py-1 pr-2">1.00x</td><td class="py-1 pr-2">1.00x</td><td class="py-1 pr-2">0.75x (火生土)</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">土/地 (Earth)</td><td class="py-1 pr-2">0.75x (土生金)</td><td class="py-1 pr-2">1.00x</td><td class="py-1 pr-2">1.50x (土克水)</td><td class="py-1 pr-2">1.00x</td><td class="py-1 pr-2">1.00x</td></tr>
+            </tbody></table></div>
+          <div class="text-gray-400 italic">月球逆五行反转规则：进入月球逆五行法阵（lunar_reversal_matrix）后，生克方向全面逆置——被克方反噬克制方（即 木反克金、土反克木、水反克土、火反克水、金反克火 造成 1.50x 伤害），并在战场 HUD 顶部常驻显示 【逆五行倒悬】 紫色徽标。</div>
+          <div class="text-gray-400 italic">官网地月乘区推演对照见本卷 §8。那是下拉计算器，不是战斗运行时；九大行星修正（§6.2）未在该工坊展示。</div>
+          <div class="text-[10px] text-gray-500">按 VOL.10 §6.1 原文照录；上方乘区推演器仍是下拉计算器，不是战斗运行时。</div>
+        </div>
 
         <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs">
           <div class="font-bold text-amber-300 text-sm">⛩️ VOL.10 §4.1 / CEL-AC-03 五行圣所「对话即战」推演</div>
