@@ -1131,6 +1131,14 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
           </ul>
           <div class="text-[10px] text-gray-500">按 VOL.12 §1 / §6.1 / §6.2 / §7.2 / §7.3 / §8 原文展示；§7.1 数据结构草案含问答题目与选项，不在此展示，问答题目与选项仍不补写；§8 清单不代表已验收。</div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol12-first-batch-authorization-original>
+          <div class="font-bold text-lime-300 text-sm">VOL.12 2026-10-11 已授权首批实现口径（原文照录）</div>
+          <p class="text-gray-300 leading-relaxed">真人授权按现有来源决定参数并实现。首发仅古王陵 old_kingdom_tomb 普通可见/随机遭遇，产品第19–20章起（运行时篇章ID不等同产品章号）；本次地图访问首场问答、其后每5场以35%概率候选、事件后3场静默、成功触发后问答/猜拳交替。除下述显式神将决斗外，剧情、波次和Boss保留原门禁。答错或猜拳失败仅前五存活出战者HP/MP减半、保留至少1HP、六维减半持续三次本人有效行动；首存活者混乱沿原免疫与两次本人行动恢复。首发不接即死或毒。题库保留外部常识并在答题前明确标注，规划未实装题不参与生产处罚。普通代表猜拳败北沿真实HP归零和原胜利收尾，无额外奖励。</p>
+          <p class="text-gray-300 leading-relaxed">软泥首批仅现有来源 ff1_pr_027 绿软泥、ff1_pr_029 灰软泥、ff1_pr_044 黄果冻；四色条目仍是后续设计，不覆盖这三种来源身份、17项事实或抗性。按§5.2公式，有效攻击力 attack + attack_bonus + hero_stat_bonus("attack") &gt;= 320 时穿透；低于阈值仅1%命中，技能倍率不影响阈值。失明先判，瞄准/必中仅免失明，不能绕过胶质滑移；非软泥及达到阈值不新增该抽签。</p>
+          <p class="text-gray-300 leading-relaxed">专属攻击法术显式使用现有 magic_id：fire、hail、fira、thundara。仅正确法术ID、属性、该来源弱点与当前弱点倍率同时匹配，最终倍率提高至3.0（不是原2倍再乘成6倍；已有更高倍率保留）。027/044弱火冰，029弱雷；免疫、吸收、魔盾、耐性及普通元素武器保持原合同。胶质MISS复用现浮字、声音与朝向撤步；嵌套反击反馈在敌方挥击之后安排，避免其撤步被挥击取消。</p>
+          <p class="text-gray-300 leading-relaxed">首批事件及限回合接线输入通过私有full-v21 2481/2481测试；软泥新增输入另通过55项核心邻项、16项反馈邻项和正反阵型实际Metal50检查。Metal日志6条RGB8转换警告，音频信号有验证、静音图形夹具不代表听觉验收；完整白皮书分阶段清单仍未全部完成，见最新连续开发backlog。第28章神将左右卫（divine_generals / empire_capital / ch11_finale_one）已以显式非波次剧情白名单接入开局一次猜拳，不消费普通访问计数。左卫获胜奖励扣当前HP40%保1，跳过两次本人充能行动机会，期间整项有效物理防御为0；基础DEF及各独立增减益保持，到期自然恢复，右卫不动。失败在温和矩阵之后对首存活者判即死，尊重免疫及一次不屈；随后存活前五沿原异常入口中毒，既有固定毒不重置，死亡对象不转移混乱给别人。高级代价和真实处罚结果均可见，正常全灭走既有GameOver，胜利/奖励/剧情返图只沿原路径一次。正常及20FPS真实流程各381检查通过；最终共享核心输入通过私有full-v22 2519/2519测试、66998断言，MAIN/QA源码和系列素材SHA保持；6条预期SQL故障注入及18条既有Exponent警告保留，无parse/script或资源退出错误。该证据不等同自然难度/概率平衡、人工素材批准或全部后续场景已接入。</p>
+          <div class="text-[10px] text-gray-500">按 VOL.12 文首「2026-10-11 已授权首批实现口径」四段原文照录；下方附录 A 是据此整理的速查表。问答题目与选项不补写。</div>
+        </div>
         <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol12-appendix-a-original>
           <div class="font-bold text-lime-300 text-sm">VOL.12 §9 附录 A：2026-10-11 已授权首批实现合同速查表（原文照录）</div>
           <div class="text-gray-400 italic">合同边界声明</div>
