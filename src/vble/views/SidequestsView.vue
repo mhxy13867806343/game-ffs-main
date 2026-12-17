@@ -425,6 +425,27 @@
             </div>
             <div class="text-[10px] text-gray-500">按 VOL.07 §4.1 / §4.2 原文展示；不是下注或博彩运行时。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-rose-500/30 space-y-2 text-xs" data-vol07-race-casino-original>
+            <div class="font-bold text-rose-300 text-sm">VOL.07 §6.2 陆行鸟赛跑赔率公式与 §6.3 赌场代币兑换表（原文照录）</div>
+            <div class="font-bold text-cyan-100 text-[11px]">6.2 陆行鸟赛跑赔率公式</div>
+            <div class="text-gray-300">每只陆行鸟拥有隐藏属性：速度 S、耐力 E、状态值 C（每场随机 0.8~1.2）。</div>
+            <div class="font-mono text-amber-100">Power_i = (0.6 S_i + 0.4 E_i) × C_i</div>
+            <div class="font-mono text-amber-100">Odds_i = max(1.2, (Σ_j Power_j / Power_i) × 0.9)</div>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>0.9 为庄家抽水系数；赔率下限 1.2 倍。</li>
+              <li>单注上限 999 代币；每日（游戏内 24 小时）最多 20 场。</li>
+            </ul>
+            <div class="font-bold text-cyan-100 text-[11px]">6.3 赌场代币兑换表</div>
+            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">奖品</th><th class="py-1 pr-2">代币价格</th><th class="py-1 pr-2">限购</th></tr></thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">万灵药</td><td class="py-1 pr-2">500</td><td class="py-1 pr-2">无限</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">赌徒飞镖</td><td class="py-1 pr-2">3,000</td><td class="py-1 pr-2">1</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">猫耳帽（魔防 +500%）</td><td class="py-1 pr-2">30,000</td><td class="py-1 pr-2">1</td></tr>
+              </tbody></table></div>
+            <div class="text-gray-400 italic">官网斗技场节选、赌场兑换条文与赛鸟赔率计算器对照见本卷 §9。展示不等于可下注，也不等于 SQ-AC-05 / 06 已通过。本节同时列出万灵药斗技场 1→3 与赌场 500 代币，不关闭《05_EQUIPMENT_ECONOMY.md》ECO-C04。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.07 §6.2 / §6.3 原文照录；公式改写为单行可读形式。ECO-C04 仍待裁定；展示不等于可下注。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol07-acceptance>
             <div class="font-bold text-lime-300 text-sm">✅ VOL.07 §7 验收标准（原文展示）</div>
             <div class="overflow-x-auto">
