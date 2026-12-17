@@ -418,6 +418,7 @@
               </table>
             </div>
             <div class="text-[10px] text-rose-300">按 VOL.01 §7 原文展示。WLD-C01 / WLD-C02 仍未裁定关闭；§9 命名台账不得当作已统一。WLD-C03 掩码与停靠矩阵互补口径照录。</div>
+            <div class="text-gray-400 italic">官网三十章↔44 节拍映射桥对照见《24_SCENE_GENERATION.md》八。工坊按 44 节拍陈列，不关闭本条。主角命名 WLD-C02 仍见本卷 §9，此处不重复。</div>
           </div>
           <div class="p-3.5 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2" data-vol01-acceptance>
             <div class="font-bold text-teal-300 text-sm">✅ VOL.01 §8 验收标准（原文展示）</div>
@@ -1013,6 +1014,7 @@
             </div>
           </div>
           <div class="text-[10px] text-gray-500">按 VOL.24 §3.1 原文照录参数；这是参数展示，不改变本站配色，也不是渲染运行时。</div>
+          <div class="text-gray-400 italic">官网补充色盘与切图步骤条文对照见本卷 八。展示不等于切图或色盘运行时，也不能写成 SCN-AC-01～05 已通过。</div>
         </div>
         <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol24-generator-logic>
           <div class="font-bold text-teal-300 text-sm">🧩 VOL.24 §3.2 场景生成器挂载与执行逻辑 &amp; §四 文档与代码对应关系（原文展示）</div>
@@ -1433,6 +1435,7 @@
             </table>
           </div>
           <div class="text-[10px] text-gray-500">按 VOL.24 文首设计定位、§2.2 与 §七 原文展示；本表与第五节 30 章↔44 节拍桥是不同的表；SCN-AC-01～05 是验收清单，展示不代表已通过。</div>
+          <div class="text-gray-400 italic">官网页签虽列出 SCN-AC-01 / 02 / 05 与 WLD-AC，对照见 八：映射被合并成 10 行，色盘与切图只是卡片和条文，不能写成验收已通过。</div>
         </div>
         <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-yellow-500/30 space-y-2 text-xs" data-vol24-diagrams>
           <div class="font-bold text-yellow-300 text-sm">🌗 VOL.24 三大阶段划分图与第六节切图状态机图（原文照录）</div>
