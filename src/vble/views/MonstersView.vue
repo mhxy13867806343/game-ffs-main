@@ -112,6 +112,41 @@
           </div>
         </div>
       </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol17-portal-index-original>
+        <div class="font-bold text-cyan-100 text-[11px]">门户站点对照：14 主题章编号区间索引卡（非引擎运行时）</div>
+        <div class="text-gray-400 italic">官网魔物页工坊（#cross-world-index-studio）对照本卷附录 D。它是 14 张可过滤的章节索引卡，<strong class="text-gray-100">不是</strong> 650 条编目的可玩图鉴，也不是条目级验收。文首已说明：全篇 650 条分为 14 章，不是「650 种真实生物」，也不是战斗力排行。卡片不能写成 650 只怪物已在游戏中可遇或已通过验收。《27_CROSS_WORLD_BOSSES_AND_MONSTERS_SPEC.md》附录 D 及此前正文与本卷相同；本批不删除、不合并、不重命名这两卷，完整对照只写在本卷，VOL.27 仅保留短指针。</div>
+        <ul class="list-disc pl-4 space-y-1 text-gray-300">
+          <li><strong class="text-gray-100">入口</strong>：/vble/monsters#cross-world-index-studio</li>
+          <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/MonstersView.vue（bestiary14Chapters / filteredBestiaryChapters）</li>
+        </ul>
+        <div class="font-bold text-cyan-100 text-[11px]">已实现（官网展示）</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">附录 D 十四章号、章名、区间、条目数</td><td class="py-1 pr-2">14 张卡的章号、名称、B0001 ~ B0082 至 B0615 ~ B0650、条目数 82/30/27/45/57/31/89/48/26/39/47/48/45/36 均可对上</td><td class="py-1 pr-2"><strong class="text-gray-100">不在此重复附录 D 总表，也不转抄 650 条名录</strong>。区间连续、合计 650，与文首目录一致。过滤框只按章号 / 章名 / 区间 / 摘录 / 标签做本地筛选</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">附录 D「代表条目与考据红线」摘录</td><td class="py-1 pr-2">各卡 highlights 与该列方向一致（如第 1 章奇虾 / 邓氏鱼 / 异齿龙 / 霸王龙 / 大地懒，第 2 章现实习性与影视误区，第 9 章历史人物而非真实怪物，第 10 章神话月宫 / FF4 / 月之归还分层）</td><td class="py-1 pr-2">第 11 章卡末句写「经典幻兽」，附录 D 该列还写了「软泥怪」。摘录详略以附录 D 为准</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">附录 D 已写明的跨卷行</td><td class="py-1 pr-2">第 1–2 章跳转 VOL.22，第 6 章标注 VOL.19 / VOL.21，第 10 章 VOL.10，第 11 章 VOL.03</td><td class="py-1 pr-2">与附录 D 这些行的联动方向一致，跳转只是文档链，不是战斗或生态运行时</td></tr>
+          </tbody>
+        </table></div>
+        <div class="font-bold text-cyan-100 text-[11px]">未纳入或不得误读</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">其余章的台上 crossVolumeTag</td><td class="py-1 pr-2">第 3–5 章指向 VOL.27 本篇、第 7 章 VOL.09、第 8 章 VOL.19、第 9 章 VOL.13、第 12 章 VOL.17、第 13 章 VOL.18、第 14 章 VOL.23</td><td class="py-1 pr-2">附录 D 导语提到 VOL.03 / 09 / 22，但并未在每一行都落笔上述标签。本批不裁定这些标签是否构成合同映射</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">650 条正文记录、40 个分组、条目资料链</td><td class="py-1 pr-2">文首、各章正文</td><td class="py-1 pr-2">本工坊不展示条目卡，不能当成已收录可玩怪物或已验收</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">同页后续亚马逊生态工坊及其他魔物沙盘</td><td class="py-1 pr-2">本页后续区块（含 v2.2.370 #vol22-amazon-ecology-studio）</td><td class="py-1 pr-2"><strong class="text-gray-100">不属于</strong>本索引工坊（本工坊在模板第 98 行结束）。亚马逊对照已写在《22_AMAZON_ECOLOGY.md》，此处不重复</td></tr>
+          </tbody>
+        </table></div>
+        <div class="font-bold text-cyan-100 text-[11px]">门户展示验收对照</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网 14 章索引卡，不是引擎，亦不验收 650 条可玩）</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">CW-PORTAL-01</td><td class="py-1 pr-2">14 章号、名称、编号区间与条目数可对上附录 D</td><td class="py-1 pr-2">可见 14 张卡，区间连续且合计 650</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">CW-PORTAL-02</td><td class="py-1 pr-2">索引卡保持为检索目录</td><td class="py-1 pr-2">可见摘录与部分文档跳转；不以标签裁定跨卷映射，也不把本工坊写成 650 只怪物已可玩</td></tr>
+          </tbody>
+        </table></div>
+      <div class="text-[10px] text-gray-500">按 VOL.17 门户站点对照原文照录；门户对照说明，展示不代表验收已通过。650 条编目卡片不在此展示。</div>
+    </div>
     </div>
 
     <!-- 🌴 VOL.22 §7-§8 亚马逊雨林十大生境生物 (AMZ-01~10)、电影误区辟谣与库鲁皮拉 Eco_Damage 状态机工坊 (v2.2.370) -->
