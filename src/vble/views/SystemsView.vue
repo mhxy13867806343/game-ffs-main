@@ -352,6 +352,23 @@
             <div class="text-gray-300">存档根节点 schema_version（整数，单调递增）。读档时按版本逐级迁移，禁止跨版本直接映射：v1（无 checksum）→ v2（增加 checksum）→ v3（增加 quest_progress）→ v4（增加 vehicle_positions）→ v5（增加 mognet / piano 字段，当前）。</div>
             <div class="text-gray-300">v1→v2 补写 checksum；v2→v3 quest_progress 缺省 {}；v3→v4 vehicle_positions 按已解锁载具写入默认停靠点（缺失则最近城镇）；v4→v5 mognet_letters_delivered = 0、piano_tier = 0。</div>
             <div class="text-gray-300">迁移前复制 slot_N.v{old}.bak，成功后保留最近 1 份。版本高于当前客户端时拒绝读取并提示「存档来自更新版本」，不得降级解析。</div>
+            <div class="space-y-1" data-vol08-save-migration-original>
+              <div class="font-bold text-cyan-100 text-[11px]">5.1 存档版本号与迁移链（原文照录）</div>
+              <div class="text-gray-300">存档根节点新增 schema_version（整数，单调递增）。读档时按版本逐级迁移，禁止跨版本直接映射：</div>
+              <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+                <thead><tr class="text-sky-200 border-b border-slate-700"><th class="py-1 pr-2">迁移步骤</th><th class="py-1 pr-2">处理规则</th><th class="py-1 pr-2">失败策略</th></tr></thead>
+                <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">v1 → v2</td><td class="py-1 pr-2">计算并补写 checksum</td><td class="py-1 pr-2">不可能失败</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">v2 → v3</td><td class="py-1 pr-2">quest_progress 缺省为 {}</td><td class="py-1 pr-2">—</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">v3 → v4</td><td class="py-1 pr-2">vehicle_positions 按已解锁载具写入各载具默认停靠点</td><td class="py-1 pr-2">默认点缺失时写入最近城镇</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">v4 → v5</td><td class="py-1 pr-2">mognet_letters_delivered = 0, piano_tier = 0</td><td class="py-1 pr-2">—</td></tr>
+                </tbody></table></div>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>迁移前先把原文件复制为 slot_N.v{old}.bak，迁移成功后保留最近 1 份备份。</li>
+                <li>存档版本高于当前客户端支持版本时，拒绝读取并提示「存档来自更新版本」，不得尝试降级解析。</li>
+              </ul>
+              <div class="text-[10px] text-gray-500">按 VOL.08 §5.1 导语、迁移步骤表与两条说明原文照录；上方三行是摘录。checksum 算法本节未规定，不补写。</div>
+            </div>
             <div class="font-bold text-gray-200 text-[11px]">§5.1 存档版本迁移链流程图（mermaid 源码照录）</div>
             <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol08-migrate-graph>flowchart LR
     V1["v1 初版 (无 checksum)"] --&gt; V2["v2 增加 checksum"]
