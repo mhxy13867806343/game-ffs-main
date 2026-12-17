@@ -219,6 +219,7 @@
           <div class="text-[10px] text-gray-500">§9：仅统计开战瞬间编入出战槽（最多 4 人）的所有成员（含开战即 K.O. 者），取算术平均后向下取整。战斗中饮用「龙之力」（临时 +20 级）或受到「黑之冲击」（等级减半）不重新计算 T_limit。时魔「Quick」赋予的额外 2 次自由行动冻结全局回合推进，不额外扣除剩余回合数。黑之冲击减半后的取整方式本节未写，此处只显示减半、不取整。</div>
         </div>
 
+        <div class="text-gray-400 italic">对齐 VOL.03 §7 与 src/vble/config/bossTactics.ts 的首领，下表规定各场首领战的推荐等级 RecommendedLevel、初始基准回合 T_base、阶梯步长 k_step=3 与每阶扣减 C_reduce=2：</div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-h-[380px] overflow-y-auto pr-1">
           <div
             v-for="b in computedBoss16Turns"
