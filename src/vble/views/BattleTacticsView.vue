@@ -563,6 +563,174 @@
           <div class="text-gray-300">战斗不强制终止保护原则：惩罚结算后，系统决不直接宣判战斗终止或强制中断战斗！即使全员遭受 HP/MP 折半与全属性暴跌，战斗仍在极度恶劣的逆境下继续运行。只有当主角即死且全员被后续敌人攻势全歼时，才由常规胜负判定模块判定败北。</div>
           <div class="text-[10px] text-gray-500">按 VOL.12 §3.1 / §3.2 原文展示规则与惩罚矩阵；具体问答题目与选项文档未给出，不补写，也不做成问答交互。9.1 首发温和矩阵仍见上方说明卡。</div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-sky-500/30 space-y-2 text-xs" data-vol12-design-miss-contracts>
+          <div class="font-bold text-sky-300 text-sm">🎲 VOL.12 §1 核心设计哲学、§6 全局 MISS 与撤步身法、§7.2 / §7.3 数据结构、§8 实施阶段与测试验收清单（原文展示）</div>
+          <div class="font-bold text-sky-200 text-[11px]">§1 核心设计哲学与机制意图</div>
+          <div class="text-gray-300">为了打破传统回合制 JRPG 战斗后期数值固化、玩家流程操作机械化的痛点，本规范正式确立四大战斗衍生机制维度：</div>
+          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+    BattleStart["切入战场 (Battle Encounter)"] --&gt; SceneCheck{"特殊场景判定 &amp; 章节检查&lt;br/&gt;(第6章~第30章准入)"}
+    
+    SceneCheck --&gt;|命中特殊战场与触发条件| EventBranch{"突发事件类型判定"}
+    SceneCheck --&gt;|常规战斗| NormalCombat["常规战术攻防回合"]
+    
+    EventBranch --&gt;|怪物致命问答| QuizEvent["敌方怪物发起试炼质问&lt;br/&gt;(4选1：1正3误)"]
+    EventBranch --&gt;|生死猜拳决斗| RpsEvent["三局两胜剪刀石头布&lt;br/&gt;(Rock-Paper-Scissors)"]
+    
+    QuizEvent --&gt;|选择错误| HeavyPenalty["【极刑惩罚】&lt;br/&gt;扣减50% HP/MP/全属性&lt;br/&gt;或即死处决 / 混乱中毒&lt;br/&gt;(战斗不强制中断，继续决战)"]
+    QuizEvent --&gt;|选择正确| NormalCombat
+    
+    RpsEvent --&gt;|敌方获胜| HeavyPenalty
+    RpsEvent --&gt;|我方获胜| EnemyExecute["直接斩杀敌方目标 / 重创瘫痪"]
+    
+    NormalCombat --&gt; AttackResolution["伤害与命中判定阶段"]
+    AttackResolution --&gt; SlimeCheck{"攻击目标是否为软泥怪系?&lt;br/&gt;(黑/黄/红/紫软泥)"}
+    
+    SlimeCheck --&gt;|是 &amp; 物理攻击| HighAtkCheck{"物理攻击力 &gt; 超高破壳阈值?"}
+    HighAtkCheck --&gt;|否| SlimeMiss["【99% 强制未命中】&lt;br/&gt;判定为 MISS 效果"]
+    HighAtkCheck --&gt;|是| CalcDamage["计算穿透破壳伤害"]
+    SlimeCheck --&gt;|是 &amp; 特殊弱点法术| MaxDamage["【弱点属性魔法】伤害最大化！"]
+    SlimeCheck --&gt;|否| StandardHitCheck["标准命中率与回避率判定"]
+    
+    SlimeMiss --&gt; TriggerMissAnim["【触发全局 MISS 反馈】&lt;br/&gt;1. 头顶跳出 MISS 浮字与音效&lt;br/&gt;2. 目标根据站位朝向执行向后撤步身法"]
+    StandardHitCheck --&gt;|落空/闪避| TriggerMissAnim
+    StandardHitCheck --&gt;|命中| PlayHit["播放受击、扣血与状态"]</pre>
+          <div class="text-[10px] text-gray-500">上方为流程图的 mermaid 源码照录。</div>
+          <div class="font-bold text-sky-200 text-[11px]">§6.1 全局 MISS 视觉与音频表现规范</div>
+          <div class="text-gray-300">在所有物理未命中、软泥怪 99% 滑移落空、失明导致挥空、或高回避装备闪避时，系统必须提供清晰明了的反馈：</div>
+          <ul class="space-y-1 text-gray-300">
+            <li>浮动文字展示 (Floating Miss Label)：</li>
+            <li>目标角色受到攻击且判定落空时，在受击点上方跳出醒目的 "MISS" 字符。</li>
+            <li>字样风格：区别于红色的受伤数字与绿色的回复数字，采用银灰高亮带深色描边样式（例如 Color(0.88, 0.9, 0.95)，描边纯黑 4px），斜向抛物线上浮并渐隐淡出。</li>
+            <li>专属音效调度 (Audio Cue)：</li>
+            <li>立即播放专用闪避音效 res://assets/audio/sfx/battle/attack_miss_evade.mp3，强化“身法躲闪/挥空划过”的打击节奏。</li>
+          </ul>
+          <div class="font-bold text-sky-200 text-[11px]">§6.2 阵营站位与向后撤步身法算法</div>
+          <div class="text-gray-300">当角色触发 MISS 闪避成功时，被攻击方角色身体迅速执行一段“后撤闪避动作”（迅速后撤一段距离，随后平滑弹回原位）。</div>
+          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+    TriggerMiss["攻击落空，触发 MISS 闪避"] --&gt; CheckTeam{"被攻击方阵营与战场阵型"}
+    
+    CheckTeam --&gt;|我方默认站位 (右侧，面朝左)| PlayerNormal["我方后撤向量：向右方移动 (+X)&lt;br/&gt;StepOffset = (+28px, 0)"]
+    CheckTeam --&gt;|我方反向阵型 Reverse (左侧，面朝右)| PlayerReverse["我方后撤向量：向左方移动 (-X)&lt;br/&gt;StepOffset = (-28px, 0)"]
+    
+    CheckTeam --&gt;|敌方默认站位 (左侧，面朝右)| EnemyNormal["敌方后撤向量：向左方移动 (-X)&lt;br/&gt;StepOffset = (-28px, 0)"]
+    CheckTeam --&gt;|敌方反向阵型 Reverse (右侧，面朝左)| EnemyReverse["敌方后撤向量：向右方移动 (+X)&lt;br/&gt;StepOffset = (+28px, 0)"]
+    
+    PlayerNormal --&gt; ExecTween["执行身法补间动画 (Tween)"]
+    PlayerReverse --&gt; ExecTween
+    EnemyNormal --&gt; ExecTween
+    EnemyReverse --&gt; ExecTween
+    
+    ExecTween --&gt; MotionDetails["1. 快速后撤：耗时 0.08~0.12s, EASE_OUT&lt;br/&gt;2. 滞空瞬停：短暂微停留 0.05s&lt;br/&gt;3. 平滑归位：耗时 0.15~0.18s, EASE_IN_OUT 归位至 RestPosition"]</pre>
+          <div class="text-[10px] text-gray-500">上方为流程图的 mermaid 源码照录。</div>
+          <div class="text-gray-300">#### 精确坐标位移对照表：</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead>
+                <tr class="text-sky-200 border-b border-slate-700">
+                  <th class="py-1 pr-2">角色类别</th>
+                  <th class="py-1 pr-2">战场阵型 (Formation)</th>
+                  <th class="py-1 pr-2">屏幕实际方位</th>
+                  <th class="py-1 pr-2">角色面向朝向</th>
+                  <th class="py-1 pr-2">“后方”定义与后撤向量 V_step</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">我方主角/队员</td>
+                  <td class="py-1 pr-2">默认标准阵型 (Normal)</td>
+                  <td class="py-1 pr-2">右侧区域 (X ≈ 800～950)</td>
+                  <td class="py-1 pr-2">面向左侧 (-X)</td>
+                  <td class="py-1 pr-2">向右后撤：+X 方向 (ΔX = +28.0px)</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">我方主角/队员</td>
+                  <td class="py-1 pr-2">反向战斗 (Reverse)</td>
+                  <td class="py-1 pr-2">左侧区域 (X ≈ 100～300)</td>
+                  <td class="py-1 pr-2">面向右侧 (+X)</td>
+                  <td class="py-1 pr-2">向左后撤：-X 方向 (ΔX = -28.0px)</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">敌方怪物</td>
+                  <td class="py-1 pr-2">默认标准阵型 (Normal)</td>
+                  <td class="py-1 pr-2">左侧区域 (X ≈ 100～450)</td>
+                  <td class="py-1 pr-2">面向右侧 (+X)</td>
+                  <td class="py-1 pr-2">向左后撤：-X 方向 (ΔX = -28.0px)</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">敌方怪物</td>
+                  <td class="py-1 pr-2">反向战斗 (Reverse)</td>
+                  <td class="py-1 pr-2">右侧区域 (X ≈ 520～950)</td>
+                  <td class="py-1 pr-2">面向左侧 (-X)</td>
+                  <td class="py-1 pr-2">向右后撤：+X 方向 (ΔX = +28.0px)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="font-bold text-sky-200 text-[11px]">§7.2 猜拳决斗数据结构 (battle_rps_duel.json)</div>
+          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">{
+  "event_id": "event_rps_shadow_gambler",
+  "min_chapter": 6,
+  "max_chapter": 30,
+  "event_kind": "rps_duel",
+  "best_of": 3,
+  "enemy_ai_profile": "weighted_reactive",
+  "victory_reward": {
+    "instant_defeat_enemy": true,
+    "boss_damage_percent": 40,
+    "stun_turns": 2
+  },
+  "defeat_penalty": {
+    "hp_percent_drain": 50,
+    "mp_percent_drain": 50,
+    "all_stat_debuff_percent": 50,
+    "all_stat_debuff_duration": 3,
+    "possible_status": ["confuse"]
+  }
+}</pre>
+          <div class="font-bold text-sky-200 text-[11px]">§7.3 软泥怪特质数据接口 (slime_defense_traits.json)</div>
+          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">{
+  "slime_id_list": [
+    "ff1_black_slime",
+    "ff1_yellow_slime",
+    "ff1_red_slime",
+    "ff1_purple_slime",
+    "ff1_pr_027",
+    "ff1_pr_029",
+    "ff1_pr_044"
+  ],
+  "physical_miss_rate": 0.99,
+  "pierce_attack_threshold": 320,
+  "optimal_elements": {
+    "black_slime": ["holy", "thunder"],
+    "yellow_slime": ["fire", "ice"],
+    "red_slime": ["ice", "water"],
+    "purple_slime": ["holy"]
+  },
+  "optimal_element_multiplier": 3.0
+}</pre>
+          <div class="font-bold text-sky-200 text-[11px]">§8 实施阶段与测试验收清单</div>
+          <ul class="space-y-1 text-gray-300">
+            <li>Phase 1: 章节与场景触发门禁验证</li>
+            <li>验证处于序章及第 1~5 章时，任何场景的战斗绝对不会触发问答与猜拳事件。</li>
+            <li>验证进入第 6 章后，在白名单场景内按照设定步频（如第 1 次或第 5 次战斗）正确概率触发。</li>
+            <li>Phase 2: 致命问答四选一与极刑结算验证</li>
+            <li>验证 4 个选项中仅有 1 个正确，选错时精准扣减当前 HP 的 50% 与 MP 的 50%。</li>
+            <li>验证全属性削弱 50% 正确附加于攻防速魔面板，且持续规定回合。</li>
+            <li>验证主角即死及混乱/中毒附加逻辑，核实战斗不会直接被系统提前终止，而是正常继续。</li>
+            <li>Phase 3: 剪刀石头布三局两胜决斗验证</li>
+            <li>验证平局重新出拳，先得 2 分者获胜。</li>
+            <li>验证我方获胜时成功斩杀敌人或打出巨额重创；敌方获胜时我方遭受极刑扣减。</li>
+            <li>Phase 4: 软泥怪 99% 物抗与法术克制验证</li>
+            <li>验证常规物理攻击软泥怪时 99% 概率返回 MISS。</li>
+            <li>验证超高攻击力角色超过穿透阈值后能正常造成物理伤害。</li>
+            <li>验证使用特定弱点法术打击软泥怪时伤害获得最大化倍率。</li>
+            <li>Phase 5: 全局 MISS 飘字与朝向后退身法动效验证</li>
+            <li>验证无论是玩家攻击落空还是敌人攻击落空，均正确触发 "MISS" 浮动文字与闪避音效。</li>
+            <li>验证默认阵型下我方队员向右（+X）撤步后复位；反向战斗下我方队员向左（-X）撤步后复位。</li>
+            <li>验证敌人闪避时朝向与位移矢量完全自适应其阵营位置。</li>
+          </ul>
+          <div class="text-[10px] text-gray-500">按 VOL.12 §1 / §6.1 / §6.2 / §7.2 / §7.3 / §8 原文展示；§7.1 数据结构草案含问答题目与选项，不在此展示，问答题目与选项仍不补写；§8 清单不代表已验收。</div>
+        </div>
       </div>
     </div>
 
