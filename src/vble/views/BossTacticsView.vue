@@ -1244,6 +1244,26 @@
           <div class="p-3 rounded-lg bg-slate-900/90 border border-yellow-500/40 space-y-2 lg:col-span-2" data-vol19-story-choices>
             <div class="font-bold text-yellow-200">§9 战斗内三项剧情抉择（原文展示）</div>
             <div class="text-gray-300 text-[11px]">触发：默认 HP&lt;20% 绝境爆发后的第 1 个回合；ATB 挂起；classic_window 浮现三选项。</div>
+            <div class="space-y-1" data-vol19-choice-intro-original>
+              <div class="font-bold text-yellow-100 text-[11px]">VOL.19 §九 导语与 §9.1 抉择触发时机与战局暂停交互（原文照录）</div>
+              <div class="font-bold text-cyan-100 text-[11px]">九、战斗场景内 3 个剧情抉择系统</div>
+              <div class="text-gray-300">战斗不仅是数值的碰撞，更是灵魂观点的拷问。在战斗特定阶段，战场时间流动挂起，呼出核心剧情决策面板。</div>
+              <div class="font-bold text-cyan-100 text-[11px]">9.1 抉择触发时机与战局暂停交互</div>
+              <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                <li>触发时机：
+                <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                  <li>默认设定在 HP &lt; 20% 绝境爆发后的第 1 个回合（或主线剧情 Boss 濒死跪地喘息时）；</li>
+                </ul>
+                </li>
+                <li>交互呈现：
+                <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+                  <li>战斗时钟与 ATB 走条瞬间挂起暂停（Pause）；</li>
+                  <li>沿用项目标准蓝底金框界面（classic_window / Dialogic 交互层），浮现骷髅或死神的对话与灵魂发问；</li>
+                  <li>界面下方固定排布 3 个横向/纵向选项按钮，等待主角最终裁定。</li>
+                </ul>
+                </li>
+              </ul>
+            </div>
             <div class="overflow-x-auto max-h-64 overflow-y-auto">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
@@ -2173,6 +2193,16 @@
           </table>
         </div>
         <div class="text-gray-300 text-[11px]">单技能升满 160 点；6 技能全满共 960 点。产出：主线大章 30～50；形态首通 10～25；秘境石碑/宝箱 5～15；关键抉择 20。</div>
+        <div class="space-y-1" data-vol18-spp-sources-original>
+          <div class="font-bold text-violet-200 text-[11px]">VOL.18 §4.2 技能点产出途径规划（原文照录）</div>
+          <div class="font-bold text-cyan-100 text-[11px]">4.2 技能点产出途径规划</div>
+          <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+            <li>主线史诗大事件：通关每个主线大章战役，系统发放结算宝匣，奖励 30~50 点。</li>
+            <li>多形态 Boss 阶段首通：首次击破 170+ 级 Boss 的任一形态，奖励 10~25 点。</li>
+            <li>隐藏秘境探索：解开远古石碑、开启高难度隐藏宝箱，每次奖励 5~15 点。</li>
+            <li>剧情关键抉择：在道德两难、阵营路线抉择中坚定心性，奖励 20 点。</li>
+          </ol>
+        </div>
         <div class="text-[10px] text-gray-500">按 VOL.18 §3.1 / §4.1 / §4.2 原文展示；削减养成仍以左栏推演为准，其余五项保持未开放。</div>
       </div>
       <div class="p-3 rounded-lg bg-slate-950/85 border border-sky-500/30 space-y-2 text-xs" data-vol18-phase-rules>
