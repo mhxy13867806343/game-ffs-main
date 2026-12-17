@@ -266,6 +266,7 @@
             <div class="text-gray-300">等级5即死（Level 5 Death）：对全场等级为 5 的倍数的敌人一击必杀。</div>
             <div class="text-gray-300">黑之冲击（Black Shock）：使目标的当前等级减半，可使非 5 倍数敌人强制降至 5 倍数以配合等级即死。</div>
             <div class="text-[10px] text-gray-500">按 VOL.04 §4.2 原文展示；本节只列出以上 5 门代表，其余门数不补写。</div>
+          <div class="text-gray-400 italic">官网研习三规则验证器与等级链推演对照（经 v2.2.377 按本节原文校正）见本卷 §12.2。</div>
           </div>
           <div class="p-2.5 rounded-lg bg-slate-950/85 border border-violet-500/30 space-y-1 text-[11px]" data-vol04-job-tree>
             <div class="font-bold text-violet-200">§1 职业进阶拓扑摘要（原文展示）</div>
@@ -307,6 +308,7 @@
             <div class="text-gray-300">Lv 1～255：S 型平滑曲线；满级 255 基础属性标称 9999，满血标称 65535。</div>
             <div class="text-gray-300">Lv &gt; 255：废除 9999 clamp；Stat(L) = Stat(255) + max(1, Δ_last) × (L − 255)，其中 Δ_last = Stat(255) − Stat(254)。HP/MP/攻防精神随超限等级平滑跃升。</div>
             <div class="text-[10px] text-gray-500">按 VOL.04 §6 原文展示；超限计算器见 §13，HP×6 只属于推演台，不是本公式附加合同。</div>
+          <div class="text-gray-400 italic">官网超限推演对照见本卷 §13（计算器，不是引擎验收）。HP×6 乘数只存在于推演台，不是本公式的附加合同。</div>
           </div>
           <div class="p-2.5 rounded-lg bg-slate-950/85 border border-fuchsia-500/30 space-y-1.5 text-[11px] lg:col-span-2" data-vol04-fusion>
             <div class="font-bold text-fuchsia-200">§3 跨职业融合技全谱系（原文展示）</div>
@@ -362,6 +364,7 @@
               </table>
             </div>
             <div class="text-[10px] text-gray-500">按 VOL.04 §3 原文展示；觉醒条件与倍率推演见召唤兽页 §12.1，本卡不是战斗运行时。</div>
+          <div class="text-gray-400 italic">官网觉醒条件与倍率伤害推演台对照（非引擎运行时）见本卷 §12.1。</div>
           </div>
           <div class="p-2.5 rounded-lg bg-slate-950/85 border border-cyan-500/30 space-y-1 text-[11px]" data-vol04-memorist>
             <div class="font-bold text-cyan-200">§5 回忆士与无界属性分配（原文展示）</div>
@@ -369,6 +372,7 @@
             <div class="text-gray-300">世界记忆碎片：全域隐藏 128 枚记忆碎片（分布于古战场、墓碑、密室宝箱、高难任务）。</div>
             <div class="text-gray-300">自由点数池：每收集 1 枚碎片，获得 5 点自由分配点（Strength, Agility, Stamina, Spirit, Magic）。玩家可打造纯敏捷瞬杀流或纯精神超频法师。</div>
             <div class="text-[10px] text-gray-500">按 VOL.04 §5 原文展示；WLD-C02 命名台账不在此重开或裁定。</div>
+          <div class="text-gray-400 italic">官网回忆士点数与超限成长推演对照见本卷 §13。WLD-C02 命名台账以《01_WORLD_BIBLE.md》§9 为准，此处不重复五人对照表。</div>
           </div>
           <div class="p-2.5 rounded-lg bg-slate-950/85 border border-teal-500/30 space-y-1.5 text-[11px] lg:col-span-2" data-vol04-slots-ultimates>
             <div class="font-bold text-teal-200">§2 槽位配置与核心终极特技（原文展示）</div>
@@ -442,11 +446,13 @@
               </table>
             </div>
             <div class="text-[10px] text-gray-500">按 VOL.04 §7 原文展示；不是对「48 对 21」的裁定。</div>
+          <div class="text-gray-400 italic">官网职业页水晶批次与 AP / 继承池推演对照见本卷 §14（v2.2.365）。该台按上表 21 职与 jobsConfig.ts 对齐，不是对「48 对 21」的裁定；§1 标题与站点数量的口径差异仍按本节警示处理。配装页转职与双持对照仍见 §11，此处不重复。</div>
           </div>
           <div class="p-2.5 rounded-lg bg-slate-950/85 border border-yellow-500/30 space-y-1.5 text-[11px]" data-vol04-ap-gain>
             <div class="font-bold text-yellow-200">§8.1 AP 获取规则（原文展示）</div>
             <div class="text-gray-300">普通杂兵战 1～3（按区域档位）；迷宫深层杂兵战 4～6；首领战 10～30；逃跑 / 团灭 0；战斗不能（K.O.）的角色 0。</div>
             <div class="text-[10px] text-gray-500">按 VOL.04 §8.1 原文展示；§8.2 阈值与 §8.3 继承见既有推演/说明卡。</div>
+          <div class="text-gray-400 italic">官网职业页对 §8.2 阈值与 §8.1 获取档位的验算见本卷 §14。它是累计 AP 查表，不是战斗结算运行时。</div>
           </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs lg:col-span-2" data-vol04-acceptance>
             <div class="font-bold text-lime-300 text-sm">✅ VOL.04 §10 验收标准（原文展示）</div>
