@@ -298,6 +298,11 @@
       </div>
       </div>
     </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol21-delivery-status-original>
+        <div class="font-bold text-cyan-100 text-[11px]">2026-10-24 当前交付状态</div>
+        <div class="text-gray-300 leading-relaxed">天空正式入口与来源保存已按真人整包批准完成（7ea243143），云上海市四店也已批准并实现（a36a8cc33）：24项既有商品、原价、首次到访营业、门头主动交易及白黑选系。分别见天空入口验证与四店验证。本页较早“静态/未注册/未经营”描述属于当时阶段，不代表当前未交付；原十五景布局与两条市场正式边保持。随后依真人明确选择，西南道具楼兼营100G住宿已接通，复用原宿屋收费/健康免费/恢复规则；未增加内室或新战斗。</div>
+      <div class="text-[10px] text-gray-500">按 VOL.21 文首「2026-10-24 当前交付状态」原文照录；四店 24 项商品与价格明细文档未给出，不在此补写。</div>
+    </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol21-overview>
       <div class="font-bold text-teal-300 text-sm">🏙️ VOL.21 §1 架构总览与新增模块（原文展示）</div>
       <div class="text-gray-300">本文档明确三大核心系统与场景规范：</div>
