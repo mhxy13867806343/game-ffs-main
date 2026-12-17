@@ -332,6 +332,10 @@
           <div class="p-3.5 rounded-xl bg-slate-950/85 border border-fuchsia-500/30 space-y-2" data-vol01-beats-early>
             <div class="font-bold text-fuchsia-300 text-sm">📜 VOL.01 §6.1 早期阶段 Early（ch00 ~ ch03，共 13 节拍）（原文展示）</div>
             <div class="text-gray-400 text-[11px]">权威实机口径：§2「12 章 96 节拍」为早期概念大纲；实机与 mainStoryBeatsConfig.ts 运行序章 + 12 章共 44 个标准节拍。下表按 §6.1 原文照录。</div>
+            <div class="space-y-1 text-xs" data-vol01-beats-authority-original>
+              <div class="font-bold text-cyan-100 text-[11px]">VOL.01 §6 权威实机口径说明（原文照录）</div>
+            <div class="text-gray-400 italic">权威实机口径说明：§2 的「12 章 96 节拍」为早期致敬 FF5 的概念大纲；实机 Godot 引擎（main_story_tracking_early.gd 13 节拍、main_story_tracking_middle.gd 14 节拍、main_story_tracking_late.gd 17 节拍）与站点数据源 src/vble/config/mainStoryBeatsConfig.ts 实际运行 序章 + 12 章共 44 个标准节拍（Beats），并与 13 卷古王陵（ch08_knight_returns）、14 卷密西迪亚（ch10_mysidia）等合同严格绑定：</div>
+            </div>
             <div class="overflow-x-auto max-h-72 overflow-y-auto">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
