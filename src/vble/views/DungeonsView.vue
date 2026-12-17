@@ -451,6 +451,122 @@
             </div>
           </div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol23-appendix-a>
+          <div class="font-bold text-orange-300 text-sm">☄️ VOL.23 附录 A 礁内布局与调查点数据草案（原文展示）</div>
+          <div class="text-gray-300">本附录只把上文已批准的范围细化为可实施的数据结构。所有坐标均为 1280×960 子地图内的建议值，须在真实生成图与完整碰撞冻结后复核；不新增奖励、战斗、人物、音乐或主线信息。</div>
+          <div class="font-bold text-orange-200 text-[11px]">A.1 区域分区（建议值）</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead>
+                <tr class="text-orange-200 border-b border-slate-700">
+                  <th class="py-1 pr-2">分区 ID</th>
+                  <th class="py-1 pr-2">名称</th>
+                  <th class="py-1 pr-2">大致矩形 (x, y, w, h)</th>
+                  <th class="py-1 pr-2">可行走</th>
+                  <th class="py-1 pr-2">说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">zone_landing</td>
+                  <td class="py-1 pr-2">南侧登岸空地</td>
+                  <td class="py-1 pr-2">(520, 780, 240, 140)</td>
+                  <td class="py-1 pr-2">✔</td>
+                  <td class="py-1 pr-2">入场落点与返回停泊船只交互点所在</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">zone_ring_path</td>
+                  <td class="py-1 pr-2">环形岩路</td>
+                  <td class="py-1 pr-2">环绕中心，路宽约 96</td>
+                  <td class="py-1 pr-2">✔</td>
+                  <td class="py-1 pr-2">唯一可行走通道</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">zone_crater</td>
+                  <td class="py-1 pr-2">中央坠星坑</td>
+                  <td class="py-1 pr-2">圆心 (640, 440)，半径约 180</td>
+                  <td class="py-1 pr-2">✘</td>
+                  <td class="py-1 pr-2">坑体完整碰撞，不可进入</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">zone_reef_wall</td>
+                  <td class="py-1 pr-2">外圈海蚀礁壁</td>
+                  <td class="py-1 pr-2">地图外缘</td>
+                  <td class="py-1 pr-2">✘</td>
+                  <td class="py-1 pr-2">完整碰撞</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">zone_sea</td>
+                  <td class="py-1 pr-2">外侧海水</td>
+                  <td class="py-1 pr-2">礁壁之外</td>
+                  <td class="py-1 pr-2">✘</td>
+                  <td class="py-1 pr-2">不可行走</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="font-bold text-orange-200 text-[11px]">A.2 三处调查点</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead>
+                <tr class="text-orange-200 border-b border-slate-700">
+                  <th class="py-1 pr-2">调查点 ID</th>
+                  <th class="py-1 pr-2">位置描述</th>
+                  <th class="py-1 pr-2">建议坐标</th>
+                  <th class="py-1 pr-2">触发半径</th>
+                  <th class="py-1 pr-2">可重复</th>
+                  <th class="py-1 pr-2">文本原则</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">inspect_tide_mark</td>
+                  <td class="py-1 pr-2">登岸潮痕</td>
+                  <td class="py-1 pr-2">(600, 800)</td>
+                  <td class="py-1 pr-2">48</td>
+                  <td class="py-1 pr-2">✔</td>
+                  <td class="py-1 pr-2">只描述潮水留下的痕迹、湿润岩面</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">inspect_crater_rubble</td>
+                  <td class="py-1 pr-2">坑缘碎石</td>
+                  <td class="py-1 pr-2">(820, 470)</td>
+                  <td class="py-1 pr-2">48</td>
+                  <td class="py-1 pr-2">✔</td>
+                  <td class="py-1 pr-2">只描述碎石形状、颜色、散布</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">inspect_meteor_edge</td>
+                  <td class="py-1 pr-2">中央陨石残骸可达观察边缘</td>
+                  <td class="py-1 pr-2">(640, 640)</td>
+                  <td class="py-1 pr-2">56</td>
+                  <td class="py-1 pr-2">✔</td>
+                  <td class="py-1 pr-2">只描述从岩路边缘能看到的残骸外观</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="text-gray-300">调查文本示例（仅可见事实，不涉及来源或历史）：</div>
+          <div class="pl-3 text-gray-300">潮痕：「岩面上留着一道道深浅不一的水痕，最高的一道比现在的海面高出许多。」</div>
+          <div class="pl-3 text-gray-300">碎石：「坑缘散落着边角锐利的黑色碎石，越靠近坑口越密集。」</div>
+          <div class="pl-3 text-gray-300">残骸：「坑底中央躺着一块表面焦黑、布满气孔的巨大岩块。」</div>
+          <div class="font-bold text-orange-200 text-[11px]">A.3 调查数据 JSON 草案</div>
+          <pre class="p-2.5 rounded bg-slate-900/90 border border-slate-800 font-mono text-[10px] text-gray-300 overflow-x-auto">{
+  "map_id": "loc_ruin_meteor",
+  "world_unlock": "ship",
+  "world_exit_position": [2428, 320],
+  "landing_spawn": [640, 840],
+  "inspections": [
+    { "id": "inspect_tide_mark", "pos": [600, 800], "radius": 48, "text_key": "ruin_meteor.tide_mark" },
+    { "id": "inspect_crater_rubble", "pos": [820, 470], "radius": 48, "text_key": "ruin_meteor.crater_rubble" },
+    { "id": "inspect_meteor_edge", "pos": [640, 640], "radius": 56, "text_key": "ruin_meteor.meteor_edge" }
+  ],
+  "exit_point": { "id": "return_to_ship", "pos": [640, 900], "radius": 40, "rearm_distance": 80 }
+}</pre>
+          <div class="text-gray-300">调查不写入任何奖励、任务或计数字段；text_key 走现有 i18n 字典。</div>
+          <div class="text-gray-300">rearm_distance：离开返回点 80 像素后才重新允许触发，对应正文「离开入口圈后才能再次触发」。</div>
+          <div class="text-[10px] text-gray-500">按 VOL.23 附录 A.1～A.3 原文展示；坐标均为建议值，上方推演仍是展示台。</div>
+        </div>
       </div>
     </div>
 
