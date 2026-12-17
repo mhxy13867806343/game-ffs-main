@@ -594,6 +594,27 @@
         </ol>
         <div class="text-[10px] text-gray-500">按 VOL.22 §五 / §六 原文展示；误区栏是设计要求的展示栏，不代表已完成外部科学核验。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol22-eco-state-acceptance>
+        <div class="font-bold text-lime-300 text-sm">🌿 VOL.22 §8.1 生态戒律状态机图与 §8.2 验收标准（原文展示）</div>
+        <div class="font-bold text-lime-200 text-[11px]">§8.1 亚马逊雨林「生态破坏值 (Eco_Damage)」与库鲁皮拉触发状态机图（原文照录）</div>
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">stateDiagram-v2
+    [*] --&gt; Harmony: 进入雨林生态区 (Eco_Damage = 0)
+    Harmony --&gt; Warning: 过度采伐/猎杀幼兽 (50 &lt;= Eco_Damage &lt; 100)
+    Warning --&gt; Harmony: 停止采伐并随时间自然恢复 / 植树献祭
+    Warning --&gt; Curupira_Punish: 贪婪破坏突破阈值 (Eco_Damage &gt;= 100)
+    Curupira_Punish --&gt; Lost_In_Forest: 触发【反向脚印迷踪】与【林间兽潮】
+    Lost_In_Forest --&gt; Harmony: 承受自然惩戒或缴纳生态赎罪贡品后重置 (Eco_Damage = 0)</pre>
+        <div class="text-gray-400 italic">官网 Eco_Damage 滑杆对照见本卷 九。那是阈值标签，不是雨林探索或战斗运行时，也不能写成 AMZ-AC-04 已在引擎通过。</div>
+        <div class="font-bold text-lime-200 text-[11px]">§8.2 验收标准（Acceptance Criteria）</div>
+        <ul class="space-y-1 text-gray-300">
+          <li>AMZ-AC-01（科学事实与考据红线）：图鉴 UI 与怪物百科中必须保留每一种真实动物的“电影误区 vs 现实事实”对照栏（如食人鱼并非几秒啃成白骨、电鳗并非令整条河持续带电、绿森蚺无毒且极少主动吞食人类），严禁将真实保护动物描述为“天生嗜血邪恶怪兽”。</li>
+          <li>AMZ-AC-02（巨骨舌鱼换气破绽循环）：AMZ-03 巨骨舌鱼在战斗中第 1、2 回合保持 50% 物理减伤，第 3 回合强制执行【浮水换气】动作且当回合物理减伤降为 0%，第 4 回合恢复硬鳞减伤，循环往复。</li>
+          <li>AMZ-AC-03（箭毒蛙接触毒性判定）：使用近战武器或徒手攻击 AMZ-08 箭毒蛙时必定触发皮肤生物碱反噬叠加【神经剧毒】；使用弓箭、投掷或魔法等非接触攻击时不得触发接触中毒。</li>
+          <li>AMZ-AC-04（库鲁皮拉中立与惩戒切换）：当玩家在雨林区域的 Eco_Damage &lt; 100 时，AMZ-10 库鲁皮拉保持非敌对状态，不可被恶意锁血击杀；当 Eco_Damage &gt;= 100 时自动切入迷踪惩戒事件并施加方向反转 Debuff。</li>
+        </ul>
+        <div class="text-gray-400 italic">官网页签虽列出 AMZ-AC-01～04，对照见 九：换气与接触毒只是滑杆/下拉演示，误区栏是文案展示，不能写成验收已通过。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.22 §8.1 mermaid 源码与 §8.2 原文展示；AMZ-AC-01～04 是验收清单，展示不代表已通过。</div>
+      </div>
     </div>
 
     <!-- 已击败首领全域游荡遭遇与强度缩放测算工作台 (基于桌面 Godot roaming_boss_rules.json 实机规范) -->
