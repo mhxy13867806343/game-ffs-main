@@ -309,6 +309,22 @@
           <div v-if="dual11Msg" class="font-mono" data-dual-msg :class="dual11Msg.includes('Game Over') ? 'text-rose-300' : 'text-emerald-300'">{{ dual11Msg }}</div>
           <div class="text-[10px] text-gray-500">§8.1：卡尔纳克逃生战中的 15 处宝箱怪同时受 3 回合宝箱吞噬上限与卡尔纳克 10 分钟全局倒计时（VOL.02 §2.2）双重约束，任一归零即刻触发 Game Over。倒计时按手动秒数推进，不是真实时钟；宝箱怪战斗期间倒计时继续（VOL.02 §5.1）。展示台不是战斗运行时。</div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol11-shinryu-boundary-original>
+          <div class="font-bold text-orange-300 text-sm">VOL.11 §8.1 特殊边界裁定：神龙（Shinryu）与卡尔纳克宝箱怪（原文照录）</div>
+          <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+            <li>次元之隙「神龙」宝箱（shinryu）：</li>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>神龙虽盘踞于次元之隙宝箱中（HP 55,500），但属于 T4 隐藏超越神级首领 而非普通迷宫宝箱怪。</li>
+              <li>区分配置：普通迷宫宝箱怪标记 is_chest_monster: true（严格锁 3 回合）；神龙遭遇战标记 is_story_boss: true, is_chest_monster: false，适用基准 20 回合的超越首领规则（若开启「真·深渊硬核模式」可勾选强制 3 回合神龙速杀挑战）。</li>
+            </ul>
+            <li>卡尔纳克逃生战中的 15 处宝箱怪：</li>
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>同时受 3 回合宝箱吞噬上限 与 卡尔纳克 10 分钟全局倒计时（VOL.02 §2.2） 双重约束，任一归零即刻触发 Game Over。</li>
+            </ul>
+          </ol>
+          <div class="text-gray-400 italic">官网首领回合测算对照见本卷 §10。那是平均等级滑杆上的静态公式预览，不是战斗回合运行时，也不能写成 §7 用例已通过。</div>
+          <div class="text-[10px] text-gray-500">按 VOL.11 §8.1 原文照录；上方推演与神龙硬核开关仍只是演示；不是战斗回合运行时。</div>
+        </div>
         <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol11-design-timeout-cases>
           <div class="font-bold text-amber-300 text-sm">⏱️ VOL.11 §1 核心设计哲学、§4 超时判定与裁决流程、§4.1 核心裁决铁律、§5 UI/UX 视觉与警示规范、§7 验收测试用例矩阵（原文展示）</div>
           <div class="font-bold text-amber-200 text-[11px]">§1 核心设计哲学与机制意图</div>
