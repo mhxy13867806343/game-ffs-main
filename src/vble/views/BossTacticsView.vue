@@ -1255,6 +1255,84 @@
     BossClear --&gt; Gold["【Gold (G) 流通金币】&lt;br/&gt;购买城邦物资、高级消耗品与黑市军备"]</pre>
             <div class="text-[10px] text-gray-500">按 VOL.19 §3.1、§3.2、§4.1、§六、§7.2、§8.1、§9.2、§10.1、§10.2、§10.4、§11.1 原文照录图示源码（mermaid 或 ASCII 示意）；§13 GDScript 草案不在此展示。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-lime-500/40 space-y-2 lg:col-span-2" data-vol19-choice-matrices-original>
+            <div class="font-bold text-lime-200">VOL.19 §九 三项分支结算矩阵表与 §11.2 三大抉择路线点数产出倾斜矩阵表（原文展示）</div>
+            <div class="font-bold text-lime-100 text-[11px]">三项分支结算矩阵表</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="text-lime-200 border-b border-slate-700">
+                    <th class="py-1 pr-2">抉择分支</th>
+                    <th class="py-1 pr-2">核心语义</th>
+                    <th class="py-1 pr-2">战斗内即时收益与战局变化</th>
+                    <th class="py-1 pr-2">自爆结算与战利品</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">选项 1：【是】(Yes / 缔结契约 / 宽恕救赎)</td>
+                    <td class="py-1 pr-2">认可对方的守望使命，选择以柔和之道平息暴怒</td>
+                    <td class="py-1 pr-2">• Boss 立即解除 5 倍暴走与全部实体分身/召唤物；• 战斗提前结束并判定“和解胜利”；• 我方全员受到【幽冥祝福】，战后恢复 50% HP/MP。</td>
+                    <td class="py-1 pr-2">• 免除自爆：完全不触发亡语殉爆；• 专属掉落：剧情钥匙【死生引渡灵石】；• NPC 状态：在本地图退回友善 NPC 状态，开启高阶法术兑换。</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">选项 2：【否】(No / 拒绝妥协 / 彻底斩杀)</td>
+                    <td class="py-1 pr-2">彻底否定其理念，坚守主角誓约，以纯粹武力决胜</td>
+                    <td class="py-1 pr-2">• Boss 暴走形态不解除，全属性保持 5 倍狂暴；• 但 Boss 因心智动摇产生破绽，所有弱点加价惩罚由 2.5x 提升至 4.0x；• 需继续战斗将其剩余 HP 彻底清零。</td>
+                    <td class="py-1 pr-2">• 必定自爆：击杀瞬间全员承受全屏殉爆，存活方算胜；• 专属掉落：顶级战利品【死神绝望之镰】或【骸骨统帅战铠】；• NPC 状态：角色彻底灰飞烟灭。</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">选项 3：【第三解】(Neutral / 破阵封印 / 夺魂)</td>
+                    <td class="py-1 pr-2">不被善恶说辞绑架，以冷静的策略封印其力量源泉</td>
+                    <td class="py-1 pr-2">• 战场所有分身瞬间石化并转为可被利用的掩体或炸弹，对主分身造成最大 HP 15% 的真实反噬伤害；• 主分身属性强化倍率由 5 倍削减为 2 倍。</td>
+                    <td class="py-1 pr-2">• 弱化自爆：自爆伤害削减 60%；• 专属掉落：解锁专属召唤物/剧情技能秘典【魂影分身】；• NPC 状态：角色化为沉默的守护魂灯。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="font-bold text-lime-100 text-[11px]">§11.2 三大抉择路线的点数产出倾斜矩阵表</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="text-lime-200 border-b border-slate-700">
+                    <th class="py-1 pr-2">抉择路线</th>
+                    <th class="py-1 pr-2">战后结算 SPP (剧情点)</th>
+                    <th class="py-1 pr-2">战后结算 AP (即 JP 职业点)</th>
+                    <th class="py-1 pr-2">战后结算 EXP</th>
+                    <th class="py-1 pr-2">战后结算金币 (G)</th>
+                    <th class="py-1 pr-2">养成倾斜与战术定位</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">路线 1：【是】(和平和解 / 免除自爆)</td>
+                    <td class="py-1 pr-2">+40 点 (极高)</td>
+                    <td class="py-1 pr-2">+80 点 (稳健)</td>
+                    <td class="py-1 pr-2">12,000</td>
+                    <td class="py-1 pr-2">5,000 G</td>
+                    <td class="py-1 pr-2">剧情神技导向：规避了危险的自爆死伤，直接获取巨额 SPP，可立即将某项剧情技能连升两阶。</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">路线 2：【否】(死战歼灭 / 迎战自爆)</td>
+                    <td class="py-1 pr-2">+20 点 (基础)</td>
+                    <td class="py-1 pr-2">+160 点 (超巨额 JP)</td>
+                    <td class="py-1 pr-2">30,000</td>
+                    <td class="py-1 pr-2">15,000 G</td>
+                    <td class="py-1 pr-2">职业战力导向：承受了 5 倍暴走与全员殉爆自爆的高风险回报，全员 AP 瞬间暴涨，推动职业极速升至满级。</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">路线 3：【第三解】(战术封印 / 弱化自爆)</td>
+                    <td class="py-1 pr-2">+30 点 (均衡)</td>
+                    <td class="py-1 pr-2">+120 点 (充沛)</td>
+                    <td class="py-1 pr-2">20,000</td>
+                    <td class="py-1 pr-2">8,000 G</td>
+                    <td class="py-1 pr-2">智取均衡导向：分身反噬破敌，剧情点与职业点均衡兼得。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §九 三项分支结算矩阵表与 §11.2 原文展示；上方抉择表与点数表是台上摘录，本卡照录原文；不是真实结算发奖。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
             <div class="font-bold text-amber-200">§7.1 / §7.2 体型分身上限与伤害隔离</div>
             <div class="flex flex-wrap gap-1.5">
