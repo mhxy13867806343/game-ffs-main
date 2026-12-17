@@ -527,6 +527,32 @@
     G -- 否 --&gt; I["保留补领机会 (不影响授课)"]</pre>
           <div class="text-[10px] text-gray-500">按 VOL.13 A.2 mermaid 源码原文照录；页签底部条件勾选展示台仍非授课运行时。</div>
         </div>
+        <div class="md:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-amber-500/25 space-y-2" data-vol13-truth-archive-original>
+          <div class="font-bold text-amber-200 text-sm">VOL.13 附录 A.3 学习记录取值真值表 与 A.4 存档与周目边界（原文照录）</div>
+          <div class="font-bold text-cyan-100 text-[11px]">A.3 学习记录取值真值表</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">旗存储值</th><th class="py-1 pr-2">是否视为已掌握</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">true（bool）</td><td class="py-1 pr-2">✔</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">false</td><td class="py-1 pr-2">✘</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">缺失 / null</td><td class="py-1 pr-2">✘</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">"true"（字符串）</td><td class="py-1 pr-2">✘</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">1（数字）</td><td class="py-1 pr-2">✘</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">数组 / 对象</td><td class="py-1 pr-2">✘</td></tr>
+            </tbody></table></div>
+          <div class="text-gray-300">整份 Story.flags 不是字典时：视为空表（全部未学），不继承上一档权限。</div>
+          <div class="font-bold text-cyan-100 text-[11px]">A.4 存档与周目边界</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">场景</th><th class="py-1 pr-2">结果</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">同一存档内后加入 / 重返队伍的角色</td><td class="py-1 pr-2">读取同一资格，可用</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">读档 A → 读档 B</td><td class="py-1 pr-2">完整替换为 B 档旗，A 档权限不残留</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">新游戏 / 新周目</td><td class="py-1 pr-2">按 Story 重置，不继承</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">只持有徽章、无学习旗的旧档</td><td class="py-1 pr-2">不补造学习记录</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">战斗中的 covering_index</td><td class="py-1 pr-2">临时状态，不写入存档</td></tr>
+            </tbody></table></div>
+          <div class="text-[10px] text-gray-500">按 VOL.13 附录 A.3 / A.4 原文照录；上方旗值推演与存档边界展示台仍非存档运行时。</div>
+        </div>
       </div>
     </div>
 
