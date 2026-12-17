@@ -642,6 +642,11 @@
         </div>
         <div class="text-[10px] text-gray-500">按 VOL.05 §5.3 原文展示；不关闭 ECO-C01～C04。下方 BaseGold 推演仍非掉落运行时。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol05-price-conflict-note-original>
+        <div class="font-bold text-orange-300 text-sm">VOL.05 §5.1 表后「与 §3.2 冲突提示」（原文照录）</div>
+        <div class="text-gray-400 italic">与 §3.2 冲突提示：§3.2 第 4 条把「万灵药」列入 T4 货架，而 07 卷 §6.3 把万灵药定为赌场兑换品（500 代币）。本表暂按「T4 不出售」处理，待策划裁定。</div>
+        <div class="text-[10px] text-gray-500">原文照录 VOL.05 §5.1 表后第一条说明。上方价格带下方的冲突提示是缩写；ECO-C04 仍待策划裁定，照录不关闭该冲突。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol05-price-buyback-notes-original>
         <div class="font-bold text-orange-300 text-sm">VOL.05 §5.1 / §5.2 / §5.3 表后官网对照说明（原文照录）</div>
         <div class="font-bold text-cyan-100 text-[11px]">§5.1 表后说明</div>
