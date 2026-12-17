@@ -635,6 +635,43 @@
         <div class="text-gray-400 italic">官网页签虽列出 AMZ-AC-01～04，对照见 九：换气与接触毒只是滑杆/下拉演示，误区栏是文案展示，不能写成验收已通过。</div>
         <div class="text-[10px] text-gray-500">按 VOL.22 §8.1 mermaid 源码与 §8.2 原文展示；AMZ-AC-01～04 是验收清单，展示不代表已通过。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol22-portal-section9-original>
+          <div class="font-bold text-cyan-100 text-[11px]">九、门户站点对照：雨林生境卡、误区栏与戒律阈值（非引擎运行时）</div>
+          <div class="text-gray-400 italic">官网魔物页工坊（v2.2.370，#vol22-amazon-ecology-studio）对照本卷第七、八节。它是十张说明卡、Eco_Damage 滑杆，以及回合/攻击方式下拉，<strong class="text-gray-100">不是</strong>遇敌、战斗或雨林探索运行时。页签写着 AMZ-AC-01～04，<strong class="text-gray-100">不能</strong>据此写成验收已通过。<br><strong class="text-gray-100">口径必须分开</strong>：第七节是<strong class="text-gray-100">游戏化</strong>数值与状态；第五、六节的「电影误区 vs 现实事实」及参考文献是设计要求（AMZ-AC-01）要在图鉴里展示的对照栏。本批<strong class="text-gray-100">没有</strong>对外部资料做核验，不得把台上 factCheck 写成已经证实的自然科学结论。马平瓜里、库鲁皮拉是传说单位，不是真实动物条目。</div>
+          <ul class="list-disc pl-4 space-y-1 text-gray-300">
+            <li><strong class="text-gray-100">入口</strong>：/vble/monsters#vol22-amazon-ecology-studio</li>
+            <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/MonstersView.vue（vol22AmazonCreatures / simCurupiraState / simArapaimaTurn / simFrogAttackType）</li>
+          </ul>
+          <div class="font-bold text-cyan-100 text-[11px]">9.1 已实现（官网展示）</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">第七节 AMZ-01～10</td><td class="py-1 pr-2">十个编号、名称、生境与主要被动/技能数值可对上（如电鳗 45% / 120 倍率反伤、绿森蚺无毒缠绕 18% 与 &gt;8% 打断、美洲豹 220% 穿甲、马平瓜里减伤 65%）</td><td class="py-1 pr-2"><strong class="text-gray-100">不在此重复十行表</strong>。VOL.17 映射只在有编号的卡片上写作 B0102 / B0100 / B0096/0097 / B0085 / B0077，本批不展开也不重核这些 ID。黑凯门鳄卡未写「靠近巢穴 4 格必定先制」。现已在黑凯门鳄被动栏补上「靠近巢穴 4 格内必定先制攻击」。食人鱼「仅在枯水期洼地或巢穴警戒圈主动追击」出现在总表反制列，卡片技能未写，却写进了误区栏的「现实中」一句。现已在食人鱼技能栏补上「仅在枯水期洼地或巢穴警戒圈内主动追击；使用群体雷/冰法术可快速驱散鱼群」，误区栏原文不改，不得把游戏反制条件当成自然事实。箭毒蛙「最高 3 层」未在推演里逐层演示</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">AMZ-AC-01 误区对照栏</td><td class="py-1 pr-2">十张卡都有「误区辟谣」文案，覆盖电鳗整河带电、食人鱼几秒白骨、绿森蚺无毒且极少追吞人类等与第八节举例相近的句子</td><td class="py-1 pr-2">这是设计要求的展示栏，不是本批对现实世界的鉴定。美洲豹卡额外写「可咬穿龟甲与鳄鱼头骨」，第五节/第七节没有这句。箭毒蛙卡把食性积累写成「有毒蚁螨」，第五节只说「食性积累且品类悬殊」。马平瓜里卡复述地懒记忆说，但正文要求「切勿当成现存科学发现」，台上未写这句限制。现已在马平瓜里误区栏补上「但切勿将其当成现存科学发现」。上述多出或改写的句子一律不升级为已验证事实</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">8.1 Eco_Damage 三档</td><td class="py-1 pr-2">默认 35 为 Harmony；50～99 为 Warning（敲击树干警示，可停止采伐或植树献祭回落）；&gt;= 100 为惩戒并写上反向脚印 15 秒与林间兽潮</td><td class="py-1 pr-2">滑杆 0～140（步进 5）、读数写成 n / 100 只是台上范围。步进 5 故 49、99 无法录入；格子上 45 仍为和谐、50 警告、95 警告、100 惩戒，不得把步进写成新阈值。&gt;= 100 把 Curupira_Punish 与 Lost_In_Forest 合成一档，没有分步推进，也没有缴贡或受惩后重置的交互。现于状态说明下方加按钮：直接录入 45 / 49 / 50 / 95 / 99 / 100；Warning 下「停止采伐并随时间自然恢复 / 植树献祭」回 Harmony；&gt;= 100 时依次「进入 Curupira_Punish」「触发反向脚印迷踪与林间兽潮」，再「承受自然惩戒」或「缴纳生态赎罪贡品」重置 Eco_Damage = 0。回落数值文档未给出，未取数。AMZ-AC-04 要求 &lt; 100 全程非敌对且不可恶意锁血；台上只在 Harmony 文案写了不可锁血，警告态未写，但没有把 50～99 标成敌对。现已在警告态文案补上「Eco_Damage &lt; 100 时库鲁皮拉保持非敌对状态，不可被恶意锁血击杀」；十大条目卡之后按 §七 原文照录四大雨林生境游戏化数值参数与状态机制表（AMZ-01～AMZ-10）</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">AMZ-AC-02 换气循环</td><td class="py-1 pr-2">默认第 3 回合；回合 % 3 == 0 显示减伤 0%，其余显示 +50%</td><td class="py-1 pr-2">第 1、2、4 回合的显示与第八节循环一致。回合滑杆 1～9 不是战斗时长合同。原没有实际攻击结算。现于叠层推演下方加物理攻击结算推演：展示用基准伤害，「常态物理攻击」按减伤 50% 结算，「浮水换气期间物理攻击」按减伤 0% 结算。取整方式未写</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">AMZ-AC-03 接触毒</td><td class="py-1 pr-2">近战/徒手显示叠加 1 层神经剧毒（每回合 -8% HP）；弓箭/投掷或魔法显示 0 层</td><td class="py-1 pr-2">与「接触才中毒、非接触不中毒」方向一致，但只是下拉标签，原没有伤害结算，也没有叠到 3 层的演示。现于验算下方加叠层推演：近战 / 徒手每次叠加 1 层，最高 3 层；非接触不叠层；「经过 1 回合」按层数 × 8% 扣除攻击者 HP（百分比）。中毒持续时间未写，不设</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">9.2 未纳入或不得误读</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">把误区栏当成已完成的外部科学核验</td><td class="py-1 pr-2">AMZ-AC-01、第五节、第六节文献列表</td><td class="py-1 pr-2">禁止。展示不等于已验证。现于亚马逊工坊末尾按 §五 / §六 原文加场景遇敌与特征汇总矩阵和 12 条参考资料与溯源链接；并在 §五 汇总矩阵之前按文首导语与场景一～场景四原文加四大生境的场景特征与场景图示（ASCII 示意照录）；并在四大生境场景卡之前按第 1～10 条原文逐条加十大生物与传说条目（分类属性、场景定位、生态本领 / 传说特征、误区澄清 / 文化背景与游戏化设计参考）；现于 §五 / §六 原文卡之后按 §8.1 mermaid 源码原文照录生态戒律状态机图，并按 §8.2 原文加 AMZ-AC-01～04 验收标准，展示不代表已通过</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">同页跨界索引、游荡首领缩放、AI/掉落等其他工坊</td><td class="py-1 pr-2">#cross-world-index-studio 及后续区块</td><td class="py-1 pr-2"><strong class="text-gray-100">不属于</strong>本契约工坊（本工坊在第 214 行结束）</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">9.3 门户展示验收对照</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网亚马逊工坊，不是引擎，亦不把误区栏当作已核验事实）</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">AMZ-PORTAL-01</td><td class="py-1 pr-2">十张卡覆盖 AMZ-01～10 的编号与主要游戏数值</td><td class="py-1 pr-2">十个编号均在；不以本页复制或替代第七节总表</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">AMZ-PORTAL-02</td><td class="py-1 pr-2">Eco_Damage 三档标签与 8.1 阈值方向一致</td><td class="py-1 pr-2">合同分界仍是 0～49 / 50～99 / &gt;=100（和谐 / 警告 / 惩戒），&lt; 100 未标成敌对。台上滑杆 0～140、步进 5，默认 35 为和谐；45 和谐、50 警告、95 警告、100 惩戒。49 与 99 无法录入，不得把步进写成新阈值。没有贡品重置交互</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">AMZ-PORTAL-03</td><td class="py-1 pr-2">换气与接触毒的显示规则可对上 AMZ-AC-02 / 03</td><td class="py-1 pr-2">第 3、6、9 回合显示换气破绽；仅近战显示中毒。这不是战斗运行时验收</td></tr>
+            </tbody>
+          </table></div>
+        <div class="text-[10px] text-gray-500">按 VOL.22 §九～§9.3 原文照录；门户对照说明，展示不代表验收已通过。</div>
+      </div>
     </div>
 
     <!-- 已击败首领全域游荡遭遇与强度缩放测算工作台 (基于桌面 Godot roaming_boss_rules.json 实机规范) -->

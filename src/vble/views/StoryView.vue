@@ -465,6 +465,66 @@
           </div>
           </div>
         </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol01-portal-section9-original>
+          <div class="font-bold text-cyan-100 text-[11px]">9. 门户站点对照：WLD-C02 主角团命名台账（非裁定、非引擎运行时）</div>
+          <div class="text-gray-400 italic">官网英雄传记页（v2.2.374）展示了一张跨卷命名对照表，用来把本卷 §7 <strong class="text-gray-100">WLD-C02</strong> 的差异摊开。它是<strong class="text-gray-100">候选台账</strong>，不是已经关闭的统一口径，也不是把全站角色 ID 已改成同一套。回忆士碎片与 Lv&gt;255 公式的推演细节以《04_JOB_SYSTEM.md》§5 / §6 与该卷门户对照为准，本卷不重复公式与算例。英灵圣所战技合同仍以《13_HERO_SANCTUARY.md》为准，本卷不转抄。</div>
+          <ul class="list-disc pl-4 space-y-1 text-gray-300">
+            <li><strong class="text-gray-100">入口</strong>：/vble/characters#vol01-vol04-hero-contract-studio</li>
+            <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/CharactersView.vue（wldC02HeroMappings）</li>
+          </ul>
+          <div class="text-gray-300 leading-relaxed">官网当前五行展示（照录源码，不作改名裁定）：</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">内部 ID</th><th class="py-1 pr-2">标注的 VOL.01 §1.1</th><th class="py-1 pr-2">标注的 VOL.05 §1.2</th><th class="py-1 pr-2">标注的合同名</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">sol</td><td class="py-1 pr-2">Sol (索尔)</td><td class="py-1 pr-2">黎川 (Li Chuan)</td><td class="py-1 pr-2">sol / 晨辉骑士</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">serah</td><td class="py-1 pr-2">Sarah (塞拉)</td><td class="py-1 pr-2">昼隐 (Diana)</td><td class="py-1 pr-2">serah / 塞拉</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">aigis</td><td class="py-1 pr-2">Aigis (艾吉斯)</td><td class="py-1 pr-2">艾吉斯 (Aegis)</td><td class="py-1 pr-2">aigis / 艾吉斯</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">glaive</td><td class="py-1 pr-2">Glaive (格莱夫)</td><td class="py-1 pr-2">卫珩 (Wei Heng)</td><td class="py-1 pr-2">glaive / 卫珩</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">nahart</td><td class="py-1 pr-2">Nacht (纳哈特)</td><td class="py-1 pr-2">纳哈特 (Nacht)</td><td class="py-1 pr-2">nahart / 纳哈特</td></tr>
+            </tbody>
+          </table></div>
+          <div class="text-gray-300 leading-relaxed">同页英雄卡片列表仍使用另一套 ID（如 li_chuan、zhou_yin、wei_heng，仅 nahart 与上表相同）；立绘标签判断写的是 sera / aegis / grave 等，与上表的 serah / aigis / glaive 也不完全一致。这些是现存差异，<strong class="text-gray-100">不得</strong>据此宣布 WLD-C02 已关闭，也不得在本批改业务代码去「统一」。</div>
+          <div class="text-gray-300 leading-relaxed">「索尔 / 格莱夫」等是台账列里的标注，不是本卷 §1.1 原文已写的中文名。处理原则仍是 §7 原文：需要统一映射表，但尚未裁定。</div>
+          <div class="text-gray-400 italic">另：官网剧情页映射桥工坊现于 VOL.01/24 桥表下方按本卷 <strong class="text-gray-100">§1.1 / §1.2</strong> 原文加双月宇宙学与三阶段世界演变展示；并按 <strong class="text-gray-100">§2</strong> 原文加四大篇章 Chapter 1～12（地点 / 核心事件 / Boss）说明卡；并按 <strong class="text-gray-100">§3 / §4 / §5</strong> 原文加三类 NPC、演出系统规格与地形通行掩码表；并按 <strong class="text-gray-100">§6.1 / §6.2 / §6.3</strong> 原文加早期 Early 13、中期 Middle 14 与后期 Late 17 节拍追踪矩阵表（合计 44）；并按 <strong class="text-gray-100">§7</strong> 原文加跨卷一致性说明表（WLD-C01～C03）；并按 <strong class="text-gray-100">§8</strong> 原文加 WLD-AC-01～05 验收标准表。不关闭 WLD-C02。；其后 §2 篇章卡之前再按 §1.1 / §1.2 原文照录（含 mermaid 源码）</div>
+        <div class="text-[10px] text-gray-500">按 VOL.01 §9 原文照录；门户对照说明，WLD-C01 / WLD-C02 仍待裁定。</div>
+      </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol24-portal-section8-original>
+          <div class="font-bold text-cyan-100 text-[11px]">八、门户站点对照：三十章↔44 节拍桥与补充色盘（非引擎运行时）</div>
+          <div class="text-gray-400 italic">官网剧情页工坊（v2.2.369，#vol01-10-24-story-contract-studio）对照本卷第五～七节。映射页签是静态表，色盘是两张参数卡，切图状态机只是条文，<strong class="text-gray-100">不是</strong>节拍推进、切图或渲染运行时。页签上的 WLD-AC / SCN-AC 编号<strong class="text-gray-100">不能</strong>写成已通过。地月五行乘区推演见《10_CRYSTALS_ELEMENTS.md》<strong class="text-gray-100">§8</strong>。主角命名 WLD-C02 仍以《01_WORLD_BIBLE.md》<strong class="text-gray-100">§9</strong> 为准，本工坊不涉及，此处不重复。</div>
+          <ul class="list-disc pl-4 space-y-1 text-gray-300">
+            <li><strong class="text-gray-100">入口</strong>：/vble/story#vol01-10-24-story-contract-studio</li>
+            <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/StoryView.vue（vol24ChapterBeatBridge / vol24ExtraPalettes）</li>
+          </ul>
+          <div class="font-bold text-cyan-100 text-[11px]">8.1 已实现（官网展示）</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">第五节 30 章↔44 节拍映射</td><td class="py-1 pr-2">可见 Ch.01 至 Ch.30 的分组、部分 act / beat_id 起讫与若干共享 map_id</td><td class="py-1 pr-2"><strong class="text-gray-100">不在此重复本表</strong>。台上把第五节的 14 行压成 10 行：Ch.10～11 与 Ch.12 合成「DARK/LIGHT」；Ch.13～15 与 16～18、Ch.21～22 与 23～25、Ch.26～27 与 28～30 同样被合并。权威分组、色盘属性与地图仍以本节为准。现已把桥表按本节恢复为 14 行，分组、篇章属性、实机追踪章节、节拍 ID 与地图 ID 照录本表，并去掉「N拍」括注</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">未写入本表的台上增补</td><td class="py-1 pr-2">部分行加了「N拍」和「跨卷门禁绑定」</td><td class="py-1 pr-2">拍数括注不是对本表的重新计数（Ch.01 写成 7 拍，若把区间当闭区间会与下一行单独列出的 ch01_harmonia_prison 重叠，第五节本身也是「区间 + 暗线分支」并列）。门禁句如「has_ship() 联动 VOL.23」、风祀台 / 古王陵 / 8 人编队等只是标注，不能当成新的门禁合同，也不能写成 WLD-AC-02 / 03 或 SCN-AC-02 已通过</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">地图 ID 缩写或更名</td><td class="py-1 pr-2">部分合并行少列或改写了地图</td><td class="py-1 pr-2">例如 Ch.04～05 未列 gaofeng_tower；Ch.10～12 未列 ash_keep_inner；Ch.13～18 未列 factory_lab、sand_moon_stage、sand_moon_slum；Ch.21～25 写成 mysidia_city / mysidia_tower，本表是 mysidia、lufenia_ruins、twilight_world，且未列 shadow_hall；Ch.26～30 未列 new_crystal、void_gate、void_throne。一律以本节原文为准。恢复为 14 行后，这些地图 ID 已按本表列出，mysidia_city / mysidia_tower 已改回本表的 mysidia、lufenia_ruins、twilight_world</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">6.1 补充色盘</td><td class="py-1 pr-2">PALETTE_CRYSTAL / PALETTE_EMPIRE 的章节、modulate、ambient_light、vignette、hud_theme 与本表一致</td><td class="py-1 pr-2">卡片原没有列出 shadow_color。现于两张补充色盘卡补上 §6.1 的 shadow_color：PALETTE_CRYSTAL (0.12, 0.18, 0.30, 0.35)，PALETTE_EMPIRE (0.15, 0.05, 0.05, 0.75)。这不是 §2.2 全 30 章 PALETTE_CONFIGS 巡检，不能写成 SCN-AC-01 已通过</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">第六节切图状态机</td><td class="py-1 pr-2">文案列出 RequestTransition 至 Ready（含 0.3s 卸图、0.8s 交叉淡入、Autosave Slot 0）</td><td class="py-1 pr-2">没有可跑的状态机。省略了 Rejected 分支、0.3s 画面淡入，以及存档节流。SCN-AC-03 / 04 没有对应交互。现于条文下方加逐步推演：「触发传送门 / 剧情跳章」进入 RequestTransition，「下一步」按第六节推进；ValidateGate 按「章节门禁与载具资格满足」勾选进入 UnloadPrevious 或 Rejected（保留原场景与输入）；CrossfadeAudio 写明 BGM 0.8s 交叉淡入 + 0.3s 画面淡入；Ready 按「满足存档节流间隔」勾选决定是否触发 Autosave Slot 0（间隔秒数本卷未给出）。另加 SCN-AC-03：带 encounter_id 时逃跑指令 / 烟雾弹返回「无法逃离」。SCN-AC-04 仍无交互。现于 SCN-AC-03 下方加 SCN-AC-04 计数推演：「切换一次 story_map.tscn」逐次计数，「连续切换至 50 次」直接到 50；达到 50 次时显示节点树中孤儿触发器 0（按 SCN-AC-04 期望：无残留旧图触发器）。内存占用稳定无法在展示台测量，不给内存数值；并在色盘/状态机页签末尾按 §一 / §2.1 原文加宏观三大阶段表与轮替法则，按 §3.1 原文加 LIGHT / DARK / TWILIGHT / VOID 四组 PALETTE_CONFIGS 参数，按 §3.2 / §四 原文加生成器挂载与执行逻辑、文档与代码对应表（§3.1 只是参数展示，不改变本站配色）；现于 §3.2 / §四 卡之后按文首设计定位、§2.2 原文加全 30 章节光暗属性与场景生成映射总表（30 行），并按 §七 原文加 SCN-AC-01～05 验收标准表；现于 SCN-AC 原文卡之后按 §一 与第六节 mermaid 源码原文照录三大阶段划分图与切图状态机图</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">8.2 未纳入或不得误读</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">96 节拍概念大纲 vs 44 节拍实机稿</td><td class="py-1 pr-2">《01_WORLD_BIBLE.md》WLD-C01</td><td class="py-1 pr-2">工坊按 44 节拍陈列，冲突未关闭；§2 灵感稿仍保留</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">WLD-C02 主角命名</td><td class="py-1 pr-2">《01_WORLD_BIBLE.md》§9</td><td class="py-1 pr-2">本工坊不涉及，不重复台账</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">同页 44 节拍雷达等其他模式</td><td class="py-1 pr-2">activeMode === 'radar' 等</td><td class="py-1 pr-2"><strong class="text-gray-100">不属于</strong>本契约工坊</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">8.3 门户展示验收对照</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网剧情工坊映射/色盘页签，不是引擎，亦不替代第五节）</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SCN-PORTAL-01</td><td class="py-1 pr-2">映射桥覆盖 Ch.01～30 与 44 节拍起讫的大段对应</td><td class="py-1 pr-2">可见 10 行分组；核对细节必须回到第五节 14 行原文，不得以合并行或门禁括注改写合同</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SCN-PORTAL-02</td><td class="py-1 pr-2">两张补充色盘的已列参数与 6.1 一致</td><td class="py-1 pr-2">可见 CRYSTAL / EMPIRE 的 modulate、环境光、vignette 与 HUD 键；缺 shadow_color 不以卡片为准</td></tr>
+            </tbody>
+          </table></div>
+        <div class="text-[10px] text-gray-500">按 VOL.24 §八～§8.3 原文照录；门户对照说明，展示不代表验收已通过。WLD-C01 仍待裁定。</div>
+      </div>
       </div>
 
       <!-- Tab 2: VOL.10 地球正五行 vs 月球逆五行乘区推演 & VOL.24 补充色盘状态机 -->
