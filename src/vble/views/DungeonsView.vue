@@ -473,6 +473,7 @@
               </table>
             </div>
             <div class="text-[10px] text-gray-500">按 VOL.02 §5.1 原文展示；双子分歧之塔同步窗口仍未裁定，本表只照录原文，不作裁定。</div>
+          <div class="text-gray-400 italic">官网地宫页对 §5 / §7 的卡片对照见本卷 §8。那是静态说明卡，不是倒计时或步损运行时；卡片上的「✅ 验收」不能写成 DNG-AC-01～06 已通过。DNG-C01 / C02 仍待裁定。</div>
           </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-sky-500/30 space-y-2">
           <div class="font-bold text-sky-300 text-sm">🫧 沉没沃鲁斯塔 420 秒氧气与高托 120 秒静置推演（DNG-AC-04）</div>
