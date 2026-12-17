@@ -424,6 +424,17 @@
             <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300"><span class="text-white font-bold">Disembark</span>：黄/黑陆行鸟下车后 3 秒返巢；帆船/潜艇/飞空艇留在坐标并标记 ⚓ / ✈。</div>
             <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300"><span class="text-white font-bold">Cutscene</span>：载具坐标写入 vehicle_positions，剧情结束后按原坐标恢复。</div>
           </div>
+          <div class="font-bold text-gray-200 text-[11px]">§6 乘降状态机（mermaid 源码照录）</div>
+          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol06-boarding-graph>stateDiagram-v2
+    [*] --&gt; OnFoot
+    OnFoot --&gt; Boarding: 与载具交互 (确认键)
+    Boarding --&gt; Riding: 过场淡入 0.4s 完成
+    Riding --&gt; LandingCheck: 按下下车键
+    LandingCheck --&gt; Riding: 当前地形不可停靠 (播放拒绝音效)
+    LandingCheck --&gt; Disembark: 当前地形可停靠
+    Disembark --&gt; OnFoot: 主角落地, 载具留在原地或返巢
+    Riding --&gt; Cutscene: 进入剧情触发区
+    Cutscene --&gt; OnFoot: 剧情强制下车</pre>
           <div class="text-[10px] text-gray-500">按 VOL.06 §6.1 原文展示；§6.2 存档字段示例见白皮书，本卡不另造字段。</div>
         </div>
         <div class="text-[10px] text-gray-500">以上为 §1～§6 原文展示，不是骑乘、雷达或休息的运行时。</div>

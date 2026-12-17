@@ -344,6 +344,12 @@
             <div class="text-gray-300">存档根节点 schema_version（整数，单调递增）。读档时按版本逐级迁移，禁止跨版本直接映射：v1（无 checksum）→ v2（增加 checksum）→ v3（增加 quest_progress）→ v4（增加 vehicle_positions）→ v5（增加 mognet / piano 字段，当前）。</div>
             <div class="text-gray-300">v1→v2 补写 checksum；v2→v3 quest_progress 缺省 {}；v3→v4 vehicle_positions 按已解锁载具写入默认停靠点（缺失则最近城镇）；v4→v5 mognet_letters_delivered = 0、piano_tier = 0。</div>
             <div class="text-gray-300">迁移前复制 slot_N.v{old}.bak，成功后保留最近 1 份。版本高于当前客户端时拒绝读取并提示「存档来自更新版本」，不得降级解析。</div>
+            <div class="font-bold text-gray-200 text-[11px]">§5.1 存档版本迁移链流程图（mermaid 源码照录）</div>
+            <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol08-migrate-graph>flowchart LR
+    V1["v1 初版 (无 checksum)"] --&gt; V2["v2 增加 checksum"]
+    V2 --&gt; V3["v3 增加 quest_progress"]
+    V3 --&gt; V4["v4 增加 vehicle_positions"]
+    V4 --&gt; V5["v5 增加 mognet / piano 字段 (当前)"]</pre>
             <div class="text-[10px] text-gray-500">按 VOL.08 §5.1 原文展示；checksum 算法本节未规定，不补写。</div>
           </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs lg:col-span-2" data-vol08-autosave>

@@ -230,6 +230,36 @@
           <div class="p-2.5 rounded-lg bg-slate-950/85 border border-violet-500/30 space-y-1 text-[11px]" data-vol04-job-tree>
             <div class="font-bold text-violet-200">§1 职业进阶拓扑摘要（原文展示）</div>
             <div class="text-gray-300">融合 FFV 与 FFD 精髓，光暗水晶阵营对立演进。自由人（Freelancer）为终极全能底座，吸纳所有 Master 属性；经基础五职（战士/武僧/盗贼/白魔/黑魔）分支至骑士、狂战士、武士、忍者、游侠、魔兽使、时魔、药师、赤魔、召唤等，终局汇入模仿师（Mime）与回忆士（Memorist）。</div>
+            <div class="font-bold text-gray-200 text-[11px]">§1 职业进阶分支与转职拓扑图（mermaid 源码照录）</div>
+            <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol04-job-tree-graph>graph TD
+    FL["自由人 (Freelancer)&lt;br/&gt;终极全能底座，吸纳所有 Master 属性"] --&gt; FND["基础晶石 (Basic 5 Jobs)"]
+    FND --&gt; WAR["战士 (Warrior)"]
+    FND --&gt; MNK["武僧 (Monk)"]
+    FND --&gt; THF["盗贼 (Thief)"]
+    FND --&gt; WHM["白魔法师 (White Mage)"]
+    FND --&gt; BLM["黑魔法师 (Black Mage)"]
+
+    WAR --&gt; KNT["骑士 (Knight) / 圣骑士"]
+    WAR --&gt; BER["狂战士 (Berserker)"]
+    MNK --&gt; SAM["武士 (Samurai)"]
+    MNK --&gt; NIN["忍者 (Ninja)"]
+    THF --&gt; RNG["游侠/猎人 (Ranger)"]
+    THF --&gt; BST["魔兽使 (Beastmaster)"]
+    WHM --&gt; TIM["时魔道士 (Time Mage)"]
+    WHM --&gt; CHM["药师 (Chemist)"]
+    BLM --&gt; RDM["赤魔道士 (Red Mage)"]
+    BLM --&gt; SUM["召唤士 (Summoner)"]
+
+    KNT --&gt; PAL["圣殿骑士 / 圣骑士"]
+    BER --&gt; DRK["暗黑骑士 (Dark Knight)"]
+    RDM --&gt; MSW["魔剑士 (Mystic Knight)"]
+    TIM --&gt; GEO["风水师 (Geomancer)"]
+    BST --&gt; BRD["吟游诗人 (Bard)"]
+    BST --&gt; DNC["舞者 (Dancer)"]
+    SUM --&gt; SCH["学者 (Scholar)"]
+    
+    PAL &amp; DRK &amp; NIN &amp; MSW --&gt; MIM["模仿师 (Mime)"]
+    MIM --&gt; MEM["回忆士 (Memorist)"]</pre>
             <div class="text-[10px] text-gray-500">按 VOL.04 §1 原文摘要展示；站点职业数与「48 类 / 26 大 / 21 职」差异仍待裁定，不在此关闭。</div>
           </div>
           <div class="p-2.5 rounded-lg bg-slate-950/85 border border-rose-500/30 space-y-1 text-[11px]" data-vol04-level-cap>
