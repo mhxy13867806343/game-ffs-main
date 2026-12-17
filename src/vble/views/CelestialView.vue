@@ -830,6 +830,40 @@
                                                      ▼
                                           【虚空日核·太阳天座】</pre>
       <div class="text-[10px] text-gray-500">按 VOL.09 §5.1 / §5.2 原文展示；不是行星战场或 Boss 运行时。</div>
+      <div class="p-3 rounded-lg bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs lg:col-span-2" data-vol09-acceptance>
+        <div class="font-bold text-lime-300 text-sm">✅ VOL.09 §8 验收基准与测试验证要点（原文展示）</div>
+        <ol class="space-y-1.5 text-gray-300 list-decimal pl-5">
+          <li><span class="font-bold text-white">地图与对话触发验收</span>
+            <ul class="list-disc pl-5 space-y-0.5">
+              <li>虚空城内 8 处水晶场景位置正确，与水晶交互对话后单体战斗正确拉起。</li>
+              <li>五行圣所对话无论选择何种文本选项，均正常切入 5 体同台战斗。</li>
+            </ul>
+          </li>
+          <li><span class="font-bold text-white">虚空削血被动校验</span>
+            <ul class="list-disc pl-5 space-y-0.5">
+              <li>虚空城怪物攻击命中后，角色 HP 扣除包含 1% ～ 5% 最大生命值真实损耗。</li>
+            </ul>
+          </li>
+          <li><span class="font-bold text-white">九大行星星轨场景连战</span>
+            <ul class="list-disc pl-5 space-y-0.5">
+              <li>击败前序行星后，星轨光桥正确解密并激活下一个行星战斗场景，音画氛围与场景特效无异常。</li>
+            </ul>
+          </li>
+          <li><span class="font-bold text-white">太阳 5 动与 25 形态变换</span>
+            <ul class="list-disc pl-5 space-y-0.5">
+              <li>太阳在每个行动回合中严格执行 5 次独立行动。</li>
+              <li>25 种形态随机轮换且数值属性/抗性正确映射。</li>
+            </ul>
+          </li>
+          <li><span class="font-bold text-white">拟态心控与全队沦陷裁决</span>
+            <ul class="list-disc pl-5 space-y-0.5">
+              <li>太阳变成我方主角时，对应主角获得神级能力提升并不受控攻击队友。</li>
+              <li>当其他队友全部倒地时，立即判负结算；集火破坏拟态时心控解除恢复自由。</li>
+            </ul>
+          </li>
+        </ol>
+        <div class="text-[10px] text-gray-500">按 VOL.09 §8 原文展示；这是验收基准清单，展示不代表已通过。</div>
+      </div>
     </div>
 
     <!-- VOL.10 §6.2 九大行星战场环境修正矩阵 -->
