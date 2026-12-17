@@ -176,6 +176,10 @@
           </n-input>
         </div>
       </div>
+      <div class="space-y-1 text-xs" data-vol09-23boss-intro-original>
+        <div class="font-bold text-cyan-100 text-[11px]">VOL.09 §9.2 23 大首领数值总表导语（原文照录）</div>
+        <div class="text-gray-300">汇总本章 §3~§7 SQLite 注册参数与 §5.2 行星守卫设定，虚空城 23 场核心首领战的完整数值基准如下：</div>
+      </div>
 
       <!-- void23BossesList 首领参数网格 -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[420px] overflow-y-auto pr-1">
@@ -660,6 +664,10 @@
     <!-- VOL.09 §3.1 / §3.2 八大属性水晶 -->
     <div class="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-[#17112a]/95 via-[#12162d]/95 to-[#0d1122]/95 border border-fuchsia-500/40 space-y-4" data-vol09-void-crystals>
       <div class="font-bold text-fuchsia-300 text-sm">💎 VOL.09 §3 第一阶段：虚空城八大属性水晶（原文展示）</div>
+      <div class="space-y-1 text-xs" data-vol09-crystals-intro-original>
+        <div class="font-bold text-cyan-100 text-[11px]">VOL.09 §3 第一阶段导语（原文照录）</div>
+        <div class="text-gray-300">八大水晶是维持虚空城空间稳定的古代核心，散布于虚空城迷宫的不同深度区域，需要玩家逐一探索探明。</div>
+      </div>
       <div class="text-gray-300 text-xs space-y-1">
         <div>§3.1 探索与交互：水晶以独立实体光华神像矗立于地图特定坐标；玩家移动至水晶前触发对话，确认后进入独立单体 Boss 战；8 场均为 1 对多（队伍对战单一水晶实体），击破后该区域虚空屏障消散。</div>
         <div>层区对照：一层潮汐回廊→水；二层熔岩炉心→火；三层地脉断层→土；四层森罗树界→木；五层极光神殿→光明；六层永夜深渊→黑暗；七层风暴断崖→风；八层鸣雷天顶→雷。</div>
@@ -701,6 +709,22 @@
 
     <div class="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-[#1a1520]/95 via-[#12162d]/95 to-[#0d1122]/95 border border-lime-500/40 space-y-3" data-vol09-elements>
       <div class="font-bold text-lime-300 text-sm">🜁 VOL.09 §4 第二阶段：五行圣所群战（原文展示）</div>
+      <div class="space-y-1 text-xs" data-vol09-elements-intro-original>
+        <div class="font-bold text-cyan-100 text-[11px]">VOL.09 §4 第二阶段导语、§4.1 与 §4.2 导语（原文照录）</div>
+        <div class="text-gray-300">在 8 大水晶尽数击破后，虚空城中枢大门洞开，队伍进入“五行圣所”（The Five Phases Sanctuary）。</div>
+        <div class="font-bold text-cyan-100 text-[11px]">4.1 触发与不可避战规则</div>
+        <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+          <li>空间一体：金、木、水、火、土 5 个五行守护灵体环绕于同一个中央阵眼之中。</li>
+          <li>强制战斗判定：
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>玩家上前触发与五行灵体的对话。</li>
+            <li>分支收敛：无论玩家在剧情对话选项中选择“迎战”、“探究”、“谈判”或“保持沉默”，对话终结后无条件百分之百直接触发切入战斗。</li>
+          </ul>
+          </li>
+        </ul>
+        <div class="font-bold text-cyan-100 text-[11px]">4.2 五位一体同台群战机制 (5-in-1 Battle System)</div>
+        <div class="text-gray-300">5 个 Boss 同时出现在敌方战斗序列中，形成严密的五行协同循环：</div>
+      </div>
       <div class="text-gray-300 text-xs">8 大水晶尽数击破后进入五行圣所。金、木、水、火、土 5 个守护灵体环绕同一中央阵眼。对话无论选择迎战 / 探究 / 谈判 / 保持沉默，终结后无条件 100% 切入战斗。</div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
         <div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 space-y-1">
