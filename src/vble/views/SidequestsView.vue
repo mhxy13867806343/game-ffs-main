@@ -418,6 +418,54 @@
             </div>
             <div class="text-[10px] text-gray-500">按 VOL.07 §4.1 / §4.2 原文展示；不是下注或博彩运行时。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol07-acceptance>
+            <div class="font-bold text-lime-300 text-sm">✅ VOL.07 §7 验收标准（原文展示）</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="text-lime-200 border-b border-slate-700">
+                    <th class="py-1 pr-2">编号</th>
+                    <th class="py-1 pr-2">验收项</th>
+                    <th class="py-1 pr-2">判定方式</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">SQ-AC-01</td>
+                    <td class="py-1 pr-2">10 条支线均可从 Locked 走到 Completed</td>
+                    <td class="py-1 pr-2">脚本化跑通，奖励全部入包</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">SQ-AC-02</td>
+                    <td class="py-1 pr-2">SQ-04 在第 18 章后变为 Expired</td>
+                    <td class="py-1 pr-2">跳章测试，状态 = expired 且 UI 不再显示</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">SQ-AC-03</td>
+                    <td class="py-1 pr-2">信件全部送达后发放传奇邮差徽章</td>
+                    <td class="py-1 pr-2">计数 = 16 时触发一次，且只触发一次</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">SQ-AC-04</td>
+                    <td class="py-1 pr-2">钢琴等级只能按 Tier 1→8 顺序提升</td>
+                    <td class="py-1 pr-2">跳过某架钢琴直接弹下一架，等级不变</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">SQ-AC-05</td>
+                    <td class="py-1 pr-2">唯一道具无法下注斗技场</td>
+                    <td class="py-1 pr-2">柜台拒收并提示</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">SQ-AC-06</td>
+                    <td class="py-1 pr-2">赛跑赔率不低于 1.2</td>
+                    <td class="py-1 pr-2">1000 场模拟，最小赔率 ≥ 1.2</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-gray-400 italic">官网页签虽列出 SQ-AC-01～06，对照见 §9：多数验收项只是条文复述或四鸟公式演示，不能写成引擎或门户验收已通过。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.07 §7 原文展示；SQ-AC-01～06 是验收清单，展示不代表引擎或门户验收已通过。</div>
+          </div>
         </div>
       </div>
     </div>
