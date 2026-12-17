@@ -467,6 +467,41 @@
           <div class="text-gray-400 italic">共享资格、SAVEPOINT 与跨渠道已购等事务规则以本节为准；官网卡片只摘录部分条文，见 §9。</div>
           <div class="text-[10px] text-gray-500">按 VOL.14 A.2 mermaid 源码与 A.3 原文展示；事务展示台仍非商店或钱包运行时。</div>
         </div>
+      <div class="md:col-span-3 p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol14-portal-section9-original>
+          <div class="font-bold text-cyan-100 text-[11px]">9. 门户站点对照：首版四课导师说明卡（非引擎运行时）</div>
+          <div class="text-gray-400 italic">官网传授页工坊（v2.2.362，#vol13-15-teaching-contract-studio）VOL.14 页签对照本卷 A.1。它是三张导师说明卡，<strong class="text-gray-100">不是</strong>教材购买、SAVEPOINT 回滚或跨渠道货架运行时，也不能把 §7 隔离验证写成已在网页通过。文首 2026-10-18 说明剩余五课另有独立合同，且未改旧四定义；本工坊只展示首版四课，<strong class="text-gray-100">不能</strong>写成九课已在此覆盖。其余五课状态以文首与 MYSIDIA_REMAINING_FIVE_CONTRACT_2026-10-18.md 为准，本批不裁定、不转抄。同工坊 VOL.13 页签见《13_HERO_SANCTUARY.md》<strong class="text-gray-100">§8</strong>。VOL.15 真双持 / 五遁仍以《15_NINJA_TEACHING.md》<strong class="text-gray-100">A.4</strong> 与《04_JOB_SYSTEM.md》<strong class="text-gray-100">§11</strong> 为准，本批不重写。</div>
+          <ul class="list-disc pl-4 space-y-1 text-gray-300">
+            <li><strong class="text-gray-100">入口</strong>：/vble/teachings#vol14-mysidia-contract-studio</li>
+            <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/TeachingsView.vue（mysidiaFourCourses）</li>
+          </ul>
+          <div class="font-bold text-cyan-100 text-[11px]">9.1 已实现（官网展示）</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">A.1 三位导师与四课</td><td class="py-1 pr-2">三张卡：npc_my_white / mysidia 新增 curaga（大回复）、mirage_holy（神圣），标价 300G·20MP·3 阶 / 45,000G·45MP·5 阶，保留 cure / esuna；npc_my_black / mysidia 新增 mirage_flare（核爆），45,000G·45MP·5 阶，保留 fire / hail；npc_my_time / mysidia_observatory 新增 mirage_meteor（陨石），60,000G·60MP·5 阶，沿现黑系（magic_type=1），保留观测线索与原对白</td><td class="py-1 pr-2">现于 VOL.14 页签上方按 A.1 原文加三位导师四课总表；ID、地图、价 / MP / 阶与使用体系可对上 A.1</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">共享已购与一次购买</td><td class="py-1 pr-2">白眉卡写与精灵之里 / 幻影后店同 ID 共享已购；星术师卡写一次购买全队共享 player_magic；黑袍卡写 SAVEPOINT 保障扣款与写共享资格原子一致</td><td class="py-1 pr-2">与 §4 / A.2 / A.3 方向一致，只是条文摘录。没有扣款、已购互斥、回滚或同伴缓存容错的交互</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">9.2 未纳入或不得误读</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">完整购买事务、价格只读正式 SQL、service.prices 不得另立学费</td><td class="py-1 pr-2">§4、A.2、A.3</td><td class="py-1 pr-2">页签下方有钱包滑杆、来源 / 失败勾选与购买按钮的事务展示台，价格取 A.1 正式价格；仍非商店或钱包运行时；现于 VOL.14 页签末尾按 A.2 mermaid 源码原文照录教材购买与共享资格事务流程图，并按 A.3 原文加合同边界与禁止项速查表</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">剩余五课</td><td class="py-1 pr-2">文首 2026-10-18 说明、A.1 附注</td><td class="py-1 pr-2">不在本页签。不得用四课卡片覆盖九课，也不在此关闭五课合同</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">页签外的融合 / 导师试炼等工坊</td><td class="py-1 pr-2">本页后续区块</td><td class="py-1 pr-2"><strong class="text-gray-100">不属于</strong>本契约工坊（本工坊在模板第 284 行结束）</td></tr>
+            </tbody>
+          </table></div>
+          <div class="text-gray-300 leading-relaxed">正文与 docs 索引对「密西迪亚 / 米西迪亚」用字并不完全一致，此处只记录，不统一译名。</div>
+          <div class="font-bold text-cyan-100 text-[11px]">9.3 门户展示验收对照</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网四课页签，不是引擎，亦不覆盖其余五课）</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">MYS-PORTAL-01</td><td class="py-1 pr-2">三导师、四 magic_id 与价 / MP / 阶可对上 A.1</td><td class="py-1 pr-2">可见三张卡及上列字段，不以卡片改写总表</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">MYS-PORTAL-02</td><td class="py-1 pr-2">共享教材与 SAVEPOINT 可演示</td><td class="py-1 pr-2">已购后另一渠道再买显示禁止二次购买；模拟必需步骤失败显示回滚 + 钱包补偿；同伴缓存失败仍成功</td></tr>
+            </tbody>
+          </table></div>
+        <div class="text-[10px] text-gray-500">按 VOL.14 §9～§9.3 原文照录；门户对照说明，展示不代表验收已通过。</div>
+      </div>
       </div>
 
       <!-- Tab 3: VOL.13 勇者圣所双技合同 -->
@@ -628,6 +663,41 @@
           <div class="text-gray-400 italic">官网双技说明卡对照见本卷 §8。该对照与上条 WLD-C02 命名指针不是同一件事，本批也不关闭命名台账。</div>
           <div class="text-[10px] text-gray-500">按 VOL.13 附录 A.1 / A.5 原文照录；学习旗与技能 ID 按本表区分。</div>
         </div>
+      <div class="md:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol13-portal-section8-original>
+          <div class="font-bold text-cyan-100 text-[11px]">8. 门户站点对照：舍身掩护与圣光斩说明卡（非引擎运行时）</div>
+          <div class="text-gray-400 italic">官网传授页工坊（v2.2.362，#vol13-15-teaching-contract-studio）VOL.13 页签对照本卷 A.1 / A.3 / A.4。它是说明卡加 A.3 旗值下拉推演，<strong class="text-gray-100">不是</strong>古王陵授课、菜单或战斗结算运行时，也不能把 §6 / §7 隔离验证写成已在网页通过。上条 WLD-C02 命名指针保持原状，本批不转抄、不裁定。同工坊 VOL.14 页签见《14_MYSIDIA_ACADEMY.md》<strong class="text-gray-100">§9</strong>。VOL.15 真双持 / 五遁仍以《15_NINJA_TEACHING.md》<strong class="text-gray-100">A.4</strong> 与《04_JOB_SYSTEM.md》<strong class="text-gray-100">§11</strong> 为准，本批不重写。</div>
+          <ul class="list-disc pl-4 space-y-1 text-gray-300">
+            <li><strong class="text-gray-100">入口</strong>：/vble/teachings#vol13-sanctuary-contract-studio</li>
+            <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/TeachingsView.vue（VOL.13 页签为静态文案，无独立数据表）</li>
+          </ul>
+          <div class="font-bold text-cyan-100 text-[11px]">8.1 已实现（官网展示）</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">A.1 舍身掩护</td><td class="py-1 pr-2">卡片写：指定一名其他存活同伴，0 MP，正常一次行动，无低 HP 门槛；替目标承受下一次可拦截单体攻击后清除；无额外减伤；战斗中 covering_index 为临时状态，不写存档</td><td class="py-1 pr-2">与 A.1 / A.4 方向一致。卡题把学习旗 hero_teaching_v1_cover 写在名称旁，<strong class="text-gray-100">技能 ID 仍是</strong> tech_knight_cover_ally（复用，不新建），不得把旗名当成技能 ID</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">A.1 圣光斩</td><td class="py-1 pr-2">卡片写：单个敌人，0 MP，倍率 1.45x，本次属性固定为「圣」（不与武器元素叠算，无额外必中 / 暴击 / 对不死加成）</td><td class="py-1 pr-2">与 A.1 方向一致。1.45x 只是条文，原没有伤害计算器。VOL.13 页签双技说明区已加 data-vol13-skills。现于旗值推演下方加倍率计算：基准伤害滑杆为展示用输入，显示「基准 × 1.45」。物理命中、防御与抗性公式本卷未给出，不计入；取整方式未写。卡题同样写的是学习旗 hero_teaching_v1_holy_slash，<strong class="text-gray-100">技能 ID 仍是</strong> tech_hero_holy_slash</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">A.3 严格真值</td><td class="py-1 pr-2">圣光斩卡写：仅 Story.flags[flag] === true（布尔真）视为已掌握，字符串 "true" 或数字 1 均视为未学；卡下有旗值下拉推演</td><td class="py-1 pr-2">与 A.3 抽样一致。可选 true / "true" / 1 / false / 缺失 / null / 数组 / 对象 / flags 非字典；仅布尔真显示已掌握</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">8.2 未纳入或不得误读</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">授课资格、徽章赠礼独立、全队共享与周目重置</td><td class="py-1 pr-2">§4、A.2、A.4</td><td class="py-1 pr-2">页签底部有条件勾选与交互 / 存档按钮的展示台；仍非授课或存档运行时。不可用 caller 字典、道具 2045 或旧领取旗替代授课的规则仍以正文为准；现于 VOL.13 页签末尾按 A.2 mermaid 源码原文照录授课资格判定流程图；A.2 流程图之后按附录 A.3 / A.4 原文照录学习记录取值真值表与存档与周目边界表</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">原职业 / JLV 来源、不改制裁击与圣护</td><td class="py-1 pr-2">A.1、A.5</td><td class="py-1 pr-2">页签底部说明卡已摘录：Cover 沿用骑士 JLV1 守护换位；不改制裁击 / 圣护 / 普攻，不解锁整套骑士或圣骑士技能；另于 A.3 / A.4 原文之后按附录 A.1 / A.5 原文照录两项战技参数表与明确不在范围内清单，WLD-C02 仍不裁定</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">同页后续研习 / 青魔法 / 融合工坊</td><td class="py-1 pr-2">本页后续区块</td><td class="py-1 pr-2"><strong class="text-gray-100">不属于</strong>本契约工坊</td></tr>
+            </tbody>
+          </table></div>
+          <div class="font-bold text-cyan-100 text-[11px]">8.3 门户展示验收对照</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网双技页签，不是引擎，亦不关闭 WLD-C02）</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">HRO-PORTAL-01</td><td class="py-1 pr-2">两术目标、0 MP、1.45x 与不叠算圣属性可对上 A.1</td><td class="py-1 pr-2">可见两张说明卡；学习旗与技能 ID 按上表区分</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">HRO-PORTAL-02</td><td class="py-1 pr-2">布尔真值可切换；covering_index 不入档作为说明可见</td><td class="py-1 pr-2">旗值下拉仅布尔真为已掌握；仍无战斗拦截推演。现于 A.1 来源卡上方加拦截推演：目标选其他存活同伴 / 自身 / 倒地同伴，施术者状态选可行动且在地面 / 不能行动 / 离地；施放后写 covering_index，自身与倒地目标不写；敌方单体攻击时只有可行动且在地面的施术者替目标承受，随后清索引。仍只是展示台</td></tr>
+            </tbody>
+          </table></div>
+        <div class="text-[10px] text-gray-500">按 VOL.13 §8～§8.3 原文照录；门户对照说明，展示不代表验收已通过。</div>
+      </div>
       </div>
     </div>
 
