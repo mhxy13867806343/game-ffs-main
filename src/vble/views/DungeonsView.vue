@@ -695,12 +695,41 @@
            <div class="text-gray-400 italic">官网也列出名为 RMR-T01～T09 的清单，对照见 附录 D：台上标题与期望与本表不是同一套，尤其不得用台上的遇敌/奖励条覆盖正文「无战斗、无奖励」。</div>
            <div class="text-[10px] text-gray-500">按 VOL.23 附录 C 原文展示；上方台上 RMR-T01～T09 列表与本表不是同一套，以本表原文为准；展示不代表用例已通过。</div>
          </div>
+         <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol23-appendix-d-intro-original>
+           <div class="font-bold text-cyan-100 text-[11px]">附录 D：门户站点对照：登礁／返海模拟器（非引擎运行时）</div>
+           <div class="text-gray-400 italic">官网地宫页工坊（v2.2.364，#vol02-vol23-dungeon-contract-studio）VOL.23 页签对照本卷附录 B / C。它是载具下拉、队伍等级滑杆和一份用例列表，<strong class="text-gray-100">不是</strong>登礁切图、礁内步行、调查或存档运行时，也<strong class="text-gray-100">不能</strong>把屏幕上的「允许登礁」写成附录 C 已通过。特殊地宫卡片见 《02_DUNGEON_TOPOLOGY.md》§8。</div>
+           <ul class="list-disc pl-4 space-y-1 text-gray-300">
+             <li><strong class="text-gray-100">入口</strong>：/vble/dungeons#vol23-reef-contract-studio</li>
+             <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/DungeonsView.vue（reefVehicleMode / reefBoardingResult / reefTestCases）</li>
+           </ul>
+           <div class="font-bold text-cyan-100 text-[11px]">D.1 已实现（官网展示）</div>
+           <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+             <tbody>
+               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">附录 B：仅船态可登礁</td><td class="py-1 pr-2">下拉为「航海船态 / 徒步或黄鸟 / 飞空艇或黑鸟」；仅 ship 显示允许，另外两项拒绝</td><td class="py-1 pr-2">与「徒步/黄鸟、飞空艇/黑鸟无交互」方向一致。拒绝理由写成「深水 Tile」「星陨磁暴」以及「先在海盗洞窟/托尔纳运河解锁船」，正文只要求无交互、不能借此入口绕过原规则。这些路径与场面描写是台上措辞。现于附录 A 原文卡之后按正文原文加目标与来源、采用方式与取舍、玩家流程、视觉交付、返回存档与隔离、改动边界、验收与只读可实现性审阅，并按附录 B 原文照录登礁 / 返海流程图源码与拒绝场景表</td></tr>
+               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">返海不再做第二次入场等级检查</td><td class="py-1 pr-2">船态分支的返海句写「回到 (2428, 320) 并恢复航海船乘骑态 (RMR-T06)」</td><td class="py-1 pr-2">原只是固定文案，没有「先做第二次检查再对比」的演示。现于 RMR-T09 下方加 RMR-T06 对照推演：等级滑杆默认 12，合法船档登礁后点「返海」；Lv13 以下时先写明若再做第二次新地区入场等级检查（原海区入场策略 Lv13–16）会被困在礁内，再写实际返海不再执行第二次检查，回到 (2428,320) 船态。滑杆只是展示输入。地名册坐标是 (2380,320)，(2428,320) 是方案适配的登岸/返回点；台上只写后者。地图 ID 写作 ruin_meteor_reef，正文草案是 loc_ruin_meteor</td></tr>
+               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">不新加登礁等级硬门</td><td class="py-1 pr-2">默认 Lv.38，等级滑杆 1–60 步进 1；Lv &lt; 22 时显示「弹出低等级高危警告但允许进入」，Lv &gt;= 22 时显示「满足推荐等级区间」</td><td class="py-1 pr-2"><strong class="text-gray-100">22 级警告线只存在于推演台</strong>，源码可复现 Lv.22/21/1 判定。正文明确不新加 Lv13 登礁门，新登礁仍走原地区 policy。本模拟器在船态下 Lv.1 也显示允许，并没有复现原海区入场 policy。徒步/飞空艇分支拒绝文案不读取等级；现于 VOL.23 页签末尾按附录 A.1～A.3 原文加区域分区表、三处调查点表与示例文本、调查数据 JSON 草案（坐标均为建议值）</td></tr>
+             </tbody>
+           </table></div>
+           <div class="text-[10px] text-gray-500">按 VOL.23 附录 D 开头与 D.1 原文照录；门户对照说明，不是登礁运行时。</div>
+         </div>
          <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol23-d2-original>
            <div class="font-bold text-amber-300 text-sm">VOL.23 附录 D.2 台上 RMR-T01～T09 不得当作附录 C（原文照录）</div>
            <div class="text-gray-300">附录 C 原文是：正常登礁返海、三处调查、碰撞阻挡、礁内冷读、非法坐标回退登岸点、低等级合法船档返海免二次检查、错误载具无交互、离开触发圈后才能再登、无关状态隔离。 现于台上用例列表下方按附录 C 原文加测试用例清单表（编号、场景、步骤、期望），展示不代表用例已通过。</div>
            <div class="text-gray-300">台上同名编号被改写，例如：T02 写成「非船态拦截」（更接近原文 T07），T03 写成「软等级门槛」，T04 写成「三段动态遇敌」，T05 写成「星核遗物一次性拾取并发放奖励」，T07 写成 Teleport 回锚点，T08 写成「礁内全灭回滚」。其中 T04 / T05 / T08 与正文「场内为无战斗探索区、调查无物品奖励」直接冲突，本批不把它们写成合同修订或验收通过。</div>
            <div class="text-gray-300">调查点、碰撞、冷读回退、owner/cycle 拒绝、中途取消、rearm_distance 防自动往返、无关字段隔离，本页签都没有做成交互。现于载具模拟器下方加推演：三处调查按钮显示 A.2 示例文本并可取消；A.1 五个分区按钮显示可行走或被阻挡；T04/T05 冷读；过期 owner/cycle 回调、中途取消、登礁/返海加载失败回滚；返海后按 rearm_distance 80 的距离滑杆决定能否再次登礁。RMR-T09 无关字段隔离仍未演示。现于其下方加 RMR-T09 推演：「船态近身 → 登礁」「礁内调查一次」「走到返回点 → 返海」后「对比登礁前与返海后存档」，并列显示登礁前、当前、返海后的位置与地图上下文，并标明无关游戏状态（原档 / seed 等）未改动；文档未逐项列出无关字段名，不另起字段名。同页后续裂隙工坊不属于本契约工坊。</div>
            <div class="text-[10px] text-gray-500">按 VOL.23 附录 D.2 原文照录；台上改写与正文的冲突照原文记录，本页不据此改写合同。</div>
+         </div>
+         <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol23-appendix-d3-original>
+           <div class="font-bold text-cyan-100 text-[11px]">D.3 门户展示验收对照</div>
+           <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网地宫工坊 VOL.23 页签，不是引擎，亦不改写本卷用例）</th></tr></thead>
+             <tbody>
+               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">RMR-PORTAL-01</td><td class="py-1 pr-2">船态允许、徒步/飞空艇拒绝、默认Lv.38/滑杆1-60步进1、Lv&lt;22警告&gt;=22推荐</td><td class="py-1 pr-2">三种载具切换后，仅航海船态显示允许登礁；等级滑杆默认38、范围1-60步进1可拖动；Lv&lt;22显示「弹出低等级高危警告但允许进入」、Lv&gt;=22显示「满足推荐等级区间」，源码可复现Lv.22/21/1判定边界；22级警告线只存在于推演台，不是正文合同门槛</td></tr>
+               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">RMR-PORTAL-02</td><td class="py-1 pr-2">用例列表不得覆盖附录 C</td><td class="py-1 pr-2">可见 T01～T09 九条，但须按 D.2 对照原文；不得把遇敌或遗物奖励当成已批准范围</td></tr>
+             </tbody>
+           </table></div>
+           <div class="text-[10px] text-gray-500">按 VOL.23 附录 D.3 原文照录；门户展示验收对照，展示不代表验收已通过。</div>
          </div>
 
         <!-- VOL.23 附录 A/B/C 调查、碰撞、冷读、回调拒绝、取消、防自动往返推演 -->
