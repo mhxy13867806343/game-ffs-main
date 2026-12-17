@@ -398,6 +398,42 @@
     }</pre>
           <div class="text-[10px] text-gray-500">上方为 §5.1 状态图的 mermaid 源码照录；上方倒计时仍是展示台。</div>
         </div>
+          <div class="pt-2 space-y-2 text-xs" data-vol02-special-rules-table>
+            <div class="font-bold text-lime-200 text-[11px]">§5.1 特殊地宫机制规则表（原文展示）</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="text-lime-200 border-b border-slate-700">
+                    <th class="py-1 pr-2">机制项</th>
+                    <th class="py-1 pr-2">规则细节</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">卡尔纳克倒计时暂停条件</td>
+                    <td class="py-1 pr-2">仅在过场对白演出（Cutscene）期间暂停；打开主菜单、整理装备、宝箱怪战斗、军曹铁爪战斗期间一律继续跳秒</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">双子分歧之塔违规惩罚</td>
+                    <td class="py-1 pr-2">黑之塔执行 Attack 或物理战技 → 立即触发全塔警报扣除施放者 9999 HP（无视护盾）；白之塔执行任何魔法或消耗 MP 指令 → 立即触发反圣光即死</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">双子分歧之塔同步窗口</td>
+                    <td class="py-1 pr-2">一侧分队击败首领后，自动切换至另一侧分队；另一侧必须在 3 回合内完成击杀，否则若另一侧逃跑或团灭，两塔同时重置回分队前存档点</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">沉没水塔高托试炼</td>
+                    <td class="py-1 pr-2">进入高托战后启动 120 秒静置计时器；任意队员执行攻击、魔法、特技、道具、防御、换排均视为「破戒」，清零静置计时并招致双倍反击</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                    <td class="py-1 pr-2">亡灵魂火超度（奈落地狱）</td>
+                    <td class="py-1 pr-2">亡灵系敌人 HP 归零时进入 Soulfire 倒计时状态（3 回合，不可被普攻选中）；期间对其施放 Life / Arise / Holy 则彻底消灭，否则 3 回合后以 50% HP 复活</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-[10px] text-gray-500">按 VOL.02 §5.1 原文展示；双子分歧之塔同步窗口仍未裁定，本表只照录原文，不作裁定。</div>
+          </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-sky-500/30 space-y-2">
           <div class="font-bold text-sky-300 text-sm">🫧 沉没沃鲁斯塔 420 秒氧气与高托 120 秒静置推演（DNG-AC-04）</div>
           <div class="flex flex-wrap gap-1.5">
