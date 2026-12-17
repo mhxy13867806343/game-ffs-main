@@ -677,6 +677,15 @@
         </table>
       </div>
       <div class="text-gray-300 text-xs">水晶全能技能机制：除专属元素招牌技外，8 个水晶共享“游戏全特技库”，在血量降低至 50% 与 20% 时会随机抽取包括各职业究极技能在内的全能技能轰炸战场。</div>
+      <div class="font-bold text-gray-200 text-[11px]">§3 八层水晶分布图（原文照录）</div>
+      <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol09-crystal-floors-diagram>[虚空城一层·潮汐回廊] ──────&gt; 【水之水晶】(Water Crystal)
+[虚空城二层·熔岩炉心] ──────&gt; 【火之水晶】(Fire Crystal)
+[虚空城三层·地脉断层] ──────&gt; 【土之水晶】(Earth Crystal)
+[虚空城四层·森罗树界] ──────&gt; 【木之水晶】(Wood Crystal)
+[虚空城五层·极光神殿] ──────&gt; 【光明水晶】(Light Crystal)
+[虚空城六层·永夜深渊] ──────&gt; 【黑暗水晶】(Dark Crystal)
+[虚空城七层·风暴断崖] ──────&gt; 【风之水晶】(Wind Crystal)
+[虚空城八层·鸣雷天顶] ──────&gt; 【雷之水晶】(Thunder Crystal)</pre>
       <div class="text-[10px] text-gray-500">按 VOL.09 §3.1 / §3.2 原文展示；不是水晶战运行时。</div>
     </div>
 
@@ -705,6 +714,15 @@
           <div class="text-gray-300">重力控制 / 破阵强攻。强制嘲讽我方单体攻击，释放大地震与单体濒死重力压制。</div>
         </div>
       </div>
+      <div class="font-bold text-gray-200 text-[11px]">§4.2 五行相生生克环示意图（原文照录）</div>
+      <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol09-five-elements-diagram>           [木灵 (Wood)] ──(生命滋养)──&gt; [火灵 (Fire)]
+              ▲                               │
+              │ (生)                          │ (生)
+              │                               ▼
+           [水灵 (Water)]                 [土灵 (Earth)]
+              ▲                               │
+              │                               │ (生)
+              └──(生)── [金灵 (Metal)] &lt;──────┘</pre>
       <div class="text-[10px] text-gray-500">按 VOL.09 §4.1～§4.2 原文展示；生克环示意图见白皮书。</div>
     </div>
 
@@ -737,6 +755,35 @@
         <div class="p-1.5 rounded bg-slate-900/90 border border-amber-600/50 text-amber-200 md:col-span-2">25 终焉神威绝对态</div>
       </div>
       <div class="text-gray-300 text-xs">§6.3 太阳镜·同调心控：变为形态 21～24 时长成主角 A 外貌，该主角获 SOLAR_ENTHRALLED；能力同步太阳级，攻击必中、不自残、专攻其余队友。其余队友全灭则即时 Game Over；不可用常规解异常秒解。破法：集火太阳本体在 1 轮内造成当前形态最大 HP 的 5%～10% 或破盾，拟态击碎后心控解除。倒地队友仍可用正规复活手段拉起。</div>
+      <div class="font-bold text-gray-200 text-[11px]">§6 终焉神威：太阳概览图（原文照录）</div>
+      <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol09-solar-overview-diagram>              ┌──────────────────────────────────────────────┐
+              │          终焉神威：太阳 (Sol Invictus)       │
+              ├──────────────────────────────────────────────┤
+              │ • 绝对行动频次：每回合固定 5 次行动          │
+              │ • 多相随机变换：25 种多维战斗形态            │
+              │ • 技能全知全能：全技能池无差别调度          │
+              │ • 镜映同调心控：长成主角时控心反噬队友      │
+              └──────────────────────────────────────────────┘</pre>
+      <div class="font-bold text-gray-200 text-[11px]">§6.3 太阳镜拟态心控流程图（原文照录）</div>
+      <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol09-solar-mimic-diagram>                ┌───────────────────────────────────┐
+                │ 太阳拟态变换：长成我方主角 A 外貌 │
+                └─────────────────┬─────────────────┘
+                                  │
+                                  ▼
+                ┌───────────────────────────────────┐
+                │    太阳镜折射：我方主角 A 受控    │
+                │  • 攻击力/特技库同步至太阳级别    │
+                │  • 攻击必中、无法闪避             │
+                │  • 绝不自残，专向攻击队友 B、C、D │
+                └─────────────────┬─────────────────┘
+                                  │
+                                  ▼
+                ┌───────────────────────────────────┐
+                │ 战场胜负判定：                    │
+                │ • 若队友全部阵亡 ──&gt; 游戏直接结束 │
+                │ • 队友集火击破太阳镜/迫退形态 ──&gt; │
+                │   同调解除，受控主角恢复自由      │
+                └───────────────────────────────────┘</pre>
       <div class="text-[10px] text-gray-500">按 VOL.09 §6.1～§6.3 原文展示；形态被动细节见白皮书全表。WLD-C02 命名不在此重开。</div>
     </div>
 
@@ -773,6 +820,15 @@
           </tbody>
         </table>
       </div>
+      <div class="font-bold text-gray-200 text-[11px]">§5.1 九大行星战场与太阳天座路线图（原文照录）</div>
+      <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol09-planets-diagram>  [行星 1: 水星] ──&gt; [行星 2: 金星] ──&gt; [行星 3: 地球]
+         │                 │                 │
+  [行星 4: 火星] ──&gt; [行星 5: 木星] ──&gt; [行星 6: 土星]
+         │                 │                 │
+  [行星 7: 天王星] ──&gt; [行星 8: 海王星] ──&gt; [行星 9: 冥王星]
+                                                     │
+                                                     ▼
+                                          【虚空日核·太阳天座】</pre>
       <div class="text-[10px] text-gray-500">按 VOL.09 §5.1 / §5.2 原文展示；不是行星战场或 Boss 运行时。</div>
     </div>
 
