@@ -559,6 +559,30 @@
         </div>
         <div class="text-[10px] text-rose-300">§3.2 T4 条文含「万灵药」与 §5.1 / ECO-C04 赌场口径冲突仍待裁定；本块只照录 §3.2 原文货架，不关闭 ECO-C01～C04。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-emerald-500/30 space-y-2 text-xs" data-vol05-macro-shops-original>
+        <div class="font-bold text-emerald-300 text-sm">VOL.05 §3 宏观经济循环模型与商店阶梯货架（原文照录）</div>
+        <div class="font-bold text-cyan-100 text-[11px]">3.1 货币产销与通胀抑制模型</div>
+        <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+          <li>战役掉落收益曲线：</li>
+        </ul>
+        <div class="font-mono text-amber-100">Gold Drop = BaseGold × (1 + BattleDangerLevel / 10) × Multiplier</div>
+        <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+        <div class="text-gray-300">普通战斗平均单场金币产出：前中期 20~200 Gil，后期 500~2000 Gil，虚无与 EX 迷宫可达 5000~10000 Gil。</div>
+        </ul>
+        <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+          <li>全域回购折旧率：城镇商店回购玩家多余装备统一按原购入价的 50% 执行回收，防止刷装无限复利。</li>
+          <li>掷金击消耗对冲（Gil Toss Sink）：武士“掷金击”以全屏消耗大额金币转化为真实伤害为代价，作为游戏终局最强力的通货紧缩调控阀。</li>
+        </ul>
+        <div class="font-bold text-cyan-100 text-[11px]">3.2 城镇商店进阶货架演变</div>
+        <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+          <li>Tier 1（新手村 / 宁静村）：短剑、青铜铠甲、回复药、解毒草、1阶白黑魔法（火球、小治疗）。</li>
+          <li>Tier 2（海港 / 沃鲁斯城）：秘银剑、铁盾、羽毛帽、以太、凤凰尾羽、2阶魔法（冰冻、加速）。</li>
+          <li>Tier 3（蒸汽城堡 / 卡尔纳克）：冰之剑、火之杖、轻量甲、闪避斗篷、3阶魔法（核爆前置、电击）。</li>
+          <li>Tier 4（帝国都市 / 穆亚森林）：珊瑚之剑、钻石锁子甲、反射之环、万灵药、4阶中级魔法。</li>
+          <li>Tier 5（幻影隐秘之村禁忌黑市）：源氏系列、魔术师之帽、风魔手里剑、5~6阶黑白魔法、至圣神圣与至暗核爆。</li>
+        </ol>
+        <div class="text-[10px] text-rose-300">§3.2 T4 条文含「万灵药」，与 §5.1 / ECO-C04 赌场口径的冲突仍待裁定；此处只照录原文，不关闭 ECO-C01～C04。公式改写为单行可读形式。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-fuchsia-500/30 space-y-2 text-xs" data-vol05-mirage-village>
         <div class="font-bold text-fuchsia-300 text-sm">🐑 VOL.05 §4.1 幻影之村时空异化暗门（原文展示）</div>
         <div class="text-gray-300">空间特征：表面上是一座被时钟齿轮冻结、居民全是羊与猪的死寂废墟。</div>
@@ -601,6 +625,17 @@
           <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300">二次确认：售出稀有度 ★4 以上道具时弹框确认</div>
         </div>
         <div class="text-[10px] text-gray-500">按 VOL.05 §5.3 原文展示；不关闭 ECO-C01～C04。下方 BaseGold 推演仍非掉落运行时。</div>
+      </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol05-gil-toss-original>
+        <div class="font-bold text-orange-300 text-sm">VOL.05 §6 掷金击消耗公式（原文照录）</div>
+        <div class="font-mono text-amber-100">Damage_per_target = GilSpent / N_targets,&nbsp;&nbsp;GilSpent = CasterLevel × 50</div>
+        <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+          <li>伤害无视防御与属性，不可暴击；上限 9999 / 目标（与 04 卷超限成长无关，本技能单独限幅）。</li>
+          <li>金币不足 GilSpent 时指令置灰，不允许按剩余金币打折释放。</li>
+          <li>示例：Lv 80 武士对 3 个敌人掷金 → 消耗 4,000 Gil，每个目标约 1,333 伤害。</li>
+        </ul>
+        <div class="text-gray-400 italic">官网掷金击计算器对照见本卷 §11。那是滑杆演示，不是战斗指令运行时，也不能写成 ECO-AC-05 已在引擎通过。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.05 §6 原文照录；公式改写为单行可读形式。此处只展示原文，不改动掷金击计算器。</div>
       </div>
 
       <!-- VOL.05 §5.2 BaseGold 档位与招财猫倍率（非引擎） -->
