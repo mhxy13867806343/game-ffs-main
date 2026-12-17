@@ -174,6 +174,12 @@
             </tbody>
           </table>
         </div>
+        <div class="p-3.5 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs" data-vol24-bridge-notes-original>
+          <div class="font-bold text-cyan-300 text-sm">VOL.24 §五 双向桥接说明与官网对照指针（原文照录）</div>
+          <div class="text-gray-400 italic">双向桥接说明：本卷与 VOL.10 采用「全 30 章光暗交替编号（Ch.01~30）」，而实机目标追踪脚本（main_story_tracking_early/middle/late.gd）与 mainStoryBeatsConfig.ts 采用「序章 + 12 章共 44 节拍（ch00~ch12）」。下表给出两套编号在相同 map_id 上的精确映射关系：</div>
+          <div class="text-gray-400 italic">官网三十章↔44 节拍映射桥对照见本卷 八。那是压缩后的静态表，不替代本表，也不关闭《01_WORLD_BIBLE.md》WLD-C01。WLD-C02 命名台账仍见该卷 §9，此处不涉及。</div>
+          <div class="text-[10px] text-gray-500">按 VOL.24 §五 表前与表后原文照录；不替代上表，也不关闭 WLD-C01，不涉及 WLD-C02。</div>
+        </div>
         <div class="p-3.5 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-3" data-vol01-cosmology>
           <div class="font-bold text-violet-300 text-sm">🌙 VOL.01 §1 世界观本源与双月宇宙学（原文展示）</div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
@@ -941,6 +947,7 @@
               </tbody>
             </table>
           </div>
+          <div class="text-gray-300" data-vol24-micro-intro-original>§二 微观章节交替：为避免单一阵营叙事的审美疲劳，并在关卡与地图生成中呈现强烈的视听对比，游戏在推进中遵循固定的光暗场景交替生成算法：（原文照录）</div>
           <div class="font-bold text-yellow-200 text-[11px]">§2.1 轮替法则公式</div>
           <div class="font-mono text-[11px] text-yellow-100">Pattern: [1 光明] → [2 黑暗] → [2 光明] → [2 黑暗] → …</div>
           <div class="text-gray-300">起点：第 1 章为 光明篇 场景（1 章）。后续周期：以 2 章黑暗 ↔ 2 章光明 循环轮替驱动场景生成。转折与终章：进入第 21 章起，正式步入 综合结局篇，场景由单一的“纯光”或“纯暗”演化为双界融合、黄昏合流与虚无裂隙复合场景。</div>
@@ -1407,7 +1414,6 @@
               </tbody>
             </table>
           </div>
-          <div class="text-gray-400 italic">官网页签虽列出 SCN-AC-01 / 02 / 05 与 WLD-AC，对照见 八：映射被合并成 10 行，色盘与切图只是卡片和条文，不能写成验收已通过。</div>
           <div class="text-[10px] text-gray-500">按 VOL.24 文首设计定位、§2.2 与 §七 原文展示；本表与第五节 30 章↔44 节拍桥是不同的表；SCN-AC-01～05 是验收清单，展示不代表已通过。</div>
         </div>
         <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-yellow-500/30 space-y-2 text-xs" data-vol24-diagrams>
