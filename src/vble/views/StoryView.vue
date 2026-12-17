@@ -194,6 +194,12 @@
               <div class="text-gray-300">{{ p.body }}</div>
             </div>
           </div>
+          <div class="font-bold text-violet-200 text-xs">§1.2 三阶段演变流程图（原文照录）</div>
+          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol01-phase-graph>graph TD
+    A["第一阶段：第一世界 (Light World)&lt;br/&gt;四元素水晶驻留，地表繁荣"] --&gt;|水晶碎裂 混沌失衡| B["第二阶段：第二世界 (Dark World)&lt;br/&gt;暗之水晶侵蚀，魔王爪牙肆虐"]
+    B --&gt;|次元裂隙 绝对重组| C["第三阶段：第三世界 (Merged World)&lt;br/&gt;双界拼贴融合，次元裂隙开启"]
+    C --&gt;|终极突破 宇宙跃迁| D["终焉决战：虚无核心 / 月之地下溪谷&lt;br/&gt;新艾克斯德斯湮灭战"]</pre>
+          <div class="text-[10px] text-gray-500">上方为 §1.2 流程图的 mermaid 源码照录。</div>
           <div class="text-[10px] text-gray-500">按 VOL.01 §1.1 / §1.2 原文展示。WLD-C02 命名台账见英雄页，本批不裁定。</div>
           <div class="pt-2 space-y-2" data-vol01-act1>
             <div class="font-bold text-cyan-300 text-sm">📖 VOL.01 §2 篇章一：水晶异变与破碎之声（Chapters 1 ~ 3 原文）</div>
