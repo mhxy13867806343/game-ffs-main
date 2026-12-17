@@ -553,6 +553,35 @@
             </tbody></table></div>
           <div class="text-[10px] text-gray-500">按 VOL.13 附录 A.3 / A.4 原文照录；上方旗值推演与存档边界展示台仍非存档运行时。</div>
         </div>
+        <div class="md:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-amber-500/25 space-y-2" data-vol13-skill-params-original>
+          <div class="font-bold text-amber-300 text-sm">VOL.13 附录 A.1 两项战技参数与 A.5 明确不在范围内（原文照录）</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">项目</th><th class="py-1 pr-2">舍身掩护 (Cover)</th><th class="py-1 pr-2">圣光斩</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">技能 ID</td><td class="py-1 pr-2">tech_knight_cover_ally（复用，不新建）</td><td class="py-1 pr-2">tech_hero_holy_slash（新增）</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">显示名</td><td class="py-1 pr-2">舍身掩护(Cover)：守护换位</td><td class="py-1 pr-2">圣光斩</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">目标</td><td class="py-1 pr-2">一名其他存活同伴</td><td class="py-1 pr-2">单个敌人</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">效果</td><td class="py-1 pr-2">替目标承受下一次可拦截单体攻击，触发后清除</td><td class="py-1 pr-2">圣属性物理斩，倍率 1.45</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">MP 消耗</td><td class="py-1 pr-2">0</td><td class="py-1 pr-2">0</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">行动消耗</td><td class="py-1 pr-2">正常一次行动</td><td class="py-1 pr-2">正常一次行动</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">低 HP 门槛</td><td class="py-1 pr-2">无</td><td class="py-1 pr-2">—</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">附加减伤 / 必中 / 暴击 / 对不死加成</td><td class="py-1 pr-2">无</td><td class="py-1 pr-2">无</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">属性计算</td><td class="py-1 pr-2">—</td><td class="py-1 pr-2">本次攻击属性 = 圣；不与武器元素叠算</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">原职业来源</td><td class="py-1 pr-2">knight / JLV1 保留</td><td class="py-1 pr-2">无（新 ID）</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">学习记录旗</td><td class="py-1 pr-2">hero_teaching_v1_cover</td><td class="py-1 pr-2">hero_teaching_v1_holy_slash</td></tr>
+            </tbody></table></div>
+          <div class="text-gray-400 italic">官网传授工坊对双技的展示对照见本卷 §8。那是两张说明卡，不是授课或战斗运行时。卡题里的 hero_teaching_v1_* 是学习旗，技能 ID 仍以本表为准。</div>
+          <div class="font-bold text-amber-200 text-[11px]">A.5 明确不在范围内</div>
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>不改变任何角色的职业 / JLV，不解锁整套骑士或圣骑士技能。</li>
+            <li>不修改「制裁击」tech_paladin_smite、「圣护」tech_paladin_holy_cover 及普攻。</li>
+            <li>不新建「英灵圣所」独立地图。</li>
+            <li>不运行自然主线、遭遇或 Boss；不操作真人存档；不做原生视觉验收。</li>
+          </ul>
+          <div class="text-gray-400 italic">门户命名对照（非本卷裁定）：v2.2.374 英雄传记页有一张 WLD-C02 候选台账，其中把本卷出现的「塞拉 / 艾吉斯 / 纳哈特」与其它卷用名并列。该表及「对照表尚未关闭」的说明写在《01_WORLD_BIBLE.md》§9，回忆士与 Lv&gt;255 推演写在《04_JOB_SYSTEM.md》§13。本卷只保留 Cover / 圣光斩的引擎合同，不转抄那两处正文，也不把台账 ID 当作本卷运行时 ID。</div>
+          <div class="text-gray-400 italic">官网双技说明卡对照见本卷 §8。该对照与上条 WLD-C02 命名指针不是同一件事，本批也不关闭命名台账。</div>
+          <div class="text-[10px] text-gray-500">按 VOL.13 附录 A.1 / A.5 原文照录；学习旗与技能 ID 按本表区分。</div>
+        </div>
       </div>
     </div>
 
