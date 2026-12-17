@@ -615,6 +615,149 @@
             <div class="text-[10px] text-gray-500">存档节流间隔的具体秒数本卷未给出，只用勾选表示是否满足。SCN-AC-04 的连续切换计数见下方；内存占用是否稳定无法在展示台测量。展示台不是切图运行时。</div>
           </div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-yellow-500/30 space-y-2 text-xs" data-vol24-macro-eras>
+          <div class="font-bold text-yellow-300 text-sm">🌗 VOL.24 §一 宏观三大阶段划分（原文展示）</div>
+          <div class="text-gray-300">整个游戏主线严格规划为 全 30 章节，划分为三大宏观篇章阶段：</div>
+          <div class="font-mono text-[11px] text-yellow-100">【第一阶段：光明篇】第 1 ～ 10 章 · 光之纪元 · 永昼秩序与裂解之兆 → 【第二阶段：黑暗篇】第 11 ～ 20 章 · 暗之纪元 · 永夜侵蚀与深渊试炼 → 【第三阶段：综合结局篇】第 21 ～ 30 章 · 合流纪元 · 双界拼贴与终焉湮灭</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead>
+                <tr class="text-yellow-200 border-b border-slate-700">
+                  <th class="py-1 pr-2">阶段</th>
+                  <th class="py-1 pr-2">章节区间</th>
+                  <th class="py-1 pr-2">篇章名称</th>
+                  <th class="py-1 pr-2">世界舞台</th>
+                  <th class="py-1 pr-2">核心叙事主题与世界状态</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">阶段一</td>
+                  <td class="py-1 pr-2">第 1 ～ 10 章</td>
+                  <td class="py-1 pr-2">光明篇 (Light Era)</td>
+                  <td class="py-1 pr-2">第一世界；（永昼大陆）</td>
+                  <td class="py-1 pr-2">晨辉王命、神殿异变、世界一分为二。光之战士启程，暗之战士突围；初探龙栖岭、迷雾林、海角港口与烬堡废墟，秩序开始摇摇欲坠。</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">阶段二</td>
+                  <td class="py-1 pr-2">第 11 ～ 20 章</td>
+                  <td class="py-1 pr-2">黑暗篇 (Dark Era)</td>
+                  <td class="py-1 pr-2">第二世界；（永夜大陆）</td>
+                  <td class="py-1 pr-2">帝国黑甲兵团压境、言昭表面牺牲、织造城工坊人体核心试验、沙月城游击与地下剧场、古王国遗迹挖掘与影乡寄生。暗之深渊与背叛交织。</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">阶段三</td>
+                  <td class="py-1 pr-2">第 21 ～ 30 章</td>
+                  <td class="py-1 pr-2">综合结局篇 (Merged &amp; Finale Era)</td>
+                  <td class="py-1 pr-2">第三世界；（融合世界 / 虚无裂隙）</td>
+                  <td class="py-1 pr-2">浮空秘法都米希迪亚、半面真相昭示、黄昏重逢（八人正式合流）；双界地貌拼贴、收集暗物质、铸造新原初晶石、突入永曜空甲帝都，终决战直面真凶言昭与虚无混沌。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="font-bold text-yellow-200 text-[11px]">§2.1 轮替法则公式</div>
+          <div class="font-mono text-[11px] text-yellow-100">Pattern: [1 光明] → [2 黑暗] → [2 光明] → [2 黑暗] → …</div>
+          <div class="text-gray-300">起点：第 1 章为 光明篇 场景（1 章）。后续周期：以 2 章黑暗 ↔ 2 章光明 循环轮替驱动场景生成。转折与终章：进入第 21 章起，正式步入 综合结局篇，场景由单一的“纯光”或“纯暗”演化为双界融合、黄昏合流与虚无裂隙复合场景。</div>
+          <div class="text-[10px] text-gray-500">按 VOL.24 §一 / §2.1 原文展示；各章分组仍以 §五 映射桥为准。</div>
+        </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-indigo-500/30 space-y-2 text-xs" data-vol24-palette-configs>
+          <div class="font-bold text-indigo-300 text-sm">🎨 VOL.24 §3.1 环境色盘与光影参数 PALETTE_CONFIGS（原文展示）</div>
+          <div class="text-gray-300">根据章节所赋予的属性（LIGHT / DARK / MERGED / VOID），场景加载与生成器严格按以下规则对地图实例（如 story_map.tscn）应用环境策略：</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-0.5 font-mono text-[11px]">
+              <div class="flex items-center justify-between"><span class="font-bold text-indigo-300">LIGHT</span><span class="text-amber-300 font-sans">永昼暖金调，明亮清澈</span></div>
+              <div class="text-gray-300">modulate: Color(1.05, 1.02, 0.95, 1.0)</div>
+              <div class="text-gray-300">shadow_color: Color(0.18, 0.16, 0.25, 0.45)</div>
+              <div class="text-gray-300">ambient_light: 1.1</div>
+              <div class="text-gray-300">vignette: false</div>
+              <div class="text-gray-300">bgm: "res://assets/audio/bgm/world_map_light.mp3"</div>
+              <div class="text-gray-300">hud_theme: "gold_classic"</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-0.5 font-mono text-[11px]">
+              <div class="flex items-center justify-between"><span class="font-bold text-indigo-300">DARK</span><span class="text-amber-300 font-sans">永夜幽紫调，神秘幽冷</span></div>
+              <div class="text-gray-300">modulate: Color(0.70, 0.68, 0.88, 1.0)</div>
+              <div class="text-gray-300">shadow_color: Color(0.08, 0.06, 0.18, 0.70)</div>
+              <div class="text-gray-300">ambient_light: 0.8</div>
+              <div class="text-gray-300">vignette: true</div>
+              <div class="text-gray-300">bgm: "res://assets/audio/bgm/world_map_dark.mp3"</div>
+              <div class="text-gray-300">hud_theme: "dark_runic"</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-0.5 font-mono text-[11px]">
+              <div class="flex items-center justify-between"><span class="font-bold text-indigo-300">TWILIGHT</span><span class="text-amber-300 font-sans">黄昏重逢调，双界渐变金紫</span></div>
+              <div class="text-gray-300">modulate: Color(0.95, 0.82, 0.86, 1.0)</div>
+              <div class="text-gray-300">shadow_color: Color(0.14, 0.10, 0.22, 0.55)</div>
+              <div class="text-gray-300">ambient_light: 0.95</div>
+              <div class="text-gray-300">vignette: false</div>
+              <div class="text-gray-300">bgm: "res://assets/audio/bgm/twilight_theme.mp3"</div>
+              <div class="text-gray-300">hud_theme: "twilight_merged"</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-0.5 font-mono text-[11px]">
+              <div class="flex items-center justify-between"><span class="font-bold text-indigo-300">VOID</span><span class="text-amber-300 font-sans">次元裂隙与虚无终局调</span></div>
+              <div class="text-gray-300">modulate: Color(0.55, 0.50, 0.75, 1.0)</div>
+              <div class="text-gray-300">shadow_color: Color(0.02, 0.01, 0.08, 0.85)</div>
+              <div class="text-gray-300">ambient_light: 0.65</div>
+              <div class="text-gray-300">vignette: true</div>
+              <div class="text-gray-300">bgm: "res://assets/audio/bgm/final_battle_void.mp3"</div>
+              <div class="text-gray-300">hud_theme: "chaos_abyss"</div>
+            </div>
+          </div>
+          <div class="text-[10px] text-gray-500">按 VOL.24 §3.1 原文照录参数；这是参数展示，不改变本站配色，也不是渲染运行时。</div>
+        </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol24-generator-logic>
+          <div class="font-bold text-teal-300 text-sm">🧩 VOL.24 §3.2 场景生成器挂载与执行逻辑 &amp; §四 文档与代码对应关系（原文展示）</div>
+          <div class="text-gray-300">1. 地图根场景承载：除专属根场景（宁静村、始源神殿、大地图世界）外，所有章节地图均由 scene/map/story_map.tscn 统一动态生成与复用。</div>
+          <div class="text-gray-300">2. 章节驱动的自动换肤机制：当地图加载时，查询当前章节号对应的 chapter_type：</div>
+          <div class="pl-3 text-gray-300">若为 LIGHT：自动载入草地绿、暖白石板瓦片贴图，启用朝阳方向光；</div>
+          <div class="pl-3 text-gray-300">若为 DARK：自动载入冷紫地衣、深黑玄武岩瓦片贴图，开启夜光薄雾与暗角着色器；</div>
+          <div class="pl-3 text-gray-300">若为 MERGED（综合结局篇）：开启拼贴碰撞层，生成浮空断崖与交错陆桥。</div>
+          <div class="text-gray-300">3. 队伍视点与控制权切换：光明章节：激活 光之队 成员与前排模型；黑暗章节：激活 暗之队 成员与前排模型；综合结局篇（第 21~30 章）：解除队伍锁定，开放 8 人全阵容自由组合。</div>
+          <div class="text-gray-300">4. 剧情战役不可逃跑约束：任何章节中的剧情 Boss 战役（标有 encounter_id），严格锁定不可逃跑（can_escape = false），并赋予剧情 Boss 专属光环与高亮血条。</div>
+          <div class="font-bold text-teal-200 text-[11px]">§四 文档与代码对应关系</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead>
+                <tr class="text-teal-200 border-b border-slate-700">
+                  <th class="py-1 pr-2">规范项目</th>
+                  <th class="py-1 pr-2">落地文件 / 配置路径</th>
+                  <th class="py-1 pr-2">说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">章节与地图总表</td>
+                  <td class="py-1 pr-2">game/world/STORY_PROGRESSION_AND_MAP_CATALOG.md</td>
+                  <td class="py-1 pr-2">30 章主线节拍、Boss 与地图定义对照</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">运行时剧情与地图</td>
+                  <td class="py-1 pr-2">gdscripts/scene/world/story_map_data.gd</td>
+                  <td class="py-1 pr-2">负责根据章号与节拍解析地图入口与状态</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">地图配置目录</td>
+                  <td class="py-1 pr-2">gdscripts/scene/world/story_map_catalog.gd</td>
+                  <td class="py-1 pr-2">提供每张地图的具体 NPC、传送光圈与地貌类型</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">色盘与大地图渲染</td>
+                  <td class="py-1 pr-2">gdscripts/scene/world/world_map_data.gd</td>
+                  <td class="py-1 pr-2">get_palette 负责永昼与永夜色盘切换</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">章节与剧情数据</td>
+                  <td class="py-1 pr-2">json/story/story.json</td>
+                  <td class="py-1 pr-2">承载各章节主线任务、支线与对话节拍</td>
+                </tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300">
+                  <td class="py-1 pr-2">自动化章节生成脚本</td>
+                  <td class="py-1 pr-2">tools/generate_story_chapters.py</td>
+                  <td class="py-1 pr-2">批量生成/维护 30 章节 JSON 结构的工具</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="text-[10px] text-gray-500">按 VOL.24 §3.2 / §四 原文展示；路径为文档所列的落地文件，不是本站页面。</div>
+        </div>
       </div>
     </div>
 
