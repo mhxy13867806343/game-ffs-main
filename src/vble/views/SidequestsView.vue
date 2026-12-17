@@ -548,6 +548,56 @@
 }</pre>
             <div class="text-[10px] text-gray-500">按 VOL.07 §5.2 JSON 原文照录；不是存档运行时。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol07-sq01-card-portal-original>
+            <div class="font-bold text-cyan-100 text-[11px]">8. 门户站点对照：SQ-01 西尔多拉数据卡（非引擎运行时）</div>
+            <div class="text-gray-400 italic">官网只在召唤兽页融合技工坊底部放了 SQ-01 的<strong class="text-gray-100">只读数据卡</strong>，用来对照本卷 §1.1 文案与 §5 表的一行。它<strong class="text-gray-100">不是</strong>可接取、可推进的支线，也不实现 §5.1 状态机。</div>
+            <ul class="list-disc pl-4 space-y-1 text-gray-300">
+              <li><strong class="text-gray-100">入口</strong>：/vble/summons#vol04-fusion-sq01-studio（卡片在融合技区下方）</li>
+              <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/SummonsView.vue（sq01Sheet，v2.2.377）</li>
+              <li><strong class="text-gray-100">已对照</strong>：标题与 §1.1 一致（海龙西尔多拉的长眠 / Dragon's Requiescat）；五格为开放条件「第三世界 + 帆船」、推荐等级 Lv.38、关键步骤「3 步」、主奖励「召唤兽『西尔多拉』」、可错过「✘ 否」。与 §5 表语义一致，开放条件比表中「进入第三世界 + 持有帆船」略有缩写。</li>
+              <li><strong class="text-gray-100">未纳入</strong>：3 个关键步骤的具体内容未列出；无 Locked → Available → Active → Completed 推演；SQ-01 为不可错过，故也无沙漏截止 UI；其余 SQ-02～SQ-10 没有对应数据卡。不得把此卡写成支线已在官网或引擎中可玩。</li>
+            </ul>
+            <div class="text-gray-400 italic">支线页 v2.2.367 工坊（十行总表、SQ-04 截止标签、斗技场/赔率）见本卷 <strong class="text-gray-100">§9</strong>，勿与本只读卡混为一谈。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.07 §8 原文照录；门户对照说明，不是支线运行时。</div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol07-portal-audit-original>
+            <div class="font-bold text-cyan-100 text-[11px]">9. 门户站点对照：支线总表、截止标签与斗技场/赛鸟推演（非引擎运行时）</div>
+            <div class="text-gray-400 italic">官网支线页工坊（v2.2.367，#vol07-sidequest-contract-studio）对照本卷 §5 / §6 / §7。它是静态十行表、章节滑杆上的截止标签，以及赔率计算器，<strong class="text-gray-100">不是</strong>可接取、可推进或可下注的玩法，也<strong class="text-gray-100">不能</strong>把页签上的 SQ-AC-01～06 写成已通过。召唤兽页 SQ-01 只读卡仍以本卷 <strong class="text-gray-100">§8</strong> 为准，本节不重复那张卡。</div>
+            <ul class="list-disc pl-4 space-y-1 text-gray-300">
+              <li><strong class="text-gray-100">入口</strong>：/vble/sidequests#vol07-sidequest-contract-studio</li>
+              <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/SidequestsView.vue（vol07QuestSheet / vol07ColiseumBets / simChocoboRaceOdds）</li>
+            </ul>
+            <div class="font-bold text-cyan-100 text-[11px]">9.1 已实现（官网展示）</div>
+            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§5 十行总表</td><td class="py-1 pr-2">SQ-01～SQ-10 的名称、开放条件、推荐等级、步骤数、主奖励与「仅 SQ-04 可错过」一致</td><td class="py-1 pr-2">SQ-08 奖励缩写成「首领伤+15%」；步骤列把「1（限时）」「14（每卷 1 战）」写成「1 步 (限时)」「14 步 (每卷1战)」。这是台上措辞，不是改合同</td><td class="py-1 pr-2">§1.1 十条支线的剧情描述原先未在本工坊展示。现于十行总表下方按 §1.1 原文列出 SQ-01～SQ-10 的标题与描述。这是描述展示，不把 §1.1 的句子拆成各支线的关键步骤。</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SQ-04 截止展示</td><td class="py-1 pr-2">默认章节为 15，滑杆 1～25；simCurrentChapter &gt;= 18 时 SQ-04 打「Expired (已超第18章截止)」，未到 18 则「可错过 (截止第18章前)」；其余行保持「常驻可完成」</td><td class="py-1 pr-2">对应 §5 表「第 18 章前」。SQ-AC-02 写的是「第 18 章后」，且要求「UI 不再显示」——台上只改标签，行仍在表中。本批不把这两种口径抹平</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§5 可错过提示</td><td class="py-1 pr-2">未到截止时 SQ-04 行有沙漏样式标签</td><td class="py-1 pr-2"><strong class="text-gray-100">不是</strong>世界地图红色沙漏图标，也没有 §5.1 的 Locked / Available / Active / ReadyToTurnIn / Completed，没有步骤推进或发奖</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§6.1 五条节选</td><td class="py-1 pr-2">伪石中剑、源氏之盔、火炎盾、万灵药 ×1、精灵之弓的对手、胜利置换与「败: 道具消失」可对上</td><td class="py-1 pr-2">部分名称带英文括注（如 圣剑 (Excalibur)、终极缎带 (Ribbon)），白皮书节选表没有这些英文，只是台上标注</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§6.1 / §7 禁注条文</td><td class="py-1 pr-2">文案复述 ★5 唯一道具拒收，以及低 15 级红色警告；赌场页签有稀有度下拉与等级差滑杆</td><td class="py-1 pr-2">★5 提交显示拒收；差距 ≤ -15 显示红色警告。仍非真实下注，不能写成 SQ-AC-05 已通过。也没有下注二次确认框。现于禁注推演内加二次确认：★5 仍直接拒收且不弹框；★3 / ★4 点「模拟提交下注」后弹出明示「失败将永久失去该道具」的二次确认框，可确认或取消</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§6.3 兑换表</td><td class="py-1 pr-2">以一条说明列出万灵药 500（无限）、赌徒飞镖 3,000（限 1）、猫耳帽 30,000（限 1）</td><td class="py-1 pr-2">原不是可兑换柜台。现于兑换说明下方加兑换柜台推演：余额滑杆为展示用输入；三件奖品各有「兑换」，成功则按 §6.3 价格扣代币；代币不足不兑换；赌徒飞镖与猫耳帽限 1，再次兑换被拒绝；万灵药无限。万灵药同时出现在 §6.1 的 1→3 与本节 500 代币，<strong class="text-gray-100">不</strong>关闭 ECO-C04</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§6.2 赔率公式</td><td class="py-1 pr-2">计算器使用 Power=(0.6S+0.4E)× C，赔率 max(1.2,(Σ Power)/Power_i × 0.9)；状态系数滑杆范围为 0.8～1.2</td><td class="py-1 pr-2">四只鸟的名字与 2～4 号固定属性（以及 1 号默认 85 / 75 / 1.05）只存在于推演台。默认时源码 toFixed 显示 Power 85.0 / 75.6 / 70.3 / 72.8，赔率 3.21 / 3.62 / 3.89 / 3.75。1 号滑杆为速度/耐力 40～120（步进 5）、状态 0.8～1.2（步进 0.05）；遍历该格子并保持 2～4 号固定时，原始赔率最低为 2.27（1 号满属性），台上演示不到 1.2 钳制被触发。单注 999、每日 20 场未展示。现于四鸟赔率下方列出「§6.2：单注上限 999 代币；每日（游戏内 24 小时）最多 20 场。」，只作条文展示，不是下注柜台。这不是 SQ-AC-06 要求的 1000 场模拟</td></tr>
+              </tbody>
+            </table></div>
+            <div class="font-bold text-cyan-100 text-[11px]">9.2 未纳入或不得误读</div>
+            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">十条支线从 Locked 走到 Completed</td><td class="py-1 pr-2">SQ-AC-01、§5.1</td><td class="py-1 pr-2">本工坊无状态机推演。现于 SQ-01～SQ-10 总表下方加状态机推演：选 SQ-01～SQ-10，「检查开放条件」在勾选全部满足时 Locked → Available，「与发起 NPC 对话接取」进入 Active，「完成一个步骤」step += 1，step == total_steps 进入 ReadyToTurnIn，「回报 NPC」发放该行主奖励并进入 Completed；「按当前章节检查截止」仅对 SQ-04 在章节 ≥ 18 时从 Available / Active 进入 Expired。现于状态机推演下方按 §5.1 原文照录支线状态机的 mermaid 源码</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">存档字段、莫古利信件、钢琴 Tier 1→8</td><td class="py-1 pr-2">§5.2、SQ-AC-03 / 04</td><td class="py-1 pr-2">赌场页脚下方有「送达 1 封」计数（= 16 时发放一次徽章）与 8 个钢琴弹奏按钮（跳弹等级不变）的展示台；仍非存档运行时</td><td class="py-1 pr-2">现于赌场页签下方按 §2 / §3 原文加莫古利通信网与钢琴八阶考级说明卡。并按 §4.1 / §4.2 原文加斗技场自律天梯与娱乐城博彩小游戏说明卡。徽章与英雄之歌的效果原文原先未展示。现于徽章已发放时补上 §2「传奇邮差徽章（逃跑率提升 25%，迷宫中步数遇敌间隔翻倍）」；各阶曲目描述原先未展示。现于按顺序弹奏某一阶时，在等级提示后补上 §3 该阶曲目描述（如 Tier 1「断断续续的单音练习曲」）。达到 Piano Master 时在大师回报下补上 §3「英雄之歌」（Hero's Song，战斗中全员攻防精神与等级每轮持续自动递增） 现于 §2 说明卡内按 §2 原文照录莫古利通信时序图的 mermaid 源码；现于 §4 斗技场与娱乐城原文卡之后按 §7 原文加 SQ-AC-01～06 验收标准表，展示不代表已通过；现于 §7 验收标准原文卡之后按 §5.2 JSON 原文照录存档字段约定</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">同页后续展台（王冠之托、另写的 SQ-10 / SQ-02、SQ-11 巡礼等）</td><td class="py-1 pr-2">本页其他区块</td><td class="py-1 pr-2"><strong class="text-gray-100">不属于</strong>本契约工坊；不得与 §5 表的 SQ-02（矮人遗愿）、SQ-10（禁断十四卷）混读，本批也不对其作裁定</td></tr>
+              </tbody>
+            </table></div>
+            <div class="font-bold text-cyan-100 text-[11px]">9.3 门户展示验收对照</div>
+            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网支线工坊，不是引擎，亦不关闭 ECO-C04 或 SQ-AC）</th></tr></thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SQ-PORTAL-01</td><td class="py-1 pr-2">十行总表与 §5 一致</td><td class="py-1 pr-2">十个 ID 的名称、开放条件、等级、步骤、奖励可对上；只有 SQ-04 标为可错过</td></tr>
+              </tbody>
+            </table></div>
+            <div class="text-[10px] text-gray-500">按 VOL.07 §9～§9.3 原文照录；门户对照说明，展示不代表 SQ-AC 或 SQ-PORTAL 验收已通过，ECO-C04 仍待裁定。</div>
+          </div>
         </div>
       </div>
     </div>
