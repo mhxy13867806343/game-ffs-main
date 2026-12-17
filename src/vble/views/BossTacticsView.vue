@@ -1161,6 +1161,100 @@
             <div class="text-gray-300">§7.3 真假伪装外形一致；高阶预判/心眼可察主分身「魂火律动」；分身受击后属性衰减、攻速下滑可判虚妄分身。</div>
             <div class="text-[10px] text-gray-500">按 VOL.19 §7.1～§7.3 原文展示；下方体型按钮推演仍非战役运行时。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-cyan-500/40 space-y-2 lg:col-span-2" data-vol19-diagrams>
+            <div class="font-bold text-cyan-200">VOL.19 各节示意图与流程图（原文照录）</div>
+            <div class="font-bold text-cyan-100 text-[11px]">§3.1 六大形态关系图</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+    Default["【形态 0：默认形态（均质平衡态）】&lt;br/&gt;全属性均等 · 无明显短板亦无额外属性偏向"] 
+    Default &lt;--&gt; Form1["【形态 1：火之形态 (Pyre Form)】&lt;br/&gt;烈焰骸骨 / 狱火镰刃"]
+    Default &lt;--&gt; Form2["【形态 2：水之形态 (Abyssal Form)】&lt;br/&gt;冥水幽骨 / 霜渊死神"]
+    Default &lt;--&gt; Form3["【形态 3：风雷形态 (Storm Form)】&lt;br/&gt;迅疾疾风 / 雷霆骨刃"]
+    Default &lt;--&gt; Form4["【形态 4：大地形态 (Geode Form)】&lt;br/&gt;坚岩骨盾 / 重力死神"]
+    Default &lt;--&gt; Form5["【形态 5：幽暗形态 (Erebus Form)】&lt;br/&gt;暗影骨刺 / 虚无死神"]</pre>
+            <div class="font-bold text-cyan-100 text-[11px]">§3.2 随机变相流转图</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart LR
+    TriggerCheck{变相触发契机} --&gt;|开战初始/行动轮次/受击阈值| RollPhase[🎲 随机形态抽取器: roll_random_form]
+    RollPhase --&gt; ExcludeCurrent[从 6 大形态候选池中排除当前形态]
+    ExcludeCurrent --&gt; PickRandom[等概率均匀随机抽取新形态 (1/5)]
+    PickRandom --&gt; ApplyShift[更新立绘滤镜/粒子特效/属性增益]
+    ApplyShift --&gt; RefreshTax[即刻刷新对应属性防御与弱点加价]</pre>
+            <div class="font-bold text-cyan-100 text-[11px]">§4.1 深渊召徕池关系图</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+    SummonSkill["【召徕权柄】&lt;br/&gt;冥门大开 / 因果回响"] --&gt; PoolA["【从者自身池 (Self &amp; Minions)】&lt;br/&gt;骷髅刀客、白骨护卫、暗影镰灵、飞颅幽火"]
+    SummonSkill --&gt; PoolB["【全图鉴常规魔物池 (Normal Bestiary)】&lt;br/&gt;徘徊黑铁骷髅、荒野毒狼、石化蜥蜴、深海鱼人、帝国斥候等"]
+    SummonSkill --&gt; PoolC["【往昔英灵/既往 Boss 亡魂池 (Defeated Bosses)】&lt;br/&gt;加兰 (Garland)、阿斯托斯 (Astos)、海盗船长、熔岩巨兽等往昔宿敌"]</pre>
+            <div class="font-bold text-cyan-100 text-[11px]">§六 生命阈值双阶段狂暴图</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart LR
+    Phase1["阶段 1：常态交锋&lt;br/&gt;HP: 100% ~ 50%&lt;br/&gt;自由随机流转 6 大形态 · 试探与博弈"] --&gt;|HP 跌破 50%| Phase2["阶段 2：狂骨/死印觉醒&lt;br/&gt;HP: 50% ~ 20%&lt;br/&gt;全属性提升 30%~50% · 召唤与中阶魔法"]
+    Phase2 --&gt;|HP 跌破 20%| Phase3["阶段 3：终末绝境超载&lt;br/&gt;HP &lt; 20%&lt;br/&gt;所有属性提升 5 倍 (500%)！&lt;br/&gt;体型限制分身大阵激活 · 战斗抉择弹窗开启"]</pre>
+            <div class="font-bold text-cyan-100 text-[11px]">§7.2 分身与本体伤害隔离流程图</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+    PlayerAtk[主角团队发起攻击] --&gt; TargetCheck{攻击目标判定}
+    TargetCheck --&gt;|目标为: 分身 (Clone)| CloneHit[命中分身]
+    TargetCheck --&gt;|目标为: 主分身/本体 (Original)| BodyHit[命中本体]
+
+    CloneHit --&gt; DmgClone[扣除该分身当前血量/属性]
+    DmgClone --&gt; CheckDead{分身 HP &lt;= 0?}
+    CheckDead --&gt;|是| DestroyClone[分身溃散破碎消亡]
+    CheckDead --&gt;|否| Remain[分身属性衰减但仍存活]
+    DmgClone -.-&gt;|绝对物理隔离! 0 伤害传导| SafeBody[主分身本体 HP 与属性毫发无损!]
+
+    BodyHit --&gt; DmgBody[真实扣除 Boss 核心总血量!]
+    DmgBody --&gt; BossDefeatCheck{Boss HP &lt;= 0?}
+    BossDefeatCheck --&gt;|是| Victory[Boss 彻底被击溃 进入自爆阶段]</pre>
+            <div class="font-bold text-cyan-100 text-[11px]">§8.1 自爆触发与结算流程图</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+    BossDying[Boss HP 归零 / 触发致命一击] --&gt; CheckChoice{是否为和解抉择【是】?}
+    CheckChoice --&gt;|是| PeacefulEnd[和平化解: 魂火熄灭, 不触发自爆!]
+    CheckChoice --&gt;|否: 武力击杀/选项【否】| TriggerExplode[💥 触发亡语绝杀: 临界殉爆!]
+    
+    TriggerExplode --&gt; ScanParty[遍历我方全员状态]
+    ScanParty --&gt; HeroFilter{成员是否存活 (HP &gt; 0)?}
+    HeroFilter --&gt;|已倒地/死亡| Immune[已阵亡成员不受二次伤害]
+    HeroFilter --&gt;|存活中 (Alive)| ApplyDamage[强制施加全屏殉爆巨额真实伤害!]
+    
+    ApplyDamage --&gt; WipeCheck{我方全员是否在此刻全部阵亡?}
+    WipeCheck --&gt;|是: 团灭| Defeat[⚠️ 同归于尽! 战斗判定战败 Game Over]
+    WipeCheck --&gt;|否: 仍有人存活| FinalVictory[🎉 险胜! 进入胜利结算与战利品发放]</pre>
+            <div class="font-bold text-cyan-100 text-[11px]">§9.2 三项决策分支示意图</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">+--------------------------------------------------------------------------+
+|  【幽冥契约之问】                                                         |
+|  骷髅/死神：“生者啊……跨越万千骸骨至此，你所追求的终点，究竟是拯救还是毁灭？  |
+|  吾之骨刃已碎，魂火将熄。现在，立下你的抉择：”                             |
+|                                                                          |
+|   [ 选项 A：【是】 缔结幽冥誓约，收纳残魂（宽恕与救赎 · 免除自爆） ]        |
+|   [ 选项 B：【否】 拒绝邪祟蛊惑，彻底挥剑斩灭（斩绝与正义 · 迎战自爆） ]    |
+|   [ 选项 C：【特殊/置之不理】 以魂为镜，封入魂晶化为战力（第三方收服/封印）]   |
++--------------------------------------------------------------------------+</pre>
+            <div class="font-bold text-cyan-100 text-[11px]">§10.1 三大掉落类别关系图</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart LR
+    VictoryLoot[Boss 战利品结算] --&gt; CatA[【第一类：剧情信物】&lt;br/&gt;死生引渡灵石 / 不朽圣骨 / 冥界路标]
+    VictoryLoot --&gt; CatB[【第二类：高阶锻造材料】&lt;br/&gt;幽冥骨尘 / 死神灵魄残片 / 深渊秘银 / 虚无结晶]
+    VictoryLoot --&gt; CatC[【第三类：动态五匙之谜】&lt;br/&gt;获得 5 把古墓钥匙&lt;br/&gt;🎲 4 假 1 真完全随机决定!]</pre>
+            <div class="font-bold text-cyan-100 text-[11px]">§10.2 五匙随机洗牌流程图</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+    StartGen[触发掉落生成] --&gt; SlotPool["准备 5 个钥匙槽位 [Slot 0, 1, 2, 3, 4]"]
+    SlotPool --&gt; RandomPick["🎲 随机抽取真钥匙槽位: true_index = randi() % 5"]
+    RandomPick --&gt; AssignTrue["将 Slot[true_index] 标记为【真钥匙】&lt;br/&gt;动态注入: 双蛇衔尾骨纹与冰凉彻骨暗语"]
+    RandomPick --&gt; AssignFakes["将其余 4 个 Slot 标记为【假钥匙】&lt;br/&gt;动态随机赋予: 镀金轻浮/血腥发烫/微雕符文/虚无幻影陷阱特征"]
+    AssignTrue &amp; AssignFakes --&gt; PackItems[打包发放进玩家背包]</pre>
+            <div class="font-bold text-cyan-100 text-[11px]">§10.4 假钥匙误用惩罚流程图</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+    PlayerUnlock[玩家在古墓主门选择消耗 1 把钥匙] --&gt; CheckAuthenticity{该钥匙是否为当前随机生成的真钥匙?}
+    CheckAuthenticity --&gt;|是: 真钥匙| SuccessUnlock[✨ 机关顺畅转动! 宝库主门缓缓开启, 获得传世神兵与秘宝]
+    CheckAuthenticity --&gt;|否: 假钥匙| TriggerTrap[⚠️ 锁芯卡死! 触发古墓自卫防爆陷阱]
+
+    TriggerTrap --&gt; TrapResult1[1. 剧毒尸气/毒液喷射: 全队扣除 35% HP 并附加持续猛毒]
+    TriggerTrap --&gt; TrapResult2[2. 唤醒伏兵: 墓穴两侧跳出 2 具精英黑铁骷髅展开突袭战]
+    TriggerTrap --&gt; TrapResult3[3. 道具损坏: 该假钥匙当场折断碎裂, 化为废品骨渣]</pre>
+            <div class="font-bold text-cyan-100 text-[11px]">§11.1 养成资源结算关系图</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart LR
+    BossClear[Boss 结算与宝库开启] --&gt; SPP["【SPP (Story Skill Point) 剧情技能点】&lt;br/&gt;用于解锁和升级 6 大剧情技能 (克隆/预判/削减等)&lt;br/&gt;专属于高阶 Boss 战与史诗抉择的战略点数"]
+    BossClear --&gt; AP["【AP (Ability Point) / 经典 JP 职业点数】&lt;br/&gt;底层的 ap 字段 (即经典 JRPG/FF 的 Job Points)&lt;br/&gt;全队职业升级 (1~20级) 及被动特技树学习货币"]
+    BossClear --&gt; EXP["【EXP 经验值】&lt;br/&gt;提升角色基础等级 (Base Level 1~170+)"]
+    BossClear --&gt; Gold["【Gold (G) 流通金币】&lt;br/&gt;购买城邦物资、高级消耗品与黑市军备"]</pre>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §3.1、§3.2、§4.1、§六、§7.2、§8.1、§9.2、§10.1、§10.2、§10.4、§11.1 原文照录图示源码（mermaid 或 ASCII 示意）；§13 GDScript 草案不在此展示。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
             <div class="font-bold text-amber-200">§7.1 / §7.2 体型分身上限与伤害隔离</div>
             <div class="flex flex-wrap gap-1.5">
