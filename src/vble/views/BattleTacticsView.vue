@@ -795,6 +795,42 @@
     RpsResult --&gt;|敌方率先胜 2 局| EnemyWin["【敌方获胜】&lt;br/&gt;承受等同问答失败的极刑惩罚：&lt;br/&gt;HP/MP折半 + 全属性-50% + 即死/混乱/剧毒"]</pre>
           <div class="text-[10px] text-gray-500">按 VOL.12 §4.1 / §4.2 原文展示；上方对局推演仍是展示台。</div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs" data-vol12-rps-rules-original>
+          <div class="font-bold text-cyan-300 text-sm">VOL.12 §4.1 对决流程与三局两胜制、§4.2 双方胜负结算对照（原文照录）</div>
+          <div class="font-bold text-cyan-100 text-[11px]">4.1 对决流程与三局两胜制 (Best of Three)</div>
+          <div class="text-gray-300">在部分具有智慧玩弄倾向的怪物或博弈型精英战中，可触发“生死猜拳决斗”：</div>
+          <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+            <li>启动条件：特定怪物濒死反扑、特定博弈怪开场、或特殊随机事件抽中。</li>
+            <li>规则机制：
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>规则严格为三局两胜制（First to 2 Points）。</li>
+              <li>每轮玩家从【剪刀】、【石头】、【布】中选择一项，敌方通过隐藏决策权重同时出招。</li>
+              <li>平局不计分，自动进入下一把加赛，直至决出单局胜负。</li>
+              <li>界面实时显示比分盘（例如：我方 1 : 0 敌方）。</li>
+            </ul>
+            </li>
+          </ol>
+          <div class="font-bold text-cyan-100 text-[11px]">4.2 双方胜负结算对照</div>
+          <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart LR
+    RpsResult{"猜拳对决最终胜负"}
+    
+    RpsResult --&gt;|我方率先胜 2 局| PlayerWin["【我方获胜】&lt;br/&gt;1. 直接击杀目标敌人 (Instant Defeat)&lt;br/&gt;或 2. 造成敌方巨额真伤与全破防瘫痪"]
+    RpsResult --&gt;|敌方率先胜 2 局| EnemyWin["【敌方获胜】&lt;br/&gt;承受等同问答失败的极刑惩罚：&lt;br/&gt;HP/MP折半 + 全属性-50% + 即死/混乱/剧毒"]</pre>
+          <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+            <li>我方获胜（Victory Reward）：
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>绝杀击杀：对于非关键主线免疫 Boss 的常规怪与精英怪，直接斩杀敌方（HP 归零，触发击倒动效）。</li>
+              <li>首领重创：对于拥有剧情免死锁血的 Boss，强制削减其当前 HP 30%~50%，并施加 2 回合眩晕瘫痪与防御归零（防守大开）。</li>
+            </ul>
+            </li>
+            <li>敌方获胜（Defeat Penalty）：
+            <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
+              <li>我方承受与四选一错误惩罚完全相同的极刑矩阵（HP/MP 减半、全属性 50% 压制、即死或混乱剧毒）。</li>
+            </ul>
+            </li>
+          </ul>
+          <div class="text-[10px] text-gray-500">按 VOL.12 §4.1 / §4.2 原文照录（§4.2 流程图源码见上方原块）；上方卡为台上摘录。</div>
+        </div>
         <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-fuchsia-500/30 space-y-2 text-xs" data-vol12-slime-family>
           <div class="font-bold text-fuchsia-300 text-sm">🫠 VOL.12 §5 软泥怪谱系（黑/黄/红/紫）克制与物抗（原文展示）</div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
