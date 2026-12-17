@@ -677,6 +677,21 @@
           <div class="text-gray-400 italic">官网双技说明卡对照见本卷 §8。该对照与上条 WLD-C02 命名指针不是同一件事，本批也不关闭命名台账。</div>
           <div class="text-[10px] text-gray-500">按 VOL.13 附录 A.1 / A.5 原文照录；学习旗与技能 ID 按本表区分。</div>
         </div>
+      <div class="md:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol13-approved-plan-original>
+            <div class="font-bold text-cyan-100 text-[11px]">4. 真人已批准并实现的完整方案</div>
+            <div class="text-gray-300 leading-relaxed">已选定原“向队伍传授”为<strong class="text-gray-100">当前存档/周目全队共享、免费、跨职业可用的两项战技</strong>，不改职业/JLV、不解锁整套职业。免费0G是本轮批准的新增决定，不是旧源码售价；未来加入/重返队伍的角色也读取同一当前档资格，无账号或跨周目池。</div>
+            <ul class="list-disc pl-4 space-y-1 text-gray-300">
+              <li>Cover复用稳定IDtech_knight_cover_ally与“守护换位”原结算，不再创建第二个掩护ID。英灵教学页可标“舍身掩护(Cover)：守护换位”；现knight/JLV来源保留。NPC教学资格只补这一个ID，不成为其他knight技能通行证。新教学入口限定一名存活的<strong class="text-gray-100">其他同伴</strong>；不许自选、倒地、越界目标，仍无低HP阈值、不附送减伤，0MP、消耗正常一次行动。</li>
+              <li>圣光斩新增正式IDtech_hero_holy_slash（hero_teaching_data固定目录），单敌圣属性物理斩，获准倍率1.45、0MP、消耗正常一次行动；沿既有物理命中/防御/阵型和圣属性抗性规则，不另设必中或暴击增益，不额外加“对不死翻倍”。圣属性仅覆盖此新ID的本次属性，不与武器元素重复计算，不改普攻/制裁击；武器既有非元素效果如需调整必须另列，不能在说明中默认为全部剥除。</li>
+              <li>真实授课资格沿原ch08_knight_returns完成＋当前实际古王陵英灵近距交互，不以caller字典、读档残余票据、拥有2045或旧领取旗替代。原赠礼完全保留，已批准教学与背包容量独立：背包满仍可教学，徽章继续待领；不消耗/回收徽章。</li>
+            </ul>
+            <div class="text-gray-300 leading-relaxed">真人已一次明确选定上述归属及完整参数，已实现真实授课、菜单与结算共同资格，不改变原职业/JLV来源。</div>
+            <div class="font-bold text-cyan-100 text-[11px]">5. 已实现掌握与保存合同</div>
+            <div class="text-gray-300 leading-relaxed">课程身份版本hero_teaching_v1；Cover和新圣光斩各有独立严格bool学习记录（正式Story.flags命名hero_teaching_v1_cover/hero_teaching_v1_holy_slash）。已核原命名空间无同名冲突。bool=true才掌握，false/缺失/null/字符串/数组/对象均未学；旧徽章旗不迁移为已学。记录版本是课程语义，不是自动提升魔法进度version。</div>
+            <div class="text-gray-300 leading-relaxed">通过真实NPC校验并满足前置才可原子写两旗；重复交谈幂等，不扣钱、不复制书/徽章、不刷AP。读档完整替换本档旗，新游戏/新周目按Story重置，不继承A档。正式JSON、中断CFG、自动CFG沿现Story payload保存；不能在读档后根据徽章补造历史。独立菜单和战斗消费同一严格判据，缓存条目失效须拒绝，菜单出现不能绕过实际结算。</div>
+            <div class="text-gray-300 leading-relaxed">现Story.flags虽已在三档中保存，只能说明有承载通道，不能宣称新增掌握合同无需实现/验证。战斗actor.covering_index属于临时状态，不把“正保护谁”保存成永久学习；原party_runtime、装备、MP、职业进度保持既有保存合同。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.13 §4 / §5 原文照录；§1～§3 为实施前快照，§6 / §7 为验收与验证记录，不在此展示。</div>
+      </div>
       <div class="md:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol13-portal-section8-original>
           <div class="font-bold text-cyan-100 text-[11px]">8. 门户站点对照：舍身掩护与圣光斩说明卡（非引擎运行时）</div>
           <div class="text-gray-400 italic">官网传授页工坊（v2.2.362，#vol13-15-teaching-contract-studio）VOL.13 页签对照本卷 A.1 / A.3 / A.4。它是说明卡加 A.3 旗值下拉推演，<strong class="text-gray-100">不是</strong>古王陵授课、菜单或战斗结算运行时，也不能把 §6 / §7 隔离验证写成已在网页通过。上条 WLD-C02 命名指针保持原状，本批不转抄、不裁定。同工坊 VOL.14 页签见《14_MYSIDIA_ACADEMY.md》<strong class="text-gray-100">§9</strong>。VOL.15 真双持 / 五遁仍以《15_NINJA_TEACHING.md》<strong class="text-gray-100">A.4</strong> 与《04_JOB_SYSTEM.md》<strong class="text-gray-100">§11</strong> 为准，本批不重写。</div>
