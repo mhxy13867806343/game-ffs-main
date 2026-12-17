@@ -299,6 +299,13 @@
             </div>
             <div class="text-gray-300 text-xs">§3.2：碰撞体交互热区 48×48 像素；主角正对 NPC 并在 1 格距离内按下确认键即可触发。交互开始时 NPC 转向主角；交互结束 3 秒后恢复巡逻或原朝向。</div>
           </div>
+            <div class="space-y-1 text-xs" data-vol01-npc-rules-original>
+              <div class="font-bold text-cyan-100 text-[11px]">VOL.01 §3.2 NPC 交互防卡死与视野规则（原文照录）</div>
+              <ul class="list-disc pl-4 space-y-1 text-gray-300">
+                <li><strong class="text-gray-100">碰撞体交互热区</strong>：NPC 周围设置 48 × 48 像素的交互检测框。主角正对 NPC 并在 1 格距离内按下确认键即可触发。</li>
+                <li><strong class="text-gray-100">朝向自适应</strong>：交互开始时，NPC 转向主角当前方位；交互结束 3 秒后恢复巡逻路线或原朝向。</li>
+              </ul>
+            </div>
           <div class="pt-2 space-y-2" data-vol01-cutscene>
             <div class="font-bold text-amber-300 text-sm">🎬 VOL.01 §4 剧情演出系统（原文展示）</div>
             <div class="font-mono text-[11px] text-gray-300 whitespace-pre-wrap p-2 rounded bg-slate-900/90 border border-slate-800">{{ vol01CutsceneExample }}</div>
