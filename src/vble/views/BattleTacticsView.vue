@@ -793,6 +793,25 @@
               <div class="text-gray-300">从第 6 章（暗队·失明的猎人 / 记忆的人造者过渡篇）开始，正式解锁突发世界事件，直至第 30 章（非之世界终局）。伴随世界分裂、异界虚空侵蚀、古代迷宫深入，敌方怪物拥有更高维度的智慧与精神干扰能力。</div>
             </div>
           </div>
+          <div class="space-y-1" data-vol12-whitelist-cadence-original>
+            <div class="font-bold text-cyan-100 text-[11px]">§2.2 场景白名单与战斗计数器情境决策（原文照录）</div>
+            <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[11px] font-mono text-gray-300 overflow-x-auto">P(Trigger) = BaseRate(Scene) × StageFactor(BattleCount)</pre>
+            <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+              <li>场景白名单约束（Special Scenes Only）：
+                <ul class="list-disc pl-5 space-y-0.5">
+                  <li>虚空裂隙、古代遗迹深层、封印神殿、地底熔岩回廊、深海海沟、异界幻影之城等高危险度地图。</li>
+                </ul>
+              </li>
+              <li>战斗计数器情境决策（Encounter Cadence）：
+                <ul class="list-disc pl-5 space-y-0.5">
+                  <li>首次探索威慑：部分极度诡异的地下城，在玩家该图“第 1 次遭遇战”即强制或高概率触发，给玩家建立该迷宫的规则压迫感。</li>
+                  <li>疲劳蓄积触发：在深层迷宫中，第 5 次、第 10 次切入战斗时伴随高概率触发，模拟角色在漫长探索中遭受的精神试炼。</li>
+                  <li>冷却间隔：一旦触发并结算完毕，设定至少 3~5 场战斗的静默安全期，防止连续打断战斗节奏。</li>
+                </ul>
+              </li>
+            </ol>
+            <div class="text-[10px] text-gray-500">按 VOL.12 §2.2 公式与两条判定原文照录；下方两行是摘录。与 9.1 首发口径的差异本块不裁定。</div>
+          </div>
           <div class="text-gray-300">§2.2 场景白名单：虚空裂隙、古代遗迹深层、封印神殿、地底熔岩回廊、深海海沟、异界幻影之城等高危险度地图。触发判定 P(Trigger) = BaseRate(Scene) × StageFactor(BattleCount)。</div>
           <div class="text-gray-300">首次探索威慑：部分极度诡异的地下城，在玩家该图“第 1 次遭遇战”即强制或高概率触发。疲劳蓄积触发：深层迷宫中第 5 次、第 10 次切入战斗时伴随高概率触发。冷却间隔：触发并结算完毕后至少 3~5 场战斗的静默安全期。</div>
           <div class="text-[10px] text-gray-500">按 VOL.12 §2.1 / §2.2 原文展示；与 9.1 首发口径的差异以 9.1 与 §10 对照为准，本卡不裁定。</div>
