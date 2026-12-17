@@ -238,6 +238,10 @@
             </ol>
             <div class="text-[10px] text-gray-500">按 VOL.01 §1.1 / §1.2 原文照录（含 mermaid 源码）；上方卡片为台上摘录。WLD-C02 命名台账见英雄页，此处不裁定。</div>
           </div>
+          <div class="space-y-1 text-xs" data-vol01-act-intro-original>
+            <div class="font-bold text-cyan-100 text-[11px]">VOL.01 §2 全 12 章 96 节拍主线剧情战役大纲导语（原文照录）</div>
+            <div class="text-gray-300">主线剧情分为四大篇章（序章+12个正传章节），共 96 个叙事节拍（Beats），严格绑定地图 ID、剧情 NPC、任务目标与 Boss 掉落：</div>
+          </div>
           <div class="pt-2 space-y-2" data-vol01-act1>
             <div class="font-bold text-cyan-300 text-sm">📖 VOL.01 §2 篇章一：水晶异变与破碎之声（Chapters 1 ~ 3 原文）</div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
@@ -282,6 +286,10 @@
             </div>
           </div>
           <div class="pt-2 space-y-2" data-vol01-npc>
+            <div class="space-y-1 text-xs" data-vol01-npc-intro-original>
+            <div class="font-bold text-cyan-100 text-[11px]">VOL.01 §3.1 NPC 状态机与生命周期导语（原文照录）</div>
+            <div class="text-gray-300">全域 NPC 依据主线节拍（Current Beat）动态切换其物理位置、外观贴图与对话分支：</div>
+          </div>
             <div class="font-bold text-emerald-300 text-sm">👥 VOL.01 §3 全局 NPC 交互网络（原文展示）</div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
               <div v-for="n in vol01NpcTypes" :key="n.title" class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1">
@@ -311,6 +319,15 @@
               </table>
             </div>
             <div class="text-gray-300 text-xs">§5.2 防卡死：着陆或 Teleport 脱出时射线检测落脚点；不可通行则曼哈顿发散搜索，锁定最近 0x04 平原或安全路面并矫正坐标。</div>
+          </div>
+          <div class="space-y-1 text-xs" data-vol01-safe-landing-original>
+            <div class="font-bold text-cyan-100 text-[11px]">VOL.01 §5.2 防卡死安全区自动回弹算法（原文照录）</div>
+            <div class="text-gray-300">当玩家在飞空艇、黑陆行鸟着陆或从地下城脱出（使用传送脱离魔法 Teleport）时：</div>
+            <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
+              <li>射线检测目标落脚点 (X, Y) 的 Tile 属性。</li>
+              <li>若为不可通过碰撞体（如山峰或海面），启动以 (X, Y) 为中心的曼哈顿距离网格向外发散搜索。</li>
+              <li>锁定距离最近且属于 0x04（平原）或安全路面 Tile，将主角坐标无损矫正回弹，严防玩家卡死于世界边缘。</li>
+            </ol>
           </div>
           <div class="p-3.5 rounded-xl bg-slate-950/85 border border-fuchsia-500/30 space-y-2" data-vol01-beats-early>
             <div class="font-bold text-fuchsia-300 text-sm">📜 VOL.01 §6.1 早期阶段 Early（ch00 ~ ch03，共 13 节拍）（原文展示）</div>
