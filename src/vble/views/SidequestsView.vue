@@ -594,9 +594,12 @@
               <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网支线工坊，不是引擎，亦不关闭 ECO-C04 或 SQ-AC）</th></tr></thead>
               <tbody>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SQ-PORTAL-01</td><td class="py-1 pr-2">十行总表与 §5 一致</td><td class="py-1 pr-2">十个 ID 的名称、开放条件、等级、步骤、奖励可对上；只有 SQ-04 标为可错过</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SQ-PORTAL-02</td><td class="py-1 pr-2">SQ-04 截止标签随章节变化</td><td class="py-1 pr-2">章节 &lt; 18 显示可错过，≥ 18 显示 Expired；该行仍留在表中。其余行不因章节变为 Expired</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SQ-PORTAL-03</td><td class="py-1 pr-2">斗技场五条与 §6.3 价格可对上；禁注/越级可点</td><td class="py-1 pr-2">五条对手/置换/失败结果相符；三条代币价格以说明文字出现。★5 拒收与 ≤-15 红色警告可演示</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SQ-PORTAL-04</td><td class="py-1 pr-2">赔率计算器按 §6.2 公式并钳制下限 1.2</td><td class="py-1 pr-2">默认 1 号 85 / 75 / 1.05 时，四鸟 Power 为 85.0 / 75.6 / 70.3 / 72.8，赔率 3.21 / 3.62 / 3.89 / 3.75，均 ≥ 1.2。1 号取满时赔率可低到 2.27，仍触发不到公式里的 1.2 下限。四鸟数值不是合同，也不是 1000 场模拟</td></tr>
               </tbody>
             </table></div>
-            <div class="text-[10px] text-gray-500">按 VOL.07 §9～§9.3 原文照录；门户对照说明，展示不代表 SQ-AC 或 SQ-PORTAL 验收已通过，ECO-C04 仍待裁定。</div>
+            <div class="text-[10px] text-gray-500">按 VOL.07 §9～§9.3 原文照录（含 SQ-PORTAL-01～04）；门户对照说明，展示不代表 SQ-AC 或 SQ-PORTAL 验收已通过，ECO-C04 仍待裁定。</div>
           </div>
         </div>
       </div>
