@@ -665,6 +665,11 @@
       </div>
     </div>
 
+    <div class="p-4 rounded-2xl bg-slate-950/90 border border-violet-500/30 space-y-2 text-xs" data-vol09-cosmology-source-note-original>
+      <div class="font-bold text-violet-300 text-sm">🌌 VOL.09 卷首前置宇宙学渊源（原文照录）</div>
+      <div class="text-gray-400 italic"><strong class="text-gray-100">前置宇宙学渊源</strong>：八大水晶在主线 30 章节的立体空间分布（4 地面天空 + 4 地下深渊）与五行在地球（正五行：金木水火地）与月球（逆五行：地火水木金）的镜像对偶法则，详见 <code>10_THIRTY_CHAPTERS_CRYSTALS_AND_FIVE_ELEMENTS_SPEC.md</code>。</div>
+      <div class="text-[10px] text-gray-500">原文照录 VOL.09 卷首「前置宇宙学渊源」。所引旧文件名对应本站 VOL.10 三十章水晶与五行文档。</div>
+    </div>
     <!-- VOL.09 §1 剧情衔接与关卡流转 -->
     <div class="p-4 rounded-2xl bg-slate-950/90 border border-violet-500/30 space-y-2 text-xs" data-vol09-phase-flow>
       <div class="font-bold text-violet-300 text-sm">🌌 VOL.09 §1 剧情衔接与关卡流转总览（原文展示）</div>
