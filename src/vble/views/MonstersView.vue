@@ -269,6 +269,42 @@
           <div class="text-[10px] text-gray-500">AMZ-03：常态物理减伤 +50%；浮水换气期间物理减伤归零。AMZ-AC-02：第 1、2 回合保持 50% 物理减伤，第 3 回合浮水换气且当回合物理减伤降为 0%，第 4 回合恢复。结算按基准 × (1 − 减伤) 计算，取整方式文档未写。基准是展示用输入。</div>
         </div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-emerald-500/30 space-y-2 text-xs" data-vol22-scene-intros>
+        <div class="font-bold text-emerald-300 text-sm">🌴 VOL.22 图鉴指南导语与四大生境场景特征、场景图示（原文展示）</div>
+        <div class="text-gray-400 italic">本文档基于亚马逊 8 种真实动物与 2 大民间传说整理，结合其生活生态、习性机制与文化背景，按照雨林四大生境场景（河流/深水湖泊、水陆浅滩与湿地、地面落叶层与低矮灌木、雨林林冠与林间迷域）进行场景化归档与展示。可作为游戏生态地图构建、区域怪兽设计、遇敌机制与图鉴系统的参考资料。</div>
+        <div class="font-bold text-emerald-200 text-[11px]">场景一：深水河流与泛滥湖泊（Deep Waters &amp; Flood Lakes）</div>
+        <div class="text-gray-300">场景特征：缓流水域、雨林主干支流、季节性泛滥湖泊。水质浑浊或富含腐殖质，潜伏着凭借特殊感官或庞大体量主宰水域的古老生物。</div>
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">[场景图示]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 水面
+      [电鳗] (感知/电击区)
+   &lt;&gt;&lt;   &lt;&gt;&lt; [食人鱼群] (撕咬/食腐)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ [巨骨舌鱼] (底层游弋/浮水换气)
+============================= 河床</pre>
+        <div class="font-bold text-emerald-200 text-[11px]">场景二：水陆交界、浅滩与沼泽湿地（Margin Swamps &amp; Shallows）</div>
+        <div class="text-gray-300">场景特征：浅而缓慢的泥泞水流、红树林根系、草泽湿地。这里是两栖潜伏杀手的温床，陆地与水生生态在此高度重叠。</div>
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">[场景图示]
+       [浅滩芦苇丛/泥潭]
+     -------------------
+     [绿森蚺] (水底潜伏/巨躯缠绕)
+     [黑凯门鳄] (半潜巡视/雷霆伏击)
+     ~~~~~~~~~~~~~~~~~~~</pre>
+        <div class="font-bold text-emerald-200 text-[11px]">场景三：地面落叶层、灌木与密林树冠（Forest Floor &amp; Canopy）</div>
+        <div class="text-gray-300">场景特征：密不透风的雨林底层，堆积着厚重的湿润落叶与腐木；中层树干与顶层树冠阳光斑驳。微型毒物与顶尖猛兽在此共存。</div>
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">[场景图示]
+ [树冠/林木上层]  --&gt; [美洲豹] (攀爬/高空扑杀)
+ [低矮植物/落叶]  --&gt; [箭毒蛙] (警戒色/神经剧毒)
+ [地表洞穴/落叶堆] --&gt; [巨人食鸟蛛] (地穴潜伏/刺激刚毛)</pre>
+        <div class="font-bold text-emerald-200 text-[11px]">场景四：密林禁区与远古迷域（Forbidden Canopy &amp; Mythic Depths）</div>
+        <div class="text-gray-300">场景特征：未被踏足的雨林腹地、古老原住民敬畏的圣地。这里流传着人与森林关系的古老寓言与超自然怪兽传说。</div>
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">[场景图示]
+        [迷雾远古巨木]
+             |
+   [库鲁皮拉 Curupira]  --&gt; 反向脚印 / 迷失幻境 / 森林戒律
+             |
+   [马平瓜里 Mapinguari] --&gt; 腥臭恶风 / 腹生大嘴 / 巨爪重甲</pre>
+        <div class="text-[10px] text-gray-500">按 VOL.22 文首导语与场景一～场景四的场景特征、场景图示原文展示；场景图示为原文 ASCII 示意照录。各生物条目与 §七 参数表见本工坊其他区块。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol22-summary-sources>
         <div class="font-bold text-lime-300 text-sm">🌴 VOL.22 §五 场景遇敌与特征汇总矩阵 &amp; §六 参考资料与溯源链接（原文展示）</div>
         <div class="font-bold text-lime-200 text-[11px]">§五 场景遇敌与特征汇总矩阵</div>
