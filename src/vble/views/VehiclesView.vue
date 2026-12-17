@@ -483,6 +483,48 @@
         </div>
         <div class="text-[10px] text-gray-500">以上为 §1～§6 原文展示，不是骑乘、雷达或休息的运行时。</div>
       </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol06-portal-section8-original>
+        <div class="font-bold text-cyan-100 text-[11px]">8. 门户站点对照：载具参数、9×7 停靠矩阵与乘降推演（非引擎运行时）</div>
+        <div class="text-gray-400 italic">官网载具矩阵页工坊（v2.2.366）对照本卷 §5 / §5.1 / §6 / §7。它是查表与 LandingCheck 符号判定的计算器，<strong class="text-gray-100">不是</strong>世界地图骑乘、碰撞或存档运行时，也<strong class="text-gray-100">不能</strong>代替 §7 VH-01～VH-06 的引擎验收（例如连续 2000 步遇敌计数、穿模检测、读档坐标、3 秒返巢）。</div>
+        <ul class="list-disc pl-4 space-y-1 text-gray-300">
+          <li><strong class="text-gray-100">入口</strong>：/vble/vehicles#vol06-vehicle-contract-studio</li>
+          <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/VehiclesView.vue（vol06VehicleSheet / vol06TerrainMatrix / simLandingResult / vol06AcceptanceList）</li>
+        </ul>
+        <div class="font-bold text-cyan-100 text-[11px]">8.1 已实现（官网推演）</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§5 七行参数（含徒步）</td><td class="py-1 pr-2">展示解锁章节、速度、遇敌率、可停靠地形、可跨越地形、舱内存档</td><td class="py-1 pr-2">速度与遇敌率与 §5 一致（1.0x / 2.0x / 2.5x / 3.0x / 2.0x / 4.0x / 5.0x；黄鸟与飞空艇、星际艇遇敌 0%）</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§5「可跨越地形」列</td><td class="py-1 pr-2">七行与本表一致（徒步「—」；黄鸟浅滩/河流不可；帆船浅海、外海；黑鸟山脉（低）/森林/河流；潜艇深海海沟、沉船航道；飞空艇除高山禁飞区外全部；星际艇大气层 → 青/红之月）</td><td class="py-1 pr-2">通行可否仍以 §5.1 矩阵的 ● / ○ / ✘ 为准；本列是 §5 摘要，不是对矩阵的改写</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§5.1 九行七列矩阵</td><td class="py-1 pr-2">与白皮书格子一致（平原至深海海沟 × 徒步至星际艇）</td><td class="py-1 pr-2">外海×潜艇在白皮书写作 ● (下潜点)，推演台只标 ●，语义仍是可停靠。现已在矩阵外海×潜艇格补上 ● (下潜点)</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">列名「双月星际飞空艇」</td><td class="py-1 pr-2">参数表用全称，矩阵列名缩为「双月星际艇」</td><td class="py-1 pr-2">同一列，不是两种载具</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§6 LandingCheck</td><td class="py-1 pr-2">可选载具与脚下地形，按矩阵符号给出允许停靠 / 禁止停靠 / 不可通行</td><td class="py-1 pr-2">默认黑鸟 + 密林，结果为 ●。○ 保持 Riding，并引用文案「此处无法降落」；✘ 按碰撞拦截、不穿模说明</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§6.1 下车后行为</td><td class="py-1 pr-2">● 时：黄鸟/黑鸟文案为 3 秒返巢；其余留在坐标并写 vehicle_positions</td><td class="py-1 pr-2">这是规则说明，推演台没有 3 秒计时，也不读写存档。现于停靠判定下方加 VH-06 计时推演：「在当前地形下车」不可停靠时保持 Riding；可停靠时黄鸟 / 黑鸟开始计时，「推进 1 秒」手动步进，满 3 秒显示原坐标无载具、森林中可重新捕捉；其余载具显示留在下车坐标</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§7 VH-01～VH-06</td><td class="py-1 pr-2">右侧列出六条验收原文（措辞与 §7 一致，VH-03 并注明矩阵中仅星际艇可进入高山禁飞区）</td><td class="py-1 pr-2"><strong class="text-gray-100">只是清单展示</strong>，原没有 2000 步遇敌计数、物理碰撞、读档回放或剧情强制下车。现于清单下方加推演：VH-01 选四种 §5 遇敌率 0% 的载具，手动移动至 2000 步，遇敌计数保持 0；VH-02 黑色陆行鸟在 9 类地形逐一尝试下车，非密林 8 类按矩阵 ○ / ✘ 被拒绝；VH-04 用 §6.2 示例 vehicle_positions 存档再读档，显示坐标误差 = 0 格；VH-05 剧情强制下车写入坐标，剧情结束后按原坐标恢复且图标存在可交互。现再加 VH-03 推演：魔导飞空艇飞向高山禁飞区显示碰撞后停在边缘、不穿模；双月星际艇按矩阵 ○ 显示可通行但不可停靠。仍不能代替 §7 引擎验收</td></tr>
+          </tbody>
+        </table></div>
+        <div class="text-gray-300 leading-relaxed">推演台状态机文案把 0.4 秒淡出写在 <strong class="text-gray-100">Disembark</strong> 一侧；§6.1 第 1 条与图把 0.4 秒淡入写在 <strong class="text-gray-100">Boarding</strong>。下车触发在图里是「下车键」，推演台写「确认键」。以上只是推演台措辞，不是对 §6 的改写。现已把该流转文案改为「按下下车键触发 LandingCheck … == ● -&gt; Disembark（主角落地） -&gt; OnFoot。」，下车触发改用图中的「下车键」，并去掉 §6 没有写在 Disembark 一侧的「0.4s 淡出」；0.4 秒淡入仍只属于 Boarding。</div>
+        <div class="font-bold text-cyan-100 text-[11px]">8.2 未纳入或不得误读</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">把 VH-01～VH-06 写成「官网或引擎已全部通过」</td><td class="py-1 pr-2">§7</td><td class="py-1 pr-2">禁止。推演台未执行那些判定步骤</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">vehicle_unlocks / 读档零误差 / 剧情强制下车找回</td><td class="py-1 pr-2">§6.2 / VH-04 / VH-05</td><td class="py-1 pr-2">有字段与文案说明，无存档或过场模拟；现于 §1 跃迁链下方按 §1 mermaid 源码原文照录全维立体交通跃迁图，并在 §6.1 乘降状态规则卡内按 §6.2 JSON 原文照录存档字段约定</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§1–§4 陆行鸟族群、暗道雷达、宿屋与晶石</td><td class="py-1 pr-2">本卷前部</td><td class="py-1 pr-2">本工坊不覆盖。现于本工坊末尾按 §2、§3.1、§3.2、§4.1、§4.2、§4.3 原文加展示，并按 §5 / §6.1 原文加载具参数总表与乘降状态规则：四大陆行鸟族群与 7 处森林、暗道透明度与盗贼感知、探险罗盘完成度公式与 5 格雷达、宿屋价格阶梯与恢复、帐篷 / 小屋、迷宫安全区晶石。现于同区按 §1 原文加五维交通跃迁链（徒步→黄鸟→帆船→黑鸟→潜水艇→飞空艇→双月星际艇）。只是原文展示现于 §6.1 乘降状态规则卡内按 §6 原文照录乘降状态机的 mermaid 源码</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">徒步行也走「Riding → LandingCheck」</td><td class="py-1 pr-2">推演台下拉框含徒步</td><td class="py-1 pr-2">这是查表方便，不是把步行改写成一种骑乘状态</td></tr>
+          </tbody>
+        </table></div>
+        <div class="font-bold text-cyan-100 text-[11px]">8.3 门户推演验收对照</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网推演台）</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">VEH-PORTAL-01</td><td class="py-1 pr-2">9×7 矩阵与 §5.1 一致</td><td class="py-1 pr-2">九行地形、七列载具的 ● / ○ / ✘ 与本卷表格相同（外海×潜艇在台上为无批注的 ●）</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">VEH-PORTAL-02</td><td class="py-1 pr-2">默认黑鸟+密林可停靠</td><td class="py-1 pr-2">默认选择下判定为 ●，并出现返巢说明</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">VEH-PORTAL-03</td><td class="py-1 pr-2">黑鸟在非密林不可停靠或不可进入</td><td class="py-1 pr-2">改选平原等 ○ 地形时禁止停靠并保持 Riding；改选高山禁飞区或外海等 ✘ 地形时为不可通行。这是对 VH-02 的查表演示，不是已完成 §7 实地验收</td></tr>
+          </tbody>
+        </table></div>
+      <div class="text-[10px] text-gray-500">按 VOL.06 §8～§8.3 原文照录；门户对照说明，展示不代表 VH-01～VH-06 或 VEH-PORTAL 验收已通过。</div>
+    </div>
     </div>
 
     <!-- 核心统计概览卡片 -->
