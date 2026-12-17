@@ -572,6 +572,13 @@
 
       <!-- Tab 2: VOL.23 陨星之礁 (2428,320) 登礁/返海门禁模拟器与 RMR-T01~T09 用例 -->
       <div v-else class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol23-header-status-original>
+          <div class="font-bold text-orange-300 text-sm">VOL.23 文首状态与目标（原文照录）</div>
+          <div class="text-gray-300 leading-relaxed">状态：真人已选择候选①，并明确答复“按方案实施（推荐）”，本首版设计已获准实施。批准时尚未生成图片或修改运行代码。</div>
+          <div class="font-bold text-cyan-100 text-[11px]">目标与来源</div>
+          <div class="text-gray-300 leading-relaxed">新增能实际进入、步行调查、保存恢复并返回海域的坠星礁。真人本次选择包含本区域配套图片；这不解除其它区域、人物、音频或战斗资产的原限制。</div>
+          <div class="text-[10px] text-gray-500">按 VOL.23 文首状态句与「目标与来源」首段原文照录。</div>
+        </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-3">
           <div class="flex items-center justify-between">
             <span class="font-bold text-cyan-300 text-sm">⛵ 陨星之礁 (2428,320) 载具登礁与返海准入模拟器</span>

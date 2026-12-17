@@ -309,6 +309,12 @@
         </div>
       </div>
 
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol16-header-status-original>
+        <div class="font-bold text-amber-300 text-sm">VOL.16 文首范围说明（原文照录）</div>
+          <div class="text-gray-300 leading-relaxed">2026-10-18，基线fb615df337fb49f00ef84fe7f6a33da727499541。真人选择“传奇装备取得／彩尾兑换清单与合同（只规划，推荐）”，并明确后续选择默认推荐、没有推荐由ROOT判断，不再逐项询问。本合同已按该偏好确定下列设计取舍，<strong class="text-gray-100">没有实施授权或运行资格</strong>。只写文档/机器表；不改生产、数据库、存档、地图、NPC、掉落、战斗或资产。本次未打开SQL或运行引擎。</div>
+          <div class="text-gray-300 leading-relaxed">配套legend-acquisition-v1/proposal.json、29项identity-source-inventory.csv、六份独立原件和587依赖SHA。以下区分静态确证、原稿建议与本轮适配，不把来源文案当实际消费者；全部active_runtime_entries=[]。未知生产绑定保持null，不分配占位SQL数字或虚构已落地图。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.16 文首两段原文照录；本卷仍是只规划合同，没有实施授权或运行资格。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol16-identity-defaults>
         <div class="font-bold text-amber-300 text-sm">🗿 VOL.16 §1 当前 29 项身份与取得证据 &amp; §2 默认选择决议与优先级（原文展示）</div>
         <div class="text-gray-300">111条装备目录中，原稿29项为：十二封印12、彩尾8、四遗物4、主角专属5。28项有实际身份，英雄护身符尚无身份且伤害上限方案继续暂缓。只有下列 3身份／4种取得渠道 在本轮所审生产文本中确认；25项未找到取得消费者。这不是对未读动态DB或所有自然路线“绝无来源”的证明。</div>
