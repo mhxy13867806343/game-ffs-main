@@ -1036,6 +1036,84 @@
                                                      ▼
                                           【虚空日核·太阳天座】</pre>
       <div class="text-[10px] text-gray-500">按 VOL.09 §5.1 / §5.2 原文展示；不是行星战场或 Boss 运行时。</div>
+      <div class="p-3 rounded-lg bg-slate-950/85 border border-sky-500/30 space-y-2 text-xs lg:col-span-2" data-vol09-engine-contract-original>
+        <div class="font-bold text-sky-300 text-sm">🧩 VOL.09 §7 引擎实现与数据契约规范（原文照录）</div>
+        <div class="font-bold text-sky-200 text-[11px]">7.1 数据库结构扩充设计 (<code>game_database.sql</code>)</div>
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">-- 1. 虚空城怪物与首领注册
+INSERT OR REPLACE INTO enemies (
+    id, name, max_hp, attack, defense, magic_defense, speed, exp_reward, gold_reward, ap_reward, ai_script
+) VALUES 
+('crystal_water', '水之水晶', 72000, 160, 65, 80, 55, 5000, 8000, 30, 'ai_crystal_omni'),
+('crystal_fire',  '火之水晶', 75000, 175, 60, 75, 58, 5000, 8000, 30, 'ai_crystal_omni'),
+('crystal_earth', '土之水晶', 88000, 190, 90, 60, 42, 5000, 8000, 30, 'ai_crystal_omni'),
+('crystal_wood',  '木之水晶', 70000, 150, 55, 85, 50, 5000, 8000, 30, 'ai_crystal_omni'),
+('crystal_light', '光明水晶', 80000, 165, 75, 95, 60, 5000, 8000, 30, 'ai_crystal_omni'),
+('crystal_dark',  '黑暗水晶', 82000, 185, 70, 70, 62, 5000, 8000, 30, 'ai_crystal_omni'),
+('crystal_wind',  '风之水晶', 68000, 155, 50, 65, 75, 5000, 8000, 30, 'ai_crystal_omni'),
+('crystal_thunder','雷之水晶', 76000, 180, 62, 70, 65, 5000, 8000, 30, 'ai_crystal_omni'),
+-- 五行首领
+('element_metal', '金行灵神', 95000, 200, 120, 60, 48, 6000, 10000, 35, 'ai_element_metal'),
+('element_wood',  '木行灵神', 85000, 150, 70, 110, 52, 6000, 10000, 35, 'ai_element_wood'),
+('element_water', '水行灵神', 90000, 165, 80, 100, 56, 6000, 10000, 35, 'ai_element_water'),
+('element_fire',  '火行灵神', 92000, 220, 75, 75, 64, 6000, 10000, 35, 'ai_element_fire'),
+('element_earth', '土行灵神', 105000, 210, 110, 70, 40, 6000, 10000, 35, 'ai_element_earth'),
+-- 终焉太阳
+('boss_sol_invictus', '太阳·终焉神威', 360000, 260, 130, 130, 88, 50000, 99999, 100, 'ai_sol_invictus');</pre>
+        <div class="font-bold text-sky-200 text-[11px]">7.2 核心战斗控制器逻辑参考 (<code>gdscripts/combat/sol_invictus_controller.gd</code>)</div>
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto"># 终焉太阳战役专用控制器
+class_name SolInvictusController
+extends RefCounted
+
+const TOTAL_FORMS_COUNT: int = 25
+const ACTIONS_PER_TURN: int = 5
+const EROSION_MIN_PERCENT: float = 0.01
+const EROSION_MAX_PERCENT: float = 0.05
+
+# 当前形态索引 (0 ~ 24)
+var current_form_index: int = 0
+# 被控制的角色 ID (若无则为 "")
+var enthralled_hero_id: String = ""
+
+# 结算虚空生物命中时扣除最大生命值 1%~5% 真实伤害
+static func calculate_void_erosion_damage(max_hp: int) -&gt; int:
+	var percent = randf_range(EROSION_MIN_PERCENT, EROSION_MAX_PERCENT)
+	return maxi(1, int(float(max_hp) * percent))
+
+# 随机轮换形态
+func roll_next_form(party_heroes: Array[String]) -&gt; Dictionary:
+	current_form_index = randi() % TOTAL_FORMS_COUNT
+	var is_mimic_form = (current_form_index &gt;= 20 and current_form_index &lt;= 23)
+	
+	if is_mimic_form:
+		var hero_slot = current_form_index - 20
+		if hero_slot &lt; party_heroes.size():
+			enthralled_hero_id = party_heroes[hero_slot]
+		else:
+			enthralled_hero_id = party_heroes[0]
+	else:
+		enthralled_hero_id = ""
+		
+	return {
+		"form_index": current_form_index,
+		"is_mimic": is_mimic_form,
+		"enthralled_hero": enthralled_hero_id
+	}
+
+# 判定心控胜利/失败规则：其余主角是否全亡
+func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; bool:
+	if enthralled_hero_id.is_empty():
+		return false
+	
+	var other_heroes_alive: int = 0
+	for member in party_status:
+		if member.id != enthralled_hero_id:
+			if member.current_hp &gt; 0:
+				other_heroes_alive += 1
+				
+	# 若其余所有队友全部阵亡，即便受控者活着，也立即判负
+	return (other_heroes_alive == 0)</pre>
+        <div class="text-[10px] text-gray-500">按 VOL.09 §7.1 / §7.2 代码块原文照录；只是设计参考展示，不是引擎运行时，也不代表已接入。</div>
+      </div>
       <div class="p-3 rounded-lg bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs lg:col-span-2" data-vol09-acceptance>
         <div class="font-bold text-lime-300 text-sm">✅ VOL.09 §8 验收基准与测试验证要点（原文展示）</div>
         <ol class="space-y-1.5 text-gray-300 list-decimal pl-5">
