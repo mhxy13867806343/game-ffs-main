@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "description": "本地诊断日志、隐私合规、离线策略与版本检查配置",
+  "privacy": {
+    "offline_only_mode": true,
+    "allow_anonymous_telemetry": false,
+    "allow_crash_report_upload": false,
+    "eula_accepted": false,
+    "eula_accepted_at": ""
+  },
+  "diagnostics": {
+    "log_level": "info",
+    "enable_file_logging": true,
+    "max_log_files": 5,
+    "retention_days": 14,
+    "record_fps_spikes": false
+  },
+  "updates": {
+    "check_updates_on_launch": false,
+    "release_channel": "stable",
+    "last_checked_at": "",
+    "ignored_version": ""
+  }
+}

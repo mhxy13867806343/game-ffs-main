@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "description": "桌面端键盘、鼠标与手柄键位偏好配置",
+  "keyboard": {
+    "move_up": ["W", "Up"],
+    "move_down": ["S", "Down"],
+    "move_left": ["A", "Left"],
+    "move_right": ["D", "Right"],
+    "confirm": ["Enter", "Space", "Z"],
+    "cancel": ["Escape", "X", "Backspace"],
+    "open_menu": ["Tab", "M", "Escape"],
+    "dash": ["Shift"],
+    "quick_save": ["F5"],
+    "toggle_fullscreen": ["F11"]
+  },
+  "gamepad": {
+    "enabled": true,
+    "deadzone": 0.2,
+    "vibration_enabled": true,
+    "button_layout": "xbox"
+  },
+  "mouse": {
+    "click_to_interact": true,
+    "right_click_cancel": true,
+    "scroll_wheel_sensitivity": 1.0
+  }
+}

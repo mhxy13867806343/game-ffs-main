@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "description": "游戏版本演进历史、玩家通关周目记录、章节足迹与关键事件日志",
+  "release_changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-23",
+      "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+      "summary": "一代桌面端完整版：30章主线至终局混沌、49职业、体验与辅助中心分类搜索、策略工具与休闲小游戏全收录"
+    }
+  ],
+  "playthrough_summary": {
+    "clear_count": 0,
+    "highest_chapter_reached": 0,
+    "first_cleared_at": "",
+    "last_cleared_at": "",
+    "fastest_clear_seconds": 0,
+    "unlocked_endings": []
+  },
+  "chapter_milestones": [],
+  "boss_defeat_history": [],
+  "save_activity_log": [],
+  "important_events": []
+}

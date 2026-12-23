@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "description": "Godot 引擎版本、项目工程配置与桌面端构建发行信息",
+  "project": {
+    "name": "godot-2d-turn-based",
+    "display_name": "星辉研习院 · 一代桌面版",
+    "game_version": "1.0.0",
+    "edition": "v1-desktop",
+    "main_scene": "res://scene/ui/mainMenu/main_menu.tscn",
+    "icon": "res://icon.svg"
+  },
+  "godot": {
+    "config_version": 5,
+    "engine_major_minor": "4.6",
+    "engine_full_version": "4.6.3.stable.official.7d41c59c4",
+    "features": [
+      "4.6",
+      "Forward Plus"
+    ],
+    "rendering_method": "forward_plus",
+    "autoloads": [
+      "GameEvents",
+      "GameState",
+      "SceneLoader",
+      "AudioManager",
+      "BetterTerrain",
+      "Dialogic",
+      "DatabaseManager",
+      "StoryManager",
+      "GameSettings"
+    ]
+  },
+  "target_platforms": {
+    "desktop_only": true,
+    "supported_os": [
+      "macOS",
+      "Windows"
+    ],
+    "mobile_enabled": false
+  },
+  "build": {
+    "channel": "stable",
+    "built_at": "",
+    "git_branch": "antigravity/starlight-academy-20261215",
+    "git_commit": ""
+  }
+}

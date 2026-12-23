@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "description": "项目开发档案：立项与开发周期、所用 AI 开发工具与协作分工、核心技术栈与自动化工程管线",
+  "project_identity": {
+    "name": "godot-2d-turn-based",
+    "display_name": "最终幻想：时空之轮 · 2D 像素回合制 JRPG（一代桌面版）",
+    "genre": "2D 像素回合制角色扮演游戏（经典 JRPG）",
+    "target_platform": "Desktop (macOS / Windows)",
+    "portal_url": "https://mhxy13867806343.github.io/game-ffs-main/#/",
+    "vble_url": "https://mhxy13867806343.github.io/game-ffs-main/#/vble",
+    "docs_url": "https://mhxy13867806343.github.io/game-ffs-main/#/vble/docs",
+    "portal_repository": "https://github.com/mhxy13867806343/game-ffs-main"
+  },
+  "development_timeline": {
+    "started_at": "2026-07-25",
+    "first_commit_timestamp": "2026-07-25 22:04:49 +0800",
+    "first_commit_hash": "a1d274bbe",
+    "latest_milestone_date": "2026-12-23",
+    "elapsed_days_to_date": 151,
+    "elapsed_summary": "约 5 个月持续迭代（2026-07-25 至 2026-12-23）",
+    "planned_delivery_date": "2027-03-01",
+    "planned_post_delivery_testing": "2027-03-02 至 2027-07-06（多轮测试与三次线上测试调优）",
+    "git_commits_snapshot": 5450
+  },
+  "ai_development_tools": [
+    {
+      "name": "Antigravity (Google DeepMind)",
+      "role": "多智能体（Swarm）协同开发、UI/玩法工坊与发布质量守卫",
+      "responsibilities": [
+        "星辉研习院、冒险者公会与体验与辅助中心三大桌面端模块",
+        "一代桌面端实用策略工具、全图鉴速查、经典 JRPG 休闲小游戏与大厅分类搜索重构",
+        "17 项发布前全仓静态总检管线（tools/audit_release_readiness.py）",
+        "原创 16-bit 像素配图生成、Pillow 无损压缩与 Pixelfx VFX 接入"
+      ]
+    },
+    {
+      "name": "OpenAI Codex",
+      "role": "主线世界、剧情演出、战斗与底层数据架构并行开发",
+      "responsibilities": [
+        "30 章主线剧情、城镇/地城/支线与终战/片尾/END 流程",
+        "动态序章、存读档筛选排序、通关纪念卡与游戏辅助齿轮",
+        "GDScript 静态数据外置至 json/static/ 体系与无窗口隔离验证"
+      ]
+    },
+    {
+      "name": "Cursor",
+      "role": "项目开发规则约束与辅助编辑（.cursor/rules/）",
+      "responsibilities": [
+        "战斗魔法 VFX 规范约束（magic-vfx-generation.mdc）与日常代码编辑辅助"
+      ]
+    }
+  ],
+  "technology_stack": {
+    "game_engine": "Godot Engine 4.6.3.stable.official.7d41c59c4 (Forward Plus)",
+    "languages": [
+      "GDScript（游戏主逻辑、战斗、剧情、UI，4,185+ 份脚本）",
+      "Python 3（资产切图、无损 PNG 压缩、17 项发布前静态审计工具链）",
+      "GLSL / GDShader（像素视觉着色器）"
+    ],
+    "data_and_storage": [
+      "SQLite（通过 godot-sqlite 4.7 读写 db/database/game.db）",
+      "JSON 静态数据表（3,304+ 份配置，涵盖怪物、装备、职业、魔法、地图、剧情等）",
+      "GNU gettext .po（zh / en / ja 三语国际化和词条对齐校验）"
+    ],
+    "frameworks_and_addons": [
+      "Dialogic 2（对话与角色演出）",
+      "BetterTerrain（TileMap 自动地形）",
+      "QFramework（架构解耦）",
+      "Pixelfx SpriteFrames（85 组词典 / 308 组战斗与 UI 帧动画）",
+      "Pillow (PIL)（16-bit 像素素材处理与无损 PNG 压缩）"
+    ],
+    "engineering_and_devops": [
+      "Git 双分支隔离协作（antigravity/* 与 codex/*）",
+      "阿里云 Codeup 远程代码托管",
+      "17 项全仓发布前静态自动化体检（地图门洞、动画、JSON、FLAG 唯一性、多语对齐、存档兼容、资源完整性、冲突标记等）"
+    ]
+  }
+}

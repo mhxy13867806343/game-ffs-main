@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "description": "客户端打开时间、开始游戏时间与会话生命周期记录",
+  "timestamps": {
+    "first_launched_at": "",
+    "last_opened_at": "",
+    "last_game_started_at": "",
+    "last_new_game_at": "",
+    "last_continue_save_at": "",
+    "last_closed_at": ""
+  },
+  "counters": {
+    "total_app_launches": 0,
+    "total_game_starts": 0,
+    "total_play_seconds": 0,
+    "consecutive_days_played": 0
+  },
+  "current_session": {
+    "session_id": "",
+    "opened_at": "",
+    "game_started_at": "",
+    "entry_mode": "none",
+    "active_save_slot": -1,
+    "current_chapter": 0
+  },
+  "recent_sessions": []
+}
