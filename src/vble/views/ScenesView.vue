@@ -309,6 +309,28 @@
           <div class="text-gray-300 leading-relaxed">“我会……”只是一句玩家对白，不写承诺旗标、接任务或检查玩家是否履约。选“看看状态”不自动打开菜单、不检查实际状态、不恢复HP/MP或解除异常；“歇一会儿”不执行休息、时间推进或消费。李伯回应只描述既有田埂农活，不创建可执行修田动作。</div>
         <div class="text-[10px] text-gray-500">按 VOL.20 文首状态至「候选选项与逐字回应」原文照录；文内链接只保留文字。回应只改变本次交谈接下来显示哪句话，不建立关系值或任务义务；展示原文不表示会话运行时。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol20-boundaries-original>
+        <div class="font-bold text-teal-300 text-sm">🔒 VOL.20 当前代码事实与未来接入边界、未来验收清单（未执行）、本轮交付与待决（原文照录）</div>
+        <div class="font-bold text-amber-200 text-[11px] pt-1">当前代码事实与未来接入边界</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• <code>json/maps/exploration_residents.json</code>提供上述三位真实身份、坐标、原对白与patrol。提案实施时应再次核当前目录，不能拿今天快照覆盖后续peer改动。</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• <code>exploration_residents.gd::interact</code>有大量原服务和剧情分支；普通居民最后通过<code>_show_lines</code>进入<code>ExplorationDialogue.play_resident_lines</code>。不把此提案无差别挂到所有居民的<code>finished</code>上。</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• <code>exploration_dialogue.gd</code>目前把数组逐项构造成DialogicTextEvent，没有通用可选话题接口。原姓名/肖像依据本次真实NPC来源，不能仅凭显示名建立身份。</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• <code>chocobo_circuit_keeper.gd::after_gift/_open_choice</code>已有“正常结束后延期打开ConfirmationDialog”的局部先例，可参考窗口及输入处理方式。不能直接复用其巡礼、赠鸟、状态或奖励函数；它不是可直接调用的普通话题服务。</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 优先复用现有Godot选择窗与原Dialogic正文，不设计新的UI外观、字号或素材。具体按钮布局仍需未来实现前核真实可读性，不在本文中冒称已适配或已运行。</div>
+        <div class="text-gray-300 leading-relaxed">未来实现仅允许精确三元组地点+node_name+npc_id匹配，并与实际安装配置关联；不拿同名节点或传入字典冒真实来源。每次延迟打开、点击选择和反馈前均要核原owner/cycle、SceneTree/current_scene、原host与原NPC实例仍在树且未排队销毁。当前档已切换、原图卸载或节点替换时静默退休旧会话，不向新现场补弹窗。上述是未来方案要求，尚无实现或验证证据。</div>
+        <div class="text-gray-300 leading-relaxed">输入方面，结束对白的同一次E/确认键不得同时选中首项；建议等待原按键释放及原输入保护满足后再接受下一次独立输入，不能仅凭延迟一帧断言不会穿透。菜单和反馈共享原交互锁，重复E不再开一份窗口；锁的释放必须归本会话所有，旧窗口退树不得清掉新会话锁。</div>
+        <div class="font-bold text-amber-200 text-[11px] pt-1">未来验收清单（未执行）</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 三个真实身份分别完整保留原对白，六种选择准确对应六句反馈；普通其他居民/服务/剧情入口无新增菜单。</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 原对白中途取消、菜单取消、告辞、正常听完反馈四种结束都能恢复原输入；按住E、双击和快速重复交谈不穿透或重开。</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 两次交谈可分别选不同回应；无“已完成”、关系、任务、奖励、HP/MP、异常、金钱、物品、课程或Story变更；不主动改变或冻结原世界计时，正常交谈耗时不算新增时间效果。</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 原姓名/肖像正确；反馈没有伪回执、系统奖励外观或“任务已接受”提示；键盘和鼠标均能读完、选择及退出。</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 等待与点击期间切档、cycle变更、换图、同名NPC替换、host/祖先离树或排队销毁时旧会话退休，不污染新场景或档案。</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 必要QA只在仓库外私宿主/全新私档串行执行，核实际DB开闭、PID和来源；不恢复根tests/GUT，不操作真人档、不自然推进剧情。</div>
+        <div class="font-bold text-amber-200 text-[11px] pt-1">本轮交付与待决</div>
+        <div class="text-gray-300 leading-relaxed">本轮只核现有代码与身份、写此候选稿；无引擎/新测试/窗口/生产修改，无运行或视觉通过声明。待真人评审的是：是否采用“三位原居民、原对白后可选回应、六句新反馈”的小试点，或修改对象/交谈节奏。选定设计后才讨论明确实现范围；天空城正式入口与其产品问题继续独立保持待决。</div>
+        <div class="text-gray-300 leading-relaxed">只读独立审阅：六句回应无新增剧情或效果承诺阻断；已把李伯“地脉异常”修成角色的担忧，保原“要是”的不确定性。计时措辞明确不冻结原自然时钟。审阅不是产品批准或运行验证。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.20「当前代码事实与未来接入边界」至「本轮交付与待决」原文照录；验收清单标注为未执行，展示不代表已通过。不建立关系值或任务义务。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol20-portal-appendix-b-original>
           <div class="font-bold text-cyan-100 text-[11px]">附录 B：门户站点对照：10 批次双选台账（非引擎运行时）</div>
           <div class="text-gray-400 italic">官网场景页工坊（v2.2.358，#sky-city-npc-studio）居民页签对照本卷 A.1。它是可过滤的选项文本卡，<strong class="text-gray-100">不是</strong>原对白结束后的双选窗、modal_lock_token 交接或单句反馈运行时，也不能把「58 条回应」或页签上的「(29)」写成已在网页可玩。合同仍是：回应只改变本次交谈接下来显示哪句话，不建立关系值或任务义务。docs 索引里若出现「好感度」字样，不能据此写成关系系统已实现。天空之城 15 景对照见《21_SKY_CITY_TOWNS.md》<strong class="text-gray-100">§7</strong>。</div>
