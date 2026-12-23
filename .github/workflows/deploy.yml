@@ -32,6 +32,8 @@ jobs:
 
       - name: Build project
         run: pnpm build
+        env:
+          VITE_TINYAI_API_KEY: ${{ secrets.VITE_TINYAI_API_KEY }}
 
       - name: Deploy to gh-pages branch
         uses: JamesIves/github-pages-deploy-action@v4

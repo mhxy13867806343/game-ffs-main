@@ -319,6 +319,12 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '游戏配置文件 - 最终幻想：时空之轮' }
       },
       {
+        path: 'api-hub',
+        name: 'VbleApiHub',
+        component: () => import('@/vble/views/ApiHubView.vue'),
+        meta: { title: '天气 · 音乐 · 实用接口中心 - 最终幻想：时空之轮' }
+      },
+      {
         path: 'feedback',
         name: 'VbleFeedback',
         component: () => import('@/vble/views/FeedbackView.vue'),
@@ -404,6 +410,9 @@ const routes: RouteRecordRaw[] = [
   { path: '/godot-notices/:id', redirect: to => `/vble/godot-notices/${to.params.id}` },
   { path: '/download', redirect: '/vble/download' },
   { path: '/configs', redirect: '/vble/configs' },
+  { path: '/api-hub', redirect: '/vble/api-hub' },
+  { path: '/music-hub', redirect: '/vble/api-hub' },
+  { path: '/music', redirect: '/vble/api-hub' },
   { path: '/v1-progress', redirect: '/vble/v1-progress' },
   { path: '/v2', redirect: '/vble/v2' },
   { path: '/characters/:id', redirect: to => `/vble/characters/${to.params.id}` },

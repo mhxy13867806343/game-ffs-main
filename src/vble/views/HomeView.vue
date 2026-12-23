@@ -20,6 +20,11 @@
       </div>
     </div>
 
+    <!-- 天气 / IP / 城市 / 音乐 快捷入口 -->
+    <section class="max-w-7xl mx-auto px-3 sm:px-4">
+      <LiveStatusStrip />
+    </section>
+
     <!-- 一代进度纪要 / 二代入口 -->
     <section class="max-w-7xl mx-auto px-3 sm:px-4">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -1244,6 +1249,7 @@ import {
   homeGuideShortcuts
 } from '../config/homePortalConfig'
 import SocialShareBar from '@/components/SocialShareBar.vue'
+import LiveStatusStrip from '../components/LiveStatusStrip.vue'
 import { DOWNLOAD_CHANNELS } from '../config/downloadConfig'
 import { jobsList } from '../config/jobsConfig'
 import { bossTacticsList } from '../config/bossTactics'
