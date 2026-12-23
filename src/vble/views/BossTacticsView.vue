@@ -701,6 +701,60 @@
       <div class="p-4 rounded-xl bg-slate-950/85 border border-purple-500/30 space-y-3 text-xs">
         <div class="font-bold text-purple-300 text-sm">☠️ VOL.19 六形态弱点加价 · HP&lt;20% 500% 超载 · 分身隔离 · 五匙洗牌推演</div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol19-header-toc-original>
+        <div class="font-bold text-teal-300 text-sm">☠️ VOL.19 文首信息与目录（原文照录）</div>
+        <div class="font-bold text-amber-200 text-[11px] pt-1">骷髅与死神双重角色系统设计规范 (Skeleton &amp; Reaper Boss/NPC Spec)</div>
+        <div class="text-gray-400 italic leading-relaxed"><strong class="text-gray-100">版本</strong>：v1.4.0</div>
+        <div class="text-gray-400 italic leading-relaxed"><strong class="text-gray-100">文档性质</strong>：策划设计与核心战斗/剧情交互技术架构规范（PRD / System Spec）</div>
+        <div class="text-gray-400 italic leading-relaxed"><strong class="text-gray-100">状态</strong>：已评审并归档待落地</div>
+        <div class="text-gray-400 italic leading-relaxed"><strong class="text-gray-100">关联规范</strong>：</div>
+        <div class="text-gray-400 italic leading-relaxed">- 170+ 多形态 Boss 连战与剧情技能设计规范</div>
+        <div class="text-gray-400 italic leading-relaxed">- 全 30 章节架构与场景生成规则规范</div>
+        <div class="text-gray-400 italic leading-relaxed">- 不死系治疗反转与装备抗性规则</div>
+        <div class="text-gray-400 italic leading-relaxed">- 战斗场景排布与体型常量定义 (<code>BODY_SIZE_VISUAL_LIMITS</code>)</div>
+        <div class="font-bold text-amber-200 text-[11px] pt-1">目录</div>
+        <div class="text-gray-300 leading-relaxed pl-3">1. 系统概述与设计定位</div>
+        <div class="text-gray-300 leading-relaxed pl-3">2. 双重身份设计：NPC 探索与 Boss 战役</div>
+        <div class="text-gray-300 leading-relaxed pl-3">3. 六大形态随机流变系统 (Randomized Hexa-Form System)</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 3.1 默认形态与 5 大元素特化形态定义</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 3.2 战斗内全随机变相机制与属性流转算法</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 3.3 克制惩罚机制（“弱点加价”公式）</div>
+        <div class="text-gray-300 leading-relaxed pl-3">4. 全图鉴怪物与既往 Boss 召唤体系</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 4.1 深渊召徕范围：从者自身、常规魔物与既往 Boss 亡魂</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 4.2 战场空位与体型排布动态调度</div>
+        <div class="text-gray-300 leading-relaxed pl-3">5. 商店可购魔法技能库与形态协同施法</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 5.1 全城镇商店可购魔法解析与映射</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 5.2 形态流变对商店魔法的增幅矩阵</div>
+        <div class="text-gray-300 leading-relaxed pl-3">6. 生命阈值双阶段狂暴机制</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 6.1 HP &lt; 50%：属性强化觉醒</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 6.2 HP &lt; 20%：5 倍属性绝境爆发</div>
+        <div class="text-gray-300 leading-relaxed pl-3">7. 体型制约分身机制与绝对伤害隔离</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 7.1 体型规格（Body Size）与分身上限算法</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 7.2 分身与主分身（本体）伤害隔离法则</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 7.3 分身战术行为与真假识别博弈</div>
+        <div class="text-gray-300 leading-relaxed pl-3">8. 亡语绝杀机制：临界自爆（全存活成员受创）</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 8.1 自爆触发条件与结算规则</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 8.2 全员波及逻辑与战术博弈应对</div>
+        <div class="text-gray-300 leading-relaxed pl-3">9. 战斗场景内 3 个剧情抉择系统</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 9.1 抉择触发时机与战局暂停交互</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 9.2 三项决策分支（“是否/中立”）与战局分支矩阵</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 9.3 对后续剧情、支线与 NPC 羁绊的影响</div>
+        <div class="text-gray-300 leading-relaxed pl-3">10. 战利品掉落与动态随机「五匙辨真」解谜机制</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 10.1 三大掉落类别：剧情道具、高阶材料与五匙之谜</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 10.2 动态随机洗牌算法（4 假 1 真完全随机分配）</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 10.3 五把钥匙暗喻线索与动态真伪破绽特征</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 10.4 假钥匙误用惩罚与开锁陷阱</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 10.5 真钥匙鉴别途径与终极宝库收益</div>
+        <div class="text-gray-300 leading-relaxed pl-3">11. 养成资源结算与点数获取体系（剧情点 SPP 与 AP/JP 机制）</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 11.1 核心概念对齐：SPP、AP (JP)、EXP 与金币定义</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 11.2 三大抉择路线的点数产出倾斜矩阵表</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 11.3 真钥匙宝库的二次点数大爆发</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 11.4 队伍分配与结算资格规范</div>
+        <div class="text-gray-300 leading-relaxed pl-3">12. 战斗状态机与逻辑时序图</div>
+        <div class="text-gray-300 leading-relaxed pl-3">13. GDScript 数据契约与核心系统草案</div>
+        <div class="text-gray-300 leading-relaxed pl-3">14. 实施规划与落地路线 (Roadmap)</div>
+        <div class="text-[10px] text-gray-500">按 VOL.19 文首标题、版本、文档性质、状态、关联规范与目录原文照录；目录链接只保留文字。</div>
+      </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-purple-500/40 space-y-2 lg:col-span-2" data-vol19-overview>
             <div class="font-bold text-purple-200">§1 系统概述与设计定位（原文展示）</div>
             <div class="text-gray-300 text-[11px]">在本作的暗黑奇幻史诗架构中，骷髅（Skeleton） 与 死神（Reaper） 承担了极具张力的“双重镜像”生态位。它们既不是单纯的刷怪木桩，也不是扁平的恶魔傀儡，而是贯穿世界观主暗线的重要存在：</div>
