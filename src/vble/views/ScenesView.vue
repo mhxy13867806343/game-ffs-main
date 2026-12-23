@@ -511,6 +511,19 @@
         <div class="text-gray-300 leading-relaxed pl-3">• 「你对手上的活很认真。」→「船匠：做惯的活也不能糊弄。哪怕只差一点，自己心里也会硌得慌。」</div>
         <div class="text-[10px] text-gray-500">按 VOL.20「连续第七批：信号兵、公民、船匠」全节原文照录。不建立关系值或任务义务，不裁定 28 与 29。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol20-batch8-original>
+        <div class="font-bold text-teal-300 text-sm">🕯️ VOL.20 连续第八批：神殿两位普通侍童（原文照录）</div>
+        <div class="font-bold text-amber-200 text-[11px] pt-1">连续第八批：神殿两位普通侍童</div>
+        <div class="text-gray-300 leading-relaxed">四文案/资格/正式cave来源独立交叉审无阻断。原文各三句不动，只个人心绪，不承诺安全/救援/祈祷效果。</div>
+        <div class="text-gray-300 leading-relaxed">守石侍童甲（WestAcolyte/npc_t_acolyte_1）：</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「我听着，慢慢说。」→「侍童甲：好……熟悉的话还在心里，只是一时没排好队。我先不催自己了。」</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「你很惦记外面的田野。」→「侍童甲：是啊，想到那些田地，心里就沉沉的。背过的话原来不只是纸上的字。」</div>
+        <div class="text-gray-300 leading-relaxed">守石侍童乙（EastAcolyte/npc_t_acolyte_2）：</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「我在听你说。」→「侍童乙：有人听着，我就不必一口气说完。声音还在发颤，你别笑我。」</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「不用勉强自己装镇定。」→「侍童乙：嗯。我就是怕，手心还冒汗呢。说出来，总比一个人闷着好。」</div>
+        <div class="text-gray-300 leading-relaxed">独立origin_temple cave来源，不伪装story：正式scene/script/map、根Player=_player、snapshot owner同当前party且cycle一致、无有效puzzle overlay。原story/interior/village准入保持，未知kind拒绝。私夹具在入树前已读intro/无puzzle/安全落点，ready同步冻结host及已有子树physics，防首个physics明怪接触；只会话_process和显示，不自然跑图。退出先释放cave再恢复快照，防旧退出覆盖。生产不加冻结机制，原对话锁已有移动/接触/入口保护。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.20「连续第八批：神殿两位普通侍童」全节原文照录。不建立关系值或任务义务，不裁定 28 与 29。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol20-portal-appendix-b-original>
           <div class="font-bold text-cyan-100 text-[11px]">附录 B：门户站点对照：10 批次双选台账（非引擎运行时）</div>
           <div class="text-gray-400 italic">官网场景页工坊（v2.2.358，#sky-city-npc-studio）居民页签对照本卷 A.1。它是可过滤的选项文本卡，<strong class="text-gray-100">不是</strong>原对白结束后的双选窗、modal_lock_token 交接或单句反馈运行时，也不能把「58 条回应」或页签上的「(29)」写成已在网页可玩。合同仍是：回应只改变本次交谈接下来显示哪句话，不建立关系值或任务义务。docs 索引里若出现「好感度」字样，不能据此写成关系系统已实现。天空之城 15 景对照见《21_SKY_CITY_TOWNS.md》<strong class="text-gray-100">§7</strong>。</div>
