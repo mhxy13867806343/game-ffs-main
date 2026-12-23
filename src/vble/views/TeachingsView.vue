@@ -554,6 +554,54 @@
             <div class="text-gray-300 leading-relaxed">本轮所选4门已实现及验证，未开5门保持不注册；价格/MP/效果和保存代际不变。源审原件及25源SHA保留为实施前快照，实际运行源SHA与分组结果见运行证据。分支codex/minimal-2d-scene-foundation，本轮本地提交，origin最后核同步648e0148，未自动推送新工作。</div>
         <div class="text-[10px] text-gray-500">按 VOL.14 §4 / §5 / §6 / §8 原文照录；§1～§3 为实施前现状与清单，§7 为验证记录，不在此展示。剩余五课清单不在此补写。</div>
       </div>
+      <div class="md:col-span-3 p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol14-presnapshot-verification-original>
+        <div class="font-bold text-violet-300 text-sm">📜 VOL.14 §1～§3 实施前现状与清单、§7 实施验收与边界（原文照录）</div>
+        <details class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
+          <summary class="cursor-pointer font-bold text-violet-200">§1 现状与建议、§2 九门术逐项清单、§3 已选课程分配</summary>
+          <div class="mt-2 space-y-1.5">
+      <div class="font-bold text-emerald-300 text-sm">1. 现状与建议</div>
+      <div class="text-gray-300 leading-relaxed">现行 <code>game/world/NPC_GUIDE.md:315–317</code> 与旧规范 <code>news-world/olds-world/NPC_GUIDE.md:290–292</code> 都列白、黑、时空共9门课程。实施前白眉只售cure/esuna，黑袍导师只售fire/hail；星术师只记录观测。现已按下表接通4课，原审计记录保留为实施前快照。三位NPC已经存在，不需新画人物或新建城市。</div>
+      <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">真人已选择首版4门已有正式身份，保持现价/效果/共享教材与使用规则，本次已明确批准新增密西迪亚真实来源；其余5门保持未开课。</strong> 这不是9门课程已经实现。未开5门如将来恢复，应先补逐项效果与数值方案，不以近似术替换。以下价/MP都是现有源值，没有新拟数值，也未查询任何玩家的已购状态。</div>
+      <div class="font-bold text-emerald-300 text-sm">2. 九门术逐项清单</div>
+      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+        <thead><tr class="text-emerald-200 border-b border-slate-700"><th class="py-1 pr-2">规范课程</th><th class="py-1 pr-2">当前正式身份</th><th class="py-1 pr-2">已有价格/MP/分档</th><th class="py-1 pr-2">现有来源与首版边界</th></tr></thead>
+        <tbody>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">大回复 Curaga</td><td class="py-1 pr-2"><code>curaga</code></td><td class="py-1 pr-2">300G / 20MP / <strong class="text-gray-100">3阶</strong></td><td class="py-1 pr-2">精灵之里白店已有。保其原身份，不因规范写5–6阶就升级数值。</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">完全复活 Arise</td><td class="py-1 pr-2">无同身份正式ID</td><td class="py-1 pr-2">未定，未开课</td><td class="py-1 pr-2"><code>life</code>只是25%最大HP复活，不能冒充完全复活。</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">神圣 Holy</td><td class="py-1 pr-2"><code>mirage_holy</code></td><td class="py-1 pr-2">45000G / 45MP / 5阶</td><td class="py-1 pr-2">幻影后店白系，有真实NPC/地图/短期票据限制。</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">大火炎 Firaga</td><td class="py-1 pr-2">无同身份正式ID</td><td class="py-1 pr-2">未定，未开课</td><td class="py-1 pr-2"><code>fira</code>是中火焰，不是Firaga。</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">大暴雪 Blizzaga</td><td class="py-1 pr-2">无同身份正式ID</td><td class="py-1 pr-2">未定，未开课</td><td class="py-1 pr-2"><code>hail</code>是小冰雹，不能代替。</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">核爆 Flare</td><td class="py-1 pr-2"><code>mirage_flare</code></td><td class="py-1 pr-2">45000G / 45MP / 5阶</td><td class="py-1 pr-2">幻影后店黑系，同样受原来源限制。</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">急速术 Hastega</td><td class="py-1 pr-2">无同身份正式ID</td><td class="py-1 pr-2">未定，未开课</td><td class="py-1 pr-2"><code>haste</code>瞬步与<code>mirage_quick</code>本人连续两命令均不等同Hastega。</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">陨石 Meteor</td><td class="py-1 pr-2"><code>mirage_meteor</code></td><td class="py-1 pr-2">60000G / 60MP / 5阶</td><td class="py-1 pr-2">现来源元数据为时空，但实际magic_type=1，沿现黑系使用合同；不是时空法师已可施放。</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">重力术 Gravity</td><td class="py-1 pr-2">无同身份正式ID</td><td class="py-1 pr-2">未定，未开课</td><td class="py-1 pr-2">鬼宫重力升降梯是环境机关，没有该法术身份。</td></tr>
+        </tbody>
+      </table></div>
+      <div class="text-gray-300 leading-relaxed">4门正式定义和9项来源详见mysidia-courses/catalog.json，原件逐字段已对照正式JSON。没有把法术分档、角色等级与JLV混为一谈；job_magic.learn_level虽有初始化记录，现无实际学习门槛消费者。当前49职业不是旧规范48职完成率。</div>
+      <div class="font-bold text-emerald-300 text-sm">3. 已选课程分配（已实现并隔离验证）</div>
+      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+        <thead><tr class="text-emerald-200 border-b border-slate-700"><th class="py-1 pr-2">NPC/地图</th><th class="py-1 pr-2">首版4门建议</th><th class="py-1 pr-2">保留现有内容</th></tr></thead>
+        <tbody>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">白眉 <code>npc_my_white</code> / mysidia</td><td class="py-1 pr-2">大回复、神圣</td><td class="py-1 pr-2">cure/esuna基础货架</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">黑袍导师 <code>npc_my_black</code> / mysidia</td><td class="py-1 pr-2">核爆</td><td class="py-1 pr-2">fire/hail基础货架</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">星术师 <code>npc_my_time</code> / mysidia_observatory</td><td class="py-1 pr-2">陨石教材，<strong class="text-gray-100">沿现黑系使用规则</strong></td><td class="py-1 pr-2">观测线索及原对白/故事功能</td></tr>
+        </tbody>
+      </table></div>
+      <div class="text-gray-300 leading-relaxed">这一建议覆盖三位既有导师，但不开独立时空学校。若只做“时空三课”，急速/重力仍先要新效果合同；如果陨石需改为time_mage使用，也应另列映射和消费者规则，不能仅改来源标签宣称实现。</div>
+      <div class="text-gray-300 leading-relaxed">不新增Lv/JLV或“攻城战后”门槛；建议第一版沿既有地图可达和实际NPC交互、既有职业使用规则。观测旗、108手稿、主线节拍均不等于已学课程，不通过主线实跑来取得测试前置。章节准入与物理可达保持原逻辑。</div>
+          </div>
+        </details>
+        <details class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
+          <summary class="cursor-pointer font-bold text-violet-200">§7 实施验收与边界</summary>
+          <div class="mt-2 space-y-1.5">
+      <div class="font-bold text-emerald-300 text-sm">7. 实施验收与边界</div>
+      <div class="text-gray-300 leading-relaxed">最终受控验证分组：纯目录/拒绝/居民10例171断言，真实三教师＋原后店正控3例400断言，新PID闭档消费1例105断言；14个不同用例共676断言，分组运行，非一次全量测试。实际私DB、SQL八表、GameState脚本变量/meta、Story/current_scene、9文件原bytes及auto内存均恢复。旧后店访问/Quick/四卷保存邻域26例在综合运行中通过；该次综合运行另1例新JSON断言失败，不能将它称整轮通过。</div>
+      <div class="text-gray-300 leading-relaxed">三教师以实际NPC E交互到真实商店根、回调购买、返回验证；原后店以实际门户guard/窗口正常finished的受控生命周期、后商E→真实selector→两系商店购买，未冒称自然走图。原curaga渠道仅DB原入口正控。保存段使用明确标注路径的synthetic host/API夹具，正式JSON落盘重读/教材字段事务，interrupt/auto真实恢复API；跨PID原件SHA不变，不是自然正式槽、Title Continue、原生槽选择、视觉验收或主线资格。</div>
+      <div class="text-gray-300 leading-relaxed">初轮6条缺meta错误及后续JSON键/数字类型误比较均为测试缺陷，失败/诊断原件保留；最终受控SQL写故障有1条预期错误，不能称全组零诊断；新PID消费者及原后店独立组零诊断。证据见docs/verification/mysidia-courses。</div>
+          </div>
+        </details>
+        <div class="text-[10px] text-gray-500">按 VOL.14 §1～§3 与 §7 原文照录。§1～§3 是实施前快照与首版四课清单，文首「2026-10-18 九课当前状态」已写明剩余五课已获批准并实现，照录不表示当前仍只开放四课；§2 表中「未定，未开课」按原文保留，不补写价格或数值；§7 是隔离验证记录。</div>
+      </div>
       <div class="md:col-span-3 p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol14-portal-section9-original>
           <div class="font-bold text-cyan-100 text-[11px]">9. 门户站点对照：首版四课导师说明卡（非引擎运行时）</div>
           <div class="text-gray-400 italic">官网传授页工坊（v2.2.362，#vol13-15-teaching-contract-studio）VOL.14 页签对照本卷 A.1。它是三张导师说明卡，<strong class="text-gray-100">不是</strong>教材购买、SAVEPOINT 回滚或跨渠道货架运行时，也不能把 §7 隔离验证写成已在网页通过。文首 2026-10-18 说明剩余五课另有独立合同，且未改旧四定义；本工坊只展示首版四课，<strong class="text-gray-100">不能</strong>写成九课已在此覆盖。其余五课状态以文首与 MYSIDIA_REMAINING_FIVE_CONTRACT_2026-10-18.md 为准，本批不裁定、不转抄。同工坊 VOL.13 页签见《13_HERO_SANCTUARY.md》<strong class="text-gray-100">§8</strong>。VOL.15 真双持 / 五遁仍以《15_NINJA_TEACHING.md》<strong class="text-gray-100">A.4</strong> 与《04_JOB_SYSTEM.md》<strong class="text-gray-100">§11</strong> 为准，本批不重写。</div>
