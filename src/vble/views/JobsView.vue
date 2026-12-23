@@ -196,6 +196,10 @@
               STR +{{ simInheritedMaxBonus.str }} · MAG +{{ simInheritedMaxBonus.mag }} · AGI +{{ simInheritedMaxBonus.agi }}
             </div>
           </div>
+          <div class="p-3 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-1 text-xs" data-vol04-doc-title-original>
+            <div class="font-bold text-violet-300 text-[11px]">📄 VOL.04 文档标题（原文照录）</div>
+              <div class="font-bold text-emerald-300 text-sm">04. 全职业进阶与数值成长白皮书 (Job System &amp; Growth Architecture Master Spec)</div>
+          </div>
           <div class="p-2.5 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-1 text-[11px]" data-vol04-master-rules>
             <div class="font-bold text-amber-200">§8.3 Master 继承规则（原文展示）</div>
             <div class="text-gray-300">1. 某职业达成 Master 后，其 masteryBonus 中的属性加成写入全队共享的继承池。</div>

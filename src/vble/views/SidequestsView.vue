@@ -195,6 +195,10 @@
           <li v-for="d in vol07QuestDescriptions" :key="d.id"><span class="font-mono text-amber-300">{{ d.id }}</span> <strong class="text-white">{{ d.title }}</strong>：{{ d.text }}</li>
         </ol>
       </div>
+      <div class="p-3 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-1 text-xs" data-vol07-doc-title-original>
+        <div class="font-bold text-violet-300 text-[11px]">📄 VOL.07 文档标题（原文照录）</div>
+          <div class="font-bold text-emerald-300 text-sm">07. 沉浸支线、小游戏与世界秘密白皮书 (Sidequests, Minigames &amp; Lore Secrets Master Spec)</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol07-quest-table-original>
         <div class="font-bold text-amber-300 text-sm">VOL.07 §5 十大史诗支线数据总表（原文照录）</div>
         <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">

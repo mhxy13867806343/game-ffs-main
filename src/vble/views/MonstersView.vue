@@ -697,6 +697,10 @@
           <div class="text-[10px] text-gray-500">AMZ-03：常态物理减伤 +50%；浮水换气期间物理减伤归零。AMZ-AC-02：第 1、2 回合保持 50% 物理减伤，第 3 回合浮水换气且当回合物理减伤降为 0%，第 4 回合恢复。结算按基准 × (1 − 减伤) 计算，取整方式文档未写。基准是展示用输入。</div>
         </div>
       </div>
+      <div class="p-3 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-1 text-xs" data-vol22-doc-title-original>
+        <div class="font-bold text-violet-300 text-[11px]">📄 VOL.22 文档标题（原文照录）</div>
+          <div class="font-bold text-emerald-300 text-sm">亚马逊雨林动物与传说怪物图鉴指南（按场景分布）</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-3 text-xs" data-vol22-creature-entries>
         <div class="font-bold text-teal-300 text-sm">🌴 VOL.22 十大生物与传说条目：分类属性、场景定位、生态本领 / 传说特征、误区澄清 / 文化背景与游戏化设计参考（原文展示）</div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">

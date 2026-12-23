@@ -645,6 +645,12 @@
       </div>
       </div>
     </div>
+    <div class="p-3 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-1 text-xs" data-vol21-doc-title-original>
+      <div class="font-bold text-violet-300 text-[11px]">📄 VOL.21 文档标题（原文照录）</div>
+        <div class="font-bold text-emerald-300 text-sm">城镇店铺建筑标牌、公墓地宫六层与天空之城探索规范</div>
+        <div class="text-gray-300 leading-relaxed">(Town Buildings &amp; Signs, 6-Floor Cemetery Dungeon &amp; Sky City Exploration Spec)</div>
+        <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">版本：v1.0.0｜创建日期：2026-10-06</strong></div>
+    </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol21-delivery-status-original>
         <div class="font-bold text-cyan-100 text-[11px]">2026-10-24 当前交付状态</div>
         <div class="text-gray-300 leading-relaxed">天空正式入口与来源保存已按真人整包批准完成（7ea243143），云上海市四店也已批准并实现（a36a8cc33）：24项既有商品、原价、首次到访营业、门头主动交易及白黑选系。分别见天空入口验证与四店验证。本页较早“静态/未注册/未经营”描述属于当时阶段，不代表当前未交付；原十五景布局与两条市场正式边保持。随后依真人明确选择，西南道具楼兼营100G住宿已接通，复用原宿屋收费/健康免费/恢复规则；未增加内室或新战斗。</div>

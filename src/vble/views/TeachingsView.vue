@@ -228,6 +228,10 @@
           </div>
         </div>
 
+        <div class="p-3 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-1 text-xs" data-vol15-doc-title-original>
+          <div class="font-bold text-violet-300 text-[11px]">📄 VOL.15 文档标题（原文照录）</div>
+            <div class="font-bold text-emerald-300 text-sm">忍者传承v1：已批准并完成隔离实现</div>
+        </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol15-dual-wield>
           <div class="font-bold text-teal-300 text-sm">🗡️ VOL.15 A.2 真双持首版四武器白名单与结算（原文展示）</div>
           <div class="overflow-x-auto">

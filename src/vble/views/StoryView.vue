@@ -174,11 +174,19 @@
             </tbody>
           </table>
         </div>
+        <div class="p-3 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-1 text-xs" data-vol24-doc-title-original>
+          <div class="font-bold text-violet-300 text-[11px]">📄 VOL.24 文档标题（原文照录）</div>
+            <div class="font-bold text-emerald-300 text-sm">全 30 章节架构与场景生成规则规范 (Chapter &amp; Scene Generation Spec)</div>
+        </div>
         <div class="p-3.5 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs" data-vol24-bridge-notes-original>
           <div class="font-bold text-cyan-300 text-sm">VOL.24 §五 双向桥接说明与官网对照指针（原文照录）</div>
           <div class="text-gray-400 italic">双向桥接说明：本卷与 VOL.10 采用「全 30 章光暗交替编号（Ch.01~30）」，而实机目标追踪脚本（main_story_tracking_early/middle/late.gd）与 mainStoryBeatsConfig.ts 采用「序章 + 12 章共 44 节拍（ch00~ch12）」。下表给出两套编号在相同 map_id 上的精确映射关系：</div>
           <div class="text-gray-400 italic">官网三十章↔44 节拍映射桥对照见本卷 八。那是压缩后的静态表，不替代本表，也不关闭《01_WORLD_BIBLE.md》WLD-C01。WLD-C02 命名台账仍见该卷 §9，此处不涉及。</div>
           <div class="text-[10px] text-gray-500">按 VOL.24 §五 表前与表后原文照录；不替代上表，也不关闭 WLD-C01，不涉及 WLD-C02。</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-1 text-xs" data-vol01-doc-title-original>
+          <div class="font-bold text-violet-300 text-[11px]">📄 VOL.01 文档标题（原文照录）</div>
+            <div class="font-bold text-emerald-300 text-sm">01. 全域世界观圣经与叙事总纲白皮书 (World Bible &amp; Narrative Master Spec)</div>
         </div>
         <div class="p-3.5 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-3" data-vol01-cosmology>
           <div class="font-bold text-violet-300 text-sm">🌙 VOL.01 §1 世界观本源与双月宇宙学（原文展示）</div>
