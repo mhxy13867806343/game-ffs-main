@@ -112,6 +112,78 @@
           </div>
         </div>
       </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs" data-vol17-front-matter-original>
+      <div class="font-bold text-cyan-300 text-sm">📖 VOL.17 文首说明、目录与收录规模、附录 B 易混淆说明与附录 C 记录格式（原文照录）</div>
+      <div class="text-gray-400 font-mono text-[11px]"><strong class="text-gray-100">扩展版 v1.0｜整理日期：2026-10-05｜单文件 Markdown</strong></div>
+      <div class="text-gray-300"><strong class="text-gray-100">剧透提醒：</strong> 本文包含《最终幻想4》《月之归还》《最终幻想维度》及其他作品的最终 Boss、真实身份与部分结局信息。</div>
+      <div class="text-gray-300">这份图鉴把“Boss”按你的使用习惯扩大为：<strong class="text-gray-100">史前巨兽、现实猛兽、神兽凶兽、妖魔鬼怪、冥界人物、神话诸神、历史强人，以及游戏、动漫、电影中的强敌和宇宙存在。</strong> 蚩尤、地狱、月球和《月之归还》均有专门覆盖，不再只列恐龙和几种游戏怪物。</div>
+      <div class="text-gray-300"><strong class="text-gray-100">全篇 650 条编目记录，分为 14 个主题章、40 个分组。</strong> 记录中既有单一角色，也有物种／族群、角色的不同形态与不同作品版本；因此不是“650 种真实生物”，也不是“全人类文化所有怪物”的穷尽名单。本文是扩展检索图鉴，不是跨作品战斗力排行榜。</div>
+      <div class="font-bold text-cyan-200 text-[11px]">阅读时的三个区分</div>
+      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+        <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">区分</th><th class="py-1 pr-2">在本文里怎么处理</th></tr></thead>
+        <tbody>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">真实动物与虚构怪物</td><td class="py-1 pr-2">史前、现生动物按生物与地质时代描述；神话与作品角色明确写出来源。</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">历史人物与神话人物</td><td class="py-1 pr-2">秦始皇、项羽、吕布等归历史人物；蚩尤、刑天等按传说／神话处理，不能把超自然故事直接当史实。</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">强大存在与邪恶敌人</td><td class="py-1 pr-2">神祇、守护者、友方幻兽也收录，但标明非反派或非 Boss；“强大”不等于“邪恶”。</td></tr>
+        </tbody>
+      </table></div>
+      <div class="font-bold text-cyan-200 text-[11px]">快速找到你特别要求的内容</div>
+      <div class="text-gray-300">[蚩尤与中国上古神话] · [中国地狱与十殿阎王] · [世界地狱与恶魔] · [中国历史／世界历史] · [FF4、月之归还与月球] · [宇宙怪物]</div>
+      <div class="text-gray-300">每条记录提供 <strong class="text-gray-100">编号、名称、来源／时代、身份类型、识别说明、资料入口</strong>。中文译名不统一的角色，尽量附上英文名。编号只用于查找，不代表强弱排名。</div>
+      <div class="font-bold text-cyan-200 text-[11px]">目录与收录规模</div>
+      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+        <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">章节</th><th class="py-1 pr-2">内容</th><th class="py-1 pr-2">编目记录数</th></tr></thead>
+        <tbody>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">01</td><td class="py-1 pr-2">[真实地球：从早期动物到史前巨兽]</td><td class="py-1 pr-2">82</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">02</td><td class="py-1 pr-2">[今天仍存在的猛兽、巨兽与深海动物]</td><td class="py-1 pr-2">30</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">03</td><td class="py-1 pr-2">[中国上古神话：蚩尤、刑天与创世诸神]</td><td class="py-1 pr-2">27</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">04</td><td class="py-1 pr-2">[山海经异兽、四凶与传统神兽]</td><td class="py-1 pr-2">45</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">05</td><td class="py-1 pr-2">[中国古典神魔文学：西游记与封神演义]</td><td class="py-1 pr-2">57</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">06</td><td class="py-1 pr-2">[中国地狱、冥府、鬼神与僵尸传说]</td><td class="py-1 pr-2">31</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">07</td><td class="py-1 pr-2">[世界神话：希腊、北欧、埃及、两河、印度、日本等]</td><td class="py-1 pr-2">89</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">08</td><td class="py-1 pr-2">[世界地狱、冥界、恶魔与历史恶魔学]</td><td class="py-1 pr-2">48</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">09</td><td class="py-1 pr-2">[中国历史、世界历史与传奇人物原型]</td><td class="py-1 pr-2">26</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">10</td><td class="py-1 pr-2">[月球专章：神话月宫、FF4与月之归还]</td><td class="py-1 pr-2">39</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">11</td><td class="py-1 pr-2">[最终幻想：经典Boss、怪物与召唤兽]</td><td class="py-1 pr-2">47</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">12</td><td class="py-1 pr-2">[其他游戏：怪物猎人、魂系、地狱与沙盒]</td><td class="py-1 pr-2">48</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">13</td><td class="py-1 pr-2">[动漫：尾兽、鬼、咒灵、使徒与宇宙强敌]</td><td class="py-1 pr-2">45</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">14</td><td class="py-1 pr-2">[宇宙、电影、特摄与恐怖奇幻文学]</td><td class="py-1 pr-2">36</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">附录</td><td class="py-1 pr-2">[主题回查] · [易混淆说明] · [扩充格式] · [资料来源]</td><td class="py-1 pr-2">—</td></tr>
+        </tbody>
+      </table></div>
+      <div class="font-bold text-cyan-200 text-[11px]">附录B：最容易弄混的地方</div>
+      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+        <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">容易混淆</th><th class="py-1 pr-2">应当分开</th></tr></thead>
+        <tbody>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">蚩尤 = 一个已考古证实的多臂怪物</td><td class="py-1 pr-2">古籍传说、祖先／神灵观念、后世游戏造型三层不同。[CHI]</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">秦始皇 = 不死尸皇</td><td class="py-1 pr-2">历史皇帝与作品虚构身份不同。[SHIJI]</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">沧龙、翼龙、异齿龙都是恐龙</td><td class="py-1 pr-2">它们分别属于不同生物支系；带“龙”字不等于恐龙。[PALEO] [DIMET]</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">巨齿鲨还在深海</td><td class="py-1 pr-2">没有可靠证据支持其今天仍存活。[MEG]</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">冥界之王都是邪恶魔王</td><td class="py-1 pr-2">哈迪斯、阎罗等涉及不同传统中的亡者管理与审判观念。[GRHELL] [TEN2]</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">路西法、撒旦、哈迪斯属于同一地狱编制</td><td class="py-1 pr-2">分属不同文本解释、神话和文学传统。[DEMON] [GRHELL]</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">所有Maenad都是同一个人或永远邪恶</td><td class="py-1 pr-2">续作呈现不止一个个体，并有不同角色走向。[FF4CHAR]</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">FF4月球 = 月之归还真月 = 现实月球</td><td class="py-1 pr-2">三者的语境、地点性质不同。[FF4CHAR] [MOON]</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">月球主题的Boss一定在现实月球出生</td><td class="py-1 pr-2">必须看作品明示；名称与出生地不是一回事。</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">利维坦、提亚马特、莉莉丝跨作品都是一个角色</td><td class="py-1 pr-2">神话原型、后世改编、独立世界观应分别编目。</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">神兽、幻兽、神祇都应列为反派</td><td class="py-1 pr-2">图鉴收录的是强大或有代表性的存在，不是敌人黑名单。</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">多个作品里的“最终Boss”可以直接排出客观第一</td><td class="py-1 pr-2">世界规则与叙事标准不同；没有本文能够据此证明的统一数值尺度。</td></tr>
+        </tbody>
+      </table></div>
+      <div class="font-bold text-cyan-200 text-[11px]">附录C：继续扩充时采用的记录格式</div>
+      <div class="text-gray-300">这是资料组织建议，不是声称所有作品都有这些系统。</div>
+      <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">编号：Bxxxx
+名称：中文名 + 原文／英文名
+性质：真实动物 / 历史人物 / 神话宗教 / 文学 / 游戏 / 动漫 / 影视
+来源：具体作品、文化传统或地质时代
+粒度：个体 / 物种或种族 / 群体组合 / 角色形态
+身份：普通生物 / 强敌 / Boss / 最终Boss / 神祇 / 友方 / 守护者
+地点：现实地点或作品内地点；不猜测出生地
+特征：外观、核心能力或剧情功能，注明作品版本
+证据：原作、古籍、科学机构、博物馆、官方图鉴或可靠资料
+差异：译名、版本、时间线、同名不同实体</pre>
+      <div class="text-gray-300">本版以“名称、身份、来源、识别特征”为主。<strong class="text-gray-100">没有填写所有条目的掉落、技能数值、血量、地图坐标、剧情全文或每个物种的精确尺寸。</strong> 用于创作时，原作角色与名称的权利归属也需要另外考虑；本图鉴不是对商业使用的授权。</div>
+      <div class="text-[10px] text-gray-500">按 VOL.17 文首、目录与收录规模、附录 B、附录 C 原文照录；文内锚点链接只保留文字。本页不据此新增 650 条图鉴卡片。</div>
+    </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-700 space-y-2 text-xs" data-vol17-appendix-d-pointer-original>
       <div class="font-bold text-slate-200 text-sm">🔗 VOL.17 附录 D 表后的门户对照短注（原文照录）</div>
       <div class="text-gray-400 italic">官网 14 章总目索引卡对照见本卷 <strong class="text-gray-100">附录 D 之后的「门户站点对照」</strong>。那是检索用索引卡，不是 650 条可玩图鉴，也不把跨卷标签写成已实现战斗联动。《27_CROSS_WORLD_BOSSES_AND_MONSTERS_SPEC.md》附录 D 及此前正文与本卷相同；其门户说明只保留短指针，避免两份对照正文。</div>
