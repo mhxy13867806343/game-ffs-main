@@ -435,6 +435,24 @@
         <div class="text-gray-300 leading-relaxed">后续范围覆盖：真人已明确“按上述边界持续逐批设计并实施普通NPC”，第二批牧羊人/查理/灯塔老人现已交付；详第二批验证。此前“尚未批准实施”是提案历史，不能用作重复索取许可的理由。后续仍只普通无服务且无特殊回调对象。</div>
         <div class="text-[10px] text-gray-500">按 VOL.20「后续候选：牧羊人、查理、灯塔老人（只设计，尚未批准实施）」全节原文照录。不建立关系值或任务义务，不裁定 28 与 29。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol20-batch3-original>
+        <div class="font-bold text-teal-300 text-sm">📖 VOL.20 连续第三批：阿梅、小皮、报信修道士（原文照录）</div>
+        <div class="font-bold text-amber-200 text-[11px] pt-1">连续第三批：阿梅、小皮、报信修道士</div>
+        <div class="text-gray-300 leading-relaxed">持续普通居民授权内，三位均无service/阶段显隐/教学补领特殊回调；原文与指南已核，报信修道士是普通背景提示，不负责推进神殿事件。两位拟稿者交叉审六句无阻断；只沿已验证的村庄/郊外来源policy加数据，不修改准入或锁流程。</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">原身份/地点</th><th class="py-1 pr-2">玩家选项</th><th class="py-1 pr-2">本人回应</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">npc_v_mother / chen_hui_gate / VillageMother</td><td class="py-1 pr-2">愿他们都平安。</td><td class="py-1 pr-2">阿梅：借你这句话。我也只盼出门的人，能好好地回来。</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">npc_v_mother / chen_hui_gate / VillageMother</td><td class="py-1 pr-2">你也要照顾好自己。</td><td class="py-1 pr-2">阿梅：嗯，孩子还在跟前，我也得把自己照顾好。</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">npc_v_boy / chen_hui_gate / VillageBoy</td><td class="py-1 pr-2">你真爱四处张望。</td><td class="py-1 pr-2">小皮：嘿，不多瞧两眼，哪能发现那些有意思的角落！</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">npc_v_boy / chen_hui_gate / VillageBoy</td><td class="py-1 pr-2">鞋底都磨破了？</td><td class="py-1 pr-2">小皮：嘿嘿，光顾着东看西看，哪还记得脚下！</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">npc_r_monk / chen_hui_road / TempleMessenger</td><td class="py-1 pr-2">你先缓口气。</td><td class="py-1 pr-2">修道士：好……让我喘一口。心里惦着他们，连喘口气都觉得耽搁。</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">npc_r_monk / chen_hui_road / TempleMessenger</td><td class="py-1 pr-2">你已经把话说清楚了。</td><td class="py-1 pr-2">修道士：那就好。我心里乱，生怕一急，把要紧的话落下了。</td></tr>
+          </tbody>
+        </table></div>
+        <div class="text-gray-300 leading-relaxed">不承诺寻亲、开箱或救援，不确认宝箱内容/神殿结局，不触发原服务、旗标、奖励或关系；原三句逐字保持。外部拟稿中“目前仅村庄policy”属于拟稿时旧状态，现郊外policy已存在；修道士只需精确数据准入及必要私入口验证。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.20「连续第三批：阿梅、小皮、报信修道士」全节原文照录。不建立关系值或任务义务，不裁定 28 与 29。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol20-portal-appendix-b-original>
           <div class="font-bold text-cyan-100 text-[11px]">附录 B：门户站点对照：10 批次双选台账（非引擎运行时）</div>
           <div class="text-gray-400 italic">官网场景页工坊（v2.2.358，#sky-city-npc-studio）居民页签对照本卷 A.1。它是可过滤的选项文本卡，<strong class="text-gray-100">不是</strong>原对白结束后的双选窗、modal_lock_token 交接或单句反馈运行时，也不能把「58 条回应」或页签上的「(29)」写成已在网页可玩。合同仍是：回应只改变本次交谈接下来显示哪句话，不建立关系值或任务义务。docs 索引里若出现「好感度」字样，不能据此写成关系系统已实现。天空之城 15 景对照见《21_SKY_CITY_TOWNS.md》<strong class="text-gray-100">§7</strong>。</div>
