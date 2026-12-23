@@ -541,6 +541,21 @@
         <div class="text-gray-300 leading-relaxed">第九批实施补充：输入与owner/cycle语义保持，新增失效反馈检查发现旧token读取诊断与撤token孤锁。按有效RED修退休：has_meta先读；无token也仅在确证精确旧窗口/等待阶段时清自有bool，外来token/新B不动。Controller仅has_meta短路，默认普通对白行为保持。独审与三阶段撤token/两B保锁绿测闭，不以消诊断冒孤锁已修。</div>
         <div class="text-[10px] text-gray-500">按 VOL.20「连续第九批：三个无全局ID普通居民」全节原文照录。不建立关系值或任务义务，不裁定 28 与 29。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol20-batch10-original>
+        <div class="font-bold text-teal-300 text-sm">🏛️ VOL.20 连续第十批：帝都三位普通人物（原文照录）</div>
+        <div class="font-bold text-amber-200 text-[11px] pt-1">连续第十批：帝都三位普通人物</div>
+        <div class="text-gray-300 leading-relaxed">资格/六文案交叉审闭，三node全目录唯一，沿现有empire_capital来源和local解析，仅增三项，无新身份/业务功能/剧情。</div>
+        <div class="text-gray-300 leading-relaxed">卸甲卫兵（DisarmedGuard）：</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「手还不习惯空着？」→「卫兵：是啊，手比心思还快。明明已经空着，还是会去找那个熟悉的位置。」</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「不用急着逼自己适应。」→「卫兵：嗯。我想慢慢分清，哪些是习惯，哪些才是自己愿意做的。」</div>
+        <div class="text-gray-300 leading-relaxed">分粮人（BreadDistributor）：</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「你总先顾着别人。」→「分粮人：心里总想着，等着的人也会饿、也会冷。手头忙一点，我倒没那么慌。」</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「你自己也别忘了歇口气。」→「分粮人：记着呢。忙起来没个停，我也得时不时提醒自己一下。」</div>
+        <div class="text-gray-300 leading-relaxed">宫门传令员（PalaceMessenger）：</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「你不用一口气说完。」→「传令员：好。我只怕漏字，越急越不顺。有人肯等，我就能把话慢慢理清。」</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「把话记牢，很费心吧。」→「传令员：费心。心里一遍遍过着，嘴上还得留神，怕自己图快，反倒把话绊住。」</div>
+        <div class="text-[10px] text-gray-500">按 VOL.20「连续第十批：帝都三位普通人物」全节原文照录。不建立关系值或任务义务，不裁定 28 与 29。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol20-portal-appendix-b-original>
           <div class="font-bold text-cyan-100 text-[11px]">附录 B：门户站点对照：10 批次双选台账（非引擎运行时）</div>
           <div class="text-gray-400 italic">官网场景页工坊（v2.2.358，#sky-city-npc-studio）居民页签对照本卷 A.1。它是可过滤的选项文本卡，<strong class="text-gray-100">不是</strong>原对白结束后的双选窗、modal_lock_token 交接或单句反馈运行时，也不能把「58 条回应」或页签上的「(29)」写成已在网页可玩。合同仍是：回应只改变本次交谈接下来显示哪句话，不建立关系值或任务义务。docs 索引里若出现「好感度」字样，不能据此写成关系系统已实现。天空之城 15 景对照见《21_SKY_CITY_TOWNS.md》<strong class="text-gray-100">§7</strong>。</div>
