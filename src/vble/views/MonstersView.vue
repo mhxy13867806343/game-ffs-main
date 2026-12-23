@@ -417,6 +417,57 @@
       </div>
       <div class="text-[10px] text-gray-500">按 VOL.17 第 01～14 章各章导读原文照录（含各章条数、导读小节、第 1 章时间段表与第 10 章月球区分表、版本边界表）及分组标题；各分组下的 B 编号条目表不在此展示，不新增 650 条图鉴卡片。文内锚点与资料标记链接只保留文字。</div>
     </div>
+    <div id="vol17-650-catalog" class="p-4 rounded-xl bg-slate-950/85 border border-emerald-500/30 space-y-2 text-xs" data-vol17-650-catalog-original>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="font-bold text-emerald-300 text-sm">🗂️ VOL.17 第 01～14 章 650 条编目记录检索表（原文照录）</div>
+        <n-input v-model:value="vol17CatalogQuery" placeholder="检索：编号 / 名称 / 来源 / 身份 / 识别说明，如 B0113、蚩尤、月球" size="small" clearable class="w-full sm:w-80">
+          <template #prefix><span>🔍</span></template>
+        </n-input>
+      </div>
+      <div class="flex flex-wrap gap-1.5" data-vol17-catalog-chapters>
+        <button type="button" class="px-2 py-0.5 rounded border text-[11px]" :class="vol17CatalogChapter === 'all' ? 'bg-emerald-500/30 border-emerald-400 text-emerald-100' : 'bg-slate-900 border-slate-700 text-gray-300'" @click="vol17CatalogChapter = 'all'; vol17CatalogGroup = 'all'">全部 14 章</button>
+        <button v-for="c in vol17CatalogChapters" :key="c.id" type="button" class="px-2 py-0.5 rounded border text-[11px]" :class="vol17CatalogChapter === c.id ? 'bg-emerald-500/30 border-emerald-400 text-emerald-100' : 'bg-slate-900 border-slate-700 text-gray-300'" @click="vol17CatalogChapter = c.id; vol17CatalogGroup = 'all'">{{ c.title }}</button>
+      </div>
+      <div v-if="vol17CatalogChapter !== 'all'" class="flex flex-wrap gap-1.5" data-vol17-catalog-groups>
+        <button type="button" class="px-2 py-0.5 rounded border text-[11px]" :class="vol17CatalogGroup === 'all' ? 'bg-teal-500/30 border-teal-400 text-teal-100' : 'bg-slate-900 border-slate-700 text-gray-300'" @click="vol17CatalogGroup = 'all'">本章全部分组</button>
+        <button v-for="g in vol17CatalogGroupsInChapter" :key="g" type="button" class="px-2 py-0.5 rounded border text-[11px]" :class="vol17CatalogGroup === g ? 'bg-teal-500/30 border-teal-400 text-teal-100' : 'bg-slate-900 border-slate-700 text-gray-300'" @click="vol17CatalogGroup = g">{{ g }}</button>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-400">
+        <span data-vol17-catalog-count>当前显示 {{ vol17CatalogFiltered.length }} / {{ vol17CatalogEntries.length }} 条<span v-if="vol17CatalogFiltered.length">，第 {{ vol17CatalogPage }} / {{ vol17CatalogPageCount }} 页</span></span>
+        <span class="flex items-center gap-1.5">
+          <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 disabled:opacity-40" :disabled="vol17CatalogPage <= 1" @click="vol17CatalogPage--">上一页</button>
+          <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 disabled:opacity-40" :disabled="vol17CatalogPage >= vol17CatalogPageCount" @click="vol17CatalogPage++">下一页</button>
+        </span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-700 text-emerald-200">
+              <th class="py-1 pr-2">编号</th>
+              <th class="py-1 pr-2">名称</th>
+              <th class="py-1 pr-2">来源／时代</th>
+              <th class="py-1 pr-2">身份类型</th>
+              <th class="py-1 pr-2">识别说明</th>
+              <th class="py-1 pr-2">资料</th>
+              <th class="py-1 pr-2">分组</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="e in vol17CatalogPageRows" :key="e.id" class="border-b border-slate-800/70 align-top text-gray-300" :data-vol17-catalog-entry="e.id">
+              <td class="py-1 pr-2 font-mono text-emerald-200 whitespace-nowrap">{{ e.id }}</td>
+              <td class="py-1 pr-2 text-gray-100">{{ e.name }}</td>
+              <td class="py-1 pr-2">{{ e.source }}</td>
+              <td class="py-1 pr-2">{{ e.kind }}</td>
+              <td class="py-1 pr-2">{{ e.note }}</td>
+              <td class="py-1 pr-2 whitespace-nowrap">{{ e.refs }}</td>
+              <td class="py-1 pr-2 text-gray-400">{{ e.group }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div v-if="vol17CatalogFiltered.length === 0" class="text-gray-400">没有匹配的编目记录。</div>
+      <div class="text-[10px] text-gray-500">按 VOL.17 第 01～14 章各分组下的条目表原文照录 650 条编目记录的编号、名称、来源／时代、身份类型、识别说明与资料标记（资料标记链接只保留文字），并按原文所在分组归类。文首原文说明：全篇 650 条编目记录，分为 14 个主题章、40 个分组，不是「650 种真实生物」，也不是战斗力排行榜；编号只用于查找，不代表强弱排名。本表是文档编目的检索展示，不表示 650 只怪物已在游戏中可遇或已通过验收。</div>
+    </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-700 space-y-2 text-xs" data-vol17-appendix-d-pointer-original>
       <div class="font-bold text-slate-200 text-sm">🔗 VOL.17 附录 D 表后的门户对照短注（原文照录）</div>
       <div class="text-gray-400 italic">官网 14 章总目索引卡对照见本卷 <strong class="text-gray-100">附录 D 之后的「门户站点对照」</strong>。那是检索用索引卡，不是 650 条可玩图鉴，也不把跨卷标签写成已实现战斗联动。《27_CROSS_WORLD_BOSSES_AND_MONSTERS_SPEC.md》附录 D 及此前正文与本卷相同；其门户说明只保留短指针，避免两份对照正文。</div>
@@ -3150,6 +3201,33 @@ const filteredVol17Sources = computed(() => {
   if (!q) return vol17Sources
   return vol17Sources.filter(s => (s.title + ' ' + s.type + ' ' + s.url).toLowerCase().includes(q))
 })
+const vol17CatalogQuery = ref('')
+const vol17CatalogChapter = ref('all')
+const vol17CatalogGroup = ref('all')
+const vol17CatalogPage = ref(1)
+const vol17CatalogPageSize = 25
+const vol17CatalogGroupsInChapter = computed(() => {
+  const seen: string[] = []
+  for (const e of vol17CatalogEntries) {
+    if (e.chapter === vol17CatalogChapter.value && !seen.includes(e.group)) seen.push(e.group)
+  }
+  return seen
+})
+const vol17CatalogFiltered = computed(() => {
+  const q = vol17CatalogQuery.value.trim().toLowerCase()
+  return vol17CatalogEntries.filter(e => {
+    if (vol17CatalogChapter.value !== 'all' && e.chapter !== vol17CatalogChapter.value) return false
+    if (vol17CatalogGroup.value !== 'all' && e.group !== vol17CatalogGroup.value) return false
+    if (!q) return true
+    return [e.id, e.name, e.source, e.kind, e.note, e.refs, e.group].some(v => v.toLowerCase().includes(q))
+  })
+})
+const vol17CatalogPageCount = computed(() => Math.max(1, Math.ceil(vol17CatalogFiltered.value.length / vol17CatalogPageSize)))
+const vol17CatalogPageRows = computed(() => {
+  const start = (vol17CatalogPage.value - 1) * vol17CatalogPageSize
+  return vol17CatalogFiltered.value.slice(start, start + vol17CatalogPageSize)
+})
+watch([vol17CatalogQuery, vol17CatalogChapter, vol17CatalogGroup], () => { vol17CatalogPage.value = 1 })
 const eco22Phase = ref('')
 const eco22Msg = ref('')
 const eco22Node = computed(() => {
@@ -3187,6 +3265,7 @@ import { ref, computed, watch, onUnmounted, type Directive } from 'vue'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
 import { getGodotNoticesByListPath } from '../config/godotNoticesConfig'
+import { vol17CatalogEntries, vol17CatalogChapters } from '../config/vol17CatalogEntries'
 import { hasBossTactic, bossTacticsList } from '../config/bossTactics'
 import { vol22AmazonCreatures } from '../config/amazonEcologyConfig'
 
