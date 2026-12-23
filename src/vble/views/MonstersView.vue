@@ -184,6 +184,28 @@
       <div class="text-gray-300">本版以“名称、身份、来源、识别特征”为主。<strong class="text-gray-100">没有填写所有条目的掉落、技能数值、血量、地图坐标、剧情全文或每个物种的精确尺寸。</strong> 用于创作时，原作角色与名称的权利归属也需要另外考虑；本图鉴不是对商业使用的授权。</div>
       <div class="text-[10px] text-gray-500">按 VOL.17 文首、目录与收录规模、附录 B、附录 C 原文照录；文内锚点链接只保留文字。本页不据此新增 650 条图鉴卡片。</div>
     </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol17-appendix-a-original>
+      <div class="font-bold text-teal-300 text-sm">🗂️ VOL.17 附录A：按怪物主题快速回查（原文照录）</div>
+      <div class="text-gray-300">下表只是对正文的索引，不额外增加条目，也不把同题材的对象视为同一物种。</div>
+      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+        <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">想找的方向</th><th class="py-1 pr-2">本文中的例子</th><th class="py-1 pr-2">主要章节</th></tr></thead>
+        <tbody>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">蛮荒战争、巨人、人形战神</td><td class="py-1 pr-2">蚩尤、刑天、夸父、安泰俄斯、尤弥尔</td><td class="py-1 pr-2">[中国上古]、[世界神话]</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">中国凶兽与异兽</td><td class="py-1 pr-2">饕餮、穷奇、梼杌、混沌、相柳、九婴</td><td class="py-1 pr-2">[山海经]</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">冥府官员与鬼神</td><td class="py-1 pr-2">十殿阎王、黑白无常、牛头马面、孟婆、钟馗</td><td class="py-1 pr-2">[中国地狱]</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">地狱魔王与恶魔学</td><td class="py-1 pr-2">撒旦、阿斯摩太、派蒙、瓦拉克、迪亚波罗</td><td class="py-1 pr-2">[世界地狱]、[游戏]</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">龙与多头怪物</td><td class="py-1 pr-2">应龙、许德拉、八岐大蛇、提亚马特、基多拉</td><td class="py-1 pr-2">[中国上古]、[世界神话]、[FF]、[电影]</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">史前海洋巨兽</td><td class="py-1 pr-2">邓氏鱼、沧龙、巨齿鲨、古鲸</td><td class="py-1 pr-2">[史前地球]</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">巨虫、触手与变形生命</td><td class="py-1 pr-2">节胸、蜈蚣长老、大王乌贼、毛尔波尔、修格斯</td><td class="py-1 pr-2">[史前]、[现生]、[FF]、[动漫]、[宇宙]</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">月宫、月球、真月</td><td class="py-1 pr-2">玉兔、泽罗姆斯、造物主、Maenad、月兽、血月</td><td class="py-1 pr-2">[月球专章]</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">宇宙与行星尺度</td><td class="py-1 pr-2">造物主、同胞月、太空哥斯拉、行星吞噬者</td><td class="py-1 pr-2">[月球专章]、[宇宙]</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">机械、改造与人造生命</td><td class="py-1 pr-2">欧米茄、机械哥斯拉、金古桥、赛博恶魔、沙鲁</td><td class="py-1 pr-2">[FF]、[游戏]、[动漫]、[电影]</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">亡灵、吸血鬼与尸体异变</td><td class="py-1 pr-2">僵尸、德古拉、巫妖王、尸变体</td><td class="py-1 pr-2">[鬼怪]、[游戏]、[科幻文学]</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">历史关卡或战争题材</td><td class="py-1 pr-2">秦始皇、项羽、吕布、亚历山大、阿提拉、织田信长</td><td class="py-1 pr-2">[历史人物]</td></tr>
+        </tbody>
+      </table></div>
+      <div class="text-[10px] text-gray-500">按 VOL.17 附录 A 原文照录；章节链接只保留文字。只是正文索引，不额外增加条目，也不新增 650 条图鉴卡片。</div>
+    </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-700 space-y-2 text-xs" data-vol17-appendix-d-pointer-original>
       <div class="font-bold text-slate-200 text-sm">🔗 VOL.17 附录 D 表后的门户对照短注（原文照录）</div>
       <div class="text-gray-400 italic">官网 14 章总目索引卡对照见本卷 <strong class="text-gray-100">附录 D 之后的「门户站点对照」</strong>。那是检索用索引卡，不是 650 条可玩图鉴，也不把跨卷标签写成已实现战斗联动。《27_CROSS_WORLD_BOSSES_AND_MONSTERS_SPEC.md》附录 D 及此前正文与本卷相同；其门户说明只保留短指针，避免两份对照正文。</div>
