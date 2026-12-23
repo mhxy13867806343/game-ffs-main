@@ -665,6 +665,36 @@
       <div class="pl-3 text-gray-300">结合前置 15 个空域场景规划，完成天空之城核心神殿、云上海市、机械浮岛等层级的剧情与地图拓扑接入。</div>
       <div class="text-[10px] text-gray-500">按 VOL.21 §1 原文展示；各模块细则见下方 §2 店铺招牌、门牌总表、公墓六层与天空之城 15 景展示。</div>
     </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-emerald-500/30 space-y-2 text-xs" data-vol21-landing-log-original>
+      <div class="font-bold text-emerald-300 text-sm">🏘️ VOL.21 §2.2 当前落地（2026-10-22）（原文照录，点击展开）</div>
+      <details class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
+        <summary class="cursor-pointer font-bold text-emerald-200">展开 §2.2 落地记录原文</summary>
+        <div class="mt-2 space-y-1.5">
+      <div class="font-bold text-amber-200 text-[11px] pt-1">2.2 当前落地（2026-10-22）</div>
+      <div class="text-gray-300 leading-relaxed">既有普拉博卡、艾尔芙、复苏世界三旅店与艾尔芙药屋现有独立房屋入口，已接中文用途与“大平清理・防盗”原生矢量门牌；只作显示、不增加交易或碰撞。沙月月影客栈为已获准的独立外观草稿及80G内室，现月牙挂牌不重复叠牌。随后补世界树自然药坊与古王遗都军械库（武器防具共标），再补宁静村玛莎宿屋、瓦尔特工坊与海角锻造工坊，该批达到九处统一标牌；王宫御膳/抄录混合侧厅保持原名称，不代表全世界商业设施已完成。证据见 <code>docs/verification/regional-shop-signs-20261022</code> 、<code>docs/verification/regional-shop-signs-extra-20261022</code>、<code>docs/verification/cottage-shop-signs-20261022</code> 与 <code>docs/verification/moon-inn-room-20261022</code>。</div>
+      <div class="text-gray-300 leading-relaxed">帝都南端新增救济所低屋草稿及安全内室，沿原100G管事服务与40–44级母地图身份；实际石墙碰撞独立于屋顶，原居民与通路不移。外观已作内部复核，尚未获用户视觉验收；证据见 <code>docs/verification/capital-relief-house-20261022</code>。米西迪亚访学馆旧四候选路线拒绝，随后按获准独立东院方案接线；海角鱼铺首候选因旧路线与船长身体冲突也未落地，未将候选计入已完成建筑。</div>
+      <div class="text-gray-300 leading-relaxed">艾尔芙既有白、黑魔法树屋已分别增加“白魔法／黑魔法”与白光十字／紫晶球原生门牌，沿用“大平清理・防盗”副字，该轮达到十一处统一门牌。两块牌位于原树屋门洞上方，随原楼体排序、遮挡；原树屋材质、教师及各四法术货架保持。证据见 <code>docs/verification/elfheim-magic-shop-signs-20261022</code>，尚未用户像素视觉验收。</div>
+      <div class="text-gray-300 leading-relaxed">随后为黄昏避难宿舍的原帐篷补“休息睡眠”牌、影乡忍具隐屋补“忍具店”与四角镖牌，现十三处统一门牌。宿舍沿原60G床位服务；忍具店保留卷轴／烟雾弹与手里剑武器两类供应。三地继承的道路布景统一读取显式显示字段，原楼体、入口、商品与价格保持。帐篷牌位已按放大原图门尖上移，未改原帐篷材质。证据见 <code>docs/verification/shelter-shadow-shop-signs-20261022</code>；其余露天商人仍待独立建筑方案，不代表全世界设施已完成。</div>
+      <div class="text-gray-300 leading-relaxed">米西迪亚访学馆随后接入获准短支路与独立院落，保留原馆主100G服务及自动入门，增加“休息睡眠”原生牌，统一标牌现十四处。旧正门候选均未复用；实际碰撞只覆盖石墙，不覆盖屋顶。见 <code>docs/verification/mysidia-guest-court-20261022</code>；未用户视觉验收，不代表全世界商业设施完成。</div>
+      <div class="text-gray-300 leading-relaxed">织造城工坊按新增授权接入独立东院，旧东墙只开支路口，旧车间及居民主线不移。复用原工坊PNG，原两商人迁同一接待装配室并保留各原货架与价格；门上“武器防具”原生牌使统一标牌达到十五处。证据见 <code>docs/verification/factory-gear-workshop-court-20261022</code>，旧正门拒绝记录保留，未用户视觉验收。</div>
+      <div class="text-gray-300 leading-relaxed">复苏世界东侧原屋接入归乡药铺：原位自动门与新正式避门路线重验通过，原药师及六货架迁柜台内室；楼体、宿屋、其余居民与尾声推进不移，无新图。原生“道具店”牌使统一标牌达到十六处，见 <code>docs/verification/restored-apothecary-revalidation-20261022</code>。旧路线拒绝记录继续保留；隔离运行通过不代表自然结局或用户视觉验收。</div>
+      <div class="text-gray-300 leading-relaxed">海角鱼铺随后按补齐其余现商业独立前场的明确授权接入北岸东院与短桥，复用原cottage和柜台桌内室，原鱼贩四货架/原价保持。旧船长、码头、海面与八门不移，自动门及“道具店”牌使统一标牌达到十七处；旧512/352被船长身体阻挡的候选继续拒绝。见 <code>docs/verification/cape-fish-shop-court-20261022</code>，隔离正式16例及旧Cape几何1例分别通过，未用户视觉验收。</div>
+      <div class="text-gray-300 leading-relaxed">织造城现东院随后北接工人互助药铺的独立尽端院落，保持原1728边界及旧工坊/母镇出口，只从院外旧阻挡中划出北院和支路。原无ID药师及1/4/9原价完整迁柜台内室，不增治疗或赠药业务；复用工业屋的新“道具店”牌使统一标牌达到十八处。见 <code>docs/verification/factory-aid-pharmacy-court-20261022</code>，独立隔离验证通过，不冒自然主线或视觉验收。</div>
+      <div class="text-gray-300 leading-relaxed">影乡原采药人随后迁东侧尽端院的竹叶药屋，复用和风屋与原四货架/原价，旧族长屋、忍具隐屋及告别显隐完整保持。自动门前独立院落与第十九处“道具店”原生牌已接；原两内室及鬼子岛仍默认1280范围。见 <code>docs/verification/shadow-herb-house-court-20261022</code>，实际私QA通过，尚未用户视觉验收。</div>
+      <div class="text-gray-300 leading-relaxed">古王遗都互助药室随后接独立东院，以同城现白金拱门作为残殿药室入口，仅两侧柱体碰撞保中间门洞。原遗都医者/四原药价完整迁柜台石室，旧酒馆、军械库、戈闻显隐与王陵门锁保持；新增第二十处统一原生用途牌。见 <code>docs/verification/old-kingdom-aid-room-court-20261022</code>，实际私QA通过，非自然剧情或用户视觉验收。</div>
+      <div class="text-gray-300 leading-relaxed">帝都街角药铺随后接独立东尽端院，复用同城已用的中性workshop；原无ID医师五货架原价完整迁柜台桌室，原100G救济所/御座/旧门与主线不动。新增第二十一处统一原生用途牌，默认下水道仍1280；证据 <code>docs/verification/capital-medic-house-court-20261022</code>，实际私QA通过，非玩家视觉或自然Boss验收。</div>
+      <div class="text-gray-300 leading-relaxed">沙月驼队护具铺随后接独立东院；同城中性商屋由内置image_gen新草稿和128RGBA严格处理得到，原无ID护具商三货原价完整迁柜台桌室，香料商与80G月影客栈不变。新增纯防具盾标与“防具店”，旧剑盾“武器防具”保留，当前第二十二处统一用途牌。原三室含剧场地毯实际默认隔离，见 <code>docs/verification/sand-moon-armor-house-court-20261022</code>，非用户视觉批准或自然剧情验收。</div>
+      <div class="text-gray-300 leading-relaxed">沙月驼队香料铺复用同中性商屋接既有1728范围独立南院，原npc_s_spice三货原价全row迁柜台桌室；旧护具院、80G客栈与主线原样。第23处统一item用途牌，新旧三屋12项与邻屋分组32项、区域3项通过，原件与两处已审肖像指纹漂移见 <code>docs/verification/sand-moon-spice-house-court-20261022</code>；非购买或用户视觉验收。</div>
+      <div class="text-gray-300 leading-relaxed">秘法都学城药铺接现东院北前场，原无ID四货药剂师完整迁桌室；内置新白蓝金中性商楼草稿按实图64高正墙与原生item牌接线，第24用途牌。原100G访学馆/旧门/课程与主线保持；新旧8项、邻屋36项、区域3项分组通过，见 <code>docs/verification/mysidia-medic-house-court-20261022</code>，非用户视觉验收。</div>
+      <div class="text-gray-300 leading-relaxed">2026-10-22 秘法都原白魔讲堂与黑魔回廊补小立面及白光十字／紫晶用途牌（第25、26处）。原门384,208／864,208、返384,288／864,288、两位教师各五货架和课程票据原样，未新增课程或房间；复用本城已生成中性商屋的紧凑衍生图，仅藏两门原路碑。原柱前景保留，招牌高于柱冠确保两行文字可读，仍有已记录图形交叠。新旧三组12项、旧课堂5项、区域3项分别通过；见 <code>docs/verification/mysidia-classroom-facades-20261022</code>，未购买、自然授课或用户视觉验收。</div>
+      <div class="text-gray-300 leading-relaxed">宁静村原行商韩伯迁村东尽端独立道具铺，复用原村屋与白砖边界；原三屋、树田、门与主线保留，四件道具与显式50/30/80/150G原价不变。新增第27处原生“道具店”用途牌；原自动门1504,746与返回1504,800沿独立支路接线。正式新4项及原牌/Tab/病房/门重入10项、限定村密度1项分组通过；商业邻屋36项断言通过但退出有一条未归因警告，详细复测与一次等待失败也保原件；见 <code>docs/verification/ningjing-apothecary-court-20261022</code>。私有检查不代表自然剧情、购买或用户视觉验收。</div>
+      <div class="text-gray-300 leading-relaxed">2026-10-22 胡老板原驿道凉亭补第28处原生“道具店”用途牌，相对亭脚[-72,-168]；原商人位置、两货200/500G、1.25回收来源与成本上限、旧路门和碰撞均未改。新显示/公开几何2项与原报价、来源上下文各1项分组通过，见 <code>docs/verification/road-pavilion-shop-sign-20261022</code>。牌盖部分亭顶，不盖柜台与商人；未实际买卖、自然剧情或用户视觉验收。</div>
+      <div class="text-gray-300 leading-relaxed">2026-10-22 世界裂口原无ID救济药剂员完整迁 <code>RiftsReliefPharmacy</code> 柜台内室640,400；四货33/2/5/7及80/150/400/500G原价保持。新低窄两柱棚在原地面上接自动门496,680／返496,760，仅增两块铺路与第29处原生“道具店”牌；修女416,704、另六留守、旧三门/推进显隐、研究帐篷及异图60G宿舍不变。两个真实来源×两个联合队阶段、真实E四货取消重建/菜单与返回等4项检查通过，见 <code>docs/verification/rifts-relief-pharmacy-court-20261022</code>。旧大棚阻路方案已拒并保原件；新图和牌有棚顶交叠，未实际购买、净化、领取许可证、自然主线或用户视觉验收。</div>
+      <div class="text-gray-300 leading-relaxed">2026-10-23 狭缝原通路补给员旁复用中性木桶补静态物资与第30处原生“道具店”用途牌；原无ID补给员336,576、五货2/5/7/12/33及150/400/500/300/80G原价、旧浮台/人/门/主线保持，无新增房屋或门。桶脚400,576、完整2倍旧桶碰撞56×44，牌有24px非物理UI越台边；唯一候选探针1项、正式配置/两阶段组件2项及旧药铺限定首配置1项分别通过，见 <code>docs/verification/rift-supply-barrel-20261023</code>。组件宿主覆盖父ready，不执行许可证146授予、完整进图、E交易或自然剧情；非用户视觉批准。</div>
+        </div>
+      </details>
+      <div class="text-[10px] text-gray-500">按 VOL.21 §2.2「当前落地（2026-10-22）」全部段落原文照录，记录大陆与裂口统一门牌从既有房屋到第 30 处的逐处落地过程。这是历史落地记录，30 处总表见本页 §6.1 对照。</div>
+    </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-emerald-500/30 space-y-2 text-xs" data-vol21-shop-signs>
       <div class="font-bold text-emerald-300 text-sm">🏪 VOL.21 §2 / §2.1 城镇建筑与店铺图标、门面招牌字样（原文展示）</div>
       <div class="text-gray-300">全世界所有的村落（Village）、城镇（Town）、大城市（Metropolis）中的商业设施均统一配置实体独立房屋建筑，杜绝露天无标摆摊，并在建筑门头/门楣上标注醒目的汉字与图形标识。</div>
