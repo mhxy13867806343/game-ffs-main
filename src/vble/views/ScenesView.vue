@@ -331,6 +331,78 @@
         <div class="text-gray-300 leading-relaxed">只读独立审阅：六句回应无新增剧情或效果承诺阻断；已把李伯“地脉异常”修成角色的担忧，保原“要是”的不确定性。计时措辞明确不冻结原自然时钟。审阅不是产品批准或运行验证。</div>
         <div class="text-[10px] text-gray-500">按 VOL.20「当前代码事实与未来接入边界」至「本轮交付与待决」原文照录；验收清单标注为未执行，展示不代表已通过。不建立关系值或任务义务。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol20-continuation-original>
+        <div class="font-bold text-teal-300 text-sm">🔧 VOL.20 续作细化：最小接入面与会话流程（原文照录）</div>
+        <div class="font-bold text-amber-200 text-[11px] pt-1">续作细化：最小接入面与会话流程</div>
+        <div class="text-gray-300 leading-relaxed">真人随后要求“不要停止”，本节继续细化同一设计，不把这句话解释为撤销“暂不实现玩法”。仍只建议三位原居民和上述六句反馈，不扩展角色或文案。</div>
+        <div class="font-bold text-amber-200 text-[11px] pt-1">建议改动面（尚未创建或修改）</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">未来文件</th><th class="py-1 pr-2">职责</th><th class="py-1 pr-2">限制</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">新的<code>npc_optional_reply_data.gd</code></td><td class="py-1 pr-2">保存精确三身份、两选项与两句反馈的只读表</td><td class="py-1 pr-2">不放service/任务/奖励/条件效果；不加存档字段</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">新的<code>npc_optional_reply_session.gd</code></td><td class="py-1 pr-2">一次会话、选择窗、输入释放和退场；反馈复用原居民对白</td><td class="py-1 pr-2">节点只归原村庄持有，结束即退休，不成为autoload</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><code>exploration_residents.gd</code>普通对白末尾</td><td class="py-1 pr-2">已完成原lines选择后，仅精确候选尝试进入新会话；其余仍走原<code>_show_lines</code></td><td class="py-1 pr-2">放在全部现有服务分支之后；遇非空service拒绝，不劫持gift/story或课程</td></tr>
+          </tbody>
+        </table></div>
+        <div class="text-gray-300 leading-relaxed">以上文件名是实施建议，不是已经存在的API。原<code>exploration_residents.json</code>三条配置及原lines不改，原<code>ExplorationDialogue</code>也优先不改；新会话调用其现成<code>play_resident_lines</code>并观察<code>finished</code>。若实现发现必须改通用控制器，应先证明现有接口不足并审查消费者，不能直接重写共用输入层。</div>
+        <div class="text-gray-300 leading-relaxed">数据只需要：地点键、node_name、npc_id、两项本地稳定choice_id、两项玩家文字、两项NPC反馈。告辞固定为退出动作，不伪成第三句NPC反馈。choice_id仅用于本次按钮路由，不写Story、SQL、GameState或文件；重复/空ID、非两项数据或空正文均拒绝打开新菜单，原对白仍可正常显示。字段不是可执行条件表达式，显示文本不作为脚本、Dialogic命令或效果解析。</div>
+        <div class="text-gray-300 leading-relaxed">来源应同时核当前原村庄场景<code>res://scene/map/village_scene.tscn</code>、真实current_scene实例、当前地点chen_hui_gate、真实安装节点与其resident_config/resident_location_key/npc_id；不能只检查GameState地图字符串。未来私QA宿主不得伪scene_file_path通过正式入口验证；纯会话单元与真实村庄集成分别报告证据。</div>
+        <div class="font-bold text-amber-200 text-[11px] pt-1">状态与锁的交接</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">阶段</th><th class="py-1 pr-2">允许动作</th><th class="py-1 pr-2">转移或退休</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">原对白中</td><td class="py-1 pr-2">原揭示/翻页/取消</td><td class="py-1 pr-2">正常结束转等待释放；取消直接退休</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">等待释放</td><td class="py-1 pr-2">维持本会话输入锁，等待确认/E/鼠标旧按压释放</td><td class="py-1 pr-2">新独立输入才可选择；取消或来源失效退休</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">选择窗</td><td class="py-1 pr-2">两项回应、告辞、关闭/取消</td><td class="py-1 pr-2">回应只接受一次并先关闭旧窗；其余退休</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">反馈中</td><td class="py-1 pr-2">原揭示/翻页/取消</td><td class="py-1 pr-2">无论自然结束或取消，都退休，不再弹选择窗</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">已退休</td><td class="py-1 pr-2">不接受任何回调</td><td class="py-1 pr-2">无下一轮；重访创建新会话</td></tr>
+          </tbody>
+        </table></div>
+        <div class="text-gray-300 leading-relaxed">已核<code>ExplorationDialogue._on_ended()</code>的顺序：先移除原<code>exploration_dialogue_active</code>，清理布局/临时角色，再同步发<code>finished</code>。因此未来会话应在该同步回调中先核身份和是否自然结束，再立即接管原交互锁；实际建窗可以延期，但不能到延期建窗时才首次加锁。这样不把原对白结束至建窗间隙暴露为可移动/可开菜单的一帧。</div>
+        <div class="text-gray-300 leading-relaxed">这一交接仅在本会话捕获的原控制器、一次性结束回调归属、预期结束代次及当前阶段仍匹配（原timeline结束时已清空，不与开始引用直接比较）时成立，不能把任意一次<code>finished</code>当作原对白结束。如果同步回调中已有别的会话抢先占用或上下文变化，应退休，不抢锁或修改新会话。会话应保存独立不透明token，在交接点和清理点核归属；不能仅凭一个布尔meta判断锁是谁的。</div>
+        <div class="text-gray-300 leading-relaxed">选择回应时先标记该选择已消费、关闭并脱离旧选择窗，然后重核来源，再调用同一个真实NPC的<code>play_resident_lines</code>。旧选择窗的<code>_exit_tree</code>不得无条件remove_meta；会话状态已经交给反馈后，旧窗只能清自己。反馈仍由原控制器清自己的锁，之后的会话清理不再清可能属于新对白的锁。不同步直接连用“旧窗queue_free→新对白”，避免旧窗延迟退树误删新锁。</div>
+        <div class="text-gray-300 leading-relaxed">原NPC的<code>try_interact()</code>确实同时检查Dialogic.current_timeline与<code>exploration_dialogue_active</code>；村庄移动、房门和菜单也依赖原锁链。新token只用于证明归属，不要求全地图改读另一套锁。不能靠增加一个没人读取的新meta，就宣称玩家已经被冻结。</div>
+        <div class="font-bold text-amber-200 text-[11px] pt-1">输入行为的设计要求</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 原对白最后一次E、确认或鼠标按压必须先释放。窗口显示后第一次独立按压才算选择；按住不产生自动确认，键盘echo不接受。</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 等待释放时，相关按压仍须被本会话接收并标记已处理，不能漏到原村庄取消菜单或邻近NPC。取消在该阶段直接告辞，不要让用户卡在一个无法退出的空档。</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 三个可聚焦动作构成闭合焦点顺序，默认告辞；Tab/Shift+Tab可遍历，原确认执行当前项，取消/标题关闭等价告辞。左右方向是否切按钮沿所选原生控件约定，不能擅自把移动键映射成选项确认。</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 两条长选项必须完整可见；优先沿已有选择窗样式并把响应按钮做清晰分行，不能硬塞三项到底部窄按钮栏后仅做字符估算。具体窗口宽高和实际焦点仍需未来原生验证，本文不编造像素通过值。</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• NPC原名与两选项只用于本窗，不显示“任务”“奖励”“已完成”等额外UI；选项本身不再作为玩家新角色对白插入，反馈才用原NPC姓名/肖像，避免无来源玩家肖像。</div>
+        <div class="font-bold text-amber-200 text-[11px] pt-1">有界的未来验证顺序</div>
+        <div class="text-gray-300 leading-relaxed">先验证数据表和精确来源拒绝，再验证会话状态，再看真实原生显示；三层证据分开，不把私宿主通过冒称完整村庄玩法验收。</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">用例组</th><th class="py-1 pr-2">必须覆盖的结果</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">3身份×2回应</td><td class="py-1 pr-2">原3句原样先读；对应反馈恰好一句且只出现一次；反馈结束不再弹窗</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">取消四处</td><td class="py-1 pr-2">原对白/等待释放/选择窗/反馈中取消均可退出；取消原对白没有新菜单</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">重访与争用</td><td class="py-1 pr-2">重访可换另一选项；连续E/按住确认/双击只一份会话；其他普通NPC及原服务无新增菜单</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">旧输入穿透</td><td class="py-1 pr-2">键盘最后一次翻页和鼠标最后一次点击均不选择新项；新输入可正常选项/告辞</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">旧会话退休</td><td class="py-1 pr-2">切档、cycle变更、换图、原NPC同名替换、祖先离树/排队删除、控制器更换分别拒绝旧回调</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">锁交接</td><td class="py-1 pr-2">原文结束到建窗不露移动空档；旧窗退树不清反馈锁，旧会话不清新会话锁；取消后恢复原移动/菜单</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">状态与表现</td><td class="py-1 pr-2">无服务/任务/奖励写入；原计时策略保持；六文字完整、姓名/肖像正确、键鼠可退出</td></tr>
+          </tbody>
+        </table></div>
+        <div class="text-gray-300 leading-relaxed">这不是已执行的测试列表，也不要求为每一行生成大型测试框架。实施若获准，仅在仓库外写最小有意义的私QA；最终证据须列实际用例、源SHA/实际资源、PID、私DB正常开闭及profile清理，不能只有“运行成功”结论。</div>
+        <div class="font-bold text-amber-200 text-[11px] pt-1">选择控件的具体取舍与拒绝语义</div>
+        <div class="text-gray-300 leading-relaxed">只读核对<code>ninja_teaching_choice.gd</code>后，建议选择<strong class="text-gray-100">CanvasLayer内的原样式PanelContainer与纵向三按钮结构</strong>，参考其VBox组织，但新建普通回应适配，不实例化教学脚本。该教学窗默认聚焦第一项，未来新窗必须明确改为第三项告辞。相比<code>ConfirmationDialog</code>底部按钮栏，这样三句较长选项更容易分行展示，也避开原生OK默认键可能越过当前焦点确认的问题；仍需实测，而非已证无穿透。这里是游戏内控件，不新增操作系统原生对话框。</div>
+        <div class="text-gray-300 leading-relaxed">键位按项目action绑定处理，不把E/Z等物理键硬编码到新逻辑。上下及Tab/Shift+Tab在三项内闭环，<code>interact</code>/<code>confirm</code>以新的独立按压激活当前项；必须避免同一action既手动激活又由Button默认处理，产生两次pressed。取消action/窗口关闭统一走单次告辞。村庄原<code>menu</code>/<code>cancel</code>都可能开队伍菜单，因此新窗打开或等待释放期间应消费这类输入；Tab作为焦点切换时也要优先于原地图菜单。I/M等原menu输入仅阻止穿透，不重新绑定为话题选择。</div>
+        <div class="text-gray-300 leading-relaxed">鼠标左键只点击实际按钮才选中；窗外遮罩必须实际接收输入，移入不确认，窗外点击不触发寻路或其他NPC。选项按下与随后释放也属于旧选择输入，不能让它继续推进刚打开的反馈；这需要选择→反馈也有独立输入门控，不能只防原文→选择的第一次交接。</div>
+        <div class="text-gray-300 leading-relaxed">普通入口的返回语义必须分清：</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">判定</th><th class="py-1 pr-2">普通入口后续行为</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">不是候选身份或未启用此可选方案</td><td class="py-1 pr-2">沿原普通<code>_show_lines</code></td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">是候选、上下文仍有效，但候选数据坏/缺失</td><td class="py-1 pr-2">保原对白，放弃可选部分；不影响原交谈</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">已被候选会话接管</td><td class="py-1 pr-2">不再重复调用原<code>_show_lines</code></td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">候选会话已失效/退场/换档</td><td class="py-1 pr-2">退休并视为本次已处理，不回落旧来源原对白</td></tr>
+          </tbody>
+        </table></div>
+        <div class="text-gray-300 leading-relaxed">不能把全部拒绝都压成同一个false，再由caller无条件补<code>_show_lines</code>：那会在换档后重新给新档打开旧村民对白。未来可用明确返回枚举，或把“是否接管”和“会话内部是否成功”分开；这是小接口选择，由实现者在不扩大公共接口的前提下决定。</div>
+        <div class="text-gray-300 leading-relaxed">以上补充由只读代理核选择窗/村庄输入链，root核锁顺序、实际场景路径与入口后备分支；没有启动引擎、修改产品或测量按钮像素。当前交付仍是候选设计。</div>
+        <div class="text-gray-300 leading-relaxed">实施授权覆盖：真人先回复保持只设计，随后对同一问题最新回复“按候选稿实施这三位NPC的可选回应”；以最新答复为准，当前三人六回应实施已获授权。上述“未实现”保留为设计历史，交付状态以后续验证记录为准。</div>
+        <div class="text-gray-300 leading-relaxed">交付差异：原Dialogue缺乏带归属的锁释放，因此最终新增可选modal_lock_token（null默认保旧行为），这是设计中允许在确证接口不足后做的最小接点；其余按两新脚本与普通入口单处分流。实际19组原生加独立3组入口/生命周期分别通过，已确认两P2修闭；不代表未来验收表所有组合都已穷尽。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.20「续作细化：最小接入面与会话流程」全节原文照录（含建议改动面、状态与锁的交接、输入行为、验证顺序与选择控件取舍）；代码块按原文照录。不建立关系值或任务义务。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol20-portal-appendix-b-original>
           <div class="font-bold text-cyan-100 text-[11px]">附录 B：门户站点对照：10 批次双选台账（非引擎运行时）</div>
           <div class="text-gray-400 italic">官网场景页工坊（v2.2.358，#sky-city-npc-studio）居民页签对照本卷 A.1。它是可过滤的选项文本卡，<strong class="text-gray-100">不是</strong>原对白结束后的双选窗、modal_lock_token 交接或单句反馈运行时，也不能把「58 条回应」或页签上的「(29)」写成已在网页可玩。合同仍是：回应只改变本次交谈接下来显示哪句话，不建立关系值或任务义务。docs 索引里若出现「好感度」字样，不能据此写成关系系统已实现。天空之城 15 景对照见《21_SKY_CITY_TOWNS.md》<strong class="text-gray-100">§7</strong>。</div>
