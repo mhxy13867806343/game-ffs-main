@@ -262,6 +262,53 @@
           <div class="text-gray-400">modal_lock_token 状态机以本图为准。官网工坊只在页眉提到该锁名，没有做成会话推演，见 附录 B。</div>
         <div class="text-gray-400 italic">官网双选台账对照见本卷 附录 B。那是可筛选的选项文本卡，不是会话锁或双选运行时。附录标题写 29 位，本表实列 28 行；差异以附录 B 记录为准，本批不改写本表。</div>
         </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs" data-vol20-design-original>
+        <div class="font-bold text-cyan-300 text-sm">💬 VOL.20 文首状态、目的与候选范围、方式比较与建议、建议流程、候选选项与逐字回应（原文照录）</div>
+          <div class="text-gray-300 leading-relaxed">状态：初稿获准只设计，随后真人最新答复明确批准“三位NPC按候选稿实施”。当前实现及私验证已完成，详见验证记录。以下保留提案形成过程；历史“尚未实施/待评审”不覆盖最新授权与交付。源聊天 codex://threads/01a16779-6a49-71c1-87e7-ac0ee780006d。</div>
+          <div class="font-bold text-amber-200 text-[11px] pt-1">目的与候选范围</div>
+          <div class="text-gray-300 leading-relaxed">在刚完成的闲谈扩写之外，让玩家能主动回应现有人物；回应只改变本次交谈接下来显示哪句话，不建立关系值或任务义务。建议第一轮只在宁静村三位无service/after/until的普通居民试点，避免覆盖任务、赠礼、教学、商店与章节人物的原交互。</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">原地点/节点</th><th class="py-1 pr-2">原身份</th><th class="py-1 pr-2">已有事实依据</th><th class="py-1 pr-2">本次建议主题</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">chen_hui_gate / Guard</td><td class="py-1 pr-2">npc_v_guard_gate，守卫雷恩</td><td class="py-1 pr-2">提醒毒蜂、解毒、队伍状态与宿屋</td><td class="py-1 pr-2">回应提醒；关心守门的人</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">chen_hui_gate / OldGuard</td><td class="py-1 pr-2">npc_v_guard_wall，守卫老齐</td><td class="py-1 pr-2">记得停战钟声，希望外出者平安</td><td class="py-1 pr-2">听他谈盼望；回应平安归来</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">chen_hui_gate / Farmer</td><td class="py-1 pr-2">npc_v_farmer，老农李伯</td><td class="py-1 pr-2">土硬、担忧地脉出了问题、修田埂守住种子</td><td class="py-1 pr-2">关心眼前农活；听他谈坚持</td></tr>
+            </tbody>
+          </table></div>
+          <div class="text-gray-300 leading-relaxed">三者原位置、素材、身体、巡游资格与全部原对白保持。没有新人物/新场景；不扩到主线人物，不把参考角色名册当新增清单。</div>
+          <div class="font-bold text-amber-200 text-[11px] pt-1">方式比较与建议</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">方式</th><th class="py-1 pr-2">玩家体验</th><th class="py-1 pr-2">代价与限制</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">进入交谈先选话题</td><td class="py-1 pr-2">能直达想听的内容</td><td class="py-1 pr-2">改变原默认交谈顺序，普通短对白也要先选，不建议本轮采用</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">原对白正常结束后，提供一次可选回应（建议）</td><td class="py-1 pr-2">原内容完整保留，玩家可以接话或离开</td><td class="py-1 pr-2">多一个可退出的选择窗；需处理输入释放、取消及旧会话退休</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">增加跑腿/帮忙委托</td><td class="py-1 pr-2">能产生持续目标</td><td class="py-1 pr-2">必须定义任务、状态、奖励及存档；超出本候选稿，不进入首轮</td></tr>
+            </tbody>
+          </table></div>
+          <div class="text-gray-300 leading-relaxed">推荐第二种。尚未由真人选定，本文先给出完整可评审的小范围版本；设计通过不等同于获得实现授权。</div>
+          <div class="font-bold text-amber-200 text-[11px] pt-1">建议流程</div>
+          <div class="text-gray-300 leading-relaxed pl-3">1. 玩家沿原交谈入口走近 NPC，完整播放该人物当前原对白，原文字和顺序不变。</div>
+          <div class="text-gray-300 leading-relaxed pl-3">2. 只有原对白自然结束，才显示“想再说点什么？”；可选两句回应或“先告辞”。取消原对白不弹选择窗。</div>
+          <div class="text-gray-300 leading-relaxed pl-3">3. 默认焦点为“先告辞”。取消键、关闭按钮和选择告辞都结束会话，不追加台词或产生状态。</div>
+          <div class="text-gray-300 leading-relaxed pl-3">4. 选择一句回应后，原姓名和当前真实NPC肖像显示对应的一句反馈。玩家原生推进读完后直接退出，不再循环弹话题窗。</div>
+          <div class="text-gray-300 leading-relaxed pl-3">5. 再次交谈按同样流程。没有首次奖励、隐藏完成度、已听计数、跨图记忆或后台冷却，不因多次选择改变任何资格。</div>
+          <div class="text-gray-300 leading-relaxed">菜单会增加一次可以立即退出的操作，这是否值得是待真人决定的体验取舍。若不喜欢交谈后再弹窗，可放弃本提案，已完成的原闲谈不受影响。</div>
+          <div class="font-bold text-amber-200 text-[11px] pt-1">候选选项与逐字回应</div>
+          <div class="text-gray-300 leading-relaxed">以下全部为新提案，未写入生产目录；以人物原有语气解释已有事实，不提供新路线、秘密、事件结局或队伍诊断。</div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">人物</th><th class="py-1 pr-2">玩家选项</th><th class="py-1 pr-2">NPC回应</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">雷恩</td><td class="py-1 pr-2">我会先看看同伴的状态。</td><td class="py-1 pr-2">雷恩：准备周全些，路上才少些慌张。别嫌我啰嗦。</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">雷恩</td><td class="py-1 pr-2">你守门时也多保重。</td><td class="py-1 pr-2">雷恩：好，我记着。你们在外头也照应着彼此。</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">老齐</td><td class="py-1 pr-2">您最盼望什么？</td><td class="py-1 pr-2">老齐：盼出去的人平安回来。这句话简单，守门时却总会想起。</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">老齐</td><td class="py-1 pr-2">我会记得平安回来。</td><td class="py-1 pr-2">老齐：好。这话我爱听，走远了也别忘。</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">李伯</td><td class="py-1 pr-2">土这么硬，您还要忙吗？</td><td class="py-1 pr-2">李伯：总得先把田埂修好。能稳住一点是一点，急也不能把种子急出来。</td></tr>
+              <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">李伯</td><td class="py-1 pr-2">您也歇一会儿吧。</td><td class="py-1 pr-2">李伯：知道啦。手上这点事慢慢做，总比光站着发愁强。</td></tr>
+            </tbody>
+          </table></div>
+          <div class="text-gray-300 leading-relaxed">“我会……”只是一句玩家对白，不写承诺旗标、接任务或检查玩家是否履约。选“看看状态”不自动打开菜单、不检查实际状态、不恢复HP/MP或解除异常；“歇一会儿”不执行休息、时间推进或消费。李伯回应只描述既有田埂农活，不创建可执行修田动作。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.20 文首状态至「候选选项与逐字回应」原文照录；文内链接只保留文字。回应只改变本次交谈接下来显示哪句话，不建立关系值或任务义务；展示原文不表示会话运行时。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol20-portal-appendix-b-original>
           <div class="font-bold text-cyan-100 text-[11px]">附录 B：门户站点对照：10 批次双选台账（非引擎运行时）</div>
           <div class="text-gray-400 italic">官网场景页工坊（v2.2.358，#sky-city-npc-studio）居民页签对照本卷 A.1。它是可过滤的选项文本卡，<strong class="text-gray-100">不是</strong>原对白结束后的双选窗、modal_lock_token 交接或单句反馈运行时，也不能把「58 条回应」或页签上的「(29)」写成已在网页可玩。合同仍是：回应只改变本次交谈接下来显示哪句话，不建立关系值或任务义务。docs 索引里若出现「好感度」字样，不能据此写成关系系统已实现。天空之城 15 景对照见《21_SKY_CITY_TOWNS.md》<strong class="text-gray-100">§7</strong>。</div>
