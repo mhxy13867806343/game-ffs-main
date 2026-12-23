@@ -524,6 +524,23 @@
         <div class="text-gray-300 leading-relaxed">独立origin_temple cave来源，不伪装story：正式scene/script/map、根Player=_player、snapshot owner同当前party且cycle一致、无有效puzzle overlay。原story/interior/village准入保持，未知kind拒绝。私夹具在入树前已读intro/无puzzle/安全落点，ready同步冻结host及已有子树physics，防首个physics明怪接触；只会话_process和显示，不自然跑图。退出先释放cave再恢复快照，防旧退出覆盖。生产不加冻结机制，原对话锁已有移动/接触/入口保护。</div>
         <div class="text-[10px] text-gray-500">按 VOL.20「连续第八批：神殿两位普通侍童」全节原文照录。不建立关系值或任务义务，不裁定 28 与 29。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol20-batch9-original>
+        <div class="font-bold text-teal-300 text-sm">🏘️ VOL.20 连续第九批：三个无全局ID普通居民（原文照录）</div>
+        <div class="font-bold text-amber-200 text-[11px] pt-1">连续第九批：三个无全局ID普通居民</div>
+        <div class="text-gray-300 leading-relaxed">疏散书记/停钟看守/泥板抄录员的资格、六文案与内部复合索引方案交叉审闭；三个node在当前maps/interactables各唯一。LOCAL_RESPONSES按固定location/node存，不新增npc_id或修改原目录。候选识别以内部显式node名单为先，任意来源/身份失败返回已接管，不fallback旧对白；未列入人物保持原路。资格严格要求无npc_id字段与metadata、无服务/阶段/物件，固定location下唯一canonical且source全守卫通过，持续_live沿冻结location核验。旧for_resident API/RESPONSES与token/owner/输入锁不变。</div>
+        <div class="text-gray-300 leading-relaxed">疏散书记（empire_capital/EvacuationClerk；原无npc_id）：</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「问名字时，你很耐心。」→「书记：我想听人把自己的名字说清。多等一会儿，也比催得他更慌好。」</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「你把人放在财产前头。」→「书记：是啊。纸上能列许多项，心里这个先后，可不能含糊。」</div>
+        <div class="text-gray-300 leading-relaxed">停钟看守（empire_capital/Clockkeeper；原无npc_id）：</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「钟停着，你还这么仔细。」→「看守：手上有这点熟悉的事，心里才不至于乱转。慢慢做，我也能慢慢定下来。」</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「你很惦记这口钟。」→「看守：惦记啊。看惯了的东西，哪能说不在意就不在意。我只是舍不得敷衍它。」</div>
+        <div class="text-gray-300 leading-relaxed">泥板抄录员（house:PalaceSideHall/PalaceCopyist；原无npc_id）：</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「肩膀僵了就歇一歇。」→「抄录员：是该歇歇。心里惦着末尾那几个字，身子倒先提醒我慢一点。」</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「字写到末尾也不能含糊。」→「抄录员：最怕前头认真，临了却图省事。越到末尾，我越想把那股急劲按住。」</div>
+        <div class="text-gray-300 leading-relaxed">抄录员location为house:PalaceSideHall，原map仍chen_hui_palace，不混用。回复不登记/修钟/抄录，不添历史、撤离、谜题或安全结局。未来同node多location须由内部正式宿主选唯一候选或拒绝，不能按显示名或metadata猜准入；本批未扩泛化行为。</div>
+        <div class="text-gray-300 leading-relaxed">第九批实施补充：输入与owner/cycle语义保持，新增失效反馈检查发现旧token读取诊断与撤token孤锁。按有效RED修退休：has_meta先读；无token也仅在确证精确旧窗口/等待阶段时清自有bool，外来token/新B不动。Controller仅has_meta短路，默认普通对白行为保持。独审与三阶段撤token/两B保锁绿测闭，不以消诊断冒孤锁已修。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.20「连续第九批：三个无全局ID普通居民」全节原文照录。不建立关系值或任务义务，不裁定 28 与 29。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol20-portal-appendix-b-original>
           <div class="font-bold text-cyan-100 text-[11px]">附录 B：门户站点对照：10 批次双选台账（非引擎运行时）</div>
           <div class="text-gray-400 italic">官网场景页工坊（v2.2.358，#sky-city-npc-studio）居民页签对照本卷 A.1。它是可过滤的选项文本卡，<strong class="text-gray-100">不是</strong>原对白结束后的双选窗、modal_lock_token 交接或单句反馈运行时，也不能把「58 条回应」或页签上的「(29)」写成已在网页可玩。合同仍是：回应只改变本次交谈接下来显示哪句话，不建立关系值或任务义务。docs 索引里若出现「好感度」字样，不能据此写成关系系统已实现。天空之城 15 景对照见《21_SKY_CITY_TOWNS.md》<strong class="text-gray-100">§7</strong>。</div>
