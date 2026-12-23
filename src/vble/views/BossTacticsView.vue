@@ -937,6 +937,276 @@
             </div>
             <div class="text-[10px] text-gray-500">按 VOL.19 §15.1 / §15.2 / §14 原文展示；验收条目只是清单，不代表已通过验收。§15.1 第 6 行“封印时伤害减半”与 §9.2“自爆伤害削减 60%”仍并存，本卡不裁定。</div>
           </div>
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-sky-500/40 space-y-2 lg:col-span-2" data-vol19-gdscript-drafts-original>
+            <div class="font-bold text-sky-300">十三、GDScript 数据契约与核心系统草案（原文照录）</div>
+            <div class="text-gray-300 text-[11px]">以下代码遵循项目现有 QFramework、companion 脚本架构及中文注释规范。</div>
+            <div class="font-bold text-sky-200 text-[11px]">13.1 六大形态数据定义与随机流转调度器 (<code>boss_form_controller.gd</code>)</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">class_name BossFormController
+extends Node
+## 管理骷髅与死神的形态属性流变、随机切换与克制加价计算
+
+enum FormType {
+	NEUTRAL_DEFAULT = 0, # 默认平衡形态
+	PYRE_FIRE = 1,       # 火之形态
+	ABYSSAL_WATER = 2,   # 水之形态
+	STORM_WIND = 3,      # 风雷形态
+	GEODE_EARTH = 4,     # 大地形态
+	EREBUS_DARK = 5      # 幽暗形态
+}
+
+var current_form: FormType = FormType.NEUTRAL_DEFAULT
+var boss_actor: Node = null
+
+# 元素抗性与弱点加价表配置
+const FORM_ELEMENT_TAX := {
+	FormType.NEUTRAL_DEFAULT: {"fire": 1.0, "water": 1.0, "thunder": 1.0, "earth": 1.0, "dark": 1.0, "holy": 1.0},
+	FormType.PYRE_FIRE:       {"fire": 0.2, "water": 2.5, "thunder": 1.0, "earth": 1.0, "dark": 1.0, "holy": 1.0},
+	FormType.ABYSSAL_WATER:   {"fire": 1.0, "water": 0.2, "thunder": 2.5, "earth": 1.0, "dark": 1.0, "holy": 1.0},
+	FormType.STORM_WIND:      {"fire": 1.0, "water": 1.0, "thunder": 0.2, "earth": 2.5, "dark": 1.0, "holy": 1.0},
+	FormType.GEODE_EARTH:     {"fire": 2.5, "water": 1.0, "thunder": 1.0, "earth": 0.2, "dark": 1.0, "holy": 1.0},
+	FormType.EREBUS_DARK:     {"fire": 1.0, "water": 1.0, "thunder": 1.0, "earth": 1.0, "dark": -1.0, "holy": 3.0} # -1.0 表示吸收
+}
+
+
+# 方法：roll_random_form，在战斗环境中完全随机抽取切换下一个形态
+func roll_random_form() -&gt; FormType:
+	var candidate_pool: Array[FormType] = []
+	for form_val in FormType.values():
+		if form_val != current_form:
+			candidate_pool.append(form_val)
+			
+	# 从排除当前形态的候选池中随机抽取
+	var next_form: FormType = candidate_pool[randi() % candidate_pool.size()]
+	apply_form(next_form)
+	return next_form
+
+
+# 方法：apply_form，应用形态变化与属性抗性刷新
+func apply_form(new_form: FormType) -&gt; void:
+	current_form = new_form
+	var tax_table: Dictionary = FORM_ELEMENT_TAX.get(current_form, {})
+	
+	if boss_actor != null:
+		boss_actor.set_element_multipliers(tax_table)
+		boss_actor.play_form_shift_vfx(current_form)</pre>
+            <div class="font-bold text-sky-200 text-[11px]">13.2 召唤与分身调度器 (<code>boss_summon_and_clone_manager.gd</code>)</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">class_name BossSummonAndCloneManager
+extends Node
+## 管理从者召唤、全图鉴魔物、往昔 Boss 亡魂及分身体型容积与伤害隔离
+
+# 引用战斗场景体型容量配置
+const BODY_SIZE_LIMITS := {
+	"tiny": 10,
+	"small": 10,
+	"medium": 6,
+	"large": 4,
+	"giant": 3,
+	"boss": 2,
+}
+
+var active_clones: Array[Node] = []
+var active_summons: Array[Node] = []
+var original_boss: Node = null
+
+
+# 方法：can_summon_enemy，检查当前战区网格是否有足够空位容纳新单位
+func can_summon_enemy(body_size: String) -&gt; bool:
+	var max_capacity: int = int(BODY_SIZE_LIMITS.get(body_size, 2))
+	var current_count: int = 1 + active_clones.size() + active_summons.size()
+	return current_count &lt; max_capacity
+
+
+# 方法：summon_past_boss_echo，召唤往昔已被击败的 Boss 亡魂
+func summon_past_boss_echo(past_boss_id: String) -&gt; Node:
+	if not GameState.has_defeated_boss(past_boss_id):
+		return null
+	if not can_summon_enemy("large"):
+		return null
+		
+	var echo_instance := preload("res://gdscripts/scene/battle/echo_boss_actor.gd").new()
+	echo_instance.init_as_echo(past_boss_id, 0.4) # 40% 血量继承
+	active_summons.append(echo_instance)
+	return echo_instance
+
+
+# 方法：on_actor_damaged，核心伤害隔离网关：确保打到分身绝对不扣除本体 HP
+func on_actor_damaged(target_actor: Node, raw_damage: int, damage_type: String) -&gt; void:
+	if target_actor == original_boss:
+		# 真实命中本体，扣除 Boss 主生命值
+		_apply_damage_to_original(target_actor, raw_damage, damage_type)
+	elif target_actor in active_clones:
+		# 命中的是分身：仅削减该分身属性与血量，绝对隔离本体
+		_apply_damage_to_clone_only(target_actor, raw_damage, damage_type)
+	else:
+		# 命中的是普通召唤物或往昔 Boss 幻影
+		target_actor.take_damage(raw_damage)
+
+
+func _apply_damage_to_clone_only(clone_actor: Node, damage: int, _damage_type: String) -&gt; void:
+	clone_actor.hp = maxi(clone_actor.hp - damage, 0)
+	clone_actor.show_damage_number(damage, "CLONE_HIT")
+	if clone_actor.hp &lt;= 0:
+		active_clones.erase(clone_actor)
+		clone_actor.play_dissolve_and_free()
+
+
+func _apply_damage_to_original(boss_actor: Node, damage: int, damage_type: String) -&gt; void:
+	boss_actor.hp = maxi(boss_actor.hp - damage, 0)
+	boss_actor.show_damage_number(damage, "CRITICAL_BOSS_HIT")</pre>
+            <div class="font-bold text-sky-200 text-[11px]">13.3 临界亡语自爆控制器 (<code>boss_death_detonation.gd</code>)</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">class_name BossDeathDetonation
+extends Node
+## 处理 Boss 死亡时的临界全屏殉爆机制，波及全员存活主角
+
+signal party_wiped_out
+signal survived_explosion
+
+
+# 方法：execute_death_throes_explosion，Boss 死亡瞬间触发
+func execute_death_throes_explosion(boss_actor: Node, party_members: Array[Node], is_pacified: bool) -&gt; void:
+	if is_pacified:
+		# 若通过剧情抉择达成和解，和平消散，不触发自爆
+		return
+		
+	# 播放全屏核爆/灵魂碎裂特写动画与音效
+	boss_actor.play_death_detonation_fx()
+	
+	var base_atk: int = int(boss_actor.stats.get("magic_attack", 200))
+	var has_survivor: bool = false
+	
+	for hero in party_members:
+		if hero.is_alive():
+			# 只要活着的主角，全员强制承受巨额爆炸伤害
+			var max_hp: int = int(hero.stats.get("max_hp", 1000))
+			var explode_dmg: int = int(max_hp * 0.4) + int(base_atk * 1.2)
+			
+			# 考虑护盾/魔抗减免
+			if hero.has_status("protect") or hero.has_status("shell"):
+				explode_dmg = int(explode_dmg * 0.6)
+				
+			hero.apply_damage_direct(explode_dmg)
+			hero.show_damage_number(explode_dmg, "DEATH_EXPLOSION")
+			
+			if hero.is_alive():
+				has_survivor = true
+				
+	if not has_survivor:
+		party_wiped_out.emit()
+	else:
+		survived_explosion.emit()</pre>
+            <div class="font-bold text-sky-200 text-[11px]">13.4 动态随机「五匙洗牌」解谜处理器 (<code>five_keys_mystery_resolver.gd</code>)</div>
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">class_name FiveKeysMysteryResolver
+extends Node
+## 调度骷髅与死神的战利品结算、点数结算与完全随机五匙洗牌算法
+
+# 钥匙生成模板库
+const KEY_NAME_TEMPLATES := [
+	"古朴骨纹钥匙",
+	"幽冥雕纹钥匙",
+	"深渊青铜钥匙",
+	"黑铁锁魂钥匙",
+	"原质冥玉钥匙"
+]
+
+# 运行时保存本局动态随机指定的真钥匙索引 (0 ~ 4)
+var active_true_key_index: int = -1
+
+
+# 方法：generate_boss_rewards，生成带随机洗牌钥匙的战利品
+func generate_boss_rewards(boss_id: String, choice_option: int) -&gt; Dictionary:
+	var spp: int = 20
+	var ap: int = 160
+	var exp_val: int = 30000
+	var gold: int = 15000
+	
+	match choice_option:
+		1: # 【是】和解
+			spp = 40
+			ap = 80
+			exp_val = 12000
+			gold = 5000
+		2: # 【否】死战
+			spp = 20
+			ap = 160
+			exp_val = 30000
+			gold = 15000
+		3: # 【第三解】封印
+			spp = 30
+			ap = 120
+			exp_val = 20000
+			gold = 8000
+			
+	# 🎲 完全随机抽取 1 个槽位作为真钥匙 (0 ~ 4)
+	active_true_key_index = randi() % 5
+	
+	var generated_keys: Array[Dictionary] = []
+	for i in range(5):
+		var is_true: bool = (i == active_true_key_index)
+		var key_dict := {
+			"key_slot": i,
+			"key_id": "abyss_ancient_key_%d" % i,
+			"display_name": KEY_NAME_TEMPLATES[i],
+			"is_genuine": is_true,
+			"hint_text": "入手冰凉彻骨，正面刻有双蛇衔尾骨纹。" if is_true else _get_random_fake_hint()
+		}
+		generated_keys.append(key_dict)
+		
+	return {
+		"spp": spp,
+		"ap": ap,
+		"exp": exp_val,
+		"gold": gold,
+		"story_items": ["stone_of_transmigration"],
+		"materials": [
+			{"id": "nether_bone_dust", "count": 4},
+			{"id": "reaper_soul_fragment", "count": 1},
+			{"id": "abyssal_mithril_thread", "count": 5},
+			{"id": "void_crystal", "count": 1}
+		],
+		"keys": generated_keys
+	}
+
+
+func _get_random_fake_hint() -&gt; String:
+	var fake_hints: Array[String] = [
+		"手感过分轻浮，接缝隐约有铅斑与硫磺味。",
+		"通体干涸血渍，齿痕参差不齐，掌心发烫。",
+		"看似平凡的铁锈内侧，雕刻着自爆聚能符文。",
+		"通体幽蓝半透明如虚无鬼火，没有实体重量。"
+	]
+	return fake_hints[randi() % fake_hints.size()]
+
+
+# 方法：try_unlock_vault_gate，尝试开启深渊宝库大门 (校验是否为本局 roll 出的真钥匙)
+func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -&gt; Dictionary:
+	var result := {}
+	
+	if selected_key_slot == active_true_key_index:
+		# 匹配到当前随机真钥匙，成功打开主宝库
+		result["success"] = true
+		result["message"] = "双蛇古纹契合！幽冥宝库大门轰然开启！"
+		result["rewards"] = ["reaper_transmigration_robe", "holy_judge_greatsword"]
+		# 二次点数大爆发奖励
+		result["bonus_spp"] = 50
+		result["bonus_team_ap"] = 100
+		result["bonus_gold"] = 20000
+	else:
+		# 使用假钥匙，触发锁孔防爆陷阱
+		result["success"] = false
+		result["message"] = "锁孔卡死！毒雾与机关爆发，钥匙化为碎片！"
+		
+		# 扣除全员存活队员 35% HP 并附加猛毒
+		for hero in party_members:
+			if hero.is_alive():
+				var dmg: int = int(hero.stats.get("max_hp", 1000) * 0.35)
+				hero.apply_damage_direct(dmg)
+				hero.apply_status_effect("poison", 3)
+				
+		result["spawn_ambush"] = true # 触发 2 具黑铁骷髅伏兵
+		
+	return result</pre>
+            <div class="text-[10px] text-gray-500">按 VOL.19 §十三 原文照录（含 13.1～13.4 四段 GDScript 草案代码块）；这是设计草案，不是引擎运行时。</div>
+          </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-500/40 space-y-2 lg:col-span-2" data-vol19-dual-identity>
             <div class="font-bold text-slate-200">§2 双重身份设计：NPC 探索与 Boss 战役（原文展示）</div>
             <div class="text-gray-300 text-[11px]">骷髅与死神在游戏内具备完整的生命周期与身份转换逻辑：</div>
