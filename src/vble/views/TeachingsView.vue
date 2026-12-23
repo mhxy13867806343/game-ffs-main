@@ -332,6 +332,18 @@
             <div class="text-gray-300 leading-relaxed">以下为批准前完整合同正文，原批准快照见 ninja-teaching-v1/APPROVED_CONTRACT.md；正文“候选/待批”仅保留原决策历史，不是当前未答问题。</div>
           <div class="text-[10px] text-gray-500">按 VOL.15 文首「2026-10-18 最新闭合」两段规则原文与其后说明句照录；中间的测试与提交记录段是实现日志，不在此展示。</div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol15-verification-log-original>
+          <div class="font-bold text-teal-300 text-sm">🧪 VOL.15 文首「2026-10-18 最新闭合」中的测试与提交记录三段（原文照录，点击展开）</div>
+          <details class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
+            <summary class="cursor-pointer font-bold text-teal-200">展开测试与提交记录原文</summary>
+            <div class="mt-2 space-y-1.5">
+      <div class="text-gray-300 leading-relaxed">ROOT最终私DB producer14801十三脚本59/59、GUT2627，闭PID/profile/project后封存四原件SHA，新PID14903消费1/1、145，合计60不同用例/2772断言，最终两组零引擎诊断。新功能25例、另35邻域；不是全项目回归。来源是实际RenWu E+LearnButton；两份武器明确由私夹具种入，保存host明确synthetic API。consumer实际LoadSave回调、interrupt/auto CFG load+resume、生产队伍构造→模型五术/双击，再换旧旗拒缓存，无重授。原件前后SHA exact。SQL8/全GS变量/meta/Story/9bytes/auto/scene恢复，8个GUT PID与私profile/QA project闭合；3299受测源对MAIN exact。runner original22_exact指本轮授权后的即时保护快照，不是旧22全未改，早组false原样留存。</div>
+      <div class="text-gray-300 leading-relaxed">红9655功能缺失、11523测试误认禁魔MP、12612百科持有派生旗过强断言、13376旧菜单缓存及新测试缺字段诊断、14596新增类型推断parse+旧私目录guard/2孤儿均原样保存；最终显式bool/测试修正与codex-spp私目录后闭合，不抹历史。两次standalone check-only不构成autoload编译成功，以最终actual GUT为准。证据docs/verification/ninja-teaching，全部DB/CFG/log/payload及完整源freeze仅/tmp/codex-ninja-implementation-20261018。两代理交叉终审无具体阻断并停写。</div>
+      <div class="text-gray-300 leading-relaxed">本轮仅本地实现提交，新HEAD以Git为准，branch codex/minimal-2d-scene-foundation；origin最后实核648e0148，未push新工作。不自然主线/移动/遭遇/Boss/自然正式槽/Title Continue/视觉验收/Ready，不覆盖旧7060音频。主线暂停/累计16(known11+清理未知)、缺5密西迪亚课暂不开、新资产暂停/不弹窗/不真人档/不æ§è¿ç¨或force保持。always有效，批准功能及必要QA已完成；有界待办复查未见本范围确证缺陷，其他既有未完项受上述产品边界约束，不自行扩大范围或刷重复验证。实际quota/平台阻断按既有授权尽可能MD/commit/push origin核同步；不猜额度低。下方待方向/参数均为已解除历史。</div>
+            </div>
+          </details>
+          <div class="text-[10px] text-gray-500">按 VOL.15 文首「2026-10-18 最新闭合」中此前未展示的三段测试与提交记录原文照录。这是隔离验证与本地提交记录，原文已说明不是全项目回归，也不构成自然主线或视觉验收。</div>
+        </div>
         <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol15-candidate-contract-original>
           <div class="font-bold text-teal-300 text-sm">🥷 VOL.15 批准前完整合同正文「真双持与五门永久忍术：v1完整实施候选」§1～§7（原文照录，点击展开）</div>
           <details class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
