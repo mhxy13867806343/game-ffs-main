@@ -332,6 +332,74 @@
             <div class="text-gray-300 leading-relaxed">以下为批准前完整合同正文，原批准快照见 ninja-teaching-v1/APPROVED_CONTRACT.md；正文“候选/待批”仅保留原决策历史，不是当前未答问题。</div>
           <div class="text-[10px] text-gray-500">按 VOL.15 文首「2026-10-18 最新闭合」两段规则原文与其后说明句照录；中间的测试与提交记录段是实现日志，不在此展示。</div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol15-candidate-contract-original>
+          <div class="font-bold text-teal-300 text-sm">🥷 VOL.15 批准前完整合同正文「真双持与五门永久忍术：v1完整实施候选」§1～§7（原文照录，点击展开）</div>
+          <details class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
+            <summary class="cursor-pointer font-bold text-teal-200">展开批准前合同正文</summary>
+            <div class="mt-2 space-y-1.5">
+      <div class="font-bold text-emerald-300 text-sm">真双持与五门永久忍术：v1完整实施候选</div>
+      <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">方向已选，以下具体参数与新行为待批准；尚未实现。</strong> 真人已选择两部分一起封板、火／水／风／土／雷、告别前刃无本人授课、当前档全队共享。本轮将空缺收敛为一份可整体审阅的候选，不把方向选择当参数批准。起点6de2c0eb，仅文档/静态源核，无引擎、DB、存档、剧情、战斗或新资产操作。</div>
+      <div class="font-bold text-emerald-300 text-sm">1. 来源事实与范围</div>
+      <div class="text-gray-300 leading-relaxed">真实导师shadow_isle/RenWu/npc_i_gekkoh(640,400)，告别ch09_leave_unconfirmed完成后隐藏、同节拍才解锁忍者。现仅原Story交互，五行没有永久术身份，真双持没有副武器消费者。现双刃连击JLV14只做2.55倍率单次物理结算，不充当双持。</div>
+      <div class="text-gray-300 leading-relaxed">已有item31火卷轴450G/基础伤害240、item32水卷轴500G/260仍是原消耗品，不改价格、伤害或消费方式。五门新术不借它们登记学习，不改忍者旧5术/职业/JLV/精通继承，不自动接魔法剑、乱打、跳跃、反击双持或源氏护手新权限。英灵共享仍限原两术，使用独立忍者教学命名空间。</div>
+      <div class="font-bold text-emerald-300 text-sm">2. 教学操作、归属与错过后规则（候选）</div>
+      <div class="text-gray-300 leading-relaxed pl-3">• 精确窗口：ch09_two_stories已完成、ch09_leave_unconfirmed未完成；不要求忍者职业解锁。核真实current生产地图/Player/唯一NPC配置和位置、距离遮挡、无转场或对白锁。</div>
+      <div class="text-gray-300 leading-relaxed pl-3">• 在该NPC用现有对白能力提供窄选择“学习传承／继续原剧情／离开”。<strong class="text-gray-100">学习分支完成或拒绝均直接返回</strong>，不fallthrough原推进；取消不写旗、不推进。原剧情分支沿原服务，不改人物离场或胜利奖励。必要教学选择不扩成通用新菜单系统。</div>
+      <div class="text-gray-300 leading-relaxed pl-3">• 一次免费学习二刀流及五术，0G、不消耗卷轴、不发武器/补给、不花JP、不改职业。当前档全队（含后备及以后回队者）共享，可跨当前职业使用，仅此被动和五术；不额外加等级/JLV门槛。</div>
+      <div class="text-gray-300 leading-relaxed pl-3">• 六个独立严格bool旗：ninja_teaching_v1_dual_wield、ninja_teaching_v1_fire/water/wind/earth/thunder。只有bool true已学，缺失/false/数字/文字/null/字典/数组均未学，不能用总flag开放任意技能。真实成功教学fresh export后一次合并六旗，其他raw字段保持；重复幂等，部分已学可在合法来源补齐。</div>
+      <div class="text-gray-300 leading-relaxed pl-3">• <strong class="text-gray-100">本轮无战后补授。</strong> 已告别旧档没有六旗就保持未学，不据忍者解锁、胜利、族长证言、烟雾弹/晶核或卷轴倒推，不复活/留住老师。已学档照常保留；新周目按Story重置，无账号永久池。若需战后补授，要另定来源，不能藏进实现。</div>
+      <div class="font-bold text-emerald-300 text-sm">3. 真双持首版：明确四武器名单（候选）</div>
+      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+        <thead><tr class="text-emerald-200 border-b border-slate-700"><th class="py-1 pr-2">ID</th><th class="py-1 pr-2">武器</th><th class="py-1 pr-2">现攻击</th><th class="py-1 pr-2">该手命中属性／现有被动</th></tr></thead>
+        <tbody>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">2003</td><td class="py-1 pr-2">秘银匕首</td><td class="py-1 pr-2">10</td><td class="py-1 pr-2">无属性</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">2004</td><td class="py-1 pr-2">波刃匕首</td><td class="py-1 pr-2">24</td><td class="py-1 pr-2">水；装备物理回避10%</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">2005</td><td class="py-1 pr-2">空气匕首</td><td class="py-1 pr-2">26</td><td class="py-1 pr-2">风</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">2053</td><td class="py-1 pr-2">短剑</td><td class="py-1 pr-2">7</td><td class="py-1 pr-2">无属性</td></tr>
+        </tbody>
+      </table></div>
+      <div class="text-gray-300 leading-relaxed">主手与副手都须在这四ID内，且仍满足原职业/装备限制。四件当前job_limit为空、two_hand=false；<strong class="text-gray-100">这是首版新增政策，不是所有单手武器已开放双持</strong>。其他41把武器仍按旧规则单持，不改原属性/价格/来源。当前45武器全部有two_hand字段，其中2010/2034/2035/2036/2046为true；不得凭名/类型猜，也不能据false把其余武器自动纳入本轮。舞者替代攻击、草薙追击、盗取等更复杂武器组合不在首版名单内。</div>
+      <div class="font-bold text-amber-200 text-[11px] pt-1">装备与数量</div>
+      <div class="text-gray-300 leading-relaxed">新增party_runtime成员字段offhand_weapon（规范String ID或空），保原weapon与shield字段语义。装备页沿现“左手”区域展示盾或副武器，不出现盾＋双刀三个同时生效的手。新增字段必须接入重建/视图/模型/保存，不能只放宽穿戴函数。</div>
+      <div class="text-gray-300 leading-relaxed">有副手（含封存态）时盾必须空；先正常卸下盾才能装副手，先卸下副手才能装盾，不自动搬移/丢弃装备。副手生效时主手也须四名单；要换名单外主武器先卸副手。没有副手时原单持/双手武器规则保持。</div>
+      <div class="text-gray-300 leading-relaxed">新穿戴副手要本档strict true资格并从背包实扣1；换装退旧1，满9999堆叠放不回则整笔拒绝，库存/槽/资格不变。卸下不要求仍已学。同ID两手要两份实体：背包2→主手后1→副手后0；读档直接恢复已保存库存和两槽，绝不再次扣/补发。同ID原槽无变化为幂等，不因撤权使旧物品消失。</div>
+      <div class="font-bold text-amber-200 text-[11px] pt-1">两手结算与行动</div>
+      <div class="text-gray-300 leading-relaxed pl-3">• 仅正常手动/自动“攻击”两击，主手→副手，各1.0普通攻击倍率、0MP；整次只花一次普通ATB行动/加一次体力/走一次原普攻敌方反击与胜败奖励。不能调用两遍public普攻造成双份行动或奖励。</div>
+      <div class="text-gray-300 leading-relaxed pl-3">• 每手分别以“共同裸基础＋非武器装备攻击＋本手武器攻击”对目标当时物防计算；不能两武器加总后再打两次。主/副攻击分开展示，永久基础属性不被改写。</div>
+      <div class="text-gray-300 leading-relaxed pl-3">• 每手只读本手的命中属性和附效：水手不借风手、水风不相乘。各自按原失明/物盾/元素耐弱免吸/阵型/反弹入口算一次。波刃回避作为合法装备常驻效按现effect去重，两把仍10%，不是20%；副手失效不供任何属性/被动。四名单无新增速度/全队光环。</div>
+      <div class="text-gray-300 leading-relaxed pl-3">• 固定同一原目标；主手MISS且双方仍有效可出副手。目标首击已死，或施术者反弹/死亡被动倒地、不能行动、资格或装备计划失效时，停副手，不换另一敌人、不伪造0伤hit凑两击。胜负/死亡回调先正常处理。</div>
+      <div class="text-gray-300 leading-relaxed pl-3">• 非普攻命令（含英灵技/双刃/忍术）、反击、混乱攻击不自动双击；仅沿原主手主动效果，副手不提供第二套技能攻击或元素。后续扩展需独立合同。</div>
+      <div class="font-bold text-emerald-300 text-sm">4. 五门永久术完整参数（候选）</div>
+      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+        <thead><tr class="text-emerald-200 border-b border-slate-700"><th class="py-1 pr-2">新ID</th><th class="py-1 pr-2">名称</th><th class="py-1 pr-2">元素</th><th class="py-1 pr-2">目标</th><th class="py-1 pr-2">结算</th><th class="py-1 pr-2">威力</th><th class="py-1 pr-2">每次MP</th></tr></thead>
+        <tbody>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">tech_ninja_fire_art</td><td class="py-1 pr-2">火遁术</td><td class="py-1 pr-2">fire</td><td class="py-1 pr-2">单个存活敌方</td><td class="py-1 pr-2">元素魔法</td><td class="py-1 pr-2">90</td><td class="py-1 pr-2">18</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">tech_ninja_water_art</td><td class="py-1 pr-2">水遁术</td><td class="py-1 pr-2">water</td><td class="py-1 pr-2">同上</td><td class="py-1 pr-2">元素魔法</td><td class="py-1 pr-2">90</td><td class="py-1 pr-2">18</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">tech_ninja_wind_art</td><td class="py-1 pr-2">风遁术</td><td class="py-1 pr-2">wind</td><td class="py-1 pr-2">同上</td><td class="py-1 pr-2">元素魔法</td><td class="py-1 pr-2">90</td><td class="py-1 pr-2">18</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">tech_ninja_earth_art</td><td class="py-1 pr-2">土遁术</td><td class="py-1 pr-2">earth</td><td class="py-1 pr-2">同上</td><td class="py-1 pr-2">元素魔法</td><td class="py-1 pr-2">90</td><td class="py-1 pr-2">18</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">tech_ninja_thunder_art</td><td class="py-1 pr-2">雷遁术</td><td class="py-1 pr-2">thunder</td><td class="py-1 pr-2">同上</td><td class="py-1 pr-2">元素魔法</td><td class="py-1 pr-2">90</td><td class="py-1 pr-2">18</td></tr>
+        </tbody>
+      </table></div>
+      <div class="text-gray-300 leading-relaxed">90/18参考现fira/thundara的威力/MP，但五术是独立新设计，固定敌方单体、不多选/群体/随机/友伤/场外使用；<strong class="text-gray-100">90不是固定扣90HP，也不是卷轴伤害</strong>。不附异常/穿防/即死/吸魔/持续伤害或额外不死加成。一次成功施放只扣一次18MP/耗一次普通ATB，无双持追加或新咏唱。</div>
+      <div class="text-gray-300 leading-relaxed">按原魔攻/魔防、魔法屏障、属性耐弱免吸、阵型一次及既有魔法/元素增益规则；反射等现魔法适用判据保持。免疫0不强加1，吸收负倍率按maxHP封顶回复。武器攻击力不改成忍术威力；保已有合法魔攻/元素加成，不另造新倍率。沉默/禁魔/不能行动、MP不足、无有效目标、未学、坏索引/伪条目拒绝，不扣MP/记忆或误耗该术行动；自动模式另选合法动作沿原策略，不能把失败当成功施放。</div>
+      <div class="font-bold text-emerald-300 text-sm">5. 菜单与结算接口约束</div>
+      <div class="text-gray-300 leading-relaxed">技能页新增本档已学白名单的“忍术”分组，被动二刀流在装备/能力信息展示而非施法按钮。不把五术放magic_shop/PM/CM或现六剧情技能白名单，也不为教学强改白黑职业规则/魔法购买进度代际。</div>
+      <div class="text-gray-300 leading-relaxed">五术须有专用canonical魔法路由，不能只写category=attack或element后走普通物理。菜单选术、手动/自动动作调度与动画要识别忍术，实际魔法委托在原job_skill扣MP/物理判定之前，费用不双扣。保留五ID经直接magic入口也要严格学习/canonical检查，不用可伪造skip参数绕过。</div>
+      <div class="text-gray-300 leading-relaxed">每次重读当前档学习，canonical重建MP/power/element/effects/目标与范围；id/technique_id/magic_id冲突、未知相似ID、bool/非有限/小数/越界索引、多目标或错侧拒绝，不静默取整或截成第一目标。job_skill调用者只认invalid_job_skill，而magic会返回invalid_magic/not_enough_mp/空结果：适配须统一失败契约及输入解锁，不能空耗行动。旧法术/卷轴/Hero两术各自合同保持。</div>
+      <div class="text-gray-300 leading-relaxed">复用现通用技能/施法/受击反馈与技能名，不新生成五套VFX/音频，不用火效果冒充其他属性，不把本候选当最终视觉批准。</div>
+      <div class="font-bold text-emerald-300 text-sm">6. 三保存、封存与旧档（候选）</div>
+      <div class="text-gray-300 leading-relaxed">新写正式JSON/中断/自动快照统一顶层dual_wield_format_version=1，各角色显式offhand_weapon。版本1接受int1或JSON有限整数float1；bool/文字/null/小数/0/负数/未来版本拒绝。无版本且新字段缺失/规范空字符串为legacy空副手；无版本却非空副手或显式坏字段类型拒绝。旧盾槽不被重新解释成副武器，不擅自清洗无关旧raw字段；不承诺旧程序读取新格式。</div>
+      <div class="text-gray-300 leading-relaxed">任何SQL/Story/runtime/文件修改前，先全量校验待加载档版本、字段类型、固定ID、主副名单/盾互斥及其自身Story学习资格，不读当前A档旗来判断B档。任一坏项整次失败保A档与文件；合法legacy恢复显式清本内存旧副手。恢复不“按装备再扣一次库存”，现库存是背包剩余量，装备各自已占实体；这不宣称能够证明外部篡改存档的历史实有数量。</div>
+      <div class="text-gray-300 leading-relaxed">合法副手而学习缺失/坏bool时，允许以<strong class="text-gray-100">封存态</strong>加载：仍占副手槽、保实体，完全无攻击/属性/元素/回避/附效，可正常卸下；满堆则不卸不丢。封存态也须先卸副手才能装盾，不能借封存状态新穿戴或激活。active由该档strictbool动态派生，不保存可自签active缓存；Story切换后菜单、手计划、魔法与副手被动同步撤权。若新周目按现规则保装备，则同样封存；若原周目规则本来重置装备，仍沿原流程，不新添跨周目学习池。</div>
+      <div class="text-gray-300 leading-relaxed">六旗沿完整Story三档，独立新命名空间；旧档不从忍者/Boss/卷轴/奖励补学。缺旗/坏值/坏整表沿dd8的隔离策略；原英灵/百科权限、旧职业和现有效raw旗值保持。新副手字段/版本是本轮编码合同，不是已完成，也不需改SQL表或MagicPurchaseProgress版本。</div>
+      <div class="font-bold text-emerald-300 text-sm">7. 批准后验收与本轮边界</div>
+      <div class="text-gray-300 leading-relaxed">先验证6固定身份/四武器/五参数及伪来源，再用必要私有fixture测试真实老师选择/取消/重复/未推进Boss；同ID两实体/满堆/盾互斥/双击各手属性与中止、一次行动与反馈；五术每门魔防/耐弱免吸/反射屏障/沉默禁魔/单扣MP/直接入口/伪条目。三档用待加载资格预校验、legacy清副手、封存重载与数量守恒，闭PID后新进程消费原件；回归原单武器/盾、Hero两术及保存邻域。</div>
+      <div class="text-gray-300 leading-relaxed">只做必要隔离验证，不自然主线/遭遇/Boss、不真人档、不新资产；没有原生视觉或自然正式槽/Title Continue资格。本轮不改代码，不运行这些测试。主线暂停/累计16、资产暂停、缺5密西迪亚课暂不开等保持。</div>
+      <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">待一个具体决定：是否采用本文件整套v1候选并进入实现。</strong> 其中四武器范围、新副手/封存策略、免费授课、每手1.0仅普攻、五门90/18等均是本次待批细节；方向三项不再待答。审计原件、逐45武器/五术机器表与ROOT静态核验见ninja-teaching-v1/MANIFEST.json。</div>
+            </div>
+          </details>
+          <div class="text-[10px] text-gray-500">按 VOL.15「真双持与五门永久忍术：v1完整实施候选」标题、开头说明与 §1～§7 原文照录，含四武器名单表与五门永久术参数表。原文说明：正文“候选/待批”仅保留原决策历史，不是当前未答问题；文首「2026-10-18 最新闭合」已写明完整 v1 已实现。</div>
+        </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol15-appendix-a-intro-original>
           <div class="font-bold text-teal-300 text-sm">VOL.15 附录 A：忍者传承 v1 已实现合同速查表（说明原文照录）</div>
           <div class="text-gray-400 italic">本附录仅对正文已批准并完成隔离实现的 <strong class="text-gray-100">忍者传承 v1</strong> 合同条款做结构化速查整理，不修改任何武器范围、倍率、威力、MP 或保存版本。</div>
