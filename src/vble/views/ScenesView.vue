@@ -786,6 +786,31 @@
       </ul>
       <div class="text-[10px] text-gray-500">原文照录 VOL.21 §5。本页不据此新增 650 条图鉴卡片。</div>
     </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol21-static-components-log-original>
+      <div class="font-bold text-violet-300 text-sm">🏙️ VOL.21 §5 备忘后的 2026-10-23 天空之城静态组件与互连记录（原文照录，点击展开）</div>
+      <details class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
+        <summary class="cursor-pointer font-bold text-violet-200">展开 2026-10-23 记录原文</summary>
+        <div class="mt-2 space-y-1.5">
+      <div class="text-gray-300 leading-relaxed">2026-10-23 云上海市静态组件：复用四栋中性闭门立面，55云界及四楼完整墙体，36条公开查询路线已通过；新组件2/2，旧广场限定配置1/1。独立表只追加实际本景，未实施上文规划中的经营牌、商人、货物或入口。完整边界与历史/当前兼容结果见静态台账。</div>
+      <div class="text-gray-300 leading-relaxed">2026-10-23 云霄民居街静态组件：三栋原蓝瓦住宅与花庭，60真实身体、36条公开查询路线，新2/2、7574断言通过；市场/广场各旧首配置独立通过。只有独立组件与布局，不创建居民、门内室或世界连接，见静态台账及验证原件。</div>
+      <div class="text-gray-300 leading-relaxed">2026-10-23 天空圣殿前厅静态组件：八段原石墙与六白金柱，72身体、44公开查询路线，新2/2、9149断言通过，最近旧民居首配置1/1；原三entry保全。不接祭坛/门户或故事功能，见静态台账。</div>
+      <div class="text-gray-300 leading-relaxed">2026-10-23 圣殿大祭坛静态组件：复用晶簇完整台座与四白金柱，63身体、32公开查询路线，新2/2、7421断言通过；前厅旧首配置1/1。原晶簇地图/水晶回调保持，不接恢复、授予、机关或真实入口，见静态台账。</div>
+      <div class="text-gray-300 leading-relaxed">2026-10-23 星辰观测台静态组件：原圆顶楼与星仪、北楼台/连接桥/南观景台，59身体、36公开查询路线，新2/2、8018断言通过；最近旧祭坛首配置1/1。不带学城入口、课程或Lufenia终端操作，见静态台账。</div>
+      <div class="text-gray-300 leading-relaxed">2026-10-23 齿轮动力坞静态组件：两原锅炉与两封闭货箱、机械台地及四向路，62身体、36公开路线，新2/2、7891断言通过；最近旧观测台首配置1/1。不包含完整停泊船、动态齿轮或操船/修理功能，见静态台账。</div>
+      <div class="text-gray-300 leading-relaxed">2026-10-23 以太动力核心静态组件：原仪表与两导管场地，61身体、36公开路线，新2/2、7788断言通过，最近旧动力坞首配置1/1。未接终端、能量机制/奖励或大型动态反应炉美术，见静态台账。</div>
+      <div class="text-gray-300 leading-relaxed">2026-10-23 暴风回廊静态组件：折线石廊、七实墙与两原壁柱，65身体、10公开路线，新2/2、6132断言通过；最近旧以太首配置1/1。无风力/吹退/伤害或暴风准入剧情，详见静态台账。</div>
+      <div class="text-gray-300 leading-relaxed">2026-10-23 云端浮空花园静态组件：原草地、六1倍花坛与两2倍松树，66身体、44公开路线，新2/2、8764断言通过；最近旧回廊首配置1/1。不包含植物功能/NPC或真实入口，详见静态台账。</div>
+      <div class="text-gray-300 leading-relaxed">2026-10-23 飞龙栖息圣所空置静态组件：四原灰石柱与空场，62身体、36公开路线，新2/2、7833断言通过；最近旧花园首配置1/1。不包含龙、骑乘、飞行旗或事件，详见静态台账。</div>
+      <div class="text-gray-300 leading-relaxed">2026-10-23 图书馆静态组件已验证：原四书架/木桌、木地板和五真实墙，68身体、两站位20路径。新2/2 PID56230，最近空栖台仅首配置1/1 PID60631；无世界入口/NPC/借书/授课/手稿108/奖励。原十五景现十三静态组件独立验证，余议事厅与御座；详SKY_CITY_STATIC_SCENES_2026-10-23.md和对应verification原件，不称正式开放。</div>
+      <div class="text-gray-300 leading-relaxed">2026-10-23 长老议事厅空置静态组件通过：原普通桌/四白金柱/木地板/五墙，68身体与20公开路径。新2/2 PID14927，最近旧Archive仅首配置1/1 PID23803；没有长老、开会、座椅专图、奖励或入口。原十五景十四静态组件已验，余御座；详静态台账及独立证据。</div>
+      <div class="text-gray-300 leading-relaxed">2026-10-23 御座空置静态厅及十五景组件齐备：原Palace96×64宝座和四柱，无君主/Boss/奖励。单景PID69236新2/2，随后同一次PID73504十五文件30/30、110923断言、27.787s通过，零运行诊断及实际私DB/profile/PID闭。上述§4正式接入仍是规划，未注册入口/互连/暴风前置/保存往返。真人随后只批准先制定十五景互连方案，详后续方案，不泛扩实施许可。</div>
+      <div class="text-gray-300 leading-relaxed">2026-10-23 真人选择先做十五景互连方案，见天空城互连与往返提案：15节点14双向边、固定两端出口/返回点，三单入口室内景均用南口；未接门/正式目录/世界入口、暴风门槛或存档字段。静态来源核查与候选圆算术不计运行互连验收。</div>
+      <div class="text-gray-300 leading-relaxed">2026-10-23 真人批准的十五景私互连原型已验证：PID63039八例8/8、35118断言，后只追加同session十四边A→B→A专项PID3059为1/1、8765断言，分别零diag/actual私DB/profile/PID闭。仅tests私夹具、原身体/自动门/导航不改；未正式注册/世界入口/暴风映射/港内保存。具体源、失败与局限见SKY_CITY_INTERCONNECTION_PLAN_2026-10-23.md末节及对应证据。</div>
+      <div class="text-gray-300 leading-relaxed">2026-10-23 真人仅批准后续正式接入方案，详SKY_CITY_FORMAL_ENTRY_PLAN_2026-10-23.md。建议大陆正式槽位不变、天空自动/中断恢复附校验来源段；尚未批准字段/实施。暴风准确ID、路线锚点、地区映射与提交后异常恢复仍待闭合，不把私原型或有艇等价全部准入。本轮只读设计，无引擎/真人档/生产修改。</div>
+        </div>
+      </details>
+      <div class="text-[10px] text-gray-500">按 VOL.21 §5 两条备忘之后、附录 A 之前的 2026-10-23 各段原文照录（各景静态组件验证记录、十五景互连方案与私互连原型、后续正式接入方案）。这是历史组件验证记录，原文多处写明尚未正式接入；文档链接只保留文字。</div>
+    </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol21-signs>
       <div class="font-bold text-amber-300 text-sm">🪧 VOL.21 §6.1 大陆与裂口 30 处统一门牌落地总表（原文）</div>
       <div class="text-gray-400 italic">本附录严格依据《2026-10-24 当前交付状态》及 §2.2、§4.1~4.2 逐条核验记录整理，如实反映已落地的 30 处大陆/裂口商业标牌与 天空之城 15 景（含正式入口 7ea243143 及云上海市四店 a36a8cc33 + 西南道具楼兼营 100G 住宿） 的真实工程边界。</div>
