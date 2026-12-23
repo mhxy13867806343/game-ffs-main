@@ -496,6 +496,21 @@
         <div class="text-gray-300 leading-relaxed pl-3">• 「你自己也这样操练？」→「骑士长：当然。嘴上说得再熟，脚下也得记着，不能只拿话要求别人。」</div>
         <div class="text-[10px] text-gray-500">按 VOL.20「连续第六批：王宫三位普通人物」全节原文照录。不建立关系值或任务义务，不裁定 28 与 29。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol20-batch7-original>
+        <div class="font-bold text-teal-300 text-sm">📡 VOL.20 连续第七批：信号兵、公民、船匠（原文照录）</div>
+        <div class="font-bold text-amber-200 text-[11px] pt-1">连续第七批：信号兵、公民、船匠</div>
+        <div class="text-gray-300 leading-relaxed">三身份普通资格/实际story来源/六文案交叉审无阻断。飞艇原离场只处理Prophet，帝都与船匠无身份专用事件；不改变撤离/帝都结果/授船/航路。</div>
+        <div class="text-gray-300 leading-relaxed">甲板信号兵（empire_airship/DeckSignalman/npc_airship_decksignalman）：</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「举旗时也会紧张？」→「信号兵：会。越是怕手抖，越要把心先按住。我也只是个想平安回家的人。」</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「辛苦了，还要守着这里。」→「信号兵：有人应一声，心里就踏实些。眼下先顾着手头这点事。」</div>
+        <div class="text-gray-300 leading-relaxed">迷茫的帝国公民（empire_capital/LostCitizen/npc_em_citizen）：</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「你不用急着开口。」→「公民：谢谢。我还没想清的事，不想硬装作自己懂了。」</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「心里还是很乱？」→「公民：乱。有些念头习惯了，想换个想法，却连第一句都不知怎么说。」</div>
+        <div class="text-gray-300 leading-relaxed">造船船坞大师（ff1_pravoka/PravokaShipwright/ff1_pravoka_shipwright）：</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「板缝值得再看一遍？」→「船匠：眼睛看过了，心里还会惦着。我宁愿多瞧一眼，也不爱催着自己收手。」</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「你对手上的活很认真。」→「船匠：做惯的活也不能糊弄。哪怕只差一点，自己心里也会硌得慌。」</div>
+        <div class="text-[10px] text-gray-500">按 VOL.20「连续第七批：信号兵、公民、船匠」全节原文照录。不建立关系值或任务义务，不裁定 28 与 29。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol20-portal-appendix-b-original>
           <div class="font-bold text-cyan-100 text-[11px]">附录 B：门户站点对照：10 批次双选台账（非引擎运行时）</div>
           <div class="text-gray-400 italic">官网场景页工坊（v2.2.358，#sky-city-npc-studio）居民页签对照本卷 A.1。它是可过滤的选项文本卡，<strong class="text-gray-100">不是</strong>原对白结束后的双选窗、modal_lock_token 交接或单句反馈运行时，也不能把「58 条回应」或页签上的「(29)」写成已在网页可玩。合同仍是：回应只改变本次交谈接下来显示哪句话，不建立关系值或任务义务。docs 索引里若出现「好感度」字样，不能据此写成关系系统已实现。天空之城 15 景对照见《21_SKY_CITY_TOWNS.md》<strong class="text-gray-100">§7</strong>。</div>
