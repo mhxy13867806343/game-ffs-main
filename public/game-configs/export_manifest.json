@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "description": "打包导出清单：确保 Godot 导出桌面版时将 configs/ 及核心配置文件一并打入发行包",
+  "export_rules": {
+    "godot_version": "4.6.3.stable.official.7d41c59c4",
+    "include_filter": "configs/*.json, configs/*.md, json/**/*.json, localization/*.po, db/database/*.db",
+    "pack_configs_into_pck": true,
+    "copy_editable_defaults_to_user_dir": true,
+    "user_writable_dir": "user://configs/"
+  },
+  "required_config_files": [
+    "res://configs/engine_and_build.json",
+    "res://configs/os_environment.json",
+    "res://configs/session_history.json",
+    "res://configs/user_profile.json",
+    "res://configs/official_docs_actions.json",
+    "res://configs/input_bindings.json",
+    "res://configs/privacy_and_diagnostics.json",
+    "res://configs/game_history.json",
+    "res://configs/plugins_components_ui.json",
+    "res://configs/open_source_licenses.json",
+    "res://configs/open_source_ecosystem_refs.json",
+    "res://configs/asset_sources_and_credits.json",
+    "res://configs/project_development_profile.json",
+    "res://configs/export_manifest.json"
+  ]
+}

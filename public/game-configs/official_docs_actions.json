@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "description": "打开游戏官网门户、二十七卷技术白皮书、子游戏页面与开源仓库时的行为配置与操作记录",
+  "links": {
+    "portal_repository": "https://github.com/mhxy13867806343/game-ffs-main",
+    "official_website": "https://mhxy13867806343.github.io/game-ffs-main/#/",
+    "vble_home": "https://mhxy13867806343.github.io/game-ffs-main/#/vble",
+    "online_docs": "https://mhxy13867806343.github.io/game-ffs-main/#/vble/docs",
+    "doc_vol25_master_gdd": "https://mhxy13867806343.github.io/game-ffs-main/#/vble/docs/25_MASTER_GAME_DESIGN_DOCUMENT",
+    "doc_vol26_dev_spec": "https://mhxy13867806343.github.io/game-ffs-main/#/vble/docs/26_LATEST_DEV_SPEC",
+    "doc_vol27_monsters_spec": "https://mhxy13867806343.github.io/game-ffs-main/#/vble/docs/27_CROSS_WORLD_BOSSES_AND_MONSTERS_SPEC",
+    "core_systems": "https://mhxy13867806343.github.io/game-ffs-main/#/vble/systems",
+    "patch_notes": "https://mhxy13867806343.github.io/game-ffs-main/#/vble/updates",
+    "feather_home": "https://mhxy13867806343.github.io/game-ffs-main/#/feather",
+    "feather_play": "https://mhxy13867806343.github.io/game-ffs-main/#/feather/play",
+    "feather_stages": "https://mhxy13867806343.github.io/game-ffs-main/#/feather/stages",
+    "feather_doc": "https://mhxy13867806343.github.io/game-ffs-main/#/feather/doc",
+    "ai_h5_games": "https://mhxy13867806343.github.io/ai-h5-games/"
+  },
+  "behavior": {
+    "open_method": "system_browser",
+    "confirm_external_link": true,
+    "pause_game_on_open": true,
+    "mute_audio_on_open": true,
+    "copy_url_on_failure": true,
+    "show_toast_feedback": true
+  },
+  "history": {
+    "total_opens": 0,
+    "last_opened_key": "",
+    "last_opened_url": "",
+    "last_opened_at": "",
+    "recent_actions": []
+  }
+}

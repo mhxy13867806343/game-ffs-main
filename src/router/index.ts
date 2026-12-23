@@ -313,6 +313,12 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '二代《星海方舟》 - 预告' }
       },
       {
+        path: 'configs',
+        name: 'VbleConfigs',
+        component: () => import('@/vble/views/ConfigsView.vue'),
+        meta: { title: '游戏配置文件 - 最终幻想：时空之轮' }
+      },
+      {
         path: 'feedback',
         name: 'VbleFeedback',
         component: () => import('@/vble/views/FeedbackView.vue'),
@@ -397,6 +403,7 @@ const routes: RouteRecordRaw[] = [
   { path: '/news/:id', redirect: to => `/vble/news/${to.params.id}` },
   { path: '/godot-notices/:id', redirect: to => `/vble/godot-notices/${to.params.id}` },
   { path: '/download', redirect: '/vble/download' },
+  { path: '/configs', redirect: '/vble/configs' },
   { path: '/v1-progress', redirect: '/vble/v1-progress' },
   { path: '/v2', redirect: '/vble/v2' },
   { path: '/characters/:id', redirect: to => `/vble/characters/${to.params.id}` },

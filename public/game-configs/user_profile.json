@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "description": "用户个人配置文件（语言、视听、画面、无障碍与玩法偏好）",
+  "profile": {
+    "player_name": "星辉旅人",
+    "preferred_locale": "zh",
+    "auto_save_enabled": true,
+    "auto_save_interval_minutes": 10,
+    "confirm_before_quit": true
+  },
+  "video": {
+    "window_mode": "windowed",
+    "resolution": {
+      "width": 1280,
+      "height": 720
+    },
+    "vsync": true,
+    "max_fps": 60,
+    "pixel_snap": true,
+    "ui_scale": 1.0
+  },
+  "audio": {
+    "master_volume": 0.85,
+    "bgm_volume": 0.75,
+    "sfx_volume": 0.85,
+    "ambience_volume": 0.65,
+    "mute_when_unfocused": true
+  },
+  "gameplay": {
+    "battle_speed_multiplier": 1,
+    "dialogue_text_speed": "normal",
+    "remember_battle_cursor": true,
+    "v1_focus_mode": true
+  },
+  "accessibility": {
+    "reduce_flash": false,
+    "screen_shake_enabled": true,
+    "high_contrast_ui": false,
+    "large_font_mode": false
+  }
+}
