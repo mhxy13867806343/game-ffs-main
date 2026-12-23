@@ -618,6 +618,52 @@
           <div class="text-[10px] text-gray-500">按 VOL.11 §2.2 原文照录（公式按原文单行改写）；台上跟随 §8 的每阶扣 2 回合，§2.2 写「1～2 回合」的口径差异未在此抹平；不是战斗回合运行时。</div>
         </div>
         </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol11-pseudocode-original>
+        <div class="font-bold text-lime-300 text-sm">🧩 VOL.11 §6 系统架构伪代码设计参考（原文照录）</div>
+        <div class="space-y-1.5">
+      <div class="font-bold text-emerald-300 text-sm">6. 系统架构伪代码设计参考 (Architecture Reference)</div>
+      <div class="text-gray-400 italic leading-relaxed border-l-2 border-slate-600 pl-2">注：本节仅作为技术设计说明，供后续引擎接入参考，不直接修改现有工程脚本。</div>
+      <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[11px] text-gray-300 overflow-x-auto whitespace-pre"># 战斗限回合决算器 (BattleTurnLimitResolver)
+class_name BattleTurnLimitResolver
+extends RefCounted
+
+const CHEST_MONSTER_MAX_TURNS: int = 3
+const STORY_BOSS_MIN_TURNS: int = 2
+const STORY_BOSS_MAX_TURNS: int = 9999
+
+# 计算当前遭遇战允许的最大回合数
+static func calculate_max_turns(encounter_data: Dictionary, party_avg_level: int) -&gt; int:
+	var encounter_type: String = encounter_data.get("type", "normal")
+	
+	# 1. 宝箱怪：严格固定 3 回合
+	if encounter_type == "chest_monster" or encounter_data.get("is_chest_monster", false):
+		return CHEST_MONSTER_MAX_TURNS
+		
+	# 2. 剧情 Boss 战：计算等级递减
+	if encounter_data.get("is_story_boss", false):
+		var base_turns: int = int(encounter_data.get("base_turn_limit", 15))
+		var boss_level: int = int(encounter_data.get("recommended_level", 20))
+		
+		var level_diff: int = maxi(0, party_avg_level - boss_level)
+		# 每超 3 级减少 2 回合
+		var penalty_steps: int = level_diff / 3
+		var reduced_turns: int = base_turns - (penalty_steps * 2)
+		
+		# 严格截断在 [2, 9999] 范围内
+		return clampi(reduced_turns, STORY_BOSS_MIN_TURNS, STORY_BOSS_MAX_TURNS)
+		
+	# 普通遭遇战无限制
+	return -1
+
+# 每回合递增时检查是否触发超时败北
+static func check_turn_limit_exceeded(current_round: int, max_turns: int, has_alive_enemies: bool) -&gt; bool:
+	if max_turns &lt;= 0:
+		return false
+	# 当前回合已超出允许上限且敌方仍有存活
+	return (current_round &gt; max_turns) and has_alive_enemies</pre>
+        </div>
+        <div class="text-[10px] text-gray-500">按 VOL.11 §6「系统架构伪代码设计参考」原文照录，含 BattleTurnLimitResolver 的 GDScript 伪代码。原文注明本节仅作为技术设计说明，供后续引擎接入参考，不直接修改现有工程脚本；本页只展示源码，不执行。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol11-portal-section10-original>
           <div class="font-bold text-cyan-100 text-[11px]">10. 门户站点对照：首领回合递减与神龙硬核 3 回合（非引擎运行时）</div>
           <div class="text-gray-400 italic">官网战斗页工坊（v2.2.361，#vol11-vol12-contract-studio）VOL.11 页签对照本卷 §2 / §3 / §8。它是队伍平均等级滑杆、首领回合预览卡，以及 §4 / §5 超时裁决与 HUD 色阶展示台，<strong class="text-gray-100">不是</strong>限回合战斗运行时。§7 用例不能据此写成已通过。软泥与猜拳对照见《12_BATTLE_EVENTS_RPS.md》<strong class="text-gray-100">§10</strong>。</div>
