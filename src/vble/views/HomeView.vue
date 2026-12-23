@@ -20,6 +20,26 @@
       </div>
     </div>
 
+    <!-- 一代进度纪要 / 二代入口 -->
+    <section class="max-w-7xl mx-auto px-3 sm:px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <router-link to="/vble/v1-progress" class="no-underline p-4 rounded-2xl bg-gradient-to-r from-emerald-950/60 via-slate-900/80 to-slate-900/80 border border-emerald-500/30 hover:border-emerald-400 transition-all flex items-center justify-between gap-3">
+          <div>
+            <div class="text-sm sm:text-base font-bold text-white">📗 一代开发进度纪要</div>
+            <div class="text-[11px] sm:text-xs text-gray-300 mt-1">一代已基本完成 · 汇总 12-21、12-22 与今天（12-23）的开发进展</div>
+          </div>
+          <span class="text-emerald-300 font-bold text-sm whitespace-nowrap">查看 →</span>
+        </router-link>
+        <router-link to="/vble/v2" class="no-underline p-4 rounded-2xl bg-gradient-to-r from-indigo-950/60 via-slate-900/80 to-purple-950/60 border border-indigo-500/30 hover:border-indigo-400 transition-all flex items-center justify-between gap-3">
+          <div>
+            <div class="text-sm sm:text-base font-bold text-white">🚀 二代《星海方舟》</div>
+            <div class="text-[11px] sm:text-xs text-gray-300 mt-1">一代结局 300 年后的独立续篇 · 预告页</div>
+          </div>
+          <span class="text-indigo-300 font-bold text-sm whitespace-nowrap">前往二代 →</span>
+        </router-link>
+      </div>
+    </section>
+
     <!-- 🏛️ 全域 27 卷权威白皮书 × 交互契约工坊五层 DAG 领航中枢 (v2.2.372) -->
     <section id="portal-27vol-contract-hub" class="max-w-7xl mx-auto px-3 sm:px-4">
       <div class="rounded-2xl border border-cyan-500/35 bg-gradient-to-br from-slate-950 via-cyan-950/15 to-slate-900 p-4 sm:p-6 shadow-2xl space-y-4">
