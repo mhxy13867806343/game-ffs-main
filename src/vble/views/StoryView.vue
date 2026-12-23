@@ -536,6 +536,17 @@
 
       <!-- Tab 2: VOL.10 地球正五行 vs 月球逆五行乘区推演 & VOL.24 补充色盘状态机 -->
       <div v-else class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol10-header-original>
+          <div class="font-bold text-violet-300 text-sm">📄 VOL.10 文首标题与版本信息（原文照录）</div>
+          <div class="space-y-1.5">
+        <div class="font-bold text-emerald-300 text-sm">10. 三十章主线水晶地空分布、地球与月球镜像五行总纲白皮书</div>
+        <div class="font-bold text-emerald-300 text-sm">(Thirty Chapters Story, Eight Crystals Topology &amp; Earth-Moon Dual Five Elements Master Spec)</div>
+        <div class="text-gray-400 italic leading-relaxed border-l-2 border-slate-600 pl-2"><strong class="text-gray-100">版本</strong>：v1.0.0</div>
+        <div class="text-gray-400 italic leading-relaxed border-l-2 border-slate-600 pl-2"><strong class="text-gray-100">所属架构</strong>：新世界规范矩阵 (<code>news-world/new-world/</code>)</div>
+        <div class="text-gray-400 italic leading-relaxed border-l-2 border-slate-600 pl-2"><strong class="text-gray-100">设计依据</strong>：主线全 30 章节拓扑映射、八大属性水晶（4 地面/天空 + 4 地下）立体空间分布、五行体系（地球正五行：金木水火地 vs 月球逆五行：地火水木金）镜像宇宙学体系，以及终局虚空城九大行星星轨与太阳决战衔接。</div>
+          </div>
+          <div class="text-[10px] text-gray-500">按 VOL.10 中英文标题与「版本」「所属架构」「设计依据」三行原文照录。文档链接只保留文字。</div>
+        </div>
         <div class="lg:col-span-2 p-3.5 rounded-xl bg-slate-950/85 border border-sky-500/30 space-y-2" data-vol10-chapter-arcs>
           <div class="font-bold text-sky-300 text-sm">🗺️ VOL.10 §1 宏观世界与 30 章节演进（原文展示）</div>
         <div class="space-y-1 text-xs" data-vol10-cosmology-intro-original>

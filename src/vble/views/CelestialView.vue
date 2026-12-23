@@ -674,6 +674,17 @@
         </div>
       </div>
     </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol09-header-original>
+      <div class="font-bold text-violet-300 text-sm">📄 VOL.09 文首标题与版本信息（原文照录）</div>
+      <div class="space-y-1.5">
+        <div class="font-bold text-emerald-300 text-sm">09. 次元虚空城、八大水晶、五行圣所、九大行星与终焉太阳决战白皮书</div>
+        <div class="font-bold text-emerald-300 text-sm">(Void Castle, Eight Crystals, Five Elements, Nine Celestial Planets &amp; Sol Invictus Master Spec)</div>
+        <div class="text-gray-400 italic leading-relaxed border-l-2 border-slate-600 pl-2"><strong class="text-gray-100">版本</strong>：v1.0.0</div>
+        <div class="text-gray-400 italic leading-relaxed border-l-2 border-slate-600 pl-2"><strong class="text-gray-100">所属架构</strong>：新世界规范矩阵 (<code>news-world/new-world/</code>)</div>
+        <div class="text-gray-400 italic leading-relaxed border-l-2 border-slate-600 pl-2"><strong class="text-gray-100">设计依据</strong>：皇帝决战落幕后剧情衔接、终局异次元迷宫生态、八大属性水晶探索战、五行同台阵眼决战、九大行星星轨战场生成与终极首领太阳（25形态/5动/拟态心控）工业级战斗规范。</div>
+      </div>
+      <div class="text-[10px] text-gray-500">按 VOL.09 中英文标题与「版本」「所属架构」「设计依据」三行原文照录；其后的「前置宇宙学渊源」见下方区块。文档链接只保留文字。</div>
+    </div>
 
     <div class="p-4 rounded-2xl bg-slate-950/90 border border-violet-500/30 space-y-2 text-xs" data-vol09-cosmology-source-note-original>
       <div class="font-bold text-violet-300 text-sm">🌌 VOL.09 卷首前置宇宙学渊源（原文照录）</div>
