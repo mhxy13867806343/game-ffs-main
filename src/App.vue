@@ -21,6 +21,9 @@
 
               <!-- 全局悬浮一键分享组件 (所有页面全覆盖，基于 overtrue/share.js) -->
               <SocialShareBar mode="floating" />
+
+              <!-- 全局音乐播放器：跨页面持续播放（TinyAI 网易云音乐） -->
+              <GlobalMusicPlayer />
             </div>
           </n-message-provider>
         </n-notification-provider>
@@ -36,6 +39,7 @@ import { usePreferredDark } from '@vueuse/core'
 import { darkTheme, type GlobalThemeOverrides } from 'naive-ui'
 import AppHeader from '@/components/AppHeader.vue'
 import SocialShareBar from '@/components/SocialShareBar.vue'
+import GlobalMusicPlayer from '@/components/GlobalMusicPlayer.vue'
 import { gameList, docList } from '@/data/games'
 
 const route = useRoute()

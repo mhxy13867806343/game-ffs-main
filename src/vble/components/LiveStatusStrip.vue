@@ -1,0 +1,81 @@
+<template>
+  <div
+    class="live-status-strip flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2 rounded-xl bg-slate-900/70 border border-cyan-500/25 text-xs"
+    data-live-status-strip
+  >
+    <router-link to="/vble/api-hub" class="flex items-center gap-1.5 no-underline text-gray-300 hover:text-cyan-300" title="查看访客 IP 与所在城市">
+      <span>🌐</span>
+      <span v-if="ipLoading" class="text-gray-500">定位中…</span>
+      <span v-else-if="ipInfo"><span class="font-mono text-cyan-200">{{ ipInfo.ip }}</span> · {{ ipInfo.city || ipInfo.region || ipInfo.country }}</span>
+      <span v-else class="text-gray-500">IP / 城市</span>
+    </router-link>
+    <span class="text-slate-700">|</span>
+    <router-link to="/vble/api-hub" class="flex items-center gap-1.5 no-underline text-gray-300 hover:text-cyan-300" title="查看实时天气">
+      <span>⛅</span>
+      <span v-if="weatherLoading" class="text-gray-500">天气加载中…</span>
+      <span v-else-if="weather">{{ weather.city }} {{ weather.current.temp }}° {{ weather.current.weather }}</span>
+      <span v-else class="text-gray-500">实时天气</span>
+    </router-link>
+    <span class="text-slate-700">|</span>
+    <div class="flex items-center gap-1.5 min-w-0">
+      <span>🎵</span>
+      <span class="truncate max-w-[160px] text-gray-300">{{ player.current ? player.current.name + ' - ' + player.current.singer : '网易云音乐' }}</span>
+      <button
+        class="strip-btn"
+        :title="player.isPlaying ? '暂停' : '播放'"
+        data-strip-toggle
+        @click="onToggle"
+      >{{ player.isLoading ? '◌' : player.isPlaying ? '⏸' : '▶' }}</button>
+      <button v-if="player.current" class="strip-btn" title="下一首" @click="player.next()">⏭</button>
+      <button
+        class="strip-btn"
+        :class="{ 'text-emerald-300': player.bgmMode }"
+        :title="player.bgmMode ? '背景音乐播放中' : '开启背景音乐'"
+        :disabled="player.bgmLoading"
+        data-strip-bgm
+        @click="player.startBgm('piano')"
+      >🎼</button>
+    </div>
+    <router-link to="/vble/api-hub" class="ml-auto no-underline text-cyan-300 hover:text-cyan-200 whitespace-nowrap font-semibold">
+      天气 · 音乐 · 接口中心 →
+    </router-link>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { onMounted } from 'vue'
+import { useLiveStatus } from '@/vble/composables/useLiveStatus'
+import { useMusicPlayerStore } from '@/vble/stores/musicPlayerStore'
+
+const { ipInfo, ipLoading, weather, weatherLoading, refreshLiveStatus } = useLiveStatus()
+const player = useMusicPlayerStore()
+
+function onToggle() {
+  player.floatingVisible = true
+  player.togglePlay()
+}
+
+onMounted(() => {
+  void refreshLiveStatus()
+})
+</script>
+
+<style scoped>
+.strip-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(30, 41, 59, 0.8);
+  color: #e5e7eb;
+  font-size: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.strip-btn:hover {
+  border-color: rgba(34, 211, 238, 0.6);
+}
+</style>
