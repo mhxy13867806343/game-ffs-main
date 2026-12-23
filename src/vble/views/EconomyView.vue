@@ -722,6 +722,15 @@
           </ul>
           <div class="text-[10px] text-gray-500">上方档位表与招财猫滑杆是展示台，说明文字为概括。此处按 public/vble-docs/05_EQUIPMENT_ECONOMY.md §5.2 表格下方原文照录。照录不表示掉落倍率已在引擎实现。</div>
         </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol16-delivery-next-original>
+      <div class="font-bold text-amber-300 text-sm">📦 VOL.16 §10 本轮交付和续点（原文照录）</div>
+      <div class="space-y-1.5">
+      <div class="font-bold text-emerald-300 text-sm">10. 本轮交付和续点</div>
+      <div class="text-gray-300 leading-relaxed">只交付合同、29行清单、已决定的设计机器表、三独立审计六原件、587依赖SHA与静态校验；无生产/测试代码改动，无引擎/SQL/profile/存档/战斗/资产操作。源表原ID小数<code>2086.0</code>曾使独立离线构建KeyError，写文件前失败后已按<code>str(int(id))</code>修脚本、JSON/SHA通过；不是游戏业务红或运行证明。</div>
+      <div class="text-gray-300 leading-relaxed">下一步限本规划范围的静态复核和文档归档。后续若恢复实施，先补上述真实来源绑定，不能把推荐默认当作解除主线、16场、新资产或只规划边界。无需再请真人逐项选本合同已决定的参数。</div>
+      </div>
+      <div class="text-[10px] text-gray-500">按 VOL.16 §10「本轮交付和续点」原文照录；本卷仍是只规划合同，没有实施授权或运行资格。</div>
+    </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol16-portal-section11-original>
         <div class="font-bold text-cyan-100 text-[11px]">11. 门户站点对照：29 件分类卡与四石板额度演示（非引擎运行时）</div>
         <div class="text-gray-400 italic">官网经济页工坊（v2.2.363，#vol05-vol16-contract-studio）左栏对照本卷 §3、§7 与附录 A。本卷正文仍是<strong class="text-gray-100">只规划合同</strong>（无实施授权、无运行资格）。该栏只演示「解封数不得超过已获额度」这一条，<strong class="text-gray-100">不是</strong> legendary_acquisition_progress 的完整校验器，更不是存档/钱包/SQL 运行时。掷金击与回购测算见《05_EQUIPMENT_ECONOMY.md》<strong class="text-gray-100">§11</strong>。</div>
