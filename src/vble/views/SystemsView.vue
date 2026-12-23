@@ -638,6 +638,15 @@
     Story --&gt; Town</pre>
           <div class="text-[10px] text-gray-500">按 VOL.25 §1 / §2 原文照录（含三大核心支柱 ASCII 图与主循环 mermaid 源码）；不是可运行的玩法流程。</div>
         </div>
+        <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-emerald-500/30 space-y-2 text-xs" data-vol25-boundary-commitments-original>
+          <div class="font-bold text-emerald-300 text-sm">VOL.25 §4 架构一致性与工程边界承诺（原文照录）</div>
+          <ol class="list-decimal pl-5 space-y-1 text-gray-300">
+            <li><strong class="text-gray-100">零代码侵入原则</strong>：本轮文档体系的集约化与升华完全隔离于 <code>news-world/</code> 目录中，不修改、不污染现有引擎运行代码（<code>gdscripts/</code>）、场景文件（<code>scene/</code>）及现有 SQLite 数据库。</li>
+            <li><strong class="text-gray-100">完全可追溯性</strong>：原 <code>game/world/</code> 下的 77 份全部历史文档已完整迁移归档至 <code>news-world/olds-world/</code>，并建立了详尽的文档对照目录索引，随时可回溯对照。</li>
+            <li><strong class="text-gray-100">前瞻指导性</strong>：本 8 大白皮书构建了游戏未来全部内容（全 12 章战役、所有职业、全装备与终局 Boss）的唯一权威技术规格与设计准绳。</li>
+          </ol>
+          <div class="text-[10px] text-gray-500">按 VOL.25 §4 原文照录；属于文档工程边界说明，不关闭 §7 待裁定项。</div>
+        </div>
         <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs" data-vol25-architecture-dag-original>
           <div class="font-bold text-cyan-300 text-sm">VOL.25 §6 五层架构依赖有向无环图与 §6.1 规范优先级裁决铁律（原文照录）</div>
           <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TB
