@@ -206,6 +206,26 @@
       </table></div>
       <div class="text-[10px] text-gray-500">按 VOL.17 附录 A 原文照录；章节链接只保留文字。只是正文索引，不额外增加条目，也不新增 650 条图鉴卡片。</div>
     </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol17-sources-original>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="font-bold text-amber-300 text-sm">📚 VOL.17 资料来源与延伸检索（{{ vol17Sources.length }} 条，原文照录）</div>
+        <n-input v-model:value="vol17SourceFilter" placeholder="筛选资料：NASA / 博物馆 / FF4 / 月球..." size="small" clearable class="w-64">
+          <template #prefix><span>🔍</span></template>
+        </n-input>
+      </div>
+      <div class="text-gray-300">优先参考科学机构、博物馆、古籍与文学原文；游戏和动漫补充官方发行介绍、作品资料及玩家维护索引。<strong class="text-gray-100">资料栏包含直接条目和主题目录两种入口：目录用于继续查找，不表示目录页逐句记载了正文全部细节。</strong> 对“现实是否存在”“古籍与史实的区别”“月球、真月和角色身份”等易混淆问题已附专门说明。网页可能改版或限制访问；玩家资料、不同译本与具体游戏版本仍应相互核对。</div>
+      <div class="text-gray-300">所有条目均为概括式介绍，不摘录长段原作。以下链接为文档内可点击的出处／检索入口。</div>
+      <div class="text-[11px] text-gray-400">当前显示 {{ filteredVol17Sources.length }} / {{ vol17Sources.length }} 条</div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-[520px] overflow-y-auto pr-1">
+        <div v-for="s in filteredVol17Sources" :key="s.title" class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-0.5">
+          <div class="font-bold text-gray-100">{{ s.title }}</div>
+          <div class="text-gray-300"><strong class="text-amber-200">类型：</strong>{{ s.type }}</div>
+          <a :href="s.url" target="_blank" rel="noopener noreferrer" class="text-amber-300 underline break-all">打开资料</a>
+        </div>
+      </div>
+      <div v-if="filteredVol17Sources.length === 0" class="text-gray-400">没有匹配的资料来源。</div>
+      <div class="text-[10px] text-gray-500">按 VOL.17「资料来源与延伸检索」原文照录 99 条资料的标题、类型说明与链接；链接为文档原有外部出处，本页不核验其可访问性，也不新增 650 条图鉴卡片。</div>
+    </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-700 space-y-2 text-xs" data-vol17-appendix-d-pointer-original>
       <div class="font-bold text-slate-200 text-sm">🔗 VOL.17 附录 D 表后的门户对照短注（原文照录）</div>
       <div class="text-gray-400 italic">官网 14 章总目索引卡对照见本卷 <strong class="text-gray-100">附录 D 之后的「门户站点对照」</strong>。那是检索用索引卡，不是 650 条可玩图鉴，也不把跨卷标签写成已实现战斗联动。《27_CROSS_WORLD_BOSSES_AND_MONSTERS_SPEC.md》附录 D 及此前正文与本卷相同；其门户说明只保留短指针，避免两份对照正文。</div>
@@ -2830,6 +2850,115 @@
 </template>
 
 <script setup lang="ts">
+
+// VOL.17「资料来源与延伸检索」原文（99 条）
+const vol17Sources: { title: string; type: string; url: string }[] = [
+  {"title": "[EARTH] NASA：Earth Facts", "type": "科学机构。 地球形成与基本事实。", "url": "https://science.nasa.gov/earth/facts/"},
+  {"title": "[MOON] NASA：Moon Facts", "type": "科学机构。 尚未发现月球本土生命的证据。", "url": "https://science.nasa.gov/moon/facts/"},
+  {"title": "[ASTRO] NASA Astrobiology：About", "type": "科学机构。 地外生命的证据状态；宜居条件不等于已经发现生命。", "url": "https://astrobiology.nasa.gov/about/"},
+  {"title": "[DINO] 伦敦自然历史博物馆：恐龙 A–Z 图鉴", "type": "博物馆。 恐龙名称与各个体条目的年代、体形、食性入口。", "url": "https://www.nhm.ac.uk/discover/dino-directory/name/name-az-all/gallery.html"},
+  {"title": "[PALEO] Smithsonian：古生物学与史前生命资料", "type": "博物馆。 主题检索入口；包括早期动物、海生爬行动物、古鲸与巨型哺乳动物。", "url": "https://naturalhistory.si.edu/education/teaching-resources/paleontology"},
+  {"title": "[MEG] 伦敦自然历史博物馆：巨齿鲨", "type": "博物馆。 已灭绝；体型估计会随研究变化，本文不采用夸张的确定尺寸。", "url": "https://www.nhm.ac.uk/discover/megalodon--the-truth-about-the-largest-shark-that-ever-lived.html"},
+  {"title": "[TITAN] 佛罗里达自然历史博物馆：Titanoboa", "type": "博物馆。", "url": "https://www.floridamuseum.ufl.edu/100-years/object/titanoboa/"},
+  {"title": "[ZOO] 圣迭戈动物园：动物资料库", "type": "动物保育机构。 现生陆地动物的检索入口。", "url": "https://animals.sandiegozoo.org/animals"},
+  {"title": "[OCEAN] Smithsonian Ocean：海洋生物", "type": "博物馆。 海洋动物资料入口。", "url": "https://ocean.si.edu/ocean-life"},
+  {"title": "[SHJ] 《山海经》原文与分卷目录", "type": "古籍原文。 古籍证实的是文本中有该记载，不等于证实实体存在。", "url": "https://zh.wikisource.org/wiki/山海經"},
+  {"title": "[SHJN] 《山海经·大荒北经》", "type": "古籍原文。 蚩尤、应龙、女魃相关叙事。", "url": "https://zh.wikisource.org/wiki/山海經/大荒北經"},
+  {"title": "[SHJS] 《山海经·南山经》", "type": "古籍原文。", "url": "https://zh.wikisource.org/wiki/山海經/南山經"},
+  {"title": "[SHJW] 《山海经·西山经》", "type": "古籍原文。", "url": "https://zh.wikisource.org/wiki/山海經/西山經"},
+  {"title": "[CHI] ChinaKnowledge：Chi You 蚩尤", "type": "学术性历史资料。 传统叙事中的战争与兵器相关形象。", "url": "https://www.chinaknowledge.de/History/Myth/personschiyou.html"},
+  {"title": "[CMY] 中国神话：人物、异兽与不同传统索引", "type": "二级索引。 不同古籍与后世信仰存在异文，不视为统一设定。", "url": "https://en.wikipedia.org/wiki/Chinese_mythology"},
+  {"title": "[SHIJI] 《史记》原文目录", "type": "史籍原文。 史籍也含传说与作者时代观念，需要与现代史学、考古区分。", "url": "https://zh.wikisource.org/wiki/史記"},
+  {"title": "[SANGUO] 《三国志》原文目录", "type": "史籍原文。 人物现实身份与小说改写分开。", "url": "https://zh.wikisource.org/wiki/三國志"},
+  {"title": "[JTTW] 《西游记》原文、百回目录", "type": "文学原作。 妖怪身份以小说为准，不混入影视独创设定。", "url": "https://zh.wikisource.org/wiki/西遊記"},
+  {"title": "[FENG] 《封神演义》原文、百回目录", "type": "文学原作。 小说角色不是可考商周史中的超自然事实。", "url": "https://zh.wikisource.org/wiki/封神演義"},
+  {"title": "[DIYU] Diyu：地狱、十殿与民间冥府", "type": "二级索引。 概览；不同地区、宗派与文本的层次、职责不同。", "url": "https://en.wikipedia.org/wiki/Diyu"},
+  {"title": "[TEN] 大都会艺术博物馆：南宋《十王图》", "type": "博物馆。 十王图像与审判传统的文化证据。", "url": "https://www.metmuseum.org/art/collection/search/44509"},
+  {"title": "[TEN2] 松本市立博物馆：地狱入口与十王", "type": "博物馆。 十王作为亡者审判者，以及印度、中国、日本之间的传承。", "url": "https://matsumoto-city-museum.jp/exhibitions/3526"},
+  {"title": "[GRMON] Theoi：希腊神话怪物目录", "type": "古典文献汇编。 可进入条目查看古代作者、作品与引文。", "url": "https://www.theoi.com/greek-mythology/bestiary.html"},
+  {"title": "[GRHELL] Theoi：希腊冥界神祇", "type": "古典文献汇编。", "url": "https://www.theoi.com/greek-mythology/underworld-gods.html"},
+  {"title": "[NORSE] 日耳曼／北欧神祇索引", "type": "二级索引。", "url": "https://en.wikipedia.org/wiki/List_of_Germanic_deities"},
+  {"title": "[EDDA] 《散文埃达》英译本", "type": "文学／神话原典译本。", "url": "https://www.gutenberg.org/ebooks/18947"},
+  {"title": "[EGYPT] 古埃及神祇索引", "type": "二级索引。", "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_deities"},
+  {"title": "[MESO] 美索不达米亚神祇索引", "type": "二级索引。", "url": "https://en.wikipedia.org/wiki/List_of_Mesopotamian_deities"},
+  {"title": "[JAPAN] 日本传说生物索引", "type": "二级索引。", "url": "https://en.wikipedia.org/wiki/List_of_legendary_creatures_from_Japan"},
+  {"title": "[HINDU] 印度教神祇索引", "type": "二级索引。", "url": "https://en.wikipedia.org/wiki/Hindu_deities"},
+  {"title": "[RAM] 《罗摩衍那》英译本", "type": "史诗原典译本。", "url": "https://www.gutenberg.org/ebooks/24869"},
+  {"title": "[GLOBAL] 传说生物分类索引", "type": "二级索引。 仅作为跨地区名称的继续检索入口。", "url": "https://en.wikipedia.org/wiki/Lists_of_legendary_creatures"},
+  {"title": "[DEMON] 宗教与恶魔学中的恶魔名称索引", "type": "二级索引。 并非所有名称来自同一经典、宗派或时代。", "url": "https://en.wikipedia.org/wiki/List_of_theological_demons"},
+  {"title": "[BIBLE] 《圣经》：约伯记40—41章、启示录9／12／13／20章", "type": "宗教经典。 用来区分经典中的巨兽、撒旦、深渊和后世恶魔学。", "url": "https://www.biblegateway.com/passage/?search=Job%2040-41%3BRevelation%209%3BRevelation%2012-13%3BRevelation%2020&version=KJV"},
+  {"title": "[QURAN] 《古兰经》18:50", "type": "宗教经典。 伊布利斯被称为精灵，不将所有精灵等同恶魔。", "url": "https://quran.com/18/50"},
+  {"title": "[GOETIA] 《所罗门的小钥匙／Goetia》", "type": "历史恶魔学文本。 只摘录文化形象，不提供召唤或实践步骤。", "url": "https://www.esotericarchives.com/solomon/goetia.htm"},
+  {"title": "[HISTORY] World History Encyclopedia：人物与古代史", "type": "历史百科。 历史人物概览与检索入口。", "url": "https://www.worldhistory.org/"},
+  {"title": "[FF1] Final Fantasy I：作品、人物与剧情索引", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_(video_game)"},
+  {"title": "[FF2] Final Fantasy II：作品、人物与剧情索引", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_II"},
+  {"title": "[FF3] Final Fantasy III：作品、人物与剧情索引", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_III"},
+  {"title": "[FF4] Final Fantasy IV：作品与版本索引", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_IV"},
+  {"title": "[FF4CHAR] FF4 与月之归还：人物、造物主与 Maenad", "type": "二级作品资料。 重点核对月球剧情、人物身份与造物主。", "url": "https://en.wikipedia.org/wiki/Characters_of_Final_Fantasy_IV_and_The_After_Years"},
+  {"title": "[TAYOFF] Square Enix 官方发行页：FF4 The After Years", "type": "发行商。 续作背景、十个章节、月相与3D版。", "url": "https://store.steampowered.com/app/346830/FINAL_FANTASY_IV_THE_AFTER_YEARS/"},
+  {"title": "[TAY] FF4 The After Years：剧情与发行版本索引", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_IV:_The_After_Years"},
+  {"title": "[FF4BOSS] FF4 敌人及 Boss 名称索引", "type": "玩家维护索引。 补充检索入口；本次未能直接读取此站完整页面，细分版本须以游戏内图鉴为准。", "url": "https://finalfantasy.fandom.com/wiki/Final_Fantasy_IV_enemies"},
+  {"title": "[FF5] Final Fantasy V：作品与剧情", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_V"},
+  {"title": "[FF6] Final Fantasy VI：作品与剧情", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_VI"},
+  {"title": "[FFM] 最终幻想系列重复出现的元素", "type": "二级作品资料。 同名怪物／召唤兽跨代未必是同一实体。", "url": "https://en.wikipedia.org/wiki/Recurring_elements_in_the_Final_Fantasy_series"},
+  {"title": "[FFD] Final Fantasy Dimensions：剧情、帝国与 Elgo", "type": "玩家维护资料。", "url": "https://finalfantasy.fandom.com/wiki/Final_Fantasy_Dimensions"},
+  {"title": "[FFDE] Chaos Elgo：最终战条目", "type": "玩家维护资料。 普通、暗、光形态；本文不收录未核验的具体伤害数值。", "url": "https://finalfantasy.fandom.com/wiki/Chaos_Elgo"},
+  {"title": "[ER] Elden Ring：作品与剧情", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Elden_Ring"},
+  {"title": "[DARK] Dark Souls：作品与剧情", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Dark_Souls"},
+  {"title": "[BLOOD] Bloodborne：作品与剧情", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Bloodborne"},
+  {"title": "[DIABLO] Diablo：世界观与系列", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Diablo_(series)"},
+  {"title": "[MC] Minecraft：生物与游戏内容", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Minecraft"},
+  {"title": "[DQ] Dragon Quest：角色与怪物", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Dragon_Quest"},
+  {"title": "[DB] Dragon Ball：角色索引", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/List_of_Dragon_Ball_characters"},
+  {"title": "[NARUTO] Naruto：角色与尾兽", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/List_of_Naruto_characters"},
+  {"title": "[OPM] One-Punch Man：角色索引", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/List_of_One-Punch_Man_characters"},
+  {"title": "[KIM] Demon Slayer：角色索引", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/List_of_Demon_Slayer:_Kimetsu_no_Yaiba_characters"},
+  {"title": "[JJK] Jujutsu Kaisen：角色索引", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/List_of_Jujutsu_Kaisen_characters"},
+  {"title": "[BLEACH] Bleach：角色索引", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/List_of_Bleach_characters"},
+  {"title": "[EVA] Evangelion：使徒索引", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Angels_in_Neon_Genesis_Evangelion"},
+  {"title": "[SAILOR] 美少女战士角色：反派与阵营索引", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/List_of_Sailor_Moon_characters"},
+  {"title": "[LOVE1] H. P. Lovecraft：《克苏鲁的呼唤》原文", "type": "文学原作。", "url": "https://www.hplovecraft.com/writings/texts/fiction/cc.aspx"},
+  {"title": "[LOVE2] H. P. Lovecraft：《梦寻秘境卡达斯》原文", "type": "文学原作。", "url": "https://www.hplovecraft.com/writings/texts/fiction/dq.aspx"},
+  {"title": "[LOVE3] H. P. Lovecraft：《疯狂山脉》原文", "type": "文学原作。", "url": "https://www.hplovecraft.com/writings/texts/fiction/mm.aspx"},
+  {"title": "[LOVE4] H. P. Lovecraft：《暗夜呢喃》原文", "type": "文学原作。", "url": "https://www.hplovecraft.com/writings/texts/fiction/wid.aspx"},
+  {"title": "[LOVE5] H. P. Lovecraft：《敦威治恐怖事件》原文", "type": "文学原作。", "url": "https://www.hplovecraft.com/writings/texts/fiction/dh.aspx"},
+  {"title": "[FF4MOON] FF4 月之地下溪谷：敌人与首领资料", "type": "玩家维护资料。 补充检索入口；本次未能直接读取此站完整页面，译名与具体版本须以游戏内图鉴为准。", "url": "https://finalfantasy.fandom.com/wiki/Lunar_Subterrane"},
+  {"title": "[FF7] Final Fantasy VII：剧情与角色", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_VII"},
+  {"title": "[FF8] Final Fantasy VIII：剧情与月之泪", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_VIII"},
+  {"title": "[FF9] Final Fantasy IX：剧情与角色", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_IX"},
+  {"title": "[FF10] Final Fantasy X：剧情与角色", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Final_Fantasy_X"},
+  {"title": "[DS3] Dead Space 3：剧情、尸变体与血月", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Dead_Space_3"},
+  {"title": "[TERR2] Terraria：游戏与 Boss 索引", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Terraria"},
+  {"title": "[MHR] Monster Hunter Rise：怪物与剧情", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Monster_Hunter_Rise"},
+  {"title": "[MHW] Monster Hunter World：怪物与剧情", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Monster_Hunter_World"},
+  {"title": "[MHMON] 怪物猎人：怪物种类索引", "type": "玩家维护索引。 补充物种检索入口，不作为招式、数值或各版本出场表。", "url": "https://monsterhunter.fandom.com/wiki/Category:Monsters"},
+  {"title": "[GODZ2] 哥斯拉系列：怪兽、作品与不同连续性", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Godzilla_(franchise)"},
+  {"title": "[CAST] Castlevania：吸血鬼与系列背景", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Castlevania"},
+  {"title": "[ZELDA] Ganon：加侬／加侬多夫", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Ganon"},
+  {"title": "[SOTC] Shadow of the Colossus：巨像与多尔敏", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Shadow_of_the_Colossus"},
+  {"title": "[DOOM] Doom：恶魔、地狱与系列", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Doom_(franchise)"},
+  {"title": "[WAR] 魔兽：巫妖王与天灾军团", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/World_of_Warcraft:_Wrath_of_the_Lich_King"},
+  {"title": "[ALIEN] Alien：异形生物", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Alien_(creature_in_Alien_franchise)"},
+  {"title": "[PRED] Predator：铁血战士", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Predator_(fictional_species)"},
+  {"title": "[GOLEM] Golem：犹太文化中的魔像", "type": "二级文化资料。", "url": "https://en.wikipedia.org/wiki/Golem"},
+  {"title": "[DRAC] Bram Stoker：《德古拉》原文", "type": "文学原作。", "url": "https://www.gutenberg.org/ebooks/345"},
+  {"title": "[FRANK] Mary Shelley：《弗兰肯斯坦》原文", "type": "文学原作。", "url": "https://www.gutenberg.org/ebooks/84"},
+  {"title": "[GALACTUS] Galactus：行星吞噬者", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Galactus"},
+  {"title": "[DARKSEID] Darkseid：达克赛德", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Darkseid"},
+  {"title": "[CARTOON] 奥特系列：怪兽与相关作品索引", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Ultra_Series"},
+  {"title": "[LOTR2] 中洲：魔苟斯、索伦与黑暗势力", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Middle-earth"},
+  {"title": "[SAILOR2] Sailor Moon：月亮王国与角色", "type": "二级作品资料。", "url": "https://en.wikipedia.org/wiki/Sailor_Moon"},
+  {"title": "[MOONMYTH] 月亮神祇与月亮传说索引", "type": "二级文化资料。", "url": "https://en.wikipedia.org/wiki/List_of_lunar_deities"},
+  {"title": "[DIMET] 美国自然历史博物馆：异齿龙", "type": "博物馆。", "url": "https://www.amnh.org/exhibitions/permanent/primitive-mammals/dimetrodon"},
+  {"title": "[ALEX] World History Encyclopedia：亚历山大大帝", "type": "历史百科。", "url": "https://www.worldhistory.org/Alexander_the_Great/"},
+  {"title": "[VLAD] 弗拉德三世：历史人物索引", "type": "二级历史资料。", "url": "https://en.wikipedia.org/wiki/Vlad_the_Impaler"}
+]
+const vol17SourceFilter = ref('')
+const filteredVol17Sources = computed(() => {
+  const q = vol17SourceFilter.value.trim().toLowerCase()
+  if (!q) return vol17Sources
+  return vol17Sources.filter(s => (s.title + ' ' + s.type + ' ' + s.url).toLowerCase().includes(q))
+})
 const eco22Phase = ref('')
 const eco22Msg = ref('')
 const eco22Node = computed(() => {
