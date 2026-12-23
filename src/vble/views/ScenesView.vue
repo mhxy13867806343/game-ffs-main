@@ -481,6 +481,21 @@
         <div class="text-gray-300 leading-relaxed pl-3">• 「愿这片树荫能安宁些。」→「阿肯：谢谢。我也只盼这一点，心里装着家人，别的愿望反倒说不出来。」</div>
         <div class="text-[10px] text-gray-500">按 VOL.20「连续第五批：伤兵、编纂官、阿肯」全节原文照录。不建立关系值或任务义务，不裁定 28 与 29。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol20-batch6-original>
+        <div class="font-bold text-teal-300 text-sm">👑 VOL.20 连续第六批：王宫三位普通人物（原文照录）</div>
+        <div class="font-bold text-amber-200 text-[11px] pt-1">连续第六批：王宫三位普通人物</div>
+        <div class="text-gray-300 leading-relaxed">资格与文案独立交叉审无阻断。三位同属chen_hui_palace story宿主，精确身份准入，不含国王、侍女或其它事件人物。</div>
+        <div class="text-gray-300 leading-relaxed">宫廷大臣谢礼（Minister/npc_p_minister）：</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「你很在意城外的人。」→「谢礼：殿里一句话，外头却要过日子。我想的，正是这一层。」</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「这份担子不好放下。」→「谢礼：我不敢把它只当纸上的几句话。想得再周全，也总怕还有人没顾到。」</div>
+        <div class="text-gray-300 leading-relaxed">神官莫远（RoyalPriest/npc_p_priest）：</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「你也会害怕吗？」→「莫远：会。心里怕，并不丢人；只是还有该做的事，不能只顾着怕。」</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「你也该让自己缓一缓。」→「莫远：谢谢。让我先把这一口气放平，别让担忧把手脚搅乱。」</div>
+        <div class="text-gray-300 leading-relaxed">近卫骑士长（KnightCaptain/npc_p_knight_c）：</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「你很看重同伴。」→「骑士长：身旁有人，步子就不能只按自己性子来。不能光想着自己冲得快。」</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「你自己也这样操练？」→「骑士长：当然。嘴上说得再熟，脚下也得记着，不能只拿话要求别人。」</div>
+        <div class="text-[10px] text-gray-500">按 VOL.20「连续第六批：王宫三位普通人物」全节原文照录。不建立关系值或任务义务，不裁定 28 与 29。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol20-portal-appendix-b-original>
           <div class="font-bold text-cyan-100 text-[11px]">附录 B：门户站点对照：10 批次双选台账（非引擎运行时）</div>
           <div class="text-gray-400 italic">官网场景页工坊（v2.2.358，#sky-city-npc-studio）居民页签对照本卷 A.1。它是可过滤的选项文本卡，<strong class="text-gray-100">不是</strong>原对白结束后的双选窗、modal_lock_token 交接或单句反馈运行时，也不能把「58 条回应」或页签上的「(29)」写成已在网页可玩。合同仍是：回应只改变本次交谈接下来显示哪句话，不建立关系值或任务义务。docs 索引里若出现「好感度」字样，不能据此写成关系系统已实现。天空之城 15 景对照见《21_SKY_CITY_TOWNS.md》<strong class="text-gray-100">§7</strong>。</div>
