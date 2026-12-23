@@ -817,6 +817,13 @@
       </details>
       <div class="text-[10px] text-gray-500">按 VOL.21 §5 两条备忘之后、附录 A 之前的 2026-10-23 各段原文照录（各景静态组件验证记录、十五景互连方案与私互连原型、后续正式接入方案）。这是历史组件验证记录，原文多处写明尚未正式接入；文档链接只保留文字。</div>
     </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol21-appendix-a-statement-original>
+      <div class="font-bold text-amber-300 text-sm">📎 VOL.21 §6 附录 A 标题与交付口径声明（原文照录）</div>
+      <div class="font-bold text-amber-200 text-[11px]">6. 附录 A：30 处「大平清理・防盗」统一标牌台账与天空之城十五景交付矩阵（截至 2026-10-24）</div>
+      <div class="text-gray-400 italic leading-relaxed border-l-2 border-slate-600 pl-2"><strong class="text-gray-100">交付口径声明</strong></div>
+      <div class="text-gray-400 italic leading-relaxed border-l-2 border-slate-600 pl-2">本附录严格依据《2026-10-24 当前交付状态》及 §2.2、§4.1~4.2 逐条核验记录整理，如实反映已落地的 <strong class="text-gray-100">30 处大陆/裂口商业标牌</strong>与 <strong class="text-gray-100">天空之城 15 景（含正式入口 <code>7ea243143</code> 及云上海市四店 <code>a36a8cc33</code> + 西南道具楼兼营 100G 住宿）</strong> 的真实工程边界。</div>
+      <div class="text-[10px] text-gray-500">按 VOL.21 §6 附录 A 标题与「交付口径声明」原文照录；原文中的 [!IMPORTANT] 提示标记不显示。</div>
+    </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol21-signs>
       <div class="font-bold text-amber-300 text-sm">🪧 VOL.21 §6.1 大陆与裂口 30 处统一门牌落地总表（原文）</div>
       <div class="text-gray-400 italic">本附录严格依据《2026-10-24 当前交付状态》及 §2.2、§4.1~4.2 逐条核验记录整理，如实反映已落地的 30 处大陆/裂口商业标牌与 天空之城 15 景（含正式入口 7ea243143 及云上海市四店 a36a8cc33 + 西南道具楼兼营 100G 住宿） 的真实工程边界。</div>
