@@ -226,6 +226,197 @@
       <div v-if="filteredVol17Sources.length === 0" class="text-gray-400">没有匹配的资料来源。</div>
       <div class="text-[10px] text-gray-500">按 VOL.17「资料来源与延伸检索」原文照录 99 条资料的标题、类型说明与链接；链接为文档原有外部出处，本页不核验其可访问性，也不新增 650 条图鉴卡片。</div>
     </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs" data-vol17-chapter-intros-original>
+      <div class="font-bold text-cyan-300 text-sm">🧭 VOL.17 十四主题章导读与分组标题（原文照录，点击展开）</div>
+      <div class="space-y-2">
+        <details class="p-3 rounded-lg bg-slate-900/90 border border-slate-800" open data-vol17-chapter-intro="01">
+          <summary class="cursor-pointer font-bold text-cyan-200">01｜真实地球：从早期动物到史前巨兽</summary>
+          <div class="mt-2 space-y-1.5">
+            <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">本章 82 条。</strong> [返回目录]</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">从“地球出生”开始，而不是从恐龙开始</div>
+            <div class="text-gray-300 leading-relaxed">地球约形成于 <strong class="text-gray-100">45 亿年前</strong>，但地球刚形成时并没有已知的大型动物。生命史的早期与现代的巨兽想象相距甚远；本文的具名动物表从早期大型／多细胞动物记录进入，而不是虚构一批“地球诞生时的魔兽”。[EARTH] [PALEO]</div>
+            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">时间段（约数）</th><th class="py-1 pr-2">在这份图鉴中的位置</th></tr></thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">地球形成至早期生命时代</td><td class="py-1 pr-2">背景阶段，不列没有科学证据的巨型怪兽。</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">埃迪卡拉纪与寒武纪</td><td class="py-1 pr-2">早期动物、奇虾、怪诞虫等。</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">奥陶纪至二叠纪</td><td class="py-1 pr-2">古海洋生物、大型节肢动物、早期陆地合弓类。</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">三叠纪、侏罗纪、白垩纪</td><td class="py-1 pr-2">恐龙，以及同时期但不属于恐龙的海生爬行动物、翼龙等。</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">约6600万年前之后</td><td class="py-1 pr-2">非鸟类恐龙灭绝后的巨蛇、巨鲨、古鲸与大型哺乳动物。</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">今天</td><td class="py-1 pr-2">另见第2章的现生动物。</td></tr>
+              </tbody>
+            </table></div>
+            <div class="text-gray-300 leading-relaxed">时间框架参见自然历史博物馆与史密森学会资料入口；表中某属的年代不表示它贯穿整个地质时期。[DINO] [PALEO]</div>
+            <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">本章有意不填写“史上最强”“绝对第一”“确定体长几十米”等未经充分支持的数值。</strong> 化石复原、体型估计、生活方式可能修订；例如巨齿鲨的尺寸估计并非一个永远不变的精确值。[MEG]</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">1.1 恐龙以前：早期海洋、巨型节肢动物与合弓类</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">1.2 恐龙时代：陆地恐龙</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">1.3 同期海洋与天空：它们不是恐龙</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">1.4 恐龙大灭绝以后：巨蛇、古鲸与冰河时代</div>
+          </div>
+        </details>
+        <details class="p-3 rounded-lg bg-slate-900/90 border border-slate-800" data-vol17-chapter-intro="02">
+          <summary class="cursor-pointer font-bold text-cyan-200">02｜今天仍存在的猛兽、巨兽与深海动物</summary>
+          <div class="mt-2 space-y-1.5">
+            <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">本章 30 条。</strong> [返回目录]</div>
+            <div class="text-gray-300 leading-relaxed">现代动物不是为了与人作战而存在。这里按外形、体型和自然能力收录；大象、蓝鲸等并非肉食怪兽。<strong class="text-gray-100">不把“危险”“巨大”“稀有”混成同一个排名。</strong> 动物资料可从动物园、博物馆的物种入口继续核对。[ZOO] [OCEAN]</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">2.1 现代陆地、河流、海洋与深海动物</div>
+          </div>
+        </details>
+        <details class="p-3 rounded-lg bg-slate-900/90 border border-slate-800" data-vol17-chapter-intro="03">
+          <summary class="cursor-pointer font-bold text-cyan-200">03｜中国上古神话：蚩尤、刑天与创世诸神</summary>
+          <div class="mt-2 space-y-1.5">
+            <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">本章 27 条。</strong> [返回目录]</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">蚩尤，当然应当在这一类里面</div>
+            <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">蚩尤</strong>属于中国上古传说的重要人物：传统叙事把他与战争、兵器以及黄帝的战争相联系。《山海经·大荒北经》还把蚩尤、应龙、女魃等放在相关叙述中。<strong class="text-gray-100">这说明古籍中存在这些故事，不是已经考古证实所有法术或异形身体。</strong> 不同群体对蚩尤也可能有祖先、神灵或战争对手等不同理解，不能只用“坏怪物”概括。[SHJN] [CHI]</div>
+            <div class="text-gray-300 leading-relaxed">本章把“创世者、神祇、英雄、对手”一起纳入强大存在图鉴；不是给他们重新安排正邪或历史武力排行。</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">3.1 中国上古、创世、战神与灾异人物</div>
+          </div>
+        </details>
+        <details class="p-3 rounded-lg bg-slate-900/90 border border-slate-800" data-vol17-chapter-intro="04">
+          <summary class="cursor-pointer font-bold text-cyan-200">04｜山海经异兽、四凶与传统神兽</summary>
+          <div class="mt-2 space-y-1.5">
+            <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">本章 45 条。</strong> [返回目录]</div>
+            <div class="text-gray-300 leading-relaxed">“《山海经》生物”“传统神兽”“后世瑞兽”不是一个成书时间一致的物种表。下表保留来源差异；<strong class="text-gray-100">四凶、四象、龙凤等标签也不意味着它们在所有古籍中具有统一外观或能力。</strong> 原典链接用于核对文本记载，而非证明生物真实存在。[SHJ] [CMY]</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">4.1 山海经异兽、四凶与传统神兽</div>
+          </div>
+        </details>
+        <details class="p-3 rounded-lg bg-slate-900/90 border border-slate-800" data-vol17-chapter-intro="05">
+          <summary class="cursor-pointer font-bold text-cyan-200">05｜中国古典神魔文学：西游记与封神演义</summary>
+          <div class="mt-2 space-y-1.5">
+            <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">本章 57 条。</strong> [返回目录]</div>
+            <div class="text-gray-300 leading-relaxed">下面以《西游记》《封神演义》的小说形象为主。<strong class="text-gray-100">不能把《封神演义》的仙魔大战直接当成可考商周史，也不能把影视、网文新增的祖师、境界与能力自动写进原著。</strong> 不同版本的同名角色另外处理。[JTTW] [FENG]</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">5.1 西游记：妖王、妖怪与强大神仙</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">5.2 封神演义：仙人、妖怪、阵法主将</div>
+          </div>
+        </details>
+        <details class="p-3 rounded-lg bg-slate-900/90 border border-slate-800" data-vol17-chapter-intro="06">
+          <summary class="cursor-pointer font-bold text-cyan-200">06｜中国地狱、冥府、鬼神与僵尸传说</summary>
+          <div class="mt-2 space-y-1.5">
+            <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">本章 31 条。</strong> [返回目录]</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">中国“地狱”不仅有怪物，还有审判者、差役与救度者</div>
+            <div class="text-gray-300 leading-relaxed">中国民间的冥府想象综合了不同文化与宗教传统。<strong class="text-gray-100">十殿阎王主要是亡者的审判者，并不等于十个邪恶魔王；地藏菩萨也不属于恶魔阵营。</strong> 《十王图》及相关博物馆资料展示的是这一信仰与图像传统。[TEN] [TEN2] [DIYU]</div>
+            <div class="text-gray-300 leading-relaxed">这里不把各地“十八层地狱”的民间列表硬合并成唯一地图；鬼门关、奈何桥、黄泉、忘川等是场所或意象，不计入怪物条数。</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">6.1 中国地府：十殿、鬼差与护佑者</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">6.2 鬼怪与死灵：种类而非统一等级表</div>
+          </div>
+        </details>
+        <details class="p-3 rounded-lg bg-slate-900/90 border border-slate-800" data-vol17-chapter-intro="07">
+          <summary class="cursor-pointer font-bold text-cyan-200">07｜世界神话：希腊、北欧、埃及、两河、印度、日本等</summary>
+          <div class="mt-2 space-y-1.5">
+            <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">本章 89 条。</strong> [返回目录]</div>
+            <div class="text-gray-300 leading-relaxed">世界神话不是一个共同服务器。下表中的神祇、巨兽与妖怪必须保留所属传统；<strong class="text-gray-100">印度教神祇、北欧巨人、古埃及冥神等，不应一律翻成同一种“恶魔”。</strong> 文化内部也会有不同文本与地方版本。[GRMON] [EDDA] [HINDU]</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">7.1 希腊、罗马：巨神、巨人、混合兽</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">7.2 北欧：世界巨兽与诸神黄昏</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">7.3 埃及、两河流域：死后世界与原初混沌</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">7.4 印度、日本与其他地区</div>
+          </div>
+        </details>
+        <details class="p-3 rounded-lg bg-slate-900/90 border border-slate-800" data-vol17-chapter-intro="08">
+          <summary class="cursor-pointer font-bold text-cyan-200">08｜世界地狱、冥界、恶魔与历史恶魔学</summary>
+          <div class="mt-2 space-y-1.5">
+            <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">本章 48 条。</strong> [返回目录]</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">冥界 ≠ 地狱 ≠ 撒旦的统一王国</div>
+            <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">希腊冥界、北欧赫尔的领域、中国十殿、基督教地狱观念，以及伊斯兰教相关传统，并不是一套共同的官职系统。</strong> 神话中管理死亡或亡者的神祇，不一定是邪恶者；《古兰经》18:50对伊布利斯的归属也不能改写成“所有精灵都是恶魔”。[GRHELL] [EDDA] [TEN2] [QURAN]</div>
+            <div class="text-gray-300 leading-relaxed">本章同时收录宗教经典形象、民间传说、文学魔鬼与历史恶魔学名称，<strong class="text-gray-100">但在来源栏分别标明</strong>。《Goetia》的称号、排序属于特定历史文本，不是今天所有宗教共同承认的地狱组织架构。[DEMON] [GOETIA]</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">8.1 地狱、深渊、亡界：宗教与恶魔学名称</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">8.2 补充：欧洲历史恶魔学中的二十个名称</div>
+          </div>
+        </details>
+        <details class="p-3 rounded-lg bg-slate-900/90 border border-slate-800" data-vol17-chapter-intro="09">
+          <summary class="cursor-pointer font-bold text-cyan-200">09｜中国历史、世界历史与传奇人物原型</summary>
+          <div class="mt-2 space-y-1.5">
+            <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">本章 26 条。</strong> [返回目录]</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">这里的“历史 Boss”只是题材原型，不是在说真人是怪物</div>
+            <div class="text-gray-300 leading-relaxed">这一章回应“中国历史、世界历史也要有”。收录君王、军事人物、权力人物及少量历史传奇，便于与游戏改编对照。<strong class="text-gray-100">“真实身份”“史书评价”“小说塑造”“游戏战斗力”应当分开。</strong> 也不能因为某一位人物出现在本表，就把其族群、国家或后代归为敌对怪物种族。</div>
+            <div class="text-gray-300 leading-relaxed">历史部分只提供身份与时代入口，不给跨时代武力排行，也不把传说中的神通当成事实。[SHIJI] [SANGUO] [HISTORY]</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">9.1 中国历史人物：历史题材强敌原型，不是真实怪物</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">9.2 世界历史与历史传奇原型</div>
+          </div>
+        </details>
+        <details class="p-3 rounded-lg bg-slate-900/90 border border-slate-800" data-vol17-chapter-intro="10">
+          <summary class="cursor-pointer font-bold text-cyan-200">10｜月球专章：神话月宫、FF4与月之归还</summary>
+          <div class="mt-2 space-y-1.5">
+            <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">本章 39 条。</strong> [返回目录]</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">先把四种“月球上面的”分开</div>
+            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">情况</th><th class="py-1 pr-2">这里如何收录</th></tr></thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">现实地球的月球</td><td class="py-1 pr-2">目前没有可靠证据证明月球有本土生命，更没有已发现的月球怪物。[MOON]</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">中国等文化的月宫、月神故事</td><td class="py-1 pr-2">按神话、传说收录，如嫦娥、玉兔，不当成科学发现。</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">FF4世界的月球／续作的真月</td><td class="py-1 pr-2">是游戏世界内的地点，不是现实月球的地理资料。</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">名称或主题与月亮有关</td><td class="py-1 pr-2">例如Moon Lord、Moon Presence；名称本身不能证明“出生在现实月球”。</td></tr>
+              </tbody>
+            </table></div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">你特别提到的《最终幻想4：月之归还》</div>
+            <div class="text-gray-300 leading-relaxed">这是《FF4》的续作，官方发行介绍把故事放在原作事件 <strong class="text-gray-100">17年之后</strong>，并介绍了另一个月亮出现及后续危机。[TAYOFF]</div>
+            <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">《FF4》的泽姆斯／泽罗姆斯，与《月之归还》的造物主不是同一个最终Boss。</strong> 续作的 <strong class="text-gray-100">真月（True Moon）</strong> 是造物主的飞船式载体，与他记录、筛选生命的水晶实验相联系；“神秘少女”也不是只有一个人的身份。详细角色按下表分别列出。[FF4CHAR] [TAY]</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">版本边界</div>
+            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">版本／内容</th><th class="py-1 pr-2">阅读本表时的限制</th></tr></thead>
+              <tbody>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">FF4 原版及重制版</td><td class="py-1 pr-2">月球首领与其他大陆上的Boss分开；不同移植版的隐藏内容不能一概相同。</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">月之归还 2D版与3D版</td><td class="py-1 pr-2">不能假定附加迷宫、客串Boss和全部敌人配置完全一样。</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">其他FF作品中的欧米茄、神龙等</td><td class="py-1 pr-2">本文先按原所属作品／系列原型收录，不把它们强行写成所有《月之归还》版本都出现。</td></tr>
+                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">不同汉化译名</td><td class="py-1 pr-2">以英文名与游戏内图鉴对照；同一敌人的不同译名不重复当作新物种。</td></tr>
+              </tbody>
+            </table></div>
+            <div class="text-gray-300 leading-relaxed">版本入口：[FF4] [TAY] [TAYOFF]。本章是角色与世界观图鉴，不是某一个平台版本的全敌人掉落／打法攻略。</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">10.1 月球专题 A：中国及世界神话的月亮存在</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">10.2 月球专题 B：《最终幻想4》原版月球、月面洞窟与地下核心</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">10.3 月球专题 C：《最终幻想4：月之归还》与真月</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">10.4 月球专题 D：其他游戏、动漫与文学中的月亮关联实体</div>
+          </div>
+        </details>
+        <details class="p-3 rounded-lg bg-slate-900/90 border border-slate-800" data-vol17-chapter-intro="11">
+          <summary class="cursor-pointer font-bold text-cyan-200">11｜最终幻想：经典Boss、怪物与召唤兽</summary>
+          <div class="mt-2 space-y-1.5">
+            <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">本章 47 条。</strong> [返回目录]</div>
+            <div class="text-gray-300 leading-relaxed">本章以FF1—FF6为基础，并补充后续经典作品与《最终幻想维度》。<strong class="text-gray-100">同名幻兽、怪物在各代不必然是同一个实体；召唤兽也不是天然反派。</strong> FF4的月球首领和《月之归还》重点角色已经集中放在第10章，避免误混。[FFM]</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">11.1 FF1—FF3：混沌、皇帝与暗黑之云</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">11.2 FF4：其他强敌；不全部发生在月球</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">11.3 FF5—FF6：虚无、机械兵器与神化强敌</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">11.4 FF7—FF10及《维度》：星球、时间与死者世界</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">11.5 最终幻想通用怪物与幻兽：按系列原型收录</div>
+          </div>
+        </details>
+        <details class="p-3 rounded-lg bg-slate-900/90 border border-slate-800" data-vol17-chapter-intro="12">
+          <summary class="cursor-pointer font-bold text-cyan-200">12｜其他游戏：怪物猎人、魂系、地狱与沙盒</summary>
+          <div class="mt-2 space-y-1.5">
+            <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">本章 48 条。</strong> [返回目录]</div>
+            <div class="text-gray-300 leading-relaxed">本章是跨游戏检索表，不是“官方通用Boss等级”。比如大型狩猎目标、半神、机关墙体、普通但危险的生物可以同处图鉴，身份仍以各自作品为准。没有把未核验的血量、伤害、抗性或新增版本内容填进去。</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">12.1 怪物猎人：龙兽、古龙与灾变级强敌</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">12.2 魂系、艾尔登法环与血源诅咒</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">12.3 地狱、恶魔、吸血鬼与不死军团</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">12.4 沙盒、经典RPG与大型关卡首领</div>
+          </div>
+        </details>
+        <details class="p-3 rounded-lg bg-slate-900/90 border border-slate-800" data-vol17-chapter-intro="13">
+          <summary class="cursor-pointer font-bold text-cyan-200">13｜动漫：尾兽、鬼、咒灵、使徒与宇宙强敌</summary>
+          <div class="mt-2 space-y-1.5">
+            <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">本章 45 条。</strong> [返回目录]</div>
+            <div class="text-gray-300 leading-relaxed">以作品为单位区分怪物种族、具体角色与变化形态。<strong class="text-gray-100">主角、神职人物、可成为同伴的非人生命也可能很强，但不因此固定列为邪恶阵营。</strong> 漫画、动画、电影和重制版存在差别时，在条目中提示，不把不同时间线随意叠加。</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">13.1 龙珠：地球怪人、外星强敌与神级人物</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">13.2 火影忍者：尾兽、十尾与大筒木</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">13.3 一拳超人、鬼灭之刃与咒术回战</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">13.4 死神、EVA与美少女战士：灵魂、使徒与宇宙反派</div>
+          </div>
+        </details>
+        <details class="p-3 rounded-lg bg-slate-900/90 border border-slate-800" data-vol17-chapter-intro="14">
+          <summary class="cursor-pointer font-bold text-cyan-200">14｜宇宙、电影、特摄与恐怖奇幻文学</summary>
+          <div class="mt-2 space-y-1.5">
+            <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">本章 36 条。</strong> [返回目录]</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">真实宇宙与虚构宇宙</div>
+            <div class="text-gray-300 leading-relaxed">目前尚未发现经确认的地外生命；“某个星球可能宜居”“发现有机物”与“已经发现外星动物、宇宙怪物”是不同结论。[ASTRO]</div>
+            <div class="text-gray-300 leading-relaxed">本章所有具名宇宙怪物与宇宙神级角色，均属于文学、游戏、电影、漫画或特摄作品。<strong class="text-gray-100">黑洞、中子星、超新星本身是天体或天文现象，不作为怪物混入条目。</strong> 克苏鲁作品的梦境、漫威宇宙、奥特系列及哥斯拉不同电影连续性，也不硬拼成同一条历史。</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">14.1 宇宙恐怖文学：不是地球史前物种</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">14.2 哥斯拉与巨大怪兽电影</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">14.3 奥特系列：宇宙人、宇宙怪兽与黑暗巨人</div>
+            <div class="font-bold text-amber-200 text-[11px] pt-1">14.4 科幻、超级英雄与奇幻文学</div>
+          </div>
+        </details>
+      </div>
+      <div class="text-[10px] text-gray-500">按 VOL.17 第 01～14 章各章导读原文照录（含各章条数、导读小节、第 1 章时间段表与第 10 章月球区分表、版本边界表）及分组标题；各分组下的 B 编号条目表不在此展示，不新增 650 条图鉴卡片。文内锚点与资料标记链接只保留文字。</div>
+    </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-700 space-y-2 text-xs" data-vol17-appendix-d-pointer-original>
       <div class="font-bold text-slate-200 text-sm">🔗 VOL.17 附录 D 表后的门户对照短注（原文照录）</div>
       <div class="text-gray-400 italic">官网 14 章总目索引卡对照见本卷 <strong class="text-gray-100">附录 D 之后的「门户站点对照」</strong>。那是检索用索引卡，不是 650 条可玩图鉴，也不把跨卷标签写成已实现战斗联动。《27_CROSS_WORLD_BOSSES_AND_MONSTERS_SPEC.md》附录 D 及此前正文与本卷相同；其门户说明只保留短指针，避免两份对照正文。</div>
