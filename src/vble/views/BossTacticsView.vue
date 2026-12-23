@@ -2933,6 +2933,30 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
     NextPhase1 --&gt; Combat
     NextPhase2 --&gt; Combat</pre>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-fuchsia-500/30 space-y-2 text-xs" data-vol18-header-toc-original>
+        <div class="font-bold text-fuchsia-300 text-sm">📑 VOL.18 文首信息与目录（原文照录）</div>
+        <div class="space-y-1.5">
+      <div class="font-bold text-emerald-300 text-sm">170+ 级多形态 Boss 连战与剧情技能系统设计规范</div>
+      <div class="text-gray-400 italic leading-relaxed border-l-2 border-slate-600 pl-2"><strong class="text-gray-100">版本</strong>：v1.0.0</div>
+      <div class="text-gray-400 italic leading-relaxed border-l-2 border-slate-600 pl-2"><strong class="text-gray-100">文档性质</strong>：策划设计与系统技术架构规范（PRD / System Spec）</div>
+      <div class="text-gray-400 italic leading-relaxed border-l-2 border-slate-600 pl-2"><strong class="text-gray-100">状态</strong>：已评审确认待落地</div>
+      <div class="font-bold text-emerald-300 text-sm">目录</div>
+      <div class="text-gray-300 leading-relaxed pl-3">1. 系统概述与设计目标</div>
+      <div class="text-gray-300 leading-relaxed pl-3">2. 170+ 级高阶多形态 Boss 战斗机制</div>
+      <div class="text-gray-300 leading-relaxed pl-7">• 2.1 形态与触发规则</div>
+      <div class="text-gray-300 leading-relaxed pl-7">• 2.2 车轮战与状态继承</div>
+      <div class="text-gray-300 leading-relaxed pl-7">• 2.3 三队 15 人多小队编组体系</div>
+      <div class="text-gray-300 leading-relaxed pl-7">• 2.4 队伍轮换、阶段整顿与团灭接力机制</div>
+      <div class="text-gray-300 leading-relaxed pl-3">3. 专属剧情技能系统规范</div>
+      <div class="text-gray-300 leading-relaxed pl-7">• 3.1 基础定位与获取规则</div>
+      <div class="text-gray-300 leading-relaxed pl-7">• 3.2 六大剧情技能详解与 Lv.1 ~ Lv.3 成长路线</div>
+      <div class="text-gray-300 leading-relaxed pl-3">4. 剧情技能点（SPP）产出与养成曲线</div>
+      <div class="text-gray-300 leading-relaxed pl-3">5. 战斗逻辑与时序交互图</div>
+      <div class="text-gray-300 leading-relaxed pl-3">6. 数据契约与数据结构草案 (GDScript)</div>
+      <div class="text-gray-300 leading-relaxed pl-3">7. 实施分期规划 (Roadmap)</div>
+        </div>
+        <div class="text-[10px] text-gray-500">按 VOL.18 标题、版本 / 文档性质 / 状态三行与「目录」原文照录；目录中的文内锚点链接只保留文字。</div>
+      </div>
 
 
       <div class="p-4 rounded-xl bg-slate-950/85 border border-fuchsia-500/30 space-y-2 text-xs" data-vol18-overview-acceptance>
