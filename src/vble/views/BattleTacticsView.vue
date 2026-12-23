@@ -242,6 +242,17 @@
             </div>
           </div>
         </div>
+        <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol11-header-original>
+          <div class="font-bold text-violet-300 text-sm">📄 VOL.11 文首标题与版本信息（原文照录）</div>
+          <div class="space-y-1.5">
+        <div class="font-bold text-emerald-300 text-sm">11. 剧情首领战限回合决算、等级动态压制惩罚与宝箱怪三回合绝杀白皮书</div>
+        <div class="font-bold text-emerald-300 text-sm">(Story Boss Turn Limit, Dynamic Overlevel Penalty &amp; Chest Monster Three-Turn Execution Master Spec)</div>
+        <div class="text-gray-400 italic leading-relaxed border-l-2 border-slate-600 pl-2"><strong class="text-gray-100">版本</strong>：v1.0.0</div>
+        <div class="text-gray-400 italic leading-relaxed border-l-2 border-slate-600 pl-2"><strong class="text-gray-100">所属架构</strong>：新世界规范矩阵 (<code>news-world/new-world/</code>)</div>
+        <div class="text-gray-400 italic leading-relaxed border-l-2 border-slate-600 pl-2"><strong class="text-gray-100">设计依据</strong>：剧情 Boss 战强制回合限制体系、等级过高逆向回合递减算法（最低默认为 2 次，最高上限为 9999 次）、超时直接 Game Over 败北裁决，以及全域宝箱怪物统一定格 3 回合生死限时战工业级战斗规范。</div>
+          </div>
+          <div class="text-[10px] text-gray-500">按 VOL.11 中英文标题与「版本」「所属架构」「设计依据」三行原文照录。</div>
+        </div>
         <div class="p-3 rounded-lg bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol11-boss-turn-table-original>
           <div class="font-bold text-lime-300 text-sm">VOL.11 §8 全域首领基准回合与推荐等级配置表（原文照录）</div>
           <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
@@ -861,6 +872,17 @@ static func check_turn_limit_exceeded(current_round: int, max_turns: int, has_al
         </div>
         <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol12-events-scope>
           <div class="font-bold text-lime-300 text-sm">🎲 VOL.12 §2 章节范围与特殊场景突发随机事件（原文展示）</div>
+          <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol12-header-original>
+            <div class="font-bold text-violet-300 text-sm">📄 VOL.12 文首标题与版本信息（原文照录）</div>
+            <div class="space-y-1.5">
+        <div class="font-bold text-emerald-300 text-sm">12. 战斗突发随机事件、生死猜拳决斗、软泥怪克制与全局闪避身法白皮书</div>
+        <div class="font-bold text-emerald-300 text-sm">(Battle Random Events, Death RPS Duel, Slime Magic Affinity &amp; Evasion Motion Master Spec)</div>
+        <div class="text-gray-400 italic leading-relaxed border-l-2 border-slate-600 pl-2"><strong class="text-gray-100">版本</strong>：v1.0.0</div>
+        <div class="text-gray-400 italic leading-relaxed border-l-2 border-slate-600 pl-2"><strong class="text-gray-100">所属架构</strong>：新世界规范矩阵 (<code>news-world/new-world/</code>)</div>
+        <div class="text-gray-400 italic leading-relaxed border-l-2 border-slate-600 pl-2"><strong class="text-gray-100">设计依据</strong>：第 6~30 章特殊场景战斗突发问答四选一与极刑惩罚体系、三局两胜生死剪刀石头布机制、软泥怪谱系（黑/黄/红/紫）99%物抗穿透门槛与特种魔法克制、全局 MISS 浮字及基于战场站位朝向的自适应后撤闪避身法规范。</div>
+            </div>
+            <div class="text-[10px] text-gray-500">按 VOL.12 中英文标题与「版本」「所属架构」「设计依据」三行原文照录。</div>
+          </div>
           <div class="space-y-1 text-xs" data-vol12-whitelist-intro-original>
             <div class="font-bold text-cyan-100 text-[11px]">VOL.12 §2.2 触发场景白名单与动态触发判定模型导语（原文照录）</div>
             <div class="font-bold text-cyan-100 text-[11px]">2.2 触发场景白名单与动态触发判定模型</div>
