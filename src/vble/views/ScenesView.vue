@@ -466,6 +466,21 @@
         <div class="text-gray-300 leading-relaxed">领班只从cape_town显式story来源进入；老水手复用CapeTavern来源，不能借查理身份。新增回应不调用claim_gift；原货箱仍走原claim_cargo→claim_gift，桥和吊机保独立交互；歌曲仅文字，不添曲谱资产。</div>
         <div class="text-[10px] text-gray-500">按 VOL.20「连续第四批：海角港两位普通居民」全节原文照录。不建立关系值或任务义务，不裁定 28 与 29。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol20-batch5-original>
+        <div class="font-bold text-teal-300 text-sm">🛡️ VOL.20 连续第五批：伤兵、编纂官、阿肯（原文照录）</div>
+        <div class="font-bold text-amber-200 text-[11px] pt-1">连续第五批：伤兵、编纂官、阿肯</div>
+        <div class="text-gray-300 leading-relaxed">资格与六句文案独立交叉审无阻断。新三个location逐个显式来源，不泛化室内/林地，不触发病房救治、档案谜题、森林剧情。</div>
+        <div class="text-gray-300 leading-relaxed">远征伤兵（house:House1Sickroom/InjuredSoldier/npc_v_injured）：</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「你躺着就好，别勉强。」→「伤兵：嗯，心里急，身子却不肯听使唤。我就这么躺着，能省一点劲是一点。」</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「你还是挂念着外头。」→「伤兵：是啊，眼睛闭上了，心思还在外头转。想歇一歇，也没那么容易。」</div>
+        <div class="text-gray-300 leading-relaxed">皇家图书编纂官（house:PalaceSideHall/RoyalArchivist/npc_p_archivist）：</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「看不清的地方就留白？」→「编纂官：留白让人看见疑问，硬填一个字，却会把疑问藏起来。」</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「你对字句真仔细。」→「编纂官：宁可多停一会儿，也不赶着落笔。有些地方，着急是帮不上忙的。」</div>
+        <div class="text-gray-300 leading-relaxed">流亡难民·阿肯（maze_wood/Aken/npc_w_refugee）：</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「家人的手让你安心？」→「阿肯：嗯。轻轻碰着，就不用每一步都回头看。我还是舍不得松得太快。」</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「愿这片树荫能安宁些。」→「阿肯：谢谢。我也只盼这一点，心里装着家人，别的愿望反倒说不出来。」</div>
+        <div class="text-[10px] text-gray-500">按 VOL.20「连续第五批：伤兵、编纂官、阿肯」全节原文照录。不建立关系值或任务义务，不裁定 28 与 29。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol20-portal-appendix-b-original>
           <div class="font-bold text-cyan-100 text-[11px]">附录 B：门户站点对照：10 批次双选台账（非引擎运行时）</div>
           <div class="text-gray-400 italic">官网场景页工坊（v2.2.358，#sky-city-npc-studio）居民页签对照本卷 A.1。它是可过滤的选项文本卡，<strong class="text-gray-100">不是</strong>原对白结束后的双选窗、modal_lock_token 交接或单句反馈运行时，也不能把「58 条回应」或页签上的「(29)」写成已在网页可玩。合同仍是：回应只改变本次交谈接下来显示哪句话，不建立关系值或任务义务。docs 索引里若出现「好感度」字样，不能据此写成关系系统已实现。天空之城 15 景对照见《21_SKY_CITY_TOWNS.md》<strong class="text-gray-100">§7</strong>。</div>
