@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "description": "项目所用的全部 Godot 插件、核心功能组件、数据/音频中间件与 UI 体系清单",
+  "plugins": [
+    {
+      "id": "anthonyec.camera_preview",
+      "name": "Little Camera Preview",
+      "version": "1.3",
+      "author": "Anthony Cossins",
+      "enabled": true,
+      "scope": "editor",
+      "config_path": "res://addons/anthonyec.camera_preview/plugin.cfg",
+      "purpose": "编辑器内 2D/3D 相机画中画实时预览"
+    },
+    {
+      "id": "at-icons",
+      "name": "@icons",
+      "version": "1.4.0",
+      "author": "Voxy & SuperDuperSword",
+      "enabled": true,
+      "scope": "editor",
+      "config_path": "res://addons/at-icons/plugin.cfg",
+      "purpose": "自定义节点开源图标与选择器"
+    },
+    {
+      "id": "better-terrain",
+      "name": "BetterTerrain",
+      "version": "4.x",
+      "author": "Portponky",
+      "enabled": true,
+      "scope": "editor_and_runtime",
+      "config_path": "res://addons/better-terrain/plugin.cfg",
+      "purpose": "TileMap/TileSet 增强型自动地形拼接"
+    },
+    {
+      "id": "dialogic",
+      "name": "Dialogic",
+      "version": "2.0-Alpha-21 WIP (Godot 4.5+)",
+      "author": "Jowan, Emi, Cake, Zak et al.",
+      "enabled": true,
+      "scope": "editor_and_runtime",
+      "config_path": "res://addons/dialogic/plugin.cfg",
+      "purpose": "剧情对话、角色立绘与时间线演出框架"
+    },
+    {
+      "id": "godot-sqlite",
+      "name": "Godot SQLite",
+      "version": "4.7",
+      "author": "Piet Bronders & Jeroen De Geeter",
+      "enabled": true,
+      "scope": "runtime",
+      "config_path": "res://addons/godot-sqlite/plugin.cfg",
+      "purpose": "本地 SQLite 数据库引擎封装（支撑 db/database/game.db）"
+    },
+    {
+      "id": "project-time-tracker",
+      "name": "Project Time Tracker",
+      "version": "2.0.8",
+      "author": "Fifut",
+      "enabled": true,
+      "scope": "editor",
+      "config_path": "res://addons/project-time-tracker/plugin.cfg",
+      "purpose": "编辑器开发工时统计"
+    },
+    {
+      "id": "qframework",
+      "name": "QFramework",
+      "version": "custom",
+      "author": "QFramework",
+      "enabled": true,
+      "scope": "runtime",
+      "config_path": "res://addons/qframework/framework/plugin.cfg",
+      "purpose": "模块化架构与事件解耦基础框架"
+    },
+    {
+      "id": "rpg_foundation",
+      "name": "RPG Foundation",
+      "version": "0.1.0",
+      "author": "Project Team",
+      "enabled": true,
+      "scope": "editor_and_runtime",
+      "config_path": "res://addons/rpg_foundation/plugin.cfg",
+      "purpose": "2D 回合制 RPG 项目基础辅助工具集"
+    }
+  ],
+  "core_components": {
+    "autoload_singletons": [
+      { "name": "GameEvents", "path": "res://gdscripts/autoload/game_events.gd", "role": "全局事件总线" },
+      { "name": "GameState", "path": "res://gdscripts/autoload/game_state.gd", "role": "全局状态、金币、队伍与 FLAG 存档读写" },
+      { "name": "SceneLoader", "path": "res://gdscripts/autoload/scene_loader.gd", "role": "场景切换与转场加载器" },
+      { "name": "AudioManager", "path": "res://gdscripts/autoload/audio_manager.gd", "role": "BGM/SFX/环境声景播放与资源缓存释放" },
+      { "name": "BetterTerrain", "path": "res://addons/better-terrain/BetterTerrain.gd", "role": "运行期地形查询与拼接" },
+      { "name": "Dialogic", "path": "uid://ds2q0uclmolvu", "role": "剧情对话与立绘演出引擎" },
+      { "name": "DatabaseManager", "path": "res://gdscripts/autoload/database_manager.gd", "role": "SQLite 本地数据库访问层" },
+      { "name": "StoryManager", "path": "res://gdscripts/autoload/story_manager.gd", "role": "主线章节推进与剧情状态机" },
+      { "name": "GameSettings", "path": "res://gdscripts/autoload/game_settings.gd", "role": "玩家设置与桌面偏好管理" }
+    ],
+    "gameplay_subsystems": [
+      "ATB/回合制战斗引擎（含 49 职业、黑白时召法术、30 青魔法、50 炼金配方、50 驭兽与 9 合体技）",
+      "Pixelfx 85 组特效词典与 308 组 SpriteFrames 技能动画管线",
+      "三语本地化系统（localization/*.po，支持 zh / en / ja）",
+      "无障碍与护眼系统（AccessibilitySystem：防闪烁、高对比度、桌面预设）",
+      "一代精简聚焦模式（V1FocusModeSystem）与飞空艇 12 据点快捷传送",
+      "静态数据外置加载（DataLoader + json/static/）与 SQLite 持久化（db/database/game.db）"
+    ],
+    "script_inventory_snapshot": {
+      "autoload_scripts": 17,
+      "system_scripts": 1354,
+      "ui_scripts": 871
+    }
+  },
+  "ui_architecture": {
+    "themes_and_chrome": [
+      { "name": "RPGUITheme", "path": "res://gdscripts/core/ui/rpg_ui_theme.gd", "role": "全局复古 JRPG 主题样式" },
+      { "name": "AcademyUITheme", "path": "res://gdscripts/scene/ui/academy_ui_theme.gd", "role": "研习院与体验中心面板皮肤、按钮与 Pixelfx 容器" },
+      { "name": "GuildUITheme", "path": "res://gdscripts/scene/ui/guild_ui_theme.gd", "role": "冒险者公会面板皮肤与特效容器" },
+      { "name": "PartyMenuChrome", "path": "res://gdscripts/scene/ui/partyMenu/party_menu_chrome.gd", "role": "队伍主菜单顶栏与统一按钮镀铬样式" }
+    ],
+    "scene_ui_modules": [
+      { "id": "mainMenu", "path": "res://scene/ui/mainMenu/main_menu.tscn", "role": "标题主菜单" },
+      { "id": "partySetup", "path": "res://scene/ui/partySetup/", "role": "新游戏五人建队与初始补给界面" },
+      { "id": "hud", "path": "res://scene/ui/hud/", "role": "大地图与地城探索 HUD（含小地图与辅助齿轮）" },
+      { "id": "partyMenu", "path": "res://scene/ui/partyMenu/", "role": "队伍菜单、装备/职业/魔法与三大功能大厅入口" },
+      { "id": "shop", "path": "res://scene/ui/shop/", "role": "道具与装备商店界面" },
+      { "id": "loadSave", "path": "res://scene/ui/loadSave/", "role": "多槽位存读档、筛选排序与通关档回看" },
+      { "id": "taskModule", "path": "res://scene/ui/taskModule/", "role": "任务与支线追踪模块" },
+      { "id": "decryptModule", "path": "res://scene/ui/decryptModule/", "role": "古代遗迹与机关解谜界面" },
+      { "id": "textScroll", "path": "res://scene/ui/textScroll/", "role": "动态序章与滚动叙事界面" },
+      { "id": "ending", "path": "res://scene/ui/ending/", "role": "片尾制作组字幕、通关纪念卡与 END 界面" },
+      { "id": "ng_plus", "path": "res://scene/ui/ng_plus_page.tscn", "role": "多周目继承界面" },
+      { "id": "fork_tower", "path": "res://scene/ui/fork_tower_split_dialog.tscn", "role": "分队塔分组界面" },
+      { "id": "chocobo_race", "path": "res://scene/ui/chocobo_race_hud.tscn", "role": "竞速 HUD 界面" }
+    ],
+    "major_feature_hubs": [
+      {
+        "id": "academy_hub",
+        "name": "星辉研习院",
+        "entry": "res://gdscripts/scene/ui/partyMenu/academy_hub_menu.gd",
+        "supports_v1_focus_mode": true
+      },
+      {
+        "id": "guild_hub",
+        "name": "冒险者公会",
+        "entry": "res://gdscripts/scene/ui/partyMenu/guild_hub_menu.gd",
+        "supports_v1_focus_mode": true
+      },
+      {
+        "id": "qol_experience_hub",
+        "name": "体验与辅助中心",
+        "entry": "res://gdscripts/scene/ui/partyMenu/qol_experience_hub_menu.gd",
+        "features": [
+          "5 大分类标签页（主线指南 / 配装数值 / 图鉴速查 / 休闲游乐 / 创意桌面）",
+          "关键词实时搜索框",
+          "⭐ 常用置顶收藏夹（持久化存档）",
+          "内置 62 项一代桌面端攻略、数值工具、图鉴与经典 JRPG 小游戏"
+        ]
+      }
+    ]
+  }
+}

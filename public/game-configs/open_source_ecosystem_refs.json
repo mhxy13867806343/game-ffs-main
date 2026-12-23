@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "description": "精选 Godot 4 商业友好（MIT）开源 RPG 生态组件参考库（供后续迭代或二代选型参考）",
+  "curated_at": "2026-12-23",
+  "recommended_addons": [
+    {
+      "name": "Phantom Camera",
+      "category": "camera",
+      "license": "MIT",
+      "repository": "https://github.com/ramokz/phantom-camera",
+      "docs": "https://phantom-camera.dev/",
+      "use_case": "类似 Cinemachine 的 2D/3D 平滑运镜、区域边界限制、过场镜头切换与震屏"
+    },
+    {
+      "name": "LimboAI",
+      "category": "ai",
+      "license": "MIT",
+      "repository": "https://github.com/limbonaut/limboai",
+      "use_case": "可视化行为树（Behavior Tree）与分层状态机，适合复杂首领 AI 与 NPC 日程"
+    },
+    {
+      "name": "Godot Sound Manager",
+      "category": "audio",
+      "license": "MIT",
+      "repository": "https://github.com/nathanhoad/godot_sound_manager",
+      "use_case": "全局音频与 BGM 淡入淡出管理设计参考"
+    },
+    {
+      "name": "GUT (Godot Unit Test)",
+      "category": "testing",
+      "license": "MIT",
+      "repository": "https://github.com/bitwes/Gut",
+      "use_case": "GDScript 自动化单元测试框架，适合伤害公式、背包与存档回归测试及 CI 集成"
+    }
+  ]
+}

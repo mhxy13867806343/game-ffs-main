@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "description": "用户操作系统与桌面硬件运行环境快照（运行时自动采集并更新）",
+  "os": {
+    "name": "",
+    "distribution": "",
+    "version": "",
+    "architecture": "",
+    "locale": "zh_CN",
+    "timezone": "Asia/Shanghai"
+  },
+  "hardware": {
+    "cpu_model": "",
+    "processor_count": 0,
+    "gpu_vendor": "",
+    "gpu_name": "",
+    "rendering_driver": "forward_plus"
+  },
+  "display": {
+    "screen_count": 1,
+    "primary_resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "window_resolution": {
+      "width": 1280,
+      "height": 720
+    },
+    "dpi_scale": 1.0,
+    "refresh_rate_hz": 60
+  },
+  "runtime": {
+    "engine": "Godot",
+    "engine_major_minor": "4.6",
+    "engine_version": "4.6.3.stable.official.7d41c59c4",
+    "features": ["4.6", "Forward Plus"],
+    "app_version": "1.0.0",
+    "is_debug_build": false,
+    "last_detected_at": ""
+  }
+}

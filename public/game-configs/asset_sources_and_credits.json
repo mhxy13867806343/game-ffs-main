@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "description": "开源与免费游戏素材站点总录（音效、BGM、像素精灵、地图瓦片、VFX 特效、字体）及本项目 assets/ 目录说明，方便团队与社区直接查阅",
+  "audio_sfx_sources": [
+    {
+      "name": "Freesound",
+      "url": "https://freesound.org/",
+      "license": "Mixed (推荐筛选 Creative Commons 0 / CC0)",
+      "commercial_use": true,
+      "notes": "全球最大的音效与环境白噪音社区库，搜索时勾选 CC0 即可免署名商用"
+    },
+    {
+      "name": "Kenney Audio",
+      "url": "https://kenney.nl/assets?q=audio",
+      "license": "CC0 1.0 (Public Domain)",
+      "commercial_use": true,
+      "notes": "100% CC0 商用免署名，含 UI 点击、RPG 战斗、脚步与科幻音效包"
+    },
+    {
+      "name": "OpenGameArt Sound Effects",
+      "url": "https://opengameart.org/art-search-advanced?field_art_type_tid%5B%5D=13",
+      "license": "CC0 / CC-BY / GPL (按单个条目查看)",
+      "commercial_use": true,
+      "notes": "老牌开源游戏音效库，建议勾选 CC0 或 CC-BY 过滤"
+    },
+    {
+      "name": "jsfxr (复古像素音效在线生成器)",
+      "url": "https://sfxr.me/",
+      "license": "MIT / Public Domain (生成音频归创作者所有)",
+      "commercial_use": true,
+      "notes": "浏览器一键生成 8-bit/16-bit 跳跃、受击、金币、升级、魔法等复古 WAV 音效"
+    },
+    {
+      "name": "Pixabay Sound Effects",
+      "url": "https://pixabay.com/sound-effects/",
+      "license": "Pixabay Content License (免费可商用)",
+      "commercial_use": true,
+      "notes": "海量免费环境音、金属碰撞、自然风声与 UI 提示音"
+    }
+  ],
+  "audio_bgm_sources": [
+    {
+      "name": "FreePD",
+      "url": "https://freepd.com/",
+      "license": "CC0 1.0 (Public Domain)",
+      "commercial_use": true,
+      "notes": "100% 公有领域免费背景音乐，按情绪/流派分类，商用无需署名"
+    },
+    {
+      "name": "OpenGameArt Music",
+      "url": "https://opengameart.org/art-search-advanced?field_art_type_tid%5B%5D=12",
+      "license": "CC0 / CC-BY (按单个条目查看)",
+      "commercial_use": true,
+      "notes": "大量 JRPG 城镇、战斗、Boss 战循环 Chiptune 与交响风 BGM"
+    },
+    {
+      "name": "Incompetech (Kevin MacLeod)",
+      "url": "https://incompetech.com/music/royalty-free/music.html",
+      "license": "CC-BY 4.0 (需在制作人员名单署名)",
+      "commercial_use": true,
+      "notes": "经典免版税游戏配乐库，按情绪与节奏筛选"
+    },
+    {
+      "name": "Free Music Archive (FMA)",
+      "url": "https://freemusicarchive.org/",
+      "license": "CC-BY / CC0 (需筛选商业许可)",
+      "commercial_use": true,
+      "notes": "独立音乐人配乐归档，下载前请确认单个曲目的 CC 授权条款"
+    },
+    {
+      "name": "itch.io Free Game Music",
+      "url": "https://itch.io/game-assets/free/tag-music",
+      "license": "Varies (CC0 / CC-BY / Custom)",
+      "commercial_use": true,
+      "notes": "大量 JRPG/像素风免费原声包，使用前请核对各自页面许可"
+    }
+  ],
+  "pixel_art_and_sprite_sources": [
+    {
+      "name": "Kenney.nl",
+      "url": "https://kenney.nl/assets",
+      "license": "CC0 1.0 (Public Domain)",
+      "commercial_use": true,
+      "notes": "100% CC0，包含海量 2D 像素图、RPG 地图瓦片、UI 框体、图标与键鼠手柄按键图"
+    },
+    {
+      "name": "OpenGameArt.org",
+      "url": "https://opengameart.org/",
+      "license": "CC0 / CC-BY / GPL (按单个条目查看)",
+      "commercial_use": true,
+      "notes": "最全的开源 2D RPG 角色精灵、怪物立绘、道具图标与瓦片集仓库"
+    },
+    {
+      "name": "Liberated Pixel Cup (LPC) Generator",
+      "url": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+      "license": "CC-BY-SA 3.0 / GPL 3.0",
+      "commercial_use": true,
+      "notes": "统一画风的 2D RPG 人物行走图、换装部件与地图瓦片开源合集"
+    },
+    {
+      "name": "itch.io Free Pixel Art (CC0)",
+      "url": "https://itch.io/game-assets/free/tag-pixel-art/tag-cc0",
+      "license": "CC0 / 详见各素材包说明",
+      "commercial_use": true,
+      "notes": "现代高质量 16-bit 像素地牢、城镇、图标与战斗特效包聚集地"
+    },
+    {
+      "name": "0x72 Dungeon Tileset",
+      "url": "https://0x72.itch.io/dungeontileset-ii",
+      "license": "CC0 1.0 (Public Domain)",
+      "commercial_use": true,
+      "notes": "极受欢迎的 16×16 清晰像素地牢瓦片与角色怪物精灵"
+    },
+    {
+      "name": "Lospec (像素调色板与规范参考)",
+      "url": "https://lospec.com/palette-list",
+      "license": "Free / Community",
+      "commercial_use": true,
+      "notes": "复古 8-bit/16-bit 像素调色板权威库，便于统一全游戏色彩风格"
+    }
+  ],
+  "vfx_and_ui_sources": [
+    {
+      "name": "itch.io Free Pixel VFX Sprite Sheets",
+      "url": "https://itch.io/game-assets/free/tag-vfx/tag-pixel-art",
+      "license": "Varies (CC0 / CC-BY)",
+      "commercial_use": true,
+      "notes": "外部 Pixelfx 精灵表可配合本项目 tools/import_vfx_spritesheet.py 一键转为 128×128 透明帧与 SpriteFrames (.tres)"
+    },
+    {
+      "name": "Kenney UI & Input Prompts",
+      "url": "https://kenney.nl/assets/input-prompts",
+      "license": "CC0 1.0 (Public Domain)",
+      "commercial_use": true,
+      "notes": "桌面端键盘/鼠标/Xbox/PlayStation/Switch 按键提示图标全集"
+    }
+  ],
+  "font_sources": [
+    {
+      "name": "Fusion Pixel Font (缝合像素字体)",
+      "url": "https://github.com/TakWolf/fusion-pixel-font",
+      "license": "SIL OFL 1.1",
+      "commercial_use": true,
+      "notes": "极佳的开源多语像素字体（完整覆盖简体中文、日文与英文，适配 16-bit JRPG）"
+    },
+    {
+      "name": "Google Fonts / Noto Sans CJK",
+      "url": "https://fonts.google.com/noto",
+      "license": "SIL OFL 1.1",
+      "commercial_use": true,
+      "notes": "高质量免费开源中日英无衬线字体，适合长文本、图鉴与桌面高分屏清晰阅读"
+    }
+  ],
+  "project_local_assets_map": {
+    "assets/audio/": "项目 BGM、战斗/UI 音效与环境声景及响度配置",
+    "assets/ui/": "体验中心、图标、横幅与桌面端原创 16-bit 像素配图",
+    "assets/academy/": "星辉研习院专属横幅与像素插图",
+    "assets/guild/": "冒险者公会专属横幅与像素插图",
+    "assets/effects/": "Pixelfx 粒子/光效精灵帧与动画资源",
+    "assets/material/": "魔法、青魔法与技能 128×128 帧动画 SpriteFrames (.tres)",
+    "assets/characters/": "五主角与 NPC 行走图/战斗精灵图",
+    "assets/portraits/": "角色立绘与表情肖像",
+    "assets/monsters/": "一代普通怪、精英怪与首领战斗像素图",
+    "assets/tiles/": "城镇、世界大地图与地城瓦片集",
+    "assets/fonts/": "游戏内嵌多语与像素字体",
+    "assets/shaders/": "像素着色器与滤镜"
+  }
+}

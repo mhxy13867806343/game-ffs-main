@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "description": "本项目实际集成的开源引擎与第三方开源插件许可证与归属清单（发行打包必含，可用于游戏内“开源许可与致谢”页面）",
+  "engine": {
+    "name": "Godot Engine",
+    "version": "4.6.3.stable.official.7d41c59c4",
+    "license": "MIT",
+    "homepage": "https://godotengine.org/",
+    "repository": "https://github.com/godotengine/godot",
+    "copyright": "Copyright (c) 2014-present Godot Engine contributors. Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur."
+  },
+  "integrated_open_source_packages": [
+    {
+      "name": "Dialogic",
+      "version": "2.0-Alpha-21 WIP (Godot 4.5+)",
+      "license": "MIT",
+      "repository": "https://github.com/dialogic-godot/dialogic",
+      "authors": "Jowan, Emi, Cake, Zak and contributors",
+      "usage": "剧情对话、角色立绘与时间线演出"
+    },
+    {
+      "name": "Godot SQLite",
+      "version": "4.7",
+      "license": "MIT",
+      "repository": "https://github.com/2shady4u/godot-sqlite",
+      "authors": "Piet Bronders & Jeroen De Geeter",
+      "usage": "本地 SQLite 数据库 GDExtension 封装"
+    },
+    {
+      "name": "SQLite",
+      "version": "3.x",
+      "license": "Public Domain",
+      "homepage": "https://www.sqlite.org/copyright.html",
+      "authors": "D. Richard Hipp and SQLite contributors",
+      "usage": "嵌入式本地关系型数据库"
+    },
+    {
+      "name": "BetterTerrain",
+      "version": "Godot 4.x",
+      "license": "The Unlicense (Public Domain)",
+      "repository": "https://github.com/Portponky/better-terrain",
+      "authors": "Portponky",
+      "usage": "TileMap/TileSet 增强型自动地形拼接"
+    },
+    {
+      "name": "Little Camera Preview",
+      "version": "1.3",
+      "license": "MIT",
+      "authors": "Anthony Cossins",
+      "usage": "编辑器内 2D/3D 相机画中画预览（仅编辑器）"
+    },
+    {
+      "name": "@icons",
+      "version": "1.4.0",
+      "license": "MIT",
+      "authors": "Voxy & SuperDuperSword",
+      "usage": "编辑器自定义节点开源图标集（仅编辑器）"
+    },
+    {
+      "name": "Project Time Tracker",
+      "version": "2.0.8",
+      "license": "MIT",
+      "authors": "Fifut",
+      "usage": "编辑器开发工时统计（仅编辑器）"
+    }
+  ],
+  "distribution_notes": [
+    "发行桌面端安装包时，应保留本清单及 Godot/MIT 协议文本。",
+    "所有已集成开源依赖均采用 MIT、The Unlicense 或 Public Domain 等商业友好协议。"
+  ]
+}
