@@ -826,6 +826,7 @@
     G -- 是 --&gt; H["发放 item 2045 并写 npc_o_knight_crest_received"]
     G -- 否 --&gt; I["保留补领机会 (不影响授课)"]</pre>
           <div class="text-[10px] text-gray-500">按 VOL.13 A.2 mermaid 源码原文照录；页签底部条件勾选展示台仍非授课运行时。</div>
+          <div class="text-gray-300 leading-relaxed" data-vol13-a2-note-original><strong class="text-gray-100">不可作为授课依据的东西</strong>：caller 字典、读档残余票据、持有道具 2045、<code>npc_o_knight_crest_received</code> 旗、旧战斗胜利或旧目标完成。</div>
         </div>
         <div class="md:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-amber-500/25 space-y-2" data-vol13-truth-archive-original>
           <div class="font-bold text-amber-200 text-sm">VOL.13 附录 A.3 学习记录取值真值表 与 A.4 存档与周目边界（原文照录）</div>
