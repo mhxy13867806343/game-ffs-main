@@ -453,6 +453,19 @@
         <div class="text-gray-300 leading-relaxed">不承诺寻亲、开箱或救援，不确认宝箱内容/神殿结局，不触发原服务、旗标、奖励或关系；原三句逐字保持。外部拟稿中“目前仅村庄policy”属于拟稿时旧状态，现郊外policy已存在；修道士只需精确数据准入及必要私入口验证。</div>
         <div class="text-[10px] text-gray-500">按 VOL.20「连续第三批：阿梅、小皮、报信修道士」全节原文照录。不建立关系值或任务义务，不裁定 28 与 29。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol20-batch4-original>
+        <div class="font-bold text-teal-300 text-sm">⚓ VOL.20 连续第四批：海角港两位普通居民（原文照录）</div>
+        <div class="font-bold text-amber-200 text-[11px] pt-1">连续第四批：海角港两位普通居民</div>
+        <div class="text-gray-300 leading-relaxed">沿真人持续实施授权，独立文案/消费者交叉审通过。领班保原四句（含船坞独立货箱指引），老水手保原三句；两人各两回应，无状态或奖励。</div>
+        <div class="text-gray-300 leading-relaxed">码头吊机领班（cape_town/DockForeman/npc_c_dockworker）：</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「喊号子也讲节奏？」→「领班：喊的时候，我心里也跟着数。急归急，不能把自己的拍子先喊丢了。」</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「你也别急坏了。」→「领班：知道。先把这一口气喘匀，干活的人也不是铁打的。」</div>
+        <div class="text-gray-300 leading-relaxed">醉倒的老水手（house:CapeTavern/OldSeaman/npc_c_bard_fan）：</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「只记得半句，也还想唱？」→「老水手：想啊，哼到哪儿算哪儿。记不全，也不妨碍我自个儿高兴。嗝！」</div>
+        <div class="text-gray-300 leading-relaxed pl-3">• 「你先歇口气。」→「老水手：我不急，我不急……就是这嗝儿，总抢在话前头。嗝！」</div>
+        <div class="text-gray-300 leading-relaxed">领班只从cape_town显式story来源进入；老水手复用CapeTavern来源，不能借查理身份。新增回应不调用claim_gift；原货箱仍走原claim_cargo→claim_gift，桥和吊机保独立交互；歌曲仅文字，不添曲谱资产。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.20「连续第四批：海角港两位普通居民」全节原文照录。不建立关系值或任务义务，不裁定 28 与 29。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol20-portal-appendix-b-original>
           <div class="font-bold text-cyan-100 text-[11px]">附录 B：门户站点对照：10 批次双选台账（非引擎运行时）</div>
           <div class="text-gray-400 italic">官网场景页工坊（v2.2.358，#sky-city-npc-studio）居民页签对照本卷 A.1。它是可过滤的选项文本卡，<strong class="text-gray-100">不是</strong>原对白结束后的双选窗、modal_lock_token 交接或单句反馈运行时，也不能把「58 条回应」或页签上的「(29)」写成已在网页可玩。合同仍是：回应只改变本次交谈接下来显示哪句话，不建立关系值或任务义务。docs 索引里若出现「好感度」字样，不能据此写成关系系统已实现。天空之城 15 景对照见《21_SKY_CITY_TOWNS.md》<strong class="text-gray-100">§7</strong>。</div>
