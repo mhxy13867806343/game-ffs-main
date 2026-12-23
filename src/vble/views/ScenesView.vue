@@ -768,6 +768,16 @@
       </div>
       <div class="text-[10px] text-gray-500">按 VOL.21 §2 / §2.1 原文展示；§2.2 落地记录与下方 §6.1 三十处门牌总表仍以各自原文为准，本卡不新增商品或价格。</div>
     </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-sky-500/30 space-y-2 text-xs" data-vol21-sky-prototypes-original>
+      <div class="font-bold text-sky-300 text-sm">☁️ VOL.21 §4.1 港口与入口方案及独立组件原型、§4.2 其余静态场景授权与中央广场（2026-10-23）（原文照录）</div>
+      <div class="space-y-1.5">
+      <div class="font-bold text-amber-200 text-[11px] pt-1">4.1 港口与入口方案及独立组件原型（2026-10-23）</div>
+      <div class="text-gray-300 leading-relaxed">真人已选择先设计天空港口，详见 天空之城港口与入口方案。已给局部1280×960布局、接驳/步行分区与准入建议；随后经真人确认完成独立组件原型，私检查2/2、5012断言通过；尚未注册地图或接入口，不计入正式场景数。原暴风前置尚无消费者，不以有飞空艇替代全部前置，不挪用秘法都/古魔道/机械要塞身份或旧门。</div>
+      <div class="font-bold text-amber-200 text-[11px] pt-1">4.2 其余静态场景授权与中央广场（2026-10-23）</div>
+      <div class="text-gray-300 leading-relaxed">真人已扩展到原十五景的其余静态组件，先中央广场；详见 静态原型台账与设计。中央广场四向石台、四白金柱与两原尺寸花坛独立验证2/2、7015断言通过；共用现学城布景接口，不改正式目录或旧港口。只有静态组件，真实天空入口、准入、NPC、交易与奖励仍未接。</div>
+      </div>
+      <div class="text-[10px] text-gray-500">按 VOL.21 §4.1 与 §4.2 原文照录。原文已写明原型尚未注册地图或接入口、只有静态组件，照录不表示天空之城入口或场景已接入。文档链接只保留文字。</div>
+    </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol21-authority-memo-original>
       <div class="font-bold text-violet-300 text-sm">📌 VOL.21 §5 跨界权威仲裁备忘（原文照录）</div>
       <ul class="list-disc pl-4 space-y-1 text-gray-300">
