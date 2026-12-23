@@ -2772,6 +2772,59 @@
           </tbody></table></div>
         <div class="text-[10px] text-gray-500">按 VOL.18 §8.1 原文照录；公式改写为单行可读形式。其余五项剧情技能仍保持未开放养成。</div>
       </div>
+    <div class="p-4 rounded-xl bg-slate-950/85 border border-sky-500/30 space-y-2 text-xs" data-vol18-data-contract-original>
+        <div class="font-bold text-sky-300 text-sm">🧩 VOL.18 §六 数据契约与数据结构草案 (GDScript)（原文照录）</div>
+        <div class="font-bold text-sky-200 text-[11px]">1. Boss 多形态数据定义 (<code>boss_phase_data.gd</code>)</div>
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">class_name BossPhaseData
+extends Resource
+
+@export var phase_index: int = 1
+@export var phase_name: String = ""
+@export var max_hp: int = 500000
+@export var attack_power: int = 3500
+@export var defense: int = 2200
+@export var speed: int = 180
+@export var skills: Array[String] = []
+@export var phase_transition_anim: String = "transform_p1_to_p2"
+@export var background_music: AudioStream</pre>
+        <div class="font-bold text-sky-200 text-[11px]">2. 剧情技能数据结构 (<code>story_skill_data.gd</code>)</div>
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">class_name StorySkillData
+extends Resource
+
+enum SkillType {
+	CLONE,          # 克隆
+	PREDICTION,     # 预判
+	ATTR_DRAIN,     # 削减
+	RELOAD,         # 重载
+	TACTICAL_SWITCH,# 阵线交接
+	SOUL_RESONANCE  # 战意共鸣
+}
+
+@export var skill_id: String
+@export var skill_type: SkillType
+@export var skill_name: String
+@export var current_level: int = 0 # 0 ~ 3
+@export var unlock_requirement_text: String = ""
+
+# 升级所需剧情技能点常量
+const UPGRADE_COSTS: Dictionary = {
+	1: 10,
+	2: 45,
+	3: 105
+}
+
+func can_upgrade(available_points: int) -&gt; bool:
+	if current_level &gt;= 3:
+		return false
+	var next_level: int = current_level + 1
+	return available_points &gt;= UPGRADE_COSTS.get(next_level, 999999)
+
+func get_next_upgrade_cost() -&gt; int:
+	if current_level &gt;= 3:
+		return 0
+	return UPGRADE_COSTS.get(current_level + 1, 0)</pre>
+        <div class="text-[10px] text-gray-500">按 VOL.18 §六 代码块原文照录；这是数据结构草案，不是引擎运行时。其余五项剧情技能仍保持未开放养成。</div>
+    </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol18-portal-section9-original>
         <div class="font-bold text-cyan-100 text-[11px]">九、门户站点对照：削减复利与亡语抉择推演（非引擎运行时）</div>
         <div class="text-gray-400 italic">官网首领页工坊（#drain-reaper-studio）左栏对照本卷 §8.1，右栏对照《19_SKELETON_REAPER_MYTH.md》§8 / §11.2 / §15.1。它是削减次数滑杆和亡语 / 抉择数值预览，<strong class="text-gray-100">不是</strong>剧情技能战斗、StatusPage 养成页或骷髅 / 死神战役运行时。不得把推演结果写成 MPB-AC / SKR-AC 已通过。本工坊也<strong class="text-gray-100">不是</strong> VOL.03 深渊死神判官的天平裁决（那是 #vol03-boss-contract-studio，对照见《03_BOSS_TACTICS.md》§11），二者不得混同。同页首领工坊已有对照，此处不重复。文首「待落地」与 §8「削减已实装」的分层本批不裁定。</div>
