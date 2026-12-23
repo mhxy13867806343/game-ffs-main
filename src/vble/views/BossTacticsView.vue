@@ -212,6 +212,10 @@
             </tr>
           </tbody>
         </table>
+        <div class="p-3 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-1 text-xs" data-vol03-doc-title-original>
+          <div class="font-bold text-violet-300 text-[11px]">📄 VOL.03 文档标题（原文照录）</div>
+            <div class="font-bold text-emerald-300 text-sm">03. 首领机制战役与魔物全书白皮书 (Boss Tactics &amp; Bestiary Encyclopedia Master Spec)</div>
+        </div>
         <div class="p-3 rounded-lg bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol03-boss-sheet-original>
           <div class="font-bold text-orange-300 text-sm">VOL.03 §7 全域首领数值总表（原文照录）</div>
           <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">

@@ -2057,6 +2057,10 @@
           </div>
         </div>
       </div>
+      <div class="p-3 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-1 text-xs" data-vol08-doc-title-original>
+        <div class="font-bold text-violet-300 text-[11px]">📄 VOL.08 文档标题（原文照录）</div>
+          <div class="font-bold text-emerald-300 text-sm">08. 系统工程架构、音画交互与持久化白皮书 (System Architecture &amp; Persistence Master Spec)</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol08-portal-section9-original>
           <div class="font-bold text-cyan-100 text-[11px]">9. 门户站点对照：跳字徽章首段契约推演台（非引擎运行时）</div>
           <div class="text-gray-400 italic"><strong class="text-gray-100">必须区分三层</strong>：§1.2 是表现设计；§4.3 段落后的 2026-10-22 备忘是<strong class="text-gray-100">引擎首段接入记录</strong>（含未扩展范围与测试证据）；官网属性页推演台是对该首段规则的<strong class="text-gray-100">静态预览与资格判定</strong>，不是自然战斗跳字，也不是把引擎验收改写成「已全部通过」。</div>

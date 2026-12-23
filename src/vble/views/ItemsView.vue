@@ -1558,6 +1558,10 @@
           </div>
         </div>
       </div>
+        <div class="p-3 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-1 text-xs" data-vol05-doc-title-original>
+          <div class="font-bold text-violet-300 text-[11px]">📄 VOL.05 文档标题（原文照录）</div>
+            <div class="font-bold text-emerald-300 text-sm">05. 神兵矩阵、炼金调合与宏观经济白皮书 (Equipment Matrix, Alchemy &amp; Macro Economy Master Spec)</div>
+        </div>
         <div class="p-3 rounded-lg bg-slate-950/85 border border-emerald-500/30 space-y-2 text-xs" data-vol05-mix-notes-original>
           <div class="font-bold text-emerald-300 text-sm">VOL.05 §2 调合引言与表后官网对照说明（原文照录）</div>
           <div class="text-gray-300">药师通过“调合（Mix）”指令，可在战斗中将两件普通道具瞬时融合为逆转战局的生体灵药：</div>

@@ -269,6 +269,10 @@
             </div>
           </div>
         </div>
+        <div class="p-3 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-1 text-xs" data-vol06-doc-title-original>
+          <div class="font-bold text-violet-300 text-[11px]">📄 VOL.06 文档标题（原文照录）</div>
+            <div class="font-bold text-emerald-300 text-sm">06. 全维探索、载具交通与迷宫机制白皮书 (Vehicles, Travel &amp; Exploration Master Spec)</div>
+        </div>
         <div class="lg:col-span-2 p-3 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol06-acceptance-original>
           <div class="font-bold text-amber-300 text-sm">VOL.06 §7 验收标准（原文照录）</div>
           <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">

@@ -171,6 +171,10 @@
             </div>
           </div>
         </div>
+      <div class="p-3 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-1 text-xs" data-vol02-doc-title-original>
+        <div class="font-bold text-violet-300 text-[11px]">📄 VOL.02 文档标题（原文照录）</div>
+          <div class="font-bold text-emerald-300 text-sm">02. 全域地宫拓扑与探险战役白皮书 (Dungeon Topology &amp; Global Locations Master Spec)</div>
+      </div>
       <div class="p-3 rounded-xl bg-slate-950/85 border border-sky-500/30 space-y-2 text-xs" data-vol02-topology-tiers>
         <div class="font-bold text-sky-300 text-sm">🗺️ VOL.02 §1 全球核心地下城六大维度（原文展示）</div>
         <div class="text-gray-300" data-vol02-topology-intro-original>本游戏地下城架构纵贯地表、深海、苍穹高空、地狱冥界、宇宙双月与虚无异界六大维度：</div>
