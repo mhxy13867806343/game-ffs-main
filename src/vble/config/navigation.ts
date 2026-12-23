@@ -60,6 +60,8 @@ export const navItems: NavItemConfig[] = [
   { title: '实机画廊', name: '实机画廊', path: '/vble/gallery', icon: '🖼️', category: 'core' },
   { title: '资讯中心', name: '资讯中心', path: '/vble/news', icon: '📢', badge: '单机档案', category: 'core' },
   { title: '更新日志', name: '更新日志', path: '/vble/updates', icon: '🔄', badge: '最新动态', category: 'core' },
+  { title: '一代进度', name: '一代进度', path: '/vble/v1-progress', icon: '📗', badge: '12-23', category: 'core' },
+  { title: '二代', name: '二代', path: '/vble/v2', icon: '🚀', badge: '星海方舟', category: 'core' },
   { title: '功能规划', name: '功能规划', path: '/vble/roadmap', icon: '🚀', badge: '未来规划', category: 'core' },
   { title: '全景搜索', name: '全景搜索', path: '/vble/search', icon: '🔍', category: 'core' }
 ]
@@ -68,6 +70,8 @@ export const footerQuickLinks = [
   { name: '游戏客户端下载', path: '/vble/download' },
   { name: '单机档案与资讯', path: '/vble/news' },
   { name: '更新日志', path: '/vble/updates' },
+  { name: '一代开发进度纪要', path: '/vble/v1-progress' },
+  { name: '二代《星海方舟》', path: '/vble/v2' },
   { name: '未来功能规划', path: '/vble/roadmap' },
   { name: '架构白皮书', path: '/vble/docs' },
   { name: '全域魔物图鉴', path: '/vble/monsters' },

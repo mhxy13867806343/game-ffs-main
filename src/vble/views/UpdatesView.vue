@@ -30,6 +30,18 @@
             <template #icon><span>⚡</span></template>
             测试更新弹窗
           </n-button>
+          <router-link to="/vble/v1-progress">
+            <n-button type="success" size="medium" round secondary class="shadow-md">
+              <template #icon><span>📗</span></template>
+              一代开发进度纪要
+            </n-button>
+          </router-link>
+          <router-link to="/vble/v2">
+            <n-button type="primary" size="medium" round secondary class="shadow-md">
+              <template #icon><span>🚀</span></template>
+              二代《星海方舟》
+            </n-button>
+          </router-link>
           <router-link to="/vble/roadmap">
             <n-button type="warning" size="medium" round secondary class="shadow-md">
               <template #icon><span>🚀</span></template>
@@ -210,6 +222,50 @@ interface UpdateRecord {
 }
 
 const updateList: UpdateRecord[] = [
+  {
+    id: 'up-game-v1-progress-2026-12-23',
+    version: 'game-2026-12-23',
+    date: '2026-12-23',
+    title: '一代基本完成：主线收尾、桌面端打磨与体验中心 Wave 1–17',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '📗',
+    tagType: 'success',
+    description:
+      '依据游戏仓库提交记录与共享排期整理。今天确定一代在第 30 章最终 Boss 胜利后收尾；混沌言昭终战后播放制作名单和终曲并以 END 收尾，确认五人姓名和外观后播放动态序章。随后补齐通关档只读回看、序章与片尾分段跳转/暂停/倍速记忆、存档筛选、通关纪念卡导出、新游戏补给与开局装备、各章固定营地和回复泉、游戏辅助齿轮，并按章节完善主线引导。体验与辅助中心完成 Wave 1–17，共 67 项新功能/升级与 202 张无损像素配图。二代于当天暂停，完整开发仍暂停。',
+    highlights: [
+      '09:53 终战后播放制作名单和终曲，以 END 收尾；09:55 新增动态序章',
+      '新增通关纪念卡导出（可编辑题词、署名或隐名）',
+      '新游戏另赠 1000 G 与五类基础补给各 5 个，五人穿戴通用基础装备并免费学习四种基础魔法',
+      '各章及主线 Boss 战前增设固定营地和回复泉',
+      '16:19 开发者房间鸣谢碑藏入五人旧约与通关后的二代预告',
+      '详细内容见「一代开发进度纪要」独立页面'
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' },
+      { label: '二代《星海方舟》', path: '/vble/v2', icon: '🚀' }
+    ]
+  },
+  {
+    id: 'up-game-v1-batch-dev-2026-12-21-22',
+    version: 'game-2026-12-21~22',
+    date: '2026-12-22',
+    title: '一代近期：三大模块批量图文开发与世界探索并行（12-21 ～ 12-22）',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🗓️',
+    tagType: 'info',
+    description:
+      '依据游戏仓库提交记录与共享排期整理。12-21 星辉研习院、冒险者公会、体验与辅助中心完成 47 批定时开发，新增 282 套图文交互功能与 846 张原创像素配图；12-22 继续完成 Batch 48–61 共 14 批，新增 84 套图文功能与 252 张配图。世界分支同期并行开发世界探索玩法，12-22 夜间提前收尾，第 44 至 47 批共 8 项玩法、24 关推送到世界分支。',
+    highlights: [
+      '12-21：47 批，+282 套图文功能，+846 张配图',
+      '12-22：14 批（Batch 48–61），+84 套图文功能，+252 张配图',
+      '世界探索：12-22 夜间第 44 至 47 批共 8 项玩法、24 关'
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ]
+  },
   {
     id: 'up-portal-section-anchor-cross-volume-2026-12-14',
     version: 'portal-2026-12-14-b',

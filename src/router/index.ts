@@ -301,6 +301,18 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '游戏下载 - 最终幻想：时空之轮' }
       },
       {
+        path: 'v1-progress',
+        name: 'VbleV1Progress',
+        component: () => import('@/vble/views/V1ProgressView.vue'),
+        meta: { title: '一代开发进度纪要 - 最终幻想：时空之轮' }
+      },
+      {
+        path: 'v2',
+        name: 'VbleV2Preview',
+        component: () => import('@/vble/views/V2PreviewView.vue'),
+        meta: { title: '二代《星海方舟》 - 预告' }
+      },
+      {
         path: 'feedback',
         name: 'VbleFeedback',
         component: () => import('@/vble/views/FeedbackView.vue'),
@@ -385,6 +397,8 @@ const routes: RouteRecordRaw[] = [
   { path: '/news/:id', redirect: to => `/vble/news/${to.params.id}` },
   { path: '/godot-notices/:id', redirect: to => `/vble/godot-notices/${to.params.id}` },
   { path: '/download', redirect: '/vble/download' },
+  { path: '/v1-progress', redirect: '/vble/v1-progress' },
+  { path: '/v2', redirect: '/vble/v2' },
   { path: '/characters/:id', redirect: to => `/vble/characters/${to.params.id}` },
   { path: '/jobs/:id', redirect: to => `/vble/jobs/${to.params.id}` },
   { path: '/dungeons/:id', redirect: to => `/vble/dungeons/${to.params.id}` },
