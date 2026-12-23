@@ -770,6 +770,42 @@
             <div class="text-gray-300 leading-relaxed">现Story.flags虽已在三档中保存，只能说明有承载通道，不能宣称新增掌握合同无需实现/验证。战斗actor.covering_index属于临时状态，不把“正保护谁”保存成永久学习；原party_runtime、装备、MP、职业进度保持既有保存合同。</div>
         <div class="text-[10px] text-gray-500">按 VOL.13 §4 / §5 原文照录；§1～§3 为实施前快照，§6 / §7 为验收与验证记录，不在此展示。</div>
       </div>
+      <div class="md:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol13-presnapshot-verification-original>
+        <div class="font-bold text-violet-300 text-sm">📜 VOL.13 §1～§3 实施前快照与 §6 / §7 验收、验证记录（原文照录）</div>
+        <details class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
+          <summary class="cursor-pointer font-bold text-violet-200">§1 原规格与真实入口、§2 两术逐项源审现状、§3 实施前缺口</summary>
+          <div class="mt-2 space-y-1.5">
+      <div class="font-bold text-emerald-300 text-sm">1. 原规格与真实入口（实施前快照）</div>
+      <div class="text-gray-300 leading-relaxed"><code>game/world/NPC_GUIDE.md:291</code>写远古英雄英灵传授“舍身掩护(Cover)与圣光斩”。真实NPC为<code>npc_o_ghost_hero</code>，节点AncientSpirit，在old_kingdom_tomb、局部位置(352,592)，复用现有纹理，没有独立“英灵圣所”地图。现有大陆遗都入口(920,480)，ToTomb入陵要ch08_ruined_kingdom完成；皇家藏室是另一扇门，不能误加藏室开启前置。现service.kind=royal_spirit，dispatcher只调用<code>OldKingdomResidents.claim_crest()</code>后显示反馈。</div>
+      <div class="text-gray-300 leading-relaxed">现有实现是<strong class="text-gray-100">旧徽章赠礼</strong>：原节拍<code>ch08_knight_returns</code>必须COMPLETED，item_id=2045、amount=1、领取旗<code>npc_o_knight_crest_received</code>；容量不足保留补领机会。这个旗、徽章持有、胜利或旧目标完成均不是两术的学习记录。不得为验证教学重新自然战胜占领军或推进节拍。</div>
+      <div class="font-bold text-emerald-300 text-sm">2. 两术逐项源审现状（实施前）</div>
+      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+        <thead><tr class="text-emerald-200 border-b border-slate-700"><th class="py-1 pr-2">规格名称</th><th class="py-1 pr-2">源身份与获得方式</th><th class="py-1 pr-2">实际消费者与缺口</th></tr></thead>
+        <tbody>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">Cover／舍身掩护</td><td class="py-1 pr-2">最近正式技能<code>tech_knight_cover_ally</code>，显示“守护换位”，knight/JLV1，defense/basic</td><td class="py-1 pr-2">当前选存活友方，写covering_index；可行动且在地面的施术者替目标承受下一次可拦截单体攻击，触发后清索引。没有低HP门槛；现目标解析也接受自身但不会实际拦截自己。不是NPC已传授。</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">圣光斩</td><td class="py-1 pr-2"><strong class="text-gray-100">无同名或同ID正式技能</strong></td><td class="py-1 pr-2">近似项<code>tech_paladin_smite</code>“制裁击”，paladin/JLV4、attack/basic。描述提圣属性/不死加成，但当前实装是通用basic物理倍率1.45与武器属性，无Smite专属固定圣属性/额外不死加成，不能直接改名冒充。</td></tr>
+          <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">易混项：圣护</td><td class="py-1 pr-2"><code>tech_paladin_holy_cover</code>，paladin/JLV1</td><td class="py-1 pr-2">当前is_cover按ID含cover识别，仍走同一掩护；描述中专属魔防减伤没有独立分支，不借本轮补改圣骑士。</td></tr>
+        </tbody>
+      </table></div>
+      <div class="text-gray-300 leading-relaxed">这些现值来自jobs.json、JobSkillResolver和BattleCombatSystem/BattleGuardResolver，属于源码合同，未在本阶段重新运行战斗。既有测试只作为覆盖线索，不冒称本轮通过。</div>
+      <div class="font-bold text-emerald-300 text-sm">3. 实施前缺口：为什么不能只写已学旗</div>
+      <div class="text-gray-300 leading-relaxed">菜单与<code>player_use_job_skill</code>均按<strong class="text-gray-100">当前职业＋JLV</strong>生成/复核技能，不是永久个人战技池。GameState.ensure_party_runtime和set_party_job当前还限制角色固定初始职业（塞拉white_mage、艾吉斯black_mage、其他freelancer），目录里有knight/paladin不等于正常流程可转入它们。本轮不能通过强改职业/JLV或给整套骑士技能来伪装完成教学。</div>
+      <div class="text-gray-300 leading-relaxed"><code>story_skill_levels</code>是现六种主角剧情技能专用白名单，恢复时未知ID丢弃，不可拿它存这两术。<code>player_magic/character_magic</code>属于教材，不可塞战技。若选择真正新增教学，须给菜单和结算同一份明确掌握判据，并独立核源学习；不会改变旧职业技原可用方式。</div>
+          </div>
+        </details>
+        <details class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
+          <summary class="cursor-pointer font-bold text-violet-200">§6 验收范围、§7 完成验证与限制</summary>
+          <div class="mt-2 space-y-1.5">
+      <div class="text-gray-300 leading-relaxed">固定ID/目录与授课源、前置未满足/伪NPC/错图/过远拒绝；真交互重复幂等，背包满徽章仍可补领。未学/坏类型/旧徽章旗不能授技能；A→B/缺字段/坏类型三档恢复撤权。菜单及实际结算均核掌握，仅这两项跨职业；原职业/JLV来源不回归。</div>
+      <div class="text-gray-300 leading-relaxed">Cover用独立受控模型验证其他存活同伴、一次拦截、不能行动/离地/无效目标；圣光斩验证固定单敌圣物理倍率/免疫抗性/武器元素不双算/MP与行动费用。仅必要私有fixture、不运行自然主线/Boss/遭遇，不把模型测试称自然游戏验收。三档API与新PID恢复独立证明，操作真人档、原生视觉验收均不在本授权内。</div>
+      <div class="font-bold text-emerald-300 text-sm">7. 完成验证与限制</div>
+      <div class="text-gray-300 leading-relaxed">两项真人答复均已落地，无待批准的本轮产品项。最终ROOT producer PID86011 41/41、GUT2070（逐例2067＋before_all3），闭档新PID86067 1/1、112；42个不同用例、GUT2182断言，均exit0零diag。真实E/菜单/模型结算、三档严格类型/A→B撤权、实际正式回调及typed恢复、原职业/守护与Story/百科保存邻域通过。</div>
+      <div class="text-gray-300 leading-relaxed">独立复核发现旧Story.apply_progress整份flags非字典会继承A档权限，实际三恢复入口RED85955后，最小改为有效字典深拷贝、坏容器空表；保旧校验接受，不改变有效rawflag。新增测试公式与JSON类型误断言红、业务红及中间绿均保留。证据hero-teaching。本轮有意修改原22中的battle_combat_system接线，另外21原字节保持，不能说原22全未动。</div>
+      <div class="text-gray-300 leading-relaxed">仅隔离fixture：保存源synthetic标签host/API、正式坏容器回调到受控古王陵、新PID独立模型施放；不是自然主线/正式自然槽/Title Continue/视觉验收/Ready。无新遭遇/Boss。原始清单30源SHA保留为实施前快照，实施源与失败/成功分项证据另封，不重写历史。</div>
+          </div>
+        </details>
+        <div class="text-[10px] text-gray-500">按 VOL.13 §1～§3 与 §6 / §7 原文照录。§1～§3 是实施前快照，文首状态已写明本轮已完成，照录不表示当前仍未实现；§6 / §7 是隔离验证记录，原文已说明不是自然主线或视觉验收。证据链接只保留文字。</div>
+      </div>
       <div class="md:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol13-portal-section8-original>
           <div class="font-bold text-cyan-100 text-[11px]">8. 门户站点对照：舍身掩护与圣光斩说明卡（非引擎运行时）</div>
           <div class="text-gray-400 italic">官网传授页工坊（v2.2.362，#vol13-15-teaching-contract-studio）VOL.13 页签对照本卷 A.1 / A.3 / A.4。它是说明卡加 A.3 旗值下拉推演，<strong class="text-gray-100">不是</strong>古王陵授课、菜单或战斗结算运行时，也不能把 §6 / §7 隔离验证写成已在网页通过。上条 WLD-C02 命名指针保持原状，本批不转抄、不裁定。同工坊 VOL.14 页签见《14_MYSIDIA_ACADEMY.md》<strong class="text-gray-100">§9</strong>。VOL.15 真双持 / 五遁仍以《15_NINJA_TEACHING.md》<strong class="text-gray-100">A.4</strong> 与《04_JOB_SYSTEM.md》<strong class="text-gray-100">§11</strong> 为准，本批不重写。</div>
