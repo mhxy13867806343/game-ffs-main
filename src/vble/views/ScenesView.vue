@@ -403,6 +403,38 @@
         <div class="text-gray-300 leading-relaxed">交付差异：原Dialogue缺乏带归属的锁释放，因此最终新增可选modal_lock_token（null默认保旧行为），这是设计中允许在确证接口不足后做的最小接点；其余按两新脚本与普通入口单处分流。实际19组原生加独立3组入口/生命周期分别通过，已确认两P2修闭；不代表未来验收表所有组合都已穷尽。</div>
         <div class="text-[10px] text-gray-500">按 VOL.20「续作细化：最小接入面与会话流程」全节原文照录（含建议改动面、状态与锁的交接、输入行为、验证顺序与选择控件取舍）；代码块按原文照录。不建立关系值或任务义务。</div>
       </div>
+      <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol20-batch2-original>
+        <div class="font-bold text-teal-300 text-sm">🐑 VOL.20 后续候选：牧羊人、查理、灯塔老人（原文照录）</div>
+        <div class="font-bold text-amber-200 text-[11px] pt-1">后续候选：牧羊人、查理、灯塔老人（只设计，尚未批准实施）</div>
+        <div class="text-gray-300 leading-relaxed">宁静村三人已本地交付<code>4d1321d52</code>后，按持续设计方向整理下一批原人物；当前生产回应白名单仍仅宁静村三人，以下六句没有写入生产数据或脚本。</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">原身份与地点</th><th class="py-1 pr-2">玩家选项</th><th class="py-1 pr-2">候选反馈</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">npc_r_shepherd / chen_hui_road / Shepherd</td><td class="py-1 pr-2">我会放轻脚步。</td><td class="py-1 pr-2">牧羊人：谢谢。先让它们安静下来，我也好听清四周的动静。</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">同上</td><td class="py-1 pr-2">我也慢慢说。</td><td class="py-1 pr-2">牧羊人：别看我照看着它们，有时候也得靠它们提醒自己，别只顾着慌。</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">npc_c_tavern_b / house:CapeTavern / Charlie</td><td class="py-1 pr-2">店里收拾得真整齐。</td><td class="py-1 pr-2">查理：桌椅摆正了，看着就舒心。赶路的人进门，也能松一口气。</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">同上</td><td class="py-1 pr-2">你也坐一会儿吧。</td><td class="py-1 pr-2">查理：好，等我把手上这只杯子擦完。忙归忙，也不能把自己忘了。</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">npc_c_lighthouse / house:CapeLighthouseTop / LighthouseKeeper</td><td class="py-1 pr-2">天天照看灯，很费心吧。</td><td class="py-1 pr-2">老人：费心归费心，灯亮得稳，我心里就稳。手头的事，总得仔细些。</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">同上</td><td class="py-1 pr-2">我会记得这盏灯。</td><td class="py-1 pr-2">老人：那就好。往远处看时，也别忘了照顾脚下。</td></tr>
+          </tbody>
+        </table></div>
+        <div class="text-gray-300 leading-relaxed">依据是原牧羊人“我越慌，羊群就越乱”、查理“酒杯擦干净，凳子摆齐”、老人“灯芯修、玻璃擦”的已有人物心绪。回应只谈眼前小事，不证明震动原因、海岛秘密、航路已开或玩家已获潜艇；“安静下来”不是改变羊群AI，“松一口气/坐一会儿”不是恢复、住宿或时间效果。原服务、所有原三句和旅行门禁不变。三位当前均无service或阶段覆写，但实施前还要再核当前配置。</div>
+        <div class="font-bold text-amber-200 text-[11px] pt-1">此批不能照搬村庄路径判断</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">人物</th><th class="py-1 pr-2">当前正式宿主证据</th><th class="py-1 pr-2">未来必须区分的来源</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">牧羊人</td><td class="py-1 pr-2">StoryMapData将chen_hui_road解析到原story_map.tscn，原story_map_scene.gd持有_map_id并提供get_map_id</td><td class="py-1 pr-2">current_scene原实例、正式场景/脚本、get_map_id与GameState同时为chen_hui_road，安装location_key精确一致</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">查理</td><td class="py-1 pr-2">CapeTavern.tscn用village_interior.gd，house_id=CapeTavern</td><td class="py-1 pr-2">原场景路径+脚本+house_id+完整正式室内配置，居民安装键house:CapeTavern</td></tr>
+            <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">灯塔老人</td><td class="py-1 pr-2">CapeLighthouseTop.tscn用lighthouse_interior.gd，house_id=CapeLighthouseTop，继承原室内</td><td class="py-1 pr-2">顶层原路径/脚本/house_id与完整配置；底层CapeLighthouse不接受顶层人物</td></tr>
+          </tbody>
+        </table></div>
+        <div class="text-gray-300 leading-relaxed">两个海角室内的GameState.current_story_map_id都为cape_town，不能仅把村庄mapid allowlist扩成cape_town，也不能要求室内mapid伪改成house键。原室内ready明确用house_id选择完整_config，并用house:+house_id安装居民；来源须分别核这两层身份。查理和老人继续用原Player、真实NPC脚本与canonical居民配置，不凭说话人姓名借肖像。</div>
+        <div class="text-gray-300 leading-relaxed">若未来批准此批，建议只增加上述三份显式宿主描述，并让同一个会话组件调用已核来源policy；不把生产准入变成可任意传入的path/map字典，不修改原房门、楼梯、current_story_map_id或室内ready。原宁静村三规则必须保持精确拒绝范围。新增源policy的接口细节待授权实施时按最小差异落实，不把本节当作已接入。</div>
+        <div class="text-gray-300 leading-relaxed">未来必要补验将聚焦这三种真实宿主的原交谈入口/六回应，以及“海角相同mapid不同房间”和“灯塔底/顶层”拒绝；原19组不为填时间重复跑，但来源policy若实际变化，则需对原三位关键拒绝及锁路径做适当回归。当前没有新引擎/窗口/QA执行或运行结论。</div>
+        <div class="text-gray-300 leading-relaxed">后续三人节独立只读审阅无阻断：六句无新事实/效果/任务承诺，三种宿主及海角同mapid不同房间依据准确，未据此实施。未来若获普通无服务居民持续授权，仍排除剧情/补领/教学/代码特殊分支，即使service字段为空，不靠单一字段扩名单。</div>
+        <div class="text-gray-300 leading-relaxed">后续范围覆盖：真人已明确“按上述边界持续逐批设计并实施普通NPC”，第二批牧羊人/查理/灯塔老人现已交付；详第二批验证。此前“尚未批准实施”是提案历史，不能用作重复索取许可的理由。后续仍只普通无服务且无特殊回调对象。</div>
+        <div class="text-[10px] text-gray-500">按 VOL.20「后续候选：牧羊人、查理、灯塔老人（只设计，尚未批准实施）」全节原文照录。不建立关系值或任务义务，不裁定 28 与 29。</div>
+      </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol20-portal-appendix-b-original>
           <div class="font-bold text-cyan-100 text-[11px]">附录 B：门户站点对照：10 批次双选台账（非引擎运行时）</div>
           <div class="text-gray-400 italic">官网场景页工坊（v2.2.358，#sky-city-npc-studio）居民页签对照本卷 A.1。它是可过滤的选项文本卡，<strong class="text-gray-100">不是</strong>原对白结束后的双选窗、modal_lock_token 交接或单句反馈运行时，也不能把「58 条回应」或页签上的「(29)」写成已在网页可玩。合同仍是：回应只改变本次交谈接下来显示哪句话，不建立关系值或任务义务。docs 索引里若出现「好感度」字样，不能据此写成关系系统已实现。天空之城 15 景对照见《21_SKY_CITY_TOWNS.md》<strong class="text-gray-100">§7</strong>。</div>
