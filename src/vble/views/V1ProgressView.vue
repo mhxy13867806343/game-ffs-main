@@ -178,9 +178,9 @@
       <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
         <div class="flex items-center gap-2 flex-wrap border-b border-slate-800/80 pb-2">
           <span class="text-base font-bold text-white">12-24 上午 · 一代桌面追加 20 项（10:08 清单 20/20 完成）</span>
-          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 10:26</span>
+          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 10:29</span>
         </div>
-        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–10:26 又完成 10 项追加改进（追加 01–10）。</p>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–10:29 又完成 12 项追加改进（追加 01–12）。</p>
         <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:43</span><span><strong class="text-white">存档：支持锁定防误删覆盖及久别归来的剧情回顾</strong>：存档编辑窗口新增锁定，保护覆盖、混合删除及整库导入；经存档页读取距保存满三天的剧情档时，先显示该档前情、去向及备注。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:44</span><span><strong class="text-white">战后按血量优先补给并保留指定数量的恢复药</strong>：手记随身设置可选战后补血阈值 25/50/75/100%，默认关闭、保留三瓶，终战不消耗。</span></li>
@@ -205,6 +205,8 @@
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:23</span><span><strong class="text-white">战前整备：手记可更改战斗道具快捷键</strong>：追加 08：手记随身设置可在战前换绑战斗道具快捷键 5–8，选首项可恢复默认；库存为零时保留原绑定，补货后可继续使用。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:25</span><span><strong class="text-white">存档：终战重选档预览战斗补给、快捷键与库存差异</strong>：追加 09：终战前重新选档时直接显示该档的五项战斗补给，悬停与存档详情显示该档 5–8 键快捷道具的库存，双档对照时逐项列出差异。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:26</span><span><strong class="text-white">战后补血：预估用药并一键加入补货目标</strong>：追加 10：按当前伤势与保留量预估所需恢复药，可手动加入补货目标，不会降低已有目标。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:28</span><span><strong class="text-white">战斗：记录整场道具净变化和当前快捷栏库存</strong>：追加 11：按 L 查看的战况列出快捷道具库存，战况与结算显示相对首波的物资净变化（多波战斗以首波库存为基准）。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:29</span><span><strong class="text-white">战斗：快捷键区分道具缺货和暂时禁用</strong>：追加 12：快捷道具提示区分已用完、未收录和当前禁止使用三种情况，绑定都会保留。</span></li>
         </ul>
       </div>
     </section>
