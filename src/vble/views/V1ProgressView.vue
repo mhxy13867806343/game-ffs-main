@@ -178,9 +178,9 @@
       <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
         <div class="flex items-center gap-2 flex-wrap border-b border-slate-800/80 pb-2">
           <span class="text-base font-bold text-white">12-24 上午 · 一代桌面追加 20 项（10:08 清单 20/20 完成）</span>
-          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 10:08</span>
+          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 10:19</span>
         </div>
-        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）。</p>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–10:19 又完成 6 项追加改进（追加 01–06）。</p>
         <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:43</span><span><strong class="text-white">存档：支持锁定防误删覆盖及久别归来的剧情回顾</strong>：存档编辑窗口新增锁定，保护覆盖、混合删除及整库导入；经存档页读取距保存满三天的剧情档时，先显示该档前情、去向及备注。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:44</span><span><strong class="text-white">战后按血量优先补给并保留指定数量的恢复药</strong>：手记随身设置可选战后补血阈值 25/50/75/100%，默认关闭、保留三瓶，终战不消耗。</span></li>
@@ -195,6 +195,12 @@
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:00</span><span><strong class="text-white">片尾：五人按本档等级与个人战绩留下归途寄语</strong>：片尾旅程回顾后加入五人归途寄语，按所选档的姓名、等级及输出/治疗/承伤最高项取词，老档缺战绩时回退。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:04</span><span><strong class="text-white">探索：同种讨伐连胜结算和巡游首领出场预兆</strong>：普通随机战与普通明怪按同种连胜计数，连续讨伐后额外结算本场金币 20%（向上取整），逃跑或战败中止；巡游首领出场前显示 1.25 秒双环预兆。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:08</span><span><strong class="text-white">旅途：行进队员提示与七位居民的章节闲谈</strong>：队员行进中提示重伤、附近明怪与缺药，单次访问每类一次，可在随身设置中按档关闭；七位居民各追加四段闲谈。至此 12-24 追加清单 20/20 完成。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:09</span><span><strong class="text-white">旅途手记：查看连胜物种和下次加奖距离</strong>：清单完成后的追加 01：旅途手记 → 个人荣誉显示讨伐物种、已连胜场次、下次加奖距离与中断条件。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:10</span><span><strong class="text-white">探索：手记汇总各地图的手动标记与方位</strong>：追加 02：旅途手记 → 迷宫探索末尾按地图列出自己留下的标记、类别、九宫方位与相对位置；未收录的地图暂回退为地点编号。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:13</span><span><strong class="text-white">手记：跨地图整理标记并隔离竞技场各层</strong>：追加 03：可在随身设置中跨地图改类、逐个确认移除标记；深渊竞技场入口与各层分开记录，旧标记保留于手记并说明楼层未知，室内按房名展示。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:15</span><span><strong class="text-white">小地图：追踪手动标记并随档恢复方向提示</strong>：追加 04：可在小地图右键或随身设置中追踪一个手动标记，仅在同一地图用虚线和圆环提示方向；改类后保留追踪，移除标记则取消，读档时丢弃失效坐标。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:17</span><span><strong class="text-white">探索：放大小地图查看泉水营地位置、恢复规则和物资</strong>：追加 05：放大小地图后显示青色回复泉和金色营地，悬停可读取实时库存与恢复规则。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:19</span><span><strong class="text-white">旅途手记：合并补货与愿望装备的出发预算</strong>：追加 06：手记随身设置按商店单价、补货净缺口和装备愿望单上次报价显示预算差额。</span></li>
         </ul>
       </div>
     </section>
