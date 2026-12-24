@@ -178,9 +178,9 @@
       <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
         <div class="flex items-center gap-2 flex-wrap border-b border-slate-800/80 pb-2">
           <span class="text-base font-bold text-white">12-24 上午 · 一代桌面追加 20 项（10:08 清单 20/20 完成）</span>
-          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 10:29</span>
+          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 10:39</span>
         </div>
-        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–10:29 又完成 12 项追加改进（追加 01–12）。</p>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–10:39 又完成 16 项追加改进（追加 01–16）。</p>
         <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:43</span><span><strong class="text-white">存档：支持锁定防误删覆盖及久别归来的剧情回顾</strong>：存档编辑窗口新增锁定，保护覆盖、混合删除及整库导入；经存档页读取距保存满三天的剧情档时，先显示该档前情、去向及备注。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:44</span><span><strong class="text-white">战后按血量优先补给并保留指定数量的恢复药</strong>：手记随身设置可选战后补血阈值 25/50/75/100%，默认关闭、保留三瓶，终战不消耗。</span></li>
@@ -207,6 +207,10 @@
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:26</span><span><strong class="text-white">战后补血：预估用药并一键加入补货目标</strong>：追加 10：按当前伤势与保留量预估所需恢复药，可手动加入补货目标，不会降低已有目标。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:28</span><span><strong class="text-white">战斗：记录整场道具净变化和当前快捷栏库存</strong>：追加 11：按 L 查看的战况列出快捷道具库存，战况与结算显示相对首波的物资净变化（多波战斗以首波库存为基准）。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:29</span><span><strong class="text-white">战斗：快捷键区分道具缺货和暂时禁用</strong>：追加 12：快捷道具提示区分已用完、未收录和当前禁止使用三种情况，绑定都会保留。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:35</span><span><strong class="text-white">战前整备：按队员搜索并绑定战斗魔法</strong>：追加 13：手记随身设置可在战前按队员点击配置魔法快捷键 1–4，按名称或类别搜索，并按当前 MP 显示预计可用次数；职业不符或未习得的旧绑定显示为暂不可用并保留，除非手动清除。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:37</span><span><strong class="text-white">战斗：快捷施法提示实际耗魔与封锁原因</strong>：追加 14：战斗中快捷施法失败时，显示该魔法的禁用原因；若因 MP 不足，同时列出当前 MP 与所需 MP。当前无法使用魔法时提示原绑定已保留；当前职业未开放或尚未习得时，也保留原绑定。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:38</span><span><strong class="text-white">战况：显示本回合魔法快捷键和使用条件</strong>：追加 15：战斗中按 L 打开的战况页，按当前行动者列出已绑定的魔法快捷键 1–4、即时耗魔和禁用原因，并显示当前 MP；当前职业不符或未习得的绑定会单独注明。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:39</span><span><strong class="text-white">转职：提示本次停用或重新可用的魔法快捷键</strong>：追加 16：转职成功后提示本次变为暂不可用、以及重新可用的魔法快捷键；原绑定不变。</span></li>
         </ul>
       </div>
     </section>
