@@ -178,9 +178,9 @@
       <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
         <div class="flex items-center gap-2 flex-wrap border-b border-slate-800/80 pb-2">
           <span class="text-base font-bold text-white">12-24 上午 · 一代桌面追加 20 项（10:08 清单 20/20 完成）</span>
-          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 10:23</span>
+          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 10:25</span>
         </div>
-        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–10:23 又完成 8 项追加改进（追加 01–08）。</p>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–10:25 又完成 9 项追加改进（追加 01–09）。</p>
         <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:43</span><span><strong class="text-white">存档：支持锁定防误删覆盖及久别归来的剧情回顾</strong>：存档编辑窗口新增锁定，保护覆盖、混合删除及整库导入；经存档页读取距保存满三天的剧情档时，先显示该档前情、去向及备注。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:44</span><span><strong class="text-white">战后按血量优先补给并保留指定数量的恢复药</strong>：手记随身设置可选战后补血阈值 25/50/75/100%，默认关闭、保留三瓶，终战不消耗。</span></li>
@@ -203,6 +203,7 @@
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:19</span><span><strong class="text-white">旅途手记：合并补货与愿望装备的出发预算</strong>：追加 06：手记随身设置按商店单价、补货净缺口和装备愿望单上次报价显示预算差额。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:20</span><span><strong class="text-white">商店：补货填单后提示仍缺的物资</strong>：追加 07：道具店按 F7 填单后，按实际订单提示仍未满足的补货目标；超过两种时列出第一项和总种数。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:23</span><span><strong class="text-white">战前整备：手记可更改战斗道具快捷键</strong>：追加 08：手记随身设置可在战前换绑战斗道具快捷键 5–8，选首项可恢复默认；库存为零时保留原绑定，补货后可继续使用。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:25</span><span><strong class="text-white">存档：终战重选档预览战斗补给、快捷键与库存差异</strong>：追加 09：终战前重新选档时直接显示该档的五项战斗补给，悬停与存档详情显示该档 5–8 键快捷道具的库存，双档对照时逐项列出差异。</span></li>
         </ul>
       </div>
     </section>
