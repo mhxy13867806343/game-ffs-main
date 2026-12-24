@@ -178,9 +178,9 @@
       <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
         <div class="flex items-center gap-2 flex-wrap border-b border-slate-800/80 pb-2">
           <span class="text-base font-bold text-white">12-24 上午 · 一代桌面追加 20 项（10:08 清单 20/20 完成）</span>
-          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 11:36</span>
+          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 11:38</span>
         </div>
-        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–11:36 又完成 45 项追加改进（追加 01–45），并修复了追加 18 引入的一处回归，以及波间整备回复量误计入上一波行动者战绩的问题。</p>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–11:38 又完成 46 项追加改进（追加 01–46），并修复了追加 18 引入的一处回归，以及波间整备回复量误计入上一波行动者战绩的问题。</p>
         <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:43</span><span><strong class="text-white">存档：支持锁定防误删覆盖及久别归来的剧情回顾</strong>：存档编辑窗口新增锁定，保护覆盖、混合删除及整库导入；经存档页读取距保存满三天的剧情档时，先显示该档前情、去向及备注。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:44</span><span><strong class="text-white">战后按血量优先补给并保留指定数量的恢复药</strong>：手记随身设置可选战后补血阈值 25/50/75/100%，默认关闭、保留三瓶，终战不消耗。</span></li>
@@ -237,6 +237,7 @@
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:29</span><span><strong class="text-white">商店：核单时可清空并撤销当前订单填写</strong>：追加 42：F10 核单窗口可清空本单填写的数量，关闭前可以撤销；其他模式和未列出的行保持不变，若数量、货架、档案或容量已变化，则不用旧单覆盖后来的填写。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:34</span><span><strong class="text-white">商店：支持按出售记录分件找回并保留最近整笔快捷操作</strong>：追加 43–44：Shift+F8 打开本次到店的卖出记录（最新在前），可挑选任意一笔，按原成交单价分件找回，并可按余额和背包空间填入最多数量；F8 仍找回最近一整笔。离开商店后记录清空，凭据失效。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:36</span><span><strong class="text-white">商店：按 Shift+F7 优先为选中商品分配补货预算</strong>：追加 45：道具店买入页按 Shift+F7 在保留手填数量及其花费后，先为当前选中商品、再按货架顺序补入补货缺口，只填写订单、不自动购买；若已填商品超出余额，则保留原单并提示差额。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:38</span><span><strong class="text-white">商店：核单逐项列出缺货和限购并计算加购费用</strong>：追加 46：道具店 F10 核单按可成交数量逐项列出补货目标缺口，标明可加购件数与价格、单次限购后仍缺的件数，以及本店未售的物品，并合计可加购部分另需的金币。尚未填写但有缺口时只读显示缺口；空单且没有缺口时仍提示先填写数量。</span></li>
         </ul>
       </div>
     </section>
