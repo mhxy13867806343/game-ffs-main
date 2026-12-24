@@ -178,9 +178,9 @@
       <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
         <div class="flex items-center gap-2 flex-wrap border-b border-slate-800/80 pb-2">
           <span class="text-base font-bold text-white">12-24 上午 · 一代桌面追加 20 项（10:08 清单 20/20 完成）</span>
-          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 11:04</span>
+          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 11:10</span>
         </div>
-        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–11:04 又完成 26 项追加改进（追加 01–26），并修复了追加 18 引入的一处回归。</p>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–11:10 又完成 31 项追加改进（追加 01–31），并修复了追加 18 引入的一处回归。</p>
         <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:43</span><span><strong class="text-white">存档：支持锁定防误删覆盖及久别归来的剧情回顾</strong>：存档编辑窗口新增锁定，保护覆盖、混合删除及整库导入；经存档页读取距保存满三天的剧情档时，先显示该档前情、去向及备注。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:44</span><span><strong class="text-white">战后按血量优先补给并保留指定数量的恢复药</strong>：手记随身设置可选战后补血阈值 25/50/75/100%，默认关闭、保留三瓶，终战不消耗。</span></li>
@@ -221,6 +221,10 @@
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:58</span><span><strong class="text-white">存读档：快捷搜索并安全定位首条匹配记录</strong>：追加 23：存读档页按 Ctrl / ⌘ + F 聚焦搜索框并全选已有文字，回车把焦点移到筛选后的第一条记录；没有匹配时焦点留在输入框，不会误选下方的新增存档。提交检索只移动焦点。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:00</span><span><strong class="text-white">战斗：行动记录支持键盘翻页并恢复原指令焦点</strong>：追加 24：战斗中按 L 打开行动记录时，焦点落在正文，可用 PgUp / PgDn、Home / End 翻页；按 Esc 关闭后回到原来的指令焦点。记录已打开时不会再叠开一份。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:04</span><span><strong class="text-white">连战：保留波间药品选择，支持快捷选药和整备内键盘导航</strong>：追加 25–26：波间整备使用道具后保留同一种药和所选队员，该药耗尽后要求重新选择，不会改用其他药。按下使用后若改了道具或队员、队伍被替换，或重复点击继续，不会误用道具或跳波。按 5–8 只选对应的快捷道具，空槽或波间不可用的道具不会代用；Tab 只在整备层内循环。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:06</span><span><strong class="text-white">连战：预览波间用药效果并按实际伤势推荐队员</strong>：追加 27–28：波间整备按 F5 推荐单体用药对象；悬停队员栏可预览每位队员的收益与剩余异常。普通治疗不会复活倒地队员，禁魔状态下不会白白消耗以太，装备带来的常驻急速不会被净化；命名道具按背包中的真实键查询。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:07</span><span><strong class="text-white">连战：出发前预告下一位裂口将与倒地石化名单</strong>：追加 29：整备的「继续下一战」按钮会预告下一波序号、裂口将姓名，以及倒地和石化的人数，悬停可列出具体队员；换波后旧按钮失效，不会误操作。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:08</span><span><strong class="text-white">连战：按实际恢复和消耗记录波间补给</strong>：追加 30：波间用药会写入战斗记录，附上波次、用药对象或实际生效人数、恢复总量、解除的状态项数和剩余数量；没有效果时明确提示未消耗。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:10</span><span><strong class="text-white">连战：键盘逐人查看补给效果并同步刷新选择提示</strong>：追加 31：波间整备按 F6 查看下一位队员的用药效果，按 Shift + F6 查看上一位；手动更换道具或目标时提示同步刷新，群体道具会注明对全队生效。预览不会消耗道具。</span></li>
         </ul>
       </div>
     </section>
