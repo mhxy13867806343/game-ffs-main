@@ -178,9 +178,9 @@
       <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
         <div class="flex items-center gap-2 flex-wrap border-b border-slate-800/80 pb-2">
           <span class="text-base font-bold text-white">12-24 上午 · 一代桌面追加 20 项（10:08 清单 20/20 完成）</span>
-          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 10:19</span>
+          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 10:20</span>
         </div>
-        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–10:19 又完成 6 项追加改进（追加 01–06）。</p>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–10:20 又完成 7 项追加改进（追加 01–07）。</p>
         <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:43</span><span><strong class="text-white">存档：支持锁定防误删覆盖及久别归来的剧情回顾</strong>：存档编辑窗口新增锁定，保护覆盖、混合删除及整库导入；经存档页读取距保存满三天的剧情档时，先显示该档前情、去向及备注。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:44</span><span><strong class="text-white">战后按血量优先补给并保留指定数量的恢复药</strong>：手记随身设置可选战后补血阈值 25/50/75/100%，默认关闭、保留三瓶，终战不消耗。</span></li>
@@ -201,6 +201,7 @@
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:15</span><span><strong class="text-white">小地图：追踪手动标记并随档恢复方向提示</strong>：追加 04：可在小地图右键或随身设置中追踪一个手动标记，仅在同一地图用虚线和圆环提示方向；改类后保留追踪，移除标记则取消，读档时丢弃失效坐标。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:17</span><span><strong class="text-white">探索：放大小地图查看泉水营地位置、恢复规则和物资</strong>：追加 05：放大小地图后显示青色回复泉和金色营地，悬停可读取实时库存与恢复规则。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:19</span><span><strong class="text-white">旅途手记：合并补货与愿望装备的出发预算</strong>：追加 06：手记随身设置按商店单价、补货净缺口和装备愿望单上次报价显示预算差额。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:20</span><span><strong class="text-white">商店：补货填单后提示仍缺的物资</strong>：追加 07：道具店按 F7 填单后，按实际订单提示仍未满足的补货目标；超过两种时列出第一项和总种数。</span></li>
         </ul>
       </div>
     </section>
