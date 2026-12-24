@@ -7,7 +7,7 @@
       <p class="text-gray-400 max-w-3xl mx-auto text-xs sm:text-sm mb-3">
         支持 255 级满破无限数值演算、输入血量即时反推等级、场景地宫关联自动定级、六维断点量化以及量子属性张量多维数值跃迁工坊
       </p>
-      <div class="flex justify-center gap-2">
+      <div class="attr-quick-actions flex justify-center gap-2">
         <n-button size="small" type="primary" secondary @click="$router.push('/vble/modifier')">
           🛠️ 前往独立全域 GM 属性修改器专页
         </n-button>
@@ -24,7 +24,7 @@
     </div>
 
     <!-- 顶部分页器：角色配装器 VS 双向属性自定义编辑器 VS 怪物解析器 VS 满破极境工坊 -->
-    <div class="flex justify-center">
+    <div class="attr-main-tabs flex justify-center">
       <n-tabs v-model:value="activeCalculatorTab" type="segment" style="max-width: 920px;">
         <n-tab-pane name="customizer">
           <template #tab>
@@ -3946,6 +3946,47 @@ const badgeContractEvidence = [
   }
   .src-tabs-head > .src-tabs-strip {
     max-width: 100%;
+  }
+}
+
+/* 顶部快捷切入按钮：小屏允许换行，避免 justify-center 行向两侧溢出被裁（390px，以及 768~约 880px 平板宽度） */
+@media (max-width: 1023px) {
+  .attr-quick-actions {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .attr-quick-actions > .n-button {
+    max-width: 100%;
+    white-space: normal;
+    height: auto;
+    min-height: 28px;
+  }
+}
+
+/* 顶部分段页签条：容器不足以放下 8 个页签时，在容器内横向滚动。
+   宽屏（>=1845px）下原本溢出 920px 容器的页签仍完整可见，保持原样不改 */
+@media (max-width: 1844px) {
+  .attr-main-tabs {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .attr-main-tabs > :deep(.n-tabs) {
+    /* 保留原 inline max-width: 920px，仅在容器更窄时收缩 */
+    max-width: min(920px, 100%) !important;
+    min-width: 0;
+  }
+  .attr-main-tabs :deep(.n-tabs-rail) {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  .attr-main-tabs :deep(.n-tabs-rail > .n-tabs-tab-wrapper) {
+    flex: 1 0 auto;
+  }
+  .attr-main-tabs :deep(.n-tabs-rail .n-tabs-tab) {
+    white-space: nowrap;
   }
 }
 </style>
