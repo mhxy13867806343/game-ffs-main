@@ -434,10 +434,28 @@
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-400">
         <span data-vol17-catalog-count>当前显示 {{ vol17CatalogFiltered.length }} / {{ vol17CatalogEntries.length }} 条<span v-if="vol17CatalogFiltered.length">，第 {{ vol17CatalogPage }} / {{ vol17CatalogPageCount }} 页</span></span>
-        <span class="flex items-center gap-1.5">
+        <span class="flex flex-wrap items-center gap-1.5">
           <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 disabled:opacity-40" :disabled="vol17CatalogPage <= 1" @click="vol17CatalogPage--">上一页</button>
           <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 disabled:opacity-40" :disabled="vol17CatalogPage >= vol17CatalogPageCount" @click="vol17CatalogPage++">下一页</button>
+          <form class="flex items-center gap-1" data-vol17-catalog-jump @submit.prevent="jumpVol17CatalogPage">
+            <label class="whitespace-nowrap" for="vol17-catalog-jump-input">跳至</label>
+            <input
+              id="vol17-catalog-jump-input"
+              v-model="vol17CatalogJumpInput"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              class="w-12 px-1.5 py-0.5 rounded border border-slate-700 bg-slate-900 text-center text-gray-200"
+              :placeholder="String(vol17CatalogPage)"
+              :aria-label="'跳转页码，1 至 ' + vol17CatalogPageCount"
+              :disabled="vol17CatalogFiltered.length === 0"
+              @keydown.enter.prevent="jumpVol17CatalogPage"
+            />
+            <span class="whitespace-nowrap">/ {{ vol17CatalogPageCount }} 页</span>
+            <button type="submit" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 disabled:opacity-40" :disabled="vol17CatalogFiltered.length === 0">跳转</button>
+          </form>
         </span>
+        <span v-if="vol17CatalogJumpMsg" class="basis-full text-amber-300" data-vol17-catalog-jump-msg role="status">{{ vol17CatalogJumpMsg }}</span>
       </div>
       <div class="overflow-x-auto" data-vol17-catalog-scroll>
         <table class="w-full min-w-[760px] text-left border-collapse">
@@ -3263,6 +3281,22 @@ const vol17CatalogPageRows = computed(() => {
   return vol17CatalogFiltered.value.slice(start, start + vol17CatalogPageSize)
 })
 watch([vol17CatalogQuery, vol17CatalogChapter, vol17CatalogGroup], () => { vol17CatalogPage.value = 1 })
+const vol17CatalogJumpInput = ref('')
+const vol17CatalogJumpMsg = ref('')
+function jumpVol17CatalogPage() {
+  const raw = vol17CatalogJumpInput.value.trim()
+  const total = vol17CatalogPageCount.value
+  if (!/^\d+$/.test(raw)) {
+    vol17CatalogJumpMsg.value = '请输入 1 至 ' + total + ' 之间的整数页码。'
+    return
+  }
+  const n = Number(raw)
+  const target = Math.min(Math.max(n, 1), total)
+  vol17CatalogPage.value = target
+  vol17CatalogJumpInput.value = ''
+  vol17CatalogJumpMsg.value = target === n ? '' : '页码 ' + n + ' 超出范围，已跳至第 ' + target + ' 页（共 ' + total + ' 页）。'
+}
+watch([vol17CatalogQuery, vol17CatalogChapter, vol17CatalogGroup], () => { vol17CatalogJumpMsg.value = '' })
 const eco22Phase = ref('')
 const eco22Msg = ref('')
 const eco22Node = computed(() => {
