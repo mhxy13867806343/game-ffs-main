@@ -1184,6 +1184,32 @@ button.n-button {
 }
 
 
+/* Light system scheme: pale "-100" accent text (designed for dark cards) on
+   cards whose dark backgrounds are remapped to light fills. cyan-100 and
+   amber-100 are already readable, so they are left unchanged. */
+@media (prefers-color-scheme: light) {
+  .text-emerald-100, .text-teal-100, .text-lime-100 {
+    color: #065f46 !important;
+  }
+
+  .text-orange-100, .text-yellow-100 {
+    color: #9a3412 !important;
+  }
+
+  .text-purple-100, .text-violet-100 {
+    color: #6b21a8 !important;
+  }
+
+  .text-fuchsia-100, .text-pink-100, .text-rose-100 {
+    color: #9f1239 !important;
+  }
+
+  .text-sky-100 {
+    color: #075985 !important;
+  }
+}
+
+
 /* Custom <button> focus / press visibility (non-Naive).
    Uno preflight strips default outlines; keep a visible ring for keyboard
    focus and a brief press darken so click feedback stays readable in both
