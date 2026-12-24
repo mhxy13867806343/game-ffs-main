@@ -756,7 +756,7 @@
           </p>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="studio-action-row flex items-center gap-2 shrink-0">
           <n-button
             type="primary"
             size="small"
@@ -1415,7 +1415,7 @@
             提供太古次元裂隙、浮空圣城、库扎封印禁地与神龙之巢 {{ panoramicArchetypes.length }} 大全景视界，支持 4K 超分采样、动态视差陀螺仪与 Godot 4.6 LTS 实机着色器引擎。
           </p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="studio-action-row flex items-center gap-2">
           <n-button size="small" round secondary type="info" @click="resetPanoramicDefaults">
             <template #icon><span>↺</span></template>
             重置参数
@@ -1668,7 +1668,7 @@
             融合 Rec.2020 广色域硬件级色调映射、GPU 零拷贝纹理流式驻留、AMD FSR 对比度自适应锐化 (CAS) 与时空水印哈希验真，为《光之战士：时空裂隙》构建端到端高保真原画全息视觉归档基建。
           </p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="studio-action-row flex items-center gap-2">
           <n-button type="info" secondary round size="small" @click="resetVisualArchiveParams">
             <template #icon><span>↺</span></template>
             重置参数
@@ -3735,5 +3735,14 @@ const copyArchiveScript = () => {
 <style scoped>
 .text-glow-cyan {
   text-shadow: 0 0 12px rgba(6, 182, 212, 0.4);
+}
+
+/* 移动端：工坊操作按钮行（重置 / 推演 / 导出方案证书等）允许换行，避免按钮被裁到视口右侧 */
+@media (max-width: 640px) {
+  .studio-action-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
 }
 </style>

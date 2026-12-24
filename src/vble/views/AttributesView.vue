@@ -378,6 +378,7 @@
 
           <!-- 阶梯里程碑对照表 (从 Lv.1 到 Lv.255) -->
           <n-card title="📊 里程碑等级数值演进全景表 (Lv.1 ~ Lv.255 无上限)" size="small" class="border border-slate-700/60 bg-[#121626]/90 rounded-2xl">
+            <div class="milestone-table-scroll overflow-x-auto">
             <n-table size="small" striped class="text-xs">
               <thead>
                 <tr>
@@ -400,6 +401,7 @@
                 </tr>
               </tbody>
             </n-table>
+            </div>
           </n-card>
         </div>
       </div>
@@ -3903,5 +3905,12 @@ const badgeContractEvidence = [
 @keyframes float08Up {
   from { transform: translateY(18px); opacity: 1; }
   to { transform: translateY(-28px); opacity: 0.2; }
+}
+
+/* 移动端：未包滚动容器的多列 n-table 改为容器内横向滚动 */
+@media (max-width: 767px) {
+  .milestone-table-scroll > .n-table {
+    min-width: 640px;
+  }
 }
 </style>

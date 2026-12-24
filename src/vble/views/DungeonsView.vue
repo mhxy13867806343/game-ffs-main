@@ -2082,6 +2082,7 @@
 
     <!-- 陷阱与防御对策表 -->
     <n-card title="⚠️ 环境陷阱与全队生存防护矩阵" class="mb-4 bg-slate-900/80 border-slate-800">
+      <div class="trap-matrix-scroll overflow-x-auto">
       <n-table striped size="small">
         <thead>
           <tr>
@@ -2118,6 +2119,7 @@
           </tr>
         </tbody>
       </n-table>
+      </div>
     </n-card>
 
     <!-- 🗝️ 专区: 全域秘境机关解密、隐秘通道与多维宝箱推演工坊 (Secret Passage & Dungeon Puzzle Mechanism Studio) -->
@@ -3050,7 +3052,7 @@
             提供重力石板符文锁链、熔岩潮汐浮岛控制阀、以太隐形光桥与莫比乌斯量子坍缩回廊，支持时空回溯防致死断路器与 Godot 4.6 LTS 底层迷宫拓扑求解器。
           </p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="studio-action-row flex items-center gap-2">
           <n-button size="small" round secondary type="info" @click="resetSecretChainDefaults">
             <template #icon><span>↺</span></template>
             重置参数
@@ -5579,6 +5581,13 @@ const reefTestCases = [
     min-width: 0;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* 移动端：未包滚动容器的多列 n-table 改为容器内横向滚动 */
+@media (max-width: 767px) {
+  .trap-matrix-scroll > .n-table {
+    min-width: 640px;
   }
 }
 </style>

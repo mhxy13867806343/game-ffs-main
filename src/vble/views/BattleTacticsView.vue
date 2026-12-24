@@ -1842,7 +1842,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
 
         <!-- 出拳交互区 -->
         <div class="text-center space-y-3">
-          <div class="flex justify-center gap-3">
+          <div class="rps-action-row flex justify-center gap-3">
             <n-button
               v-for="choice in ['scissors', 'rock', 'paper']"
               :key="choice"
@@ -3543,7 +3543,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             提供四圣骑锋矢阵、双魔导星轨阵、影刃死囚绝杀阵与全知贤者同调阵，支持 99999999 真实伤害天花板破限、时间冻结等待与 Godot 4.6 LTS 连携时序总线。
           </p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="studio-action-row flex items-center gap-2">
           <n-button size="small" round secondary type="info" @click="resetOmniAtbDefaults">
             <template #icon><span>↺</span></template>
             重置参数
@@ -6235,6 +6235,15 @@ const slime3Contracts = [
     flex-shrink: 0;
   }
   .studio-action-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+/* 移动端：猜拳按钮与「显式重开新局 (reset)」允许换行 */
+@media (max-width: 640px) {
+  .rps-action-row {
     flex-wrap: wrap;
     max-width: 100%;
     min-width: 0;

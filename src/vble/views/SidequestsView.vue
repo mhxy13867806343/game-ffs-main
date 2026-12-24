@@ -2478,7 +2478,7 @@
             提供太古学者千年纪行、遗落王女宿命寻踪、铁匠世家神兵重铸与虚空商人契约，支持因果律分支无悔重选、飞空艇常驻与 Godot 4.6 LTS 底层任务编排引擎。
           </p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="studio-action-row flex items-center gap-2">
           <n-button size="small" round secondary type="warning" @click="resetEpochQuestDefaults">
             <template #icon><span>↺</span></template>
             重置参数
@@ -4477,6 +4477,15 @@ const simChocoboRaceOdds = computed(() => {
   .overflow-x-auto > table:has(tr > :nth-child(3)),
   .overflow-x-auto table:has(tr > :nth-child(3)) {
     min-width: max(100%, 720px);
+  }
+}
+
+/* 移动端：工坊操作按钮行（重置 / 推演 / 导出方案证书等）允许换行，避免按钮被裁到视口右侧 */
+@media (max-width: 640px) {
+  .studio-action-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
   }
 }
 </style>
