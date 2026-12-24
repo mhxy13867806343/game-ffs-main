@@ -178,9 +178,9 @@
       <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
         <div class="flex items-center gap-2 flex-wrap border-b border-slate-800/80 pb-2">
           <span class="text-base font-bold text-white">12-24 上午 · 一代桌面追加 20 项（10:08 清单 20/20 完成）</span>
-          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 10:57</span>
+          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 10:58</span>
         </div>
-        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–10:57 又完成 22 项追加改进（追加 01–22），并修复了追加 18 引入的一处回归。</p>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–10:58 又完成 23 项追加改进（追加 01–23），并修复了追加 18 引入的一处回归。</p>
         <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:43</span><span><strong class="text-white">存档：支持锁定防误删覆盖及久别归来的剧情回顾</strong>：存档编辑窗口新增锁定，保护覆盖、混合删除及整库导入；经存档页读取距保存满三天的剧情档时，先显示该档前情、去向及备注。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:44</span><span><strong class="text-white">战后按血量优先补给并保留指定数量的恢复药</strong>：手记随身设置可选战后补血阈值 25/50/75/100%，默认关闭、保留三瓶，终战不消耗。</span></li>
@@ -218,6 +218,7 @@
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:55</span><span><strong class="text-white">战斗：修复道具快捷键调取时的数组类型错误</strong>：修复追加 18 的回归：调取道具时不再给强类型页签赋空数组。隔离无窗口验证了终战中用 5 号键消耗生鱼片、1 号键火魔法，以及 R 重选剧情预判。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:55</span><span><strong class="text-white">战斗：胜败页可翻阅战绩与最近六十条行动</strong>：追加 21：胜利页和战败页可按 L 或「战斗复盘」查看本场战绩与最近 60 条行动（最新在前）；左右键切页，上下键和翻页键滚动，Esc 返回原来的焦点。翻页和关闭不会重算奖励。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:57</span><span><strong class="text-white">存读档：按列表实际顺序支持键盘翻页和首末跳转</strong>：追加 22：读档页和存档列表可按 Home / End 把焦点移到首条或末条记录，按 PgUp / PgDn 根据可见高度翻页；按筛选后的显示顺序移动，不改变当前选择或批量勾选。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:58</span><span><strong class="text-white">存读档：快捷搜索并安全定位首条匹配记录</strong>：追加 23：存读档页按 Ctrl / ⌘ + F 聚焦搜索框并全选已有文字，回车把焦点移到筛选后的第一条记录；没有匹配时焦点留在输入框，不会误选下方的新增存档。提交检索只移动焦点。</span></li>
         </ul>
       </div>
     </section>
