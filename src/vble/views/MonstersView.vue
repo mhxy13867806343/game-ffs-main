@@ -1432,7 +1432,7 @@
             </div>
 
             <!-- 模拟刷取按钮 -->
-            <div class="flex items-center gap-2 pt-1">
+            <div class="studio-action-row flex items-center gap-2 pt-1">
               <n-button size="small" type="success" secondary block @click="simulateStealAction">
                 🖐️ 进行 1 次盗贼偷盗
               </n-button>
@@ -2375,7 +2375,7 @@
           </p>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="studio-action-row flex items-center gap-2 shrink-0">
           <n-button
             type="primary"
             size="small"
@@ -2616,8 +2616,8 @@
             <div class="text-xs text-gray-400 mt-0.5">基因逆向工程、元素抗性硬化与再生抑制控制器</div>
           </div>
 
-          <div class="flex items-center gap-2">
-            <div class="flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs font-mono">
+          <div class="src-tabs-row flex items-center gap-2">
+            <div class="src-tabs-strip flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs font-mono">
               <button
                 type="button"
                 class="px-2.5 py-1 rounded transition cursor-pointer"
@@ -2902,8 +2902,8 @@
             <span class="text-sm font-bold text-gray-200">Godot 4.6 LTS 实机引擎源码架构展台</span>
             <n-tag size="tiny" type="warning" round>RefCounted 零开销架构</n-tag>
           </div>
-          <div class="flex items-center gap-2">
-            <div class="flex rounded-lg bg-slate-950 p-1 border border-slate-800">
+          <div class="src-tabs-row flex items-center gap-2">
+            <div class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
               <button
                 type="button"
                 class="px-2.5 py-1 text-xs rounded transition-all"
@@ -3124,8 +3124,8 @@
             <span class="text-xs font-bold text-gray-300 font-mono">GODOT 4.6 LTS BESTIARY &amp; DROP ENGINE</span>
             <n-tag size="small" type="success" round>res://scripts/combat/monsters/</n-tag>
           </div>
-          <div class="flex items-center gap-2">
-            <n-radio-group v-model:value="activeDropScriptTab" size="small">
+          <div class="src-tabs-row flex items-center gap-2">
+            <n-radio-group class="src-tabs-strip" v-model:value="activeDropScriptTab" size="small">
               <n-radio-button value="weakness_radar">弱点雷达解算器</n-radio-button>
               <n-radio-button value="pity_system">太古保底掉落引擎</n-radio-button>
               <n-radio-button value="ecology_spawn">生态繁衍生成总监</n-radio-button>
@@ -5449,5 +5449,48 @@ const simCurupiraState = computed(() => {
 
 .monsters-pagination-control:disabled {
   cursor: not-allowed;
+}
+/* 移动端：多列表格保持列宽并在容器内横向滚动，避免列被挤窄 */
+@media (max-width: 767px) {
+  .overflow-x-auto > table:has(tr > :nth-child(3)),
+  .overflow-x-auto table:has(tr > :nth-child(3)) {
+    min-width: max(100%, 720px);
+  }
+}
+
+/* 移动端：源码页签条与「复制源码」按钮在卡片内换行/横向滚动，避免被 overflow-hidden 卡片裁掉 */
+@media (max-width: 640px) {
+  .src-tabs-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .src-tabs-row > .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .src-tabs-row > .src-tabs-strip > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .src-tabs-row > .n-button {
+    flex-shrink: 0;
+  }
+  .studio-action-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .src-tabs-row > .n-radio-group.src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+  }
+  .src-tabs-strip > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
 }
 </style>
