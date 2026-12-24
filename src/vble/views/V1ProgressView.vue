@@ -178,9 +178,9 @@
       <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
         <div class="flex items-center gap-2 flex-wrap border-b border-slate-800/80 pb-2">
           <span class="text-base font-bold text-white">12-24 上午 · 一代桌面追加 20 项（10:08 清单 20/20 完成）</span>
-          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 11:28</span>
+          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 11:29</span>
         </div>
-        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–11:28 又完成 41 项追加改进（追加 01–41），并修复了追加 18 引入的一处回归，以及波间整备回复量误计入上一波行动者战绩的问题。</p>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–11:29 又完成 42 项追加改进（追加 01–42），并修复了追加 18 引入的一处回归，以及波间整备回复量误计入上一波行动者战绩的问题。</p>
         <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:43</span><span><strong class="text-white">存档：支持锁定防误删覆盖及久别归来的剧情回顾</strong>：存档编辑窗口新增锁定，保护覆盖、混合删除及整库导入；经存档页读取距保存满三天的剧情档时，先显示该档前情、去向及备注。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:44</span><span><strong class="text-white">战后按血量优先补给并保留指定数量的恢复药</strong>：手记随身设置可选战后补血阈值 25/50/75/100%，默认关闭、保留三瓶，终战不消耗。</span></li>
@@ -234,6 +234,7 @@
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:24</span><span><strong class="text-white">商店：按钱包容量全额回收并逐行预览可售数量</strong>：追加 38–39：普通出售、批量出售和一键出售共用按货架顺序全额收款的规则，钱包空间不足或没有正回收价的物品留在背包；数量提示显示可售数量与入账金额，悬停可逐行预览“填、售、余”，成交后扣减已填写的待售数量。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:26</span><span><strong class="text-white">商店：按 F9 在其他商品预算内填入本行最大数量</strong>：追加 40：F9 为当前行填入可负担的最大购买量，或可全额收款的最大出售量；批量填写时会保留其他已填行占用的预算，持有上限沿用真实堆叠与店内限购，装备批量购买也会显示总价。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:28</span><span><strong class="text-white">商店：按 F10 翻阅本次买卖明细和库存变化</strong>：追加 41：F10 打开明细核对本次购买或出售，按单项或批量显示小计、差额、库存变化，以及受保护和超量的件数；按 Esc 返回货架并恢复原焦点。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:29</span><span><strong class="text-white">商店：核单时可清空并撤销当前订单填写</strong>：追加 42：F10 核单窗口可清空本单填写的数量，关闭前可以撤销；其他模式和未列出的行保持不变，若数量、货架、档案或容量已变化，则不用旧单覆盖后来的填写。</span></li>
         </ul>
       </div>
     </section>
