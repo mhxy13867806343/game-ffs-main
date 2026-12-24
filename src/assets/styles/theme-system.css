@@ -175,9 +175,10 @@ html {
     color: #475569 !important;
   }
 
+  /* #475569：在 slate-200 (#e2e8f0) 等浅灰底上对比度约 6.15，满足 AA 4.5 */
   .text-gray-500,
   .text-slate-500 {
-    color: #64748b !important;
+    color: #475569 !important;
   }
 
   /* Borders */
@@ -1226,5 +1227,20 @@ button:not(.n-button):active:not(:disabled) {
 @media (prefers-color-scheme: light) {
   button:not(.n-button):focus-visible {
     outline-color: rgba(3, 105, 161, 0.9);
+  }
+}
+
+/* Light system: Naive UI input / select placeholders default to rgb(194,194,194)
+   (about 1.78:1 on white). Darken only under the light system scheme. */
+@media (prefers-color-scheme: light) {
+  .n-input .n-input__placeholder,
+  .n-base-selection .n-base-selection-placeholder {
+    color: #64748b !important;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #64748b;
+    opacity: 1;
   }
 }
