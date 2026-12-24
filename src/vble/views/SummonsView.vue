@@ -1486,8 +1486,8 @@
             <span class="text-sm font-bold text-gray-200">Godot 4.6 LTS 实机引擎源码架构展台</span>
             <n-tag size="tiny" type="warning" round>RefCounted 零开销架构</n-tag>
           </div>
-          <div class="flex items-center gap-2">
-            <div class="flex rounded-lg bg-slate-950 p-1 border border-slate-800">
+          <div class="src-tabs-row flex items-center gap-2">
+            <div class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
               <button
                 type="button"
                 class="px-2.5 py-1 text-xs rounded transition-all"
@@ -1708,8 +1708,8 @@
             <span class="text-xs font-bold text-gray-300 font-mono">GODOT 4.6 LTS ANCIENT PACT ENGINE</span>
             <n-tag size="small" type="info" round>res://scripts/combat/summons/</n-tag>
           </div>
-          <div class="flex items-center gap-2">
-            <n-radio-group v-model:value="activeAncientPactScriptTab" size="small">
+          <div class="src-tabs-row flex items-center gap-2">
+            <n-radio-group class="src-tabs-strip" v-model:value="activeAncientPactScriptTab" size="small">
               <n-radio-button value="pact_array">契约阵列</n-radio-button>
               <n-radio-button value="synergy_coordinator">双神连携总线</n-radio-button>
               <n-radio-button value="aether_overdrive">以太逆流仲裁器</n-radio-button>
@@ -3870,5 +3870,40 @@ const sq01Sheet = [
 <style scoped>
 .text-glow-cyan {
   text-shadow: 0 0 12px rgba(6, 182, 212, 0.4);
+}
+
+/* 移动端：源码页签条与「复制源码」按钮在卡片内换行/横向滚动，避免被 overflow-hidden 卡片裁掉 */
+@media (max-width: 640px) {
+  .src-tabs-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .src-tabs-row > .src-tabs-strip,
+  .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .src-tabs-strip > button,
+  .src-tabs-strip > .n-button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .src-tabs-row > .n-button {
+    flex-shrink: 0;
+  }
+  .src-tabs-row.src-btn-tabs > .n-button {
+    white-space: nowrap;
+  }
+  .src-tabs-head {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .src-tabs-head > .src-tabs-strip {
+    max-width: 100%;
+  }
 }
 </style>

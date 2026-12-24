@@ -522,7 +522,7 @@
               提供生产级倒排 N-Gram 索引器、图谱语义重排器与微秒级精准召回管线源码。
             </p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="src-tabs-row src-btn-tabs flex items-center gap-2">
             <n-button
               v-for="codeTab in searchCodeTabs"
               :key="codeTab.id"
@@ -787,7 +787,7 @@
               提供生产级多维实体倒排与向量混合索引器、知识图谱多跳关系遍历与超空间路由分发器及拼音编辑距离模糊纠错引擎。
             </p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="src-tabs-row src-btn-tabs flex items-center gap-2">
             <n-button
               v-for="codeTab in semanticCodeTabs"
               :key="codeTab.id"
@@ -2172,5 +2172,40 @@ const copyActiveSemanticCode = () => {
 <style scoped>
 .text-glow-cyan {
   text-shadow: 0 0 12px rgba(6, 182, 212, 0.4);
+}
+
+/* 移动端：源码页签条与「复制源码」按钮在卡片内换行/横向滚动，避免被 overflow-hidden 卡片裁掉 */
+@media (max-width: 640px) {
+  .src-tabs-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .src-tabs-row > .src-tabs-strip,
+  .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .src-tabs-strip > button,
+  .src-tabs-strip > .n-button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .src-tabs-row > .n-button {
+    flex-shrink: 0;
+  }
+  .src-tabs-row.src-btn-tabs > .n-button {
+    white-space: nowrap;
+  }
+  .src-tabs-head {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .src-tabs-head > .src-tabs-strip {
+    max-width: 100%;
+  }
 }
 </style>

@@ -2067,8 +2067,8 @@
                 : '受击判定、施法者存活状态校验、青魔道士被动捕获监听器与全队青魔法库同步器。' }}
             </p>
           </div>
-          <div class="flex items-center gap-2">
-            <div class="flex rounded-lg bg-slate-950 p-1 border border-slate-800">
+          <div class="src-tabs-row flex items-center gap-2">
+            <div class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
               <button
                 type="button"
                 class="px-2.5 py-1 text-xs rounded font-mono transition-all"
@@ -2304,7 +2304,7 @@
               提供生产级新手引导导演、子弹时间前摇判定器与名师无损传承系统实机代码。
             </p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="src-tabs-row src-btn-tabs flex items-center gap-2">
             <n-button
               v-for="codeTab in mentorshipCodeTabs"
               :key="codeTab.id"
@@ -2509,8 +2509,8 @@
             <span class="text-xs font-bold text-gray-300 font-mono">GODOT 4.6 LTS ARCANA CODEX ENGINE</span>
             <n-tag size="small" type="info" round>res://scripts/combat/teachings/</n-tag>
           </div>
-          <div class="flex items-center gap-2">
-            <n-radio-group v-model:value="activeArcanaScriptTab" size="small">
+          <div class="src-tabs-row flex items-center gap-2">
+            <n-radio-group class="src-tabs-strip" v-model:value="activeArcanaScriptTab" size="small">
               <n-radio-button value="codex_engine">奥术法典引擎</n-radio-button>
               <n-radio-button value="overload_reactor">超载聚能堆</n-radio-button>
               <n-radio-button value="reaction_bus">元素反应总线</n-radio-button>
@@ -4580,6 +4580,41 @@ const mysidiaFourCourses = [
   .overflow-x-auto > table:has(tr > :nth-child(3)),
   .overflow-x-auto table:has(tr > :nth-child(3)) {
     min-width: max(100%, 720px);
+  }
+}
+
+/* 移动端：源码页签条与「复制源码」按钮在卡片内换行/横向滚动，避免被 overflow-hidden 卡片裁掉 */
+@media (max-width: 640px) {
+  .src-tabs-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .src-tabs-row > .src-tabs-strip,
+  .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .src-tabs-strip > button,
+  .src-tabs-strip > .n-button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .src-tabs-row > .n-button {
+    flex-shrink: 0;
+  }
+  .src-tabs-row.src-btn-tabs > .n-button {
+    white-space: nowrap;
+  }
+  .src-tabs-head {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .src-tabs-head > .src-tabs-strip {
+    max-width: 100%;
   }
 }
 </style>

@@ -2133,9 +2133,9 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
           </span>
           <n-tag size="tiny" type="info">纯读安全 · 零内存泄漏</n-tag>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="src-tabs-row flex items-center gap-2">
           <!-- 三 Tab 切换 -->
-          <div class="inline-flex p-0.5 bg-slate-900 rounded-lg border border-slate-800">
+          <div class="src-tabs-strip inline-flex p-0.5 bg-slate-900 rounded-lg border border-slate-800">
             <button
               type="button"
               class="px-2.5 py-1 text-xs rounded-md transition cursor-pointer"
@@ -2377,7 +2377,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
               提供生产级奇点反应堆核心、引力波干涉检测仪与视界时间膨胀控制器实机代码。
             </p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="src-tabs-row src-btn-tabs flex items-center gap-2">
             <n-button
               v-for="codeTab in singularityCodeTabs"
               :key="codeTab.id"
@@ -2582,8 +2582,8 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
             <span class="text-xs font-bold text-gray-300 font-mono">GODOT 4.6 LTS CELESTIAL WARP ENGINE</span>
             <n-tag size="small" type="info" round>res://scripts/combat/celestial/</n-tag>
           </div>
-          <div class="flex items-center gap-2">
-            <n-radio-group v-model:value="activeSlingshotScriptTab" size="small">
+          <div class="src-tabs-row flex items-center gap-2">
+            <n-radio-group class="src-tabs-strip" v-model:value="activeSlingshotScriptTab" size="small">
               <n-radio-button value="trajectory_solver">弹弓轨道解算器</n-radio-button>
               <n-radio-button value="warp_manifold">时空裂缝折叠流形</n-radio-button>
               <n-radio-button value="penrose_core">能层彭罗斯核心</n-radio-button>
@@ -4418,6 +4418,41 @@ const filteredVoid23Bosses = computed(() => {
   .overflow-x-auto > table:has(tr > :nth-child(3)),
   .overflow-x-auto table:has(tr > :nth-child(3)) {
     min-width: max(100%, 720px);
+  }
+}
+
+/* 移动端：源码页签条与「复制源码」按钮在卡片内换行/横向滚动，避免被 overflow-hidden 卡片裁掉 */
+@media (max-width: 640px) {
+  .src-tabs-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .src-tabs-row > .src-tabs-strip,
+  .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .src-tabs-strip > button,
+  .src-tabs-strip > .n-button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .src-tabs-row > .n-button {
+    flex-shrink: 0;
+  }
+  .src-tabs-row.src-btn-tabs > .n-button {
+    white-space: nowrap;
+  }
+  .src-tabs-head {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .src-tabs-head > .src-tabs-strip {
+    max-width: 100%;
   }
 }
 </style>

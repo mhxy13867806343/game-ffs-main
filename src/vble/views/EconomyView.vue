@@ -2156,7 +2156,7 @@
             <span class="text-base">📜</span>
             <span class="font-mono text-sm font-bold text-amber-300">Godot 4.6 LTS 核心实机算法引擎</span>
           </div>
-          <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800">
+          <div class="src-tabs-strip flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800">
             <button
               type="button"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
@@ -2456,8 +2456,8 @@
             <span class="text-sm font-bold text-gray-200">Godot 4.6 LTS 实机引擎源码架构展台</span>
             <n-tag size="tiny" type="warning" round>RefCounted 零开销架构</n-tag>
           </div>
-          <div class="flex items-center gap-2">
-            <div class="flex rounded-lg bg-slate-950 p-1 border border-slate-800">
+          <div class="src-tabs-row flex items-center gap-2">
+            <div class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
               <button
                 type="button"
                 class="px-2.5 py-1 text-xs rounded transition-all"
@@ -5111,6 +5111,41 @@ const manekiStackNote = computed(() =>
   .overflow-x-auto > table:has(tr > :nth-child(3)),
   .overflow-x-auto table:has(tr > :nth-child(3)) {
     min-width: max(100%, 720px);
+  }
+}
+
+/* 移动端：源码页签条与「复制源码」按钮在卡片内换行/横向滚动，避免被 overflow-hidden 卡片裁掉 */
+@media (max-width: 640px) {
+  .src-tabs-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .src-tabs-row > .src-tabs-strip,
+  .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .src-tabs-strip > button,
+  .src-tabs-strip > .n-button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .src-tabs-row > .n-button {
+    flex-shrink: 0;
+  }
+  .src-tabs-row.src-btn-tabs > .n-button {
+    white-space: nowrap;
+  }
+  .src-tabs-head {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .src-tabs-head > .src-tabs-strip {
+    max-width: 100%;
   }
 }
 </style>
