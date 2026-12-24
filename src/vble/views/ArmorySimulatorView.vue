@@ -710,7 +710,7 @@
         <!-- 验算结果矩阵 -->
         <div class="p-3 bg-slate-900/90 rounded-lg border border-slate-800 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
               <span class="text-xs font-bold text-gray-300">双挥状态核算：</span>
               <n-tag size="small" :type="isDualWieldActive ? 'success' : 'error'">
                 {{ dwVerdictText }}
@@ -5282,6 +5282,23 @@ const jobSwitchResult = computed(() => {
   }
   .src-tabs-row > .n-button {
     flex-shrink: 0;
+  }
+}
+
+/* 移动端（≤640px）：长文本 n-tag（顶部版本标签、二刀流状态标签等）允许在卡片内换行，避免超出视口右侧 */
+@media (max-width: 640px) {
+  .armory-page :deep(.n-tag) {
+    max-width: 100%;
+    height: auto;
+    min-height: 22px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    white-space: normal;
+  }
+  .armory-page :deep(.n-tag__content) {
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.35;
   }
 }
 </style>
