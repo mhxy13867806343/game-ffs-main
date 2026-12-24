@@ -7,7 +7,7 @@
       <p class="text-gray-400 max-w-3xl mx-auto text-xs sm:text-sm">
         支持光暗双队已收录主角独立配装、本命神兵契约，以及太古全域神兵附魔符文锻造、词缀洗练与太古共鸣升阶工坊！
       </p>
-      <div class="flex justify-center gap-2 mt-3">
+      <div class="armory-quick-actions flex justify-center gap-2 mt-3">
         <n-button size="small" type="success" secondary @click="scrollToAffixEquilibriumStudio">
           ⚖️ 全角色词缀平衡与属性极值工坊
         </n-button>
@@ -1621,7 +1621,7 @@
               <p class="text-xs text-gray-400">面向 RefCounted 无环解耦架构的独立神兵附魔套件</p>
             </div>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="src-tabs-strip flex items-center gap-2">
             <n-button
               size="tiny"
               :type="activeGdRuneTab === 'enchant' ? 'primary' : 'default'"
@@ -1894,8 +1894,8 @@
             <span class="text-sm font-bold text-gray-200">Godot 4.6 LTS 实机引擎源码架构展台</span>
             <n-tag size="tiny" type="warning" round>RefCounted 零开销架构</n-tag>
           </div>
-          <div class="flex items-center gap-2">
-            <div class="flex rounded-lg bg-slate-950 p-1 border border-slate-800">
+          <div class="src-tabs-row flex items-center gap-2">
+            <div class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
               <button
                 type="button"
                 class="px-2.5 py-1 text-xs rounded transition-all"
@@ -5244,3 +5244,44 @@ const jobSwitchResult = computed(() => {
 
 
 </script>
+
+<style scoped>
+/* 小屏（≤1023px）：顶部快捷切入按钮行 justify-center 向两侧溢出被裁，允许换行 */
+@media (max-width: 1023px) {
+  .armory-quick-actions {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .armory-quick-actions > .n-button,
+  .armory-quick-actions > a,
+  .armory-quick-actions .n-button {
+    max-width: 100%;
+  }
+  .armory-quick-actions .n-button__content {
+    white-space: normal;
+  }
+}
+
+/* 小屏（≤1023px）：源码页签条与「复制源码」按钮被裁到视口/卡片右侧，页签条在容器内横向滚动 */
+@media (max-width: 1023px) {
+  .src-tabs-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .src-tabs-strip > button,
+  .src-tabs-strip > .n-button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .src-tabs-row > .n-button {
+    flex-shrink: 0;
+  }
+}
+</style>

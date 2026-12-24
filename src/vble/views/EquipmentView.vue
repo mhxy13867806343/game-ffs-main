@@ -351,7 +351,7 @@
       <div class="p-4 rounded-xl bg-slate-950/85 border border-rose-500/30 space-y-2 text-xs" data-vol05-personal>
         <div class="font-bold text-rose-300 text-sm">⚔️ §1.2 五大主角个人专属传说神兵（原文展示）</div>
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-[11px]">
+          <table class="m-scroll-table w-full text-left border-collapse text-[11px]">
             <thead>
               <tr class="text-rose-200 border-b border-slate-700">
                 <th class="py-1 pr-2">对应主角</th>
@@ -3668,5 +3668,12 @@ const vol05Disambiguations = [
 .equipment-category-button:focus-visible {
   outline: 2px solid #67e8f9;
   outline-offset: 2px;
+}
+
+/* 移动端：多列表格保持列宽并在容器内横向滚动，避免列被挤窄逐字竖排 */
+@media (max-width: 767px) {
+  .overflow-x-auto > table.m-scroll-table {
+    min-width: max(100%, 640px);
+  }
 }
 </style>

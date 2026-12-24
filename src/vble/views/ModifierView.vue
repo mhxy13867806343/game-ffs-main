@@ -109,7 +109,7 @@
         <!-- 场景地宫联动自动定级 -->
         <div class="md:col-span-6 space-y-1.5">
           <label class="text-xs text-gray-400 block font-semibold">2. 关联场景地下城 (自动调节推荐等级):</label>
-          <div class="flex gap-2">
+          <div class="modifier-scene-row flex gap-2">
             <n-select
               v-model:value="selectedSceneId"
               :options="sceneOptions"
@@ -2210,6 +2210,13 @@ const copyActiveGmCode = () => {
   }
   .src-tabs-head > .src-tabs-strip {
     max-width: 100%;
+  }
+}
+
+/* 移动端：「应用场景等级」按钮被下拉框的最小内容宽度挤出卡片右侧，允许下拉框收缩 */
+@media (max-width: 640px) {
+  .modifier-scene-row > .n-select {
+    min-width: 0;
   }
 }
 </style>

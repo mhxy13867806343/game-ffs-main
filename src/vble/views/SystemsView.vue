@@ -263,7 +263,7 @@
           <div class="p-3 rounded-lg bg-slate-950/85 border border-rose-500/30 space-y-2 text-xs lg:col-span-2" data-vol08-errors>
             <div class="font-bold text-rose-300 text-sm">⚠️ §7 存档错误码约定（原文展示）</div>
             <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-[11px]">
+              <table class="m-scroll-table w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-rose-200 border-b border-slate-700">
                     <th class="py-1 pr-2">错误码</th>
@@ -4732,6 +4732,13 @@ const vol25ConsistencyLedger = [
   }
   .src-tabs-head > .src-tabs-strip {
     max-width: 100%;
+  }
+}
+
+/* 移动端：多列表格保持列宽并在容器内横向滚动，避免列被挤窄逐字竖排 */
+@media (max-width: 767px) {
+  .overflow-x-auto > table.m-scroll-table {
+    min-width: max(100%, 640px);
   }
 }
 </style>

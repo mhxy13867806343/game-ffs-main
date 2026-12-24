@@ -1867,7 +1867,7 @@
             <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/SummonsView.vue（vol04FusionAbilities / fusionVerdict）</li>
           </ul>
           <div class="text-gray-300 leading-relaxed">六式名称、前置、消耗与效果文案与 §3 表一致。觉醒判定为：前置 A、前置 B（界面标明「同场战斗触发」）均勾选，且资源足够。</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div class="overflow-x-auto"><table class="m-scroll-table w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">融合技</th><th class="py-1 pr-2">资源检查（源码）</th><th class="py-1 pr-2">倍率伤害推演</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">FUS-01</td><td class="py-1 pr-2">魔法剑·核爆乱打</td><td class="py-1 pr-2">当前 MP ≥ 40（滑杆 0～120，默认 80）</td><td class="py-1 pr-2"><strong class="text-gray-100">有</strong>：round(基准 × 8.0)。基准滑杆 100～9,999，步进 100，默认 2,000 → 显示 16,000</td></tr>
@@ -3904,6 +3904,13 @@ const sq01Sheet = [
   }
   .src-tabs-head > .src-tabs-strip {
     max-width: 100%;
+  }
+}
+
+/* 移动端：多列表格保持列宽并在容器内横向滚动，避免列被挤窄逐字竖排 */
+@media (max-width: 767px) {
+  .overflow-x-auto > table.m-scroll-table {
+    min-width: max(100%, 640px);
   }
 }
 </style>
