@@ -178,9 +178,9 @@
       <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
         <div class="flex items-center gap-2 flex-wrap border-b border-slate-800/80 pb-2">
           <span class="text-base font-bold text-white">12-24 上午 · 一代桌面追加 20 项（10:08 清单 20/20 完成）</span>
-          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 11:17</span>
+          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 11:20</span>
         </div>
-        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–11:17 又完成 36 项追加改进（追加 01–36），并修复了追加 18 引入的一处回归。</p>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–11:20 又完成 37 项追加改进（追加 01–37），并修复了追加 18 引入的一处回归，以及波间整备回复量误计入上一波行动者战绩的问题。</p>
         <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:43</span><span><strong class="text-white">存档：支持锁定防误删覆盖及久别归来的剧情回顾</strong>：存档编辑窗口新增锁定，保护覆盖、混合删除及整库导入；经存档页读取距保存满三天的剧情档时，先显示该档前情、去向及备注。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:44</span><span><strong class="text-white">战后按血量优先补给并保留指定数量的恢复药</strong>：手记随身设置可选战后补血阈值 25/50/75/100%，默认关闭、保留三瓶，终战不消耗。</span></li>
@@ -229,6 +229,8 @@
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:14</span><span><strong class="text-white">战斗：再战跨波显示进度，避免比较不同敌人的余血</strong>：追加 34：重新挑战时，如果上次与本次到达的波次不同，会显示两次各自到达的波次及胜败；只有在同一波时才比较回合数和敌方剩余血量。该记录只在本次运行中保留，不写入存档。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:15</span><span><strong class="text-white">胜利：在复盘整页查看本次奖励和队员成长</strong>：追加 35：胜利后的复盘新增整页奖励明细，按实际结算展示掉落、待领取奖励、青魔法，以及队员和后备的成长；没有战绩的研习只显示奖励页。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:17</span><span><strong class="text-white">结算：按实际入账显示金币和掉落容量上限</strong>：追加 36：胜利页和复盘会显示金币实际入账的数量，并逐条标出因容量上限而溢出的掉落；沿用原有的堆叠和唯一物品规则，不改动原奖励表。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:19</span><span><strong class="text-white">结算：在明细解释地区、强敌、深渊与装备奖励修正</strong>：追加 37：奖励明细会汇总实际结算中的地区倍率、动态强敌最高倍率、深渊，以及极速经验和猫耳帽在上限前的加成；只做展示，不会重新计算或发放奖励。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:20</span><span><strong class="text-white">修复连战整备的回复量误计入上一波行动者战绩</strong>：波间整备使用补给产生的回复量，不再被算进上一波行动队员的个人治疗战绩；下一波战斗中的治疗仍正常计入。</span></li>
         </ul>
       </div>
     </section>
