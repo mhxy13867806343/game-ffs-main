@@ -178,9 +178,9 @@
       <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
         <div class="flex items-center gap-2 flex-wrap border-b border-slate-800/80 pb-2">
           <span class="text-base font-bold text-white">12-24 上午 · 一代桌面追加 20 项（进行中）</span>
-          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 09:58</span>
+          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 10:04</span>
         </div>
-        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 09:58，清单中 01–12、16、17、19 共 15 项已完成；13–15、18、20 尚未完成。</p>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:04，清单中 01–14、16、17、19、20 共 18 项已完成；15、18 尚未完成。</p>
         <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:43</span><span><strong class="text-white">存档：支持锁定防误删覆盖及久别归来的剧情回顾</strong>：存档编辑窗口新增锁定，保护覆盖、混合删除及整库导入；经存档页读取距保存满三天的剧情档时，先显示该档前情、去向及备注。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:44</span><span><strong class="text-white">战后按血量优先补给并保留指定数量的恢复药</strong>：手记随身设置可选战后补血阈值 25/50/75/100%，默认关闭、保留三瓶，终战不消耗。</span></li>
@@ -192,6 +192,8 @@
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:55</span><span><strong class="text-white">对白：完整读完才记录，重看自动快进并允许暂停</strong>：主线对白按节拍、阶段与全文摘要在本机记录已读；快进默认开启，按确认暂停本段，可在手记中关闭。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:56</span><span><strong class="text-white">探索小地图支持四类手动标记与分区保存</strong>：小地图右键可放置宝箱、暗道、危险、待办四类标记，每图最多 20 个，迷雾地图不启用。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:58</span><span><strong class="text-white">手记：跨层迷宫进度与藏室未开宝箱近距感应</strong>：手记迷宫探索按 21 组共 65 个地图 ID 合并统计，其余有登记宝箱的地图单列；对 7 个登记隐秘区域内已出现的未开箱作 128 像素近距提示，迷雾下不提示。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:00</span><span><strong class="text-white">片尾：五人按本档等级与个人战绩留下归途寄语</strong>：片尾旅程回顾后加入五人归途寄语，按所选档的姓名、等级及输出/治疗/承伤最高项取词，老档缺战绩时回退。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:04</span><span><strong class="text-white">探索：同种讨伐连胜结算和巡游首领出场预兆</strong>：普通随机战与普通明怪按同种连胜计数，连续讨伐后额外结算本场金币 20%（向上取整），逃跑或战败中止；巡游首领出场前显示 1.25 秒双环预兆。</span></li>
         </ul>
       </div>
     </section>
