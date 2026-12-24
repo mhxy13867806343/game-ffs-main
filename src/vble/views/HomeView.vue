@@ -880,12 +880,12 @@
 
         <!-- Godot 4.6 LTS 3 Tab 源码展台 -->
         <div class="p-5 sm:p-6 rounded-2xl bg-[#0f1422] border border-slate-800 shadow-xl space-y-4 relative z-10">
-          <div class="flex items-center justify-between pb-3 border-b border-slate-800">
-            <div class="flex items-center gap-2">
+          <div class="portal-src-head flex items-center justify-between pb-3 border-b border-slate-800">
+            <div class="portal-src-title flex items-center gap-2">
               <span class="text-cyan-400 font-bold text-sm">💻 Godot 4.6 LTS 全域时空裂隙核心门户实机脚本</span>
               <n-tag type="info" size="tiny" round>RefCounted 核心架构</n-tag>
             </div>
-            <div class="flex gap-2">
+            <div class="portal-src-tabs flex gap-2">
               <button
                 v-for="st in nexusScriptTabs"
                 :key="st.key"
@@ -1193,7 +1193,7 @@
 
         <!-- Godot 4.6 LTS 源码展台 (3 Tabs) -->
         <div class="space-y-3 bg-slate-950/70 p-4 sm:p-5 rounded-xl border border-slate-800 relative z-10">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div class="studio-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
             <div>
               <div class="flex items-center gap-2">
                 <span class="text-[10px] font-mono bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded border border-indigo-500/30">
@@ -1205,7 +1205,7 @@
                 提供生产级世界线分歧率解算核心、全域跨系统超空间航行路由与事件调度总线及熵增平抑力场控制器。
               </p>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="studio-src-tabs flex items-center gap-2">
               <n-button
                 v-for="codeTab in cosmicCodeTabs"
                 :key="codeTab.id"
@@ -2028,3 +2028,56 @@ const filteredPortal27Volumes = computed(() => {
 })
 
 </script>
+
+<style scoped>
+/* 移动端：Godot 源码展台标题与 3 个页签同一行时互相挤压，标题与页签文字被压成竖排、末尾页签被裁；改为上下排列并允许页签条横向滚动 */
+@media (max-width: 640px) {
+  .portal-src-head {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .portal-src-head > .portal-src-title {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .portal-src-head > .portal-src-title > .n-tag {
+    max-width: 100%;
+  }
+  .portal-src-head > .portal-src-tabs {
+    flex: 1 1 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+  }
+  .portal-src-head > .portal-src-tabs > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+/* 平板/窄桌面（sm 横排起）：源码展台标题被右侧页签挤成一字一行竖排，末尾页签与「复制代码」被裁；改为上下排列并允许页签行换行 */
+@media (min-width: 640px) and (max-width: 1279px) {
+  .studio-src-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .studio-src-head > .studio-src-tabs {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+/* 移动端：「宇宙世界线雷达」源码展台的 3 个页签与「复制代码」排成一行超出卡片被裁；允许页签行换行 */
+@media (max-width: 639px) {
+  .studio-src-head > .studio-src-tabs {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+</style>

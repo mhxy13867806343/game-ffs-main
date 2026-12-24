@@ -775,7 +775,7 @@
 
       <!-- Godot 4.6 LTS 源码展台 (3 Tabs) -->
       <div class="space-y-3 bg-slate-950/70 p-4 sm:p-5 rounded-xl border border-slate-800">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+        <div class="studio-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
             <div class="flex items-center gap-2">
               <span class="text-[10px] font-mono bg-teal-500/20 text-teal-300 px-2 py-0.5 rounded border border-teal-500/30">
@@ -787,7 +787,7 @@
               提供生产级多维实体倒排与向量混合索引器、知识图谱多跳关系遍历与超空间路由分发器及拼音编辑距离模糊纠错引擎。
             </p>
           </div>
-          <div class="src-tabs-row src-btn-tabs flex items-center gap-2">
+          <div class="studio-src-tabs src-tabs-row src-btn-tabs flex items-center gap-2">
             <n-button
               v-for="codeTab in semanticCodeTabs"
               :key="codeTab.id"
@@ -2206,6 +2206,19 @@ const copyActiveSemanticCode = () => {
   }
   .src-tabs-head > .src-tabs-strip {
     max-width: 100%;
+  }
+}
+
+/* 平板/窄桌面（sm 横排起）：源码展台标题被右侧页签挤成一字一行竖排，末尾页签与「复制代码」被裁；改为上下排列并允许页签行换行 */
+@media (min-width: 640px) and (max-width: 1279px) {
+  .studio-src-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .studio-src-head > .studio-src-tabs {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
   }
 }
 </style>
