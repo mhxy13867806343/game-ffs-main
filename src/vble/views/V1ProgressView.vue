@@ -178,9 +178,9 @@
       <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
         <div class="flex items-center gap-2 flex-wrap border-b border-slate-800/80 pb-2">
           <span class="text-base font-bold text-white">12-24 上午 · 一代桌面追加 20 项（10:08 清单 20/20 完成）</span>
-          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 10:46</span>
+          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 10:49</span>
         </div>
-        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–10:46 又完成 19 项追加改进（追加 01–19）。</p>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–10:49 又完成 20 项追加改进（追加 01–20）。</p>
         <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:43</span><span><strong class="text-white">存档：支持锁定防误删覆盖及久别归来的剧情回顾</strong>：存档编辑窗口新增锁定，保护覆盖、混合删除及整库导入；经存档页读取距保存满三天的剧情档时，先显示该档前情、去向及备注。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:44</span><span><strong class="text-white">战后按血量优先补给并保留指定数量的恢复药</strong>：手记随身设置可选战后补血阈值 25/50/75/100%，默认关闭、保留三瓶，终战不消耗。</span></li>
@@ -214,6 +214,7 @@
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:42</span><span><strong class="text-white">存档：按队员查看并比较魔法快捷键</strong>：追加 17：存档详情与双档对照按队员展示魔法快捷键 1–4；名称从静态目录翻译，不读取当前习得表。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:44</span><span><strong class="text-white">战斗：R 键按当前技能页调取剧情特技</strong>：追加 18：按 R 可调取上次的剧情技能，并按本轮正式技能页定位；职业不符、道具耗尽、空记录和防御待确认会分开提示。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:46</span><span><strong class="text-white">背包：按 F5 推荐单体用药对象并预告实际效果</strong>：追加 19：背包中按 F5 为单体用药推荐同伴，按 HP/MP 缺口比例、复活资格和可解除异常数选择，同分沿用原队列顺序，并限定在当前可见分队；F5 只切换所选同伴，不使用道具。没有需要这件道具的同伴时，提示当前没有需要这件道具的同伴。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:49</span><span><strong class="text-white">背包：悬停逐人比较回复效果与剩余异常</strong>：追加 20：在背包中悬停单体道具的目标栏时，逐人显示恢复前后的数值、可解除的异常和仍残留的异常，并标出当前选中的同伴；只列出当前可见分队。</span></li>
         </ul>
       </div>
     </section>
