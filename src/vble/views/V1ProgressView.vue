@@ -245,6 +245,7 @@
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">12:12</span><span><strong class="text-white">背包与露营：悬停预览帐篷和小屋对每位队员的效果</strong>：追加 52：背包和露营菜单选中帐篷或小屋后，悬停可逐人查看 HP、MP 使用前后的数值、复苏以及将解除和保留的异常，并提示确认后消耗 1 件或当前无效果、不消耗道具；此处不能露营时提示无法在此使用。预览不会改变选人、队伍或库存。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">12:22</span><span><strong class="text-white">背包：全队道具逐人预览并反馈实际受益人数和余量</strong>：追加 53–54：背包选中普通全队道具后，悬停逐人显示使用效果，并提示预计对几人生效、共消耗 1 件，或当前无效果、不消耗道具；使用后提示实际对几人生效和剩余件数，全队都没有效果时提示未消耗道具。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">12:33</span><span><strong class="text-white">统一单体用药预览与倒地规则，显示实际恢复量和库存</strong>：追加 55–56：单体用药预览与全队道具一样按装备结算后的上限计算；倒地队员只有在不带复苏的回血药下才提示需先复苏，净化和回魔仍可生效，预览中标注「倒地中」；F5 推荐优先选择能立即行动的同伴，复苏药仍只推荐倒地者；单体用药后提示目标队员、实际 HP/MP 增量和净化结果以及剩余件数，没有效果时提示未消耗道具。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">12:36</span><span><strong class="text-white">计划：一代桌面两批 140 项追加清单</strong>：docs/PROJECT_SCHEDULE.md 记录，12:36 用户要求把前述 50 + 90 项全部加入，逐项核对现有能力并补齐，17:35 停止后统一本地提交；排除二代、移动端及重复开发。新增的 docs/CODEX_140.md 把两次提案拆分为 140 项实施候选（前 50 项、后 90 项分别编号），目前 140 项均标记为「待核」，尚无对应的新提交。</span></li>
         </ul>
       </div>
     </section>
