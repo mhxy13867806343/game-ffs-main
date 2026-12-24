@@ -178,9 +178,9 @@
       <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
         <div class="flex items-center gap-2 flex-wrap border-b border-slate-800/80 pb-2">
           <span class="text-base font-bold text-white">12-24 上午 · 一代桌面追加 20 项（10:08 清单 20/20 完成）</span>
-          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 10:39</span>
+          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 10:44</span>
         </div>
-        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–10:39 又完成 16 项追加改进（追加 01–16）。</p>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–10:44 又完成 18 项追加改进（追加 01–18）。</p>
         <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:43</span><span><strong class="text-white">存档：支持锁定防误删覆盖及久别归来的剧情回顾</strong>：存档编辑窗口新增锁定，保护覆盖、混合删除及整库导入；经存档页读取距保存满三天的剧情档时，先显示该档前情、去向及备注。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:44</span><span><strong class="text-white">战后按血量优先补给并保留指定数量的恢复药</strong>：手记随身设置可选战后补血阈值 25/50/75/100%，默认关闭、保留三瓶，终战不消耗。</span></li>
@@ -211,6 +211,8 @@
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:37</span><span><strong class="text-white">战斗：快捷施法提示实际耗魔与封锁原因</strong>：追加 14：战斗中快捷施法失败时，显示该魔法的禁用原因；若因 MP 不足，同时列出当前 MP 与所需 MP。当前无法使用魔法时提示原绑定已保留；当前职业未开放或尚未习得时，也保留原绑定。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:38</span><span><strong class="text-white">战况：显示本回合魔法快捷键和使用条件</strong>：追加 15：战斗中按 L 打开的战况页，按当前行动者列出已绑定的魔法快捷键 1–4、即时耗魔和禁用原因，并显示当前 MP；当前职业不符或未习得的绑定会单独注明。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:39</span><span><strong class="text-white">转职：提示本次停用或重新可用的魔法快捷键</strong>：追加 16：转职成功后提示本次变为暂不可用、以及重新可用的魔法快捷键；原绑定不变。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:42</span><span><strong class="text-white">存档：按队员查看并比较魔法快捷键</strong>：追加 17：存档详情与双档对照按队员展示魔法快捷键 1–4；名称从静态目录翻译，不读取当前习得表。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:44</span><span><strong class="text-white">战斗：R 键按当前技能页调取剧情特技</strong>：追加 18：按 R 可调取上次的剧情技能，并按本轮正式技能页定位；职业不符、道具耗尽、空记录和防御待确认会分开提示。</span></li>
         </ul>
       </div>
     </section>
