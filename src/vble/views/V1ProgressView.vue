@@ -9,13 +9,13 @@
             <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono font-bold text-xs border border-emerald-500/30">
               GENERATION I · DEV PROGRESS
             </span>
-            <span class="text-xs text-gray-400">整理日期：2026-12-23（上海时间）</span>
+            <span class="text-xs text-gray-400">整理日期：2026-12-24（上海时间）</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
             <span>📗</span> 一代开发进度纪要
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-3xl leading-relaxed">
-            一代（第 1–30 章光暗合流主线）已基本完成收尾。本页汇总一代最近几天（12-21、12-22）与今天（12-23）的开发进展、收口决策和后续验收安排。内容依据游戏仓库的提交记录、<code>docs/PROJECT_SCHEDULE.md</code> 与 <code>docs/V1_TO_V2_SCOPE_CUT_AND_HANDOFF_2026-12-23.md</code> 整理，只记录已发生的开发事实。
+            一代（第 1–30 章光暗合流主线）已基本完成收尾。本页汇总一代最近几天（12-21、12-22）、12-23 与 12-24 上午的开发进展、收口决策和后续验收安排。内容依据游戏仓库的提交记录、<code>docs/PROJECT_SCHEDULE.md</code> 与 <code>docs/V1_TO_V2_SCOPE_CUT_AND_HANDOFF_2026-12-23.md</code> 整理，只记录已发生的开发事实。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
@@ -90,7 +90,7 @@
 
     <!-- 今天 -->
     <section class="space-y-4">
-      <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>📌</span> 今天的进展（2026-12-23）</h2>
+      <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>📌</span> 12-23 白天的进展</h2>
 
       <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
         <div class="text-base font-bold text-white">方向调整</div>
@@ -151,6 +151,48 @@
             </tbody>
           </table>
         </div>
+      </div>
+    </section>
+
+    <!-- 12-23 晚间与 12-24 上午 -->
+    <section class="space-y-4">
+      <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>🌙</span> 12-23 晚间与 12-24 上午的进展</h2>
+      <p class="text-xs text-gray-400">依据 <code>codex/world-20261215</code> 分支提交记录、<code>docs/PROJECT_SCHEDULE.md</code>、<code>docs/CODEX_2026-12-23.md</code> 与 <code>docs/CODEX_2026-12-24.md</code> 整理。晚间增量保留在本地 Codex 分支；验证均为隔离无窗口测试，尚未做窗口目测。</p>
+
+      <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+        <div class="flex items-center gap-2 flex-wrap border-b border-slate-800/80 pb-2">
+          <span class="text-base font-bold text-white">12-23 晚间 · 休整建议与一代桌面追加</span>
+          <span class="text-xs font-mono text-gray-400">📅 2026-12-23 21:06 – 21:32</span>
+        </div>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">21:03 用户追加一项一代功能（休整建议）；随后晚间追加，先完成已列 25 项，范围限定为桌面端一代的战斗、手记、补给、换装及探索体验，不扩二代。</p>
+        <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">21:06</span><span><strong class="text-white">营地和回复泉按实际伤势与库存给出休整建议</strong>：物资、伤势或异常变化时更新建议，显示恢复后仍缺的 HP、MP 和剩余异常；效果相同时提示保留小屋。选择仍由玩家确认，不改焦点、价格、扣除规则或存档格式。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">21:28</span><span><strong class="text-white">串联旅途手记、营地夜话、商店保护、战斗辅助与通关荣誉</strong>：晚间追加一代桌面 25 项：战斗与结局 9 项（同进程再战对比、战报、濒危提醒、通关个人荣誉、蓄力范围、魔法快捷键、状态剩余时长、治疗预览、指令记忆）；探索与手记 10 项（逐人休整预览、出发缺货提醒、存档备注与检索、休整记录、剧情回看、营地夜话、分队预览、洞窟足迹、剧情节点提醒、战败遗言）；商店与换装 6 项（F6 同款锁定或保留数量、F7 按目标填单、F8 本店逐单找回、Ctrl/⌘+Z 恢复当前角色入页装备、方案缺件查持有人和图鉴已知来源）。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">21:29</span><span><strong class="text-white">手记：按角色核对魔法快捷格并逐项管理补给目标和装备锁</strong>：新页按当前职业解析四格魔法，显示补给保留量、目标差额及同款锁，确认后单独清除。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">21:31</span><span><strong class="text-white">道具店：合并手填补货单并实时显示实付总价与金币缺口</strong>：F7 只追加差额，成交数量退出待购单，批量时按原限购与容量规则更新总价及余额。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">21:32</span><span><strong class="text-white">商店：一键出售前核对可售库存、保护数量和实际入账</strong>：一键出售按所选品种的全部可售库存预览，普通出售仍按填写数量；确认前重算，数量、保护或入账变化需重新确认。</span></li>
+        </ul>
+        <p class="text-[11px] text-gray-500">20:40 另在 <code>antigravity/starlight-academy-20261215</code> 分支新增 <code>configs/</code> 完整配置（14 份 JSON + 3 份 MD），已在本站「配置文件」页展示。</p>
+      </div>
+
+      <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+        <div class="flex items-center gap-2 flex-wrap border-b border-slate-800/80 pb-2">
+          <span class="text-base font-bold text-white">12-24 上午 · 一代桌面追加 20 项（进行中）</span>
+          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 09:58</span>
+        </div>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 09:58，清单中 01–12、16、17、19 共 15 项已完成；13–15、18、20 尚未完成。</p>
+        <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:43</span><span><strong class="text-white">存档：支持锁定防误删覆盖及久别归来的剧情回顾</strong>：存档编辑窗口新增锁定，保护覆盖、混合删除及整库导入；经存档页读取距保存满三天的剧情档时，先显示该档前情、去向及备注。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:44</span><span><strong class="text-white">战后按血量优先补给并保留指定数量的恢复药</strong>：手记随身设置可选战后补血阈值 25/50/75/100%，默认关闭、保留三瓶，终战不消耗。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:46</span><span><strong class="text-white">战斗道具快捷栏支持共享换绑和库存检查</strong>：全队道具栏 5–8 默认恢复药、以太、不死鸟之尾、解毒药，可在列表换绑，按实时库存进入原选人流程。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:47</span><span><strong class="text-white">战斗：近期行动、致倒招式复盘与首次无伤纪念章</strong>：手动战斗按 L 查看 60 条战况；战败时统计最近十次倒地和敌方主动致倒技能；首个无伤胜利给每位 Boss 一枚手记纪念章。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:48</span><span><strong class="text-white">装备愿望单记录缺款报价并在购买后清除</strong>：普通装备商店单买或批量缺款时，记录导致超支的装备、店名及单价，手记显示差额并可移除，购买后清理。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:49</span><span><strong class="text-white">新装备入包后按实际队员资格提示显著提升</strong>：登记最近 20 件新装备，下次打开队伍菜单时按真实装备预览推荐提升明显的候选，不自动换装。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:53</span><span><strong class="text-white">装备：三槽整队方案，支持跨队员换装及缺件保护</strong>：装备页进入装备方案→整队方案，3 个槽位随存档保存；只对同一组出战成员生效，缺件或库存变化时拒绝且不改动。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:55</span><span><strong class="text-white">对白：完整读完才记录，重看自动快进并允许暂停</strong>：主线对白按节拍、阶段与全文摘要在本机记录已读；快进默认开启，按确认暂停本段，可在手记中关闭。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:56</span><span><strong class="text-white">探索小地图支持四类手动标记与分区保存</strong>：小地图右键可放置宝箱、暗道、危险、待办四类标记，每图最多 20 个，迷雾地图不启用。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:58</span><span><strong class="text-white">手记：跨层迷宫进度与藏室未开宝箱近距感应</strong>：手记迷宫探索按 21 组共 65 个地图 ID 合并统计，其余有登记宝箱的地图单列；对 7 个登记隐秘区域内已出现的未开箱作 128 像素近距提示，迷雾下不提示。</span></li>
+        </ul>
       </div>
     </section>
 
