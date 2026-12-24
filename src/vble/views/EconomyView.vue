@@ -5149,17 +5149,29 @@ const manekiStackNote = computed(() =>
   }
 }
 
-/* 平板/窄桌面（641~1680px）：Godot 源码页签条超出卡片，最后一个页签与「复制代码」被裁到视口右侧；
-   让页签条收缩并在内部横向滚动。≥1681px（含 1920px）原本完整可见，保持不变；≤640px 沿用上面的移动端规则 */
-@media (min-width: 641px) and (max-width: 1680px) {
+/* 平板/窄桌面（640~1680px，含 sm:flex-row 断点边界 640px）：Godot 源码页签条与「复制代码/复制源码」
+   超出卡片被裁到视口/卡片右侧；让页签条收缩并在内部横向滚动，必要时换行。≥1681px（含 1920px）保持不变 */
+@media (min-width: 640px) and (max-width: 1680px) {
   .economy-page .flex-wrap:has(> .src-tabs-strip) {
     max-width: 100%;
     min-width: 0;
+  }
+  .economy-page .flex-col:has(> .src-tabs-row) {
+    flex-wrap: wrap;
+  }
+  .economy-page .src-tabs-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .economy-page .src-tabs-row > .n-button {
+    flex-shrink: 0;
   }
   .economy-page .src-tabs-strip {
     max-width: 100%;
     min-width: 0;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
   .economy-page .src-tabs-strip > button {
     flex-shrink: 0;

@@ -613,7 +613,7 @@
             系统支持装备多重前缀/后缀炼金注入、数值膨胀动态平抑、镜像内存差分防作弊校验与 Godot 4.6 LTS 底层 GM 调试单例联动，兼顾开发调试自由度与生产环境绝对安全性。
           </p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="modifier-action-row flex items-center gap-2">
           <n-button size="small" round secondary type="warning" @click="resetAffixAlchemyDefaults">
             <template #icon><span>↺</span></template>
             重置参数
@@ -767,7 +767,7 @@
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-xs">
+        <div class="modifier-action-row flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-xs">
           <div class="text-gray-400 font-mono">
             <span>防伪校验凭证: </span>
             <span class="text-amber-400 font-bold">{{ modifierCertHash }}</span>
@@ -834,7 +834,7 @@
             支持针对当前出战英雄进行微秒级内存虚拟寻址、注入无敌创世态/一击必杀超频、旁路技能公共冷却，并配合影子内存镜像差分校验实现防崩溃热重载，附带 SHA-256 GM 调试授权凭证签发。
           </p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="modifier-action-row flex items-center gap-2">
           <n-button size="small" round secondary type="warning" @click="resetGmPatchStudio">
             <template #icon><span>🔄</span></template>
             重置参数
@@ -2178,8 +2178,11 @@ const copyActiveGmCode = () => {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* 移动端：源码页签条与「复制源码」按钮在卡片内换行/横向滚动，避免被 overflow-hidden 卡片裁掉 */
-@media (max-width: 640px) {
+/* 移动端与中窄屏（≤1279px）：源码页签条与「复制代码/复制源码」按钮在卡片内换行/横向滚动，避免右侧裁切 */
+@media (max-width: 1279px) {
+  .modifier-page .flex-col:has(> .src-tabs-row) {
+    flex-wrap: wrap;
+  }
   .src-tabs-row {
     flex-wrap: wrap;
     max-width: 100%;
@@ -2213,10 +2216,27 @@ const copyActiveGmCode = () => {
   }
 }
 
-/* 移动端：「应用场景等级」按钮被下拉框的最小内容宽度挤出卡片右侧，允许下拉框收缩 */
+/* 移动端：「应用场景等级」按钮与工坊长操作按钮在卡片内换行收缩，避免右侧裁切 */
 @media (max-width: 640px) {
   .modifier-scene-row > .n-select {
     min-width: 0;
+  }
+  .modifier-action-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .modifier-action-row > .n-button {
+    max-width: 100%;
+    height: auto;
+    min-height: 28px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  .modifier-action-row :deep(.n-button__content) {
+    white-space: normal;
+    text-align: left;
+    line-height: 1.35;
   }
 }
 </style>
