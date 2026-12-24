@@ -439,11 +439,11 @@
           <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 disabled:opacity-40" :disabled="vol17CatalogPage >= vol17CatalogPageCount" @click="vol17CatalogPage++">下一页</button>
         </span>
       </div>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
+      <div class="overflow-x-auto" data-vol17-catalog-scroll>
+        <table class="w-full min-w-[760px] text-left border-collapse">
           <thead>
             <tr class="border-b border-slate-700 text-emerald-200">
-              <th class="py-1 pr-2">编号</th>
+              <th class="py-1 pr-2 whitespace-nowrap">编号</th>
               <th class="py-1 pr-2">名称</th>
               <th class="py-1 pr-2">来源／时代</th>
               <th class="py-1 pr-2">身份类型</th>
