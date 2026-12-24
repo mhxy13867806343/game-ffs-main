@@ -1567,7 +1567,7 @@
           <div class="text-gray-300">药师通过“调合（Mix）”指令，可在战斗中将两件普通道具瞬时融合为逆转战局的生体灵药：</div>
           <div class="space-y-1" data-vol05-mix-table-original>
             <div class="font-bold text-emerald-200 text-[11px]">§2 药师禁忌调合配方矩阵（原文照录）</div>
-            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <div class="overflow-x-auto"><table class="m-scroll-table w-full text-left border-collapse text-[11px]">
               <thead><tr class="text-emerald-200 border-b border-slate-700"><th class="py-1 pr-2">调合素材 A</th><th class="py-1 pr-2">调合素材 B</th><th class="py-1 pr-2">产出终极灵药</th><th class="py-1 pr-2">功效与战斗判定机制</th></tr></thead>
               <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">回复药 (Potion)</td><td class="py-1 pr-2">龙之牙 (Dragon Fang)</td><td class="py-1 pr-2">生体龙之灵药</td><td class="py-1 pr-2">单体 HP 上限提升 100%，并瞬时补满全部 HP</td></tr>
@@ -1783,7 +1783,7 @@
             <li><strong class="text-gray-100">发布记录</strong>：站点更新日志 v2.2.375（2026-11-07）首次交付；v2.2.377 按本卷 §2 原文校正效果文案，并去掉无出处的 Lv.255、19,998 上限等表述</li>
           </ul>
           <div class="text-gray-300 leading-relaxed">推演台以白皮书 §2 为卡片主数据，逐条标注与 mixRecipes.ts 的关系，<strong class="text-gray-100">不擅自合并两表</strong>：</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div class="overflow-x-auto"><table class="m-scroll-table w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">推演台编号</th><th class="py-1 pr-2">白皮书 §2 产出</th><th class="py-1 pr-2">素材 A + B（与 §2 一致）</th><th class="py-1 pr-2">官网对站点源的标注</th><th class="py-1 pr-2">点击后实际改写的数字</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">MIX-F01</td><td class="py-1 pr-2">生体龙之灵药</td><td class="py-1 pr-2">回复药 + 龙之牙</td><td class="py-1 pr-2">近似：巨人之药（巨人之血 + 圣水）；效果相近，名称与素材不同，待合并</td><td class="py-1 pr-2">战中 HP 上限 = 基础最大 HP × 2</td></tr>
@@ -3583,6 +3583,13 @@ const blueComboResult = computed(() => {
   }
   .src-tabs-head > .src-tabs-strip {
     max-width: 100%;
+  }
+}
+
+/* 移动端：多列表格保持列宽并在容器内横向滚动，避免列被挤窄逐字竖排 */
+@media (max-width: 767px) {
+  .overflow-x-auto > table.m-scroll-table {
+    min-width: max(100%, 640px);
   }
 }
 </style>

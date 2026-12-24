@@ -14,7 +14,7 @@
         <n-button size="small" type="success" secondary @click="activeCalculatorTab = 'armor_pen_attenuation'">
           🛡️ 穿透衰减与战力工坊
         </n-button>
-        <n-button size="small" type="error" secondary @click="activeCalculatorTab = 'quantum_entropy'">'
+        <n-button size="small" type="error" secondary @click="activeCalculatorTab = 'quantum_entropy'">
           🌌 快速切入量子张量跃迁工坊
         </n-button>
         <n-button size="small" type="warning" secondary @click="activeCalculatorTab = 'breakthrough'">

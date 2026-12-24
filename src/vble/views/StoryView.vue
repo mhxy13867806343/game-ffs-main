@@ -326,7 +326,7 @@
           <div class="pt-2 space-y-2" data-vol01-collision>
             <div class="font-bold text-sky-300 text-sm">🧭 VOL.01 §5 世界地图物理碰撞层（原文展示）</div>
             <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs">
+              <table class="m-scroll-table w-full text-left border-collapse text-xs">
                 <thead><tr class="text-sky-200 border-b border-slate-700"><th class="py-1 pr-2">地形类型</th><th class="py-1 pr-2">Tile</th><th class="py-1 pr-2">步行</th><th class="py-1 pr-2">陆行鸟</th><th class="py-1 pr-2">帆船</th><th class="py-1 pr-2">潜水艇</th><th class="py-1">飞空艇</th></tr></thead>
                 <tbody>
                   <tr v-for="r in vol01TerrainMask" :key="r.tile" class="border-b border-slate-800/80"><td class="py-1 pr-2 text-white">{{ r.type }}</td><td class="py-1 pr-2 font-mono text-amber-200">{{ r.tile }}</td><td class="py-1 pr-2 text-gray-300">{{ r.foot }}</td><td class="py-1 pr-2 text-gray-300">{{ r.chocobo }}</td><td class="py-1 pr-2 text-gray-300">{{ r.ship }}</td><td class="py-1 pr-2 text-gray-300">{{ r.sub }}</td><td class="py-1 text-gray-300">{{ r.air }}</td></tr>
@@ -4998,5 +4998,12 @@ const vol24ExtraPalettes = [
 .party-filter:focus-visible {
   outline: 2px solid #67e8f9;
   outline-offset: 3px;
+}
+
+/* 移动端：多列表格保持列宽并在容器内横向滚动，避免列被挤窄逐字竖排 */
+@media (max-width: 767px) {
+  .overflow-x-auto > table.m-scroll-table {
+    min-width: max(100%, 640px);
+  }
 }
 </style>

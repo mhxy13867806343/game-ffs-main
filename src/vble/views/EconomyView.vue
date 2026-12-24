@@ -5148,4 +5148,25 @@ const manekiStackNote = computed(() =>
     max-width: 100%;
   }
 }
+
+/* 平板/窄桌面（641~1680px）：Godot 源码页签条超出卡片，最后一个页签与「复制代码」被裁到视口右侧；
+   让页签条收缩并在内部横向滚动。≥1681px（含 1920px）原本完整可见，保持不变；≤640px 沿用上面的移动端规则 */
+@media (min-width: 641px) and (max-width: 1680px) {
+  .economy-page .flex-wrap:has(> .src-tabs-strip) {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .economy-page .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+  }
+  .economy-page .src-tabs-strip > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .economy-page .flex-wrap:has(> .src-tabs-strip) ~ .n-button {
+    flex-shrink: 0;
+  }
+}
 </style>
