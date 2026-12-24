@@ -3190,7 +3190,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
 
       <!-- 下方：Godot 4.6 LTS 底层脚本契约矩阵 -->
       <div class="p-5 rounded-xl bg-slate-950 border border-slate-800 space-y-4 relative z-10">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+        <div class="studio-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
             <div class="flex items-center gap-2">
               <span class="text-xs font-bold text-cyan-300 font-mono">GODOT 4.6 LTS ARCHITECTURE SPEC</span>
@@ -3199,7 +3199,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             <div class="text-xs text-gray-400 mt-0.5">时钟倍频过载、四相连续魔连携与时空停滞场控制机</div>
           </div>
 
-          <div class="src-tabs-row flex items-center gap-2">
+          <div class="studio-src-tabs src-tabs-row flex items-center gap-2">
             <div class="src-tabs-strip flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs font-mono">
               <button
                 type="button"
@@ -3480,12 +3480,12 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
 
       <!-- Godot 4.6 LTS 实机驱动源码展台 -->
       <div class="bg-slate-900/80 p-4 sm:p-5 rounded-xl border border-slate-800 space-y-3 relative z-10">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2">
+        <div class="studio-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2">
           <div class="flex items-center gap-2">
             <span class="text-sm font-bold text-gray-200">Godot 4.6 LTS 实机引擎源码架构展台</span>
             <n-tag size="tiny" type="warning" round>RefCounted 零开销架构</n-tag>
           </div>
-          <div class="src-tabs-row flex items-center gap-2">
+          <div class="studio-src-tabs src-tabs-row flex items-center gap-2">
             <div class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
               <button
                 type="button"
@@ -6247,6 +6247,29 @@ const slime3Contracts = [
     flex-wrap: wrap;
     max-width: 100%;
     min-width: 0;
+  }
+}
+
+/* 平板/窄桌面（sm 横排起）：Godot 源码展台标题被右侧页签挤成竖排，末尾页签与复制按钮被卡片裁掉；改为上下排列并允许页签行换行/横向滚动 */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .studio-src-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .studio-src-head > .studio-src-tabs {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .studio-src-head .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .studio-src-head .src-tabs-strip > button {
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 }
 </style>

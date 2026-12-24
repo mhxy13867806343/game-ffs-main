@@ -1401,7 +1401,7 @@
 
       <!-- Godot 4.6 LTS 源码展台 (3 Tabs) -->
       <div class="space-y-3 bg-slate-950/70 p-4 sm:p-5 rounded-xl border border-slate-800">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+        <div class="studio-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
             <div class="flex items-center gap-2">
               <span class="text-[10px] font-mono bg-teal-500/20 text-teal-300 px-2 py-0.5 rounded border border-teal-500/30">
@@ -1413,7 +1413,7 @@
               提供生产级自适应动态扩容背包总监、启发式多维字典排序重排器与批量炼金调合控制器。
             </p>
           </div>
-          <div class="src-tabs-row src-btn-tabs flex items-center gap-2">
+          <div class="studio-src-tabs src-tabs-row src-btn-tabs flex items-center gap-2">
             <n-button
               v-for="codeTab in inventoryCodeTabs"
               :key="codeTab.id"
@@ -3590,6 +3590,29 @@ const blueComboResult = computed(() => {
 @media (max-width: 767px) {
   .overflow-x-auto > table.m-scroll-table {
     min-width: max(100%, 640px);
+  }
+}
+
+/* 平板/窄桌面（sm 横排起）：Godot 源码展台标题被右侧页签挤成竖排，末尾页签与复制按钮被卡片裁掉；改为上下排列并允许页签行换行/横向滚动 */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .studio-src-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .studio-src-head > .studio-src-tabs {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .studio-src-head .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .studio-src-head .src-tabs-strip > button {
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 }
 </style>
