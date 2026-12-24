@@ -1131,7 +1131,7 @@
               提供生产级甘特关键路径解算、金丝雀灰度开关与跨纪元存档无损迁移实机驱动。
             </p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="src-tabs-row src-btn-tabs flex items-center gap-2">
             <n-button
               v-for="codeTab in roadmapCodeTabs"
               :key="codeTab.id"
@@ -1336,8 +1336,8 @@
             <span class="text-xs font-bold text-gray-300 font-mono">GODOT 4.6 LTS ROADMAP ENGINE</span>
             <n-tag size="small" type="info" round>res://scripts/core/roadmap/</n-tag>
           </div>
-          <div class="flex items-center gap-2">
-            <n-radio-group v-model:value="activeEpochScriptTab" size="small">
+          <div class="src-tabs-row flex items-center gap-2">
+            <n-radio-group class="src-tabs-strip" v-model:value="activeEpochScriptTab" size="small">
               <n-radio-button value="roadmap_manager">纪元演化总监</n-radio-button>
               <n-radio-button value="voting_bus">共创投票总线</n-radio-button>
               <n-radio-button value="canary_guard">金丝雀断路器</n-radio-button>
@@ -2879,5 +2879,40 @@ const vol26RouteContracts = [
 .feature-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* 移动端：源码页签条与「复制源码」按钮在卡片内换行/横向滚动，避免被 overflow-hidden 卡片裁掉 */
+@media (max-width: 640px) {
+  .src-tabs-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .src-tabs-row > .src-tabs-strip,
+  .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .src-tabs-strip > button,
+  .src-tabs-strip > .n-button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .src-tabs-row > .n-button {
+    flex-shrink: 0;
+  }
+  .src-tabs-row.src-btn-tabs > .n-button {
+    white-space: nowrap;
+  }
+  .src-tabs-head {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .src-tabs-head > .src-tabs-strip {
+    max-width: 100%;
+  }
 }
 </style>

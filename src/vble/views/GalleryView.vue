@@ -1361,12 +1361,12 @@
 
       <!-- Godot 4.6 LTS 3 Tab 源码展台 -->
       <div class="p-5 sm:p-6 rounded-2xl bg-[#0f1422] border border-slate-800 shadow-xl space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div class="src-tabs-head flex items-center justify-between pb-3 border-b border-slate-800">
           <div class="flex items-center gap-2">
             <span class="text-cyan-400 font-bold text-sm">💻 Godot 4.6 LTS 全息光栅与着色器实机脚本</span>
             <n-tag type="info" size="tiny" round>Shader &amp; Compute Pipeline</n-tag>
           </div>
-          <div class="flex gap-2">
+          <div class="src-tabs-strip flex gap-2">
             <button
               v-for="st in spectrumScriptTabs"
               :key="st.key"
@@ -3743,6 +3743,41 @@ const copyArchiveScript = () => {
     flex-wrap: wrap;
     max-width: 100%;
     min-width: 0;
+  }
+}
+
+/* 移动端：源码页签条与「复制源码」按钮在卡片内换行/横向滚动，避免被 overflow-hidden 卡片裁掉 */
+@media (max-width: 640px) {
+  .src-tabs-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .src-tabs-row > .src-tabs-strip,
+  .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .src-tabs-strip > button,
+  .src-tabs-strip > .n-button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .src-tabs-row > .n-button {
+    flex-shrink: 0;
+  }
+  .src-tabs-row.src-btn-tabs > .n-button {
+    white-space: nowrap;
+  }
+  .src-tabs-head {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .src-tabs-head > .src-tabs-strip {
+    max-width: 100%;
   }
 }
 </style>

@@ -616,9 +616,9 @@
           </span>
           <n-tag size="tiny" type="info">纯读安全 · 零循环依赖</n-tag>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="src-tabs-row flex items-center gap-2">
           <!-- 双 Tab 切换 -->
-          <div class="inline-flex p-0.5 bg-slate-900 rounded-lg border border-slate-800">
+          <div class="src-tabs-strip inline-flex p-0.5 bg-slate-900 rounded-lg border border-slate-800">
             <button
               type="button"
               class="px-2.5 py-1 text-xs rounded-md transition cursor-pointer"
@@ -925,7 +925,7 @@
               提供生产级 API 交互运行器、白皮书严格模式校验器与离线向量检索索引实机驱动。
             </p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="src-tabs-row src-btn-tabs flex items-center gap-2">
             <n-button
               v-for="codeTab in docCodeTabs"
               :key="codeTab.id"
@@ -1190,7 +1190,7 @@
               提供生产级白皮书接口契约静态与动态强类型校验器、跨卷依赖有向无环图与自动化 GUT 测试代码生成器。
             </p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="src-tabs-row src-btn-tabs flex items-center gap-2">
             <n-button
               v-for="codeTab in specCodeTabs"
               :key="codeTab.id"
@@ -2729,5 +2729,40 @@ const copyActiveSpecCode = () => {
 <style scoped>
 .text-glow-cyan {
   text-shadow: 0 0 12px rgba(6, 182, 212, 0.4);
+}
+
+/* 移动端：源码页签条与「复制源码」按钮在卡片内换行/横向滚动，避免被 overflow-hidden 卡片裁掉 */
+@media (max-width: 640px) {
+  .src-tabs-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .src-tabs-row > .src-tabs-strip,
+  .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .src-tabs-strip > button,
+  .src-tabs-strip > .n-button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .src-tabs-row > .n-button {
+    flex-shrink: 0;
+  }
+  .src-tabs-row.src-btn-tabs > .n-button {
+    white-space: nowrap;
+  }
+  .src-tabs-head {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .src-tabs-head > .src-tabs-strip {
+    max-width: 100%;
+  }
 }
 </style>

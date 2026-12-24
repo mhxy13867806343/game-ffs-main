@@ -793,7 +793,7 @@
               提供生产级装备词缀注入器、内存篡改审计守卫与速通场景穿梭控制器实机代码。
             </p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="src-tabs-row src-btn-tabs flex items-center gap-2">
             <n-button
               v-for="codeTab in modifierCodeTabs"
               :key="codeTab.id"
@@ -1058,7 +1058,7 @@
               提供生产级 GM 内存动态寻址与热补丁注入控制器、属性解限注入管线与影子内存镜像比对审计器。
             </p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="src-tabs-row src-btn-tabs flex items-center gap-2">
             <n-button
               v-for="codeTab in gmCodeTabs"
               :key="codeTab.id"
@@ -2176,5 +2176,40 @@ const copyActiveGmCode = () => {
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+/* 移动端：源码页签条与「复制源码」按钮在卡片内换行/横向滚动，避免被 overflow-hidden 卡片裁掉 */
+@media (max-width: 640px) {
+  .src-tabs-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .src-tabs-row > .src-tabs-strip,
+  .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .src-tabs-strip > button,
+  .src-tabs-strip > .n-button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .src-tabs-row > .n-button {
+    flex-shrink: 0;
+  }
+  .src-tabs-row.src-btn-tabs > .n-button {
+    white-space: nowrap;
+  }
+  .src-tabs-head {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .src-tabs-head > .src-tabs-strip {
+    max-width: 100%;
+  }
 }
 </style>

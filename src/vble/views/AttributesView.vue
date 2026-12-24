@@ -1869,8 +1869,8 @@
               <span class="text-xs font-bold text-gray-300 font-mono">GODOT 4.6 LTS ARMOR PEN ENGINE</span>
               <n-tag size="small" type="success" round>res://scripts/combat/attributes/</n-tag>
             </div>
-            <div class="flex items-center gap-2">
-              <n-radio-group v-model:value="activeArmorPenScriptTab" size="small">
+            <div class="src-tabs-row flex items-center gap-2">
+              <n-radio-group class="src-tabs-strip" v-model:value="activeArmorPenScriptTab" size="small">
                 <n-radio-button value="damage_solver">穿透衰减解算器</n-radio-button>
                 <n-radio-button value="growth_tensor">六维成长张量</n-radio-button>
                 <n-radio-button value="true_damage">真伤注入管道</n-radio-button>
@@ -3911,6 +3911,41 @@ const badgeContractEvidence = [
 @media (max-width: 767px) {
   .milestone-table-scroll > .n-table {
     min-width: 640px;
+  }
+}
+
+/* 移动端：源码页签条与「复制源码」按钮在卡片内换行/横向滚动，避免被 overflow-hidden 卡片裁掉 */
+@media (max-width: 640px) {
+  .src-tabs-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .src-tabs-row > .src-tabs-strip,
+  .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .src-tabs-strip > button,
+  .src-tabs-strip > .n-button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .src-tabs-row > .n-button {
+    flex-shrink: 0;
+  }
+  .src-tabs-row.src-btn-tabs > .n-button {
+    white-space: nowrap;
+  }
+  .src-tabs-head {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .src-tabs-head > .src-tabs-strip {
+    max-width: 100%;
   }
 }
 </style>
