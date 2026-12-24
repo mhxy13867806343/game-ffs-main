@@ -178,9 +178,9 @@
       <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
         <div class="flex items-center gap-2 flex-wrap border-b border-slate-800/80 pb-2">
           <span class="text-base font-bold text-white">12-24 上午 · 一代桌面追加 20 项（10:08 清单 20/20 完成）</span>
-          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 12:12</span>
+          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 12:22</span>
         </div>
-        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–12:12 又完成 52 项追加改进（追加 01–52），并修复了追加 18 引入的一处回归，以及波间整备回复量误计入上一波行动者战绩的问题。</p>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–12:22 又完成 54 项追加改进（追加 01–54），并修复了追加 18 引入的一处回归，以及波间整备回复量误计入上一波行动者战绩的问题。</p>
         <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:43</span><span><strong class="text-white">存档：支持锁定防误删覆盖及久别归来的剧情回顾</strong>：存档编辑窗口新增锁定，保护覆盖、混合删除及整库导入；经存档页读取距保存满三天的剧情档时，先显示该档前情、去向及备注。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:44</span><span><strong class="text-white">战后按血量优先补给并保留指定数量的恢复药</strong>：手记随身设置可选战后补血阈值 25/50/75/100%，默认关闭、保留三瓶，终战不消耗。</span></li>
@@ -243,6 +243,7 @@
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:53</span><span><strong class="text-white">露营：显示休整后物资余量并在耗尽时提示补货</strong>：追加 50：营地和回复泉在现场提示与手记中保留使用后的物资数量；背包与露营菜单使用帐篷或小屋后也提示剩余数量。该物资用尽而另一种仍有库存时，提示另一种的余量；两种都用尽时提示补充露营用品。没有效果时提示未消耗道具。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">12:02</span><span><strong class="text-white">休整：逐人预告帐篷、小屋和住宿会解除或保留的状态</strong>：追加 51：营地、回复泉和宿屋的逐人预览按队员列出本次将解除的异常和仍会保留的异常，名称沿用战斗中的显示名称；某一类超过四种时只显示前三种并注明总数。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">12:12</span><span><strong class="text-white">背包与露营：悬停预览帐篷和小屋对每位队员的效果</strong>：追加 52：背包和露营菜单选中帐篷或小屋后，悬停可逐人查看 HP、MP 使用前后的数值、复苏以及将解除和保留的异常，并提示确认后消耗 1 件或当前无效果、不消耗道具；此处不能露营时提示无法在此使用。预览不会改变选人、队伍或库存。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">12:22</span><span><strong class="text-white">背包：全队道具逐人预览并反馈实际受益人数和余量</strong>：追加 53–54：背包选中普通全队道具后，悬停逐人显示使用效果，并提示预计对几人生效、共消耗 1 件，或当前无效果、不消耗道具；使用后提示实际对几人生效和剩余件数，全队都没有效果时提示未消耗道具。</span></li>
         </ul>
       </div>
     </section>
