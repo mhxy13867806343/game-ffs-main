@@ -4412,4 +4412,12 @@ const filteredVoid23Bosses = computed(() => {
 .text-glow-purple {
   text-shadow: 0 0 12px rgba(168, 85, 247, 0.4);
 }
+
+/* 移动端：多列表格保持列宽并在容器内横向滚动，避免列被挤窄 */
+@media (max-width: 767px) {
+  .overflow-x-auto > table:has(tr > :nth-child(3)),
+  .overflow-x-auto table:has(tr > :nth-child(3)) {
+    min-width: max(100%, 720px);
+  }
+}
 </style>

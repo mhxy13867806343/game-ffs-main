@@ -2399,7 +2399,7 @@
             覆盖魔导飞空艇、月之巨鲸、深渊潜艇与极速陆行鸟，支持 50 马赫曲速折跃、0.95 惯性阻尼重力泡防护与 Godot 4.6 LTS 底层星舰驱动核心。
           </p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="studio-action-row flex items-center gap-2">
           <n-button size="small" round secondary type="info" @click="resetWarpDriveDefaults">
             <template #icon><span>↺</span></template>
             重置参数
@@ -5037,6 +5037,15 @@ const vol06AcceptanceList = [
   .src-tabs-strip > button {
     flex-shrink: 0;
     white-space: nowrap;
+  }
+}
+
+/* 移动端：工坊操作按钮行（重置 / 推演 / 导出方案证书等）允许换行，避免按钮被裁到视口右侧 */
+@media (max-width: 640px) {
+  .studio-action-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
   }
 }
 </style>

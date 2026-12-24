@@ -2514,7 +2514,7 @@
             提供城邦商会零关税互通、太古央行吉尔平准基金干预、以太期货期权套期保值与 Godot 4.6 LTS 底层宏观金融风控状态机。
           </p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="studio-action-row flex items-center gap-2">
           <n-button size="small" round secondary type="warning" @click="resetEquilibriumDefaults">
             <template #icon><span>↺</span></template>
             重置参数
@@ -5095,5 +5095,22 @@ const manekiStackNote = computed(() =>
 <style scoped>
 .text-glow-amber {
   text-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+}
+
+/* 移动端：工坊操作按钮行（重置 / 推演 / 导出方案证书等）允许换行，避免按钮被裁到视口右侧 */
+@media (max-width: 640px) {
+  .studio-action-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+/* 移动端：多列表格保持列宽并在容器内横向滚动，避免列被挤窄 */
+@media (max-width: 767px) {
+  .overflow-x-auto > table:has(tr > :nth-child(3)),
+  .overflow-x-auto table:has(tr > :nth-child(3)) {
+    min-width: max(100%, 720px);
+  }
 }
 </style>
