@@ -2333,12 +2333,12 @@
 
       <!-- Godot 4.6 LTS 3 Tab 源码展台 -->
       <div class="p-5 sm:p-6 rounded-2xl bg-[#0f1422] border border-slate-800 shadow-xl space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-800">
-          <div class="flex items-center gap-2">
+        <div class="portal-src-head flex items-center justify-between pb-3 border-b border-slate-800">
+          <div class="portal-src-title flex items-center gap-2">
             <span class="text-cyan-400 font-bold text-sm">💻 Godot 4.6 LTS 悬赏派遣与信赖状态机源码</span>
             <n-tag type="info" size="tiny" round>RefCounted 核心架构</n-tag>
           </div>
-          <div class="flex gap-2">
+          <div class="portal-src-tabs flex gap-2">
             <button
               v-for="st in bountyScriptTabs"
               :key="st.key"
@@ -4486,6 +4486,35 @@ const simChocoboRaceOdds = computed(() => {
     flex-wrap: wrap;
     max-width: 100%;
     min-width: 0;
+  }
+}
+
+/* 移动端：Godot 源码展台标题与 3 个页签同一行时互相挤压，标题与页签文字被压成竖排、末尾页签被裁；改为上下排列并允许页签条横向滚动 */
+@media (max-width: 640px) {
+  .portal-src-head {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .portal-src-head > .portal-src-title {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .portal-src-head > .portal-src-title > .n-tag {
+    max-width: 100%;
+  }
+  .portal-src-head > .portal-src-tabs {
+    flex: 1 1 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+  }
+  .portal-src-head > .portal-src-tabs > button {
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 }
 </style>
