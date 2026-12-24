@@ -178,9 +178,9 @@
       <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
         <div class="flex items-center gap-2 flex-wrap border-b border-slate-800/80 pb-2">
           <span class="text-base font-bold text-white">12-24 上午 · 一代桌面追加 20 项（10:08 清单 20/20 完成）</span>
-          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 11:10</span>
+          <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 11:15</span>
         </div>
-        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–11:10 又完成 31 项追加改进（追加 01–31），并修复了追加 18 引入的一处回归。</p>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–11:15 又完成 35 项追加改进（追加 01–35），并修复了追加 18 引入的一处回归。</p>
         <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:43</span><span><strong class="text-white">存档：支持锁定防误删覆盖及久别归来的剧情回顾</strong>：存档编辑窗口新增锁定，保护覆盖、混合删除及整库导入；经存档页读取距保存满三天的剧情档时，先显示该档前情、去向及备注。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:44</span><span><strong class="text-white">战后按血量优先补给并保留指定数量的恢复药</strong>：手记随身设置可选战后补血阈值 25/50/75/100%，默认关闭、保留三瓶，终战不消耗。</span></li>
@@ -225,6 +225,9 @@
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:07</span><span><strong class="text-white">连战：出发前预告下一位裂口将与倒地石化名单</strong>：追加 29：整备的「继续下一战」按钮会预告下一波序号、裂口将姓名，以及倒地和石化的人数，悬停可列出具体队员；换波后旧按钮失效，不会误操作。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:08</span><span><strong class="text-white">连战：按实际恢复和消耗记录波间补给</strong>：追加 30：波间用药会写入战斗记录，附上波次、用药对象或实际生效人数、恢复总量、解除的状态项数和剩余数量；没有效果时明确提示未消耗。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:10</span><span><strong class="text-white">连战：键盘逐人查看补给效果并同步刷新选择提示</strong>：追加 31：波间整备按 F6 查看下一位队员的用药效果，按 Shift + F6 查看上一位；手动更换道具或目标时提示同步刷新，群体道具会注明对全队生效。预览不会消耗道具。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:13</span><span><strong class="text-white">战斗：连战行动标记波次并独立汇总每波战绩</strong>：追加 32–33：连战中的行动记录会按波次或形态标记；按 L 打开的复盘新增分波战绩页，保留每一波的敌名、胜败和三项合计。单场战斗仍为两页。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:14</span><span><strong class="text-white">战斗：再战跨波显示进度，避免比较不同敌人的余血</strong>：追加 34：重新挑战时，如果上次与本次到达的波次不同，会显示两次各自到达的波次及胜败；只有在同一波时才比较回合数和敌方剩余血量。该记录只在本次运行中保留，不写入存档。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:15</span><span><strong class="text-white">胜利：在复盘整页查看本次奖励和队员成长</strong>：追加 35：胜利后的复盘新增整页奖励明细，按实际结算展示掉落、待领取奖励、青魔法，以及队员和后备的成长；没有战绩的研习只显示奖励页。</span></li>
         </ul>
       </div>
     </section>
