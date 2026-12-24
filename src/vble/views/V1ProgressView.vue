@@ -333,6 +333,7 @@
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">18:08</span><span><strong class="text-white">当天收尾，候选累计 25 项</strong>：275 候选当天累计完成或完善 25 项；最终隔离副本与本轮 74 个运行文件（55 个脚本、19 份 JSON）逐字节一致；动态序章、五人开局及返村、纪念品收藏、整点提醒、背包排序及清理、两图暗门和救援顺序分段检查均通过，未见引擎错误或警告；仅为桌面 Godot 无头分段测试，未做窗口、听感及不间断全流程验收，近日新增回归和完整通关仍均为 0/100，未完成部分等用户通知。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">18:10</span><span><strong class="text-white">一代本批成果已提交并推送</strong>：提交 b12b9a74b「完善一代桌面战斗、探索、工坊、旅途手记与通关纪念」，共 77 个文件；连同此前 63 个本地提交一并推送，远端 codex/world-20261215 与本地一致，前述各条「尚未提交」的内容至此均已入库。</span></li>
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">20:52</span><span><strong class="text-white">夜间续开发</strong>：用户通知一代继续开发，至上海时间 12 月 25 日 00:00 停止，届时提交并推送本轮自有代码，剩余等用户通知；以 18:10 已推送的 25 项（b12b9a74b）为基线，沿原候选清单去重，275 项封顶，不涉及二代和移动端；先核对候选 47 装备调拨，写入记录时尚无新增完成项。</span></li>
+          <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">20:59</span><span><strong class="text-white">候选 47 装备调拨完成，候选累计 26 项</strong>：装备页按 F7 可按当前焦点部位选择同队队友，预览交换结果后确认，支持空位转交；沿用正式职业与副手资格，不经背包中转，双人写齐后只发一次库存通知；exchange275a、exchange275b 隔离实测通过，后者验证键盘切换部位、空位、两件互换、库存不变、每笔只通知一次，以及拒绝旧请求和分队外队员；下一项为候选 39 试接原出口；写入记录时尚未提交。</span></li>
         </ul>
       </div>
     </section>
