@@ -146,7 +146,7 @@
   <!-- 模式三：全局悬浮吸附展开式 (Floating Mode) -->
   <aside
     v-else
-    class="fixed left-3 bottom-8 z-[9999] select-none flex flex-col items-start gap-2"
+    class="share-fab fixed left-3 bottom-8 z-[9999] select-none flex flex-col items-start gap-2"
     aria-label="一键社交分享工具栏"
   >
     <!-- 展开后的分享面板 -->
@@ -227,14 +227,16 @@
 
     <!-- 悬浮触发圆形药丸按钮 -->
     <button
-      class="flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600 hover:from-cyan-500 hover:to-blue-500 text-white shadow-[0_4px_20px_rgba(6,182,212,0.4)] border border-cyan-300/40 cursor-pointer transition-all hover:scale-105 active:scale-95 group"
+      class="share-fab-trigger flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600 hover:from-cyan-500 hover:to-blue-500 text-white shadow-[0_4px_20px_rgba(6,182,212,0.4)] border border-cyan-300/40 cursor-pointer transition-all hover:scale-105 active:scale-95 group"
       :class="{ '!bg-slate-800 !border-slate-600': isOpen }"
       @click="toggleShare"
       title="点击展开一键分享到微博、QQ、微信、豆瓣、Twitter等{{ allSites.length }}个社交平台"
+      :aria-label="isOpen ? '收起一键分享' : '展开一键分享'"
+      :aria-expanded="isOpen"
     >
       <span class="text-base group-hover:rotate-12 transition-transform">📢</span>
-      <span class="text-xs font-bold tracking-wider">一键分享</span>
-      <span class="text-[10px] bg-white/20 px-1.5 py-0.5 rounded-full font-mono">{{ allSites.length }}</span>
+      <span class="share-fab-label text-xs font-bold tracking-wider">一键分享</span>
+      <span class="share-fab-count text-[10px] bg-white/20 px-1.5 py-0.5 rounded-full font-mono">{{ allSites.length }}</span>
     </button>
   </aside>
 </template>
@@ -548,5 +550,27 @@ watch(
 }
 :deep(.icon-google:hover) {
   background: #db4437 !important;
+}
+
+/* 移动端：悬浮「一键分享」收成小圆钮，只显示图标，减少遮挡正文与底部控件；桌面端保持原样 */
+@media (max-width: 640px) {
+  /* 移到右下角：移动端翻页、筛选等控件多在左侧，避免遮挡 */
+  .share-fab {
+    left: auto;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    align-items: flex-end;
+  }
+  .share-fab-trigger {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+  }
+  .share-fab-label,
+  .share-fab-count {
+    display: none;
+  }
 }
 </style>
