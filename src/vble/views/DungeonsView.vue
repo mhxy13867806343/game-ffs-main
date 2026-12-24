@@ -1205,7 +1205,7 @@
               支持在经典终极地宫之间即时跃迁；移动触发视野驱散（曼哈顿半径视野），实时演算落穴、熔岩毒沼、双生禁制与水下氧气损耗。配备盗贼鹰眼洞悉与风水师全息浮空术！
             </p>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
+          <div class="studio-action-row flex items-center gap-2 shrink-0">
             <n-button size="small" type="primary" secondary @click="resetDungeon">
               🔄 重置本层迷宫
             </n-button>
@@ -1449,7 +1449,7 @@
         <!-- 引擎底层工程实现说明与 Godot 4.6 源码架构对齐 -->
         <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-3">
           <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-800 pb-2">
-            <div class="flex items-center gap-2">
+            <div class="src-tabs-strip flex items-center gap-2">
               <button
                 type="button"
                 class="px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all"
@@ -1481,7 +1481,7 @@
                 dungeon_secret_puzzle_mechanisms.gd
               </button>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="src-copy-row flex flex-wrap items-center gap-2">
               <n-tag size="tiny" type="success">支持 TileMapLayer 烘焙、A* 路径与暗道解密</n-tag>
               <n-button size="tiny" secondary round type="info" @click="copyDungeonGdCode">
                 <template #icon><span>📋</span></template>
@@ -2399,7 +2399,7 @@
           </p>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="studio-action-row flex items-center gap-2 shrink-0">
           <n-button
             type="primary"
             size="small"
@@ -2641,8 +2641,8 @@
             <div class="text-xs text-gray-400 mt-0.5">高维拓扑测地线求解、重力潮汐剪切状态机与非欧空间曲率着色器</div>
           </div>
 
-          <div class="flex items-center gap-2">
-            <div class="flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs font-mono">
+          <div class="src-tabs-row flex items-center gap-2">
+            <div class="src-tabs-strip flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs font-mono">
               <button
                 type="button"
                 class="px-2.5 py-1 rounded transition cursor-pointer"
@@ -5522,5 +5522,63 @@ const reefTestCases = [
 
 .dungeons-pagination-control:disabled {
   cursor: not-allowed;
+}
+/* 移动端：多列表格保持列宽并在容器内横向滚动，避免列被挤窄 */
+@media (max-width: 767px) {
+  .overflow-x-auto > table:has(tr > :nth-child(3)),
+  .overflow-x-auto table:has(tr > :nth-child(3)) {
+    min-width: max(100%, 720px);
+  }
+}
+
+/* 移动端：源码页签条与「复制源码」按钮在卡片内换行/横向滚动，避免被 overflow-hidden 卡片裁掉 */
+@media (max-width: 640px) {
+  .src-tabs-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .src-tabs-row > .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .src-tabs-row > .src-tabs-strip > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .src-tabs-row > .n-button {
+    flex-shrink: 0;
+  }
+  .studio-action-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .src-tabs-row > .n-radio-group.src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+  }
+  .src-tabs-strip > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .src-copy-row {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .src-copy-row .n-tag {
+    max-width: 100%;
+    white-space: normal;
+    height: auto;
+  }
+  .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 </style>
