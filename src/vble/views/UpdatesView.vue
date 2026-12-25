@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1541',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 15:41：第 13 批火将战后出现退出警告，沿原档续跑',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 8fa28b5b6 与 docs/CODEX_2026-12-25.md 整理。该提交仅新增回归记录，无游戏代码变更。两项整轮仍各余 100。',
+    highlights: [
+      '提交 8fa28b5b6「记录第13批火将战退出警告及原档续测位置」，仅改 docs/CODEX_2026-12-25.md',
+      '第 13 批第 10 段火将战获胜和存盘均通过，随后进程退出时出现 ObjectDB 警告，原日志已保留',
+      '同源复跑未再出现警告，沿该存档串行续跑，第 11 段通过；只记分段，不计整轮',
+      '检查时本地分支比远端超前 28 个提交，尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1535',
     version: 'game-2026-12-25',
     date: '2026-12-25',
