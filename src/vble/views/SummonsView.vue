@@ -3914,8 +3914,8 @@ const sq01Sheet = [
   }
 }
 
-/* 平板/窄桌面（sm 横排起）：Godot 源码展台标题被右侧页签挤成竖排，末尾页签与复制按钮被卡片裁掉；改为上下排列并允许页签行换行/横向滚动 */
-@media (min-width: 640px) and (max-width: 1023px) {
+/* 平板/窄桌面（sm 横排起，含 1024–1279px）：Godot 源码展台标题被右侧页签挤成竖排，末尾页签与复制按钮被卡片裁掉；改为上下排列并允许页签行换行/横向滚动 */
+@media (min-width: 640px) and (max-width: 1279px) {
   .studio-src-head {
     flex-direction: column;
     align-items: stretch;
