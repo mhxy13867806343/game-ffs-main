@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1706',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 17:06：第 14 批新档主线 50/50，最终战与终章冷读首次通过',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 bf06ccdbc 与 docs/CODEX_2026-12-25.md 整理。该提交仅新增回归记录，无游戏代码变更。两项正式计数仍各为 0/100。',
+    highlights: [
+      '提交 bf06ccdbc「记录第十四批主线及终章冷读首次通过」，仅改 docs/CODEX_2026-12-25.md',
+      '第 14 批同轮新档跑完主线 50/50，最终战、END 写盘及冷启动重读均首次通过，30 槽一致',
+      '专项已通过 5/168，仍在运行',
+      '主线属于第一阶段全量回归，未达整轮，不计第二阶段独立连续通关',
+      '检查时本地分支比远端超前 32 个提交，尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1637',
     version: 'game-2026-12-25',
     date: '2026-12-25',
