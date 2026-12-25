@@ -2,7 +2,7 @@
   <div class="monsters-page p-3 sm:p-5 max-w-7xl mx-auto space-y-6">
     <!-- 头部横幅 -->
     <div class="text-center">
-      <n-tag type="warning" size="small" round class="mb-2">VBLE Bestiary, B0001-B0650 Cross-World Index &amp; VOL.22 Amazon Ecology Studio v2.2.370</n-tag>
+      <n-tag type="warning" size="small" round class="hero-version-tag mb-2">VBLE Bestiary, B0001-B0650 Cross-World Index &amp; VOL.22 Amazon Ecology Studio v2.2.370</n-tag>
       <h1 class="text-2xl sm:text-3xl font-extrabold text-glow-amber mb-2">👾 全域魔物大图鉴、B0001-B0650 跨界 {{ bestiary14Chapters.length }} 章总目与世界首领狂暴破限工坊</h1>
       <p class="text-gray-400 max-w-3xl mx-auto text-xs sm:text-sm mb-2">
         门户目录收录 {{ normalCount }} 种原野常规怪、{{ bossCount }} 种剧情守关首领、{{ coliseumCount }} 种斗技场霸主，并全量对齐《VOL.17/27》{{ bestiary14Chapters.length }} 章 B0001~B0650 跨界魔物总目索引
@@ -1432,7 +1432,7 @@
             </div>
 
             <!-- 模拟刷取按钮 -->
-            <div class="studio-action-row flex items-center gap-2 pt-1">
+            <div class="studio-action-row loot-sim-actions flex flex-wrap items-center gap-2 pt-1">
               <n-button size="small" type="success" secondary block @click="simulateStealAction">
                 🖐️ 进行 1 次盗贼偷盗
               </n-button>
@@ -5517,6 +5517,33 @@ const simCurupiraState = computed(() => {
   }
   .studio-src-head .studio-src-tabs > .n-button {
     flex-shrink: 0;
+  }
+}
+
+/* 移动端（≤640px）：顶部英文长标签允许在容器内换行，避免 390px 下超出视口右侧 */
+@media (max-width: 640px) {
+  .hero-version-tag {
+    max-width: 100%;
+    height: auto;
+    min-height: 22px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    white-space: normal;
+  }
+  .hero-version-tag :deep(.n-tag__content) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+  }
+}
+
+/* 平板/窄桌面（≤1279px）：掉落模拟区「进行 1 次盗贼偷盗 / 模拟 10 连战刷落」等双按钮行在窄列中允许换行，避免右侧按钮被裁切 */
+@media (max-width: 1279px) {
+  .studio-action-row {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    max-width: 100%;
+    min-width: 0;
   }
 }
 </style>

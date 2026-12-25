@@ -2,7 +2,7 @@
   <div class="systems-page p-4 max-w-7xl mx-auto space-y-8">
     <!-- 头部横幅 -->
     <div class="text-center">
-      <n-tag type="info" size="small" round class="mb-2">VBLE Core Systems, Save Migration v1-v5 &amp; VOL.25 Precedence DAG Studio v2.2.368</n-tag>
+      <n-tag type="info" size="small" round class="hero-version-tag mb-2">VBLE Core Systems, Save Migration v1-v5 &amp; VOL.25 Precedence DAG Studio v2.2.368</n-tag>
       <h1 class="text-3xl font-extrabold text-glow-cyan mb-2">全域游戏架构白皮书、底层 ECS 实体组件与零拷贝总线工坊</h1>
       <p class="text-gray-400 max-w-2xl mx-auto text-sm">
         系统解析 49 层深渊斗技场规则、三层防崩溃持久化架构、音频总线 DSP 滤波器、ATB 动态调度管线、零拷贝环形跨线程调度与内存防泄漏沙盒体系
@@ -4783,6 +4783,23 @@ const vol25ConsistencyLedger = [
   .systems-engine-head > .src-btn-tabs > .n-button {
     flex-shrink: 0;
     white-space: nowrap;
+  }
+}
+
+/* 移动端（≤640px）：顶部英文长标签允许在容器内换行，避免 390px 下超出视口右侧 */
+@media (max-width: 640px) {
+  .hero-version-tag {
+    max-width: 100%;
+    height: auto;
+    min-height: 22px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    white-space: normal;
+  }
+  .hero-version-tag :deep(.n-tag__content) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
   }
 }
 </style>

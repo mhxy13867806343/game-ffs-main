@@ -2,7 +2,7 @@
   <div class="attributes-page p-3 sm:p-4 max-w-7xl mx-auto space-y-8">
     <!-- 头部横幅 -->
     <div class="text-center">
-      <n-tag type="warning" size="small" round class="mb-2">VBLE Hexagon Dimensions, Armor Pen Attenuation &amp; Composite Power Studio v2.2.333</n-tag>
+      <n-tag type="warning" size="small" round class="hero-version-tag mb-2">VBLE Hexagon Dimensions, Armor Pen Attenuation &amp; Composite Power Studio v2.2.333</n-tag>
       <h1 class="text-2xl sm:text-3xl font-extrabold text-glow-amber mb-2">角色属性器、怪物解析器与量子属性张量跃迁工坊</h1>
       <p class="text-gray-400 max-w-3xl mx-auto text-xs sm:text-sm mb-3">
         支持 255 级满破无限数值演算、输入血量即时反推等级、场景地宫关联自动定级、六维断点量化以及量子属性张量多维数值跃迁工坊
@@ -3987,6 +3987,23 @@ const badgeContractEvidence = [
   }
   .attr-main-tabs :deep(.n-tabs-rail .n-tabs-tab) {
     white-space: nowrap;
+  }
+}
+
+/* 移动端（≤640px）：顶部英文长标签允许在容器内换行，避免 390px 下超出视口右侧 */
+@media (max-width: 640px) {
+  .hero-version-tag {
+    max-width: 100%;
+    height: auto;
+    min-height: 22px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    white-space: normal;
+  }
+  .hero-version-tag :deep(.n-tag__content) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
   }
 }
 </style>
