@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1535',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 15:35：旅店两种计费复验通过，终章分段冷读一致',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 21a708c98 与 docs/CODEX_2026-12-25.md 整理。该提交仅新增回归记录，无游戏代码变更。两项整轮仍各余 100。',
+    highlights: [
+      '提交 21a708c98「记录旅店两种计费及终章冷读分段复验」，仅改 docs/CODEX_2026-12-25.md',
+      '第 12 批主线到 47/50；裂口练级前全员已超过 Lv.48，健康队伍住店无需付费，而旧测试断言固定扣 100',
+      '隔离测试 innFees25 改为按进店状态验证费用及提示，原档免费 2809→2809、受损档 5387→5287 均通过',
+      '原档分段跑到 END 并冷读，30 槽一致，不计整轮',
+      '第 13 批独立新档到 7/50',
+      '检查时本地分支比远端超前 27 个提交，尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1525',
     version: 'game-2026-12-25',
     date: '2026-12-25',
