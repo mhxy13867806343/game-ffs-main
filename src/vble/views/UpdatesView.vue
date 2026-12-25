@@ -223,6 +223,29 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1735',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 17:35：第 14 批回归收尾，专项 132/168，剩余 36 项留档',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 8a4ad6885 与 docs/CODEX_2026-12-25.md 整理。该提交仅新增回归记录，无游戏代码变更。第 14 批未达整轮，两项正式计数仍各为 0/100。',
+    highlights: [
+      '提交 8a4ad6885「收尾一代桌面第十四批回归并保留剩余三十六项清单」，仅改 docs/CODEX_2026-12-25.md',
+      '第 14 批在 17:34:27 触发截止保护后退出；新档主线 50/50，最终战、END 写盘与冷读 30 槽一致',
+      '专项 132/168，其中暗门、住宿账单两项为修正测试条件后复验；剩余 36 项已列出清单',
+      '已核 182 份隔离运行记录，已执行项无未解决的失败',
+      '正式全量回归与独立新档连续通关仍各为 0/100；第 13 批的分段覆盖不能补足第 14 批',
+      '旧王国和火将战偶发的 ObjectDB 退出告警本批未复现，原因未定',
+      '检查时本地分支比远端超前 34 个提交，尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1722',
     version: 'game-2026-12-25',
     date: '2026-12-25',
