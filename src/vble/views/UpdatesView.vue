@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1038',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 10:38：整队、地图与战斗快捷栏的跨进程回归结果已记录',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description:
+      '依据 codex/world-20261215 提交 17600d8ab 与 docs/CODEX_2026-12-25.md 整理。12 月 25 日 10:38 提交「记录整队、地图与战斗快捷栏的跨进程回归结果」，仅新增该日回归记录。batch6 收尾与 batch8 后六项通过，batch10 全部 8 个进程通过。复核 batch1–14 已结束进程时，audit25.json 记录 131 个通过、10 个旧测试或测试资源释放问题；数量按进程含复验，不是功能数。全量与新档连续通关仍各 0/100。检查时本地分支比远端超前 4 个提交。',
+    highlights: [
+      '10:38 提交 17600d8ab「记录整队、地图与战斗快捷栏的跨进程回归结果」，仅改 docs/CODEX_2026-12-25.md',
+      'batch6 收尾 waveempty24、wavekeep24 通过；batch8 后六项 party140、retry140、sets140、source140、tactics140、victory140 通过',
+      'batch10 全部 8 个进程通过，每对均先写后换进程，整队装备、标记追踪、道具 25 选人、艾吉斯雷电选敌成功；batch13 已读快进与冷读也通过，d140spell1 核对合疗 7、净化一人、复苏 394 和施法余量。以上仅算专项',
+      'check_batches.py 复核 batch1–14 已结束进程：audit25.json 记录 131 个通过、10 个旧测试或测试资源释放问题，数量按进程含复验，不是功能数',
+      'words24 进入地图后回看节点已释放，原成功脚本是停在选档页的 wordsload24，已启动 batch15 复验；全量与新档连续通关仍各 0/100。检查时本地 codex/world-20261215 比远端超前 4 个提交',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ]
+  },
+  {
     id: 'up-game-v1-dec25-1028',
     version: 'game-2026-12-25',
     date: '2026-12-25',
