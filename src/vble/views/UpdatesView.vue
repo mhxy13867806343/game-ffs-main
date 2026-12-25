@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-2011',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 20:11：第 14 批剩余 36 项全部首次通过，专项 168/168',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 95d0be2d7 与 docs/CODEX_2026-12-25.md 整理。该提交改了 docs/CODEX_2026-12-25.md 和 docs/PROJECT_SCHEDULE.md，无游戏代码变更。第 14 批不计正式轮次。',
+    highlights: [
+      '提交 95d0be2d7「补齐一代桌面第十四批剩余36项并记录午夜截止安排」，改 docs/CODEX_2026-12-25.md 与 docs/PROJECT_SCHEDULE.md',
+      '20:04 从第 14 批原档接续；20:11 上述 36 项全部首次通过，和下午的待测清单逐项一致',
+      '第 14 批主线 50/50、专项 168/168，核对 218 份脚本、日志、存档依赖和隔离数据库开关记录',
+      '第 30 槽通关档重启前后相同；两项下午复验保留原记录，本批不计正式轮次',
+      '20:11 第 15 批独立开档，保留暗门雾天、晴天两种断言和按本档生命上限计算的住宿账单',
+      '按全部首次通过且审核通过的轮次计数，独立通关另计；无头运行不代表画面或试听已验收',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-2004',
     version: 'game-2026-12-25',
     date: '2026-12-25',
