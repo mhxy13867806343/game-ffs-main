@@ -11,7 +11,7 @@
         <span class="text-slate-500">/</span>
         <span class="text-sm font-bold text-amber-300">支线任务独立档案</span>
         <span class="text-slate-500">/</span>
-        <span class="text-sm font-mono text-cyan-300 font-bold truncate">{{ quest?.title || '未知支线' }}</span>
+        <span class="text-sm font-mono text-cyan-300 font-bold truncate detail-breadcrumb-current">{{ quest?.title || '未知支线' }}</span>
       </div>
       <span class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 text-xs font-mono font-bold border border-amber-500/40">
         SIDEQUEST ARCHIVE
@@ -126,3 +126,12 @@ const questId = computed(() => String(route.params.id || ''))
 const allSidequests = computed(() => GAME_DATABASE.sidequests || [])
 const quest = computed(() => allSidequests.value.find((q: any) => q.id === questId.value) || null)
 </script>
+
+<style scoped>
+/* 390px 移动端：面包屑末尾的支线标题使用 truncate（nowrap），作为 flex 子项时最小宽度等于整段文字宽度，
+   长标题（如「狼人凯鲁卡的故乡誓言 (Kelger Village Trials)」）会超出面包屑卡片右侧；限制最大宽度并允许收缩，超出部分省略号显示 */
+.detail-breadcrumb-current {
+  max-width: 100%;
+  min-width: 0;
+}
+</style>

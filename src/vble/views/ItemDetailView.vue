@@ -11,7 +11,7 @@
         <span class="text-slate-500">/</span>
         <span class="text-sm font-bold text-emerald-300">道具独立档案</span>
         <span class="text-slate-500">/</span>
-        <span class="text-sm font-mono text-amber-300 font-bold truncate">{{ item?.name || '未知道具' }}</span>
+        <span class="text-sm font-mono text-amber-300 font-bold truncate detail-breadcrumb-current">{{ item?.name || '未知道具' }}</span>
       </div>
       <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 text-xs font-mono font-bold border border-emerald-500/40">
         ITEM ARCHIVE
@@ -50,7 +50,7 @@
             {{ item.name }}
           </h1>
 
-          <p v-if="item.effect" class="text-sm text-emerald-100/90 border-l-2 border-emerald-400 pl-3">
+          <p v-if="item.effect" class="item-detail-effect text-sm text-emerald-100/90 border-l-2 border-emerald-400 pl-3">
             {{ item.effect }}
           </p>
 
@@ -95,3 +95,19 @@ const itemId = computed(() => String(route.params.id || ''))
 const allItems = computed(() => GAME_DATABASE.items || [])
 const item = computed(() => allItems.value.find((entry: any) => String(entry.id) === itemId.value) || null)
 </script>
+
+<style scoped>
+/* 390px 移动端：面包屑末尾的道具名使用 truncate（nowrap），作为 flex 子项时最小宽度等于整段文字宽度，
+   长名称（如「皇宫内廷钥匙卡 (Imperial Palace Inner Keycard)」）会超出面包屑卡片右侧；限制最大宽度并允许收缩，超出部分省略号显示 */
+.detail-breadcrumb-current {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* 亮色模式：道具效果文字 text-emerald-100/90 为浅色主题未重映射的淡绿色，叠在浅绿色渐变头部上对比度约 1.0:1；改为深绿 */
+@media (prefers-color-scheme: light) {
+  .item-detail-effect {
+    color: #065f46 !important;
+  }
+}
+</style>

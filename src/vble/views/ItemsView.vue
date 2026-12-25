@@ -74,7 +74,7 @@
     <!-- 专区 1: 交互式背包与页内显式目标切换工作台 (对齐 Godot 4.3 D09 item_page_target_switch 规范) -->
     <n-card
       v-if="activeTab === 'items'"
-      class="border border-cyan-500/40 bg-gradient-to-r from-slate-950 via-[#12162a] to-slate-950 rounded-xl shadow-xl"
+      class="target-switch-card border border-cyan-500/40 bg-gradient-to-r from-slate-950 via-[#12162a] to-slate-950 rounded-xl shadow-xl"
       title="🧪 随身背包道具使用与显式目标切换模拟器 (In-Place Target Switch Studio)"
     >
       <template #header-extra>
@@ -3660,6 +3660,21 @@ const blueComboResult = computed(() => {
     white-space: normal;
     overflow-wrap: anywhere;
     line-height: 1.35;
+  }
+}
+
+/* 移动端（≤640px）：「随身背包道具使用与显式目标切换模拟器」卡片标题与右侧徽标同一行时，标题被挤成窄列折成多行；
+   改为标题与徽标上下排列，标题占满整行宽度。桌面宽屏保持原样。 */
+@media (max-width: 640px) {
+  .target-switch-card :deep(.n-card-header) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .target-switch-card :deep(.n-card-header__main) {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
   }
 }
 </style>
