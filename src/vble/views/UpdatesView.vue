@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1234',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 12:34：同版检查通过 78/168，宿屋账单、夜话与终战读档复验',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 6908cc5f6 与 docs/CODEX_2026-12-25.md 整理。该提交仅新增回归记录。同版检查通过 78/168，记录时主进程仍在运行，正式整轮各余 100 次。',
+    highlights: [
+      '提交 6908cc5f6「记录宿屋账单、夜话与终战读档复验」，仅改 docs/CODEX_2026-12-25.md',
+      '隔离副本按场景设置三人倒地、各一件物资、复苏与异常，验证宿屋退款、晚到损伤入账、夜话、整备预览、羁绊互救及自定义姓名',
+      '料理物防基值 602，首波 607，再次上菜仍为 607，本体保持 602',
+      '延长终战等待后实际战败，选档重读第 30 槽通过；上述模拟前置不用于连续通关',
+      'needs140 与部分魔法快捷键检查待核',
+      '检查时本地分支比远端超前 17 个提交，尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1224',
     version: 'game-2026-12-25',
     date: '2026-12-25',
