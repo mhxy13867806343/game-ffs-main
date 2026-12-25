@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1028',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 10:28：道具、战报和章节提示回归与旧测试修正已记录',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description:
+      '依据 codex/world-20261215 提交 8d0ce1b90 与 docs/CODEX_2026-12-25.md 整理。12 月 25 日 10:28 提交「记录一代道具、战报和章节提示回归与旧测试修正」，仅新增该日回归记录，未改运行代码。batch6 前 37 个脚本直接通过 31 个，其余 6 个查明是旧测试准备或断言过时。近日新增全量回归与新建角色连续通关仍均为 0/100。检查时本地分支比远端超前 3 个提交。',
+    highlights: [
+      '10:28 提交 8d0ce1b90「记录一代道具、战报和章节提示回归与旧测试修正」，仅改 docs/CODEX_2026-12-25.md',
+      '10:28 batch6 前 37 个脚本直接通过 31 个，余 6 个查明是旧测试准备或断言过时；batch7/9 修正后通过两组 F5、无补货缺口订单、战报和行动历史',
+      'spellmp24 改 MP 未刷新战斗界面，已由同批通过的 spelllog24 覆盖零 MP 入场、提示不足、恢复并同步后选敌施法',
+      'batch8 前 6 组中 cleanup140、gear140、guide140、needs140 通过；events140 在 batch9 复验通过。bonds140、notes140 的旧断言已过时，分别核对 graph275、search275 的同版通过结果，不重复计数',
+      '继续查 batch6 尾两组、batch8 后续及 BAD 原始日志；两轮仍 0/100。检查时本地 codex/world-20261215 比远端超前 3 个提交',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ]
+  },
+  {
     id: 'up-game-v1-dec25-1011',
     version: 'game-2026-12-25',
     date: '2026-12-25',
