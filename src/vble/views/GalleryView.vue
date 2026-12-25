@@ -3780,4 +3780,34 @@ const copyArchiveScript = () => {
     max-width: 100%;
   }
 }
+
+/* 平板（641–1023px）：「Godot 4.6 LTS 3 Tab 源码展台」标题与右侧页签同一行，768px 下末尾页签被卡片右侧裁掉；标题与页签改为上下排列，页签条在卡片内横向滚动 */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .portal-src-head,
+  .src-tabs-head {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .portal-src-head > .portal-src-title,
+  .src-tabs-head > div:first-child {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .portal-src-head > .portal-src-tabs,
+  .src-tabs-head > .src-tabs-strip {
+    flex: 1 1 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+  }
+  .portal-src-head > .portal-src-tabs > button,
+  .src-tabs-head > .src-tabs-strip > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
 </style>

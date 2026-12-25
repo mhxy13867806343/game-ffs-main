@@ -3559,4 +3559,12 @@ const copyOperationsScript = () => {
     max-width: 100%;
   }
 }
+
+/* 平板/窄桌面（右侧悬浮栏 ≥768px 显示，宽 58px，约 1364px 以下会压到内容右缘）：顶部快捷跳转末尾的「编年史演化沙盘」按钮右侧在 768px 下被悬浮栏遮挡约 8px；在按钮组右侧预留避让空间，让按钮在悬浮栏左侧换行/收尾 */
+@media (min-width: 768px) and (max-width: 1365px) {
+  .news-quick-actions {
+    padding-right: 36px;
+    box-sizing: border-box;
+  }
+}
 </style>

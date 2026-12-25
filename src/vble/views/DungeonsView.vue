@@ -2634,7 +2634,7 @@
 
       <!-- 下方：Godot 4.6 LTS 底层高维拓扑与坍缩逃逸脚本契约矩阵 -->
       <div class="p-5 rounded-xl bg-slate-950 border border-slate-800 space-y-4 relative z-10">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+        <div class="studio-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
             <div class="flex items-center gap-2">
               <span class="text-xs font-bold text-indigo-300 font-mono">GODOT 4.6 LTS ARCHITECTURE SPEC</span>
@@ -2643,7 +2643,7 @@
             <div class="text-xs text-gray-400 mt-0.5">高维拓扑测地线求解、重力潮汐剪切状态机与非欧空间曲率着色器</div>
           </div>
 
-          <div class="src-tabs-row flex items-center gap-2">
+          <div class="studio-src-tabs src-tabs-row flex items-center gap-2">
             <div class="src-tabs-strip flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs font-mono">
               <button
                 type="button"
@@ -5615,6 +5615,62 @@ const reefTestCases = [
     padding-bottom: 2px;
   }
   .portal-src-head > .portal-src-tabs > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+/* 平板/窄桌面（sm 横排起，含 768/1024px）：Godot 源码展台标题被右侧页签挤成竖排，末尾页签与复制按钮被卡片裁掉；改为上下排列并允许页签行换行/横向滚动 */
+@media (min-width: 640px) and (max-width: 1279px) {
+  .studio-src-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .studio-src-head > .studio-src-tabs {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .studio-src-head .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .studio-src-head .src-tabs-strip > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .studio-src-head .studio-src-tabs > .n-button {
+    flex-shrink: 0;
+  }
+}
+
+/* 平板（641–1023px）：「Godot 4.6 LTS 3 Tab 源码展台」标题与右侧页签同一行，768px 下末尾页签被卡片右侧裁掉；标题与页签改为上下排列，页签条在卡片内横向滚动 */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .portal-src-head,
+  .src-tabs-head {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .portal-src-head > .portal-src-title,
+  .src-tabs-head > div:first-child {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .portal-src-head > .portal-src-tabs,
+  .src-tabs-head > .src-tabs-strip {
+    flex: 1 1 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+  }
+  .portal-src-head > .portal-src-tabs > button,
+  .src-tabs-head > .src-tabs-strip > button {
     flex-shrink: 0;
     white-space: nowrap;
   }

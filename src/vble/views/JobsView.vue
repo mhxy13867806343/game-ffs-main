@@ -1921,7 +1921,7 @@ static func resolve_battle_commands(hero: HeroData) -> Array[BattleAction]:
               <n-tag size="tiny" type="info">纯读安全 · 零内存泄漏</n-tag>
             </div>
             <!-- 双 Tab 切换 -->
-            <div class="inline-flex p-0.5 bg-slate-900 rounded-lg border border-slate-800">
+            <div class="jobs-freelancer-src-tabs inline-flex p-0.5 bg-slate-900 rounded-lg border border-slate-800">
               <button
                 type="button"
                 class="px-2.5 py-1 text-xs rounded-md transition cursor-pointer"
@@ -2222,7 +2222,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
 
         <!-- Godot 4.6 LTS 代码展台 -->
         <div class="p-5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-3">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+          <div class="jobs-trans-src-head flex items-center justify-between border-b border-slate-800 pb-2">
             <span class="text-xs font-mono font-bold text-purple-300 flex items-center gap-1.5">
               <span>📜</span>
               <span>Godot 4.6 LTS 实机算法: job_transcendence_resolver.gd</span>
@@ -2254,7 +2254,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
             </p>
           </div>
 
-          <div class="flex items-center gap-2 shrink-0">
+          <div class="jobs-hyper-actions flex items-center gap-2 shrink-0">
             <n-button
               type="primary"
               size="small"
@@ -2485,7 +2485,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
 
         <!-- 下方：Godot 4.6 LTS 底层脚本契约矩阵 -->
         <div class="p-5 rounded-xl bg-slate-950 border border-slate-800 space-y-4 relative z-10">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div class="jobs-hyper-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
             <div>
               <div class="flex items-center gap-2">
                 <span class="text-xs font-bold text-cyan-300 font-mono">GODOT 4.6 LTS ARCHITECTURE SPEC</span>
@@ -2494,8 +2494,8 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
               <div class="text-xs text-gray-400 mt-0.5">命座星图觉醒、星环技能树状态机与双手互搏伤害解算器</div>
             </div>
 
-            <div class="flex items-center gap-2">
-              <div class="flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs font-mono">
+            <div class="jobs-hyper-src-tabs flex items-center gap-2">
+              <div class="jobs-hyper-src-strip flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs font-mono">
                 <button
                   type="button"
                   class="px-2.5 py-1 rounded transition cursor-pointer"
@@ -3000,8 +3000,8 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
               <span class="text-xs font-bold text-gray-300 font-mono">GODOT 4.6 LTS CRYSTAL REBIRTH ENGINE</span>
               <n-tag size="small" type="info" round>res://scripts/combat/jobs/</n-tag>
             </div>
-            <div class="flex items-center gap-2">
-              <n-radio-group v-model:value="activeRebirthScriptTab" size="small">
+            <div class="jobs-rebirth-src-tabs flex items-center gap-2">
+              <n-radio-group class="jobs-rebirth-src-strip" v-model:value="activeRebirthScriptTab" size="small">
                 <n-radio-button value="tree_orchestrator">水晶星盘树</n-radio-button>
                 <n-radio-button value="fusion_matrix">被动融合引擎</n-radio-button>
                 <n-radio-button value="rebirth_controller">奥义转生控制器</n-radio-button>
@@ -5505,6 +5505,114 @@ const simConvertedHp = computed(() => {
   .jobs-contract-tag .n-tag__content {
     white-space: normal;
     overflow-wrap: anywhere;
+  }
+}
+
+/* 移动端：自由人极意被动展台的 job_system.gd / freelancer_passive_resolver.gd 页签条为 inline-flex 不收缩，390px 下被 overflow-hidden 卡片裁掉；限制页签条宽度并在卡片内横向滚动 */
+@media (max-width: 639px) {
+  .jobs-freelancer-src-tabs {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .jobs-freelancer-src-tabs > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+/* 移动端与平板：命座星图「启动命座觉醒推演 / 导出命座方案书」按钮组 shrink-0 不收缩换行，390px 下超出卡片右侧；允许收缩并换行 */
+@media (max-width: 1023px) {
+  .jobs-hyper-actions {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* 移动端：命座星图源码展台的 constellation_skill_tree.gd / dual_wield_resolver.gd 与「复制源码」在 390px 下被卡片裁掉；允许页签行换行、页签条在卡片内横向滚动 */
+@media (max-width: 639px) {
+  .jobs-hyper-src-tabs {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .jobs-hyper-src-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .jobs-hyper-src-strip > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .jobs-hyper-src-tabs > .n-button {
+    flex-shrink: 0;
+  }
+}
+
+/* 平板（sm 横排起）：命座星图源码展台标题与右侧页签同一行，768px 下 constellation_skill_tree.gd / dual_wield_resolver.gd 与「复制源码」被卡片裁掉；改为上下排列并允许页签行换行/横向滚动 */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .jobs-hyper-src-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .jobs-hyper-src-tabs {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .jobs-hyper-src-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .jobs-hyper-src-strip > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .jobs-hyper-src-tabs > .n-button {
+    flex-shrink: 0;
+  }
+}
+
+/* 移动端：水晶转职树源码展台的「奥义转生控制器」页签与「复制当前脚本」在 390px 下被卡片裁掉；允许页签行换行、单选页签条在卡片内横向滚动 */
+@media (max-width: 639px) {
+  .jobs-rebirth-src-tabs {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .jobs-rebirth-src-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .jobs-rebirth-src-tabs > .n-button {
+    flex-shrink: 0;
+  }
+}
+
+/* 移动端：超越转生代码展台标题行不换行，「Godot 4.6 LTS 实机算法: job_transcendence_resolver.gd」与「复制代码」在 390px 下被 overflow-hidden 卡片裁掉；允许标题行换行、标题在卡片内折行 */
+@media (max-width: 639px) {
+  .jobs-trans-src-head {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .jobs-trans-src-head > span {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+  .jobs-trans-src-head > .n-button {
+    flex-shrink: 0;
   }
 }
 </style>
