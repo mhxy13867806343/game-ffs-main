@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1244',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 12:44：168 个检查已核 127 个，营地耗材、悬停与八波按键复验通过',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 2bc01b29c 与 docs/CODEX_2026-12-25.md 整理。该提交仅新增回归记录。168 个检查已核 127 个，记录时主进程仍在运行，下一轮尚未启动，正式计数仍各余 100 次。',
+    highlights: [
+      '提交 2bc01b29c「记录营地耗材、悬停与八波按键回归」，仅改 docs/CODEX_2026-12-25.md',
+      '补货缺口、营地与泉边用尽提示、自定义姓名悬停复验通过',
+      '裂口八波按键补给与结算复验通过',
+      '魔法快捷键的前置检查 spellclick24 已通过，后续复验仍在等 spelllog24 的原结果',
+      '检查时本地分支比远端超前 18 个提交，尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1234',
     version: 'game-2026-12-25',
     date: '2026-12-25',
