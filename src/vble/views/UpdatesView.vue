@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1153',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 11:53：同版回归推进到影乡，博卡训练弹窗改列可选',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 2f876c1e1 与 docs/CODEX_2026-12-25.md 整理。该提交仅新增回归记录，未改运行文件。regression2 已进入影乡，前 20 个进程、21 个存档已核对。168 个检查尚未开始，完整回归和独立连续通关仍为 0/100。',
+    highlights: [
+      '11:53 提交 2f876c1e1「记录同版影乡进度及博卡可选训练判定」，仅改 docs/CODEX_2026-12-25.md',
+      'regression2 已进入影乡（内部 ch09，存档显示第 21–22 章），前 20 个进程、21 个存档已核对，未拼接其他档',
+      '博卡战正常结束并写入第 6 槽；光队进场时全员已 13 级，未走可选训练，因此缺少脚本要求的练级弹窗 KEY_PASS',
+      '复核原日志和存档，营地、夺船、保存均成功；练级确认改列可选，原判定记录保留，帝都内钥的 KEY_PASS 仍必查',
+      '检查时本地分支比远端超前 13 个提交，尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1143',
     version: 'game-2026-12-25',
     date: '2026-12-25',
