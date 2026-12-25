@@ -1075,7 +1075,7 @@
                 @click="selectedAwakenTier = tier.tier"
               >
                 <div class="text-[10px] font-mono text-gray-500">Tier {{ tier.tier }}</div>
-                <div class="text-xs font-bold truncate mt-0.5">{{ tier.tierName }}</div>
+                <div class="eco-full-name text-xs font-bold truncate mt-0.5">{{ tier.tierName }}</div>
                 <div class="text-[10px] text-amber-400 font-mono mt-1">需尾巴 ×{{ tier.reqTails }}</div>
               </button>
             </div>
@@ -1578,7 +1578,7 @@
                   : 'bg-slate-950 border-slate-800 text-gray-400 hover:border-slate-700'"
                 @click="selectMarketLot(lot.id)"
               >
-                <div class="text-xs font-bold truncate flex items-center gap-1">
+                <div class="eco-lot-name text-xs font-bold truncate flex items-center gap-1">
                   <span>{{ lot.icon }}</span>
                   <span>{{ lot.shortName }}</span>
                 </div>
@@ -2676,7 +2676,7 @@
 
         <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
           <div class="text-[11px] text-gray-400">商业帝国金牌认证评级</div>
-          <div class="text-sm sm:text-base font-black text-purple-400 font-mono mt-1 truncate">
+          <div class="eco-full-name text-sm sm:text-base font-black text-purple-400 font-mono mt-1 truncate">
             {{ equilibriumTierBadge }}
           </div>
           <div class="text-[10px] text-gray-500 mt-0.5">太古宏观金融规范</div>
@@ -5179,6 +5179,22 @@ const manekiStackNote = computed(() =>
   }
   .economy-page .flex-wrap:has(> .src-tabs-strip) ~ .n-button {
     flex-shrink: 0;
+  }
+}
+
+/* 1024px 起三栏布局把尾巴觉醒位阶和认证评级挤窄，「太古超越 MAX」「SSS·太古以太中央银行宗师」被 truncate 截成省略号；允许换行完整显示 */
+.eco-full-name {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+/* 1024–1099px 三栏下拍卖标的按钮只差一点宽度，「诸神黄昏附魔石」「圣灵药太古秘卷」被截成省略号；这一档略缩小字号，保持单行完整显示 */
+@media (min-width: 1024px) and (max-width: 1099px) {
+  .eco-lot-name {
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
   }
 }
 </style>

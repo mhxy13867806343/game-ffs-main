@@ -1307,3 +1307,33 @@ button:not(.n-button):active:not(:disabled) {
     color: #b91c1c;
   }
 }
+
+/* Dark system scheme: Tailwind text-gray-500 / text-slate-500 (#6b7280) on dark
+   panels is about 3.7-4.2:1, and text-gray-600 (#4b5563) empty-state hints are
+   about 2.4-2.7:1. Lift both to #9ca3af (>=7:1 on these panels). Scoped to dark
+   so the light-scheme overrides above stay unchanged. text-slate-600 is left
+   alone: it is used for decorative separators, map glyphs and disabled tiles. */
+@media (prefers-color-scheme: dark) {
+  .text-gray-500,
+  .text-slate-500,
+  .text-gray-600 {
+    color: #9ca3af !important;
+  }
+
+  /* The right-side dock stays white in dark mode; its "回顶部" button uses
+     text-slate-500, which was already about 4.83:1 on white. Keep that. */
+  .bg-white .text-slate-500,
+  .bg-white.text-slate-500 {
+    color: #6b7280 !important;
+  }
+}
+
+/* Narrow screens (<=639px): the shared "Godot 4.6 LTS 实机引擎源码架构展台"
+   title sits beside the "RefCounted 零开销架构" badge and wraps into 3 lines.
+   Stack the title above the badge so the title can use the full row. */
+@media (max-width: 639px) {
+  div.flex.items-center.gap-2:has(> span.text-sm.font-bold.text-gray-200):has(> .n-tag) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
