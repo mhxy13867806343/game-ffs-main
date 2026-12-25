@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1525',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 15:25：宿舍恢复专项通过，第 12 批过裂口八波战',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 a1aec2ceb 与 docs/CODEX_2026-12-25.md 整理。该提交仅新增回归记录，无游戏代码变更。两项整轮仍各余 100。',
+    highlights: [
+      '提交 a1aec2ceb「记录宿舍复验与第十二批裂口八波战通过」，仅改 docs/CODEX_2026-12-25.md',
+      '双倒地隔离专项验证宿舍扣费 825→765，全队恢复、继续练级并存盘通过',
+      '第 12 批新档主线到 40/50，已过暮色世界与裂口八波战，该批仍在运行',
+      '检查时本地分支比远端超前 26 个提交，尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1505',
     version: 'game-2026-12-25',
     date: '2026-12-25',
