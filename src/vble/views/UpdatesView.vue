@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1555',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 15:55：第 13 批同档续跑到 36/50，暮色世界通过',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 c2fb57c0a 与 docs/CODEX_2026-12-25.md 整理。该提交仅新增回归记录，无游戏代码变更。',
+    highlights: [
+      '提交 c2fb57c0a「记录第十三批同档续测与专项启动条件」，仅改 docs/CODEX_2026-12-25.md',
+      '第 13 批同档续跑已核 36/50，暮色世界中实际触发宿舍恢复后通过',
+      '续跑结束且核满 50 段后，才会接着跑同批 168 项专项；原退出警告保留，结果不折算整轮',
+      '检查时本地分支比远端超前 29 个提交，尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1541',
     version: 'game-2026-12-25',
     date: '2026-12-25',
