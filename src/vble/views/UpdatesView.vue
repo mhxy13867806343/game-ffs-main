@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1011',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 10:11：登记回归截止时间，新增 5 组专项通过，累计 50 组',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description:
+      '依据 codex/world-20261215 提交 b187d19d9 与 docs/CODEX_2026-12-25.md、docs/PROJECT_SCHEDULE.md 整理。12 月 25 日 10:11 提交「登记一代回归截止时间和五组存档战斗复验」，只改这两份文档，未改游戏逻辑。排期写明用户要求定时持续至上海时间当天 17:45，每 10 分钟接续，届时停止。10:11 新增 5 组通过，累计 50 组专项。近日新增全量回归与新建角色连续通关仍均为 0/100。检查时该提交只在本地，本地分支比远端超前 2 个提交。',
+    highlights: [
+      '10:11 提交 b187d19d9「登记一代回归截止时间和五组存档战斗复验」，改动 docs/CODEX_2026-12-25.md 与 docs/PROJECT_SCHEDULE.md',
+      '排期新增 2026-12-25 一代桌面回归续测：定时持续至上海时间当天 17:45，每 10 分钟接续，届时停止；全量回归与新档连续通关各 100 次，专项和分段不折算',
+      '10:11 新增 5 组通过，累计 50 组专项：lock24 → unlock24 验证锁档、覆盖和混删保护、备注及重启解锁；care24 野战结算消耗两瓶恢复药，补 100 HP 剩 4 瓶；item24 实按快捷键进入同伴选择；range140 复核选敌条的盾、反伤与伤害范围',
+      '下一批在 /tmp/codex-dec25-qa/list6 登记 39 组，已启动串行测试，结果逐行写 batch6；正式全量与连续通关均 0/100，17:45 停止',
+      '检查时本地 codex/world-20261215 比远端超前 2 个提交，a63f815a0 与 b187d19d9 尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ]
+  },
+  {
     id: 'up-game-v1-dec25-regression',
     version: 'game-2026-12-25',
     date: '2026-12-25',

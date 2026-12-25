@@ -366,11 +366,14 @@
     <!-- 12-25 回归 -->
     <section class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
       <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>🧪</span> 12-25 一代桌面回归</h2>
-      <p class="text-xs text-gray-400">依据 <code>codex/world-20261215</code> 提交 <code>a63f815a0</code> 与 <code>docs/CODEX_2026-12-25.md</code> 整理。本次只新增回归记录，未改游戏逻辑。</p>
+      <p class="text-xs text-gray-400">依据 <code>codex/world-20261215</code> 提交 <code>a63f815a0</code>、<code>b187d19d9</code> 与 <code>docs/CODEX_2026-12-25.md</code>、<code>docs/PROJECT_SCHEDULE.md</code> 整理。这两次提交只登记回归记录和排期，未改游戏逻辑。</p>
       <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:57</span><span><strong class="text-white">记录一代桌面 45 组隔离回归及跨周目读档结果</strong>：提交 a63f815a0「记录一代桌面45组隔离回归及跨周目读档结果」，仅新增 docs/CODEX_2026-12-25.md。分支 codex/world-20261215，运行基线 d59581674；沿用 12 月 24 日清单的候选编号。前两批 76、140 项单列；第三批 50 项中改动 34 项，沿用 16 项。</span></li>
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:57</span><span><strong class="text-white">专项复验 45/45 组通过</strong>：在隔离副本核对受版本管理的 gdscripts、scene、json 和 project.godot。Godot 4.6.3 无头模式，固定 10 FPS，持锁串行运行；每个进程独立 HOME、数据库和日志，冷读使用上一步退出后复制的存档。覆盖装备、职业与背包，存档保护，探索、手记与营地，战斗，终战及跨周目，联动存档，新档开局，以及训练、显示与地图。45/45 组通过，进程退出码均为 0，逐组核对通过标记、隔离库打开与关闭路径，无引擎错误或警告。首次汇总把 order 输出的 WARNING_TEXT 判为异常；该行是测试主动打印的「重复道具键 5、6」界面文案，ORDER_PASS 与 CLEANUP_PASS 均存在。</span></li>
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:57</span><span><strong class="text-white">仍未完成的验收</strong>：近日新增全量回归 0/100，前两批 76 和 140 的逐项覆盖尚未核完。新建角色连续通关 0/100；两段各自冷读成功，但开局第 1 槽与预置终战档来源不同，后续须让同一新档从序章走到混沌言昭、END 和重启读档，不得拼接计数。尚未进行桌面画面与声音人工验收。未改游戏逻辑、正式存档、共享排期或其他分支。检查时本地 codex/world-20261215 比远端超前 1 个提交，a63f815a0 尚未推送。</span></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:11</span><span><strong class="text-white">登记一代回归截止时间和五组存档战斗复验</strong>：提交 b187d19d9「登记一代回归截止时间和五组存档战斗复验」，改动 docs/CODEX_2026-12-25.md 与 docs/PROJECT_SCHEDULE.md，共新增 6 行。排期新增 2026-12-25「一代桌面 · 回归续测」：用户要求定时持续至上海时间当天 17:45，每 10 分钟接续，届时停止；近日新增功能全量回归与新档连续通关各 100 次，专项和分段不折算，保留未完成进度。</span></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:11</span><span><strong class="text-white">新增 5 组通过，累计 50 组专项</strong>：10:09 至 17:45 定时续测。batch5 的 lock24 → unlock24 验证锁档、覆盖和混删保护、备注及重启解锁；care24 野战结算消耗两瓶恢复药，补 100 HP 剩 4 瓶；item24 实按快捷键进入同伴选择；range140 复核选敌条的盾、反伤与伤害范围。正式全量与连续通关均 0/100。</span></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">10:11</span><span><strong class="text-white">下一批 39 组已启动</strong>：下一批在 /tmp/codex-dec25-qa/list6 登记 39 组，已启动串行测试，结果逐行写 batch6，先查进程与已完成项。原临时筛选脚本与 Python 标准库 select 重名，启动前报错，已更名并改用 python3 -I。逐项核查失败和覆盖，不把同一功能的多组断言折算成轮次。17:45 停止。检查时本地 codex/world-20261215 比远端超前 2 个提交，a63f815a0 与 b187d19d9 尚未推送。</span></li>
       </ul>
     </section>
 
