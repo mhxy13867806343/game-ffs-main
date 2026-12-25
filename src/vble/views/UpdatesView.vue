@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-2344',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 23:44：正式全量回归 3/100，第 21 批按要求提前停止',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 ca8d289a1 与 docs/CODEX_2026-12-25.md、docs/PROJECT_SCHEDULE.md 整理。该提交仅改这两份文档，无游戏代码变更。独立连续通关仍为 0/100，回归已停。',
+    highlights: [
+      '提交 ca8d289a1「记录一代桌面三轮全量回归通过及第21批提前停止位置」，仅改 docs/CODEX_2026-12-25.md 与 docs/PROJECT_SCHEDULE.md',
+      '第 18 批 22:24:14 完成，第 20 批 23:39:19 完成，主线均为 50/50、专项均为 168/168；连同第 17 批，正式全量回归 3/100',
+      '第 19 批 48 步后在混沌言昭战团灭，未计数；第 20 批隔离测试将第三名主力纳入复活优先顺序，终战用最后一根不死鸟之尾复活首位队员',
+      '三轮使用同一版游戏，各从空档开始，共核对 654 份通过记录；两处偶发 ObjectDB 警告未复现，根因未定；未做实窗画面和试听验收',
+      '23:43:19 按要求停止，取代午夜截止安排；第 21 批通过前 6 步，第 7 步收到停止信号退出，无通过记录，不算游戏故障',
+      '未修改游戏难度、战斗数值或玩家存档；独立连续通关 0/100，后续等另行通知',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-2138',
     version: 'game-2026-12-25',
     date: '2026-12-25',
