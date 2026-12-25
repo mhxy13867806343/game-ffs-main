@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1106',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 11:06：新档推进至烬堡，并修复东市提前离图的精灵泄漏',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 090b615f7、f96cae2d5、a8a4431ae 与 docs/CODEX_2026-12-25.md 整理。10:55 batch21 复验三组通过，夜话对白读完后正常退出。11:03 从标题画面新建存档，推进到烬堡并保存第 7 槽，新档路线尚未走完。11:04 烬堡对话后退出泄漏 2 个 CanvasItem。11:06 改为东市交互点创建时才实例化棚屋和药商，复验正常退出。整轮回归与新建角色连续通关仍各为 0/100。',
+    highlights: [
+      '090b615f7「记录夜话对白退出复验和一代新档推进至烬堡的存档链」与 f96cae2d5「补记烬堡退出警告与第七槽复验起点」只改 docs/CODEX_2026-12-25.md',
+      '10:55 batch21 复验三组通过；截至 batch21，187 个测试进程中 168 个干净通过，含复验，不计正式整轮',
+      '11:03 从全空隔离目录的标题画面新建存档，经村长、国王、预言者、练级和始源神殿，再经宿屋、职业晶石、猎龙队、海盗船与水将军，抵达烬堡并保存第 7 槽；没有接入此前的终战存档',
+      '11:04 batch28 到烬堡对话后 ASH_PASS，但退出泄漏 2 个 CanvasItem，后续停止；batch29 从本次第 7 槽复验返回标题再退出',
+      'a8a4431ae 修改 ash_rebuilding.gd：棚屋和药商改为交互点创建时再实例化。batch31 验证未解锁时精灵数为 0，购买 1 个帐篷扣除 300 G；batch32 从第 7 槽重走后正常退出，无 RID 或 ObjectDB 警告',
+      '检查时本地 codex/world-20261215 比远端超前 8 个提交，尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1049',
     version: 'game-2026-12-25',
     date: '2026-12-25',
