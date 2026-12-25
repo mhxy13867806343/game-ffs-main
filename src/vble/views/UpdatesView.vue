@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1335',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 13:35：第 3 至 5 批均未计整轮，按等级门槛调整隔离脚本后复验第 6 批',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 aa5eaf31f 与 docs/CODEX_2026-12-25.md 整理。该提交仅新增回归记录，无游戏代码变更。正式两项仍各余 100 次。',
+    highlights: [
+      '提交 aa5eaf31f「记录新档等级门槛与隔离回归调整」，仅改 docs/CODEX_2026-12-25.md',
+      '第 3 至 5 批均未计整轮：森林 24 段移动后仍可能不足 Lv.12，山脊也会因个别成员未到 Lv.7 被拦',
+      '隔离脚本 kingMore25 延长野外训练上限，gate7leader25 轮换低等级领队并修正越界点击，保留等级与通关断言',
+      '记录时第 6 批新档复验仍在进行，尚无结果',
+      '检查时本地分支比远端超前 20 个提交，尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1254',
     version: 'game-2026-12-25',
     date: '2026-12-25',
