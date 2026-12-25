@@ -1889,7 +1889,7 @@
 
       <!-- Godot 4.6 LTS 实机驱动源码展台 -->
       <div class="bg-slate-900/80 p-4 sm:p-5 rounded-xl border border-slate-800 space-y-3 relative z-10">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2">
+        <div class="armory-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2">
           <div class="flex items-center gap-2">
             <span class="text-sm font-bold text-gray-200">Godot 4.6 LTS 实机引擎源码架构展台</span>
             <n-tag size="tiny" type="warning" round>RefCounted 零开销架构</n-tag>
@@ -5299,6 +5299,29 @@ const jobSwitchResult = computed(() => {
     white-space: normal;
     word-break: break-word;
     line-height: 1.35;
+  }
+}
+
+/* 平板/窄桌面（640–1279px）：源码展台标题与徽标被右侧页签挤成 3～5 行竖排；改为上下排列，页签条在卡片内横向滚动 */
+@media (min-width: 640px) and (max-width: 1279px) {
+  .armory-src-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .armory-src-head > .src-tabs-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .armory-src-head .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .armory-src-head .src-tabs-strip > button {
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 }
 </style>

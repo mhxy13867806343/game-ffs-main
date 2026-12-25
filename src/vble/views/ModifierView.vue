@@ -865,7 +865,7 @@
           @click="selectedGmArchetype = arch.id"
         >
           <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gm-arch-head">
               <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-slate-800 text-red-300 border border-red-500/20">
                 {{ arch.badge }}
               </span>
@@ -2170,6 +2170,21 @@ const copyActiveGmCode = () => {
 </script>
 
 <style scoped>
+/* 4 列布局（≥1024px）下 GM 预设卡片较窄：徽标「GM OMNIPOTENCE」等与右侧挂钩函数名同一行放不下，
+   徽标文字换行后与函数名互相重叠、函数名被卡片 overflow-hidden 裁掉；允许该行换行，放不下时函数名整体落到下一行 */
+.gm-arch-head {
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  min-width: 0;
+}
+.gm-arch-head > span {
+  max-width: 100%;
+}
+.gm-arch-head > span:last-child {
+  margin-left: auto;
+  overflow-wrap: anywhere;
+}
+
 .modifier-page {
   animation: fadeIn 0.3s ease-in-out;
 }
