@@ -7430,4 +7430,26 @@ function bosAcShStart() {
     white-space: nowrap;
   }
 }
+
+/* 平板：史诗首领机制三 Tab 源码展台的 boss_stagger_enrage_resolver.gd / void_dual_superboss_raid_engine.gd 与「复制代码」在 768px 换行后仍超出卡片右侧；允许页签行换行、页签条在卡片内横向滚动 */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .src-tabs-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .src-tabs-row > .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .src-tabs-row > .src-tabs-strip > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .src-tabs-row > .n-button {
+    flex-shrink: 0;
+  }
+}
 </style>
