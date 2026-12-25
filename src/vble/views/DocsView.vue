@@ -1321,6 +1321,7 @@ const renderedMarkdown = computed(() => {
       }
     })
   }
+  html = html.replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi, (m) => '<div class="wp-table-wrap">' + m + '</div>')
   return html
 })
 
@@ -2776,6 +2777,24 @@ const copyActiveSpecCode = () => {
     flex-wrap: wrap;
     max-width: 100%;
     min-width: 0;
+  }
+}
+
+/* 白皮书抽屉正文：表格容器横向滚动，亮色模式下章节锚点链接保持可读对比度 */
+:deep(.markdown-body .wp-table-wrap) {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1rem 0;
+}
+:deep(.markdown-body .wp-table-wrap table) {
+  margin: 0;
+}
+@media (prefers-color-scheme: light) {
+  :deep(.markdown-body a.wp-sec-link),
+  :deep(.markdown-body a.wp-doc-link),
+  :deep(.markdown-body a.wp-studio-link) {
+    color: #0369a1;
   }
 }
 </style>

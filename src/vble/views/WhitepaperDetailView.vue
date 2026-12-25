@@ -2,7 +2,7 @@
   <div class="whitepaper-detail-page p-3 sm:p-6 max-w-7xl mx-auto space-y-6 text-slate-100">
     <!-- 顶部导航与面包屑 -->
     <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-slate-900/90 border border-slate-700 shadow-lg">
-      <div class="flex items-center gap-3">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2 min-w-0">
         <router-link to="/vble/docs">
           <n-button type="info" round secondary size="medium">
             <template #icon><span>←</span></template>
@@ -137,7 +137,7 @@
       <!-- 章节大纲与速查附录锚点导航条 -->
       <div v-if="tocHeadings.length > 0" class="p-4 rounded-xl bg-slate-900/90 border border-cyan-500/30 shadow-md space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
             <span class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
               <span>🧭</span> 卷内章节大纲与实机契约附录速查 ({{ filteredTocHeadings.length }}/{{ tocHeadings.length }} 节)
             </span>
@@ -145,7 +145,7 @@
               含 {{ appendixCount }} 节参数表/状态机/验收附录
             </span>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <button
               v-if="appendixCount > 0"
               type="button"
@@ -198,7 +198,7 @@
       <div class="p-6 sm:p-10 rounded-2xl bg-slate-900/95 border border-slate-700 shadow-xl min-h-[500px]">
         <!-- 搜索与高亮过滤工具条 -->
         <div class="mb-6 pb-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2 min-w-0 flex-1">
             <n-input
               v-model:value="searchKeyword"
               placeholder="在当前白皮书内检索关键词 (如: 弱点、公式、掉落、机制)..."
@@ -273,7 +273,7 @@
         </div>
 
         <!-- 底部翻卷导航 -->
-        <div class="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="wp-prev-next mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <router-link v-if="prevDoc" :to="'/vble/docs/' + prevDoc.code">
               <n-button round secondary type="info" size="medium">
@@ -547,6 +547,7 @@ const renderedMarkdown = computed(() => {
     const reg = new RegExp('(?![^<]*>)(' + q + ')', 'gi')
     html = html.replace(reg, '<mark class="bg-amber-400 text-slate-950 px-1 py-0.5 rounded font-bold shadow-sm">$1</mark>')
   }
+  html = html.replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi, (m) => '<div class="wp-table-wrap">' + m + '</div>')
   return html
 })
 const docEntryLinks = computed(() => {
@@ -682,8 +683,11 @@ onMounted(() => {
 <style scoped>
 :deep(.markdown-body) {
   color: #e2e8f0;
-  font-size: 0.95rem;
-  line-height: 1.8;
+  font-size: inherit;
+  line-height: inherit;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 :deep(.markdown-body h1) {
@@ -771,10 +775,17 @@ onMounted(() => {
   border-radius: 0 0.5rem 0.5rem 0;
 }
 
+:deep(.markdown-body .wp-table-wrap) {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.5rem 0;
+}
+
 :deep(.markdown-body table) {
   width: 100%;
   border-collapse: collapse;
-  margin: 1.5rem 0;
+  margin: 0;
   font-size: 0.85rem;
 }
 
@@ -809,5 +820,66 @@ onMounted(() => {
 :deep(.markdown-body a.wp-doc-link:hover),
 :deep(.markdown-body a.wp-studio-link:hover) {
   color: #a5f3fc;
+}
+
+/* 移动端：长卷名翻页按钮允许换行，避免在 390px 下超出卡片右侧 */
+@media (max-width: 640px) {
+  .wp-prev-next :deep(.n-button) {
+    max-width: 100%;
+    height: auto;
+    min-height: 34px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    white-space: normal;
+  }
+  .wp-prev-next :deep(.n-button__content) {
+    white-space: normal;
+    text-align: left;
+    line-height: 1.35;
+  }
+}
+
+/* 亮色模式：补齐 scoped :deep(.markdown-body) 对表格/引用/行内代码/锚点链接的对比度，避免 scoped 权重盖过 theme-system.css */
+@media (prefers-color-scheme: light) {
+  :deep(.markdown-body h2) {
+    border-bottom-color: rgba(15, 23, 42, 0.14);
+  }
+  :deep(.markdown-body code) {
+    background-color: #e2e8f0;
+    color: #0369a1;
+    border-color: rgba(3, 105, 161, 0.22);
+  }
+  :deep(.markdown-body pre code) {
+    background-color: transparent;
+    color: #93c5fd;
+    border: none;
+  }
+  :deep(.markdown-body blockquote) {
+    border-left-color: #d97706;
+    color: #78350f;
+    background-color: rgba(245, 158, 11, 0.08);
+  }
+  :deep(.markdown-body th) {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  :deep(.markdown-body td) {
+    border-color: #e2e8f0;
+    color: #1e293b;
+  }
+  :deep(.markdown-body tr:nth-child(even)) {
+    background-color: #f8fafc;
+  }
+  :deep(.markdown-body a.wp-sec-link),
+  :deep(.markdown-body a.wp-doc-link),
+  :deep(.markdown-body a.wp-studio-link) {
+    color: #0369a1;
+  }
+  :deep(.markdown-body a.wp-sec-link:hover),
+  :deep(.markdown-body a.wp-doc-link:hover),
+  :deep(.markdown-body a.wp-studio-link:hover) {
+    color: #0c4a6e;
+  }
 }
 </style>

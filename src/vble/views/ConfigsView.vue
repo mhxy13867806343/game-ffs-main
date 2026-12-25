@@ -246,4 +246,17 @@ async function copyAll() {
 .config-markdown :deep(a) { color: #7dd3fc; text-decoration: underline; word-break: break-all; }
 .config-markdown :deep(blockquote) { border-left: 3px solid rgba(6,182,212,0.5); margin: 0.5em 0; padding: 0.2em 0.8em; color: #cbd5e1; }
 .config-markdown :deep(hr) { border: 0; border-top: 1px solid rgba(148,163,184,0.25); margin: 0.8em 0; }
+
+/* 亮色模式：补齐 .config-markdown 标题、表头、行内代码、链接与引用文字对比度（暗色保持原样） */
+@media (prefers-color-scheme: light) {
+  .config-markdown :deep(h1) { color: #0f172a; }
+  .config-markdown :deep(h2) { color: #0369a1; border-bottom-color: rgba(15,23,42,0.14); }
+  .config-markdown :deep(h3) { color: #92400e; }
+  .config-markdown :deep(th), .config-markdown :deep(td) { border-color: #cbd5e1; color: #1e293b; }
+  .config-markdown :deep(th) { background: #f1f5f9; color: #0f172a; }
+  .config-markdown :deep(code) { background: #e2e8f0; color: #0369a1; }
+  .config-markdown :deep(a) { color: #0369a1; }
+  .config-markdown :deep(blockquote) { border-left-color: #0284c7; color: #334155; }
+  .config-markdown :deep(hr) { border-top-color: rgba(15,23,42,0.14); }
+}
 </style>
