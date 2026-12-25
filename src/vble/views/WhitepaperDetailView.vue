@@ -261,7 +261,7 @@
 
         <!-- 渲染正文 -->
         <div
-          class="whitepaper-article-content text-slate-200 leading-relaxed space-y-6"
+          class="whitepaper-article-content text-slate-200 space-y-6"
           :class="{
             'text-[0.88rem] leading-[1.65]': fontSizeLevel === 'small',
             'text-[0.95rem] leading-[1.8]': fontSizeLevel === 'normal',
@@ -782,8 +782,17 @@ onMounted(() => {
   margin: 1.5rem 0;
 }
 
+/* 表格不继承正文的 overflow-wrap: anywhere，保持按词/短语换行；过宽时由 .wp-table-wrap 横向滚动 */
+:deep(.markdown-body table),
+:deep(.markdown-body th),
+:deep(.markdown-body td) {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
 :deep(.markdown-body table) {
-  width: 100%;
+  width: max-content;
+  min-width: 100%;
   border-collapse: collapse;
   margin: 0;
   font-size: 0.85rem;
@@ -822,8 +831,18 @@ onMounted(() => {
   color: #a5f3fc;
 }
 
-/* 移动端：长卷名翻页按钮允许换行，避免在 390px 下超出卡片右侧 */
-@media (max-width: 640px) {
+/* 长卷名翻页按钮允许换行，避免在窄屏下超出卡片右侧（768~820px 平板横排时同样会超出） */
+.wp-prev-next {
+  flex-wrap: wrap;
+}
+.wp-prev-next > div {
+  max-width: 100%;
+  min-width: 0;
+}
+.wp-prev-next :deep(.n-button) {
+  max-width: 100%;
+}
+@media (max-width: 900px) {
   .wp-prev-next :deep(.n-button) {
     max-width: 100%;
     height: auto;
