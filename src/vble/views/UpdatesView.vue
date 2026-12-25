@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1445',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 14:45：第 10 批停在暮色世界等级检查，倒地复活专项通过',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 c8d180dce 与 docs/CODEX_2026-12-25.md 整理。该提交仅新增回归记录，无游戏代码变更。两项目标仍各余 100。',
+    highlights: [
+      '提交 c8d180dce「记录暮色世界倒地复活专项及新档进度」，仅改 docs/CODEX_2026-12-25.md',
+      '第 10 批主线到 35/50，暮色世界练级中 grave 倒地停在 Lv.36，未通过全员 Lv.37 检查',
+      '仅调整隔离测试 campRev25：继续练级前按物品表使用自有复活道具',
+      '原档重跑通过但未触发倒地；另用模拟倒地副本验证复活道具 5→4、恢复 122 HP、达标及存盘，两次复验均不计整轮',
+      '第 11 批新档已过 4/50',
+      '检查时本地分支比远端超前 24 个提交，尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1435',
     version: 'game-2026-12-25',
     date: '2026-12-25',
