@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1400',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 14:00：山脊受阻定位到队员石化，旅店解石化复验通过，第 8 批已从新档启动',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 29d27f2b7 与 docs/CODEX_2026-12-25.md 整理。该提交仅新增回归记录，未改游戏规则。正式两项仍各余 100 次。',
+    highlights: [
+      '提交 29d27f2b7「记录石化阻断升级的旅店复验及退出告警」，仅改 docs/CODEX_2026-12-25.md',
+      '第 6 批主线 24/50 后，旧王国练级存盘退出时提示 ObjectDB 泄漏；同源详细日志两次未复现，保留告警，后续该段开启详细日志',
+      '第 7 批山脊受阻已定位到存档中 sera 石化，轮换领队无效',
+      '隔离脚本 innGatePay25 改为回村旅店付费解石化：原失败档实测金币 1900→1890、经验 255→349、Lv.6→7，并正常到达 ch03_shipwreck',
+      '第 8 批已从新档启动，记录中尚无结果',
+      '检查时本地分支比远端超前 21 个提交，尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1335',
     version: 'game-2026-12-25',
     date: '2026-12-25',
