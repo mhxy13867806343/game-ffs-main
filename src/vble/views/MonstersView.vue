@@ -1497,7 +1497,7 @@
           >
             <div class="flex items-center justify-between mb-1">
               <span class="font-bold text-xs text-gray-100">{{ biome.name }}</span>
-              <n-tag size="tiny" :type="biome.tagType">{{ biome.climate }}</n-tag>
+              <n-tag size="tiny" :type="biome.tagType" class="ecology-climate-tag" :class="'ecology-climate-tag--' + biome.tagType">{{ biome.climate }}</n-tag>
             </div>
             <p class="text-[10px] text-gray-400 leading-snug line-clamp-2 mt-1">{{ biome.description }}</p>
             <div class="mt-2 text-[9px] font-mono text-emerald-300 flex flex-col gap-0.5">
@@ -5594,6 +5594,34 @@ const simCurupiraState = computed(() => {
     background-color: #ecfdf5 !important;
     border-color: #10b981 !important;
     box-shadow: 0 4px 14px rgba(16, 185, 129, 0.18) !important;
+  }
+}
+
+/* 亮色模式：生态演化环境卡片右上角 4 个气候小标签（success/error/info/warning）原为 Naive 浅色主题默认配色，
+   文字与标签底色对比度仅约 1.97–4.42；改为深色文字 + 浅底 + 加深边框，文字/背景与边框对比度均 >= 4.8:1。暗色模式不变。 */
+@media (prefers-color-scheme: light) {
+  .ecology-biome-card .ecology-climate-tag--success {
+    --n-text-color: #065f46 !important;
+    --n-color: #ecfdf5 !important;
+    --n-border: 1px solid #047857 !important;
+  }
+  .ecology-biome-card .ecology-climate-tag--error {
+    --n-text-color: #9f1239 !important;
+    --n-color: #fff1f2 !important;
+    --n-border: 1px solid #be123c !important;
+  }
+  .ecology-biome-card .ecology-climate-tag--info {
+    --n-text-color: #1e40af !important;
+    --n-color: #eff6ff !important;
+    --n-border: 1px solid #1d4ed8 !important;
+  }
+  .ecology-biome-card .ecology-climate-tag--warning {
+    --n-text-color: #92400e !important;
+    --n-color: #fffbeb !important;
+    --n-border: 1px solid #92400e !important;
+  }
+  .ecology-biome-card .ecology-climate-tag {
+    font-weight: 600;
   }
 }
 </style>

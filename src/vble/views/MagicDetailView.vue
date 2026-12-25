@@ -50,7 +50,7 @@
             {{ magic.name }}
           </h1>
 
-          <p v-if="magic.effect" class="text-sm text-purple-100/90 border-l-2 border-purple-400 pl-3">
+          <p v-if="magic.effect" class="magic-detail-effect text-sm text-purple-100/90 border-l-2 border-purple-400 pl-3">
             {{ magic.effect }}
           </p>
 
@@ -95,3 +95,12 @@ const magicId = computed(() => String(route.params.id || ''))
 const allMagics = computed(() => GAME_DATABASE.magic || [])
 const magic = computed(() => allMagics.value.find((entry: any) => String(entry.id) === magicId.value) || null)
 </script>
+
+<style scoped>
+/* 亮色模式：魔法效果文字 text-purple-100/90 为浅色主题未重映射的淡紫色，叠在浅紫色渐变头部上对比度约 1.0:1；改为深紫 */
+@media (prefers-color-scheme: light) {
+  .magic-detail-effect {
+    color: #6b21a8 !important;
+  }
+}
+</style>
