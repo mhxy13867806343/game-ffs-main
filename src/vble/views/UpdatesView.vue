@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1637',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 16:37：第 13 批审计完毕，分段主线 50/50、专项 168/168',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 2cb61e604 与 docs/CODEX_2026-12-25.md 整理。该提交仅新增回归记录，无游戏代码变更。两项正式计数仍各为 0/100。',
+    highlights: [
+      '提交 2cb61e604「记录第十三批分段审计和后续独立新档回归」，仅改 docs/CODEX_2026-12-25.md',
+      '第 13 批已退出并审计完毕：分段主线 50/50，专项 168/168',
+      '账单缺口 468 MP 改为按实际容量分摊，原档已有野狼连胜时先切换物种，均保留原断言复验通过',
+      '该批含退出告警后重跑、战败重读及专项复验，不计整轮',
+      '文档记录下一轮为第 14 批独立新档，主线启用详细退出日志',
+      '检查时本地分支比远端超前 31 个提交，尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1605',
     version: 'game-2026-12-25',
     date: '2026-12-25',
