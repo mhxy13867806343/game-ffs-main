@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1254',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 12:54：预检核完主线 50/50、专项 168/168，下一轮完整回归已启动',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 426b6a64f 与 docs/CODEX_2026-12-25.md 整理。该提交仅新增回归记录。预检结果含分段复验，不计入正式次数，正式两项仍各余 100 次。',
+    highlights: [
+      '提交 426b6a64f「记录一代桌面回归预检结果及首轮启动进度」，仅改 docs/CODEX_2026-12-25.md',
+      'regression2 已核主线 50/50、专项 168/168，含分段复验',
+      '末批按实际魔法和道具绑定检查，从菜单保存补货目标后重读；整队方案冷读通过',
+      'qualified25.json 已冻结 218 项，next_full25.py 3 已启动，记录中尚无该轮结果',
+      '检查时本地分支比远端超前 19 个提交，尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1244',
     version: 'game-2026-12-25',
     date: '2026-12-25',
