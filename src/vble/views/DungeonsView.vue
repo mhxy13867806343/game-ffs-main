@@ -1780,7 +1780,7 @@
     <!-- 石纹窟三层可选参观支路大典 (对齐 Godot 4.3 vein_cave_route.gd / vein_cave_sites.gd 实机规范) -->
     <n-card class="mb-5 bg-gradient-to-br from-slate-900/95 via-amber-950/30 to-slate-900/95 border-amber-700/60 shadow-xl" title="⛏️ 石纹窟三层全域可选参观支路拓扑大典 (Vein Cave 1~3F System)">
       <template #header-extra>
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-1.5 flex-wrap">
           <n-tag type="warning" size="small" round strong>假王节拍前置 (ch03_false_king)</n-tag>
           <n-tag type="success" size="small" round>安全探索 · 无遇敌</n-tag>
         </div>
@@ -1870,7 +1870,7 @@
     <!-- 海潮洞窟三层可选参观支路大典 (对齐 Godot 4.3 tide_cave_route.gd / tide_cave_sites.gd 实机规范) -->
     <n-card class="mb-5 bg-gradient-to-br from-slate-900/95 via-cyan-950/30 to-slate-900/95 border-cyan-700/60 shadow-xl" title="🌊 海潮洞窟三层全域可选参观支路拓扑大典 (Tide Cave 1~3F System)">
       <template #header-extra>
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-1.5 flex-wrap">
           <n-tag type="info" size="small" round strong>海路重开前置 (ch04_sea_route)</n-tag>
           <n-tag type="success" size="small" round>安全探索 · 无遇敌</n-tag>
         </div>

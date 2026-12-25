@@ -911,6 +911,8 @@ html {
   [class*=" text-yellow-2"],
   [class^="text-yellow-3"],
   [class*=" text-yellow-3"],
+  [class^="text-orange-2"],
+  [class*=" text-orange-2"],
   [class^="text-orange-3"],
   [class*=" text-orange-3"] {
     color: #92400e !important;
@@ -934,6 +936,8 @@ html {
   [class*=" text-purple-2"],
   [class^="text-purple-3"],
   [class*=" text-purple-3"],
+  [class^="text-violet-2"],
+  [class*=" text-violet-2"],
   [class^="text-violet-3"],
   [class*=" text-violet-3"],
   [class^="text-indigo-2"],
@@ -1189,23 +1193,29 @@ button.n-button {
    cards whose dark backgrounds are remapped to light fills. cyan-100 and
    amber-100 are already readable, so they are left unchanged. */
 @media (prefers-color-scheme: light) {
-  .text-emerald-100, .text-teal-100, .text-lime-100 {
+  [class^="text-emerald-1"], [class*=" text-emerald-1"],
+  [class^="text-teal-1"], [class*=" text-teal-1"],
+  [class^="text-lime-1"], [class*=" text-lime-1"] {
     color: #065f46 !important;
   }
 
-  .text-orange-100, .text-yellow-100 {
+  [class^="text-orange-1"], [class*=" text-orange-1"],
+  [class^="text-yellow-1"], [class*=" text-yellow-1"] {
     color: #9a3412 !important;
   }
 
-  .text-purple-100, .text-violet-100 {
+  [class^="text-purple-1"], [class*=" text-purple-1"],
+  [class^="text-violet-1"], [class*=" text-violet-1"] {
     color: #6b21a8 !important;
   }
 
-  .text-fuchsia-100, .text-pink-100, .text-rose-100 {
+  [class^="text-fuchsia-1"], [class*=" text-fuchsia-1"],
+  [class^="text-pink-1"], [class*=" text-pink-1"],
+  [class^="text-rose-1"], [class*=" text-rose-1"] {
     color: #9f1239 !important;
   }
 
-  .text-sky-100 {
+  [class^="text-sky-1"], [class*=" text-sky-1"] {
     color: #075985 !important;
   }
 }
@@ -1242,5 +1252,27 @@ button:not(.n-button):active:not(:disabled) {
   textarea::placeholder {
     color: #64748b;
     opacity: 1;
+  }
+}
+
+/* Mobile (<=640px): Naive UI .n-card-header with #header-extra uses a single
+   horizontal flex row by default, squeezing long titles into narrow vertical
+   columns or overflowing on 390px viewports. Stack title and extra cleanly. */
+@media (max-width: 640px) {
+  .n-card-header:has(.n-card-header__extra) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .n-card-header:has(.n-card-header__extra) .n-card-header__main {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .n-card-header:has(.n-card-header__extra) .n-card-header__extra {
+    max-width: 100%;
+    flex-wrap: wrap;
   }
 }

@@ -1807,7 +1807,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
     <!-- 剪刀石头布即时抉择对抗试炼 (对齐 Godot 引擎 battle_rps_duel.gd) -->
     <n-card class="border border-indigo-700/60 bg-[#121626]/90 rounded-xl" title="⚔️ 剪刀石头布（猜拳决斗）实机对抗体系 (battle_rps_duel.gd)">
       <template #header-extra>
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-1.5 flex-wrap">
           <n-tag type="warning" size="small" round strong>先得2分终局 (POINTS_TO_WIN = 2)</n-tag>
           <n-tag type="info" size="small" round>平局无硬上限加赛</n-tag>
         </div>
@@ -2283,7 +2283,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
     <!-- 吟游诗人持续歌唱脉冲体系与指挥棒加速管线 (基于 Godot battle_singing_system.gd) -->
     <n-card class="border border-purple-800/60 bg-[#160f29]/90 rounded-xl" title="🎵 吟游诗人持续歌唱脉冲体系与指挥棒加速管线 (battle_singing_system.gd)">
       <template #header-extra>
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-1.5 flex-wrap">
           <n-tag type="warning" size="small" round strong>力量之歌上限 +99 攻击</n-tag>
           <n-tag type="info" size="small" round>英雄之歌 +20 等级</n-tag>
           <n-tag type="success" size="small" round>指挥棒 1.5s 脉冲加速</n-tag>
