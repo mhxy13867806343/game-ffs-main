@@ -1693,8 +1693,8 @@
 
       <!-- Godot 4.6 LTS 生态模拟引擎源码展台 -->
       <div class="p-4 rounded-xl bg-[#090d16] border border-slate-800 space-y-2">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
+        <div class="bestiary-eco-src-head flex items-center justify-between">
+          <div class="flex items-center gap-2 min-w-0">
             <span class="text-base">📜</span>
             <span class="font-mono text-xs font-bold text-emerald-300">res://scripts/combat/monster_ecology_simulator.gd</span>
           </div>
@@ -2609,7 +2609,7 @@
       <div class="p-5 rounded-xl bg-slate-950 border border-slate-800 space-y-4 relative z-10">
         <div class="studio-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
-            <div class="flex items-center gap-2">
+            <div class="bestiary-src-title flex items-center gap-2">
               <span class="text-xs font-bold text-emerald-300 font-mono">GODOT 4.6 LTS ARCHITECTURE SPEC</span>
               <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">纯粹 RefCounted 离线解算</span>
             </div>
@@ -3119,8 +3119,8 @@
 
       <!-- Godot 4.6 LTS 源码展台 -->
       <div class="space-y-3 bg-slate-950/80 p-4 rounded-xl border border-slate-800">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
-          <div class="flex items-center gap-2">
+        <div class="bestiary-drop-src-head flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div class="bestiary-src-title flex items-center gap-2">
             <span class="text-xs font-bold text-gray-300 font-mono">GODOT 4.6 LTS BESTIARY &amp; DROP ENGINE</span>
             <n-tag size="small" type="success" round>res://scripts/combat/monsters/</n-tag>
           </div>
@@ -5622,6 +5622,46 @@ const simCurupiraState = computed(() => {
   }
   .ecology-biome-card .ecology-climate-tag {
     font-weight: 600;
+  }
+}
+
+/* 390px 等窄屏：生态模拟引擎源码展台的脚本路径与右侧「Godot 4.6 LTS Ecology Core」徽标同一行，路径被挤成多行；
+   底层脚本契约矩阵「GODOT 4.6 LTS ARCHITECTURE SPEC」与「纯粹 RefCounted 离线解算」徽标、掉落引擎「GODOT 4.6 LTS BESTIARY & DROP ENGINE」与路径徽标同理。
+   窄屏改为上下排列，标题占满整行，徽标保持单行 */
+@media (max-width: 639px) {
+  .bestiary-eco-src-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+  }
+  .bestiary-eco-src-head > div:first-child {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .bestiary-eco-src-head > div:first-child > span:last-child {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .bestiary-eco-src-head > .n-tag {
+    flex-shrink: 0;
+    max-width: 100%;
+  }
+  .bestiary-src-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .bestiary-src-title > span {
+    max-width: 100%;
+  }
+  .bestiary-src-title > span:last-child {
+    white-space: nowrap;
+  }
+  .bestiary-drop-src-head > .src-tabs-row {
+    max-width: 100%;
+    min-width: 0;
   }
 }
 </style>

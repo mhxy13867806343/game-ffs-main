@@ -2593,8 +2593,8 @@
 
       <!-- Godot 4.6 LTS 源码展台 (3 Tabs) -->
       <div class="p-5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
-          <div class="flex items-center gap-2">
+        <div class="sub-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div class="sub-src-title flex items-center gap-2">
             <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-xs font-mono font-bold">GODOT 4.6 LTS</span>
             <h3 class="text-sm font-bold text-white">时空曲率跃迁驱动与巡航引擎源码展台</h3>
           </div>
@@ -5090,6 +5090,37 @@ const vol06AcceptanceList = [
   .vehicle-engine-group > .src-tabs-strip > button {
     flex-shrink: 0;
     white-space: nowrap;
+  }
+}
+
+/* 次级源码展台（3 Tabs）：左侧「GODOT 4.6 LTS」徽标与标题同一行，窄屏下徽标被挤成两行、标题逐字折行；
+   ≤639px 徽标与标题改为上下排列，徽标保持单行。640–1279px 标题组与右侧页签同一行时互相挤压，改为上下排列，页签行允许换行 */
+.sub-src-title > span:first-child {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (max-width: 639px) {
+  .sub-src-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .sub-src-title > h3 {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+@media (min-width: 640px) and (max-width: 1279px) {
+  .sub-src-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sub-src-head > div:last-child {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
   }
 }
 </style>
