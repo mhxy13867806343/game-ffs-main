@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1113',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 11:13：新档至暗影岛的分段复验已记录',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 e8d10a25c 与 docs/CODEX_2026-12-25.md 整理。12 月 25 日 11:13 提交「记录一代桌面新档至暗影岛的分段复验」，仅新增该日回归记录，未改运行文件。本地 a8a4431ae 修复后，batch32 全部 10 段通过。batch34 从第 19 槽改走上方绕行，击败帝国军并进入第 9 章。跨版本分段仍不计整轮，两项目标均余 100。',
+    highlights: [
+      '11:13 提交 e8d10a25c「记录一代桌面新档至暗影岛的分段复验」，仅改 docs/CODEX_2026-12-25.md',
+      '本地 a8a4431ae 修复后，batch32 全部 10 段通过，含火将战前再次进堡退出、战舰，以及飞艇至古王遗都',
+      'batch33 墓地、护甲通过，旧测试走法在宁静村东侧被挡；batch34 从第 19 槽改走上方绕行，正常购买帐篷（437 → 137 G），击败帝国军并进入第 9 章',
+      'trace25.py 校验 19 个进程、20 个槽的历史一致；跨版本分段仍不计整轮，两项目标均余 100',
+      'batch34 继续串行，末项 lighttrain15 成功后才自动接 batch35 到第 29 槽；下次先核对两批日志，再处理第 30 槽覆盖校验。检查时本地分支比远端超前 9 个提交，尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1106',
     version: 'game-2026-12-25',
     date: '2026-12-25',
