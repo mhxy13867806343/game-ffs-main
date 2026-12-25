@@ -9,7 +9,7 @@
             <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono font-bold text-xs border border-emerald-500/30">
               GENERATION I · DEV PROGRESS
             </span>
-            <span class="text-xs text-gray-400">整理日期：2026-12-24（上海时间）</span>
+            <span class="text-xs text-gray-400">整理日期：2026-12-25（上海时间）</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
             <span>📗</span> 一代开发进度纪要
@@ -360,6 +360,18 @@
           <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">23:30</span><span><strong class="text-white">夜间成果已提交并推送</strong>：提交 d59581674「完善一代桌面剧情战恢复、双人合击、专武成长与营地探索等九项功能」，共 22 个文件（20 个运行文件和 2 份文档）；远端 codex/world-20261215 与本地一致，20:52 以来各条夜间记录中「未提交」的代码改动至此均已入库。</span></li>
         </ul>
       </div>
+    </section>
+
+
+    <!-- 12-25 回归 -->
+    <section class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+      <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>🧪</span> 12-25 一代桌面回归</h2>
+      <p class="text-xs text-gray-400">依据 <code>codex/world-20261215</code> 提交 <code>a63f815a0</code> 与 <code>docs/CODEX_2026-12-25.md</code> 整理。本次只新增回归记录，未改游戏逻辑。</p>
+      <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
+        <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:57</span><span><strong class="text-white">记录一代桌面 45 组隔离回归及跨周目读档结果</strong>：提交 a63f815a0「记录一代桌面45组隔离回归及跨周目读档结果」，仅新增 docs/CODEX_2026-12-25.md。分支 codex/world-20261215，运行基线 d59581674；沿用 12 月 24 日清单的候选编号。前两批 76、140 项单列；第三批 50 项中改动 34 项，沿用 16 项。</span></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:57</span><span><strong class="text-white">专项复验 45/45 组通过</strong>：在隔离副本核对受版本管理的 gdscripts、scene、json 和 project.godot。Godot 4.6.3 无头模式，固定 10 FPS，持锁串行运行；每个进程独立 HOME、数据库和日志，冷读使用上一步退出后复制的存档。覆盖装备、职业与背包，存档保护，探索、手记与营地，战斗，终战及跨周目，联动存档，新档开局，以及训练、显示与地图。45/45 组通过，进程退出码均为 0，逐组核对通过标记、隔离库打开与关闭路径，无引擎错误或警告。首次汇总把 order 输出的 WARNING_TEXT 判为异常；该行是测试主动打印的「重复道具键 5、6」界面文案，ORDER_PASS 与 CLEANUP_PASS 均存在。</span></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:57</span><span><strong class="text-white">仍未完成的验收</strong>：近日新增全量回归 0/100，前两批 76 和 140 的逐项覆盖尚未核完。新建角色连续通关 0/100；两段各自冷读成功，但开局第 1 槽与预置终战档来源不同，后续须让同一新档从序章走到混沌言昭、END 和重启读档，不得拼接计数。尚未进行桌面画面与声音人工验收。未改游戏逻辑、正式存档、共享排期或其他分支。检查时本地 codex/world-20261215 比远端超前 1 个提交，a63f815a0 尚未推送。</span></li>
+      </ul>
     </section>
 
     <!-- 后续安排 -->
