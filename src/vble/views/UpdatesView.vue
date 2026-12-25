@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1416',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 14:16：村庄绕行两条路线复验通过，第 9 批暗队石化正在验证回村治疗',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 d98104ec1 与 docs/CODEX_2026-12-25.md 整理。该提交仅新增回归记录，无游戏代码变更。正式计数均为 0/100。',
+    highlights: [
+      '提交 d98104ec1「记录村庄绕行复验及暗队石化进度」，仅改 docs/CODEX_2026-12-25.md',
+      '第 8 批 18/50 后村内直行受阻，新增绕行；正常和强制绕行两条路线到军团战存盘均通过',
+      '第 9 批暗队 grave 石化，隔离脚本 darkGate25.py 正以失败档验证暗队回村治疗，记录中尚无结果',
+      '验证成功后会自动启动第 10 批',
+      '检查时本地分支比远端超前 22 个提交，尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1400',
     version: 'game-2026-12-25',
     date: '2026-12-25',
