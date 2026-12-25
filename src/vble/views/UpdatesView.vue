@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1224',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 12:24：星档冷读与二周目继承通过，168 个检查已核 46 个',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 7b898b1dd 与 docs/CODEX_2026-12-25.md 整理。该提交仅新增回归记录。同档专项 168 个检查已核 46 个，记录时主队列仍在运行。完整回归和独立连续通关仍各余 100 次。',
+    highlights: [
+      '提交 7b898b1dd「记录星档跨周目和快捷栏冷读复验」，仅改 docs/CODEX_2026-12-25.md',
+      'combined 检查按本次队序复验通过，星档交给 6 个直接或间接依赖它的检查使用；冷读、二周目继承和切回原档均通过',
+      '旧档自带的 5 键绑定在新档不存在，检查流程改为先在设置页绑定生鱼片并保存，再冷启复验空库存提示，原空日志保留',
+      '地图与夜间两项检查安排各备一件帐篷、小屋后复验，记录未写明结果',
+      '检查时本地分支比远端超前 16 个提交，尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1213',
     version: 'game-2026-12-25',
     date: '2026-12-25',
