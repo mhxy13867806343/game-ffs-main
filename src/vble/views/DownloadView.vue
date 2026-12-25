@@ -25,7 +25,7 @@
         </div>
 
         <!-- 快捷操作按钮组 -->
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <div class="download-quick-actions flex flex-wrap items-center gap-2.5 shrink-0">
           <n-button
             type="primary"
             size="medium"
@@ -1223,7 +1223,7 @@
               提供 Win64 免安装纯净版、macOS Apple Silicon 原生包、Steam Deck 掌机与移动微端，支持 28MB 微端极速秒开、边玩边下与 Godot 4.6 LTS 底层流式加载器。
             </p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="download-dist-actions flex items-center gap-2">
             <n-button size="small" round secondary type="info" @click="resetDistributionDefaults">
               <template #icon><span>↺</span></template>
               重置参数
@@ -3004,5 +3004,23 @@ const copyDistScript = () => {
 }
 .download-card:hover {
   box-shadow: 0 10px 30px -10px rgba(0, 243, 255, 0.15);
+}
+
+/* lg 横排起：顶部 5 个快捷按钮组 shrink-0 不收缩，1024px 等宽度下「更新日志」被挤出视口右侧；允许按钮组收缩并换行 */
+@media (min-width: 1024px) and (max-width: 1365px) {
+  .download-quick-actions {
+    flex-shrink: 1;
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* 移动端：多平台微端分发工坊的「重置参数 / 激发分发推演 / 导出发行证书」按钮行在 390px 下超出右侧；允许换行 */
+@media (max-width: 640px) {
+  .download-dist-actions {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
 }
 </style>

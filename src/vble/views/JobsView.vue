@@ -2,7 +2,7 @@
   <div class="jobs-page p-4 max-w-7xl mx-auto space-y-6">
     <!-- 头部横幅 -->
     <div class="text-center">
-      <n-tag type="info" size="small" round class="mb-2">VBLE Crystal Batches, AP Thresholds &amp; Job-Switch Contract Studio v2.2.365</n-tag>
+      <n-tag type="info" size="small" round class="jobs-contract-tag mb-2">VBLE Crystal Batches, AP Thresholds &amp; Job-Switch Contract Studio v2.2.365</n-tag>
       <h1 class="text-3xl font-extrabold text-glow-cyan mb-2">{{ jobsList.length }} 职业水晶批次、AP 阈值继承与转职契约矩阵工坊</h1>
       <p class="text-gray-400 max-w-2xl mx-auto text-sm">
         当前目录收录 {{ jobsList.length }} 个职业，其中水晶职业 {{ jobsList.filter(j => j.crystal !== 'special').length }} 个；支持多维分类查阅、双职业构筑连锁、自由人全被动继承、进阶转生太古奥义与极限命座星图推演。
@@ -5450,6 +5450,28 @@ const simConvertedHp = computed(() => {
   cursor: not-allowed;
 }
 
+/* 移动端（≤639px）：「万能先驱者矩阵」源码展台缺移动端规则，freeman_passive_bridge.gd、secret_arts_flow.gd 与「复制源码」被卡片裁掉；允许页签行换行、页签条在卡片内横向滚动 */
+@media (max-width: 639px) {
+  .studio-src-head > .studio-src-tabs {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .studio-src-head .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .studio-src-head .src-tabs-strip > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .studio-src-head .studio-src-tabs > .n-button {
+    flex-shrink: 0;
+  }
+}
+
 /* 平板/窄桌面（sm 横排起）：Godot 源码展台标题被右侧页签挤成竖排，末尾页签与复制按钮被卡片裁掉；改为上下排列并允许页签行换行/横向滚动 */
 @media (min-width: 640px) and (max-width: 1023px) {
   .studio-src-head {
@@ -5470,6 +5492,19 @@ const simConvertedHp = computed(() => {
   .studio-src-head .src-tabs-strip > button {
     flex-shrink: 0;
     white-space: nowrap;
+  }
+}
+
+/* 移动端：顶部英文长标签「VBLE Crystal Batches, …」单行不换行，390px 下超出视口右侧；允许标签在容器内折行 */
+@media (max-width: 640px) {
+  .jobs-contract-tag {
+    max-width: 100%;
+    height: auto;
+    white-space: normal;
+  }
+  .jobs-contract-tag .n-tag__content {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 </style>

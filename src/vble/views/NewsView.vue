@@ -39,7 +39,7 @@
       </div>
 
       <!-- 右侧快捷跳转 (更新日志 / 功能规划 / 战报广播 / 编年史沙盘) -->
-      <div class="flex items-center gap-2 shrink-0 flex-wrap">
+      <div class="news-quick-actions flex items-center gap-2 shrink-0 flex-wrap">
         <n-button
           type="success"
           size="small"
@@ -3547,6 +3547,15 @@ const copyOperationsScript = () => {
     min-width: 0;
   }
   .src-tabs-head > .src-tabs-strip {
+    max-width: 100%;
+  }
+}
+
+/* 平板：顶部右侧快捷跳转按钮组 shrink-0 不收缩，768/1024px 下「编年史演化沙盘」「最新更新」「功能规划」超出视口右侧；允许收缩并换行 */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .news-quick-actions {
+    flex-shrink: 1;
+    min-width: 0;
     max-width: 100%;
   }
 }

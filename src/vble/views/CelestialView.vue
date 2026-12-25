@@ -1736,7 +1736,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
             <span>反力场富余 {{ Math.max(0, (100 - (spaceCurvatureTensor / 10) * 100)).toFixed(0) }}%</span>
           </div>
         </div>
-        <div class="flex items-center gap-3 shrink-0">
+        <div class="celestial-inversion-actions flex items-center gap-3 shrink-0">
           <label class="flex items-center gap-2 cursor-pointer text-xs text-gray-300 select-none">
             <input v-model="enableLensingPrism" type="checkbox" class="accent-purple-400 rounded cursor-pointer" />
             <span>装配引力透镜偏折棱镜 (Lensing Prism, 逆转成功率 +25%)</span>
@@ -4452,6 +4452,38 @@ const filteredVoid23Bosses = computed(() => {
     min-width: 0;
   }
   .src-tabs-head > .src-tabs-strip {
+    max-width: 100%;
+  }
+}
+
+/* 平板（641–1023px）：sm 横排起源码展台右侧页签条与复制按钮超出视口右侧；允许页签行换行、页签条在卡片内横向滚动 */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .src-tabs-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .src-tabs-row > .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .src-tabs-row > .src-tabs-strip > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .src-tabs-row > .n-button {
+    flex-shrink: 0;
+  }
+}
+
+/* 平板：奇点反应堆工坊「装配引力透镜…」与「执行奇点逆转推演」按钮组 shrink-0 不收缩，768px 下超出视口右侧；允许收缩并换行 */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .celestial-inversion-actions {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    min-width: 0;
     max-width: 100%;
   }
 }
