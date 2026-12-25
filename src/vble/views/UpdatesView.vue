@@ -223,6 +223,29 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1722',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 17:22：第 14 批专项已核 72/168，暗门天气与住宿账单复验通过',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 2f082c9e4 与 docs/CODEX_2026-12-25.md 整理。该提交仅新增回归记录，无游戏代码变更。第 14 批专项记录时仍在运行。',
+    highlights: [
+      '提交 2f082c9e4「记录第十四批天气、账单复验和隔离存档核验路径」，仅改 docs/CODEX_2026-12-25.md',
+      '第 14 批主线 50/50，专项已核 72/168，仍在串行运行',
+      '暗门原档夜雾压制正确；补测两图，雾中隐藏，晴天靠近仅提示一次',
+      '住宿账单按本轮队员最大生命独立算出 HP +4974、MP +468，核对通过',
+      '以上两项复验不折算整轮',
+      '文档记录了隔离存档的核验方法，可审核存档链、脚本与日志摘要及独立数据库开关记录',
+      '检查时本地分支比远端超前 33 个提交，尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1706',
     version: 'game-2026-12-25',
     date: '2026-12-25',
