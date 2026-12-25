@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1605',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 16:05：第 13 批分段主线到 50/50，最终战第三次获胜',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 c85575fc4 与 docs/CODEX_2026-12-25.md 整理。该提交仅新增回归记录，无游戏代码变更。两项正式计数仍各为 0/100。',
+    highlights: [
+      '提交 c85575fc4「记录第十三批最终战重试、冷读与专项接续」，仅改 docs/CODEX_2026-12-25.md',
+      '第 13 批沿原档分段跑完主线 50/50；最终战前两次战败，第三次从同一战前存档重读后获胜',
+      'END 写盘、冷启动读取及 30 槽一致性均通过',
+      '原退出警告和两次战败日志均保留，分段结果不计整轮',
+      '同批专项已核 17/168，仍在运行',
+      '检查时本地分支比远端超前 30 个提交，尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1555',
     version: 'game-2026-12-25',
     date: '2026-12-25',
