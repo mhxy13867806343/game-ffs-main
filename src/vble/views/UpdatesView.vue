@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1505',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 15:05：第 11 批在暮色世界团灭，低等级领队复验通过',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 f7b132a02 与 docs/CODEX_2026-12-25.md 整理。该提交仅新增回归记录，无游戏代码变更。两项整轮仍各余 100。',
+    highlights: [
+      '提交 f7b132a02「记录暮色世界领队与经验复验」，仅改 docs/CODEX_2026-12-25.md',
+      '第 11 批主线到 35/50，暮色世界两名 Lv.36 成员复活后，领队已 Lv.47；多次战后两人经验仍为 4308，最终团灭',
+      '隔离测试 campLead25 调整为由最低等级成员领队、战后换回，重伤时回宿舍',
+      '原档复验中低等级两人升到 Lv.44 并存盘，未触发回宿舍',
+      '模拟双倒地专项与第 12 批独立新档串行执行中，记录中尚无结果',
+      '检查时本地分支比远端超前 25 个提交，尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1445',
     version: 'game-2026-12-25',
     date: '2026-12-25',
