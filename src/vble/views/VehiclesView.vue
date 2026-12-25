@@ -2043,8 +2043,8 @@
 
     <!-- Godot 4.x 核心实机代码展台 (4 Tab 切换) -->
     <div class="p-6 rounded-2xl bg-[#090d16] border border-slate-800 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-3">
-        <div class="flex flex-wrap items-center gap-3">
+      <div class="vehicle-engine-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-3">
+        <div class="vehicle-engine-group flex flex-wrap items-center gap-3">
           <div class="flex items-center gap-1.5">
             <span class="text-base">📜</span>
             <span class="font-mono text-sm font-bold text-amber-300">Godot 4.6 LTS 核心实机算法引擎</span>
@@ -5067,6 +5067,27 @@ const vol06AcceptanceList = [
     -webkit-overflow-scrolling: touch;
   }
   .studio-src-head .src-tabs-strip > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+/* 平板/窄桌面：「Godot 4.6 LTS 核心实机算法引擎」展台的 5 个源码页签与「复制代码」在 768/1024px 等宽度下超出卡片右侧；允许标题组收缩、页签条在卡片内横向滚动 */
+@media (min-width: 641px) and (max-width: 1439px) {
+  .vehicle-engine-head {
+    flex-wrap: wrap;
+  }
+  .vehicle-engine-group {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .vehicle-engine-group > .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .vehicle-engine-group > .src-tabs-strip > button {
     flex-shrink: 0;
     white-space: nowrap;
   }

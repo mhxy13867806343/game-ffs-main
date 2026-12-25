@@ -4617,4 +4617,26 @@ const mysidiaFourCourses = [
     max-width: 100%;
   }
 }
+
+/* 平板/窄桌面（641–1279px）：sm 横排起源码展台右侧页签条与复制按钮超出视口右侧；允许页签行换行、页签条在卡片内横向滚动 */
+@media (min-width: 641px) and (max-width: 1279px) {
+  .src-tabs-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .src-tabs-row > .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .src-tabs-row > .src-tabs-strip > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .src-tabs-row > .n-button {
+    flex-shrink: 0;
+  }
+}
 </style>
