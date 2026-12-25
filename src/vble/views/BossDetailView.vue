@@ -2,7 +2,7 @@
   <div class="boss-detail-page p-3 sm:p-6 max-w-6xl mx-auto space-y-6 text-slate-100">
     <!-- 顶部导航与面包屑 -->
     <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-slate-900/90 border border-slate-700 shadow-lg">
-      <div class="flex items-center gap-3">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2 min-w-0">
         <router-link to="/vble/boss-tactics">
           <n-button type="error" round secondary size="medium">
             <template #icon><span>←</span></template>
@@ -14,7 +14,7 @@
         <span class="text-slate-500">/</span>
         <span class="text-sm font-mono text-cyan-300 font-bold">{{ boss?.name || '未知首领' }}</span>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <span class="px-2.5 py-1 rounded bg-rose-500/20 text-rose-300 text-xs font-mono font-bold border border-rose-500/40">
           VBLE BOSS TACTICS v2.2.348
         </span>
