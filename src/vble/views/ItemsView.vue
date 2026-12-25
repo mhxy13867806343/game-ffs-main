@@ -3,7 +3,7 @@
     <!-- 头部横幅 -->
     <div class="text-center">
       <div class="flex items-center justify-center gap-2 mb-2 flex-wrap">
-        <n-tag type="info" size="small" round class="shadow-sm">VBLE Item Codex, Alchemy Synthesis & Adaptive Inventory Studio v2.2.346</n-tag>
+        <n-tag type="info" size="small" round class="hero-version-tag shadow-sm">VBLE Item Codex, Alchemy Synthesis & Adaptive Inventory Studio v2.2.346</n-tag>
         <button
           type="button"
           class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-500/20 text-teal-300 border border-teal-500/40 hover:bg-teal-500/30 transition-all cursor-pointer shadow-sm"
@@ -3643,6 +3643,23 @@ const blueComboResult = computed(() => {
   .src-tabs-head > .src-tabs-strip > button {
     flex-shrink: 0;
     white-space: nowrap;
+  }
+}
+
+/* 移动端（≤640px）：顶部英文长标签允许在容器内换行，避免 390px 下超出视口右侧 */
+@media (max-width: 640px) {
+  .hero-version-tag {
+    max-width: 100%;
+    height: auto;
+    min-height: 22px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    white-space: normal;
+  }
+  .hero-version-tag :deep(.n-tag__content) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
   }
 }
 </style>
