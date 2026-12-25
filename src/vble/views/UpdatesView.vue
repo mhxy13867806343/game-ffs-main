@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-2004',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 20:04：排期新增晚间续测，先接第 14 批剩余 36 项',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🗓️',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 工作树中 docs/PROJECT_SCHEDULE.md 的新增排期整理，检查时该改动尚未提交。这次只有排期，没有新的测试结果或游戏代码提交。',
+    highlights: [
+      '排期新增「一代桌面 · 晚间续测」，到上海时间 12 月 25 日 24:00 结束',
+      '先接第 14 批剩余 36 项，再按同版全量回归、独立新档通关的顺序推进，各以 100 轮为目标',
+      '分段与复验单列，到点保留进度',
+      '最近一次记录仍是 17:37 的提交 8a4ad6885：专项 132/168，两项正式计数各为 0/100',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1735',
     version: 'game-2026-12-25',
     date: '2026-12-25',
