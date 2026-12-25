@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1143',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 11:43：混沌言昭终战冷读与同版回归进度已记录',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 9a7be245b 与 docs/CODEX_2026-12-25.md 整理。该提交仅新增回归记录，未改运行文件。同一新档分段推进至击败混沌言昭，片尾到 END，通关档经独立进程读回；因途中有补丁和分支复测，不计为完整轮次。同版整轮回归已开始，完整回归和独立连续通关仍为 0/100。',
+    highlights: [
+      '11:43 提交 9a7be245b「记录一代混沌言昭终战冷读与同版回归进度」，仅改 docs/CODEX_2026-12-25.md',
+      'batch40 高等级组也在神将猜拳后战败；batch42 调整出拳顺序后，原阵容通过神将、瓦达、皇帝，休整后击败混沌言昭',
+      '第 30 槽写入星档，独立进程读回大陆，通关 1 次且可开二周目；trace25.py 串起同一新档的 49 个进程',
+      'full25.py 从空 HOME 开始生成同版回归用档，再串行跑 168 个检查（160 个清单关联用例和 8 个补充用例）',
+      'regression1 在始源神殿北口遇敌后停在出口，未拿到职业晶石；regression2 重新开档已过职业晶石。未做实窗人工验收。检查时本地分支比远端超前 12 个提交，尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1134',
     version: 'game-2026-12-25',
     date: '2026-12-25',
