@@ -1276,3 +1276,34 @@ button:not(.n-button):active:not(:disabled) {
     flex-wrap: wrap;
   }
 }
+
+/* Light system scheme: Naive UI n-tag warning/success/info/error text uses the
+   default palette (#f0a020 / #18a058 / #2080f0 / #d03050) on pale tinted
+   backgrounds, giving ~1.6-3.4 contrast. Darken the text only in light mode;
+   tags are matched by their inline --n-text-color so custom-colored tags
+   (e.g. white text on solid purple) are untouched. Dark scheme unchanged. */
+@media (prefers-color-scheme: light) {
+  .n-tag[style*="--n-text-color: #f0a020"],
+  .n-tag[style*="--n-text-color: #f0a020"] .n-tag__content,
+  .n-tag[style*="--n-text-color: #f0a020"] .n-tag__icon {
+    color: #92400e;
+  }
+
+  .n-tag[style*="--n-text-color: #18a058"],
+  .n-tag[style*="--n-text-color: #18a058"] .n-tag__content,
+  .n-tag[style*="--n-text-color: #18a058"] .n-tag__icon {
+    color: #166534;
+  }
+
+  .n-tag[style*="--n-text-color: #2080f0"],
+  .n-tag[style*="--n-text-color: #2080f0"] .n-tag__content,
+  .n-tag[style*="--n-text-color: #2080f0"] .n-tag__icon {
+    color: #1d4ed8;
+  }
+
+  .n-tag[style*="--n-text-color: #d03050"],
+  .n-tag[style*="--n-text-color: #d03050"] .n-tag__content,
+  .n-tag[style*="--n-text-color: #d03050"] .n-tag__icon {
+    color: #b91c1c;
+  }
+}

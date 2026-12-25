@@ -10,8 +10,10 @@
         </router-link>
         <span class="text-slate-500">/</span>
         <span class="text-sm font-bold text-amber-300">支线任务独立档案</span>
-        <span class="text-slate-500">/</span>
-        <span class="text-sm font-mono text-cyan-300 font-bold truncate detail-breadcrumb-current">{{ quest?.title || '未知支线' }}</span>
+        <span class="detail-breadcrumb-tail inline-flex items-center gap-3 min-w-0 max-w-full">
+          <span class="text-slate-500 shrink-0">/</span>
+          <span class="text-sm font-mono text-cyan-300 font-bold truncate detail-breadcrumb-current">{{ quest?.title || '未知支线' }}</span>
+        </span>
       </div>
       <span class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 text-xs font-mono font-bold border border-amber-500/40">
         SIDEQUEST ARCHIVE
@@ -133,5 +135,11 @@ const quest = computed(() => allSidequests.value.find((q: any) => q.id === quest
 .detail-breadcrumb-current {
   max-width: 100%;
   min-width: 0;
+}
+
+/* 390px 等窄屏：第二个分隔斜杠「/」原本是独立 flex 子项，换行时会单独落在行首，而长标题被挤到下一行；
+   将斜杠与当前支线标题包成一组，换行时整体移到下一行，斜杠始终紧跟标题之前 */
+.detail-breadcrumb-tail {
+  flex: 0 1 auto;
 }
 </style>

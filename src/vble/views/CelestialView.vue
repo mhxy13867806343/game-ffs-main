@@ -2125,7 +2125,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
 
     <!-- Godot 4.6 LTS 核心实机代码展台 (三 Tab 切换) -->
     <div class="p-6 rounded-2xl bg-[#090d16] border border-slate-800 space-y-3">
-      <div class="flex items-center justify-between flex-wrap gap-2">
+      <div class="celestial-src-head flex items-center justify-between flex-wrap gap-2">
         <div class="flex items-center gap-2">
           <span class="text-base">📜</span>
           <span class="font-mono text-sm font-bold text-purple-300">
@@ -2577,7 +2577,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
 
       <!-- Godot 4.6 LTS 源码展台 -->
       <div class="space-y-3 bg-slate-950/80 p-4 rounded-xl border border-slate-800">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+        <div class="celestial-src-head flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div class="flex items-center gap-2">
             <span class="text-xs font-bold text-gray-300 font-mono">GODOT 4.6 LTS CELESTIAL WARP ENGINE</span>
             <n-tag size="small" type="info" round>res://scripts/combat/celestial/</n-tag>
@@ -4485,6 +4485,24 @@ const filteredVoid23Bosses = computed(() => {
     flex-wrap: wrap;
     min-width: 0;
     max-width: 100%;
+  }
+}
+
+/* 移动端（≤640px）：源码展台标题组与右侧页签同一行时被挤成窄列，「Godot 4.6 LTS 虚空星体与奇点封印底层架构」等标题逐词竖排；
+   改为上下排列，标题组占满整行，页签行在卡片内横向滚动 */
+@media (max-width: 640px) {
+  .celestial-src-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .celestial-src-head > div:first-child {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .celestial-src-head > .src-tabs-row {
+    max-width: 100%;
+    min-width: 0;
   }
 }
 </style>
