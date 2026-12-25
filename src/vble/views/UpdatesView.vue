@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1204',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 12:04：同档八连战核对完成，黄昏界训练改路线重试',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 fcd6de230 与 docs/CODEX_2026-12-25.md 整理。该提交仅新增回归记录，无游戏代码变更。regression2 已核对 41/49 个路线进程，记录时仍在运行，尚未计入整轮。',
+    highlights: [
+      '提交 fcd6de230「记录同档八连战和黄昏界等级差复验」，仅改 docs/CODEX_2026-12-25.md',
+      '八连战 8 份暗物质入袋，由 41 级索尔带队，主角经验 6451 → 14783；两名倒地队员在宿舍复苏后分别为 42、39 级',
+      '82 级主角带队回黄昏界训练收益为零，原脚本未达到全队 40 级断言，该失败进程已终止，失败证据留存',
+      '改为从本次宿舍档重试，按队伍换位规则让最低等级者带队，之后再换回',
+      '检查时本地分支比远端超前 14 个提交，尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1153',
     version: 'game-2026-12-25',
     date: '2026-12-25',
