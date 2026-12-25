@@ -3616,8 +3616,8 @@ const blueComboResult = computed(() => {
   }
 }
 
-/* 平板（641–1023px）：「Godot 4.6 LTS 3 Tab 源码展台」标题与右侧页签同一行，768px 下末尾页签被卡片右侧裁掉；标题与页签改为上下排列，页签条在卡片内横向滚动 */
-@media (min-width: 641px) and (max-width: 1023px) {
+/* 平板/窄桌面（641–1279px）：「Godot 4.6 LTS 3 Tab 源码展台」标题与右侧页签同一行，768/1024px 下末尾页签被卡片右侧裁掉或标题被挤成竖排；标题与页签改为上下排列，页签条在卡片内横向滚动 */
+@media (min-width: 641px) and (max-width: 1279px) {
   .portal-src-head,
   .src-tabs-head {
     flex-wrap: wrap;
