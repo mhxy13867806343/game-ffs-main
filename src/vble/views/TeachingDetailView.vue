@@ -2,7 +2,7 @@
   <div class="teaching-detail-page p-3 sm:p-6 max-w-6xl mx-auto space-y-6 text-slate-100">
     <!-- 顶部导航与面包屑 -->
     <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-slate-900/90 border border-slate-700 shadow-lg">
-      <div class="flex items-center gap-3">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2 min-w-0">
         <router-link to="/vble/teachings">
           <n-button type="info" round secondary size="medium">
             <template #icon><span>←</span></template>
@@ -14,7 +14,7 @@
         <span class="text-slate-500">/</span>
         <span class="text-sm font-mono text-amber-300 font-bold">{{ teaching?.name || '未知秘传' }}</span>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <span class="px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300 text-xs font-mono font-bold border border-cyan-500/40">
           VBLE SECRET TEACHING v2.2.350
         </span>

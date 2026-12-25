@@ -1292,9 +1292,9 @@
             v-for="proto in monsterAiPrototypes"
             :key="proto.id"
             type="button"
-            class="px-3 py-1.5 rounded-xl border text-xs cursor-pointer transition-all flex items-center gap-1.5 select-none"
+            class="ai-proto-chip px-3 py-1.5 rounded-xl border text-xs cursor-pointer transition-all flex items-center gap-1.5 select-none"
             :class="selectedAiProtoId === proto.id
-              ? 'bg-purple-900/60 border-purple-400 text-purple-200 font-black shadow-lg shadow-purple-600/30'
+              ? 'ai-proto-chip--active bg-purple-900/60 border-purple-400 text-purple-200 font-black shadow-lg shadow-purple-600/30'
               : 'bg-slate-900/80 border-slate-800 text-gray-300 hover:border-slate-700 hover:bg-slate-850'"
             @click="selectAiProto(proto.id)"
           >
@@ -1491,8 +1491,8 @@
           <div
             v-for="biome in ecologicalBiomes"
             :key="biome.id"
-            class="p-3.5 rounded-xl border transition-all cursor-pointer bg-slate-900/80 hover:scale-[1.01]"
-            :class="selectedBiomeId === biome.id ? 'border-emerald-400 bg-emerald-950/40 shadow-[0_0_15px_rgba(16,185,129,0.3)] ring-1 ring-emerald-400/50' : 'border-slate-800 hover:border-slate-700'"
+            class="ecology-biome-card p-3.5 rounded-xl border transition-all cursor-pointer bg-slate-900/80 hover:scale-[1.01]"
+            :class="selectedBiomeId === biome.id ? 'ecology-biome-card--active border-emerald-400 bg-emerald-950/40 shadow-[0_0_15px_rgba(16,185,129,0.3)] ring-1 ring-emerald-400/50' : 'border-slate-800 hover:border-slate-700'"
             @click="selectedBiomeId = biome.id"
           >
             <div class="flex items-center justify-between mb-1">
@@ -5544,6 +5544,56 @@ const simCurupiraState = computed(() => {
     flex-shrink: 1;
     max-width: 100%;
     min-width: 0;
+  }
+}
+
+/* 亮色模式：补齐掉落模拟双按钮、受测魔物标本筹码与生态演化环境卡片的对比度 */
+@media (prefers-color-scheme: light) {
+  .loot-sim-actions :deep(.n-button--success-type) {
+    background-color: #ecfdf5 !important;
+    color: #047857 !important;
+    border: 1px solid #6ee7b7 !important;
+  }
+  .loot-sim-actions :deep(.n-button--success-type:hover) {
+    background-color: #d1fae5 !important;
+    color: #065f46 !important;
+  }
+  .loot-sim-actions :deep(.n-button--warning-type) {
+    background-color: #fffbeb !important;
+    color: #b45309 !important;
+    border: 1px solid #fcd34d !important;
+  }
+  .loot-sim-actions :deep(.n-button--warning-type:hover) {
+    background-color: #fef3c7 !important;
+    color: #92400e !important;
+  }
+  .ai-proto-chip {
+    background-color: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    color: #1e293b !important;
+  }
+  .ai-proto-chip:hover {
+    background-color: #f1f5f9 !important;
+    border-color: #94a3b8 !important;
+  }
+  .ai-proto-chip--active {
+    background-color: #f3e8ff !important;
+    border-color: #9333ea !important;
+    color: #581c87 !important;
+    box-shadow: 0 2px 10px rgba(147, 51, 234, 0.16) !important;
+  }
+  .ecology-biome-card {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+  .ecology-biome-card:hover {
+    border-color: #94a3b8 !important;
+  }
+  .ecology-biome-card--active {
+    background-color: #ecfdf5 !important;
+    border-color: #10b981 !important;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.18) !important;
   }
 }
 </style>
