@@ -1396,8 +1396,8 @@
 
             <!-- 拍品详情 -->
             <div class="p-3 bg-slate-950 rounded-lg border border-slate-800 space-y-1.5">
-              <div class="font-bold text-amber-300 flex items-center justify-between">
-                <span>{{ currentLot.icon }} {{ currentLot.name }}</span>
+              <div class="eco-detail-head font-bold text-amber-300 flex items-center justify-between">
+                <span class="eco-detail-title">{{ currentLot.icon }} {{ currentLot.name }}</span>
                 <n-tag size="tiny" type="warning">{{ currentLot.rarity }}</n-tag>
               </div>
               <p class="text-xs text-gray-400 leading-relaxed">{{ currentLot.description }}</p>
@@ -1588,8 +1588,8 @@
 
             <!-- 当前拍品详情视窗 -->
             <div class="p-3 bg-slate-950 rounded-lg border border-slate-800 space-y-2 text-xs">
-              <div class="flex items-center justify-between">
-                <span class="text-sm font-black text-white flex items-center gap-1.5">
+              <div class="eco-detail-head flex items-center justify-between">
+                <span class="eco-detail-title text-sm font-black text-white flex items-center gap-1.5">
                   <span>{{ currentMarketLot.icon }}</span>
                   <span>{{ currentMarketLot.name }}</span>
                 </span>
@@ -2708,8 +2708,8 @@
 
       <!-- Godot 4.6 LTS 源码展台 (3 Tabs) -->
       <div class="p-5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
-          <div class="flex items-center gap-2">
+        <div class="sub-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div class="sub-src-title flex items-center gap-2">
             <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs font-mono font-bold">GODOT 4.6 LTS</span>
             <h3 class="text-sm font-bold text-white">太古宏观金融风控与物价均衡引擎源码展台</h3>
           </div>
@@ -5196,5 +5196,49 @@ const manekiStackNote = computed(() =>
     overflow: visible;
     text-overflow: clip;
   }
+}
+
+/* 次级源码展台（3 Tabs）：左侧「GODOT 4.6 LTS」徽标与标题同一行，窄屏下徽标被挤成两行、标题逐字折行；
+   ≤639px 徽标与标题改为上下排列，徽标保持单行。640–1279px 标题组与右侧页签同一行时互相挤压，改为上下排列，页签行允许换行 */
+.sub-src-title > span:first-child {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (max-width: 639px) {
+  .sub-src-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .sub-src-title > h3 {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+@media (min-width: 640px) and (max-width: 1279px) {
+  .sub-src-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sub-src-head > div:last-child {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+
+/* 1024px 起三栏布局下拍品详情视窗较窄，详情标题「诸神之黄昏破限附魔石」「圣灵药太古配方秘卷」被右侧分类/稀有度挤掉，末尾单字落到下一行；
+   标题不收缩、不拆字，放不下时右侧分类整体换到下一行 */
+.eco-detail-head {
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+}
+.eco-detail-title {
+  flex: 0 0 auto;
+  width: max-content;
+  max-width: 100%;
 }
 </style>

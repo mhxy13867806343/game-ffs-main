@@ -1337,3 +1337,17 @@ button:not(.n-button):active:not(:disabled) {
     align-items: flex-start;
   }
 }
+
+/* Dark system scheme: active source-code tabs use bg-amber-600 (#d97706) with
+   white text, about 3.19:1. Use dark slate text on the amber fill instead
+   (>=6:1). Light scheme keeps the existing white text rule above. */
+@media (prefers-color-scheme: dark) {
+  .bg-amber-600.text-white,
+  .bg-amber-500.text-white,
+  .bg-yellow-500.text-white,
+  .bg-yellow-400.text-white,
+  .bg-amber-400.text-white,
+  .hover\:bg-amber-600.text-white:hover {
+    color: #0f172a !important;
+  }
+}
