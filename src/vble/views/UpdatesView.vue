@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec25-1435',
+    version: 'game-2026-12-25',
+    date: '2026-12-25',
+    title: '一代 12-25 14:35：第 9 批暗队石化解除，第 10 批旧王国练级和退出通过',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 7c5a793d1 与 docs/CODEX_2026-12-25.md 整理。该提交仅新增回归记录，无游戏代码变更。两项正式计数仍各余 100。',
+    highlights: [
+      '提交 7c5a793d1「记录暗队恢复与第十批旧王国退出复验」，仅改 docs/CODEX_2026-12-25.md',
+      '第 9 批原档经旅店解除石化，隔离脚本 darkForest25 在森林内继续战斗，grave 从 Lv.6 升到 Lv.13，休整、精灵王战及存盘通过',
+      '第 10 批新档已核主线 26/50，军团战、旧王国练级和退出均通过，该批仍在运行',
+      '旧王国退出的详细日志本次未见 ObjectDB 泄漏，记录未将其定性为已修复',
+      '检查时本地分支比远端超前 23 个提交，尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec25-1416',
     version: 'game-2026-12-25',
     date: '2026-12-25',
