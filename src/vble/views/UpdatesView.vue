@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1512',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 15:12：第 25 批终战失利，改用破甲打法复验通过，第 26 批启动',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🛡️',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 本地提交 23d11485a 与 docs/CODEX_2026-12-26.md 整理。',
+    highlights: [
+      '第 25 批通过主线 48 步，第 49 步混沌言昭战团灭，原始败局保留，不计入整轮',
+      '用第 48 步存档的隔离副本复验：三名前排战士连续使用破甲击，后排保留吟游诗人和舞者，击败混沌言昭并到达 END',
+      '复验在第 30 槽写盘后由新进程读回世界地图，前 29 槽和难度不变，仅作复验',
+      '第 26 批已从新档启动，第 49 步改用破甲打法，判定与存档来源不变；正式全量回归仍为 3/100，独立通关仍为 0/100',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1442',
     version: 'game-2026-12-26',
     date: '2026-12-26',
