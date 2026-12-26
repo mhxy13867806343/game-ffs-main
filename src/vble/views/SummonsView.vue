@@ -152,7 +152,7 @@
               <span class="text-3xl p-2 rounded-xl bg-slate-800/80 border border-slate-700/60 shrink-0">{{ s.icon }}</span>
               <div class="min-w-0">
                 <h3 class="font-bold text-base text-amber-300 tracking-wide break-words">{{ s.name }}</h3>
-                <div class="flex items-center gap-1.5 mt-0.5">
+                <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
                   <n-tag size="tiny" :type="getElementTagType(s.element)">{{ s.element }}</n-tag>
                   <n-tag size="tiny" type="info" secondary>{{ s.rank }}</n-tag>
                 </div>
@@ -1852,7 +1852,7 @@
             <p class="text-xs text-gray-400 mt-1">在第三世界前往海盗密窟深处吊唁，海龙灵魂显现化为最高阶水属性召唤兽「西尔多拉（Syldra）」。</p>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center min-w-0 w-full lg:w-auto lg:shrink-0">
-            <div v-for="cell in sq01Sheet" :key="cell.label" class="px-2.5 py-1.5 rounded bg-slate-900 border border-slate-800">
+            <div v-for="cell in sq01Sheet" :key="cell.label" class="sq01-cell px-2.5 py-1.5 rounded bg-slate-900 border border-slate-800">
               <div class="text-[10px] text-gray-500">{{ cell.label }}</div>
               <div class="text-[11px] font-mono font-bold text-cyan-200">{{ cell.value }}</div>
             </div>
@@ -3869,6 +3869,14 @@ const sq01Sheet = [
 </script>
 
 <style scoped>
+/* 768–1023px：SQ-01 五列信息格缩小左右内边距，避免奖励文字折行 */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .sq01-cell {
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+  }
+}
+
 /* 亮色模式：卡片引言使用 text-gray-400/90，未被全局 .text-gray-400 亮色覆盖命中，浅底上对比度约 2.4；对齐全局次级文字色 */
 @media (prefers-color-scheme: light) {
   .text-gray-400\/90 {
