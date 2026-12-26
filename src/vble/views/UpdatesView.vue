@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1442',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 14:42：第 24 批终战失利后复验通过，第 25 批启动',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🔁',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 本地提交 83140c655 与 docs/CODEX_2026-12-26.md 整理。',
+    highlights: [
+      '第 24 批通过主线 48 步，第 49 步混沌言昭战败，原始败局保留，不计入通过',
+      '用第 48 步存档的隔离副本，沿用第 23 批复验通过的打法，击败混沌言昭并到达 END；第 30 槽写盘后由新进程读回世界地图，仅作复验',
+      '第 25 批已从新档启动，第 49 步改用这套打法，判定、存档来源与其余步骤不变',
+      '正式全量回归仍为 3/100，独立通关仍为 0/100',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1420',
     version: 'game-2026-12-26',
     date: '2026-12-26',
