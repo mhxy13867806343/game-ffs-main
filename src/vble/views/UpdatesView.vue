@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1641',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 16:41：第 28 批专项终战复验通过，第 29 批启动',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 本地提交 97ad3c5d0 与 docs/CODEX_2026-12-26.md 整理。',
+    highlights: [
+      '用第 48 步存档副本复验：后排改用土遁、前排继续破甲，第 6 回合击败混沌言昭',
+      '重复掉落折叠、END、五人相册、第 30 槽覆写及新进程读档全部通过；只计两项复验，第 28 批原成绩仍为主线 50/50、专项 17/168',
+      '第 29 批已启动，218 项用例只有专项 combined 换用新打法，原断言和通过标记保留',
+      '正式全量回归仍为 3/100，独立通关仍为 0/100',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1633',
     version: 'game-2026-12-26',
     date: '2026-12-26',
