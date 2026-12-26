@@ -223,6 +223,62 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-2358-hints-fps-network',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 23:58：章节补给指引、混沌言昭说明、帧率旁网络类型与守城开场',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 23:57 至 23:58 仍未提交的探索目标、路线提示、首领说明、帧率角标和战斗开场改动整理。本地分支 HEAD 仍是 d6a00e68f。',
+    highlights: [
+      '迷雾林前补上检查体力，沙月反攻补上客栈休整，影乡告别补上战中可用以太，混沌言昭补上末阶段行动后回血',
+      '首领说明改写阿斯摩再战、影乡寄生体的推荐，并把混沌言昭的生命与三阶段改按比例和行动结束回血描述',
+      '帧率角标左侧显示无网络、Wi-Fi、有线网络、移动网络或其他网络',
+      '影乡告别和秘法都守城加入共用地图开场的节拍，避免交稿后又催取手稿',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec26-2356-schedule-review-network',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 23:56：排期新增四处战斗复核与 FPS 左侧网络类型',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 23:56 仍未提交的 docs/PROJECT_SCHEDULE.md 整理。configs/ 没有新变化。',
+    highlights: [
+      '新增「四处战斗与转场释放复核」，并写明用户再次确认 23:59 停工，等另行通知后继续',
+      '新增「FPS 左侧网络类型」：帧率角标左侧显示当前网络类型，断网时保留「无网络」',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec26-2355-mysidia-hints',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 23:55：秘法都按尚缺的手稿或观测分别提示',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 23:55 仍未提交的秘法都居民与地图推进提示整理。本地分支 HEAD 仍是 d6a00e68f。',
+    highlights: [
+      '昼隐在手稿已交付后，按守城是否完成、观测是否取得给出不同台词',
+      '索菲和广场推进点只提示尚缺的那一份资料，两份都缺时仍用原来的先后提示',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-2354-audio-assist-floor',
     version: 'game-2026-12-26',
     date: '2026-12-26',
