@@ -223,6 +223,29 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1310',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 13:10：通关后精灵支线《第九声》与战斗命令限制已提交',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🔔',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 ce810721d、35bab6910，以及本地工作区未提交的 docs/PROJECT_SCHEDULE.md 整理。',
+    highlights: [
+      '精灵支线《第九声》在通关后开放，旧通关档可直接探索；八只精灵分布在大陆随机战、城市、山洞和鸣响的宝箱',
+      '精灵会附在出战队员身上，可手动释放；待机精灵可用于召唤扎甘、梅盖拉、尤利西斯三种石板',
+      '集齐八只精灵后有两种结局选择，回访对白不同',
+      '「设定 → 战斗反馈」新增我方命令限制，默认关闭；开启后从第二回合起，每名队员用过的命令类别在本场禁用',
+      '命令用尽时，从当前合法的攻击和防御中随机放开一项；战斗结束后重置',
+      '以上两项提交都没有附复测或验收结果',
+      '排期新增（尚无对应提交）：先解决第 23 批混沌言昭战败，暂停第 24 批；次元城双十二挑战，150 级起遭遇十二时辰，160 级起白天遭遇十二生肖',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1307',
     version: 'game-2026-12-26',
     date: '2026-12-26',
