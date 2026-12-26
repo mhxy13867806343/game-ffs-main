@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1238',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 12:38：AI 科技战新增说明文档，战斗命令限制规则已明确',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🤖',
+    tagType: 'info',
+    description: '依据本地工作区未提交的 docs/AI_TECH_DUEL.md 和 docs/PROJECT_SCHEDULE.md 整理，三项均尚无对应提交。',
+    highlights: [
+      'AI 科技战：二周目起在深渊竞技场大厅进入，先选起手，看到战车锁定的招式后再变招；战后不发战利品，不改主线进度',
+      'AI 科技战文档列出了复测步骤，没有记录复测结果',
+      '我方战斗命令限制：开关默认关闭；从第二回合起，各队员已使用的命令类别在本场禁用，没有可用命令时随机放行一项',
+      '排期新增双城换图退出排查：复核正城与逆城连续换图后的 ObjectDB 警告，目前没有结论',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1236',
     version: 'game-2026-12-26',
     date: '2026-12-26',
