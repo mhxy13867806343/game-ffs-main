@@ -1238,7 +1238,7 @@
             </button>
           </div>
         </div>
-        <n-button size="tiny" secondary type="info" @click="copyGodotCode">
+        <n-button class="summon-copy-code" size="tiny" secondary type="info" @click="copyGodotCode">
           {{ copiedCode ? '✓ 已复制代码' : '复制代码' }}
         </n-button>
       </div>
@@ -1851,7 +1851,7 @@
             </div>
             <p class="text-xs text-gray-400 mt-1">在第三世界前往海盗密窟深处吊唁，海龙灵魂显现化为最高阶水属性召唤兽「西尔多拉（Syldra）」。</p>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center min-w-0 w-full lg:w-auto lg:shrink-0">
+          <div class="sq01-grid grid grid-cols-2 sm:grid-cols-5 gap-2 text-center min-w-0 w-full lg:w-auto lg:shrink-0">
             <div v-for="cell in sq01Sheet" :key="cell.label" class="sq01-cell px-2.5 py-1.5 rounded bg-slate-900 border border-slate-800">
               <div class="text-[10px] text-gray-500">{{ cell.label }}</div>
               <div class="text-[11px] font-mono font-bold text-cyan-200">{{ cell.value }}</div>
@@ -3869,11 +3869,18 @@ const sq01Sheet = [
 </script>
 
 <style scoped>
-/* 768–1023px：SQ-01 五列信息格缩小左右内边距，避免奖励文字折行 */
-@media (min-width: 768px) and (max-width: 1023px) {
+/* 640–1023px：SQ-01 五列信息格缩小左右内边距，避免奖励文字折行 */
+@media (min-width: 640px) and (max-width: 1023px) {
   .sq01-cell {
     padding-left: 0.25rem;
     padding-right: 0.25rem;
+  }
+}
+
+/* 640–767px：仅缩小内边距仍会使较长的 SQ-01 信息折行，按内容分配五列宽度 */
+@media (min-width: 640px) and (max-width: 767px) {
+  .sq01-grid {
+    grid-template-columns: repeat(5, auto);
   }
 }
 
@@ -3881,6 +3888,13 @@ const sq01Sheet = [
 @media (prefers-color-scheme: light) {
   .text-gray-400\/90 {
     color: #475569;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .summon-copy-code.n-button,
+  .summon-copy-code.n-button :deep(.n-button__content) {
+    color: #075985 !important;
   }
 }
 

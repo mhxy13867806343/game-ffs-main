@@ -8,8 +8,10 @@
             返回道具大典
           </n-button>
         </router-link>
-        <span class="text-slate-500">/</span>
-        <span class="text-sm font-bold text-emerald-300">道具独立档案</span>
+        <span class="detail-breadcrumb-middle inline-flex items-center gap-3 min-w-0 max-w-full">
+          <span class="text-slate-500 shrink-0">/</span>
+          <span class="text-sm font-bold text-emerald-300">道具独立档案</span>
+        </span>
         <span class="detail-breadcrumb-tail inline-flex items-center gap-3 min-w-0 max-w-full">
           <span class="text-slate-500 shrink-0">/</span>
           <span class="text-sm font-mono text-amber-300 font-bold truncate detail-breadcrumb-current">{{ item?.name || '未知道具' }}</span>
@@ -120,5 +122,14 @@ const item = computed(() => allItems.value.find((entry: any) => String(entry.id)
 }
 .detail-breadcrumb-tail {
   flex: 0 1 auto;
+}
+/* 窄屏：第一个分隔斜杠「/」与紧随其后的面包屑分组绑定，避免斜杠单独留在行尾 */
+.detail-breadcrumb-middle {
+  flex: 0 1 auto;
+}
+.detail-breadcrumb-middle > span:last-child {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 </style>

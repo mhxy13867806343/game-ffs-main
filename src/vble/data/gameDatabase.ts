@@ -5425,7 +5425,7 @@ export const GAME_DATABASE = {
     "tier": "地表层 (Overworld Tier)",
     "name": "高风塔 (Highwind Tower · 1F厩门厅 / 2F风道 / 3F飞龙巢台)",
     "type": "龙栖圣塔与契约地宫",
-    "features": "大地图入口 (480, 620)、三层楼梯连通 (1F厩门厅 &rarr; 2F风道 &rarr; 3F飞龙巢台)、守护飞龙 HighwindDragon 专属平台",
+    "features": "大地图入口 (480, 620)、三层楼梯连通 (1F厩门厅 → 2F风道 → 3F飞龙巢台)、守护飞龙 HighwindDragon 专属平台",
     "monsters": "无（3F顶层飞龙巢台驻守高风神龙 HighwindDragon）",
     "mechanics": "完成龙栖岭【飞龙信任 (ch02_restore_trust)】事件后解锁大地图唯一入口。塔内无普通遇敌，是龙骑士与飞龙签订神圣羁绊的试炼圣所。",
     "desc": "最新录入《全域地理志 (regions_v1.json)》的龙栖三大楼层高塔：1F厩门厅直通大陆、2F环回风道阻挡狂风、3F塔顶飞龙巢台栖息着高风神龙。"

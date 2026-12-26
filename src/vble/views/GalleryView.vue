@@ -3890,4 +3890,24 @@ const copyArchiveScript = () => {
     align-self: flex-start;
   }
 }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .gal-core-src-title {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    flex: 1 1 100%;
+    row-gap: 0.375rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .gal-core-src-title > span {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .gal-core-src-title > .n-tag {
+    grid-column: 2;
+    justify-self: start;
+    white-space: nowrap;
+  }
+}
 </style>

@@ -8,8 +8,10 @@
             返回支线任务列表
           </n-button>
         </router-link>
-        <span class="text-slate-500">/</span>
-        <span class="text-sm font-bold text-amber-300">支线任务独立档案</span>
+        <span class="detail-breadcrumb-middle inline-flex items-center gap-3 min-w-0 max-w-full">
+          <span class="text-slate-500 shrink-0">/</span>
+          <span class="text-sm font-bold text-amber-300">支线任务独立档案</span>
+        </span>
         <span class="detail-breadcrumb-tail inline-flex items-center gap-3 min-w-0 max-w-full">
           <span class="text-slate-500 shrink-0">/</span>
           <span class="text-sm font-mono text-cyan-300 font-bold truncate detail-breadcrumb-current">{{ quest?.title || '未知支线' }}</span>
@@ -141,5 +143,14 @@ const quest = computed(() => allSidequests.value.find((q: any) => q.id === quest
    将斜杠与当前支线标题包成一组，换行时整体移到下一行，斜杠始终紧跟标题之前 */
 .detail-breadcrumb-tail {
   flex: 0 1 auto;
+}
+/* 窄屏：第一个分隔斜杠「/」与紧随其后的面包屑分组绑定，避免斜杠单独留在行尾 */
+.detail-breadcrumb-middle {
+  flex: 0 1 auto;
+}
+.detail-breadcrumb-middle > span:last-child {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 </style>
