@@ -223,6 +223,29 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1331',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 13:31：梦境篇补充隔离验证记录，次元城与封印神殿 EX 新增说明文档',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🕰️',
+    tagType: 'info',
+    description: '依据本地工作区未提交的 docs/DREAM_CHAPTER.md、docs/CHRONO_CITY.md、docs/ex_enuo.md 和 docs/PROJECT_SCHEDULE.md 整理，各项都还没有对应提交。',
+    highlights: [
+      '梦境篇：两份隔离副本各通过同一组 851 项断言；未做图形窗口观感、手柄实机、发行包或完整主线验收',
+      '次元城双十二挑战：十二时辰 150 级起昼夜可遇，十二生肖 160 级起仅白昼开放，集齐两区 24 枚印记后回站找司刻',
+      '次元城守卫接触后敌方先手，战中不可逃跑；预警时退离阵盘可以避战',
+      '封印神殿 EX：通关后开放，北门须先取得魂之牢狱、龙王断崖、机械坟场三枚印记',
+      '封印神殿 EX 的最终奖励没有对应的正式物品编号，暂不发放，只保留胜利印记',
+      '次元城和封印神殿 EX 的文档都没有记录复测结果',
+      '排期新增五处人间见闻（尚无对应提交）：西风围场、芦影汀、补翼棚、平底船坞、存色室',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1326',
     version: 'game-2026-12-26',
     date: '2026-12-26',
