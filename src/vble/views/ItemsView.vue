@@ -519,7 +519,7 @@
         </div>
 
         <div class="overflow-x-auto rounded-xl border border-slate-800">
-          <table class="w-full text-xs text-left">
+          <table class="w-full min-w-[640px] text-xs text-left">
             <thead class="bg-slate-900/90 text-gray-400 font-mono uppercase border-b border-slate-800">
               <tr>
                 <th class="py-2.5 px-3">产物名称</th>
