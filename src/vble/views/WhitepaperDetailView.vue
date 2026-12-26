@@ -61,8 +61,8 @@
       <!-- 主卷册名片头图卡片 -->
       <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-slate-900 via-cyan-950/70 to-slate-900 border border-cyan-500/40 shadow-[0_0_30px_rgba(6,182,212,0.18)] relative overflow-hidden">
         <div class="absolute -right-12 -top-12 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div class="space-y-3 max-w-3xl">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-3xl min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-mono">
                 VOL.{{ String(doc.volume).padStart(2, '0') }} 典藏卷
@@ -75,7 +75,7 @@
               </span>
             </div>
 
-            <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight flex items-center gap-3">
+            <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug break-words">
               <span>{{ doc.title }}</span>
             </h1>
 
@@ -96,7 +96,7 @@
           </div>
 
           <!-- 右侧统计数据 -->
-          <div class="p-5 rounded-xl bg-slate-950/80 border border-slate-700 text-left md:text-right space-y-3 min-w-[200px]">
+          <div class="p-5 rounded-xl bg-slate-950/80 border border-slate-700 text-left lg:text-right space-y-3 w-full lg:w-auto lg:min-w-[200px] lg:max-w-[280px] shrink-0">
             <div>
               <div class="text-xs text-slate-400">规范字数体量</div>
               <div class="text-2xl font-mono font-black text-cyan-400 mt-0.5">{{ wordCount }} 字</div>

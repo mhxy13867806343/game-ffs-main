@@ -48,9 +48,9 @@
             </span>
           </div>
 
-          <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight flex items-center gap-3 min-w-0">
-            <span aria-hidden="true">{{ notice.icon }}</span>
-            <span :class="notice.titleClass">{{ notice.title }}</span>
+          <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight flex items-start gap-3 min-w-0 leading-snug">
+            <span class="shrink-0" aria-hidden="true">{{ notice.icon }}</span>
+            <span class="min-w-0 break-words" :class="notice.titleClass">{{ notice.title }}</span>
           </h1>
 
           <p class="text-sm sm:text-base text-slate-200 leading-relaxed border-l-2 border-teal-400 pl-3">

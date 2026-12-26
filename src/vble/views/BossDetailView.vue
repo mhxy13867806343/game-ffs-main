@@ -37,8 +37,8 @@
       <!-- 主首领头图名片卡片 -->
       <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-slate-900 via-rose-950/70 to-slate-900 border border-rose-500/40 shadow-[0_0_30px_rgba(244,63,94,0.18)] relative overflow-hidden">
         <div class="absolute -right-12 -top-12 w-48 h-48 bg-rose-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div class="space-y-3 max-w-2xl">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-2xl min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">
                 阶位: {{ boss.tier || 'T1' }} 极度危险
@@ -51,9 +51,9 @@
               </span>
             </div>
 
-            <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight flex items-center gap-3">
-              <span>{{ boss.name }}</span>
-              <span class="text-lg sm:text-xl font-medium text-rose-300">「{{ boss.title }}」</span>
+            <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight flex flex-wrap items-baseline gap-x-3 gap-y-1 leading-tight">
+              <span class="break-words">{{ boss.name }}</span>
+              <span class="text-lg sm:text-xl font-medium text-rose-300 break-words">「{{ boss.title }}」</span>
             </h1>
 
             <div class="p-3 rounded-lg bg-slate-950/90 border border-slate-800 text-xs sm:text-sm text-slate-200">
@@ -63,7 +63,7 @@
           </div>
 
           <!-- 右侧血量与掉落 -->
-          <div class="p-5 rounded-xl bg-slate-950/80 border border-slate-700 text-left md:text-right space-y-3 min-w-[220px]">
+          <div class="p-5 rounded-xl bg-slate-950/80 border border-slate-700 text-left lg:text-right space-y-3 w-full lg:w-auto lg:min-w-[220px] lg:max-w-[320px] shrink-0">
             <div>
               <div class="text-xs text-slate-400">基础估算生命总值</div>
               <div class="text-2xl font-mono font-black text-rose-400 mt-0.5">{{ boss.hp }} HP</div>
