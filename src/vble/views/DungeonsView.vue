@@ -257,7 +257,7 @@
                 <li>超度法则：亡灵系魔物被常规击杀会留下魂火在 3 回合内复活，需使用白魔法【转生 (Life/Arise)】或圣属性神圣攻击超度净化。</li>
               </ul>
               </li>
-              <li>详见专规：NETHERWORLD_AND_PANDEMONIUM_HELL_SPEC.md（game/world 有同步副本）。</li>
+              <li class="nether-spec-reference">详见专规：NETHERWORLD_AND_PANDEMONIUM_HELL_SPEC.md（game/world 有同步副本）。</li>
             </ul>
             <div class="text-[10px] text-gray-500">按 VOL.02 §2.9 原文照录；上方卡为台上摘录。专规文件名只作文字展示。</div>
           </div>
@@ -5721,6 +5721,13 @@ const reefTestCases = [
   .src-tabs-head > .src-tabs-strip > button {
     flex-shrink: 0;
     white-space: nowrap;
+  }
+}
+
+/* 窄屏：长文件名允许在列表内折行，避免撑出页面 */
+@media (max-width: 767px) {
+  .nether-spec-reference {
+    overflow-wrap: anywhere;
   }
 }
 </style>

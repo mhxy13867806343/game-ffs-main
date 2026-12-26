@@ -1514,7 +1514,7 @@
                 dual_celestial_sync.gd
               </button>
             </div>
-            <n-button size="small" type="primary" secondary round @click="copyHighDimCode">
+            <n-button class="summon-copy-source" size="small" type="primary" secondary round @click="copyHighDimCode">
               复制源码
             </n-button>
           </div>
@@ -1715,7 +1715,7 @@
               <n-radio-button value="synergy_coordinator">双神连携总线</n-radio-button>
               <n-radio-button value="aether_overdrive">以太逆流仲裁器</n-radio-button>
             </n-radio-group>
-            <n-button type="info" size="tiny" secondary round @click="copyAncientPactScript">
+            <n-button class="summon-copy-script" type="info" size="tiny" secondary round @click="copyAncientPactScript">
               复制当前脚本
             </n-button>
           </div>
@@ -3985,6 +3985,18 @@ const sq01Sheet = [
     flex-shrink: 0;
     white-space: nowrap;
     max-width: 100%;
+  }
+}
+
+/* 亮色模式：提升「复制源码」与「复制当前脚本」文字对比度 */
+@media (prefers-color-scheme: light) {
+  .summon-copy-source.n-button,
+  .summon-copy-source.n-button :deep(.n-button__content) {
+    color: #1e40af !important;
+  }
+  .summon-copy-script.n-button,
+  .summon-copy-script.n-button :deep(.n-button__content) {
+    color: #075985 !important;
   }
 }
 </style>
