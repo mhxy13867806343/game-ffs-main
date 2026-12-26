@@ -223,6 +223,25 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1806',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 18:06：第 29 批回归整轮通过，正式全量 4/100，第 30 批已开始',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✅',
+    tagType: 'success',
+    description: '依据 codex/world-20261215 本地提交 2db9f5ffe 整理。本次只有回归记录，没有游戏内容改动。',
+    highlights: [
+      '第 29 批主线 50 步、专项 168 项均首次通过，包含上一批战败的 combined',
+      '正式全量由 3/100 增至 4/100，独立新档通关仍为 0/100',
+      '原队列已自动进入第 30 批',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1729',
     version: 'game-2026-12-26',
     date: '2026-12-26',
