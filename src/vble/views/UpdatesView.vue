@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-2137-fengdu',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 21:37：酆都战斗提示与分档花膏补给有未提交改动',
+    category: 'maps',
+    categoryName: '一代游戏开发进度',
+    icon: '🗺️',
+    tagType: 'info',
+    description: '依据 21:37 尚未提交的 json/static/scene/world/fengdu_battle.json，以及 21:26 尚未提交的 fengdu_battle.gd 整理。这些文件仍未提交，也没有对应的验收记录。docs/FENGDU.md 没有随这次改动更新。',
+    highlights: [
+      '公墓 5F 提示改为「用净墓圣水先除守陵骷髅，再用火攻两翼的腐尸犬。」',
+      '新增 supplies，补给道具是彼岸花膏；困难档默认只在公墓 1F 额外给 2 份',
+      '普通怪设为高级时，困难档改为公墓 6F 3 份、4F 2 份、3F 2 份、1F 3 份',
+      '极难档默认是公墓 6F、4F、3F 各 2 份，1F 4 份；高级时改为 6F 8 份、5F 2 份、4F 4 份、3F 3 份、1F 4 份，忘川渡和沉冤牢各 2 份',
+      '脚本写明高级怪叠加全局困难或极难时使用替代表，不累加两档补给，额外补给只给队首追加一次',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-2125-stop',
     version: 'game-2026-12-26',
     date: '2026-12-26',
