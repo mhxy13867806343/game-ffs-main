@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1326',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 13:26：四处小镇支线已提交，精灵招式纳入命令限制',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '☂️',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 fe3896ed4、13524e208 及 docs/WAYSIDE_STORIES.md 整理。',
+    highlights: [
+      '我方命令限制新增「精灵」类别（已提交）：精灵战技和石板召唤共用，按行动角色本人记录；来客应声不占用命令',
+      '命令限制的这次提交没有附验收记录',
+      '四处小镇支线已提交：补伞院分伞、影偶台走灯、涌泉坳推石、轮休室取筹，每处两种结局',
+      '四处支线文档记录两次无窗口运行无报错或警告；未覆盖从序章自然推进、窗口画面和发行包',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1319',
     version: 'game-2026-12-26',
     date: '2026-12-26',
