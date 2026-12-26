@@ -223,6 +223,143 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-2125-stop',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 21:25：排期新增今晚停工与提交',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 21:25 仍未提交的 docs/PROJECT_SCHEDULE.md 整理。新增「今晚停工与提交」。同一份未提交排期还补入了此前这份工作区排期里没有的较早行，其中一部分与 codex/world-20261215 已提交排期相同。这一行本身没有执行记录。',
+    highlights: [
+      '用户指定上海时间 12 月 26 日 23:59 停止本项目所有运行中的对话、自动接续和测试',
+      '12 月 27 日 00:00 由本次调度对话统一在本地提交全部项目代码',
+      '到点保留进度，分支分别核对并提交，不推送；仅本次，不改里程碑',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec26-2125-speaker',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 21:25：开局选人卡改用独立喇叭按钮',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据本地提交 d6a00e68f「开局选人卡改用独立喇叭按钮，满员也能试听且不改队伍顺序」整理。提交说明本身没有另附试听验收记录。',
+    highlights: [
+      '点击角色卡右上角的喇叭即可试听，选满五人后也能听，队员和顺序保持不变',
+      '关闭语音或该角色没有当前语言的录音时隐藏喇叭',
+      '喇叭独占点击，不触发外层卡片的选人、退队或满员提示',
+      '排期「一代桌面 · 选人卡喇叭试听」随这次提交写入版本库',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec26-2124-controller',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 21:24：属性控制器说明补上新神龙返程自动档备份',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '⚡',
+    tagType: 'info',
+    description: '依据 21:24 尚未提交的 tools/attribute_controller/README.md 整理。这些文件仍未提交，说明本身没有附这次检查的通过记录。',
+    highlights: [
+      '新神龙胜利和补领写入的返程快照也使用 scene_autosave.cfg，有该文件时下一次切换会备份当前版本',
+      '还原备份不会延长游戏的五分钟有效期',
+      '游戏内置辅助只在编辑器中开放，导出的 Windows 游戏忽略其保底和加成设置；独立控制器不依赖该开关',
+      'verify_game.gd 新增返程快照备份检查，不触发胜利或领取',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec26-2123-transition',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 21:23：进战过渡在取回加载前短暂等待',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '⚡',
+    tagType: 'info',
+    description: '依据 21:23 尚未提交的 battle_entry_transition.gd 整理。该改动仍未提交，也没有对应的验收记录。',
+    highlights: [
+      '正常进战和撤销共用一次取回已完成的线程加载',
+      '取回前按真实时间等待静态表中的 COLLECT_GRACE_USEC，新增值为 1000 微秒',
+      '回收期间如果已经退出、换图或读档，旧请求只交还资源，不再切入战斗',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec26-2123-autosave',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 21:23：新神龙胜利和补领更新五分钟场景自动档',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '⚡',
+    tagType: 'info',
+    description: '依据本地提交 189ab0f9f「为新神龙胜利和补领更新五分钟场景自动档，保留正式存档」整理。提交说明本身没有另附复测记录。',
+    highlights: [
+      '新神龙胜利后、结算页出现前，为当前真实胜利保存返程断点，写回原探索图',
+      '胜利时快照记下本周目胜利；奖励仍可领取时写入计划奖励和领取标记，满堆时只记胜利，留给古碑补领',
+      '回到中枢实际入包或补领后，若结果包含新神龙，再按现场结果改存',
+      '不改变五分钟期限和独立槽位；快照未生成或保存失败时保留原自动档',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec26-2120-search',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 21:20：开局按姓名全局查找队员',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据本地提交 ccc25bc85「开局按姓名全局查找队员，已选浮层支持逐个取消和全部取消」整理。提交说明本身没有另附验收记录。',
+    highlights: [
+      '页眉搜索覆盖所有作品，当前网格只显示其中一个作品时也可以跨作品点选',
+      '右上角已选人数改为按钮，可在不模糊背景的浮层里逐个或全部取消',
+      '全部取消会一次清空全部作品中的队员；仍须选满五人才能继续',
+      '排期「一代桌面 · 开局全局搜人和已选管理」随这次提交写入版本库',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec26-2119-voice',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 21:19：开局选人接入 33 组原创中日语音',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据本地提交 bbb897249「开局选人接入 33 组原创中日语音，塞西尔保留点击反馈」整理。此前 21:13 记录的未提交选角语音现已写入版本库。提交说明本身没有另附试听验收记录。',
+    highlights: [
+      '提交包含开局选角语音核对表、中文和日语语音，以及 roster_voice.gd',
+      '提交时的核对表仍写明只在成功入队时播放最新一句，塞西尔保留点击声',
+      '排期「一代桌面 · 开局选角双语语音」随这次提交写入版本库',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-2117',
     version: 'game-2026-12-26',
     date: '2026-12-26',
