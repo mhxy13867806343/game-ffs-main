@@ -642,7 +642,7 @@
           placeholder="搜索神兵名称、特权或来源..."
           size="small"
           clearable
-          class="w-full sm:w-56"
+          class="equipment-catalog-search"
         >
           <template #prefix>🔍</template>
         </n-input>
@@ -3666,6 +3666,16 @@ const vol05Disambiguations = [
 </script>
 
 <style scoped>
+.n-input.equipment-catalog-search {
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .n-input.equipment-catalog-search {
+    width: 220px;
+  }
+}
+
 .equipment-category-button:focus-visible {
   outline: 2px solid #67e8f9;
   outline-offset: 2px;
