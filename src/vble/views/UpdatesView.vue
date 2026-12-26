@@ -223,6 +223,29 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1351',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 13:51：《第九声》改为首周目逐只开放，五处见闻与次元城已提交',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🔔',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 7ef4ba9c7、9d2acc09a、1d537d677，以及本地工作区未提交的 docs/PROJECT_SCHEDULE.md 整理。',
+    highlights: [
+      '精灵支线《第九声》改为首周目开放：八只精灵各对应一个主线任务和一个等级，从微风 2 级到锻造 32 级',
+      '当前队长达到等级才能邀请精灵同行，附身、释放和召唤也按角色自身等级限制',
+      '排期记录写明，隔离档验证八处获取、差一级拦截和重启读回通过',
+      '五处人间见闻已提交：西风围场、芦影汀、补翼棚、平底船坞、存色室，每处两种结局，已做无窗口专项验证',
+      '五处见闻未从序章自然打到，未验收窗口画面和发行包',
+      '次元城双十二挑战已提交：十二时辰 150 级起，十二生肖 160 级起且仅白昼开放；生肖图待美术验收，尚无复测记录',
+      '排期新增异步换图退出复核：查找消除 ObjectDB 退出警告的方法，目前没有对应提交或验收记录',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1345',
     version: 'game-2026-12-26',
     date: '2026-12-26',
