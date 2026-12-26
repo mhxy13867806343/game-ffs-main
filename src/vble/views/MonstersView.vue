@@ -5664,4 +5664,30 @@ const simCurupiraState = computed(() => {
     min-width: 0;
   }
 }
+
+/* 390px 等窄屏残留：生态模拟引擎源码展台的图标与脚本路径为可换行 flex，路径的基准宽度超过容器时图标被挤到单独一行，整体变成 3 行；
+   改为图标与路径不换行，图标固定在路径首行左侧，路径最多折为 2 行。
+   掉落引擎路径徽标 res://scripts/combat/monsters/ 在 390px 下外层允许收缩，补上 nowrap 与不收缩，保证单行完整显示且不溢出 */
+@media (max-width: 639px) {
+  .bestiary-eco-src-head > div:first-child {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+  .bestiary-eco-src-head > div:first-child > span:first-child {
+    flex-shrink: 0;
+  }
+  .bestiary-eco-src-head > div:first-child > span:last-child {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .bestiary-src-title > .n-tag {
+    flex-shrink: 0;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+  .bestiary-src-title > .n-tag :deep(.n-tag__content) {
+    white-space: nowrap;
+  }
+}
 </style>

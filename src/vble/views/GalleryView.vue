@@ -1000,8 +1000,8 @@
 
     <!-- Godot 4.6 LTS 核心实机代码展台 (4 Tab 切换) -->
     <div class="p-6 rounded-2xl bg-[#090d16] border border-slate-800 space-y-3">
-      <div class="flex items-center justify-between flex-wrap gap-2">
-        <div class="flex items-center gap-2">
+      <div class="gal-core-src-head flex items-center justify-between flex-wrap gap-2">
+        <div class="gal-core-src-title flex items-center gap-2">
           <span class="text-base">📜</span>
           <span class="font-mono text-sm font-bold text-cyan-300">
             Godot 4.6 LTS 视觉粒子、光线步进与电影调色内核展台
@@ -1361,8 +1361,8 @@
 
       <!-- Godot 4.6 LTS 3 Tab 源码展台 -->
       <div class="p-5 sm:p-6 rounded-2xl bg-[#0f1422] border border-slate-800 shadow-xl space-y-4">
-        <div class="src-tabs-head flex items-center justify-between pb-3 border-b border-slate-800">
-          <div class="flex items-center gap-2">
+        <div class="gal-holo-src-head src-tabs-head flex items-center justify-between pb-3 border-b border-slate-800">
+          <div class="gal-holo-src-title flex items-center gap-2">
             <span class="text-cyan-400 font-bold text-sm">💻 Godot 4.6 LTS 全息光栅与着色器实机脚本</span>
             <n-tag type="info" size="tiny" round>Shader &amp; Compute Pipeline</n-tag>
           </div>
@@ -1609,13 +1609,13 @@
 
       <!-- Godot 4.6 LTS 源码展台 (3 Tabs) -->
       <div class="p-5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-xs font-mono font-bold">GODOT 4.6 LTS</span>
+        <div class="gal-badge-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div class="gal-badge-src-title flex items-center gap-2">
+            <span class="gal-godot-badge px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-xs font-mono font-bold">GODOT 4.6 LTS</span>
             <h3 class="text-sm font-bold text-white">全景壁纸与高维着色器渲染源码展台</h3>
           </div>
-          <div class="flex items-center gap-2">
-            <div class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
+          <div class="gal-badge-src-tabs flex items-center gap-2">
+            <div class="gal-badge-src-strip flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
               <button
                 type="button"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
@@ -1882,13 +1882,13 @@
 
       <!-- 源码展台与引擎驱动 (Godot 4.6 LTS) -->
       <div class="p-5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-xs font-mono font-bold">GODOT 4.6 LTS</span>
+        <div class="gal-badge-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div class="gal-badge-src-title flex items-center gap-2">
+            <span class="gal-godot-badge px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-xs font-mono font-bold">GODOT 4.6 LTS</span>
             <h3 class="text-sm font-bold text-white">全息原画着色器与视觉归档核心架构源码</h3>
           </div>
-          <div class="flex items-center gap-2">
-            <div class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
+          <div class="gal-badge-src-tabs flex items-center gap-2">
+            <div class="gal-badge-src-strip flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
               <button
                 type="button"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
@@ -3808,6 +3808,85 @@ const copyArchiveScript = () => {
   .src-tabs-head > .src-tabs-strip > button {
     flex-shrink: 0;
     white-space: nowrap;
+  }
+}
+
+/* 图鉴页源码展台：390px 下「视觉粒子、光线步进与电影调色内核展台」标题被右侧「纯读安全 · 零内存泄漏」标签挤到约 133px 宽、折成 3 行；
+   「全景壁纸与高维着色器渲染源码展台」「全息原画着色器与视觉归档核心架构源码」旁的 GODOT 4.6 LTS 徽标在 390/640/768px 折成 2～3 行，页签文字也被挤成竖排。
+   ≤639px：徽标/标签与标题改为上下排列，徽标单行；640–1279px：标题组与右侧页签组改为上下排列。页签按钮保持单行，放不下时在卡片内横向滚动 */
+.gal-godot-badge {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (max-width: 1279px) {
+  .gal-badge-src-tabs {
+    max-width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+  .gal-badge-src-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .gal-badge-src-strip > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .gal-badge-src-tabs > .n-button {
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 639px) {
+  .gal-holo-src-title,
+  .gal-badge-src-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+  /* 图标 📜 留在标题首行左侧，仅把右侧标签换到标题下方 */
+  .gal-core-src-title {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    row-gap: 0.375rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .gal-core-src-title > .n-tag {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .gal-core-src-title > span,
+  .gal-holo-src-title > span,
+  .gal-badge-src-title > h3 {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .gal-core-src-title > .n-tag,
+  .gal-holo-src-title > .n-tag {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .gal-core-src-head > div:last-child {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+@media (min-width: 640px) and (max-width: 1279px) {
+  .gal-badge-src-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .gal-badge-src-title {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .gal-badge-src-tabs {
+    align-self: flex-start;
   }
 }
 </style>

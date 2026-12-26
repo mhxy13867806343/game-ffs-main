@@ -3192,7 +3192,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
       <div class="p-5 rounded-xl bg-slate-950 border border-slate-800 space-y-4 relative z-10">
         <div class="studio-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
-            <div class="flex items-center gap-2">
+            <div class="spec-src-title flex items-center gap-2">
               <span class="text-xs font-bold text-cyan-300 font-mono">GODOT 4.6 LTS ARCHITECTURE SPEC</span>
               <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">纯粹 RefCounted 离线解算</span>
             </div>
@@ -3737,13 +3737,13 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
 
       <!-- Godot 4.6 LTS 源码展台 (3 Tabs) -->
       <div class="p-5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
-          <div class="flex items-center gap-2">
+        <div class="sub-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div class="sub-src-title flex items-center gap-2">
             <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-xs font-mono font-bold">GODOT 4.6 LTS</span>
             <h3 class="text-sm font-bold text-white">全息 ATB 动态时序与阵形战术引擎源码展台</h3>
           </div>
-          <div class="flex items-center gap-2">
-            <div class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
+          <div class="sub-src-tabs flex items-center gap-2">
+            <div class="sub-src-strip flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
               <button
                 type="button"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
@@ -6270,6 +6270,75 @@ const slime3Contracts = [
   .studio-src-head .src-tabs-strip > button {
     flex-shrink: 0;
     white-space: nowrap;
+  }
+}
+
+/* 次级源码展台：「GODOT 4.6 LTS」徽标与标题同一行，390px 下徽标被挤成多行、页签文字竖排；768px 下徽标也折成两行。
+   徽标保持单行；≤639px 徽标与标题改为上下排列；640–1279px 标题组与右侧页签组改为上下排列 */
+.sub-src-title > span:first-child {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (max-width: 639px) {
+  .sub-src-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .sub-src-title > h3 {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+@media (min-width: 640px) and (max-width: 1279px) {
+  .sub-src-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sub-src-head > div:last-child {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+/* 390px 等窄屏：底层脚本契约矩阵「GODOT 4.6 LTS ARCHITECTURE SPEC」与右侧「纯粹 RefCounted 离线解算」徽标同一行，标题被挤成 2 行；
+   窄屏改为上下排列，标题与徽标各占一行并保持单行 */
+@media (max-width: 639px) {
+  .spec-src-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .spec-src-title > span {
+    max-width: 100%;
+    white-space: nowrap;
+  }
+}
+
+/* 390px 等窄屏：全息 ATB 源码展台页签「ATB 协处理器」等被挤成逐字竖排；页签按钮保持单行，放不下时在卡片内横向滚动 */
+@media (max-width: 1279px) {
+  .sub-src-tabs {
+    max-width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+  .sub-src-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sub-src-strip > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .sub-src-tabs > .n-button {
+    flex-shrink: 0;
   }
 }
 </style>
