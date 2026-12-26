@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-2235-wave-intermission',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 22:35：波次整备的补给目标改为显示序号、状态和生命魔力',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 22:35 仍未提交的 battle_wave_intermission 脚本和数据整理。本地分支 HEAD 仍是 d6a00e68f，docs/ 与 configs/ 没有新变化。',
+    highlights: [
+      '整备目标下拉不再只显示姓名，改为按出战队列序号显示序号、姓名、状态、生命和魔力',
+      '生命不大于 0 时标注「（倒地）」；否则若处于石化，标注「（石化）」',
+      '注释写明即使角色同名，也能按实际序号分清受伤者',
+      '使用道具后立即刷新全队目标文字，但不重建选项；注释写明这样可避免群体恢复后跳回第一名队员',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-2227-portal-title',
     version: 'game-2026-12-26',
     date: '2026-12-26',
