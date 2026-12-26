@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1709',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 17:09：酆都冥案已提交，王宫至古王遗都新增十一件装备，百宝箱与迷雾林修正',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🏮',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 4e2f47479、a0beab61e、362a32af0、e225f50cd、83abe1de8，codex/world-20261215 本地提交 8c67140b5、6786a0cc1，以及 docs/PROJECT_SCHEDULE.md 未提交的排期整理。五个游戏改动提交均未附带复测记录。',
+    highlights: [
+      '酆都冥案的代码、数据和说明文档已提交：20 张本地地图、18 组明敌，其中 6 组为首领战',
+      '晨辉王宫、海角镇、沙月和古王遗都的商店共新增 11 件常规装备，王宫宽刃剑改为可购买',
+      '百宝箱标明道具用途、交易限制、藏品状态和装备来源，隐藏地点的说明在取得后才展开',
+      '修复迷雾林右侧林障的数组赋值失败',
+      '章节地图目录已提交，7 个独立地点仍待核实',
+      '第 29 批回归仍在运行，17:00 的记录为正式全量 3/100、独立通关 0/100',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1659',
     version: 'game-2026-12-26',
     date: '2026-12-26',
