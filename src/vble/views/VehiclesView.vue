@@ -182,11 +182,11 @@
         </div>
 
         <div class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2 overflow-x-auto">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="font-bold text-cyan-300 text-sm">🧭 §5.1 9×7 地形通行矩阵</span>
             <span class="text-[11px] font-mono text-gray-400">● 可停靠 · ○ 仅穿越 · ✘ 禁行</span>
           </div>
-          <table class="w-full text-center border-collapse text-[11px] font-mono">
+          <table class="w-full min-w-[520px] text-center border-collapse text-[11px] font-mono">
             <thead>
               <tr class="border-b border-slate-800 text-gray-400">
                 <th class="py-1.5 text-left">地形 \ 载具</th>
@@ -1788,7 +1788,7 @@
 
       <!-- 轨道机动姿态选择 -->
       <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="text-lg">🪐</span>
             <h3 class="text-sm font-bold text-white uppercase tracking-wider">{{ orbitalManeuversList.length }} 大星海轨道机动姿态 (Orbital Maneuvers)</h3>
@@ -1819,7 +1819,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- 左侧参数调节面板 -->
         <div class="lg:col-span-7 p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-5">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div class="flex items-center gap-2">
               <span class="text-lg">🎛️</span>
               <h3 class="text-sm font-bold text-white uppercase tracking-wider">天体引力与相对论轨道拓扑参数</h3>
@@ -1918,7 +1918,7 @@
         <!-- 右侧实时遥测看板 -->
         <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
           <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-900/90 to-purple-950/40 border border-purple-500/30 space-y-4">
-            <div class="flex items-center justify-between border-b border-purple-500/20 pb-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-500/20 pb-2">
               <h3 class="text-xs font-bold text-purple-300 uppercase tracking-widest flex items-center gap-1.5">
                 <span>📊</span> 星海轨道精算遥测 (Astro Telemetry)
               </h3>
@@ -2008,7 +2008,7 @@
 
       <!-- 五阶段星轨推演终端 -->
       <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="text-lg">💻</span>
             <h3 class="text-sm font-bold text-white font-mono uppercase">星轨导航控制台 (Orbital Slingshot Terminal)</h3>
