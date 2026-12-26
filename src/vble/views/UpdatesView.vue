@@ -223,6 +223,25 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-2227-portal-title',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 22:27：剧情门牌在布景后按领取进度恢复',
+    category: 'maps',
+    categoryName: '一代游戏开发进度',
+    icon: '🗺️',
+    tagType: 'info',
+    description: '依据 22:27 仍未提交的 gdscripts/scene/map/twilight_environment.gd 整理。本地分支 HEAD 仍是 d6a00e68f，改动尚未提交。',
+    highlights: [
+      '布景完成后，若剧情推进门上有 TitleLabel，且当前地图活动节拍在 portal_titles 中有记录，就按领取进度重写门牌',
+      '注释写明布景会写入固定地名；回营或首次抵达晶台时立即恢复门牌，无需再触发背包变动',
+      '这段恢复写在仅处理 new_crystal 东侧图案之前，因此不限于新晶石地图',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-2221-shadow-dialogue',
     version: 'game-2026-12-26',
     date: '2026-12-26',
