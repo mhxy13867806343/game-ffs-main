@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1933',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 19:33：封印神殿四处试炼按周目发奖，章节支图修复遮挡与镜头',
+    category: 'maps',
+    categoryName: '一代游戏开发进度',
+    icon: '🗺️',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 8b79aefc6、3599b49f9，以及新增的 docs/ex_rewards.md 整理。这些提交没有附带复测记录。',
+    highlights: [
+      '封印神殿四处试炼改为每个周目首次胜利后回到中枢时自动领取；已有本周目胜利印记的旧档进入中枢即可补领',
+      '魂之牢狱给英雄之药 ×10 与缎带 ×2；龙王断崖给神龙之角与飞龙之枪；机械坟场给波动炮核心与动力护甲；虚无终焉裂隙给创世神剑与大师王冠',
+      '创世神剑基础攻击为 180，每次物理出手按当前生命比例计算，满血 450、半血 270',
+      '七处章节支图会在角色跨过地标时重排遮挡，前景和挡住队长的信息面板可临时淡出；镜头不再露出地图外灰底，影乡寄生石窟预留通道',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1931',
     version: 'game-2026-12-26',
     date: '2026-12-26',
