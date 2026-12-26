@@ -141,7 +141,7 @@
         <div class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2 overflow-x-auto">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="font-bold text-amber-300 text-sm">📜 §5 {{ vol07QuestSheet.length }} 大史诗支线数据总表 (SQ-01 ~ SQ-10)</span>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="text-gray-400">测试主线章节进度 (验证 SQ-AC-02 第18章截止):</span>
               <span class="font-mono font-bold text-cyan-300">第 {{ simCurrentChapter }} 章</span>
               <div class="w-32">
@@ -149,7 +149,7 @@
               </div>
             </div>
           </div>
-          <table class="w-full text-left border-collapse text-[11px]">
+          <table class="w-full min-w-[640px] text-left border-collapse text-[11px]">
             <thead>
               <tr class="border-b border-slate-800 text-gray-400">
                 <th class="py-1.5 pr-2">ID</th>
@@ -1163,7 +1163,7 @@
             <n-select
               v-model:value="selectedWeaponToUnseal"
               size="small"
-              class="w-64"
+              class="w-full sm:w-64"
               :options="sealedWeaponOptionsToUnseal"
             />
             <n-button
