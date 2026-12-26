@@ -41,7 +41,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
         <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
           <div class="font-bold text-indigo-300 mb-1">时间</div>
-          <p class="text-gray-300 leading-relaxed">一代结局（第 30 章击败混沌言昭、救出双子、复原世界）之后 300 年。一代结局作为二代「纪元 0 年」的历史起点。</p>
+          <p class="text-gray-300 leading-relaxed">一代结局（第 30 章击败混沌言昭、迎战太阳之影、救出双子）之后 300 年。一代结局作为二代「纪元 0 年」的历史起点。</p>
         </div>
         <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
           <div class="font-bold text-indigo-300 mb-1">题材</div>
@@ -68,7 +68,7 @@
           <p class="text-gray-300 mt-1 leading-relaxed">{{ e.text }}</p>
         </div>
       </div>
-      <p class="text-[11px] text-gray-500">来源：《一代瘦身裁切与二代〈星海方舟〉交接架构报告》§5.1。</p>
+      <p class="text-[11px] text-gray-500">来源：《一代瘦身裁切与二代〈星海方舟〉交接架构报告》§5.1（纪元 0 年与 300 年按 2026-12-26 本地未提交的修订更新，含结局剧透）。</p>
     </section>
 
     <!-- 一代中的二代预告 -->
@@ -84,7 +84,7 @@
         <li class="flex items-start gap-2"><span class="text-indigo-400 font-bold shrink-0">•</span><span>飞船需要的十二件零件，索尔只找到了三件，剩下九件要拜托四人去找。</span></li>
       </ul>
       <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
-        2026-12-26 一代排期新增「太阳之影」（开发中，尚未提交，含结局剧透）：一代五人在混沌言昭死后迎战太阳投下的影子，四人战死，索尔独自逃脱。三百年后他在二代遇见四名新主角，并在二代死去。这段二代剧情目前只记入交接，二代完整开发仍暂停。
+        2026-12-26 一代排期新增「太阳之影」（开发中，尚未提交，含结局剧透）：一代五人在混沌言昭死后迎战太阳投下的影子，四人战死，索尔独自逃脱。三百年后他在二代遇见四名新主角，并在二代死去。索尔在二代中的死亡时机和死因待定。交接报告已在本地按此改写时间轴，尚未提交；二代完整开发仍暂停。
       </p>
     </section>
 
@@ -128,9 +128,9 @@
 
 <script setup lang="ts">
 const timeline = [
-  { era: '纪元 0 年', title: '一代结局', text: '第 30 章击败混沌言昭，救出双子，复原世界。' },
+  { era: '纪元 0 年', title: '一代结局', text: '混沌言昭死后，五人迎战太阳投下的影子。四人战死，索尔逃脱，双子获救。' },
   { era: '纪元 1–100 年', title: '晶能复兴', text: '始源晶石解密，光暗合流重建；研习院与公会转型星象联合学府。' },
   { era: '纪元 100–200 年', title: '方舟立项', text: '捕获深空双月与外域信号；八境合建世代飞船「星海方舟」。' },
-  { era: '纪元 300 年', title: '二代开幕', text: '星海方舟完成最终点火升空，携旧纪元记忆档案驶向深空。' }
+  { era: '纪元 300 年', title: '二代开幕', text: '四名新主角跌入山洞，遇见索尔，受托寻找飞船剩余的九件零件。' }
 ]
 </script>
