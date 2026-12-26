@@ -9,8 +9,10 @@
             返回全域编年史
           </n-button>
         </router-link>
-        <span class="text-slate-500">/</span>
-        <span class="text-sm font-bold text-cyan-300">主线章节纪元档案</span>
+        <span class="detail-breadcrumb-middle inline-flex items-center gap-3 min-w-0 max-w-full">
+          <span class="text-slate-500 shrink-0">/</span>
+          <span class="text-sm font-bold text-cyan-300">主线章节纪元档案</span>
+        </span>
         <span class="detail-breadcrumb-tail inline-flex items-baseline gap-3 min-w-0 max-w-full">
           <span class="text-slate-500 shrink-0">/</span>
           <span class="text-sm font-mono text-amber-300 font-bold break-words detail-breadcrumb-current">{{ chapter?.title || '未知章节' }}</span>
@@ -228,5 +230,14 @@ const castHeroes = computed(() => {
 }
 .detail-breadcrumb-tail {
   flex: 0 1 auto;
+}
+/* 窄屏：第一个分隔斜杠「/」与紧随其后的面包屑分组绑定，避免斜杠单独留在行尾 */
+.detail-breadcrumb-middle {
+  flex: 0 1 auto;
+}
+.detail-breadcrumb-middle > span:last-child {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 </style>
