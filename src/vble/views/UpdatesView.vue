@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1206',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 12:06：《灯鱼归队》、正城与逆城、Windows 属性控制器已提交',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🔔',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 be113444f、68e92d085、90dedb599 及其附带文档，以及 docs/PROJECT_SCHEDULE.md 未提交的新增排期整理。',
+    highlights: [
+      '《灯鱼归队》：在浮铃集市收集两条线索，到棱泉小院取布信再送回；专项验证在隔离副本中进行，未从序章自然通关或验收发行包',
+      '正城与逆城：从大陆五处空地随机选一处出现，两城各有一条剧情，不分先后；逆城剧情要求当前队长达到 120 级',
+      'Windows 属性控制器：独立配置标签最多 9 个，切换前备份存档；已用隔离档核验，Windows 实机待验',
+      '修正 world_sparkles.gd 等处的动态表常量，提交说明称其会阻塞启动和进入世界地图',
+      '排期新增架空支线《谁替我应了声》，地点为萨给特城，在开发中，尚无对应提交',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1157',
     version: 'game-2026-12-26',
     date: '2026-12-26',
