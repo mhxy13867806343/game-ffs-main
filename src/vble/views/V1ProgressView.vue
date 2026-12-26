@@ -421,10 +421,11 @@
     <!-- 12-26 回归 -->
     <section class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
       <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>🧪</span> 12-26 一代桌面回归接续</h2>
-      <p class="text-xs text-gray-400">依据 <code>codex/world-20261215</code> 提交 <code>0c7501089</code>、<code>da83efa91</code> 与 <code>docs/CODEX_2026-12-26.md</code>、<code>docs/PROJECT_SCHEDULE.md</code> 整理。两条提交只改文档，无游戏代码变更。</p>
+      <p class="text-xs text-gray-400">依据 <code>codex/world-20261215</code> 提交 <code>0c7501089</code>、<code>da83efa91</code>、<code>de58af394</code> 与 <code>docs/CODEX_2026-12-26.md</code>、<code>docs/PROJECT_SCHEDULE.md</code> 整理。三条提交只改文档，无游戏代码变更。</p>
       <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">07:17</span><span><strong class="text-white">恢复回归，第 22 批中止，第 23 批开始</strong>：提交 <code>0c7501089</code>「记录一代回归续测、龙栖岭泉水两种结算及烬堡存档复核」。始源神殿北门复验通过；第 19 批混沌言昭战前档的副本复验击败终敌并看到 END，这两项单列，不计正式轮次。第 22 批前 2 步通过，第 3 步在龙栖岭恢复泉中止：队伍当时无需恢复，旧测试脚本却固定要求扣一顶帐篷，该批不计入全量。隔离测试脚本改为按点按前的实际伤势判定后，两份存档复验通过：无需恢复时帐篷 3 → 3，受损时 HP +137、MP +56，帐篷 3 → 2。07:12:35 第 23 批从空档启动，07:16:58 主线 7/50、专项 0/168，已通过上次停测的烬堡。</span></li>
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">08:04</span><span><strong class="text-white">第 23 批终战失利，定时接续定于 11:00</strong>：提交 <code>da83efa91</code>「记录第23批终战与上海时间11点定时接续安排」。第 23 批主线 48/50，第 49 步混沌言昭战败，07:37:47 队列退出，没有整轮新增。用背包现有装备补齐空槽后的第一次复验仍战败。按排期，12 月 26 日 11:00（上海时间）首次接续，之后每 10 分钟检查一次，11:00 前暂停测试。正式全量回归仍为 3/100，独立连续通关仍为 0/100。未改动游戏代码、难度或玩家存档，未做实窗画面和试听验收。</span></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:18</span><span><strong class="text-white">第 23 批终战四次复验均战败，第 24 批启动</strong>：提交 <code>de58af394</code>「记录第23批终战复验和第24批定时接续」。11:08 首次定时接续，从第 23 批第 48 步同一战前档分别尝试末段集中进攻、转职站前排、调整复活分工和全员忍术，四次都战败，不计入正式轮次。第三阶段本体每次有效行动后恢复 500 HP，主力倒下时伤害不足；集中进攻一轮最低记录到 1036 HP，随后又回升，尚未找到该档的稳定打法。11:18:09 第 24 批空档队列启动，沿用原有判定，未采用失败的复验策略；11:18:39 首步仍在等待另一隔离项目导入结束、释放引擎锁。正式全量回归仍为 3/100，独立新档仍为 0/100。</span></li>
       </ul>
     </section>
 

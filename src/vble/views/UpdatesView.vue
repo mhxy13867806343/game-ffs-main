@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1118',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 11:18：第 23 批终战四次复验均战败，第 24 批启动',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 提交 de58af394 与 docs/CODEX_2026-12-26.md 整理。该提交仅改文档，无游戏代码变更。正式全量回归仍为 3/100，独立新档仍为 0/100。',
+    highlights: [
+      '11:08 首次定时接续，从第 23 批第 48 步同一战前档复验混沌言昭',
+      '分别尝试末段集中进攻、转职站前排、调整复活分工和全员忍术，四次都战败，不计入正式轮次',
+      '第三阶段本体每次有效行动后恢复 500 HP；集中进攻一轮最低记录到 1036 HP 后又回升，尚未找到该档稳定打法',
+      '11:18:09 第 24 批空档队列启动，沿用原有判定；11:18:39 首步仍在等待另一隔离项目释放引擎锁',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-0804',
     version: 'game-2026-12-26',
     date: '2026-12-26',
