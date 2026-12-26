@@ -3,22 +3,23 @@
     <!-- 头部横幅 -->
     <div class="header-card p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-red-950/80 via-slate-900/90 to-purple-950/80 border border-red-500/30 shadow-[0_0_35px_rgba(239,68,68,0.15)] relative overflow-hidden">
       <div class="absolute -right-16 -top-16 w-56 h-56 bg-red-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2 mb-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-300 font-mono font-bold text-xs border border-red-500/30">
+      <div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-300 font-mono font-bold text-xs border border-red-500/30 max-w-full break-words leading-snug">
               VBLE World Bosses, VOL.03 Boss Sheet &amp;VOL.18/19 Reaper Studio v2.2.371
             </span>
-            <span class="text-xs text-gray-400">首领攻坚全鉴、复利削减契约、冥界死神殉爆与终焉首领破限处决</span>
+            <span class="text-xs text-gray-400 leading-snug">首领攻坚全鉴、复利削减契约、冥界死神殉爆与终焉首领破限处决</span>
           </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            <span>👹</span> {{ bossTacticsList.length }} 柱世界首领 AI 状态机、多阶段转相机制与狂暴绝境断路工坊
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-start gap-2 leading-snug">
+            <span class="shrink-0">👹</span>
+            <span class="min-w-0">{{ bossTacticsList.length }} 柱世界首领 AI 状态机、多阶段转相机制与狂暴绝境断路工坊</span>
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
             收录风之神殿翼手龙、卡尔纳克液态火焰、大桥死斗，乃至神龙大海啸、欧米茄与终焉虚空首领破限处决工坊。全息实装狂暴破盾、连携机制与针对克制沙盘。
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+        <div class="flex flex-wrap items-center gap-2 self-start xl:self-auto xl:max-w-[460px] xl:justify-end">
           <n-button
             type="info"
             size="medium"

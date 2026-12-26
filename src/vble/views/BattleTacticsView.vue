@@ -3,16 +3,17 @@
     <!-- 头部横幅 -->
     <div class="header-card p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-cyan-950/80 via-slate-900/90 to-blue-950/80 border border-cyan-500/30 shadow-[0_0_35px_rgba(6,182,212,0.2)] relative overflow-hidden">
       <div class="absolute -right-16 -top-16 w-56 h-56 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2 mb-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-mono font-bold text-xs border border-cyan-500/30">
+      <div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-mono font-bold text-xs border border-cyan-500/30 max-w-full break-words leading-snug">
               VBLE Omni ATB Synergy, 16-Boss Turn Limit &amp; Slime/RPS Contract Studio v2.2.361
             </span>
-            <span class="text-xs text-gray-400">实战战术法则、{{ boss16BaseTable.length }} 首领回合上限、三软泥320穿透与ATB时序工坊</span>
+            <span class="text-xs text-gray-400 leading-snug">实战战术法则、{{ boss16BaseTable.length }} 首领回合上限、三软泥320穿透与ATB时序工坊</span>
           </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            <span>⚔️</span> 全域 ATB 动态时间流逝、连携技帧数对齐与极限破防战术工坊
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-start gap-2 leading-snug">
+            <span class="shrink-0">⚔️</span>
+            <span class="min-w-0">全域 ATB 动态时间流逝、连携技帧数对齐与极限破防战术工坊</span>
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
             解析越级宝箱挑战的严苛回合惩罚公式、史莱姆绝对闪避机制、ATB动态微秒时滞时钟调度、以及 {{ elementOptions.length }} 大属性元素连锁爆发、四相连续魔与时钟倍频过载推演沙盘。
@@ -37,7 +38,7 @@
             </router-link>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+        <div class="flex flex-wrap items-center gap-2 self-start xl:self-auto xl:max-w-[460px] xl:justify-end">
           <n-button
             type="primary"
             size="medium"

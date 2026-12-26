@@ -3,16 +3,17 @@
     <!-- 头部横幅 -->
     <div class="header-card p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-purple-950/80 via-slate-900/90 to-indigo-950/80 border border-purple-500/30 shadow-[0_0_35px_rgba(168,85,247,0.18)] relative overflow-hidden">
       <div class="absolute -right-16 -top-16 w-56 h-56 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2 mb-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 font-mono font-bold text-xs border border-purple-500/30">
+      <div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 font-mono font-bold text-xs border border-purple-500/30 max-w-full break-words leading-snug">
               VBLE Celestial Singularity, {{ voidCastleBossesList.length }} Void Castle Bosses &amp; Sol Invictus Studio v2.2.360
             </span>
-            <span class="text-xs text-gray-400">虚空城堡{{ void23BossesList.length }}首领参数总表与终焉星体引力矩阵</span>
+            <span class="text-xs text-gray-400 leading-snug">虚空城堡{{ void23BossesList.length }}首领参数总表与终焉星体引力矩阵</span>
           </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            <span>🪐</span> 虚空天体：次元之隙 {{ voidStagesList.length }} 阶与 {{ solarPlanetsList.length }} 大星体引力工坊
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-start gap-2 leading-snug">
+            <span class="shrink-0">🪐</span>
+            <span class="min-w-0">虚空天体：次元之隙 {{ voidStagesList.length }} 阶与 {{ solarPlanetsList.length }} 大星体引力工坊</span>
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
             探索虚空城堡{{ voidStagesList.length }}层湮灭空间、已收录始源元素共鸣，以及已收录行星对战场环境的星体引力修正。全息实装引力场动态演算沙盘与奇点坍缩机制。
@@ -37,7 +38,7 @@
             </router-link>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+        <div class="flex flex-wrap items-center gap-2 self-start xl:self-auto xl:max-w-[460px] xl:justify-end">
           <n-button
             type="warning"
             size="medium"

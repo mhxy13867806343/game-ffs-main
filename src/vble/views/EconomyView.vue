@@ -3,22 +3,23 @@
     <!-- 头部横幅 -->
     <div class="header-card p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-amber-950/80 via-slate-900/90 to-yellow-950/80 border border-amber-500/30 shadow-[0_0_35px_rgba(245,158,11,0.18)] relative overflow-hidden">
       <div class="absolute -right-16 -top-16 w-56 h-56 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2 mb-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-mono font-bold text-xs border border-amber-500/30">
+      <div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-mono font-bold text-xs border border-amber-500/30 max-w-full break-words leading-snug">
               VBLE Economy, Legendary v1 Schema &amp; Gil Toss Contract Studio v2.2.363
             </span>
-            <span class="text-xs text-gray-400">宏观经济、传奇藏品v1校验、掷金击公式与黑市拍卖行</span>
+            <span class="text-xs text-gray-400 leading-snug">宏观经济、传奇藏品v1校验、掷金击公式与黑市拍卖行</span>
           </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            <span>⚗️</span> 跨界时空黑市汇率平抑、吉尔金币熔断与太古拍卖行工坊
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-start gap-2 leading-snug">
+            <span class="shrink-0">⚗️</span>
+            <span class="min-w-0">跨界时空黑市汇率平抑、吉尔金币熔断与太古拍卖行工坊</span>
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
             从全境五阶商业城邦贸易物价指数，到隐士洞窟的 {{ tailDefinitions.length }} 色尾巴神器传承兑换、药剂师两两调合的质变炼金体系，乃至穿梭次元裂隙的黑市多币种竞拍行。全息实装多模态动态模拟沙盘。
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+        <div class="flex flex-wrap items-center gap-2 self-start xl:self-auto xl:max-w-[460px] xl:justify-end">
           <n-button
             type="error"
             size="medium"

@@ -4,22 +4,23 @@
     <div class="header-card p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-blue-950/70 via-slate-900/90 to-purple-950/70 border border-cyan-500/30 shadow-[0_0_35px_rgba(6,182,212,0.2)] relative overflow-hidden">
       <div class="absolute -right-12 -top-12 w-56 h-56 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
       <div class="absolute left-1/3 -bottom-16 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2 mb-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-mono font-bold text-xs border border-cyan-500/30">
+      <div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-mono font-bold text-xs border border-cyan-500/30 max-w-full break-words leading-snug">
               VBLE Story, 30Ch-to-44Beats Bridge &amp; VOL.01/10/24 Contract Studio v2.2.369
             </span>
-            <span class="text-xs text-gray-400">光暗双线叙事、时空因果与创世神纪推演</span>
+            <span class="text-xs text-gray-400 leading-snug">光暗双线叙事、时空因果与创世神纪推演</span>
           </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            <span>📖</span> 史诗编年史：光与暗双线 {{ chapters.length }} 章节与创世神纪工坊
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-start gap-2 leading-snug">
+            <span class="shrink-0">📖</span>
+            <span class="min-w-0">史诗编年史：光与暗双线 {{ chapters.length }} 章节与创世神纪工坊</span>
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
             纵览从始源神殿晶石破裂、光暗双线各自探索、到全 {{ mainStoryBeatsList.length }} 节拍主线全域雷达导航、真实居民弱引用标记系统、{{ allEndingsList.length }} 大终焉宿命与太古多元创世神纪推演沙盘。
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+        <div class="flex flex-wrap items-center gap-2 self-start xl:self-auto xl:max-w-[460px] xl:justify-end">
           <n-button
             type="warning"
             size="medium"
