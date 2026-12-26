@@ -1,9 +1,9 @@
 <template>
   <div class="max-w-7xl mx-auto px-3 sm:px-4 py-6 sm:py-8 space-y-6 min-h-[calc(100vh-120px)]">
     <!-- 面包屑导航与页眉 -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
-      <div>
-        <div class="flex items-center gap-2 text-xs text-gray-400 mb-1">
+    <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
+      <div class="min-w-0 flex-1">
+        <div class="flex flex-wrap items-center gap-2 text-xs text-gray-400 mb-1">
           <router-link to="/vble" class="hover:text-cyan-400 transition-colors">首页</router-link>
           <span>/</span>
           <button
@@ -24,14 +24,14 @@
             <span class="text-amber-300 truncate max-w-xs">未找到档案</span>
           </template>
         </div>
-        <div class="flex items-center gap-2 mb-1">
-          <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 max-w-full break-words leading-snug">
             VBLE Operations Matrix, Event Calendar &amp; Welfare Redemption Studio v2.2.338
           </span>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-black text-white text-glow-cyan flex items-center gap-2">
-          <span>📢 单机档案、全域编年史、时空战报广播与去中心化签名工坊</span>
-          <n-tag size="small" type="primary" round strong>全域官方存档</n-tag>
+        <h1 class="text-2xl sm:text-3xl font-black text-white text-glow-cyan flex flex-wrap items-start gap-2 leading-snug">
+          <span class="min-w-0 break-words">📢 单机档案、全域编年史、时空战报广播与去中心化签名工坊</span>
+          <n-tag size="small" type="primary" round strong class="shrink-0 mt-0.5">全域官方存档</n-tag>
         </h1>
         <p class="text-xs sm:text-sm text-gray-400 mt-1">
           掌握双月宇宙核心版本发布、大秘境通关攻略、世界风土志、单机特典特权、四界世界线编年史推演与时空战报广播签名架构
@@ -39,7 +39,7 @@
       </div>
 
       <!-- 右侧快捷跳转 (更新日志 / 功能规划 / 战报广播 / 编年史沙盘) -->
-      <div class="news-quick-actions flex items-center gap-2 shrink-0 flex-wrap">
+      <div class="news-quick-actions flex flex-wrap items-center gap-2 self-start xl:self-auto xl:max-w-[460px] xl:justify-end">
         <n-button
           type="success"
           size="small"

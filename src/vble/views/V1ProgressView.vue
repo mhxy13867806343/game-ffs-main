@@ -3,22 +3,23 @@
     <!-- 顶部横幅 -->
     <div class="header-card p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-blue-950/60 via-slate-900/80 to-emerald-950/60 border border-emerald-500/30 shadow-[0_0_30px_rgba(16,185,129,0.15)] relative overflow-hidden">
       <div class="absolute -right-12 -top-12 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2 mb-2 flex-wrap">
-            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono font-bold text-xs border border-emerald-500/30">
+      <div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono font-bold text-xs border border-emerald-500/30 max-w-full break-words leading-snug">
               GENERATION I · DEV PROGRESS
             </span>
-            <span class="text-xs text-gray-400">整理日期：2026-12-26（上海时间）</span>
+            <span class="text-xs text-gray-400 leading-snug">整理日期：2026-12-26（上海时间）</span>
           </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            <span>📗</span> 一代开发进度纪要
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-start gap-2 leading-snug">
+            <span class="shrink-0">📗</span>
+            <span class="min-w-0">一代开发进度纪要</span>
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-3xl leading-relaxed">
             一代（第 1–30 章光暗合流主线）已基本完成收尾。本页汇总一代最近几天（12-21、12-22）、12-23 与 12-24 上午的开发进展、收口决策和后续验收安排。内容依据游戏仓库的提交记录、<code>docs/PROJECT_SCHEDULE.md</code> 与 <code>docs/V1_TO_V2_SCOPE_CUT_AND_HANDOFF_2026-12-23.md</code> 整理，只记录已发生的开发事实。
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+        <div class="flex flex-wrap items-center gap-2 self-start xl:self-auto xl:max-w-[460px] xl:justify-end">
           <router-link to="/vble/v2">
             <n-button type="primary" size="medium" round class="shadow-md font-bold">
               <template #icon><span>🚀</span></template>

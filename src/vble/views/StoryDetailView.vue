@@ -37,8 +37,8 @@
       <!-- 章节头图名片卡片 -->
       <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-slate-900 via-cyan-950/70 to-slate-900 border border-cyan-500/40 shadow-[0_0_30px_rgba(6,182,212,0.18)] relative overflow-hidden">
         <div class="absolute -right-12 -top-12 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div class="space-y-3 max-w-2xl">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-2xl min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-mono">
                 STAGE {{ chapter.index !== undefined ? chapter.index : 'HISTORIC' }}
@@ -51,7 +51,7 @@
               </span>
             </div>
 
-            <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight flex items-center gap-3">
+            <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight break-words">
               <span>{{ chapter.title }}</span>
             </h1>
 
@@ -68,7 +68,7 @@
           </div>
 
           <!-- 右侧秘境与守关首领 -->
-          <div class="p-5 rounded-xl bg-slate-950/80 border border-slate-700 text-left md:text-right space-y-3 min-w-[220px]">
+          <div class="p-5 rounded-xl bg-slate-950/80 border border-slate-700 text-left lg:text-right space-y-3 w-full lg:w-auto lg:min-w-[220px] lg:max-w-[320px] shrink-0">
             <div>
               <div class="text-xs text-slate-400">关卡核心秘境</div>
               <div class="text-sm font-bold text-cyan-300 mt-0.5">{{ chapter.dungeon_name || '未收录' }}</div>

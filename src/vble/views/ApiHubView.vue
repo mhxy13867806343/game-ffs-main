@@ -3,20 +3,21 @@
     <!-- 顶部横幅 -->
     <div class="p-5 sm:p-7 rounded-2xl bg-gradient-to-r from-cyan-950/70 via-slate-900/90 to-violet-950/70 border border-cyan-500/30 shadow-[0_0_35px_rgba(6,182,212,0.18)] relative overflow-hidden">
       <div class="absolute -right-12 -top-12 w-56 h-56 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2 mb-2 flex-wrap">
-            <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-mono font-bold text-xs border border-cyan-500/30">TINYAI API HUB</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-300 text-xs font-bold border border-violet-500/30">天气 · IP · 城市 · 音乐</span>
+      <div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-mono font-bold text-xs border border-cyan-500/30 max-w-full break-words leading-snug">TINYAI API HUB</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-300 text-xs font-bold border border-violet-500/30 max-w-full break-words leading-snug">天气 · IP · 城市 · 音乐</span>
           </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            <span>🛰️</span> 天气 · 音乐 · 实用接口中心
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-start gap-2 leading-snug">
+            <span class="shrink-0">🛰️</span>
+            <span class="min-w-0">天气 · 音乐 · 实用接口中心</span>
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-3xl leading-relaxed">
             接入 TinyAI 开放接口：自动识别访客 IP 与所在城市、展示实时天气；内置网易云音乐播放器（搜索、排行榜、歌单、歌词、背景音乐），并汇总每日一句、历史上的今天、农历黄历、新闻、壁纸、免费游戏与热榜等实用数据。
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+        <div class="flex flex-wrap items-center gap-2 self-start xl:self-auto xl:max-w-[460px] xl:justify-end">
           <router-link to="/vble"><n-button type="info" size="medium" round secondary>← 返回一代首页</n-button></router-link>
           <a href="https://api.tinyaii.cn/" target="_blank" rel="noopener noreferrer" class="no-underline">
             <n-button size="medium" round quaternary>TinyAI 接口站 ↗</n-button>
