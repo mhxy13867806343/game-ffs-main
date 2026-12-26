@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1956',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 19:56：排期新增酆都冥案多难度实战、开局角色头像对照与游戏辅助扩展',
+    category: 'maps',
+    categoryName: '一代游戏开发进度',
+    icon: '🗺️',
+    tagType: 'info',
+    description: '依据 docs/PROJECT_SCHEDULE.md 在 19:56 的未提交更新整理。这三行排期仍未提交，也没有对应的完成或验收记录。',
+    highlights: [
+      '酆都冥案多难度实战：用户要求实跑其余难度，换多种队伍检查怪物与首领，遇到失衡直接修复',
+      '分开核对普通怪初级和高级、全局剧情模式、困难试炼与星穹极难，并验证战斗、两种取证顺序、还阳与读档',
+      '开局角色头像对照：玩家指出选人页的简化像素头像与网站角色图不符，待收到提供的原图或多人合集后再逐一核对；当前尚未替换头像',
+      '游戏辅助扩展：延续经验档位，战斗金币、职业 AP、普通掉率可各自选档，金币保底、物攻与魔攻保底可独立调节',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1952',
     version: 'game-2026-12-26',
     date: '2026-12-26',
