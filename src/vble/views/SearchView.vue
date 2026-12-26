@@ -147,9 +147,9 @@
           </div>
         </div>
 
-        <div class="mt-3 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-gray-500">
-          <span>标识: {{ res.key }}</span>
-          <span class="flex items-center gap-2">
+        <div class="mt-3 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-gray-500">
+          <span class="min-w-0 break-all">标识: {{ res.key }}</span>
+          <span class="flex flex-wrap items-center gap-2 shrink-0">
             <span class="text-cyan-400 font-medium group-hover:underline">点击展开详情 ➔</span>
             <router-link
               v-if="res.sourcePath"
