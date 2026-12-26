@@ -10,8 +10,10 @@
         </router-link>
         <span class="text-slate-500">/</span>
         <span class="text-sm font-bold text-teal-300">Godot 开发通知详单</span>
-        <span class="text-slate-500">/</span>
-        <span class="text-sm font-mono text-amber-300 font-bold truncate">{{ notice?.title || '未知条目' }}</span>
+        <span class="detail-breadcrumb-tail inline-flex items-center gap-3 min-w-0 max-w-full">
+          <span class="text-slate-500 shrink-0">/</span>
+          <span class="text-sm font-mono text-amber-300 font-bold truncate detail-breadcrumb-current">{{ notice?.title || '未知条目' }}</span>
+        </span>
       </div>
       <span class="px-2.5 py-1 rounded bg-teal-500/20 text-teal-300 text-xs font-mono font-bold border border-teal-500/40">
         DEV NOTICE ARCHIVE
@@ -117,3 +119,14 @@ const siblingNotices = computed(() => {
   return getGodotNoticesByCategory(notice.value.category)
 })
 </script>
+
+<style scoped>
+/* 390px 等窄屏：第二个分隔斜杠「/」与当前条目名称绑定为一组，避免换行时斜杠单独落在行首或长标题溢出卡片右侧 */
+.detail-breadcrumb-current {
+  max-width: 100%;
+  min-width: 0;
+}
+.detail-breadcrumb-tail {
+  flex: 0 1 auto;
+}
+</style>

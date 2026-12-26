@@ -10,8 +10,10 @@
         </router-link>
         <span class="text-slate-500">/</span>
         <span class="text-sm font-bold text-emerald-300">道具独立档案</span>
-        <span class="text-slate-500">/</span>
-        <span class="text-sm font-mono text-amber-300 font-bold truncate detail-breadcrumb-current">{{ item?.name || '未知道具' }}</span>
+        <span class="detail-breadcrumb-tail inline-flex items-center gap-3 min-w-0 max-w-full">
+          <span class="text-slate-500 shrink-0">/</span>
+          <span class="text-sm font-mono text-amber-300 font-bold truncate detail-breadcrumb-current">{{ item?.name || '未知道具' }}</span>
+        </span>
       </div>
       <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 text-xs font-mono font-bold border border-emerald-500/40">
         ITEM ARCHIVE
@@ -109,5 +111,14 @@ const item = computed(() => allItems.value.find((entry: any) => String(entry.id)
   .item-detail-effect {
     color: #065f46 !important;
   }
+}
+
+/* 390px 等窄屏：第二个分隔斜杠「/」与当前条目名称绑定为一组，避免换行时斜杠单独落在行首或长标题溢出卡片右侧 */
+.detail-breadcrumb-current {
+  max-width: 100%;
+  min-width: 0;
+}
+.detail-breadcrumb-tail {
+  flex: 0 1 auto;
 }
 </style>

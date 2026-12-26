@@ -11,9 +11,11 @@
         </router-link>
         <span class="text-slate-500">/</span>
         <span class="text-sm font-bold text-cyan-300">技术白皮书独立阅览室</span>
-        <span class="text-slate-500">/</span>
-        <span class="text-sm font-mono text-amber-300 font-bold">
+        <span class="detail-breadcrumb-tail inline-flex items-baseline gap-3 min-w-0 max-w-full">
+          <span class="text-slate-500 shrink-0">/</span>
+          <span class="text-sm font-mono text-amber-300 font-bold break-words detail-breadcrumb-current">
           VOL.{{ String(doc?.volume || 0).padStart(2, '0') }} {{ doc?.title?.split('(')[0]?.trim() || docCode }}
+        </span>
         </span>
       </div>
       <div class="flex flex-wrap items-center gap-2">
@@ -900,5 +902,14 @@ onMounted(() => {
   :deep(.markdown-body a.wp-studio-link:hover) {
     color: #0c4a6e;
   }
+}
+
+/* 390px 等窄屏：第二个分隔斜杠「/」与当前条目名称绑定为一组，避免换行时斜杠单独落在行首或长标题溢出卡片右侧 */
+.detail-breadcrumb-current {
+  max-width: 100%;
+  min-width: 0;
+}
+.detail-breadcrumb-tail {
+  flex: 0 1 auto;
 }
 </style>

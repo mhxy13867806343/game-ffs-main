@@ -10,8 +10,10 @@
         </router-link>
         <span class="text-slate-500">/</span>
         <span class="text-sm font-bold text-amber-300">神装全息独立档案</span>
-        <span class="text-slate-500">/</span>
-        <span class="text-sm font-mono text-cyan-300 font-bold truncate">{{ equip?.name || '未知神装' }}</span>
+        <span class="detail-breadcrumb-tail inline-flex items-center gap-3 min-w-0 max-w-full">
+          <span class="text-slate-500 shrink-0">/</span>
+          <span class="text-sm font-mono text-cyan-300 font-bold truncate detail-breadcrumb-current">{{ equip?.name || '未知神装' }}</span>
+        </span>
       </div>
       <span class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 text-xs font-mono font-bold border border-amber-500/40">
         VBLE ARMORY ARCHIVE
@@ -229,3 +231,14 @@ const equip = computed<EquipmentDetailModel | null>(() => {
   return null
 })
 </script>
+
+<style scoped>
+/* 390px 等窄屏：第二个分隔斜杠「/」与当前条目名称绑定为一组，避免换行时斜杠单独落在行首或长标题溢出卡片右侧 */
+.detail-breadcrumb-current {
+  max-width: 100%;
+  min-width: 0;
+}
+.detail-breadcrumb-tail {
+  flex: 0 1 auto;
+}
+</style>
