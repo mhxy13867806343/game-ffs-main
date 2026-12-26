@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1846',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 18:46：章节支图铺设地表并接入十七场自选战，狭缝王座残影加入第四战',
+    category: 'maps',
+    categoryName: '一代游戏开发进度',
+    icon: '🗺️',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 dedf5bc0d、971eac20b、3160307c8，以及 docs/WAYSIDE_SEASONS.md、docs/CHARACTER_APPEARANCE_SELECTION.md 的未提交更新整理。这些提交均未附带复测记录。',
+    highlights: [
+      '七处章节支图新增地表、地标与可通行碰撞边界：沙月排水道、风化石林、影乡寄生石窟、半面镜殿、双界交界原野、原初祭坛、魔炮阵线',
+      '七处支图接入十七场自选战。再战首领按独立编号展示；支图选战只负责出战，奖励、图鉴和返图交给普通胜利流程',
+      '狭缝王座残影加入城堡第四战：吉尔伽美什生命降到约 55% 现出四臂后，盗贼手动偷盗可一次性取得源氏之盔；击败后残影永久消失',
+      '上述三处的地图宿主挂接仍在本地修改，尚未提交',
+      '人间四季见闻文档把滑车钉子由铜钉改为铁钉，并补上 2026-12-26 的隔离验证记录；未跑完整主线，也未做画面人工验收',
+      '开局选角说明改为现有 34 位各有一套五件专属装备，另有 27 位等待素材；旧档不补发。该文档尚未提交',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1836',
     version: 'game-2026-12-26',
     date: '2026-12-26',
