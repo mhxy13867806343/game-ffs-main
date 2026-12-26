@@ -4091,8 +4091,8 @@ func get_next_upgrade_cost() -&gt; int:
 
     <!-- Godot 4.6 LTS 核心实机代码展台 (三 Tab 切换) -->
     <div class="p-6 rounded-2xl bg-[#090d16] border border-slate-800 space-y-3">
-      <div class="flex items-center justify-between flex-wrap gap-2">
-        <div class="flex items-center gap-2">
+      <div class="boss-core-src-head flex items-center justify-between flex-wrap gap-2">
+        <div class="boss-core-src-title flex items-center gap-2">
           <span class="text-base">📜</span>
           <span class="font-mono text-sm font-bold text-rose-400">
             Godot 4.6 LTS 史诗首领机制与双核协同引擎架构
@@ -4394,7 +4394,7 @@ func get_next_upgrade_cost() -&gt; int:
       <div class="p-5 rounded-xl bg-slate-950 border border-slate-800 space-y-4 relative z-10">
         <div class="studio-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
-            <div class="flex items-center gap-2">
+            <div class="spec-src-title flex items-center gap-2">
               <span class="text-xs font-bold text-rose-300 font-mono">GODOT 4.6 LTS ARCHITECTURE SPEC</span>
               <span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">纯粹 RefCounted 离线解算</span>
             </div>
@@ -4905,7 +4905,7 @@ func get_next_upgrade_cost() -&gt; int:
       <!-- Godot 4.6 LTS 源码展台 -->
       <div class="space-y-3 bg-slate-950/80 p-4 rounded-xl border border-slate-800">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
-          <div class="flex items-center gap-2">
+          <div class="drop-src-title flex items-center gap-2">
             <span class="text-xs font-bold text-gray-300 font-mono">GODOT 4.6 LTS RAID BREAKER ENGINE</span>
             <n-tag size="small" type="error" round>res://scripts/combat/boss/</n-tag>
           </div>
@@ -7450,6 +7450,68 @@ function bosAcShStart() {
   }
   .src-tabs-row > .n-button {
     flex-shrink: 0;
+  }
+}
+
+/* 390px 等窄屏：源码展台标题「GODOT 4.6 LTS RAID BREAKER ENGINE」与右侧路径徽标同一行，标题被挤成 3～5 行竖排；
+   窄屏改为上下排列，标题占满整行，路径徽标保持单行 */
+@media (max-width: 639px) {
+  .drop-src-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .drop-src-title > span {
+    max-width: 100%;
+  }
+  .drop-src-title > .n-tag,
+  .drop-src-title > .n-tag :deep(.n-tag__content) {
+    flex-shrink: 0;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+}
+
+/* 390px 等窄屏：「Godot 4.6 LTS 史诗首领机制与双核协同引擎架构」标题被右侧「纯读安全 · 零内存泄漏」标签挤窄、折成 3 行；
+   图标 📜 留在标题首行左侧，标签换到标题下方 */
+@media (max-width: 639px) {
+  .boss-core-src-title {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    row-gap: 0.375rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .boss-core-src-title > span.font-mono {
+    min-width: 0;
+  }
+  .boss-core-src-title > .n-tag {
+    grid-column: 2;
+    justify-self: start;
+    white-space: nowrap;
+  }
+  .boss-core-src-head > .src-tabs-row {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+/* 390px 等窄屏：底层脚本契约矩阵「GODOT 4.6 LTS ARCHITECTURE SPEC」与右侧「纯粹 RefCounted 离线解算」徽标同一行，标题被挤成 2 行；
+   窄屏改为上下排列，标题与徽标各占一行并保持单行 */
+@media (max-width: 639px) {
+  .spec-src-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .spec-src-title > span {
+    max-width: 100%;
+    white-space: nowrap;
   }
 }
 </style>

@@ -1476,9 +1476,9 @@
 
       <!-- Godot 4.6 LTS 源码展台 (3 Tabs) -->
       <div class="space-y-3 bg-slate-950/70 p-4 sm:p-5 rounded-xl border border-slate-800">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+        <div class="badge-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
-            <div class="flex items-center gap-2">
+            <div class="badge-src-title flex items-center gap-2">
               <span class="text-[10px] font-mono bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/30">
                 GODOT 4.6 LTS BROADCAST ENGINE
               </span>
@@ -1689,7 +1689,7 @@
       <!-- Godot 4.6 LTS 源码展台 -->
       <div class="space-y-3 bg-slate-950/80 p-4 rounded-xl border border-slate-800">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
-          <div class="flex items-center gap-2">
+          <div class="drop-src-title flex items-center gap-2">
             <span class="text-xs font-bold text-gray-300 font-mono">GODOT 4.6 LTS OPERATIONS ENGINE</span>
             <n-tag size="small" type="success" round>res://scripts/network/operations/</n-tag>
           </div>
@@ -3565,6 +3565,58 @@ const copyOperationsScript = () => {
   .news-quick-actions {
     padding-right: 36px;
     box-sizing: border-box;
+  }
+}
+
+/* 390px 等窄屏：源码展台标题「GODOT 4.6 LTS OPERATIONS ENGINE」与右侧路径徽标同一行，标题被挤成 3～5 行竖排；
+   窄屏改为上下排列，标题占满整行，路径徽标保持单行 */
+@media (max-width: 639px) {
+  .drop-src-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .drop-src-title > span {
+    max-width: 100%;
+  }
+  .drop-src-title > .n-tag,
+  .drop-src-title > .n-tag :deep(.n-tag__content) {
+    flex-shrink: 0;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+}
+
+/* 源码展台「GODOT 4.6 LTS BROADCAST ENGINE」徽标与标题同一行：徽标在窄屏及 768/1024px 被挤成 2～4 行，标题也被挤窄。
+   徽标保持单行不收缩；≤639px 徽标与标题改为上下排列；640–1279px 标题组与右侧页签组改为上下排列，页签行允许换行 */
+.badge-src-title > span:first-child {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (max-width: 639px) {
+  .badge-src-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .badge-src-title > span:last-child {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+@media (min-width: 640px) and (max-width: 1279px) {
+  .badge-src-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .badge-src-head > .src-tabs-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
   }
 }
 </style>
