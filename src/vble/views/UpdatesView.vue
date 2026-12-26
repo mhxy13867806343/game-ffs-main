@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1629',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 16:29：第 28 批主线 50/50 通过，专项终战失利后正在复验',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🧪',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 本地提交 c2bc0aacf、docs/CODEX_2026-12-26.md，以及 docs/PROJECT_SCHEDULE.md 未提交的新增排期整理。',
+    highlights: [
+      '第 28 批主线首次通过 50/50：终战、END、第 30 槽写盘与冷读均通过',
+      '专项测试通过 17/168，第 18 项的重复掉落折叠已通过，随后混沌言昭战团灭，没有产生专项结局和写盘凭证',
+      '用第 48 步存档副本调整打法，首测仍战败；第二次改为后排在终段优先使用土遁，16:26 已进入队列，记录时尚无结果',
+      '复验和各项校验全部通过后才会接续第 29 批；正式全量回归仍为 3/100，独立通关仍为 0/100',
+      '排期新增多会话接续：33 个原会话按原分工推进，每 5 分钟集中汇报一次，回归仍由原队列独占执行',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1553',
     version: 'game-2026-12-26',
     date: '2026-12-26',
