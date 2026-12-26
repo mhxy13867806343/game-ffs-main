@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1649',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 16:49：属性控制器补齐剧情与试炼怪物，修复轻甲突击残留与太阳之影重复对白',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🛠️',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 a89e9d442、ddf65228a、834065740、5e4637e8a，以及 docs/PROJECT_SCHEDULE.md 与 docs/DREAM_CHAPTER.md 未提交的更新整理。',
+    highlights: [
+      '属性控制器可选怪物身份由 197 个增至 237 个，加入太阳之影、次元城守卫、白契案首领和 EX 试炼；装备 505 条，魔法 28 个，新增身份需要同版游戏才能生效',
+      '修复轻甲突击换戴源氏护手后减伤、护盾和闪避残留',
+      '修复终章太阳之影入战时重复播放已读的开场对白',
+      '数据检查工具可展开图片路径模板，并检查跨表引用的字段，没有改动游戏内容',
+      '梦境篇说明补充：梦中队员和织梦者都不能使用「时间倒流」，醒来后仍可在原战斗中使用（未提交）',
+      '排期新增全流程内容查缺与分项补修：从序章核对至结局，目前没有对应提交或缺口清单',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1641',
     version: 'game-2026-12-26',
     date: '2026-12-26',
