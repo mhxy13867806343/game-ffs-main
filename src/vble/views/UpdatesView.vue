@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1155',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 11:55：卡文渡支线《空船也点灯》已提交，排期新增《雪夜回邮》',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🏮',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 50b89187f、docs/CARWEN_LANTERN.md，以及未提交的 docs/GENGZI_MEMORY.md 与 docs/PROJECT_SCHEDULE.md 整理。同步时该提交尚未推送到远端。',
+    highlights: [
+      '《空船也点灯》：重开航路后在卡文渡接取，查渡簿、辨岸灯、排船单，夜学渡与巡诊渡二选一，首航后可回访',
+      '该支线的专项测试在隔离副本中无窗口通过；未做从序章自然通关、窗口目视或发行包验收',
+      '《庚子·一针一线》补充隔离验证记录，存档读回、取消送信和重逢回访均已验证；代码仍未提交',
+      '排期新增架空支线《雪夜回邮》，在开发中，尚无对应提交',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1147',
     version: 'game-2026-12-26',
     date: '2026-12-26',
