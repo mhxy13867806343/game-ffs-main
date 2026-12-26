@@ -223,6 +223,25 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1937',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 19:37：开局同屏手选五人入库，排期新增预备 27 套专属装备',
+    category: 'maps',
+    categoryName: '一代游戏开发进度',
+    icon: '🗺️',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 3af3f779c「开始游戏时同屏展示全名册，手选满五人后再改名出发」，以及 docs/PROJECT_SCHEDULE.md 的未提交新增排期整理。',
+    highlights: [
+      '开局改为同屏展示现有 34 位角色，手选满 5 人后再改名、核对装备并出发；此前未提交的开局选角说明随这次提交入库',
+      '排期「开局全员同屏选五人」随这次提交写入版本库',
+      '排期（未提交）新增预备 27 套专属装备：保留现有 34 位与原有头像，先准备另外 27 套共 135 件，等上传角色素材再绑定',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1936',
     version: 'game-2026-12-26',
     date: '2026-12-26',
