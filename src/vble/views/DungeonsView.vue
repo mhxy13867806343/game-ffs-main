@@ -5507,6 +5507,53 @@ const reefTestCases = [
 </script>
 
 <style scoped>
+/* 640–860px：完整分页器（前缀统计 + 页码 + 每页条数 + 跳页）总宽超出内容区，640px 时前缀与跳页输入框被挤出视口；允许分页器换行并居中 */
+@media (min-width: 640px) and (max-width: 860px) {
+  .n-pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 4px;
+    row-gap: 6px;
+    max-width: 100%;
+  }
+
+  /* 前缀统计独占第一行，页码/翻页/每页条数/跳页保持在同一行，避免「›」或 Goto 单独掉行 */
+  :deep(.n-pagination > .n-pagination-prefix) {
+    flex: 1 0 100%;
+    justify-content: center;
+    margin: 0;
+    text-align: center;
+  }
+
+  /* 640px 附近第二行仍放不下跳页框；去掉分页项自带的 8px 左间距，改由较小的 column-gap 分隔 */
+  :deep(.n-pagination > .n-pagination-item),
+  :deep(.n-pagination > .n-select),
+  :deep(.n-pagination > .n-pagination-quick-jumper) {
+    margin-left: 0;
+  }
+}
+
+/* 641–879px：带 #header-extra 的 n-card 头部仍为单行横排，长标题被右侧按钮/标签挤成 3～6 行窄列；沿用 ≤640px 的上下排列规则 */
+@media (min-width: 641px) and (max-width: 879px) {
+  :deep(.n-card-header:has(.n-card-header__extra)) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  :deep(.n-card-header:has(.n-card-header__extra) .n-card-header__main) {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  :deep(.n-card-header:has(.n-card-header__extra) .n-card-header__extra) {
+    max-width: 100%;
+    margin-left: 0;
+    flex-wrap: wrap;
+  }
+}
+
 .dungeons-pagination-control {
   min-width: 28px;
   min-height: 28px;

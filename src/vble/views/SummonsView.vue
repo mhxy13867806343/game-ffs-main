@@ -148,17 +148,17 @@
         <div class="space-y-3.5">
           <!-- 卡片顶栏 -->
           <div class="flex items-start justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <span class="text-3xl p-2 rounded-xl bg-slate-800/80 border border-slate-700/60">{{ s.icon }}</span>
-              <div>
-                <h3 class="font-bold text-base text-amber-300 tracking-wide">{{ s.name }}</h3>
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-3xl p-2 rounded-xl bg-slate-800/80 border border-slate-700/60 shrink-0">{{ s.icon }}</span>
+              <div class="min-w-0">
+                <h3 class="font-bold text-base text-amber-300 tracking-wide break-words">{{ s.name }}</h3>
                 <div class="flex items-center gap-1.5 mt-0.5">
                   <n-tag size="tiny" :type="getElementTagType(s.element)">{{ s.element }}</n-tag>
                   <n-tag size="tiny" type="info" secondary>{{ s.rank }}</n-tag>
                 </div>
               </div>
             </div>
-            <span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30">
+            <span class="shrink-0 whitespace-nowrap px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30">
               {{ s.cost }}
             </span>
           </div>
@@ -1203,10 +1203,10 @@
             <span class="text-base">📜</span>
             <span class="font-mono text-sm font-bold text-cyan-300">Godot 4.6 LTS 核心实机算法引擎展台</span>
           </div>
-          <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800 flex-wrap">
+          <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800 flex-wrap max-w-full min-w-0">
             <button
               type="button"
-              class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
+              class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer max-w-full break-all text-left"
               :class="activeCodeTab === 'transcendence' ? 'bg-purple-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
               @click="activeCodeTab = 'transcendence'"
             >
@@ -1214,7 +1214,7 @@
             </button>
             <button
               type="button"
-              class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
+              class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer max-w-full break-all text-left"
               :class="activeCodeTab === 'descent' ? 'bg-indigo-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
               @click="activeCodeTab = 'descent'"
             >
@@ -1222,7 +1222,7 @@
             </button>
             <button
               type="button"
-              class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
+              class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer max-w-full break-all text-left"
               :class="activeCodeTab === 'odin' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
               @click="activeCodeTab = 'odin'"
             >
@@ -1230,7 +1230,7 @@
             </button>
             <button
               type="button"
-              class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
+              class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer max-w-full break-all text-left"
               :class="activeCodeTab === 'summon' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
               @click="activeCodeTab = 'summon'"
             >
@@ -1843,15 +1843,15 @@
       </div>
       <!-- SQ-01 -->
       <div class="p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div>
+        <div class="flex flex-col md:flex-row md:flex-wrap lg:flex-nowrap md:items-center justify-between gap-3">
+          <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono text-[10px] font-bold">SQ-01</span>
+              <span class="shrink-0 whitespace-nowrap px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono text-[10px] font-bold">SQ-01</span>
               <span class="text-sm font-bold text-white">海龙西尔多拉的长眠 (Dragon's Requiescat)</span>
             </div>
             <p class="text-xs text-gray-400 mt-1">在第三世界前往海盗密窟深处吊唁，海龙灵魂显现化为最高阶水属性召唤兽「西尔多拉（Syldra）」。</p>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center shrink-0">
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center min-w-0 w-full lg:w-auto lg:shrink-0">
             <div v-for="cell in sq01Sheet" :key="cell.label" class="px-2.5 py-1.5 rounded bg-slate-900 border border-slate-800">
               <div class="text-[10px] text-gray-500">{{ cell.label }}</div>
               <div class="text-[11px] font-mono font-bold text-cyan-200">{{ cell.value }}</div>
@@ -3869,6 +3869,13 @@ const sq01Sheet = [
 </script>
 
 <style scoped>
+/* 亮色模式：卡片引言使用 text-gray-400/90，未被全局 .text-gray-400 亮色覆盖命中，浅底上对比度约 2.4；对齐全局次级文字色 */
+@media (prefers-color-scheme: light) {
+  .text-gray-400\/90 {
+    color: #475569;
+  }
+}
+
 .text-glow-cyan {
   text-shadow: 0 0 12px rgba(6, 182, 212, 0.4);
 }
