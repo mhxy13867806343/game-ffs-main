@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1522',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 15:22：第 26 批因海角镇退出告警中止，第 27 批启动',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🐟',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 本地提交 eaccc3664 与 docs/CODEX_2026-12-26.md 整理。',
+    highlights: [
+      '第 26 批主线 8/50，第 9 步海角镇鱼店采购和写盘成功，但退出时出现 ObjectDB 告警；退出码虽为 0，仍不计通过',
+      '用第 8 步存档的隔离副本复验同一步骤，采购和写盘正常，退出未见告警',
+      '告警根因尚未确定，没有改动游戏或放宽判定',
+      '第 27 批已从新档启动，版本清单和 218 项用例与第 26 批一致；正式全量回归仍为 3/100，独立通关仍为 0/100',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1512',
     version: 'game-2026-12-26',
     date: '2026-12-26',
