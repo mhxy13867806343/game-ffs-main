@@ -33,16 +33,16 @@
           :href="e.href"
           class="inline-flex"
         >
-          <n-button size="small" round secondary type="info">
+          <n-button class="wp-action-entry" size="small" round secondary type="info">
             <template #icon><span>🔗</span></template>
             文中入口: {{ e.shortLabel }}
           </n-button>
         </a>
-        <n-button size="small" round secondary type="warning" @click="copyMarkdown">
+        <n-button class="wp-action-copy" size="small" round secondary type="warning" @click="copyMarkdown">
           <template #icon><span>📋</span></template>
           复制全文 Markdown
         </n-button>
-        <n-button size="small" round secondary type="primary" @click="downloadMarkdown">
+        <n-button class="wp-action-export" size="small" round secondary type="primary" @click="downloadMarkdown">
           <template #icon><span>💾</span></template>
           导出 .md 文件
         </n-button>
@@ -922,5 +922,21 @@ onMounted(() => {
   min-width: 0;
   max-width: 100%;
   overflow-wrap: anywhere;
+}
+
+/* 亮色模式：提升顶部文中入口、复制全文与导出按钮的文字对比度 */
+@media (prefers-color-scheme: light) {
+  .wp-action-entry.n-button,
+  .wp-action-entry.n-button :deep(.n-button__content) {
+    color: #075985 !important;
+  }
+  .wp-action-copy.n-button,
+  .wp-action-copy.n-button :deep(.n-button__content) {
+    color: #92400e !important;
+  }
+  .wp-action-export.n-button,
+  .wp-action-export.n-button :deep(.n-button__content) {
+    color: #1e40af !important;
+  }
 }
 </style>

@@ -1795,7 +1795,7 @@
             </tbody>
           </table></div>
           <div class="text-gray-300 leading-relaxed">滑动控件与显示范围（以校正后源码为准，不是白皮书公式）：</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div class="overflow-x-auto"><table class="m-scroll-table m-scroll-controls w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">控件 / 显示</th><th class="py-1 pr-2">源码行为</th><th class="py-1 pr-2">说明</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">受调合目标基础等级</td><td class="py-1 pr-2">滑杆 1～99，默认 52</td><td class="py-1 pr-2">仅 MIX-F02 在显示上 +20；<strong class="text-gray-100">没有</strong> Lv.255 上限</td></tr>
@@ -1806,7 +1806,7 @@
           </table></div>
           <div class="text-gray-300 leading-relaxed">同页该工坊后半还有 VOL.04 §4 青魔法研习验证器与「黑之冲击 ÷2 × 龙之力 +20 → 等级5即死」推演，合同正文在《04_JOB_SYSTEM.md》，不在本卷展开，以免两卷重复维护。</div>
           <div class="font-bold text-cyan-100 text-[11px]">9.2 未纳入本推演台或仍待裁定（勿当成官网已可玩或已经统一口径）</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div class="overflow-x-auto"><table class="m-scroll-table w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">条款或对象</th><th class="py-1 pr-2">权威出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">将 §2 与 mixRecipes.ts 合并为一张权威配方表</td><td class="py-1 pr-2">§7 ECO-C03</td><td class="py-1 pr-2"><strong class="text-gray-100">仍待策划裁定</strong>。推演台只展示差异，不关闭清单；ECO-AC-06 仍要求全部冲突关闭前不发布经济数值版本</td></tr>
@@ -1818,7 +1818,7 @@
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">9.3 门户推演验收对照</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div class="overflow-x-auto"><table class="m-scroll-table w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网推演台，而非引擎，亦不视为关闭 ECO-C03）</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-PORTAL-01</td><td class="py-1 pr-2">六条 §2 配方名称、素材、效果与白皮书一致</td><td class="py-1 pr-2">六张卡片分别显示生体龙之灵药、龙之力、生命祝福、法力超频、生铁硬化、黑暗之光，素材与功效可对上 §2 表</td></tr>
@@ -3590,6 +3590,9 @@ const blueComboResult = computed(() => {
 @media (max-width: 767px) {
   .overflow-x-auto > table.m-scroll-table {
     min-width: max(100%, 640px);
+  }
+  .overflow-x-auto > table.m-scroll-controls > thead > tr > th:first-child {
+    min-width: 120px;
   }
 }
 
