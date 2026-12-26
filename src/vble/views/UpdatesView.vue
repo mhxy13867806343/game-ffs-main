@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1345',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 13:45：第 23 批终战复验通过，万象环线三处猎场已提交',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🏹',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 本地提交 ab3901658、antigravity/starlight-academy-20261215 本地提交 9463947a7，以及本地工作区未提交的 docs/WAYSIDE_JOURNEYS.md 和 docs/PROJECT_SCHEDULE.md 整理。',
+    highlights: [
+      '第 23 批终战复验通过：隔离副本中第二次尝试击败混沌言昭，走完 END，第 30 槽写盘后由新进程读回；不计入正式整轮',
+      '第 24 批已从第 22 步恢复，接续时正式全量为 3/100，独立新档为 0/100',
+      '万象环线三处猎场已提交：月潮浅庭、霜星遗台、熔霞炉岸共十四种可选挑战',
+      '猎场已做隔离专项测试，不计作新档通关或自然成长平衡验收，三幅新全景图仍待美术复核',
+      '五处人间见闻新增说明文档（未提交）：西风围场、芦影汀、补翼棚、平底船坞、存色室，每处两种收尾，尚无复测记录',
+      '排期新增 AI 科技战奖励：计划加入 BP、连胜与首胜奖励、三枚芯片和「天机·逆算核心」，目前没有对应提交或验收记录',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1337',
     version: 'game-2026-12-26',
     date: '2026-12-26',
