@@ -223,6 +223,25 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1633',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 16:33：排期新增「人间墓地与酆都冥案」，尚无提交',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🪦',
+    tagType: 'info',
+    description: '依据 docs/PROJECT_SCHEDULE.md 本地未提交的新增排期整理。',
+    highlights: [
+      '计划从人间墓地扩展到酆都、枉死城、阎罗殿等深层场景，加入交互、怪物、首领、装备与道具',
+      '旧王墓道计划接六层公墓与十四处阴间地图，含分路取证、地狱与还阳',
+      '保留原守夜枭、亡灵之城及地狱篇的挑战规则，不改里程碑；目前没有对应提交或验收记录',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1629',
     version: 'game-2026-12-26',
     date: '2026-12-26',
