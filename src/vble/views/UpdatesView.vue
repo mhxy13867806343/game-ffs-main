@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1307',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 13:07：三地支线已提交，Windows 合包流程与猎场说明更新',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🏺',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 4e71f4890、0815b6605、22adb3953，以及本地工作区未提交的 docs/WILDWAY_HUNTS.md 和 docs/PROJECT_SCHEDULE.md 整理。',
+    highlights: [
+      '三地支线已提交：冰川外沿通雪尺坪（勘测），灰山镇通灰釉窑（控火），无旗岛通潮田（分水），共六名居民，每处两种收尾',
+      '三地支线的无窗口专项已通过；未从序章自然推进，未做窗口画面或发行包验收',
+      'Windows 游戏与属性控制器的合包流程和 x64 导出预设已提交；测试构建未签名，没有附 Windows 实机验收结果',
+      '《雪夜回邮》修复 ⌘X、Ctrl+X 等组合键误关信页或邮箱',
+      '万象环线三处猎场新增说明文档（未提交）：月潮浅庭、霜星遗台、熔霞炉岸，可先观察魔物，再决定是否挑战',
+      '排期新增封印神殿 EX 四处试炼和白契案双 Boss（尚无对应提交）',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1254',
     version: 'game-2026-12-26',
     date: '2026-12-26',
