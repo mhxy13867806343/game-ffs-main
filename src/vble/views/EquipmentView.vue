@@ -181,7 +181,7 @@
               :key="item.name"
               class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1"
             >
-              <div class="flex items-center justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
                 <span class="font-bold text-white">{{ item.name }}</span>
                 <span class="font-mono text-amber-300 font-bold text-[11px]">{{ item.stats }}</span>
               </div>
@@ -199,7 +199,7 @@
               :key="pw.heroId"
               class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1"
             >
-              <div class="flex items-center justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
                 <span class="font-bold text-white">{{ pw.hero }} <code class="text-cyan-300 text-[10px]">({{ pw.heroId }})</code></span>
                 <span class="font-mono text-emerald-300 font-bold text-[11px]">{{ pw.weapon }}</span>
               </div>
@@ -642,7 +642,7 @@
           placeholder="搜索神兵名称、特权或来源..."
           size="small"
           clearable
-          style="width: 220px;"
+          class="w-full sm:w-56"
         >
           <template #prefix>🔍</template>
         </n-input>
@@ -3673,7 +3673,9 @@ const vol05Disambiguations = [
 
 /* 移动端：多列表格保持列宽并在容器内横向滚动，避免列被挤窄逐字竖排 */
 @media (max-width: 767px) {
-  .overflow-x-auto > table.m-scroll-table {
+  .overflow-x-auto > table.m-scroll-table,
+  .overflow-x-auto > table:has(tr > :nth-child(3)),
+  .overflow-x-auto table:has(tr > :nth-child(3)) {
     min-width: max(100%, 640px);
   }
 }
