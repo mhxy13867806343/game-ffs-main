@@ -4007,6 +4007,24 @@ const badgeContractEvidence = [
   }
 }
 
+/* 640px 及以上：满破解算器标题路径与右侧徽标在 640～约 880px 仍会并排溢出卡片并被裁切；
+   允许标题与徽标在放不下时自动上下排列，放得下时保持左右排列 */
+.gd-src-head {
+  flex-wrap: wrap;
+  max-width: 100%;
+  min-width: 0;
+}
+.gd-src-title {
+  min-width: 0;
+  max-width: 100%;
+}
+.gd-src-head > .n-tag,
+.gd-src-head > .n-tag :deep(.n-tag__content) {
+  flex-shrink: 0;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
 /* 390px 等窄屏：独立 GDScript 源码卡片标题路径较长，与右侧引擎徽标同行时会挤压或溢出；
    窄屏改为上下排列，图标固定在路径左侧，路径允许安全折行，徽标保持单行 */
 @media (max-width: 639px) {
