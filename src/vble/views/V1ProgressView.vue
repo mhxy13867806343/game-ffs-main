@@ -9,7 +9,7 @@
             <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono font-bold text-xs border border-emerald-500/30">
               GENERATION I · DEV PROGRESS
             </span>
-            <span class="text-xs text-gray-400">整理日期：2026-12-25（上海时间）</span>
+            <span class="text-xs text-gray-400">整理日期：2026-12-26（上海时间）</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
             <span>📗</span> 一代开发进度纪要
@@ -415,6 +415,16 @@
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">20:11</span><span><strong class="text-white">第 14 批剩余 36 项全部首次通过，专项 168/168</strong>：提交 <code>95d0be2d7</code>「补齐一代桌面第十四批剩余36项并记录午夜截止安排」，改 docs/CODEX_2026-12-25.md 与 docs/PROJECT_SCHEDULE.md，无游戏代码变更。20:04 从第 14 批原档接续，20:11 上述 36 项全部首次通过，和下午的待测清单逐项一致。第 14 批主线 50/50、专项 168/168，核对 218 份脚本、日志、存档依赖和隔离数据库开关记录。第 30 槽通关档重启前后相同。两项下午复验保留原记录，本批不计正式轮次。20:11 第 15 批独立开档，保留暗门雾天、晴天两种断言和按本档生命上限计算的住宿账单。按全部首次通过且审核通过的轮次计数，独立通关另计。</span></li>
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">21:38</span><span><strong class="text-white">第 17 批整轮通过，正式全量回归 1/100</strong>：提交 <code>0b4aa2c77</code>「记录一代桌面首轮新档主线及168项专项完整通过」，仅改 docs/CODEX_2026-12-25.md，无游戏代码变更。第 15 批首段在始源神殿北门遇敌，回图后连点门内，未离开洞窟，保留原失败日志。第 16 批主线 43 步通过，神将战猜拳失利后团灭。第 17 批从 20:35:16 至 21:31:21，主线 50/50、专项 168/168，全部首次通过，未复跑；神将战猜拳再次失利，按实际库存救治主力后同场取胜。针对前两批的失败，只调整了隔离测试操作。暗门实测两张地图，住宿账单实际 HP +3542、MP +468、解除异常 1 人。终战、END、星档重启读回和 30 槽一致性通过，旧王国和火将战退出告警本轮未复现。正式全量回归 1/100，独立连续通关仍为 0/100，第 18 批已另开新档。</span></li>
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">23:44</span><span><strong class="text-white">正式全量回归 3/100，第 21 批按要求提前停止</strong>：提交 <code>ca8d289a1</code>「记录一代桌面三轮全量回归通过及第21批提前停止位置」，改 docs/CODEX_2026-12-25.md 与 docs/PROJECT_SCHEDULE.md，无游戏代码变更。第 18 批 22:24:14 完成，第 20 批 23:39:19 完成，主线均为 50/50、专项均为 168/168。第 19 批 48 步后在混沌言昭战团灭，未计数；第 20 批隔离测试将第三名主力纳入复活优先顺序，终战用最后一根不死鸟之尾复活首位队员。第 17、18、20 批使用同一版游戏，各从空档开始，共核对 654 份通过记录。两处偶发 ObjectDB 警告未复现，根因未定。未做实窗画面和试听验收。23:43:19 按要求停止，取代午夜截止安排；第 21 批通过前 6 步，第 7 步收到停止信号退出，无通过记录，不算游戏故障。未修改游戏难度、战斗数值或玩家存档。正式全量回归 3/100，独立连续通关 0/100，后续等另行通知。</span></li>
+      </ul>
+    </section>
+
+    <!-- 12-26 回归 -->
+    <section class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+      <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>🧪</span> 12-26 一代桌面回归接续</h2>
+      <p class="text-xs text-gray-400">依据 <code>codex/world-20261215</code> 提交 <code>0c7501089</code>、<code>da83efa91</code> 与 <code>docs/CODEX_2026-12-26.md</code>、<code>docs/PROJECT_SCHEDULE.md</code> 整理。两条提交只改文档，无游戏代码变更。</p>
+      <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
+        <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">07:17</span><span><strong class="text-white">恢复回归，第 22 批中止，第 23 批开始</strong>：提交 <code>0c7501089</code>「记录一代回归续测、龙栖岭泉水两种结算及烬堡存档复核」。始源神殿北门复验通过；第 19 批混沌言昭战前档的副本复验击败终敌并看到 END，这两项单列，不计正式轮次。第 22 批前 2 步通过，第 3 步在龙栖岭恢复泉中止：队伍当时无需恢复，旧测试脚本却固定要求扣一顶帐篷，该批不计入全量。隔离测试脚本改为按点按前的实际伤势判定后，两份存档复验通过：无需恢复时帐篷 3 → 3，受损时 HP +137、MP +56，帐篷 3 → 2。07:12:35 第 23 批从空档启动，07:16:58 主线 7/50、专项 0/168，已通过上次停测的烬堡。</span></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">08:04</span><span><strong class="text-white">第 23 批终战失利，定时接续定于 11:00</strong>：提交 <code>da83efa91</code>「记录第23批终战与上海时间11点定时接续安排」。第 23 批主线 48/50，第 49 步混沌言昭战败，07:37:47 队列退出，没有整轮新增。用背包现有装备补齐空槽后的第一次复验仍战败。按排期，12 月 26 日 11:00（上海时间）首次接续，之后每 10 分钟检查一次，11:00 前暂停测试。正式全量回归仍为 3/100，独立连续通关仍为 0/100。未改动游戏代码、难度或玩家存档，未做实窗画面和试听验收。</span></li>
       </ul>
     </section>
 
