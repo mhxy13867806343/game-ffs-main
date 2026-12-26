@@ -223,6 +223,25 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1236',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 12:36：排期新增梦境篇、三地支线、Windows 游戏与控制器合包',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🗺️',
+    tagType: 'info',
+    description: '依据本地工作区未提交的 docs/PROJECT_SCHEDULE.md 新增排期整理，三项均在开发中，尚无对应提交或验收记录。',
+    highlights: [
+      '梦境篇：显示第 6 章起，五人都达到 60 级后，普通遇敌会随机入梦；从 30 层下到最难的 1 层，并有五人合战 Boss',
+      '三地支线：冰川外沿通雪尺坪、灰山镇通灰釉窑、无旗岛通潮田，玩法分别为勘测、控火和分水，沿用原剧情门槛',
+      'Windows 合包：计划把 Windows x64 游戏与属性控制器一起交付，导出模板须获批准后再下载',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1224',
     version: 'game-2026-12-26',
     date: '2026-12-26',
