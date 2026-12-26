@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1212',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 12:12：两条架空支线新增说明文档，排期新增《第九声》',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '📮',
+    tagType: 'info',
+    description: '依据本地工作区未提交的 docs/SNOW_LETTER.md、docs/SURGATE_VOICE_CASE.md 和 docs/PROJECT_SCHEDULE.md 整理，三项均尚无对应提交。',
+    highlights: [
+      '《雪夜回邮》：从失物夜邮的红邮箱进入，驾驶灯甲打两场战斗，护送三副担架过雪铃桥；战间选择会影响第二战和回信',
+      '《谁替我应了声》：在萨给特城查验三件物证、当庭对质、按顺序解契，再从两种处置中选一种结案',
+      '两份文档都列出了复测步骤，没有记录复测结果',
+      '排期新增精灵支线《第九声》，沿用通关后开放的条件和四元素八只名册，精灵须玩家自行获取，在开发中',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1206',
     version: 'game-2026-12-26',
     date: '2026-12-26',
