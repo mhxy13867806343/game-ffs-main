@@ -4,13 +4,14 @@
     <div class="header-card p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-blue-950/60 via-slate-900/80 to-purple-950/60 border border-blue-500/30 shadow-[0_0_30px_rgba(59,130,246,0.15)] relative overflow-hidden">
       <div class="absolute -right-12 -top-12 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
       <div class="relative z-10">
-        <div class="flex items-center gap-2 text-xs text-gray-400 mb-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs text-gray-400 mb-3">
           <router-link to="/vble" class="hover:text-cyan-400 transition-colors">首页</router-link>
           <span>/</span>
           <span class="text-cyan-400 font-medium">问题反馈</span>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
-          <span>💬</span> 问题反馈
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-start gap-2 leading-snug">
+          <span class="shrink-0">💬</span>
+          <span class="min-w-0">问题反馈</span>
         </h1>
         <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
           遇到问题或有改进建议，可以通过下面的反馈入口告诉我们。
