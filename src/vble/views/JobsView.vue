@@ -2487,7 +2487,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
         <div class="p-5 rounded-xl bg-slate-950 border border-slate-800 space-y-4 relative z-10">
           <div class="jobs-hyper-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
             <div>
-              <div class="flex items-center gap-2">
+              <div class="jobs-hyper-src-title flex items-center gap-2">
                 <span class="text-xs font-bold text-cyan-300 font-mono">GODOT 4.6 LTS ARCHITECTURE SPEC</span>
                 <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">纯粹 RefCounted 离线解算</span>
               </div>
@@ -2996,7 +2996,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
         <!-- Godot 4.6 LTS 源码展台 -->
         <div class="space-y-3 bg-slate-950/80 p-4 rounded-xl border border-slate-800">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
-            <div class="flex items-center gap-2">
+            <div class="drop-src-title flex items-center gap-2">
               <span class="text-xs font-bold text-gray-300 font-mono">GODOT 4.6 LTS CRYSTAL REBIRTH ENGINE</span>
               <n-tag size="small" type="info" round>res://scripts/combat/jobs/</n-tag>
             </div>
@@ -5615,4 +5615,41 @@ const simConvertedHp = computed(() => {
     flex-shrink: 0;
   }
 }
+
+/* 390px 等窄屏：底层脚本契约矩阵标题与徽标同行时易挤压折行，改为上下排列、徽标保持单行 */
+@media (max-width: 639px) {
+  .jobs-hyper-src-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .jobs-hyper-src-title > span:last-child {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+
+/* 390px 等窄屏：源码展台标题与右侧路径徽标同一行，标题被挤成 3～5 行竖排；
+   窄屏改为上下排列，标题占满整行，路径徽标保持单行 */
+@media (max-width: 639px) {
+  .drop-src-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .drop-src-title > span {
+    max-width: 100%;
+  }
+  .drop-src-title > .n-tag,
+  .drop-src-title > .n-tag :deep(.n-tag__content) {
+    flex-shrink: 0;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+}
 </style>
+

@@ -556,8 +556,8 @@
 
       <!-- Godot 引擎底层调合系统源码 (item_mix_alchemy_system.gd) -->
       <div class="p-5 rounded-2xl bg-[#121626]/90 border border-slate-800 space-y-3">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
+        <div class="gd-src-head flex items-center justify-between gap-2">
+          <div class="gd-src-title flex items-center gap-2">
             <span class="text-xl">⚙️</span>
             <h3 class="text-base font-bold text-white font-mono">res://scripts/items/item_mix_alchemy_system.gd</h3>
           </div>
@@ -3677,4 +3677,37 @@ const blueComboResult = computed(() => {
     max-width: 100%;
   }
 }
+
+/* 390px 等窄屏：独立 GDScript 源码卡片标题路径较长，与右侧引擎徽标同行时会挤压或溢出；
+   窄屏改为上下排列，图标固定在路径左侧，路径允许安全折行，徽标保持单行 */
+@media (max-width: 639px) {
+  .gd-src-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .gd-src-title {
+    align-items: flex-start;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .gd-src-title > span:first-child {
+    flex-shrink: 0;
+  }
+  .gd-src-title > h3 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+  .gd-src-head > .n-tag,
+  .gd-src-head > .n-tag :deep(.n-tag__content) {
+    flex-shrink: 0;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+}
 </style>
+
