@@ -223,6 +223,46 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-2354-audio-assist-floor',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 23:54：小回复尾音、小冰雹音量、解毒上浮与双攻保底升级扣回',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 23:54 仍未提交的音频、战斗表现和升级结算改动整理。本地分支 HEAD 仍是 d6a00e68f，桌面仓库的 docs/ 与 configs/ 没有新变化。',
+    highlights: [
+      '小冰雹 hail 的冰系音量增加 -3.0 分贝；注释写明其余冰系仍按原音量播放',
+      '小回复 cure 与神圣共用 holy_magic_cast.mp3，只缩短这次治疗的尾音：保持 0.32 秒后，用 0.52 秒淡到 -60.0 分贝再停止',
+      '音效池轮转时先取消复用节点上的旧淡出，避免停掉新声音',
+      '解毒动画着色为 #36ffcb，并从目标身前向上移动 32.0 像素；注释写明快进时仍与六帧动画同步结束',
+      '入战记录双攻保底实际补足的差额，战末升级时扣回，使升级前后按正常属性计算',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec26-2351-batch30',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 23:51：第 30 批回归整轮通过，正式全量 5/100',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 工作区中尚未提交的 docs/CODEX_2026-12-26.md 整理。该分支 HEAD 仍是 2db9f5ffe。',
+    highlights: [
+      '23:51:44 第 30 批主线 50/50、专项 168/168 均首次通过，归档后复核 218 份凭证通过',
+      '同版计入第 17、18、20、29、30 批，独立新档通关 0/100',
+      '23:51:52 原队列自动进入第 31 批，未计入整轮；按排期最晚 23:59 停止',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-2235-wave-intermission',
     version: 'game-2026-12-26',
     date: '2026-12-26',
