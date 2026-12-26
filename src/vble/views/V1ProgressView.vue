@@ -632,6 +632,14 @@
       </ul>
     </section>
 
+    <!-- 12-27 本地提交 -->
+    <section class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+      <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>📌</span> 12-27 一代本地提交</h2>
+      <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
+        <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">00:03</span><span><strong class="text-white">12-27 00:03 此前未提交的内容已在本地提交</strong>：<code>antigravity/starlight-academy-20261215</code> 在 2026-12-27 00:03:37（上海时间）新增本地提交 <code>feb40e8a1</code>「完善帧率与网络显示、战斗补给和转场，补充剧情引导与控制器验证」，相对 <code>d6a00e68f</code> 涉及 41 个文件。此前文档记为尚未提交的桌面分支内容，现已包含在这次本地提交中。<code>codex/world-20261215</code> 在 2026-12-27 00:03:38（上海时间）新增本地提交 <code>080484e14</code>「同步 12 月 26 日项目排期与第 30 批回归记录」，只改 <code>docs/CODEX_2026-12-26.md</code> 和 <code>docs/PROJECT_SCHEDULE.md</code>。此前文档记为尚未提交的第 30 批回归记录和项目排期，现已包含在这次本地提交中。已核对的文件内容与此前作为未提交内容同步到文档时一致，没有再改。截至 2026-12-27 00:06（上海时间），两次提交都没有推送到各自的 <code>origin</code>：<code>antigravity/starlight-academy-20261215</code> 领先其 <code>origin</code> 103 个提交，<code>codex/world-20261215</code> 领先其 <code>origin</code> 15 个提交。以上 12-26 条目中的「未提交」是当时记录的状态。</span></li>
+      </ul>
+    </section>
+
     <!-- 后续安排 -->
     <section class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
       <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>🧭</span> 后续安排（摘自交接报告）</h2>

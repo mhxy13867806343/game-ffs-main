@@ -223,6 +223,25 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec27-0003-local-commits',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 00:03：此前未提交的内容已在本地提交',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '2026-12-27 00:03（上海时间），本地两个分支分别提交了此前文档记为尚未提交的对应内容。已核对的文件内容与此前同步时一致，没有再改。此前条目中的「未提交」是当时记录的状态。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 00:03:37 新增本地提交 feb40e8a1「完善帧率与网络显示、战斗补给和转场，补充剧情引导与控制器验证」，相对 d6a00e68f 涉及 41 个文件',
+      'codex/world-20261215 在 00:03:38 新增本地提交 080484e14「同步 12 月 26 日项目排期与第 30 批回归记录」，只改 docs/CODEX_2026-12-26.md 和 docs/PROJECT_SCHEDULE.md',
+      '截至 2026-12-27 00:06（上海时间），两次提交都没有推送到各自的 origin：antigravity/starlight-academy-20261215 领先 103 个提交，codex/world-20261215 领先 15 个提交',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-2358-hints-fps-network',
     version: 'game-2026-12-26',
     date: '2026-12-26',
