@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1655',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 16:55：居民回访对白随主线更新，酆都冥案说明写成，梦境篇完成「时间倒流」复测',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🏮',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 9c23d7646，以及本地未提交的 docs/FENGDU.md 与 docs/DREAM_CHAPTER.md 整理。',
+    highlights: [
+      '宁静村村长、晨辉王宫及沿途居民会在对应主线节点后换用新的回访对白，提交没有附带复测记录',
+      '酆都冥案说明写成（未提交）：完成第 8 章「遗都」节点后从旧王墓道进入，共 20 张本地地图、18 组明敌，其中 6 组首领战，有两种结局',
+      '酆都的代码和数据仍未提交，也没有验证记录，以后可能调整',
+      '梦境篇「时间倒流」专项复测（未提交）：修复后梦战双方都不能使用；检查 654 条招式记录，去重后 199 招各执行一次施放和一次克隆',
+      '梦境篇未遍历全部职业和装备组合，也未做手柄实机、发行包或完整主线验收',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1649',
     version: 'game-2026-12-26',
     date: '2026-12-26',
