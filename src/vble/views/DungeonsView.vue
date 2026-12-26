@@ -1484,7 +1484,7 @@
             </div>
             <div class="src-copy-row flex flex-wrap items-center gap-2">
               <n-tag size="tiny" type="success">支持 TileMapLayer 烘焙、A* 路径与暗道解密</n-tag>
-              <n-button size="tiny" secondary round type="info" @click="copyDungeonGdCode">
+              <n-button class="dungeon-copy-gd" size="tiny" secondary round type="info" @click="copyDungeonGdCode">
                 <template #icon><span>📋</span></template>
                 复制代码
               </n-button>
@@ -2672,6 +2672,7 @@
               </button>
             </div>
             <n-button
+              class="dungeon-copy-dimension"
               size="small"
               type="info"
               secondary
@@ -3279,7 +3280,7 @@
                 时空断路回溯
               </button>
             </div>
-            <n-button size="small" round secondary type="info" @click="copySecretChainScript">
+            <n-button class="dungeon-copy-secret" size="small" round secondary type="info" @click="copySecretChainScript">
               <template #icon><span>📋</span></template>
               复制代码
             </n-button>
@@ -5728,6 +5729,18 @@ const reefTestCases = [
 @media (max-width: 767px) {
   .nether-spec-reference {
     overflow-wrap: anywhere;
+  }
+}
+
+/* 亮色模式：提升复制按钮文字对比度 */
+@media (prefers-color-scheme: light) {
+  .dungeon-copy-gd.n-button,
+  .dungeon-copy-gd.n-button :deep(.n-button__content),
+  .dungeon-copy-dimension.n-button,
+  .dungeon-copy-dimension.n-button :deep(.n-button__content),
+  .dungeon-copy-secret.n-button,
+  .dungeon-copy-secret.n-button :deep(.n-button__content) {
+    color: #075985 !important;
   }
 }
 </style>

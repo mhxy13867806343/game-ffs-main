@@ -939,4 +939,12 @@ onMounted(() => {
     color: #1e40af !important;
   }
 }
+
+/* 暗色模式：提升按钮文字对比度 */
+@media (prefers-color-scheme: dark) {
+  .wp-action-export.n-button,
+  .wp-action-export.n-button :deep(.n-button__content) {
+    color: #bfdbfe !important;
+  }
+}
 </style>
