@@ -223,6 +223,25 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1412',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 14:12：探索换图加载调整已提交，针对退出残留',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🔧',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 eb3dc8229 整理。',
+    highlights: [
+      '探索地图换图时，等加载完成画面停留结束后再取回场景，用来避开 Godot 4.6.3 线程收尾时的退出残留',
+      '保留异步加载，完成画面的停留时间仍为 0.12 秒',
+      '对应排期中的「异步换图退出复核」；提交没有附带复测记录，ObjectDB 退出警告是否已消除尚待确认',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1406',
     version: 'game-2026-12-26',
     date: '2026-12-26',
