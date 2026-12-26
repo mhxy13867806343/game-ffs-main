@@ -223,6 +223,25 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1729',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 17:29：开发会话改为每分钟检查唤醒，进度仍每 5 分钟汇报',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '⏱️',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 本地提交 57f1191ef 与 docs/PROJECT_SCHEDULE.md 未提交的排期整理。本次只有开发流程记录，没有游戏内容改动。',
+    highlights: [
+      '每分钟检查一次 33 个原会话，每 5 分钟集中汇报一次',
+      '执行中、监听中或排队中的工作不重派，停止或暂停指示优先',
+      '会话状态与实际开发、回归结果分开汇报',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1714',
     version: 'game-2026-12-26',
     date: '2026-12-26',
