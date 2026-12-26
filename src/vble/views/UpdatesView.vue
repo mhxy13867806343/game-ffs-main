@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-2014',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 20:14：排期新增 34 张手绘开局头像',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 docs/PROJECT_SCHEDULE.md 在 20:14 的未提交更新整理。这一行排期仍未提交。同一时间有 13 张角色头像文件在本地被修改，也尚未提交，没有附带验收记录。',
+    highlights: [
+      '用户确认以第一张纳哈特的画风逐人重绘现有 34 人，并直接换入游戏，已完成的批次先接入',
+      '沿用玩家截图的角色造型、现有名册及 96×96 透明头像规格，核对选人、改名和换人预览',
+      '保留套装、存档及另外 27 套的待绑定状态，不改里程碑',
+      '本地未提交修改涉及 aegis、六名最终幻想初代职业角色、firion、guy、maria、glaive、nacht 和 sarah 的头像文件',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-2010',
     version: 'game-2026-12-26',
     date: '2026-12-26',
