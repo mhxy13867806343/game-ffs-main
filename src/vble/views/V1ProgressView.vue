@@ -440,6 +440,8 @@
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:38</span><span><strong class="text-white">勇者挑战入口与开关</strong>：提交 <code>a8d8b10bb</code>「修通队伍菜单的勇者挑战入口与轻甲突击开关」。体验中心展开工坊后，条目放进独立滚动区，避免把挑战入口和下方设置挤出窗口；同时处理了面板关闭后仍引用旧控件的问题。</span></li>
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:39</span><span><strong class="text-white">山洞每次入图生成岩壁和明暗</strong>：提交 <code>1939e88e5</code>「山洞每次入图独立生成岩壁和明暗并保留原有通路」。每次进洞随机决定明暗与岩壁位置，暗洞中队长带一圈暖光。入口、宝箱和调查点周围留出空间，会切断通路的岩壁不放置。生成结果不写入存档，洞内也不再叠加室外天空和闪电。</span></li>
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">排期</span><span><strong class="text-white">新增两条支线（开发中）</strong>：均由 Codex 认领，目前没有对应提交或验收记录。<br />《庚子·一针一线》：接入记忆回廊，以 1900 年北京为背景，内容为虚构的街口寻人、井院传信与重逢；沿用忆纱解锁条件，不推进主线。<br />《空船也点灯》：重开航路后，在卡文渡查簿、辨灯、接人，选择渡口去向并回访；保留既有站点与出口，不改主线。</span></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:46</span><span><strong class="text-white">排期新增：正城与逆城（开发中）</strong>：依据 <code>docs/PROJECT_SCHEDULE.md</code> 本地未提交的新增排期，由 Codex 认领。需求为正城、上下颠倒的逆城，以及双城剧情与 NPC；双城在大陆可变位置出现，仅触发逆城剧情时要求等级 ≥120。双城使用独立场景、数据和交互，沿用原存档，计划用隔离副本与独立存档核验。目前没有对应提交或验收记录。</span></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:47</span><span><strong class="text-white">《庚子·一针一线》说明文档</strong>：依据本地未提交的 <code>docs/GENGZI_MEMORY.md</code>。完成织造城工坊的「忆纱」事件后，从大陆进入记忆回廊，沿十字路向东进入。共前门街口和南城井院两张图，按玩法虚构布置，人物与布信为原创，寻人簿把史实题记与街坊留言分开。进度保存为本周目剧情旗标，旧档从起点开始；布信不占背包，不改变主线、职业、经验或货币。文档列出 5 步试玩与复测流程，未记录复测结果，对应代码也未提交。</span></li>
       </ul>
     </section>
 
