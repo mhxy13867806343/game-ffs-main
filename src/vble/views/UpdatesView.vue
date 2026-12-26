@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1319',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 13:19：AI 科技战已提交，白契案双战说明与两项排期更新',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🤖',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 9fc0e2ebc，以及本地工作区未提交的 docs/SURGATE_VOICE_CASE.md、docs/WILDWAY_HUNTS.md 和 docs/PROJECT_SCHEDULE.md 整理。',
+    highlights: [
+      'AI 科技战已提交：二周目起在深渊竞技场大厅进入，每名出战角色须达到 150 级且等级为偶数；文档没有记录复测结果',
+      '白契案双战说明更新（未提交）：先战闻铎、后战晏衡，迎战后不能逃跑；已结案旧档可直接回访，也可追忆应战，不能改判',
+      '万象环线三处猎场写明入场条件（未提交）：队列前五位出战成员均须达到该地区等级下限，后备不计',
+      '排期新增四处小镇支线（尚无对应提交）：补伞院、影偶台、涌泉坳、轮休室',
+      '排期调整《第九声》（尚无对应提交）：计划改为首周目随主线分阶段遇到八只精灵，每只等级不同；已提交的版本仍是通关后开放',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1310',
     version: 'game-2026-12-26',
     date: '2026-12-26',
