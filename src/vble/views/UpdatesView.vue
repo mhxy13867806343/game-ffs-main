@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1402',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 14:02：白契案双首领战已提交，AI 科技战奖励写入说明文档',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '⚔️',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 27ac39aa8，以及本地工作区未提交的 docs/AI_TECH_DUEL.md 整理。',
+    highlights: [
+      '白契案双首领战已提交：先战闻铎、后战晏衡，两战均胜才能继续解契，保留两种结局',
+      '已结案的旧档可以直接回访，也可以按顺序追忆两战，不能改判',
+      '隔离验证：五次无窗口运行共 679 项、960×810 窗口共 186 项检查通过',
+      '验证使用预置进度和 20 级队伍，未从序章通关，难度平衡仍需按正常养成进度体验',
+      'AI 科技战奖励写入说明文档（未提交）：BP 与首胜称号、三枚芯片、「天机·逆算核心」和两份连胜赠礼，尚无复测记录',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1351',
     version: 'game-2026-12-26',
     date: '2026-12-26',
