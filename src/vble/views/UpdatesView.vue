@@ -223,6 +223,25 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1940',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 19:40：开局选角说明补上待绑定的 27 套装备',
+    category: 'maps',
+    categoryName: '一代游戏开发进度',
+    icon: '🗺️',
+    tagType: 'info',
+    description: '依据 docs/CHARACTER_APPEARANCE_SELECTION.md 在 19:40 的未提交更新整理。该说明仍未提交，也没有附带验收记录。',
+    highlights: [
+      '选角页沿用原有 34 张像素头像；另有 27 套装备已准备好，待用户提供角色素材后再绑定',
+      '新增「待绑定的 27 套」，编号 35 至 61，每种属性侧重各准备三套，合计 135 件',
+      '说明写明选角和发放只读取 sets，pending_sets 中的装备不会进入背包或存档',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1937',
     version: 'game-2026-12-26',
     date: '2026-12-26',
