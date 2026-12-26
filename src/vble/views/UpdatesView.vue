@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1923',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 19:23：游戏辅助支持七档战斗经验加成',
+    category: 'maps',
+    categoryName: '一代游戏开发进度',
+    icon: '🗺️',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 5622a9969「游戏辅助支持七档战斗经验加成，兼容旧档与新游戏偏好」整理。该提交把此前未提交的「战斗经验加成」排期写入 docs/PROJECT_SCHEDULE.md。',
+    highlights: [
+      '游戏辅助里的「战斗经验 +50%」改为「战斗经验」，可选关闭，或 +50%、+100%、+150%、+200%、+250%、+300%、+500%',
+      '所选比例在地区、梦魇和难度修正后追加，只对最终经验取整一次',
+      '旧档已开启的经验加成仍按 +50% 结算；一键开启保留已选档位，原先关闭时沿用 +50%',
+      '排期写明已在隔离环境核对七档结算、关闭、旧档、两槽重启读回和实际窗口布局，里程碑不变',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1916',
     version: 'game-2026-12-26',
     date: '2026-12-26',
