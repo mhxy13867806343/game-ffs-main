@@ -3963,7 +3963,7 @@ const badgeContractEvidence = [
   }
 }
 
-/* 顶部分段页签条：容器不足以放下 8 个页签时，在容器内横向滚动。
+/* 顶部分段页签条：容器不足以放下 8 个页签时，在容器内横向滚动，避免 375px 等窄屏下被 Naive UI flex-basis:0 挤成重叠文字。
    宽屏（>=1845px）下原本溢出 920px 容器的页签仍完整可见，保持原样不改 */
 @media (max-width: 1844px) {
   .attr-main-tabs {
@@ -3971,22 +3971,24 @@ const badgeContractEvidence = [
     min-width: 0;
   }
   .attr-main-tabs > :deep(.n-tabs) {
-    /* 保留原 inline max-width: 920px，仅在容器更窄时收缩 */
+    /* 保留原 inline max-width: 920px，仅在容器更窄时收缩并在自身容器内横向滚动 */
     max-width: min(920px, 100%) !important;
     min-width: 0;
-  }
-  .attr-main-tabs :deep(.n-tabs-rail) {
-    max-width: 100%;
     overflow-x: auto;
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
+    scroll-padding-inline: 3px;
   }
-  .attr-main-tabs :deep(.n-tabs-rail > .n-tabs-tab-wrapper) {
+  .attr-main-tabs :deep(.n-tabs-rail) {
+    min-width: max-content;
+  }
+  .attr-main-tabs :deep(.n-tabs.n-tabs--segment-type .n-tabs-rail > .n-tabs-tab-wrapper) {
     flex: 1 0 auto;
   }
   .attr-main-tabs :deep(.n-tabs-rail .n-tabs-tab) {
     white-space: nowrap;
+    padding-inline: 12px;
   }
 }
 

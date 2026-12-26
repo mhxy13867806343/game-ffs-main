@@ -74,7 +74,7 @@
             placeholder="输入 B0029 / 刑天 / 亚马逊 / VOL.22..."
             size="small"
             clearable
-            class="w-60"
+            class="w-full sm:w-60"
           >
             <template #prefix><span>🔍</span></template>
           </n-input>
@@ -209,7 +209,7 @@
     <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol17-sources-original>
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="font-bold text-amber-300 text-sm">📚 VOL.17 资料来源与延伸检索（{{ vol17Sources.length }} 条，原文照录）</div>
-        <n-input v-model:value="vol17SourceFilter" placeholder="筛选资料：NASA / 博物馆 / FF4 / 月球..." size="small" clearable class="w-64">
+        <n-input v-model:value="vol17SourceFilter" placeholder="筛选资料：NASA / 博物馆 / FF4 / 月球..." size="small" clearable class="w-full sm:w-64">
           <template #prefix><span>🔍</span></template>
         </n-input>
       </div>
@@ -432,13 +432,13 @@
         <button type="button" class="px-2 py-0.5 rounded border text-[11px]" :class="vol17CatalogGroup === 'all' ? 'bg-teal-500/30 border-teal-400 text-teal-100' : 'bg-slate-900 border-slate-700 text-gray-300'" @click="vol17CatalogGroup = 'all'">本章全部分组</button>
         <button v-for="g in vol17CatalogGroupsInChapter" :key="g" type="button" class="px-2 py-0.5 rounded border text-[11px]" :class="vol17CatalogGroup === g ? 'bg-teal-500/30 border-teal-400 text-teal-100' : 'bg-slate-900 border-slate-700 text-gray-300'" @click="vol17CatalogGroup = g">{{ g }}</button>
       </div>
-      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-400">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-300">
         <span data-vol17-catalog-count>当前显示 {{ vol17CatalogFiltered.length }} / {{ vol17CatalogEntries.length }} 条<span v-if="vol17CatalogFiltered.length">，第 {{ vol17CatalogPage }} / {{ vol17CatalogPageCount }} 页</span></span>
         <span class="flex flex-wrap items-center gap-1.5">
-          <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 disabled:opacity-40" :disabled="vol17CatalogPage <= 1" @click="vol17CatalogPage--">上一页</button>
-          <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 disabled:opacity-40" :disabled="vol17CatalogPage >= vol17CatalogPageCount" @click="vol17CatalogPage++">下一页</button>
+          <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-200 disabled:opacity-40" :disabled="vol17CatalogPage <= 1" @click="vol17CatalogPage--">上一页</button>
+          <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-200 disabled:opacity-40" :disabled="vol17CatalogPage >= vol17CatalogPageCount" @click="vol17CatalogPage++">下一页</button>
           <form class="flex items-center gap-1" data-vol17-catalog-jump @submit.prevent="jumpVol17CatalogPage">
-            <label class="whitespace-nowrap" for="vol17-catalog-jump-input">跳至</label>
+            <label class="whitespace-nowrap text-gray-200" for="vol17-catalog-jump-input">跳至</label>
             <input
               id="vol17-catalog-jump-input"
               v-model="vol17CatalogJumpInput"
@@ -451,8 +451,8 @@
               :disabled="vol17CatalogFiltered.length === 0"
               @keydown.enter.prevent="jumpVol17CatalogPage"
             />
-            <span class="whitespace-nowrap">/ {{ vol17CatalogPageCount }} 页</span>
-            <button type="submit" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 disabled:opacity-40" :disabled="vol17CatalogFiltered.length === 0">跳转</button>
+            <span class="whitespace-nowrap text-gray-200">/ {{ vol17CatalogPageCount }} 页</span>
+            <button type="submit" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-200 disabled:opacity-40" :disabled="vol17CatalogFiltered.length === 0">跳转</button>
           </form>
         </span>
         <span v-if="vol17CatalogJumpMsg" class="basis-full text-amber-300" data-vol17-catalog-jump-msg role="status">{{ vol17CatalogJumpMsg }}</span>
