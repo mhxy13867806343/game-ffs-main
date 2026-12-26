@@ -223,6 +223,102 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1952',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 19:52：修复飞空艇甲板碰撞加载，补齐烬堡遗物、换队与终章前置指引',
+    category: 'maps',
+    categoryName: '一代游戏开发进度',
+    icon: '🗺️',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 ae4c2da45「修复飞空艇甲板碰撞加载，补齐烬堡遗物、换队与终章前置指引」整理。提交没有附带复测记录。',
+    highlights: [
+      '飞空艇甲板把静态表里的普通数组先转成碰撞矩形数组，再交给两侧引擎',
+      '推进门牌按前置条件变化：八裂口依次为先找瓦达领图、缺符文、决战；终章空甲在领到钥匙卡前显示缺钥匙卡',
+      '路线提示补上烬堡先找空甲领遗物、飞空艇换光队与船舱免费治疗，以及裂口图和符文的领取顺序',
+      '密西迪亚探索目标补上先打炮台，再用雷击破核心',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec26-1950',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 19:50：影乡寄生石窟接入随机岩壁与明暗',
+    category: 'maps',
+    categoryName: '一代游戏开发进度',
+    icon: '🗺️',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 fa4b281c5「接入影乡寄生石窟随机岩壁与明暗，保留支图通道并绕开休整触发圈」整理。提交没有附带复测记录。',
+    highlights: [
+      'exploration_climate.json 把 shadow_isle_cave 加入洞窟气候名单',
+      '支图保留预留通道，休整点与楼梯一样不能借道，避免途中切图或弹出休息',
+      '岩壁排在支图地面和布景之后、人物和洞口之前，并沿用地面的明暗',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec26-1946',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 19:46：属性控制器可按部位预览待绑定的开局套装',
+    category: 'maps',
+    categoryName: '一代游戏开发进度',
+    icon: '🗺️',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 69d8248f3「按部位预览待绑定的开局套装，阻止预留装备触发配置写入」整理。提交没有附带复测记录。',
+    highlights: [
+      '「待绑定」分类可按套装名和部位查看 27 套预备装备的编号和基础加成，合计 135 件',
+      '这些编号尚未绑定角色，也不登记到穿戴目录，因此不参与单选修改、多选和全选，也不会写入背包或存档',
+      '查看时仍使用当前标签的原设置；下拉框停在只读条目时，单选或多选会提示先选择可调对象',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec26-1945',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 19:45：神秘骰子、金发饰和猫耳帽的每周目限兑说明入库',
+    category: 'maps',
+    categoryName: '一代游戏开发进度',
+    icon: '🗺️',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 ef688ac8d「神秘骰子、金发饰和猫耳帽各自每周目限兑一次」整理。此前 19:36 记过的未提交娱乐城兑换说明随这次提交入库。提交没有附带复测记录。',
+    highlights: [
+      '娱乐城说明写明神秘骰子、金发饰、猫耳帽和源氏之盾每周目各限兑一次，四件独立计次，新周目全部重置',
+      '兑换面板为神秘骰子、金发饰和猫耳帽分别加上每周目兑换标记',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec26-1944',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 19:44：属性控制器保留休息旧标签，龙王断崖注释改为由中枢结算',
+    category: 'maps',
+    categoryName: '一代游戏开发进度',
+    icon: '🗺️',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 72134ed7b「按实际休息规则保留旧标签并接入封印神殿奖励来源与撤回验证」和 185ac8ed7「同步龙王断崖首胜由中枢结算的说明」整理。这些提交没有附带复测记录。',
+    highlights: [
+      '帐篷和小屋可调持有量、标价和卖价；休息按地点和道具种类结算，不读取道具表的复活比例或回复量',
+      '旧标签里帐篷和小屋的恢复设置仍保留，并标出「休息不生效」；同组普通药品仍按原设置生效',
+      '封印神殿奖励可按试炼名搜索并单选；修改数量不会改写试炼胜利或领取记录',
+      '龙王断崖注释改为：每周目首胜由中枢按胜利印记统一结算，并清除竞技场母版的金币和掉落，防止重复发放',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1941',
     version: 'game-2026-12-26',
     date: '2026-12-26',
