@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1931',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 19:31：酆都冥案校准难度与补给，并补记中级难度复测',
+    category: 'maps',
+    categoryName: '一代游戏开发进度',
+    icon: '🗺️',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 f5caf4b54「校准酆都冥案全程难度与补给，修复异常计时和用药报错」整理。此前未提交的 docs/FENGDU.md 随这次提交入库，并新增中级难度复测记录。',
+    highlights: [
+      '酆都说明新增中级难度复测：25 级光队两次均完成 18 战，升至 39 级，无人倒下，并在退出后重新读档核对',
+      '同乘往生、先西后东的普通战为 3–6 回合，六组首领为 9、12、8、7、11、11 回合；留作引渡、先东后西的普通战为 1–6 回合，六组首领为 9、9、8、7、11、11 回合',
+      '本支线的一次性明敌和援军改为跳过等级放大，避免普通怪从 30 级起再次放大属性和战利品',
+      '显式计时的单体沉默和失明改为按受术者行动倒数；数字编号的库存道具不再被当成武器施法指令',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1923',
     version: 'game-2026-12-26',
     date: '2026-12-26',
