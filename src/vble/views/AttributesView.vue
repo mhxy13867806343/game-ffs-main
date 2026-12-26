@@ -1141,8 +1141,8 @@
 
       <!-- Godot 底层 ATB 解析脚本 (atb_gauge_resolver.gd) -->
       <div class="p-5 rounded-2xl bg-[#121626]/90 border border-slate-800 space-y-3">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
+        <div class="gd-src-head flex items-center justify-between gap-2">
+          <div class="gd-src-title flex items-center gap-2">
             <span class="text-xl">📜</span>
             <h3 class="text-base font-bold text-white font-mono">res://scripts/combat/atb_gauge_resolver.gd</h3>
           </div>
@@ -1346,8 +1346,8 @@
 
       <!-- Godot 4.6 LTS 满破神话战力解算器源码展台 -->
       <div class="p-5 rounded-2xl bg-[#121626]/90 border border-slate-800 space-y-3">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
+        <div class="gd-src-head flex items-center justify-between gap-2">
+          <div class="gd-src-title flex items-center gap-2">
             <span class="text-xl">📜</span>
             <h3 class="text-base font-bold text-white font-mono">res://scripts/combat/transcendence_growth_evaluator.gd</h3>
           </div>
@@ -1865,7 +1865,7 @@
         <!-- Godot 4.6 LTS 源码展台 -->
         <div class="space-y-3 bg-slate-950/80 p-4 rounded-xl border border-slate-800">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
-            <div class="flex items-center gap-2">
+            <div class="drop-src-title flex items-center gap-2">
               <span class="text-xs font-bold text-gray-300 font-mono">GODOT 4.6 LTS ARMOR PEN ENGINE</span>
               <n-tag size="small" type="success" round>res://scripts/combat/attributes/</n-tag>
             </div>
@@ -4006,4 +4006,58 @@ const badgeContractEvidence = [
     line-height: 1.35;
   }
 }
+
+/* 390px 等窄屏：独立 GDScript 源码卡片标题路径较长，与右侧引擎徽标同行时会挤压或溢出；
+   窄屏改为上下排列，图标固定在路径左侧，路径允许安全折行，徽标保持单行 */
+@media (max-width: 639px) {
+  .gd-src-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .gd-src-title {
+    align-items: flex-start;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .gd-src-title > span:first-child {
+    flex-shrink: 0;
+  }
+  .gd-src-title > h3 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+  .gd-src-head > .n-tag,
+  .gd-src-head > .n-tag :deep(.n-tag__content) {
+    flex-shrink: 0;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+}
+
+/* 390px 等窄屏：源码展台标题与右侧路径徽标同一行，标题被挤成 3～5 行竖排；
+   窄屏改为上下排列，标题占满整行，路径徽标保持单行 */
+@media (max-width: 639px) {
+  .drop-src-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .drop-src-title > span {
+    max-width: 100%;
+  }
+  .drop-src-title > .n-tag,
+  .drop-src-title > .n-tag :deep(.n-tag__content) {
+    flex-shrink: 0;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+}
 </style>
+

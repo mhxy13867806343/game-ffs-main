@@ -1704,7 +1704,7 @@
       <!-- Godot 4.6 LTS 源码展台 -->
       <div class="space-y-3 bg-slate-950/80 p-4 rounded-xl border border-slate-800">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
-          <div class="flex items-center gap-2">
+          <div class="drop-src-title flex items-center gap-2">
             <span class="text-xs font-bold text-gray-300 font-mono">GODOT 4.6 LTS ANCIENT PACT ENGINE</span>
             <n-tag size="small" type="info" round>res://scripts/combat/summons/</n-tag>
           </div>
@@ -3936,4 +3936,26 @@ const sq01Sheet = [
     white-space: nowrap;
   }
 }
+
+/* 390px 等窄屏：源码展台标题与右侧路径徽标同一行，标题被挤成 3～5 行竖排；
+   窄屏改为上下排列，标题占满整行，路径徽标保持单行 */
+@media (max-width: 639px) {
+  .drop-src-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .drop-src-title > span {
+    max-width: 100%;
+  }
+  .drop-src-title > .n-tag,
+  .drop-src-title > .n-tag :deep(.n-tag__content) {
+    flex-shrink: 0;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+}
 </style>
+
