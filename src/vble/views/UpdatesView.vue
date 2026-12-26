@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1714',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 17:14：属性控制器接入酆都怪物与道具固定伤害，公墓四层接入随机岩壁',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🎛️',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 f0d6f2cf7、5ff1f2148 与 tools/attribute_controller/README.md 整理。两个提交均未附带运行结果。',
+    highlights: [
+      '属性控制器可选怪物身份由 237 个增至 264 个，新增 27 个酆都身份，可按普通怪物、首领和援军筛选',
+      '可选道具由 192 条增至 195 条，装备由 505 条增至 524 条',
+      '圣水、净墓圣水、火遁卷轴和水遁卷轴可调固定伤害，两种圣水仍只对不死系生效',
+      '公墓四层冷苔石窟每次进入时随机生成岩壁和明暗',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1709',
     version: 'game-2026-12-26',
     date: '2026-12-26',
