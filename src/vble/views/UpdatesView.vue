@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1420',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 14:20：封印神殿 EX 四处试炼均已提交，新增艾诺、欧米茄 Mk.II 与五轮连战',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🏛️',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 6ecc721d3、c23d9fc52、6accb1a75、65992eb2c 与 docs/ex_enuo.md 整理。',
+    highlights: [
+      '封印神殿 EX 在本周目取得通关星标后开放，可从缄印城地窖、飞空艇或世界风物志进入；集齐另外三处试炼的印记才能挑战艾诺',
+      '虚无终焉裂隙：艾诺共三个形态，第二形态须在 60 秒内击破四颗灵球，全破后合为一颗四色巨球进入第三形态',
+      '机械坟场：升起栈桥后挑战欧米茄 Mk.II，它永久反射、弱雷，干扰脉冲使非瞬发法术咏唱时间增加 30%',
+      '魂之牢狱：双头龙、灾厄巨兽、亡者导师、奇美拉王、阿尔卡罗五轮连战，体力和魔力逐轮继承，不能逃跑或使用帐篷、小屋',
+      '这三处试炼的原定装备与道具奖励尚未接入正式物品，暂不发放；提交没有附带复测记录，联测结果尚待确认',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1412',
     version: 'game-2026-12-26',
     date: '2026-12-26',
