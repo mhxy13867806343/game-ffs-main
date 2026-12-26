@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1553',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 15:53：第 27 批主线 50/50 首次通过，专项测试因雾天时机中止，第 28 批启动',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🌫️',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 本地提交 593954da1 与 docs/CODEX_2026-12-26.md 整理。',
+    highlights: [
+      '第 27 批主线 50/50 首次通过：击败混沌言昭并到达 END，第 30 槽写盘后由新进程读档成功',
+      '专项测试通过 5/168，第 6 项要求立即出现近敌提示，但当时正在起雾，而游戏在雾中会隐藏敌人；本批不计正式全量或独立通关',
+      '只修正了两个专项共用测试段的时机：先确认雾中不提示，等雾散后再执行全部原断言；雾天档和晴天档的四项隔离验证均通过，游戏代码未改',
+      '第 28 批已从新档启动，218 项用例只替换上述两项；正式全量回归仍为 3/100，独立通关仍为 0/100',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1522',
     version: 'game-2026-12-26',
     date: '2026-12-26',
