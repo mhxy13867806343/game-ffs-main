@@ -4,22 +4,23 @@
     <div class="header-card p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-amber-950/70 via-slate-900/90 to-purple-950/70 border border-amber-500/30 shadow-[0_0_35px_rgba(245,158,11,0.2)] relative overflow-hidden">
       <div class="absolute -right-12 -top-12 w-56 h-56 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
       <div class="absolute left-1/3 -bottom-16 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2 mb-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-mono font-bold text-xs border border-amber-500/30">
+      <div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-mono font-bold text-xs border border-amber-500/30 max-w-full break-words leading-snug">
               VBLE Roadmap, D01-D13/T01-T02 15-Thread Ledger &amp; Epoch Sandbox v2.2.359
             </span>
-            <span class="text-xs text-gray-400">里程碑推进、十五线程协同审计与架构推演沙盘</span>
+            <span class="text-xs text-gray-400 leading-snug">里程碑推进、十五线程协同审计与架构推演沙盘</span>
           </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            <span>🚀</span> 游戏架构路线图与里程碑演练工坊
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-start gap-2 leading-snug">
+            <span class="shrink-0">🚀</span>
+            <span class="min-w-0">游戏架构路线图与里程碑演练工坊</span>
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
             实时总览《光之战士：时空裂隙》{{ epochList.length }} 大演进纪元、正在攻坚的核心系统、社区心愿投票热度与 Godot 4.x 特性分发管线。支持自定义研发算力进行动态排期沙盘推演。
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+        <div class="flex flex-wrap items-center gap-2 self-start xl:self-auto xl:max-w-[460px] xl:justify-end">
           <router-link to="/vble/updates">
             <n-button type="info" size="medium" round secondary class="shadow-md">
               <template #icon><span>🔄</span></template>
