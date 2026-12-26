@@ -223,6 +223,46 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-2109',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 21:09：开局选人支持按作品筛选',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 9580d23fb「开局选人支持按作品筛选，跨作品保留五人阵容和入队顺序」整理。提交说明本身没有另附验收记录。',
+    highlights: [
+      '开局名册顶部新增作品分类：全部、最终幻想一至最终幻想六，以及维度',
+      '筛选只隐藏名册卡片，保留先前选择和入队顺序，可跨作品选择',
+      '单个作品会放大头像并列出套装侧重；从改名页返回时先展示全员',
+      '排期「选人页按作品筛选」随这次提交写入版本库；「开局选角双语语音」仍未提交',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec26-2108',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 21:08：补齐古王遗都戈闻和茜罗的剧情对白',
+    category: 'npc',
+    categoryName: '一代游戏开发进度',
+    icon: '🏛️',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 395786edd「补齐古王遗都戈闻和茜罗的剧情对白，避免复职战重播返城开场」整理。提交说明本身没有另附复测记录。',
+    highlights: [
+      '古王遗都开场改为去东南边的旧酒馆找戈闻，随后在旧酒馆交代去城东北古王陵看茜罗的姐姐',
+      '茜罗在石棺前的对白补上对姐姐的追忆，并决定回城找戈闻一起守住城门',
+      '戈闻复职开场改为两人一起守到最后一个人过门',
+      '太阳之影与戈闻复职若已在地图上播过同一段开场，战斗中只跳过当前节拍的已读对白；直入战斗时仍补播',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-2059',
     version: 'game-2026-12-26',
     date: '2026-12-26',
