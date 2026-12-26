@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1250',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 12:50：梦境篇新增说明文档，排期新增万象环线三处猎场',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🌙',
+    tagType: 'info',
+    description: '依据本地工作区未提交的 docs/DREAM_CHAPTER.md 和 docs/PROJECT_SCHEDULE.md 整理，两项均尚无对应提交。',
+    highlights: [
+      '梦境篇：显示第 6 章起，五人都达到 60 级后，每次普通明怪或暗雷进战有 20% 的机会入梦；梦中不消耗现实道具和魔力，可以暂离',
+      '梦境篇：五人依次从 30 层下到 1 层，先打倒一名随机同伴才能救出另一名；第五次救援后，五人共同对战千面织梦者',
+      '梦境篇文档列出了复测步骤，没有记录复测结果',
+      '排期新增万象环线三处猎场：盘根岩室、回声水窟、极光台各接一条可选支路，原地观察，确认后挑战',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1238',
     version: 'game-2026-12-26',
     date: '2026-12-26',
