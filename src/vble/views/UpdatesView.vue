@@ -223,6 +223,29 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1406',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 14:06：「时间倒流」、EX 龙王断崖与 AI 科技战奖励已提交',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '⏪',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 c28ad9d8c、a4b8dd4b8、6c5d73a65，以及本地工作区未提交的 docs/PROJECT_SCHEDULE.md 整理。',
+    highlights: [
+      '五阶时空魔法「时间倒流」已提交：普通战斗中施放后从第一回合重开，并清空全员命令限制，基础费用 1 MP',
+      '教材在海沟 B4「深渊祭坛」东南角的宝箱中；剧情战、首领、限额宝箱战和专用试炼不能使用',
+      '封印神殿 EX 龙王断崖已提交：登顶开箱迎战新·神龙，珊瑚戒指可吸收开场的「千亿大海啸」，东侧龙灯可借戴',
+      '两件 EX 战利品尚无实装道具，暂不发放；试炼共用流程脚本和中枢改动仍未提交',
+      'AI 科技战奖励已提交：BP、首胜称号、连胜赠礼、三枚芯片与「天机·逆算核心」，规则与此前文档一致',
+      '以上三项提交都没有记录复测结果',
+      '排期新增艾诺四球合体：第二形态四颗灵球全部击破后合为一颗大灵球，目前没有对应提交或验收记录',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1402',
     version: 'game-2026-12-26',
     date: '2026-12-26',
