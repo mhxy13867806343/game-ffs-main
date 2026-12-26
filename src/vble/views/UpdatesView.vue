@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-2145-fengdu-doc',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 21:45：酆都说明改成分档花膏表，并调整战斗准备',
+    category: 'maps',
+    categoryName: '一代游戏开发进度',
+    icon: '🗺️',
+    tagType: 'info',
+    description: '依据 21:45 仍未提交的 docs/FENGDU.md 整理。该文档改动尚未提交，这次改写没有另附复测记录。',
+    highlights: [
+      '花膏说明改成按全局档位和普通怪分列的表：剧情和标准合计 18，困难初级或中级合计 20，困难高级合计 28，极难初级或中级合计 28，极难高级合计 43',
+      '表前写明全程常规战利品中有 16 份彼岸花膏，黄泉路和酆都交互各给 1 份；每行独立计算，选定两档难度并保持到还阳',
+      '战斗准备改为进墓道前补满生命，并备好恢复药、解毒药、以太和不死鸟之尾',
+      '新增建议：星穹极难且普通怪为高级时，可在 5F 开场用 6F 石棺里的净墓圣水打掉守陵骷髅',
+      '难度设置补上困难试炼下狂暴僵尸兵 257 生命、98 攻击，星穹极难下 333 生命、117 攻击',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-2137-fengdu',
     version: 'game-2026-12-26',
     date: '2026-12-26',
