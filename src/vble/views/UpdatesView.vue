@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1130',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 11:30：排期新增 Windows 属性控制器（开发中）',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🗓️',
+    tagType: 'info',
+    description: '依据 docs/PROJECT_SCHEDULE.md 本地未提交的新增排期整理，由 Codex 认领。目前尚无对应提交或验收记录。',
+    highlights: [
+      '需求：独立手动启动，持久化多个标签，按单个、指定多个或全体目标配置多项属性，切换即映射',
+      '要求保留备份，并用隔离档验证',
+      '范围：tools/attribute_controller、属性配置与运行桥接，最小接入队伍投影、怪物和物品读取',
+      '避开命中、防御公式和山洞场景，不改排期节点',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1118',
     version: 'game-2026-12-26',
     date: '2026-12-26',
