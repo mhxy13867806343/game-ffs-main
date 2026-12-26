@@ -430,6 +430,19 @@
       </ul>
     </section>
 
+    <!-- 12-26 功能提交 -->
+    <section class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+      <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>🪨</span> 12-26 山洞岩壁、轻甲突击与菜单修复</h2>
+      <p class="text-xs text-gray-400">依据 <code>antigravity/starlight-academy-20261215</code> 本地提交 <code>d587a9209</code>、<code>2433c93cb</code>、<code>a8d8b10bb</code>、<code>1939e88e5</code> 的代码差异，以及 <code>docs/PROJECT_SCHEDULE.md</code> 未提交的新增排期整理。同步时四条提交尚未推送到远端，提交说明未附验收记录。</p>
+      <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
+        <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:37</span><span><strong class="text-white">队伍菜单预载修复</strong>：提交 <code>d587a9209</code>「修复队伍菜单预载公会模块时的静态星尘方法调用」。涉及 124 个文件，公会模块发放星尘时改为直接调用静态方法，去掉原先的方法存在判断。</span></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:38</span><span><strong class="text-white">轻甲突击同步当前防具</strong>：提交 <code>2433c93cb</code>「轻甲突击按当前防具同步物防和回避，卸装撤销装备效果」。启用该词条后，受击结算会核对身体、头部、盾牌和饰品四个槽位，按当前装备重算属性。卸下装备会撤销它带来的开场分身或护盾，战中换回不补发，其他来源的护盾不受影响。未启用时仍沿用开战快照。</span></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:38</span><span><strong class="text-white">勇者挑战入口与开关</strong>：提交 <code>a8d8b10bb</code>「修通队伍菜单的勇者挑战入口与轻甲突击开关」。体验中心展开工坊后，条目放进独立滚动区，避免把挑战入口和下方设置挤出窗口；同时处理了面板关闭后仍引用旧控件的问题。</span></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:39</span><span><strong class="text-white">山洞每次入图生成岩壁和明暗</strong>：提交 <code>1939e88e5</code>「山洞每次入图独立生成岩壁和明暗并保留原有通路」。每次进洞随机决定明暗与岩壁位置，暗洞中队长带一圈暖光。入口、宝箱和调查点周围留出空间，会切断通路的岩壁不放置。生成结果不写入存档，洞内也不再叠加室外天空和闪电。</span></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">排期</span><span><strong class="text-white">新增两条支线（开发中）</strong>：均由 Codex 认领，目前没有对应提交或验收记录。<br />《庚子·一针一线》：接入记忆回廊，以 1900 年北京为背景，内容为虚构的街口寻人、井院传信与重逢；沿用忆纱解锁条件，不推进主线。<br />《空船也点灯》：重开航路后，在卡文渡查簿、辨灯、接人，选择渡口去向并回访；保留既有站点与出口，不改主线。</span></li>
+      </ul>
+    </section>
+
     <!-- 后续安排 -->
     <section class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
       <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>🧭</span> 后续安排（摘自交接报告）</h2>
