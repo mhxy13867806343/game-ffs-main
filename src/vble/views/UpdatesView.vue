@@ -223,6 +223,24 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1941',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 19:41：预备 27 套开局专属装备入库',
+    category: 'maps',
+    categoryName: '一代游戏开发进度',
+    icon: '🗺️',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 f9c83f8ae「预备 27 套开局专属装备，保留现有 34 位选角」整理。提交没有附带复测记录。',
+    highlights: [
+      '此前未提交的开局选角说明随这次提交入库：选角页沿用原有 34 张像素头像，另有 27 套装备已准备好，待绑定',
+      'opening_gear.json 的 pending_sets 与排期「预备 27 套专属装备」一并写入版本库',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1940',
     version: 'game-2026-12-26',
     date: '2026-12-26',
