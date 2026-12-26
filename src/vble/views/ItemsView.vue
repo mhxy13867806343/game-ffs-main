@@ -1160,7 +1160,7 @@
             >
               {{ codeTab.name }}
             </n-button>
-            <n-button size="tiny" round secondary type="info" @click="copyActiveBrewCode">
+            <n-button class="items-copy-brew" size="tiny" round secondary type="info" @click="copyActiveBrewCode">
               <template #icon><span>📋</span></template>
               复制代码
             </n-button>
@@ -1425,7 +1425,7 @@
             >
               {{ codeTab.name }}
             </n-button>
-            <n-button size="tiny" round secondary type="info" @click="copyActiveInventoryCode">
+            <n-button class="items-copy-inventory" size="tiny" round secondary type="info" @click="copyActiveInventoryCode">
               <template #icon><span>📋</span></template>
               复制代码
             </n-button>
@@ -3591,9 +3591,11 @@ const blueComboResult = computed(() => {
   .overflow-x-auto > table.m-scroll-table {
     min-width: max(100%, 640px);
   }
-  .overflow-x-auto > table.m-scroll-controls > thead > tr > th:first-child {
-    min-width: 120px;
-  }
+}
+
+/* 「控件 / 显示」表首列在所有屏幕宽度下保持最小宽度 */
+.overflow-x-auto > table.m-scroll-controls > thead > tr > th:first-child {
+  min-width: 120px;
 }
 
 /* 平板/窄桌面（sm 横排起，含 1024px）：Godot 源码展台标题被右侧页签挤成竖排，末尾页签与复制按钮被卡片裁掉；改为上下排列并允许页签行换行/横向滚动 */
@@ -3710,6 +3712,16 @@ const blueComboResult = computed(() => {
     flex-shrink: 0;
     white-space: nowrap;
     max-width: 100%;
+  }
+}
+
+/* 亮色模式：提升复制按钮文字对比度 */
+@media (prefers-color-scheme: light) {
+  .items-copy-brew.n-button,
+  .items-copy-brew.n-button :deep(.n-button__content),
+  .items-copy-inventory.n-button,
+  .items-copy-inventory.n-button :deep(.n-button__content) {
+    color: #075985 !important;
   }
 }
 </style>

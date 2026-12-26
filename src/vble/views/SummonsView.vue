@@ -3999,5 +3999,13 @@ const sq01Sheet = [
     color: #075985 !important;
   }
 }
+
+/* 暗色模式：提升按钮文字对比度 */
+@media (prefers-color-scheme: dark) {
+  .summon-copy-source.n-button,
+  .summon-copy-source.n-button :deep(.n-button__content) {
+    color: #bfdbfe !important;
+  }
+}
 </style>
 
