@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1224',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 12:24：《谁替我应了声》已提交，交接报告改写一代结局',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '⚖️',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 619d19c07 及其附带的 docs/SURGATE_VOICE_CASE.md，以及未提交的 docs/PROJECT_SCHEDULE.md 和一代到二代交接报告整理。',
+    highlights: [
+      '《谁替我应了声》：完成火将事件后，在萨给特城从八旬城务进入「白契案」，结案有两种处置，之后可以回访',
+      '隔离副本验证：无窗口 241 项、窗口 134 项检查通过；从预置火将事件的档开始，未从序章自然推进，也未验收发行包',
+      '排期新增我方战斗命令限制：设置页独立开关，从第二回合起按条件禁用命令，具体条件待明确，在开发中，尚无对应提交',
+      '排期新增 AI 科技战：二周目起可挑战，每名出战角色均须至少 150 级且等级为偶数，后备不计，在开发中，尚无对应提交',
+      '交接报告按「太阳之影」改写一代结局，并调整二代开幕与时间轴，尚未提交；二代预告页已同步，含结局剧透',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1217',
     version: 'game-2026-12-26',
     date: '2026-12-26',
