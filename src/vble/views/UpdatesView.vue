@@ -223,6 +223,65 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-2117',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 21:17：排期新增开局搜人、已选管理和喇叭试听',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据仍未提交的 docs/PROJECT_SCHEDULE.md 整理。21:14 新增「开局全局搜人和已选管理」，21:17 又新增「选人卡喇叭试听」。两行本身没有完成或验收记录。',
+    highlights: [
+      '「开局全局搜人和已选管理」：名册输入一个字即可跨作品下拉选人；点右上角已选人数，在不模糊背景的浮层里逐个或全部取消',
+      '搜索结果、头像、队伍顺序、已选人数和下一步同步，仍须选满五人，不改里程碑',
+      '「选人卡喇叭试听」：将「声」角标改为独立喇叭按钮，选满 5 人后仍可试听其他角色',
+      '试听只播放当前语言已有的录音，不改变队员、顺序和下一步状态',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec26-2113-voice',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 21:13：开局选角补上未提交的中日双语语音',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 21:13 尚未提交的 assets/audio/sfx/roster/README.md 和 roster_voice.gd 整理。这些文件仍未提交，核对表没有另附试听验收记录。',
+    highlights: [
+      '核对表按开局名册的 34 个 ID 核对，公开资料能确认其中 17 位在其他作品有日语配音',
+      '游戏中的回应均为本项目原创台词；选人页可在中文、日语、关闭之间切换',
+      '只在成功入队时播放最新一句，取消和未配音角色保留菜单点击声',
+      '塞西尔经确认留空；中文和日语目录各有 33 个 MP3，没有塞西尔的语音文件',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec26-2113',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 21:13：修正游戏辅助生效值的整型属性声明',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '⚡',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 2cc20bf70「修正游戏辅助生效值的整型属性声明」整理。提交说明本身没有另附复测记录。',
+    highlights: [
+      '提交只改 quick_assist.gd 中读档和开局共用的生效值',
+      '生效值改为带整型声明的属性；辅助可用时保留传入值，不可用时写成 0',
+      '原注释仍写明导出包保留原始存档设置，运行时始终按全部关闭处理',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-2109',
     version: 'game-2026-12-26',
     date: '2026-12-26',
