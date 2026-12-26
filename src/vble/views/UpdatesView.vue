@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1659',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 16:59：艾诺次元斩、游荡首领、赌场兑换与剧情衔接修正，梦境篇「时间倒流」隔离已提交',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🔧',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 21b91fd0b、08c4a3595、5a17bf122、530ebb1ce、0d8fd5382，以及 docs/CHAPTER_SCENE_DOC_COVERAGE_2026-10-30.md 未提交的更新整理。',
+    highlights: [
+      '艾诺的次元斩不再消耗「天机·逆算核心」的闪避次数',
+      '太阳之影和护卫、炮台等随战单位不再进入游荡首领的再战名单',
+      '赌场兑换按正式货架核对编号和价格：源氏之盾 80,000 筹码，圣灵药 120 筹码；缎带不提供兑换',
+      '同一张地图的下一段剧情会在收束对白后接着播放开场，衔接期间不能连续推进',
+      '梦境篇隔离「时间倒流」并修正按钮排版，补充图形窗口检查；手柄实机、发行包和完整主线仍未验收',
+      '章节目录复核（未提交）：主线为 13 大章 46 拍，7 个独立地点待核实',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1655',
     version: 'game-2026-12-26',
     date: '2026-12-26',
