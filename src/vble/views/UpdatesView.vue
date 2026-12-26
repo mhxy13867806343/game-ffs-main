@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-2221-shadow-dialogue',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 22:21：影乡剧情对白与居民回访有未提交改动',
+    category: 'npc',
+    categoryName: '一代游戏开发进度',
+    icon: '🏛️',
+    tagType: 'info',
+    description: '依据 22:21 仍未提交的影乡剧情对白、居民回访和战斗开场改动整理。本地分支 HEAD 仍是 d6a00e68f，docs/ 与 configs/ 没有新变化。',
+    highlights: [
+      '影乡三个节拍的开场和完成对白被改写：抵达时点出刃无被说成背叛影乡，两段往事之后先听老族长再去东边找影枫',
+      '告别节拍开场新增刃无说明这一仗之后要走，想学二刀流和五门忍术可在开战前来找他',
+      '告别完成后写明盗贼和忍者职业已解锁，离岛前可回东北的族长居所领取补给；刃无离队后岸边留着一行脚印，生死仍未写成确认',
+      '听过老族长证言后，再与刃无交谈会指向东边竹林的影枫；影枫说明真相后，再找老族长不再重复登记证言',
+      '影乡告别与太阳之影、戈闻复职一样，地图和战斗共用开场：只跳过当前节拍已读对白，直接进入战斗时仍补播',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-2155-fengdu-retest',
     version: 'game-2026-12-26',
     date: '2026-12-26',
