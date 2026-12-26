@@ -223,6 +223,24 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1934',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 19:34：魂之牢狱改为五轮全胜后由中枢统一结算奖励',
+    category: 'maps',
+    categoryName: '一代游戏开发进度',
+    icon: '🗺️',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 84198d2fe「更新魂之牢狱地图说明，注明五轮全胜后由中枢统一结算」整理。提交没有附带复测记录。',
+    highlights: [
+      '魂之牢狱地图说明改为：房间仅在五轮全部胜出后向中枢回传通关结果',
+      '回廊奖励由中枢统一处理，首领不沿用深渊模板的掉落',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1933',
     version: 'game-2026-12-26',
     date: '2026-12-26',
