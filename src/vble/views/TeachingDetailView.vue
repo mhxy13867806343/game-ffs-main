@@ -11,8 +11,10 @@
         </router-link>
         <span class="text-slate-500">/</span>
         <span class="text-sm font-bold text-cyan-300">绝技秘传独立研习详单</span>
-        <span class="text-slate-500">/</span>
-        <span class="text-sm font-mono text-amber-300 font-bold">{{ teaching?.name || '未知秘传' }}</span>
+        <span class="detail-breadcrumb-tail inline-flex items-baseline gap-3 min-w-0 max-w-full">
+          <span class="text-slate-500 shrink-0">/</span>
+          <span class="text-sm font-mono text-amber-300 font-bold break-words detail-breadcrumb-current">{{ teaching?.name || '未知秘传' }}</span>
+        </span>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <span class="px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300 text-xs font-mono font-bold border border-cyan-500/40">
@@ -121,4 +123,13 @@ const teaching = computed<TeachingItem | null>(() => {
 </script>
 
 <style scoped>
+
+/* 390px 等窄屏：第二个分隔斜杠「/」与当前条目名称绑定为一组，避免换行时斜杠单独落在行首或长标题溢出卡片右侧 */
+.detail-breadcrumb-current {
+  max-width: 100%;
+  min-width: 0;
+}
+.detail-breadcrumb-tail {
+  flex: 0 1 auto;
+}
 </style>

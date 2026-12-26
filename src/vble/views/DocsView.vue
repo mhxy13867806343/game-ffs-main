@@ -3,22 +3,23 @@
     <!-- 头部横幅 -->
     <div class="header-card p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-blue-950/80 via-slate-900/90 to-cyan-950/80 border border-blue-500/30 shadow-[0_0_35px_rgba(59,130,246,0.18)] relative overflow-hidden">
       <div class="absolute -right-16 -top-16 w-56 h-56 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2 mb-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 font-mono font-bold text-xs border border-teal-500/30">
+      <div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 font-mono font-bold text-xs border border-teal-500/30 max-w-full break-words leading-snug">
               VBLE Whitepaper Semantic Traceability, Contract Validation & Spec Evolution Studio v2.2.355
             </span>
-            <span class="text-xs text-gray-400">{{ whitepapersList.length }} 卷核心架构白皮书语义溯源、规范契约强校验与架构演进工坊</span>
+            <span class="text-xs text-gray-400 leading-snug">{{ whitepapersList.length }} 卷核心架构白皮书语义溯源、规范契约强校验与架构演进工坊</span>
           </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            <span>📚</span> {{ whitepapersList.length }} 卷核心架构白皮书：语义溯源、契约强校验与架构演进工坊
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-start gap-2 leading-snug">
+            <span class="shrink-0">📚</span>
+            <span class="min-w-0">{{ whitepapersList.length }} 卷核心架构白皮书：语义溯源、契约强校验与架构演进工坊</span>
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
             系统归纳叙事圣经、地貌拓扑、首领攻坚、职业成长、宏观经济、载具矩阵、设计总纲、研发规程与跨界魔物等 {{ whitepapersList.length }} 部核心白皮书。全息实装白皮书交叉依赖拓扑、语义溯源有向无环图与契约校验沙盘。
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+        <div class="flex flex-wrap items-center gap-2 self-start xl:self-auto xl:max-w-[460px] xl:justify-end">
           <n-button
             type="warning"
             size="medium"
