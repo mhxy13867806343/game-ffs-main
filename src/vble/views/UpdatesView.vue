@@ -223,6 +223,25 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-2000',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 20:00：装备速查显示室内店名，并登记源氏之盔的限时偷盗条件',
+    category: 'maps',
+    categoryName: '一代游戏开发进度',
+    icon: '🗺️',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 6ed3da2d3「装备速查显示室内店名并登记源氏之盔的限时偷盗条件」整理。提交没有附带复测记录。',
+    highlights: [
+      '装备速查读取 village_interiors.json，把以房屋编号登记的室内地点显示为进门时的城镇和店铺名',
+      '源氏之盔（编号 2271）登记取得途径：狭缝 · 瓦达开路后调查王座残影 (752, 576)',
+      '该途径写明吉尔伽美什第四战现出四臂后由盗贼手动偷盗，击败后无法再取',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1956',
     version: 'game-2026-12-26',
     date: '2026-12-26',
