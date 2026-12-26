@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1337',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 13:37：梦境篇已提交，排期新增「时间倒流」',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🌙',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 af25c7266，以及本地工作区未提交的 docs/PROJECT_SCHEDULE.md 整理。',
+    highlights: [
+      '梦境篇已提交：普通遇敌随机入梦，五人逐层救援，最后合战千面织梦者',
+      '梦境篇只在隔离副本中以无窗口方式验证，未做图形窗口观感、手柄实机、发行包或完整主线验收',
+      '排期新增「时间倒流」：计划按原五阶时空魔法接入普通战斗，施放后重开本场，并清除全员的命令限制，沿用 1 MP 费用',
+      '「时间倒流」由 Codex 认领，正在开发，目前没有对应提交或验收记录',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1331',
     version: 'game-2026-12-26',
     date: '2026-12-26',
