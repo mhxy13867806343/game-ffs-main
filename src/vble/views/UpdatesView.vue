@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1147',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 11:47：排期新增正城与逆城，《庚子·一针一线》补充说明文档',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🏙️',
+    tagType: 'info',
+    description: '依据 docs/PROJECT_SCHEDULE.md 未提交的新增排期与新增的 docs/GENGZI_MEMORY.md 整理。两项均在开发中，尚无对应提交或验收记录。',
+    highlights: [
+      '正城与逆城：新增正城、上下颠倒的逆城、双城剧情与 NPC，在大陆可变位置出现',
+      '仅触发逆城剧情时要求等级 ≥120；双城使用独立场景、数据和交互，沿用原存档',
+      '《庚子·一针一线》：完成「忆纱」事件后，从记忆回廊沿十字路向东进入，共前门街口与南城井院两张图',
+      '该支线进度按本周目保存，不改变主线、职业、经验或货币；文档列出复测步骤，未记录复测结果',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1139',
     version: 'game-2026-12-26',
     date: '2026-12-26',
