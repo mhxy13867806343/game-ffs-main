@@ -223,23 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
-    id: 'up-game-v1-dec26-1250',
+    id: 'up-game-v1-dec26-1254',
     version: 'game-2026-12-26',
     date: '2026-12-26',
-    title: '一代 12-26 12:50：梦境篇新增说明文档，排期新增万象环线三处猎场',
+    title: '一代 12-26 12:54：终章太阳之影已提交，梦境篇新增说明文档',
     category: 'system',
     categoryName: '一代游戏开发进度',
-    icon: '🌙',
+    icon: '🌘',
     tagType: 'info',
-    description: '依据本地工作区未提交的 docs/DREAM_CHAPTER.md 和 docs/PROJECT_SCHEDULE.md 整理，两项均尚无对应提交。',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 3d8849eaf，以及本地工作区未提交的 docs/DREAM_CHAPTER.md 和 docs/PROJECT_SCHEDULE.md 整理。含一代结局剧透。',
     highlights: [
+      '太阳之影已提交：混沌言昭死后自动开战，胜负都无法杀死太阳；四人战死，索尔逃脱，随后救出双子并播放尾声',
+      '交接报告的结局与二代时间轴改写随同提交；提交说明没有附验收记录',
       '梦境篇：显示第 6 章起，五人都达到 60 级后，每次普通明怪或暗雷进战有 20% 的机会入梦；梦中不消耗现实道具和魔力，可以暂离',
       '梦境篇：五人依次从 30 层下到 1 层，先打倒一名随机同伴才能救出另一名；第五次救援后，五人共同对战千面织梦者',
-      '梦境篇文档列出了复测步骤，没有记录复测结果',
-      '排期新增万象环线三处猎场：盘根岩室、回声水窟、极光台各接一条可选支路，原地观察，确认后挑战',
+      '梦境篇尚未提交，文档列出了复测步骤，没有记录复测结果',
+      '排期新增万象环线三处猎场（尚无对应提交）：盘根岩室、回声水窟、极光台各接一条可选支路，原地观察，确认后挑战',
     ],
     relatedLinks: [
-      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' },
+      { label: '二代预告', path: '/vble/v2', icon: '🚀' }
     ],
   },
   {
