@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-2155-fengdu-retest',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 21:55：酆都说明补上多难度实战复测',
+    category: 'maps',
+    categoryName: '一代游戏开发进度',
+    icon: '🗺️',
+    tagType: 'info',
+    description: '依据 21:55 仍未提交的 docs/FENGDU.md 整理。该文档新增「多难度实战复测」，改动尚未提交。',
+    highlights: [
+      '从同一份 25 级测试存档出发，用四队交叉测试四档全局难度和三档普通怪',
+      '记录通过还阳及重启读档核验的 18 趟，共 324 战，两种结局各 9 趟',
+      '每格为整趟总回合数和倒地人次；文档写明单次通关不能推算胜率',
+      '星穹极难叠加高级时，改在 5F 开场用圣水后，战士双黑魔和双战士黑魔都打过了红莲狱主',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-2145-fengdu-doc',
     version: 'game-2026-12-26',
     date: '2026-12-26',
