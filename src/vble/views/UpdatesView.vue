@@ -223,6 +223,25 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1936',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 19:36：属性控制器说明改为 719 条装备，娱乐城四件秘宝改为各限兑一次',
+    category: 'maps',
+    categoryName: '一代游戏开发进度',
+    icon: '🗺️',
+    tagType: 'info',
+    description: '依据尚未提交的 tools/attribute_controller/README.md 与 game/world/CASINO_AND_GAMBLING_SPEC.md 整理。两份说明都没有附带验收记录。',
+    highlights: [
+      '属性控制器说明（未提交）改为按已提交版本 8b79aefc6 核对，装备由 714 条改为 719 条，其中普通装备表由 272 件改为 277 件',
+      '属性控制器说明新增封印神殿奖励：可搜索“封印神殿”或试炼名，修改数量不会改写试炼胜利或领取记录',
+      '娱乐城兑换说明（未提交）写明神秘骰子、金发饰、猫耳帽和源氏之盾每周目各限兑一次，四件独立计次，新周目全部重置',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1934',
     version: 'game-2026-12-26',
     date: '2026-12-26',
