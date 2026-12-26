@@ -231,12 +231,13 @@ const updateList: UpdateRecord[] = [
     categoryName: '一代游戏开发进度',
     icon: '🗺️',
     tagType: 'info',
-    description: '依据 antigravity/starlight-academy-20261215 本地提交 5622a9969「游戏辅助支持七档战斗经验加成，兼容旧档与新游戏偏好」整理。该提交把此前未提交的「战斗经验加成」排期写入 docs/PROJECT_SCHEDULE.md。',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 5622a9969「游戏辅助支持七档战斗经验加成，兼容旧档与新游戏偏好」整理。该提交把此前未提交的「战斗经验加成」排期写入 docs/PROJECT_SCHEDULE.md。另据 tools/attribute_controller/README.md 的未提交更新，补记帐篷和小屋的可调项。',
     highlights: [
       '游戏辅助里的「战斗经验 +50%」改为「战斗经验」，可选关闭，或 +50%、+100%、+150%、+200%、+250%、+300%、+500%',
       '所选比例在地区、梦魇和难度修正后追加，只对最终经验取整一次',
       '旧档已开启的经验加成仍按 +50% 结算；一键开启保留已选档位，原先关闭时沿用 +50%',
       '排期写明已在隔离环境核对七档结算、关闭、旧档、两槽重启读回和实际窗口布局，里程碑不变',
+      '属性控制器说明（未提交）新增帐篷和小屋：可调持有量、标价和卖价；旧标签里这两件的恢复设置仍保留，左栏标出「休息不生效」',
     ],
     relatedLinks: [
       { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
