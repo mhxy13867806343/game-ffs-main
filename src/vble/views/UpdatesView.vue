@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec26-1139',
+    version: 'game-2026-12-26',
+    date: '2026-12-26',
+    title: '一代 12-26 11:39：山洞随机岩壁、轻甲突击与队伍菜单修复，排期新增两条支线',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🪨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 的 4 条本地提交（d587a9209 至 1939e88e5）与 docs/PROJECT_SCHEDULE.md 未提交的新增排期整理。同步时提交尚未推送到远端，提交说明未附验收记录。',
+    highlights: [
+      '山洞每次入图独立生成岩壁和明暗，保留原有通路，结果不写入存档',
+      '启用轻甲突击后，受击结算按当前防具重算属性，卸装撤销该件装备的开场效果',
+      '修通队伍菜单的勇者挑战入口与轻甲突击开关，并修复公会模块的静态星尘方法调用',
+      '排期新增支线《庚子·一针一线》与《空船也点灯》，均在开发中，尚无对应提交',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec26-1130',
     version: 'game-2026-12-26',
     date: '2026-12-26',
