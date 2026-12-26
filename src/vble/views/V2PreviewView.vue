@@ -83,6 +83,9 @@
         <li class="flex items-start gap-2"><span class="text-indigo-400 font-bold shrink-0">•</span><span>他们遇到一代固定第五人索尔（沿用玩家命名）。索尔讲述太阳和宇宙飞船。</span></li>
         <li class="flex items-start gap-2"><span class="text-indigo-400 font-bold shrink-0">•</span><span>飞船需要的十二件零件，索尔只找到了三件，剩下九件要拜托四人去找。</span></li>
       </ul>
+      <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+        2026-12-26 一代排期新增「太阳之影」（开发中，尚未提交，含结局剧透）：一代五人在混沌言昭死后迎战太阳投下的影子，四人战死，索尔独自逃脱。三百年后他在二代遇见四名新主角，并在二代死去。这段二代剧情目前只记入交接，二代完整开发仍暂停。
+      </p>
     </section>
 
     <!-- 二代试玩序章 -->
