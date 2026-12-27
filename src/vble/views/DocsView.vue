@@ -1,5 +1,9 @@
 <template>
   <div class="docs-page p-3 sm:p-6 max-w-7xl mx-auto space-y-8 text-gray-200">
+    <router-link to="/vble/manual" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-cyan-500/40 text-sm font-semibold no-underline docs-adventure-manual-link">
+      🧭 冒险手册 →
+    </router-link>
+
     <!-- 头部横幅 -->
     <div class="header-card p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-blue-950/80 via-slate-900/90 to-cyan-950/80 border border-blue-500/30 shadow-[0_0_35px_rgba(59,130,246,0.18)] relative overflow-hidden">
       <div class="absolute -right-16 -top-16 w-56 h-56 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -2797,5 +2801,13 @@ const copyActiveSpecCode = () => {
   :deep(.markdown-body a.wp-studio-link) {
     color: #0369a1;
   }
+}
+</style>
+
+<style scoped>
+.docs-adventure-manual-link { color: #8fe2e5; background: #14223b; }
+.docs-adventure-manual-link:hover { border-color: #8fe2e5; }
+@media (prefers-color-scheme: light) {
+  .docs-adventure-manual-link { color: #0e7490; background: #f0fdfa; }
 }
 </style>
