@@ -1,0 +1,590 @@
+<template>
+  <div class="adventure-manual" :style="{ '--manual-top': navHeight + 'px' }">
+    <header class="manual-header">
+      <div class="manual-header-text">
+        <div class="manual-kicker">{{ manual.kicker }}</div>
+        <h1>{{ manual.title }}</h1>
+        <p>{{ manual.intro }}</p>
+      </div>
+      <span class="manual-emblem" aria-hidden="true">✧</span>
+    </header>
+
+    <div id="adventure-manual-contents" ref="contentsRef" class="manual-search-area" tabindex="-1">
+      <div class="manual-search">
+        <label for="adventure-manual-search" class="sr-label">搜索冒险手册</label>
+        <input
+          id="adventure-manual-search"
+          ref="searchRef"
+          v-model="query"
+          type="search"
+          autocomplete="off"
+          placeholder="搜索冒险手册，例如：精灵、存档、MP"
+          @keydown.enter="onSearchEnter"
+          @keydown.esc="query = ''"
+        />
+        <button v-if="query" type="button" class="manual-button" @click="clearSearch">显示全文</button>
+      </div>
+      <div class="manual-search-status" aria-live="polite">
+        <span v-if="terms.length">找到 {{ visibleSections.length }} 个匹配章节</span>
+        <span v-else>共 {{ manual.chapters.length }} 章及{{ manual.keys }}</span>
+        <span v-if="terms.length && matchCount" class="manual-match-nav">
+          <button type="button" class="manual-button" @click="moveMatch(-1)">上一处</button>
+          <span>{{ matchCursor + 1 }} / {{ matchCount }}</span>
+          <button type="button" class="manual-button" @click="moveMatch(1)">下一处</button>
+        </span>
+      </div>
+    </div>
+
+    <div class="manual-layout">
+      <aside class="manual-sidebar">
+        <nav ref="sidebarRef" class="manual-nav" aria-label="冒险手册目录">
+          <button
+            type="button"
+            class="manual-toc-toggle"
+            :aria-expanded="tocOpen"
+            aria-controls="adventure-manual-toc"
+            @click="tocOpen = !tocOpen"
+          >
+            <span>{{ manual.contents }}</span>
+            <span class="manual-current">{{ activeTitle }}</span>
+            <span aria-hidden="true">{{ tocOpen ? '收起 ▴' : '展开 ▾' }}</span>
+          </button>
+          <strong class="manual-toc-title">{{ manual.contents }}</strong>
+          <div id="adventure-manual-toc" class="manual-toc" :class="{ 'is-open': tocOpen }">
+            <a
+              v-for="section in visibleSections"
+              :key="section.id"
+              :href="chapterHref(section.id)"
+              :class="{ active: activeId === section.id }"
+              :aria-current="activeId === section.id ? 'location' : undefined"
+              :data-toc="section.id"
+              @click="onChapterClick($event, section.id)"
+            >
+              <b>{{ section.number }}</b>
+              <span><template v-for="(part, pi) in splitText(section.title)" :key="pi"><mark v-if="part.hit">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></span>
+            </a>
+          </div>
+        </nav>
+      </aside>
+
+      <article ref="articleRef" class="manual-article">
+        <div v-if="!visibleSections.length" class="manual-empty">
+          <p>没有找到与「{{ query.trim() }}」相关的内容。</p>
+          <button type="button" class="manual-button" @click="clearSearch">显示全文</button>
+        </div>
+
+        <section
+          v-for="section in visibleSections"
+          :id="'adventure-manual-' + section.id"
+          :key="section.id"
+          class="manual-section"
+          :data-section="section.id"
+          tabindex="-1"
+        >
+          <h2>
+            <b v-if="section.id !== 'keys'">{{ section.number }}</b>
+            <span><template v-for="(part, pi) in splitText(section.title)" :key="pi"><mark v-if="part.hit">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></span>
+          </h2>
+          <p><template v-for="(part, pi) in splitText(section.body)" :key="pi"><mark v-if="part.hit">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></p>
+          <ol v-if="section.tips.length">
+            <li v-for="(tip, ti) in section.tips" :key="ti">
+              <template v-for="(part, pi) in splitText(tip)" :key="pi"><mark v-if="part.hit">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template>
+            </li>
+          </ol>
+          <pre v-if="section.controls"><template v-for="(part, pi) in splitText(section.controls)" :key="pi"><mark v-if="part.hit">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></pre>
+          <div class="manual-section-footer">
+            <button type="button" class="manual-back" @click="backToContents">{{ manual.back }}</button>
+            <button type="button" class="manual-copy" @click="copyChapter(section.id)">
+              {{ copiedId === section.id ? '已复制链接' : '复制本章链接' }}
+            </button>
+          </div>
+        </section>
+      </article>
+    </div>
+
+    <button
+      v-if="showFloatingBack"
+      type="button"
+      class="manual-floating-back"
+      @click="backToContents"
+    >{{ manual.back }}</button>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import manual from '../data/adventureManual.json'
+
+interface ManualSection {
+  id: string
+  number: string
+  title: string
+  body: string
+  tips: string[]
+  controls?: string
+}
+
+const route = useRoute()
+const router = useRouter()
+const query = ref('')
+const tocOpen = ref(false)
+const navHeight = ref(110)
+const activeId = ref(manual.chapters[0]?.id ?? 'keys')
+const contentsRef = ref<HTMLElement | null>(null)
+const searchRef = ref<HTMLInputElement | null>(null)
+const sidebarRef = ref<HTMLElement | null>(null)
+const articleRef = ref<HTMLElement | null>(null)
+const showFloatingBack = ref(false)
+const copiedId = ref('')
+const matchCount = ref(0)
+const matchCursor = ref(-1)
+
+let copyTimer: number | undefined
+let initialTimer: number | undefined
+let frame = 0
+let observer: ResizeObserver | undefined
+let siteNav: HTMLElement | null = null
+let scrollLockUntil = 0
+
+const sections: ManualSection[] = [
+  ...manual.chapters.map((chapter, index) => ({
+    ...chapter,
+    number: String(index + 1).padStart(2, '0')
+  })),
+  {
+    id: 'keys',
+    number: '⌨',
+    title: manual.keys,
+    body: manual.keys_note,
+    tips: [],
+    controls: manual.controls
+  }
+]
+
+const terms = computed(() => {
+  const words = query.value.trim().split(/\s+/).filter(Boolean)
+  return Array.from(new Set(words.map(word => word.toLowerCase())))
+})
+
+const visibleSections = computed(() => {
+  if (!terms.value.length) return sections
+  return sections.filter(section => {
+    const text = [section.title, section.body, ...section.tips, section.controls ?? ''].join('\n').toLowerCase()
+    return terms.value.every(term => text.includes(term))
+  })
+})
+
+const activeTitle = computed(() => sections.find(section => section.id === activeId.value)?.title ?? '')
+
+function splitText(text: string): { text: string; hit: boolean }[] {
+  if (!terms.value.length) return [{ text, hit: false }]
+  const lower = text.toLowerCase()
+  const flags = new Array<boolean>(text.length).fill(false)
+  for (const term of terms.value) {
+    let index = lower.indexOf(term)
+    while (index !== -1) {
+      for (let i = index; i < index + term.length; i++) flags[i] = true
+      index = lower.indexOf(term, index + term.length)
+    }
+  }
+  const parts: { text: string; hit: boolean }[] = []
+  for (let i = 0; i < text.length; i++) {
+    const last = parts[parts.length - 1]
+    if (last && last.hit === flags[i]) last.text += text[i]
+    else parts.push({ text: text[i], hit: flags[i] })
+  }
+  return parts
+}
+
+function chapterHref(id: string) {
+  return router.resolve({ path: '/vble/manual', query: { chapter: id } }).href
+}
+
+function behavior(): ScrollBehavior {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+}
+
+function scrollToElement(el: HTMLElement, smooth = true) {
+  const top = window.scrollY + el.getBoundingClientRect().top - navHeight.value - 16
+  window.scrollTo({ top: Math.max(0, top), behavior: smooth ? behavior() : 'auto' })
+}
+
+async function goToChapter(id: string, updateUrl = true, smooth = true) {
+  if (!sections.some(section => section.id === id)) return
+  if (!visibleSections.value.some(section => section.id === id)) {
+    query.value = ''
+    await nextTick()
+  }
+  tocOpen.value = false
+  await nextTick()
+  const el = document.getElementById('adventure-manual-' + id)
+  if (!el) return
+  activeId.value = id
+  scrollLockUntil = Date.now() + (smooth ? 900 : 100)
+  scrollToElement(el, smooth)
+  if (updateUrl && route.query.chapter !== id) {
+    await router.replace({ path: '/vble/manual', query: { ...route.query, chapter: id } })
+  }
+}
+
+function onChapterClick(event: MouseEvent, id: string) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  event.preventDefault()
+  void goToChapter(id)
+}
+
+async function backToContents() {
+  if (window.matchMedia('(max-width: 800px)').matches) tocOpen.value = true
+  await nextTick()
+  if (contentsRef.value) scrollToElement(contentsRef.value)
+  contentsRef.value?.focus({ preventScroll: true })
+}
+
+function clearSearch() {
+  query.value = ''
+  searchRef.value?.focus({ preventScroll: true })
+}
+
+function moveMatch(direction: number) {
+  const marks = Array.from(articleRef.value?.querySelectorAll<HTMLElement>('mark') ?? [])
+  matchCount.value = marks.length
+  if (!marks.length) return
+  marks.forEach(mark => mark.classList.remove('current-match'))
+  if (matchCursor.value < 0) {
+    matchCursor.value = direction > 0 ? 0 : marks.length - 1
+  } else {
+    matchCursor.value = (matchCursor.value + direction + marks.length) % marks.length
+  }
+  const mark = marks[matchCursor.value]
+  mark.classList.add('current-match')
+  const top = mark.getBoundingClientRect().top
+  window.scrollTo({
+    top: Math.max(0, window.scrollY + top - Math.max(navHeight.value + 40, window.innerHeight / 3)),
+    behavior: behavior()
+  })
+}
+
+function onSearchEnter(event: KeyboardEvent) {
+  if (event.isComposing) return
+  if (terms.value.length) moveMatch(event.shiftKey ? -1 : 1)
+}
+
+async function copyChapter(id: string) {
+  const url = new URL(chapterHref(id), window.location.href).href
+  try {
+    await navigator.clipboard.writeText(url)
+    copiedId.value = id
+    window.clearTimeout(copyTimer)
+    copyTimer = window.setTimeout(() => { copiedId.value = '' }, 1800)
+  } catch {
+    window.prompt('复制本章链接', url)
+  }
+}
+
+function updateScroll() {
+  frame = 0
+  if (contentsRef.value) {
+    showFloatingBack.value = contentsRef.value.getBoundingClientRect().bottom < navHeight.value
+  }
+  if (Date.now() < scrollLockUntil) return
+  const elements = Array.from(articleRef.value?.querySelectorAll<HTMLElement>('[data-section]') ?? [])
+  if (!elements.length) return
+  let current = elements[0].dataset.section ?? activeId.value
+  for (const el of elements) {
+    if (el.getBoundingClientRect().top <= navHeight.value + 40) {
+      current = el.dataset.section ?? current
+    } else {
+      break
+    }
+  }
+  const last = elements[elements.length - 1]
+  const lastRect = last.getBoundingClientRect()
+  if (lastRect.top < window.innerHeight && lastRect.bottom <= window.innerHeight && lastRect.top > navHeight.value) {
+    current = last.dataset.section ?? current
+  }
+  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+  if (atBottom && last.getBoundingClientRect().top < window.innerHeight) {
+    current = last.dataset.section ?? current
+  }
+  activeId.value = current
+}
+
+function onScroll() {
+  if (!frame) frame = window.requestAnimationFrame(updateScroll)
+}
+
+function releaseScrollLock() {
+  scrollLockUntil = 0
+}
+
+function measureNav() {
+  if (siteNav) navHeight.value = Math.ceil(siteNav.getBoundingClientRect().height)
+}
+
+function onKeydown(event: KeyboardEvent) {
+  // Keep native browser find available across the complete manual.
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'f' && query.value) {
+    query.value = ''
+  }
+}
+
+watch(query, async () => {
+  await nextTick()
+  matchCount.value = articleRef.value?.querySelectorAll('mark').length ?? 0
+  matchCursor.value = -1
+  if (!visibleSections.value.some(section => section.id === activeId.value)) {
+    activeId.value = visibleSections.value[0]?.id ?? ''
+  }
+})
+
+watch(activeId, async id => {
+  await nextTick()
+  const sidebar = sidebarRef.value
+  if (!sidebar || window.matchMedia('(max-width: 800px)').matches) return
+  const link = Array.from(sidebar.querySelectorAll<HTMLElement>('[data-toc]')).find(el => el.dataset.toc === id)
+  if (!link) return
+  const outer = sidebar.getBoundingClientRect()
+  const inner = link.getBoundingClientRect()
+  if (inner.top < outer.top) sidebar.scrollTop -= outer.top - inner.top + 8
+  else if (inner.bottom > outer.bottom) sidebar.scrollTop += inner.bottom - outer.bottom + 8
+})
+
+watch(() => route.query.chapter, chapter => {
+  if (route.name === 'VbleAdventureManual' && typeof chapter === 'string' && chapter !== activeId.value) {
+    void goToChapter(chapter, false)
+  }
+})
+
+onMounted(() => {
+  document.documentElement.classList.add('adventure-manual-active')
+  document.body.classList.add('adventure-manual-active')
+  siteNav = document.querySelector<HTMLElement>('.vble-layout > header')
+  measureNav()
+  if (siteNav && typeof ResizeObserver !== 'undefined') {
+    observer = new ResizeObserver(measureNav)
+    observer.observe(siteNav)
+  }
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', onScroll)
+  window.addEventListener('wheel', releaseScrollLock, { passive: true })
+  window.addEventListener('touchstart', releaseScrollLock, { passive: true })
+  window.addEventListener('keydown', onKeydown)
+  if (typeof route.query.chapter === 'string') {
+    initialTimer = window.setTimeout(() => {
+      if (typeof route.query.chapter === 'string') {
+        void goToChapter(route.query.chapter, false, false)
+      }
+    }, 300)
+  }
+  onScroll()
+})
+
+onBeforeUnmount(() => {
+  document.documentElement.classList.remove('adventure-manual-active')
+  document.body.classList.remove('adventure-manual-active')
+  observer?.disconnect()
+  window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('resize', onScroll)
+  window.removeEventListener('wheel', releaseScrollLock)
+  window.removeEventListener('touchstart', releaseScrollLock)
+  window.removeEventListener('keydown', onKeydown)
+  window.clearTimeout(copyTimer)
+  window.clearTimeout(initialTimer)
+  if (frame) window.cancelAnimationFrame(frame)
+})
+</script>
+
+<style scoped>
+.adventure-manual {
+  --m-bg: #0b1325;
+  --m-surface: #14223b;
+  --m-text: #e4ebf6;
+  --m-muted: #c3d4e7;
+  --m-heading: #ffe1a1;
+  --m-accent: #8fe2e5;
+  --m-border: #384961;
+  --m-active: #1d354d;
+  --m-mark: #ffe08a;
+  --m-mark-text: #231b05;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--m-bg);
+  color: var(--m-text);
+  border: 1px solid var(--m-border);
+  border-radius: 16px;
+  font: 17px/1.85 system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.adventure-manual *, .adventure-manual *::before, .adventure-manual *::after { box-sizing: border-box; }
+.manual-header {
+  position: relative;
+  padding: 42px 40px;
+  border-bottom: 1px solid #56543f;
+  border-radius: 15px 15px 0 0;
+  background: radial-gradient(ellipse at 80% 120%, #254969, transparent 70%), #101c34;
+  color: #e4ebf6;
+  overflow: hidden;
+}
+.manual-header-text { position: relative; z-index: 1; max-width: 78%; }
+.manual-kicker { color: #ffe1a1; font-size: 13px; letter-spacing: .18em; font-weight: 600; }
+.manual-header h1 { font: 700 clamp(2.15rem, 5vw, 3.2rem)/1.35 serif; letter-spacing: .12em; margin: .2em 0; color: #ffe1a1; }
+.manual-header p { margin: 6px 0 0; color: #c3d4e7; }
+.manual-emblem {
+  position: absolute; right: 6%; top: 50%;
+  transform: translateY(-50%) rotate(12deg);
+  display: grid; place-items: center;
+  border: 1px solid #e3cd9177;
+  outline: 1px dashed #e3cd9166;
+  outline-offset: 12px;
+  border-radius: 50%;
+  width: 128px; height: 128px;
+  font: 108px/1 serif; color: #f7d997;
+}
+.manual-search-area { padding: 24px 32px 0; outline: none; }
+.manual-search { display: flex; gap: 10px; align-items: center; }
+.manual-search input {
+  flex: 1; min-width: 0; width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--m-border);
+  border-radius: 10px;
+  background: var(--m-surface);
+  color: var(--m-text);
+  font: inherit; font-size: 16px;
+}
+.manual-search input::placeholder { color: var(--m-muted); opacity: 1; }
+.sr-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.manual-search-status { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; color: var(--m-muted); font-size: 14px; }
+.manual-match-nav { display: inline-flex; align-items: center; gap: 8px; }
+.manual-button {
+  cursor: pointer; flex-shrink: 0;
+  border: 1px solid var(--m-border); border-radius: 8px;
+  background: var(--m-surface); color: var(--m-accent);
+  padding: 5px 12px; font-size: 14px; line-height: 1.6;
+}
+.manual-button:hover { border-color: var(--m-accent); }
+.manual-layout { display: grid; grid-template-columns: 246px minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); padding: 24px 32px 64px; }
+.manual-sidebar { min-width: 0; }
+.manual-nav {
+  position: sticky;
+  top: calc(var(--manual-top) + 16px);
+  max-height: calc(100vh - var(--manual-top) - 32px);
+  max-height: calc(100dvh - var(--manual-top) - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 10px 10px 0;
+}
+.manual-toc-title { display: block; color: var(--m-heading); letter-spacing: .2em; margin-bottom: 12px; }
+.manual-toc-toggle { display: none; }
+.manual-toc a {
+  display: flex; align-items: baseline; gap: 10px;
+  padding: 8px 10px;
+  font-size: 15px; line-height: 1.5;
+  color: var(--m-text); text-decoration: none;
+  border-bottom: 1px solid var(--m-border);
+  border-left: 3px solid transparent;
+}
+.manual-toc a:hover, .manual-toc a.active { background: var(--m-active); color: var(--m-heading); border-left-color: var(--m-accent); }
+.manual-toc a.active { font-weight: 700; }
+.manual-toc b { flex: 0 0 24px; }
+b, li::marker { color: var(--m-accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.manual-article { min-width: 0; }
+.manual-section { padding-bottom: 28px; margin-bottom: 32px; border-bottom: 1px solid var(--m-border); outline: none; }
+.manual-section:last-child { margin-bottom: 0; border-bottom: 0; padding-bottom: 0; }
+.manual-section h2 { display: flex; align-items: baseline; gap: 16px; color: var(--m-heading); font-size: 1.5rem; font-weight: 700; line-height: 1.5; margin: 0 0 .65em; }
+.manual-section h2 b { font-size: 1.1rem; }
+.manual-section p { margin: 0 0 1em; }
+.manual-section ol, .manual-section pre {
+  padding: 18px 26px 18px 48px;
+  background: var(--m-surface);
+  border-left: 3px solid #65bfc5;
+  border-radius: 0 10px 10px 0;
+  margin: 0 0 14px;
+}
+.manual-section ol { list-style-type: decimal; }
+.manual-section li { display: list-item; padding-left: 6px; }
+.manual-section li + li { margin-top: 10px; }
+.manual-section pre { padding-left: 24px; white-space: pre-wrap; font: inherit; }
+.manual-section-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.manual-back, .manual-copy { cursor: pointer; background: none; border: 0; padding: 2px 0; color: var(--m-accent); font-size: .86rem; }
+.manual-back:hover, .manual-copy:hover { text-decoration: underline; text-underline-offset: 5px; }
+.adventure-manual :focus-visible { outline: 2px solid var(--m-accent); outline-offset: 3px; }
+mark { background: var(--m-mark); color: var(--m-mark-text); border-radius: 3px; padding: 0 1px; }
+mark.current-match { outline: 2px solid #f97316; outline-offset: 1px; }
+.manual-empty { padding: 24px; background: var(--m-surface); border-radius: 10px; }
+.manual-empty p { margin-bottom: 12px; }
+.manual-floating-back {
+  position: fixed; left: 20px; bottom: 76px; z-index: 900;
+  padding: 9px 16px; border-radius: 999px;
+  border: 1px solid var(--m-border);
+  background: var(--m-surface); color: var(--m-accent);
+  box-shadow: 0 4px 18px rgba(0,0,0,.25);
+  cursor: pointer; font-size: 14px;
+}
+@media (prefers-color-scheme: light) {
+  .adventure-manual {
+    --m-bg: #ffffff;
+    --m-surface: #f1f5f9;
+    --m-text: #1e293b;
+    --m-muted: #475569;
+    --m-heading: #854d0e;
+    --m-accent: #0e7490;
+    --m-border: #cbd5e1;
+    --m-active: #ecfeff;
+    --m-mark: #fde68a;
+    --m-mark-text: #422006;
+  }
+}
+@media (max-width: 800px) {
+  .manual-header { padding: 28px 20px; }
+  .manual-header-text { max-width: none; }
+  .manual-emblem { display: none; }
+  .manual-search-area { padding: 18px 16px 0; }
+  .manual-layout { display: block; padding: 16px 16px 40px; }
+  .manual-sidebar { margin-bottom: 28px; }
+  .manual-nav { position: static; max-height: none; overflow: visible; padding: 0; border: 1px solid var(--m-border); border-radius: 10px; background: var(--m-surface); }
+  .manual-toc-title { display: none; }
+  .manual-toc-toggle { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; background: transparent; border: 0; color: var(--m-heading); font-size: 15px; text-align: left; cursor: pointer; }
+  .manual-current { flex: 1; min-width: 0; color: var(--m-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .manual-toc { display: none; padding: 0 8px 8px; max-height: 60vh; overflow-y: auto; }
+  .manual-toc.is-open { display: block; }
+  .manual-section h2 { font-size: 1.3rem; gap: 10px; }
+  .manual-section ol { padding: 16px 14px 16px 36px; }
+  .manual-section pre { padding: 16px; }
+  .manual-floating-back { left: 12px; bottom: 76px; }
+}
+@media print {
+  .adventure-manual { background: white; color: black; border: 0; }
+  .manual-sidebar, .manual-search-area, .manual-section-footer, .manual-floating-back { display: none; }
+  .manual-layout { display: block; padding: 16px 0; }
+  .manual-section { break-inside: avoid; }
+}
+</style>
+
+<style>
+/* The site's overflow-x: hidden otherwise prevents sticky navigation. */
+html.adventure-manual-active,
+body.adventure-manual-active {
+  overflow-x: clip !important;
+}
+</style>
+
+<style>
+@media (prefers-color-scheme: light) {
+  .adventure-manual .manual-header {
+    background: linear-gradient(120deg, #fffbeb, #f0fdfa) !important;
+    border-color: #d6c49b;
+  }
+  .adventure-manual .manual-header h1,
+  .adventure-manual .manual-header .manual-kicker,
+  .adventure-manual .manual-header .manual-emblem {
+    color: #854d0e !important;
+    -webkit-text-fill-color: #854d0e !important;
+  }
+  .adventure-manual .manual-header p {
+    color: #334155 !important;
+    -webkit-text-fill-color: #334155 !important;
+  }
+}
+</style>

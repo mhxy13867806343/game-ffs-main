@@ -35,6 +35,7 @@ const itemCount = (GAME_DATABASE.items || []).length
 
 export const navItems: NavItemConfig[] = [
   { title: '首页', name: '首页', path: '/vble', icon: '🏠', category: 'core' },
+  { title: '冒险手册', name: '冒险手册', path: '/vble/manual', icon: '🧭', category: 'core' },
   { title: '白皮书', name: '白皮书', path: '/vble/docs', icon: '📜', badge: `${whitepapersList.length}卷`, category: 'core' },
   { title: '编年史', name: '编年史', path: '/vble/story', icon: '📖', badge: `${mainStoryBeatsList.length}节拍`, category: 'world' },
   { title: '英雄', name: '英雄', path: '/vble/characters', icon: '👥', badge: `${characterCount}人`, category: 'world' },
@@ -69,6 +70,7 @@ export const navItems: NavItemConfig[] = [
 ]
 
 export const footerQuickLinks = [
+  { name: '冒险手册', path: '/vble/manual' },
   { name: '游戏客户端下载', path: '/vble/download' },
   { name: '单机档案与资讯', path: '/vble/news' },
   { name: '更新日志', path: '/vble/updates' },

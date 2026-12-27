@@ -22,6 +22,12 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '最终幻想：时空之轮 - 官方门户' }
       },
       {
+        path: 'manual',
+        name: 'VbleAdventureManual',
+        component: () => import('@/vble/views/AdventureManualView.vue'),
+        meta: { title: '冒险手册 - 最终幻想：时空之轮' }
+      },
+      {
         path: 'docs',
         name: 'VbleDocs',
         component: () => import('@/vble/views/DocsView.vue'),
@@ -408,6 +414,7 @@ const routes: RouteRecordRaw[] = [
   { path: '/news', redirect: '/vble/news' },
   { path: '/news/:id', redirect: to => `/vble/news/${to.params.id}` },
   { path: '/godot-notices/:id', redirect: to => `/vble/godot-notices/${to.params.id}` },
+  { path: '/manual', redirect: '/vble/manual' },
   { path: '/download', redirect: '/vble/download' },
   { path: '/configs', redirect: '/vble/configs' },
   { path: '/api-hub', redirect: '/vble/api-hub' },
@@ -433,7 +440,11 @@ const router = createRouter({
   // Hash 模式（URL 带 #），适配 GitHub Pages 静态部署
   history: createWebHashHistory(),
   routes,
-  scrollBehavior(to, _from, savedPosition) {
+  scrollBehavior(to, from, savedPosition) {
+    // Chapter links within the manual control their own scrolling.
+    if (to.name === 'VbleAdventureManual' && from.name === 'VbleAdventureManual' && !savedPosition) {
+      return false
+    }
     // Doc / updates links use "#/vble/…#studio-id". Prefer that studio over top-of-page.
     const studio = extractStudioAnchorFromHash() || (to.hash ? to.hash.slice(1) : null)
     if (studio) {

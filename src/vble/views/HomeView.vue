@@ -25,6 +25,17 @@
       <LiveStatusStrip />
     </section>
 
+    <!-- 冒险手册入口 -->
+    <section class="max-w-7xl mx-auto px-3 sm:px-4">
+      <router-link to="/vble/manual" class="adventure-manual-entry no-underline p-4 sm:p-5 rounded-2xl border flex items-center justify-between gap-3 transition-all">
+        <div class="min-w-0">
+          <div class="text-base sm:text-lg font-bold adventure-manual-entry-title">🧭 {{ adventureManual.title }}</div>
+          <div class="text-xs sm:text-sm mt-1 adventure-manual-entry-desc">{{ adventureManual.intro }}</div>
+        </div>
+        <span class="adventure-manual-entry-action font-bold text-sm whitespace-nowrap">阅读手册 →</span>
+      </router-link>
+    </section>
+
     <!-- 一代进度纪要 / 二代入口 -->
     <section class="max-w-7xl mx-auto px-3 sm:px-4">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -1241,6 +1252,7 @@
 </template>
 
 <script setup lang="ts">
+import adventureManual from '../data/adventureManual.json'
 import {
   homeCarouselBanners,
   homeNewsList,
@@ -2079,5 +2091,25 @@ const filteredPortal27Volumes = computed(() => {
     max-width: 100%;
     min-width: 0;
   }
+}
+</style>
+
+<style scoped>
+.adventure-manual-entry {
+  background: linear-gradient(100deg, #14233e, #101c34 65%, #163b4c);
+  border-color: rgba(227, 205, 145, 0.45);
+}
+.adventure-manual-entry:hover,
+.adventure-manual-entry:focus-visible {
+  border-color: #65bfc5;
+}
+.adventure-manual-entry-title { color: #ffe1a1; }
+.adventure-manual-entry-desc { color: #e4ebf6; }
+.adventure-manual-entry-action { color: #8fe2e5; }
+@media (prefers-color-scheme: light) {
+  .adventure-manual-entry { background: linear-gradient(100deg, #fffbeb, #f0fdfa); border-color: #d6c49b; }
+  .adventure-manual-entry-title { color: #854d0e; }
+  .adventure-manual-entry-desc { color: #334155; }
+  .adventure-manual-entry-action { color: #0e7490; }
 }
 </style>
