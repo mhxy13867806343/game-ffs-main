@@ -35,6 +35,19 @@
       </div>
     </div>
 
+    <div class="manual-downloads" role="group" aria-label="下载冒险手册">
+      <button type="button" class="manual-button manual-download-primary" data-download="html" @click="downloadFull('html')">
+        ↓ 下载完整离线 HTML
+      </button>
+      <button type="button" class="manual-button" data-download="md" @click="downloadFull('md')">
+        ↓ 下载完整 Markdown
+      </button>
+      <button type="button" class="manual-button" data-download="zip" @click="downloadFull('zip')">
+        ↓ 打包下载 ZIP
+      </button>
+      <span class="manual-download-status" role="status" aria-live="polite">{{ downloadStatus }}</span>
+    </div>
+
     <div class="manual-layout">
       <aside class="manual-sidebar">
         <nav ref="sidebarRef" class="manual-nav" aria-label="冒险手册目录">
@@ -94,9 +107,17 @@
           <pre v-if="section.controls"><template v-for="(part, pi) in splitText(section.controls)" :key="pi"><mark v-if="part.hit">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></pre>
           <div class="manual-section-footer">
             <button type="button" class="manual-back" @click="backToContents">{{ manual.back }}</button>
-            <button type="button" class="manual-copy" @click="copyChapter(section.id)">
-              {{ copiedId === section.id ? '已复制链接' : '复制本章链接' }}
-            </button>
+            <div class="manual-section-actions">
+              <button type="button" class="manual-copy manual-chapter-download" data-format="md" :title="'下载本章 Markdown：' + section.title" @click="downloadChapter(section.id, 'md')">
+                {{ downloadedChapter === section.id + ':md' ? '已下载 Markdown' : '↓ 下载本章' }}
+              </button>
+              <button type="button" class="manual-copy manual-chapter-download" data-format="html" :title="'下载本章离线 HTML：' + section.title" @click="downloadChapter(section.id, 'html')">
+                {{ downloadedChapter === section.id + ':html' ? '已下载 HTML' : '↓ 本章 HTML' }}
+              </button>
+              <button type="button" class="manual-copy" @click="copyChapter(section.id)">
+                {{ copiedId === section.id ? '已复制链接' : '复制本章链接' }}
+              </button>
+            </div>
           </div>
         </section>
       </article>
@@ -115,6 +136,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import manual from '../data/adventureManual.json'
+import { chapterDownload, fullDownload, saveManualDownload } from '../utils/adventureManualExport'
 
 interface ManualSection {
   id: string
@@ -270,6 +292,40 @@ function onSearchEnter(event: KeyboardEvent) {
   if (terms.value.length) moveMatch(event.shiftKey ? -1 : 1)
 }
 
+const downloadStatus = ref('')
+const downloadedChapter = ref('')
+let downloadTimer: number | undefined
+
+function feedbackDownload(message: string, chapter = '') {
+  downloadStatus.value = message
+  downloadedChapter.value = chapter
+  window.clearTimeout(downloadTimer)
+  downloadTimer = window.setTimeout(() => {
+    downloadStatus.value = ''
+    downloadedChapter.value = ''
+  }, 2500)
+}
+
+function downloadFull(format: 'html' | 'md' | 'zip') {
+  try {
+    const file = fullDownload(format)
+    saveManualDownload(file)
+    feedbackDownload('已开始下载：' + file.name)
+  } catch {
+    feedbackDownload('下载失败，请重试')
+  }
+}
+
+function downloadChapter(id: string, format: 'html' | 'md') {
+  try {
+    const file = chapterDownload(id, format)
+    saveManualDownload(file)
+    feedbackDownload('已开始下载：' + file.name, id + ':' + format)
+  } catch {
+    feedbackDownload('下载失败，请重试')
+  }
+}
+
 async function copyChapter(id: string) {
   const url = new URL(chapterHref(id), window.location.href).href
   try {
@@ -390,6 +446,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('touchstart', releaseScrollLock)
   window.removeEventListener('keydown', onKeydown)
   window.clearTimeout(copyTimer)
+  window.clearTimeout(downloadTimer)
   window.clearTimeout(initialTimer)
   if (frame) window.cancelAnimationFrame(frame)
 })
@@ -464,6 +521,11 @@ onBeforeUnmount(() => {
   padding: 5px 12px; font-size: 14px; line-height: 1.6;
 }
 .manual-button:hover { border-color: var(--m-accent); }
+.manual-downloads { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 16px 32px 0; }
+.manual-downloads .manual-button { padding: 8px 14px; }
+.manual-downloads .manual-download-primary { background: var(--m-active); border-color: var(--m-accent); font-weight: 600; }
+.manual-download-status { color: var(--m-muted); font-size: 13px; min-width: 0; }
+.manual-section-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px 18px; }
 .manual-layout { display: grid; grid-template-columns: 246px minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); padding: 24px 32px 64px; }
 .manual-sidebar { min-width: 0; }
 .manual-nav {
@@ -541,6 +603,11 @@ mark.current-match { outline: 2px solid #f97316; outline-offset: 1px; }
   .manual-header-text { max-width: none; }
   .manual-emblem { display: none; }
   .manual-search-area { padding: 18px 16px 0; }
+  .manual-downloads { display: grid; align-items: stretch; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 14px 16px 0; }
+  .manual-downloads .manual-button { padding: 8px 6px; font-size: 13px; }
+  .manual-downloads .manual-download-primary, .manual-download-status { grid-column: 1 / -1; }
+  .manual-download-status:empty { display: none; }
+  .manual-section-actions { justify-content: flex-start; gap: 8px 14px; }
   .manual-layout { display: block; padding: 16px 16px 40px; }
   .manual-sidebar { margin-bottom: 28px; }
   .manual-nav { position: static; max-height: none; overflow: visible; padding: 0; border: 1px solid var(--m-border); border-radius: 10px; background: var(--m-surface); }
@@ -556,7 +623,7 @@ mark.current-match { outline: 2px solid #f97316; outline-offset: 1px; }
 }
 @media print {
   .adventure-manual { background: white; color: black; border: 0; }
-  .manual-sidebar, .manual-search-area, .manual-section-footer, .manual-floating-back { display: none; }
+  .manual-sidebar, .manual-search-area, .manual-downloads, .manual-section-footer, .manual-floating-back { display: none !important; }
   .manual-layout { display: block; padding: 16px 0; }
   .manual-section { break-inside: avoid; }
 }
