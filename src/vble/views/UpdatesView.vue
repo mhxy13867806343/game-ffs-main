@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-1afe26c85',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 13:27：在地图追踪栏和任务日志提前显示剧情首领等级要求',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 13:27:01 +0800（上海时间）的本地提交 1afe26c85「在地图追踪栏和任务日志提前显示剧情首领等级要求」整理。该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-28 13:27:01 +0800（上海时间）提交 1afe26c85「在地图追踪栏和任务日志提前显示剧情首领等级要求」，涉及 5 个文件（M 5），共新增 31 行、删除 14 行',
+      '地图追踪栏和进行中的任务日志显示出战均级、首领等级和达标状态，提示为「出战均级 %.1f · 首领 %d 级（已达标）」或「出战均级 %.1f · 首领 %d 级（未达标）」',
+      '等级判断抽到 StoryEncounterResolver.level_status，与剧情入口共用；按出战顺序计入倒地角色，后备不参与，最多计入前五位，比较时不四舍五入',
+      '已完成的主线不附这句等级提示。代码注释写明提示只说明等级是否达标，其他剧情前置仍以原目标为准',
+      'docs/PROJECT_SCHEDULE.md 新增 2026-12-28「一代桌面 · 主线任务提前显示首领等级」一行。codex/world-20261215 仍停在 857b766b6',
+      '该提交尚未推送到 origin。configs/ 没有新变化。《冒险手册》源文件没有变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-ca469eafa',
     version: 'game-2026-12-28',
     date: '2026-12-28',
