@@ -342,3 +342,31 @@
 .story-page button.bg-gradient-to-r.from-purple-600.via-amber-600.to-purple-600:hover {
   background-color: #4c1d95 !important;
 }
+
+/* 12-28 23:23 线上复测补充：属性页量子张量推演、剧情页世界线收束推演渐变按钮与首领页选中形态按钮对比度（白字+深底，亮暗模式均满足 AA） */
+.attributes-page button.bg-gradient-to-r.from-rose-600.to-purple-600 {
+  background-image: none !important;
+  background-color: #9f1239 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.attributes-page button.bg-gradient-to-r.from-rose-600.to-purple-600:hover {
+  background-color: #881337 !important;
+}
+.story-page button.bg-gradient-to-r.from-indigo-500.to-purple-600 {
+  background-image: none !important;
+  background-color: #4338ca !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.story-page button.bg-gradient-to-r.from-indigo-500.to-purple-600:hover {
+  background-color: #3730a3 !important;
+}
+.boss-tactics-page button.bg-violet-500.text-white {
+  background-color: #6d28d9 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.boss-tactics-page button.bg-violet-500.text-white:hover {
+  background-color: #5b21b6 !important;
+}
