@@ -223,6 +223,138 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-2146-siege-commit',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 21:46：提交秘法都攻城结算、医务员恢复与道具选人复现记录',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 21:46:27（上海时间）的本地提交 9581420c8「一代1231：核验秘法都攻城结算与医务员恢复，记录道具选人复现」整理。该提交只改了 docs/GEN1_1231_PROGRESS.md，新增 9 行。提交尚未推送。',
+    highlights: [
+      '此前未提交的 21:42 小节随提交写入，并新增 21:46 的攻城结算与下一批安排',
+      'play30-c30siege10e 第 44 回合纳哈特击破超舰，2301 实收 90000 且仅记一次，477000→567000，贤者解锁',
+      '返回大陆 (1520,488)，633G。第 30 槽 ch10_half_mask。下一批先核对 14 30、16 30 的投递与冷读',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2145-modal-motion',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 21:45：确认弹窗、开场回放与外观选择接入弹窗入场动效',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 桌面工作区尚未提交的界面脚本和排期整理。核对时该分支停在本地提交 9581420c8。这些改动仍未提交。',
+    highlights: [
+      'menu_confirm_popup.gd、opening_replay.gd 与 character_appearance_dialog.gd 各新增 1 行，调用 hd2d_panel_motion.gd 的 animate_modal_open，时长分别为 0.15、0.18 和 0.16 秒',
+      '排期中定时批量开发一行的状态改为 Batch 1 已完成并通过无头校验，Batch 2 已完成',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2143-schedule-monster-filter',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 21:43：排期新增定时批量开发，怪物列表补上等级筛选与复制档案',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 桌面工作区尚未提交的 docs/PROJECT_SCHEDULE.md 与 title_monster_list_panel.gd 整理。该分支停在本地提交 704db9584。这些改动仍未提交。',
+    highlights: [
+      '排期文末新增「一代桌面 · 定时批量开发至 00:00（严格隔离 DevDataStudio）」，时段为 21:42 至 2026-12-29 00:00 上海时间，每 10 分钟一轮，状态为定时已启动、Batch 1 进行中',
+      '该行约束开发期数据工坊相关改动仅留本机，严禁提交或推送至远端',
+      'title_monster_list_panel.gd 由 2074 行增至 2218 行。当前有等级筛选：全等级、Lv.1–30、Lv.31–80、Lv.81–150、Lv.151–200，以及卡片上的「复制档案」',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2142-siege-items',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 21:42：未提交台账记录超舰攻城复战与道具选择',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 桌面工作区尚未提交的 docs/GEN1_1231_PROGRESS.md 整理。该文件修改于 2026-12-28 21:41:53（上海时间），分支仍停在本地提交 704db9584。这段台账随后在 21:46:27 随本地提交 9581420c8 写入。',
+    highlights: [
+      '新增小节「2026-12-28 21:42 上海时间 · 00/11/24/30 超舰攻城复战与道具选择」',
+      '旧王国八战后光队 35/36/34，金币 510→714G。海角镇购物后为 74G、453000 特种币；离店后第二次随机遭遇 2301 双倍实收 24000，末槽 5035e9be 冷读确认余额 477000',
+      'c30siege10 第 54 回合团灭，塞拉带石化进场。随后用金针解除石化。第 8 回合道具选择复现按钮失效且行动者 2→0，记录写明不能算修好',
+      'c30siege10d 九次道具选人保持原行动者。第 40 回合最后一次攻击前超舰 1118 HP，随后团灭。升级后艾吉斯攻击 67。c30med10 经医务员免费恢复后返大陆，第 30 槽 8788a74e，74G、477000 特种币',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2140-jobs-overlay',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 21:40：开发期覆盖表写入职业表，仅缩进与正式表不同',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据桌面工作区被忽略的 local/dev_data_studio/ 覆盖文件整理。manifest 与职业覆盖表修改于 2026-12-28 21:40:18（上海时间）。正式 json/job/jobs.json 没有改动，这份覆盖没有提交。',
+    highlights: [
+      'manifest revision 5，note 为 save_overlay:job/jobs.json，overlay_files 列出 job/jobs.json',
+      '覆盖表与正式职业表解析后的对象相同，没有字段值差异；正式文件用制表符缩进，覆盖文件改用空格缩进',
+      '此前 21:35:55 的 manifest 为 revision 4，overlay_files 为空，note 为 discard_all，当时覆盖目录为空',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2137-studio-reset',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 21:37：未提交的开发期数据工坊补上按基准字段的公式与重置操作',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 桌面工作区截至 2026-12-28 21:40（上海时间）尚未提交的开发期数据工坊文件整理。该分支停在本地提交 704db9584。这些工坊文件在 21:36 至 21:37 再次改写，仍未提交。',
+    highlights: [
+      'formula_engine.py 由 438 行增至 450 行。当前默认公式在怪物和角色下按 hp、mp 和 _default 分组，在装备下按 price 和 _default 分组',
+      'widgets.py 由 2510 行增至 2558 行。当前可见「锁定新基准」「同步相关属性」「重置本条为默认」，以及公式区的「基准字段」「重算」「重置本项公式」「全局默认公式」',
+      'main.py 由 638 行增至 669 行，主工具栏当前可见「撤销」「重置当前表」和「全局重置」。data_store.py 仍为 1094 行，但校验和已变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2135-overlay-discard',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 21:35：开发期覆盖被全局丢弃',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据桌面工作区被忽略的 local/dev_data_studio/manifest.json 整理。该文件修改于 2026-12-28 21:35:55（上海时间），当时覆盖目录为空。正式装备表和怪物表没有改动，这次丢弃没有提交。',
+    highlights: [
+      'manifest revision 4，overlay_files 为空数组，note 为 discard_all',
+      '此前记录的装备覆盖表与怪物覆盖表当时已不在 overlay 目录',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-2130-formula-engine',
     version: 'game-2026-12-28',
     date: '2026-12-28',
