@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-7eadff71d',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 14:09：记录青魔法三处计数及第002、003封邮递与冷读复测',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 14:09:41 +0800（上海时间）的本地提交 7eadff71d「一代1231 · 记录青魔法三处计数及第002、003封邮递与冷读复测」整理。该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-28 14:09:41 +0800（上海时间）提交 7eadff71d，涉及 1 个文件（M 1），共新增 4 行',
+      'docs/GEN1_1231_PROGRESS.md 补记：02、03 在 c20eb6d33 用隔离数据核对 32 门青魔法，五种情况下速查、雷达、名录分子分母一致，浏览未改书库或剧情旗',
+      '29 在隔离旧档中重现停步，并走完 002 阿梅至胡老板、003 骑士长至老齐；印花 1→3、邮政点 10→30，原槽未变',
+      '29 另起 Godot 冷读第 10 槽，002、003 已读与投递记录、寄收两端回访和原对白检查通过，仍为 3 枚印花、30 点',
+      '接续顺序写明先核 02 其余收集项与实战学习、03 勋章，再按编号进入 04；30 五份候选补丁仅通过 git apply --check',
+      '该提交尚未推送到 origin。configs/ 没有新变化。《冒险手册》源文件没有变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-c20eb6d33',
     version: 'game-2026-12-28',
     date: '2026-12-28',
