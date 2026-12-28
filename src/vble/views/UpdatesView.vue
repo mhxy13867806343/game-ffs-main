@@ -223,6 +223,25 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-2106-shadow-isle',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 21:06：未提交台账记录影乡与刃无传承',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 桌面工作区截至 2026-12-28 21:07（上海时间）尚未提交的 docs/GEN1_1231_PROGRESS.md 整理。该分支仍停在本地提交 bb2c121d9，没有新提交。台账新增小节「2026-12-28 21:06 上海时间 · 00/24/25/30 影乡与刃无传承」。',
+    highlights: [
+      'play30-c30isle.log 第 27 槽冷读。塞拉换回铁战斧，格雷夫装备 2302。刃无开场，老族长听完证言才置旗，影枫结算 328000→378000，未自动开战。提示暗队均级 28，需 30，返回大陆第 28 槽 e6efe714',
+      'train9 直飞被艇坪拦停。海角镇与织造城补货后余额 408000。织造城上限 22，队长 29 超出 7 级，奖励按 area_reward_policy.gd 衰减至零。随后改往 25–28 级的遗都，实战升至 32，500G，第 29 槽 f46d0842',
+      '刃无选择离开未授课，再选学习，六项登记均为真，再访学习按钮禁用。挑战寄体时首战第 13 回合点生鱼片没有生成目标票据。ninja2 重试时临时脚本持有的旧按钮失效，已停止该隔离进程，未将测试脚本故障计为战败',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-2057-monster-rewards',
     version: 'game-2026-12-28',
     date: '2026-12-28',
