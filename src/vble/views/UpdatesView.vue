@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-9b0417a7f',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 18:44：记录第013封实走、重启回访与防重复结算',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 18:44:12（上海时间）的本地提交 9b0417a7f「一代1231：记录第013封实走、重启回访与防重复结算」整理。该提交只改动 docs/GEN1_1231_PROGRESS.md，尚未推送到 origin。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      '分组台账第 29 组「邮递」改为：001 实景和 38 端点通过，013 实走冷读通过，004–012、014–020 待逐封实走',
+      '第 013 封从龙栖岭飞龙巢苍岚领取，手记读正文 137 字，到宁静村村长交付，双方取消后重开未误记。南门回大陆，新存第 13 槽，前 12 槽未变，印花 1 枚、邮政点 15',
+      '重启回访寄收两端未重发，冷读前后文件摘要相同。见 mail30-13-run.log、mail30-13-cold.log。此为候选分支实走，未计整合版通关',
+      '下一批回到原 read26-c30 主线第 12 槽，执行 chain30 13 13（暗队、枯枝与土将），之后 14、15 分批。仓库定时任务已恢复，未授权自动推送',
+      'docs/PROJECT_SCHEDULE.md 没有变化。configs/ 没有新变化。《冒险手册》源文件没有变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-1841-resume',
     version: 'game-2026-12-28',
     date: '2026-12-28',
