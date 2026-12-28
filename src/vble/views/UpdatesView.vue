@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-2048-mail7-monster-expand',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 20:48：007 邮递、背包解除异常、遗都首领双倍实收与怪物列表扩充',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 20:48:33（上海时间）的新提交 bb2c121d9，以及截至 20:50 仍未提交的排期和标题页怪物列表改动整理。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      '提交 bb2c121d9 只改分组台账。上次已同步的 20:39 小节末尾新增鱼铺补给、换装败北，以及 20:48 背包解除异常后的遗都首领复测',
+      'play30-c30fish8.log 购入 6 份生鱼片和 1 件 26 号道具，672→32G，第 26 槽。play30-c30blade.log 换装后第 31 回合败北，回查时纳哈特、卫珩石化，三名光队队员有黑暗状态',
+      '20:48 复测 play30-c30cure.log：用 2 金针解除两人石化、3 眼药解除三人黑暗、7 恢复药依次补血。战中用完 7 份生鱼片，第 38 回合击败指挥官。纳哈特实戴 2301，首领实收 45000×2，238000→328000，获得帝国战旗碎片。第 27 槽 ch09_shadow_isle，448G，摘要 3a119f1d',
+      '排期新增「一代桌面 · 怪物列表全量扩充至 8,400+ 只与虚拟滚动升级」，写明接入 12 大真实数据源、虚拟滚动复用池、180×180 放大立绘与 27px 大号字，并增加右上角开发齿轮避让占位。负责人为 Antigravity，待无头校验与窗口实机预览确认',
+      '未跟踪的 title_monster_list_panel.gd 由 1118 行增至 1904 行。注释写明聚合多类真实怪物共 8,400+ 种，并采用虚拟滚动复用池。该文件和排期仍未提交',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-2037-title-monster-list',
     version: 'game-2026-12-28',
     date: '2026-12-28',
