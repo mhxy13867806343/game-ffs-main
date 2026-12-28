@@ -50,6 +50,19 @@ const { isCrtFilterActive } = useCrtFilter()
   }
 }
 
+/* Keep all /vble/* views clear of the fixed 58px right-side dock (shown from 768px). */
+@media (min-width: 768px) and (max-width: 1400px) {
+  .vble-main-content {
+    padding-right: 68px;
+  }
+}
+
+@media (min-width: 1401px) and (max-width: 1503px) {
+  .vble-main-content {
+    padding-right: calc(768px - 50vw);
+  }
+}
+
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity 0.16s ease-out, transform 0.16s ease-out;

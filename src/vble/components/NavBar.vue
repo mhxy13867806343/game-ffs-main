@@ -1,8 +1,8 @@
 <template>
   <header class="sticky top-0 z-[1000] bg-[#0b101d]/95 backdrop-blur-md border-b border-cyan-500/25 shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
-    <div class="max-w-[1560px] mx-auto px-3 py-1.5 md:(px-4 py-2 flex-row items-center justify-between gap-3) flex flex-col gap-1.5">
+    <div class="max-w-[1560px] mx-auto px-3 py-1.5 md:(px-4 py-2) flex flex-wrap xl:flex-nowrap items-center justify-between gap-x-3 gap-y-1.5">
       <!-- 第一行（移动端品牌与右侧搜索）/ 桌面端左侧品牌 -->
-      <div class="flex items-center justify-between w-full md:(w-auto flex-shrink-0)">
+      <div class="flex items-center justify-between w-full md:w-auto flex-shrink-0 order-1">
         <div class="flex items-center gap-2 flex-shrink-0">
           <!-- 返回主站门户链接 -->
           <router-link
@@ -69,7 +69,7 @@
       </div>
 
       <!-- 左右平滑滚动导航区域 (带渐变边缘遮罩、拖拽滑动与点击即刻居中) -->
-      <div class="w-full md:(flex-1 w-auto mx-2.5) flex items-center min-w-0 relative bg-slate-900/70 rounded-xl px-1.5 py-1 border border-cyan-500/15">
+      <div class="w-full order-3 xl:(order-2 flex-1 w-auto mx-2.5) flex items-center min-w-0 overflow-hidden relative bg-slate-900/70 rounded-xl px-1.5 py-1 border border-cyan-500/15">
         <!-- 左滚动按钮 (有可滚内容时高亮) -->
         <button
           class="w-7 h-[30px] flex items-center justify-center rounded-md cursor-pointer text-xl leading-none transition-all flex-shrink-0 p-0 z-2 select-none border"
@@ -106,7 +106,7 @@
             >
               <span v-if="item.icon" class="text-sm">{{ item.icon }}</span>
               <span>{{ item.title }}</span>
-              <span v-if="item.badge" class="text-[10px] px-1 py-0.5 rounded bg-amber-500/25 text-amber-400 border border-amber-500/40 font-bold leading-none">{{ item.path === '/monsters' ? `${monsterCount}怪` : item.badge }}</span>
+              <span v-if="item.badge" class="text-[10px] px-1 py-0.5 rounded bg-amber-500/25 text-amber-400 border border-amber-500/40 font-bold leading-none">{{ item.path === '/vble/monsters' ? `${monsterCount}怪` : item.badge }}</span>
             </router-link>
           </div>
         </div>
@@ -126,7 +126,7 @@
       </div>
 
       <!-- 桌面端右侧快速操作区 (包含全谱总揽按钮 + 搜索框) -->
-      <div class="hidden md:flex items-center gap-2 flex-shrink-0">
+      <div class="hidden md:flex items-center gap-2 flex-shrink-0 order-2 xl:order-3">
         <!-- 全谱分类大典快捷唤醒按钮 -->
         <n-button
           type="warning"
@@ -194,7 +194,7 @@
                   <span>{{ i.icon }}</span>
                   <span class="font-medium text-gray-200">{{ i.title }}</span>
                 </div>
-                <n-tag v-if="i.badge" size="tiny" type="info">{{ i.path === '/monsters' ? `${monsterCount}怪` : i.badge }}</n-tag>
+                <n-tag v-if="i.badge" size="tiny" type="info">{{ i.path === '/vble/monsters' ? `${monsterCount}怪` : i.badge }}</n-tag>
               </router-link>
             </div>
           </div>
@@ -336,6 +336,10 @@ const scrollToActiveItem = () => {
 watch(() => route.path, () => {
   scrollToActiveItem()
 }, { immediate: true })
+
+watch(windowWidth, () => {
+  nextTick(updateScrollButtons)
+})
 
 onMounted(() => {
   setTimeout(() => {

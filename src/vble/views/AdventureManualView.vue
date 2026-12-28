@@ -642,9 +642,8 @@ mark.current-match { outline: 2px solid #f97316; outline-offset: 1px; }
     --m-mark-text: #422006;
   }
 }
-/* Tablet / desktop: keep the manual clear of the fixed right-side dock (58px wide, shown from 768px). */
+/* Tablet / desktop: keep the floating back button aligned above the bottom edge. */
 @media (min-width: 768px) and (max-width: 1339px) {
-  .adventure-manual { margin-right: 54px; }
   .manual-floating-back { bottom: 20px; }
 }
 @media (max-width: 800px) {
