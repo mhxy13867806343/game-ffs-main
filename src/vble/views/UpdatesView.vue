@@ -223,6 +223,49 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-c20eb6d33',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 14:03：建立33组核对台账，主线导航按实际进度定位至决战和尾声',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 14:03:54 +0800（上海时间）的本地提交 c20eb6d33「一代1231 · 建立33组核对台账并让主线导航按实际进度定位至决战和尾声」整理。该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-28 14:03:54 +0800（上海时间）提交 c20eb6d33，涉及 5 个文件（A 1，M 4），共新增 94 行、删除 36 行',
+      '打开导航仪时按当前存档显示章号定位篇章；第 30 章在通关星标、剧情完成或尾声节拍时定位到「第五只碗」',
+      '五段篇章改为「晶石碎裂与两队启程」「从烬堡到古王遗都」「黄昏重逢与八道裂口」「非之世界的决战」「第五只碗」',
+      '终局清单的通关项改为「击败太阳之影并完成尾声」',
+      '新增 docs/GEN1_1231_PROGRESS.md，列出 00 至 32 共 33 组。docs/PROJECT_SCHEDULE.md 新增「一代桌面 · 一代1231 定时接续」一行',
+      '该提交尚未推送到 origin。configs/ 没有新变化。《冒险手册》源文件没有变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-4d83351fa',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 13:57：补听三城居民在进城前已过期的四句旧闻',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 13:57:44 +0800（上海时间）的本地提交 4d83351fa「一代1231 · 23 补听三城居民在进城前已过期的四句旧闻」整理。该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-28 13:57:44 +0800（上海时间）提交 4d83351fa「一代1231 · 23 补听三城居民在进城前已过期的四句旧闻」，涉及 3 个文件（M 3），共新增 9 行、删除 1 行',
+      '织造城守门人、古王遗都归乡旅人各补第一句，秘法都低年级学生补前两句。重访可重听，原当章对白接在后面',
+      '补听句数取当前阶段和 chapter_recap_count 中的较小值，先加入当章之前的句子，再加入当章对白',
+      'docs/PROJECT_SCHEDULE.md 新增 2026-12-28「一代桌面 · 一代1231 第 23 组居民旧闻补听」一行。排期写明隔离无窗口核对共 15 项通过，未计自然进城、旧档冷读或窗口验收',
+      '该提交尚未推送到 origin。configs/ 没有新变化。《冒险手册》源文件没有变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-6fd4448aa',
     version: 'game-2026-12-28',
     date: '2026-12-28',
