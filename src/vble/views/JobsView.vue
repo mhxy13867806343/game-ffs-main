@@ -696,6 +696,7 @@
         <button
           v-for="c in crystals"
           :key="c.id"
+          type="button"
           :aria-pressed="selectedCrystal === c.id"
           class="px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold transition-all duration-200 border cursor-pointer select-none"
           :class="selectedCrystal === c.id
@@ -3029,6 +3030,7 @@ import { jobsList } from '../config/jobsConfig'
 import { getGodotNoticesByListPath } from '../config/godotNoticesConfig'
 import { masteryPeakStatDefs, d08JobStatDefs, freelancerPeakStatDefs } from '../config/jobMasteryStatConfig'
 import { usePagination } from '@/composables/usePagination'
+import '@/vble/styles/core-interactions.css'
 
 const jobsGodotNotices = getGodotNoticesByListPath('/vble/jobs')
 
@@ -5657,6 +5659,19 @@ const simConvertedHp = computed(() => {
   .overflow-x-auto > table:has(tr > :nth-child(3)),
   .overflow-x-auto table:has(tr > :nth-child(3)) {
     min-width: max(100%, 640px);
+  }
+}
+
+/* 暗色模式：职业页签上的 warning 版本徽标（v2.2.263 / v2.2.282）为 Naive 默认橙底白字，对比度约 2.5:1；
+   success 版本徽标（v2.2.332）约 3.7:1。加深底色使白字对比度 >= 4.5:1，亮色模式沿用 theme-system 既有配色 */
+@media (prefers-color-scheme: dark) {
+  .jobs-page :deep(.n-badge[style*="240, 138, 0"] .n-badge-sup) {
+    background-color: #92400e !important;
+    color: #ffffff !important;
+  }
+  .jobs-page :deep(.n-badge[style*="42, 148, 125"] .n-badge-sup) {
+    background-color: #047857 !important;
+    color: #ffffff !important;
   }
 }
 </style>

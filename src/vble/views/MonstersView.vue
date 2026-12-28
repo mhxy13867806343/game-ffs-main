@@ -483,7 +483,15 @@
           </tbody>
         </table>
       </div>
-      <div v-if="vol17CatalogFiltered.length === 0" class="text-gray-400">没有匹配的编目记录。</div>
+      <div v-if="vol17CatalogFiltered.length === 0" class="flex flex-wrap items-center gap-2 text-gray-400" role="status">
+        <span>没有匹配的编目记录。</span>
+        <button
+          v-if="vol17CatalogQuery || vol17CatalogChapter !== 'all' || vol17CatalogGroup !== 'all'"
+          type="button"
+          class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer"
+          @click="vol17CatalogQuery = ''; vol17CatalogChapter = 'all'; vol17CatalogGroup = 'all'"
+        >重置检索与章节筛选</button>
+      </div>
       <div class="text-[10px] text-gray-500">按 VOL.17 第 01～14 章各分组下的条目表原文照录 650 条编目记录的编号、名称、来源／时代、身份类型、识别说明与资料标记（资料标记链接只保留文字），并按原文所在分组归类。文首原文说明：全篇 650 条编目记录，分为 14 个主题章、40 个分组，不是「650 种真实生物」，也不是战斗力排行榜；编号只用于查找，不代表强弱排名。本表是文档编目的检索展示，不表示 650 只怪物已在游戏中可遇或已通过验收。</div>
     </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-700 space-y-2 text-xs" data-vol17-appendix-d-original>
@@ -2013,6 +2021,21 @@
             </tr>
           </tbody>
         </table>
+      </div>
+    </div>
+
+    <!-- 检索/筛选无结果空态：卡片与表格视图共用，提供一键重置筛选 -->
+    <div
+      v-if="filteredMonsters.length === 0"
+      role="status"
+      class="monsters-empty-state p-6 text-center rounded-xl border border-slate-700 bg-[#121626]/90"
+    >
+      <p class="text-sm font-semibold text-gray-200">当前筛选下没有匹配的魔物</p>
+      <p class="text-xs text-gray-400 mt-2 break-words">
+        关键词：{{ searchKeyword.trim() || '未设置' }}。请调整分类、种族、出没区域或关键词后重试。
+      </p>
+      <div class="flex flex-wrap justify-center gap-3 mt-4">
+        <n-button size="small" type="primary" secondary @click="resetFilters">重置筛选</n-button>
       </div>
     </div>
 
@@ -4015,6 +4038,7 @@ const resetFilters = () => {
 }
 
 import { usePagination } from '@/composables/usePagination'
+import '@/vble/styles/core-interactions.css'
 
 const { width } = useWindowSize()
 const isMobile = computed(() => width.value < 640)
@@ -5449,6 +5473,31 @@ const simCurupiraState = computed(() => {
 
 .monsters-pagination-control:disabled {
   cursor: not-allowed;
+}
+
+/* 640–860px：完整分页器（前缀统计 + 页码 + 每页条数 + 跳页）总宽超出内容区，
+   640px 时前缀与跳页输入框被挤出视口两侧，768px 时前缀「共 148 种魔物」被挤出左侧；允许分页器换行并居中 */
+@media (min-width: 640px) and (max-width: 860px) {
+  .monsters-page .n-pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 4px;
+    row-gap: 6px;
+    max-width: 100%;
+  }
+
+  :deep(.n-pagination > .n-pagination-prefix) {
+    flex: 1 0 100%;
+    justify-content: center;
+    margin: 0;
+    text-align: center;
+  }
+
+  :deep(.n-pagination > .n-pagination-item),
+  :deep(.n-pagination > .n-select),
+  :deep(.n-pagination > .n-pagination-quick-jumper) {
+    margin-left: 0;
+  }
 }
 /* 移动端：多列表格保持列宽并在容器内横向滚动，避免列被挤窄 */
 @media (max-width: 767px) {

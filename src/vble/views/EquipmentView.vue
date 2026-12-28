@@ -699,6 +699,21 @@
           </template>
         </n-card>
       </div>
+
+      <!-- 分类/搜索无结果空态 -->
+      <div
+        v-if="filteredEquipment.length === 0"
+        role="status"
+        class="equipment-empty-state p-6 text-center rounded-xl border border-slate-700 bg-slate-900/80"
+      >
+        <p class="text-sm font-semibold text-gray-200">当前筛选下没有匹配的神兵</p>
+        <p class="text-xs text-gray-400 mt-2 break-words">
+          分类：{{ categories.find(c => c.id === selectedCategory)?.name || '全部神兵' }}；关键词：{{ searchQuery.trim() || '未设置' }}。请调整分类或关键词后重试。
+        </p>
+        <div class="flex flex-wrap justify-center gap-3 mt-4">
+          <n-button size="small" type="primary" secondary @click="selectedCategory = 'all'; searchQuery = ''">重置筛选</n-button>
+        </div>
+      </div>
     </div>
 
     <!-- 2. 二刀流主副手伤害推演工坊 -->
@@ -2097,6 +2112,7 @@ import { useGameStore } from '../stores/gameStore'
 import { getGodotNoticesByListPath } from '../config/godotNoticesConfig'
 import { twelveRelicsList } from '../config/twelveRelicsConfig'
 import { vol05ShopTiers } from '../config/vol05ShopTierConfig'
+import '@/vble/styles/core-interactions.css'
 
 const equipmentGodotNotices = getGodotNoticesByListPath('/vble/equipment')
 
