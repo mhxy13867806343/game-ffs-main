@@ -25,7 +25,7 @@ export const docList: DocItem[] = [
   },
   {
     id: 'doc-ff-vble-portal',
-    title: '最终幻想：时空之轮 - 官方白皮书与全域资料',
+    title: '罪终幻想之太阳的毁灭 - 官方白皮书与全域资料',
     subtitle: '包含剧情编年史、英雄角色、魔物图鉴、秘境地城全方位资料',
     category: '官方大典',
     coverUrl: './images/title-banner.png',
@@ -34,7 +34,7 @@ export const docList: DocItem[] = [
   },
   {
     id: 'doc-ff-vble-guide',
-    title: '最终幻想：时空之轮 - 战术攻略与配装模拟器',
+    title: '罪终幻想之太阳的毁灭 - 战术攻略与配装模拟器',
     subtitle: '深度战术流派解析、神装词条构筑与实时模拟属性试穿',
     category: '战术模拟',
     coverUrl: './images/battle-preview.png',

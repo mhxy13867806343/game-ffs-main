@@ -3694,7 +3694,7 @@ const ancientPactScriptCodes = {
   pact_array: `class_name AncientPactAwakeningArray
 extends Node
 
-## 最终幻想：时空之轮 - 太古契约阵列与灵魂同调控制器
+## 罪终幻想之太阳的毁灭 - 太古契约阵列与灵魂同调控制器
 ## 文件路径: res://scripts/combat/summons/ancient_pact_awakening_array.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3717,7 +3717,7 @@ func evoke_high_eidolon(eidolon_id: String, base_power: float, multiplier: float
   synergy_coordinator: `class_name EidolonDivineSynergyCoordinator
 extends RefCounted
 
-## 最终幻想：时空之轮 - 高阶幻兽觉醒与神威连携总线
+## 罪终幻想之太阳的毁灭 - 高阶幻兽觉醒与神威连携总线
 ## 文件路径: res://scripts/combat/summons/eidolon_divine_synergy_coordinator.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3734,7 +3734,7 @@ static func execute_cross_celestial_synergy(eidolon_a: String, eidolon_b: String
   aether_overdrive: `class_name AetherOverdriveGovernor
 extends RefCounted
 
-## 最终幻想：时空之轮 - 以太逆流汲取与零魔耗仲裁器
+## 罪终幻想之太阳的毁灭 - 以太逆流汲取与零魔耗仲裁器
 ## 文件路径: res://scripts/combat/summons/aether_overdrive_governor.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 

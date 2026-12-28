@@ -603,7 +603,7 @@ export const homeNewsList: NewsArticle[] = [
     tagType: 'success',
     title: '【更新回顾】区域风土志、探索地图与主角专属神装资料整理',
     date: '10-21',
-    author: '时空之轮研发与编年组',
+    author: '罪终幻想之太阳的毁灭研发与编年组',
     readTime: '3 分钟',
     views: 19820,
     link: '/vble/news/n-0-1',
@@ -670,7 +670,7 @@ export const homeNewsList: NewsArticle[] = [
     category: 'version',
     typeLabel: '版本',
     tagType: 'error',
-    title: '【单机重磅】最终幻想：时空之轮 V2.2 正式完整版发布，离线全战役畅玩！',
+    title: '【单机重磅】罪终幻想之太阳的毁灭 V2.2 正式完整版发布，离线全战役畅玩！',
     date: '10-21',
     author: 'Godot 引擎集成组',
     readTime: '5 分钟',
@@ -681,7 +681,7 @@ export const homeNewsList: NewsArticle[] = [
     content: `
 ### ⚔️ V2.2 完整版重大更新说明
 
-《最终幻想：时空之轮》V2.2 离线单机正式版本现已全面开放！玩家无需连接任何网络服务器，即可在单机环境中畅享纯正的黄金时代 JRPG 沉浸体验。
+《罪终幻想之太阳的毁灭》V2.2 离线单机正式版本现已全面开放！玩家无需连接任何网络服务器，即可在单机环境中畅享纯正的黄金时代 JRPG 沉浸体验。
 
 #### 🎯 核心特性清单
 1. **主线战役完整开放**：
@@ -975,7 +975,7 @@ export const homeNewsList: NewsArticle[] = [
     content: `
 ### 🔁 二周目（New Game+）继承规则说明
 
-《最终幻想：时空之轮》单机版拥有丰富的多周目重复游玩价值。击败最终 BOSS 并完成片尾制作人员名单后，系统会自动生成带有「★星之印」的通关存档：
+《罪终幻想之太阳的毁灭》单机版拥有丰富的多周目重复游玩价值。击败最终 BOSS 并完成片尾制作人员名单后，系统会自动生成带有「★星之印」的通关存档：
 
 #### 💎 允许完全继承的内容
 - **角色职业等级与技能树**：所有练满的职业 AP 与已学会的主动/被动技能全额保留。

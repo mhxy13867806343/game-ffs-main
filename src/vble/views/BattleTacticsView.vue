@@ -5688,7 +5688,7 @@ const omniAtbScriptCodes = {
   coordinator: `class_name OmniATBSynergyCoordinator
 extends Node
 
-## 最终幻想：时空之轮 - 全息 ATB 动态时钟与四人连携协处理器
+## 罪终幻想之太阳的毁灭 - 全息 ATB 动态时钟与四人连携协处理器
 ## 文件路径: res://scripts/combat/omni_atb_synergy_coordinator.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -5710,7 +5710,7 @@ func trigger_four_hero_synergy(heros: Array[String], uncap_cap: int) -> Dictiona
   formation_bus: `class_name PartyFormationTacticsBus
 extends RefCounted
 
-## 最终幻想：时空之轮 - 队伍前中后排阵形战术与光环广播总线
+## 罪终幻想之太阳的毁灭 - 队伍前中后排阵形战术与光环广播总线
 ## 文件路径: res://scripts/combat/party_formation_tactics_bus.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -5727,7 +5727,7 @@ static func evaluate_formation_buffs(formation_type: String, radius: float) -> D
   damage_uncap: `class_name UnlimitedDamageCapGovernor
 extends RefCounted
 
-## 最终幻想：时空之轮 - 极限伤害解限与真实伤害微秒仲裁器
+## 罪终幻想之太阳的毁灭 - 极限伤害解限与真实伤害微秒仲裁器
 ## 文件路径: res://scripts/combat/unlimited_damage_cap_governor.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 

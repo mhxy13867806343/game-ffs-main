@@ -2,30 +2,30 @@
   <header class="sticky top-0 z-[1000] bg-[#0b101d]/95 backdrop-blur-md border-b border-cyan-500/25 shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
     <div class="max-w-[1560px] mx-auto px-3 py-1.5 md:(px-4 py-2) flex flex-wrap xl:flex-nowrap items-center justify-between gap-x-3 gap-y-1.5">
       <!-- 第一行（移动端品牌与右侧搜索）/ 桌面端左侧品牌 -->
-      <div class="flex items-center justify-between w-full md:w-auto flex-shrink-0 order-1">
-        <div class="flex items-center gap-2 flex-shrink-0">
+      <div class="flex items-center justify-between w-full md:w-auto flex-shrink-0 order-1 gap-1.5">
+        <div class="flex items-center gap-1.5 md:gap-2 min-w-0 md:flex-shrink-0">
           <!-- 返回主站门户链接 -->
           <router-link
             to="/"
-            class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-xs text-slate-300 hover:text-white border border-slate-600/50 no-underline transition-all shadow-sm"
-            title="返回 GAME FFS 游戏首页"
+            class="flex items-center gap-1 px-2 md:px-2.5 py-1 rounded-lg flex-shrink-0 whitespace-nowrap bg-slate-800/90 hover:bg-slate-700 text-xs text-slate-300 hover:text-white border border-slate-600/50 no-underline transition-all shadow-sm"
+            title="返回《罪终幻想之太阳的毁灭》游戏首页"
           >
             <span class="text-amber-400 font-bold">‹</span>
             <span class="font-medium">返回大厅</span>
           </router-link>
 
           <!-- 品牌标识 -->
-          <router-link to="/vble" class="flex items-center no-underline text-white gap-2 flex-shrink-0">
-            <span class="text-xl md:text-2xl filter drop-shadow-[0_0_8px_rgba(0,243,255,0.6)]">🔮</span>
-            <div class="flex flex-col">
-              <span class="font-black text-sm md:text-base tracking-wide text-amber-400 whitespace-nowrap drop-shadow-[0_0_10px_rgba(255,215,0,0.3)]">最终幻想：时空之轮</span>
-              <span class="text-[9px] md:text-[10px] text-cyan-400 tracking-wider md:tracking-widest font-semibold">CHRONO TWILIGHT</span>
+          <router-link to="/vble" class="flex items-center no-underline text-white gap-1.5 md:gap-2 min-w-0 md:flex-shrink-0">
+            <span class="game-brand-icon text-xl md:text-2xl flex-shrink-0 filter drop-shadow-[0_0_8px_rgba(0,243,255,0.6)]">🔮</span>
+            <div class="flex flex-col min-w-0">
+              <span class="game-brand-title block font-black text-sm md:text-base tracking-normal md:tracking-wide leading-tight text-amber-400 whitespace-normal md:whitespace-nowrap break-words drop-shadow-[0_0_10px_rgba(255,215,0,0.3)]">罪终幻想之太阳的毁灭</span>
+              <span lang="en" class="block mt-0.5 text-[9px] md:text-[10px] leading-tight text-cyan-400 tracking-wider md:tracking-widest font-semibold whitespace-normal break-words">ECLIPSE OF THE SUN</span>
             </div>
           </router-link>
         </div>
 
         <!-- 移动端右侧：全谱大典抽屉 + 搜索快捷按钮 -->
-        <div class="md:hidden flex items-center gap-1.5">
+        <div class="md:hidden flex items-center gap-1.5 flex-shrink-0">
           <n-button
             size="tiny"
             circle
@@ -170,7 +170,14 @@
 
     <!-- 全谱导航分类抽屉 (移动端自适应全宽，避免溢出截断) -->
     <n-drawer v-model:show="isCategoryDrawerOpen" :width="drawerWidth" placement="right">
-      <n-drawer-content title="🔮 最终幻想：时空之轮 · 全景矩阵导航大典" closable class="bg-[#0b101d]">
+      <n-drawer-content closable class="bg-[#0b101d]">
+        <template #header>
+          <div class="min-w-0 whitespace-normal break-words leading-snug">
+            <div>🔮 罪终幻想之太阳的毁灭</div>
+            <div lang="en" class="text-xs font-semibold tracking-wider text-cyan-400 mt-1">ECLIPSE OF THE SUN</div>
+            <div class="text-xs text-gray-400 mt-1">全景矩阵导航大典</div>
+          </div>
+        </template>
         <div class="space-y-6 text-xs text-gray-300">
           <p class="text-gray-400">
             涵盖全单机 JRPG {{ whitepapersList.length }}卷架构白皮书、全域场景、{{ monsterCount }}种魔物大图鉴、255级属性修改器及战斗深度法则：
@@ -417,3 +424,10 @@ const handleSearch = () => {
   }
 }
 </script>
+
+<style scoped>
+@media (max-width: 379px) {
+  .game-brand-icon { display: none; }
+  .game-brand-title { font-size: 12px; }
+}
+</style>

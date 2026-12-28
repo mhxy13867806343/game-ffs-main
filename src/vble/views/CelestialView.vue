@@ -4279,7 +4279,7 @@ const slingshotScriptCodes = {
   trajectory_solver: `class_name BlackholeSlingshotTrajectorySolver
 extends Node
 
-## 最终幻想：时空之轮 - 黑洞引力弹弓轨道与相对论助推解算器
+## 罪终幻想之太阳的毁灭 - 黑洞引力弹弓轨道与相对论助推解算器
 ## 文件路径: res://scripts/combat/celestial/blackhole_slingshot_trajectory_solver.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -4300,7 +4300,7 @@ func solve_slingshot_trajectory(blackhole_mass_solar: float, periapsis_au: float
   warp_manifold: `class_name SpacetimeRiftWarpManifold
 extends RefCounted
 
-## 最终幻想：时空之轮 - 时空裂缝折叠与快子脉冲折跃流形
+## 罪终幻想之太阳的毁灭 - 时空裂缝折叠与快子脉冲折跃流形
 ## 文件路径: res://scripts/combat/celestial/spacetime_rift_warp_manifold.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -4312,7 +4312,7 @@ static func fold_four_dimensional_space(distance_ly: float, compression_ratio: f
   penrose_core: `class_name PenroseEnergyExtractionCore
 extends RefCounted
 
-## 最终幻想：时空之轮 - 能层彭罗斯能量汲取与潮汐阻尼核心
+## 罪终幻想之太阳的毁灭 - 能层彭罗斯能量汲取与潮汐阻尼核心
 ## 文件路径: res://scripts/combat/celestial/penrose_energy_extraction_core.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 

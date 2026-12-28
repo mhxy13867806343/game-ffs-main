@@ -9,7 +9,7 @@ const routes: RouteRecordRaw[] = [
     path: '/',
     name: 'home',
     component: HomeView,
-    meta: { title: 'GAME FFS - 游戏首页' }
+    meta: { title: '罪终幻想之太阳的毁灭 - 游戏首页' }
   },
   {
     path: '/vble',
@@ -19,151 +19,151 @@ const routes: RouteRecordRaw[] = [
         path: '',
         name: 'VbleHome',
         component: () => import('@/vble/views/HomeView.vue'),
-        meta: { title: '最终幻想：时空之轮 - 官方门户' }
+        meta: { title: '罪终幻想之太阳的毁灭 - 官方门户' }
       },
       {
         path: 'manual',
         name: 'VbleAdventureManual',
         component: () => import('@/vble/views/AdventureManualView.vue'),
-        meta: { title: '冒险手册 - 最终幻想：时空之轮' }
+        meta: { title: '冒险手册 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'docs',
         name: 'VbleDocs',
         component: () => import('@/vble/views/DocsView.vue'),
-        meta: { title: '白皮书 - 最终幻想：时空之轮' }
+        meta: { title: '白皮书 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'docs/:code',
         name: 'VbleWhitepaperDetail',
         component: () => import('@/vble/views/WhitepaperDetailView.vue'),
-        meta: { title: '白皮书独立阅览室 - 最终幻想：时空之轮' }
+        meta: { title: '白皮书独立阅览室 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'story',
         name: 'VbleStory',
         component: () => import('@/vble/views/StoryView.vue'),
-        meta: { title: '编年史 - 最终幻想：时空之轮' }
+        meta: { title: '编年史 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'story/:id',
         name: 'VbleStoryDetail',
         component: () => import('@/vble/views/StoryDetailView.vue'),
-        meta: { title: '纪元剧情档案 - 最终幻想：时空之轮' }
+        meta: { title: '纪元剧情档案 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'characters',
         name: 'VbleCharacters',
         component: () => import('@/vble/views/CharactersView.vue'),
-        meta: { title: '英雄 - 最终幻想：时空之轮' }
+        meta: { title: '英雄 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'characters/:id',
         name: 'VbleCharacterDetail',
         component: () => import('@/vble/views/CharacterDetailView.vue'),
-        meta: { title: '英雄独立档案 - 最终幻想：时空之轮' }
+        meta: { title: '英雄独立档案 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'monsters',
         name: 'VbleMonsters',
         component: () => import('@/vble/views/MonstersView.vue'),
-        meta: { title: '魔物图鉴 - 最终幻想：时空之轮' }
+        meta: { title: '魔物图鉴 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'attributes',
         name: 'VbleAttributes',
         component: () => import('@/vble/views/AttributesView.vue'),
-        meta: { title: '属性器 - 最终幻想：时空之轮' }
+        meta: { title: '属性器 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'modifier',
         name: 'VbleModifier',
         component: () => import('@/vble/views/ModifierView.vue'),
-        meta: { title: '属性修改器 - 最终幻想：时空之轮' }
+        meta: { title: '属性修改器 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'jobs',
         name: 'VbleJobs',
         component: () => import('@/vble/views/JobsView.vue'),
-        meta: { title: '职业 - 最终幻想：时空之轮' }
+        meta: { title: '职业 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'jobs/:id',
         name: 'VbleJobDetail',
         component: () => import('@/vble/views/JobDetailView.vue'),
-        meta: { title: '职业档案 - 最终幻想：时空之轮' }
+        meta: { title: '职业档案 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'dungeons',
         name: 'VbleDungeons',
         component: () => import('@/vble/views/DungeonsView.vue'),
-        meta: { title: '秘境地城 - 最终幻想：时空之轮' }
+        meta: { title: '秘境地城 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'dungeons/:id',
         name: 'VbleDungeonDetail',
         component: () => import('@/vble/views/DungeonDetailView.vue'),
-        meta: { title: '秘境档案 - 最终幻想：时空之轮' }
+        meta: { title: '秘境档案 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'scenes',
         name: 'VbleScenes',
         component: () => import('@/vble/views/ScenesView.vue'),
-        meta: { title: '场景城镇 - 最终幻想：时空之轮' }
+        meta: { title: '场景城镇 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'scenes/:id',
         name: 'VbleSceneDetail',
         component: () => import('@/vble/views/SceneDetailView.vue'),
-        meta: { title: '场景档案 - 最终幻想：时空之轮' }
+        meta: { title: '场景档案 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'godot-notices/:id',
         name: 'VbleGodotNoticeDetail',
         component: () => import('@/vble/views/GodotNoticeDetailView.vue'),
-        meta: { title: 'Godot开发通知详单 - 最终幻想：时空之轮' }
+        meta: { title: 'Godot开发通知详单 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'vehicles',
         name: 'VbleVehicles',
         component: () => import('@/vble/views/VehiclesView.vue'),
-        meta: { title: '载具 - 最终幻想：时空之轮' }
+        meta: { title: '载具 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'vehicles/:id',
         name: 'VbleVehicleDetail',
         component: () => import('@/vble/views/VehicleDetailView.vue'),
-        meta: { title: '载具档案 - 最终幻想：时空之轮' }
+        meta: { title: '载具档案 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'sidequests',
         name: 'VbleSidequests',
         component: () => import('@/vble/views/SidequestsView.vue'),
-        meta: { title: '支线 - 最终幻想：时空之轮' }
+        meta: { title: '支线 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'sidequests/:id',
         name: 'VbleSidequestDetail',
         component: () => import('@/vble/views/SidequestDetailView.vue'),
-        meta: { title: '支线详单 - 最终幻想：时空之轮' }
+        meta: { title: '支线详单 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'battle-tactics',
         name: 'VbleBattleTactics',
         component: () => import('@/vble/views/BattleTacticsView.vue'),
-        meta: { title: '战斗法则 - 最终幻想：时空之轮' }
+        meta: { title: '战斗法则 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'boss-tactics',
         name: 'VbleBossTactics',
         component: () => import('@/vble/views/BossTacticsView.vue'),
-        meta: { title: '首领攻坚 - 最终幻想：时空之轮' }
+        meta: { title: '首领攻坚 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'boss-tactics/:id',
         name: 'VbleBossTacticsDetail',
         component: () => import('@/vble/views/BossDetailView.vue'),
-        meta: { title: '首领战术详单 - 最终幻想：时空之轮' }
+        meta: { title: '首领战术详单 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'bosses',
@@ -173,7 +173,7 @@ const routes: RouteRecordRaw[] = [
         path: 'bosses/:id',
         name: 'VbleBossDetail',
         component: () => import('@/vble/views/BossDetailView.vue'),
-        meta: { title: '首领档案 - 最终幻想：时空之轮' }
+        meta: { title: '首领档案 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'armory-simulator',
@@ -183,134 +183,134 @@ const routes: RouteRecordRaw[] = [
         path: 'celestial',
         name: 'VbleCelestial',
         component: () => import('@/vble/views/CelestialView.vue'),
-        meta: { title: '虚空天体 - 最终幻想：时空之轮' }
+        meta: { title: '虚空天体 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'economy',
         name: 'VbleEconomy',
         component: () => import('@/vble/views/EconomyView.vue'),
-        meta: { title: '经济调合 - 最终幻想：时空之轮' }
+        meta: { title: '经济调合 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'teachings',
         name: 'VbleTeachings',
         component: () => import('@/vble/views/TeachingsView.vue'),
-        meta: { title: '秘传绝技 - 最终幻想：时空之轮' }
+        meta: { title: '秘传绝技 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'teachings/:id',
         name: 'VbleTeachingDetail',
         component: () => import('@/vble/views/TeachingDetailView.vue'),
-        meta: { title: '秘传档案 - 最终幻想：时空之轮' }
+        meta: { title: '秘传档案 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'summons',
         name: 'VbleSummons',
         component: () => import('@/vble/views/SummonsView.vue'),
-        meta: { title: '召唤兽 - 最终幻想：时空之轮' }
+        meta: { title: '召唤兽 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'summons/:id',
         name: 'VbleSummonDetail',
         component: () => import('@/vble/views/SummonDetailView.vue'),
-        meta: { title: '巨灵档案 - 最终幻想：时空之轮' }
+        meta: { title: '巨灵档案 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'equipment',
         name: 'VbleEquipment',
         component: () => import('@/vble/views/EquipmentView.vue'),
-        meta: { title: '神兵矩阵 - 最终幻想：时空之轮' }
+        meta: { title: '神兵矩阵 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'equipment/:id',
         name: 'VbleEquipmentDetail',
         component: () => import('@/vble/views/EquipmentDetailView.vue'),
-        meta: { title: '神装全息档案 - 最终幻想：时空之轮' }
+        meta: { title: '神装全息档案 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'armory',
         name: 'VbleArmory',
         component: () => import('@/vble/views/ArmorySimulatorView.vue'),
-        meta: { title: '配装模拟 - 最终幻想：时空之轮' }
+        meta: { title: '配装模拟 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'items',
         name: 'VbleItems',
         component: () => import('@/vble/views/ItemsView.vue'),
-        meta: { title: '道具防具 - 最终幻想：时空之轮' }
+        meta: { title: '道具防具 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'items/:id',
         name: 'VbleItemDetail',
         component: () => import('@/vble/views/ItemDetailView.vue'),
-        meta: { title: '道具独立档案 - 最终幻想：时空之轮' }
+        meta: { title: '道具独立档案 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'armors/:id',
         name: 'VbleArmorDetail',
         component: () => import('@/vble/views/ArmorDetailView.vue'),
-        meta: { title: '防具独立档案 - 最终幻想：时空之轮' }
+        meta: { title: '防具独立档案 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'magic/:id',
         name: 'VbleMagicDetail',
         component: () => import('@/vble/views/MagicDetailView.vue'),
-        meta: { title: '魔法独立档案 - 最终幻想：时空之轮' }
+        meta: { title: '魔法独立档案 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'systems',
         name: 'VbleSystems',
         component: () => import('@/vble/views/SystemsView.vue'),
-        meta: { title: '深渊系统 - 最终幻想：时空之轮' }
+        meta: { title: '深渊系统 - 罪终幻想之太阳的毁灭' }
       },
 
       {
         path: 'gallery',
         name: 'VbleGallery',
         component: () => import('@/vble/views/GalleryView.vue'),
-        meta: { title: '实机画廊 - 最终幻想：时空之轮' }
+        meta: { title: '实机画廊 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'search',
         name: 'VbleSearch',
         component: () => import('@/vble/views/SearchView.vue'),
-        meta: { title: '全景搜索 - 最终幻想：时空之轮' }
+        meta: { title: '全景搜索 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'updates',
         name: 'VbleUpdates',
         component: () => import('@/vble/views/UpdatesView.vue'),
-        meta: { title: '更新日志 - 最终幻想：时空之轮' }
+        meta: { title: '更新日志 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'roadmap',
         name: 'VbleRoadmap',
         component: () => import('@/vble/views/RoadmapView.vue'),
-        meta: { title: '功能规划 - 最终幻想：时空之轮' }
+        meta: { title: '功能规划 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'news',
         name: 'VbleNews',
         component: () => import('@/vble/views/NewsView.vue'),
-        meta: { title: '资讯中心 - 最终幻想：时空之轮' }
+        meta: { title: '资讯中心 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'news/:id',
         name: 'VbleNewsDetail',
         component: () => import('@/vble/views/NewsView.vue'),
-        meta: { title: '单机档案 - 最终幻想：时空之轮' }
+        meta: { title: '单机档案 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'download',
         name: 'VbleDownload',
         component: () => import('@/vble/views/DownloadView.vue'),
-        meta: { title: '游戏下载 - 最终幻想：时空之轮' }
+        meta: { title: '游戏下载 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'v1-progress',
         name: 'VbleV1Progress',
         component: () => import('@/vble/views/V1ProgressView.vue'),
-        meta: { title: '一代开发进度纪要 - 最终幻想：时空之轮' }
+        meta: { title: '一代开发进度纪要 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'v2',
@@ -322,19 +322,19 @@ const routes: RouteRecordRaw[] = [
         path: 'configs',
         name: 'VbleConfigs',
         component: () => import('@/vble/views/ConfigsView.vue'),
-        meta: { title: '游戏配置文件 - 最终幻想：时空之轮' }
+        meta: { title: '游戏配置文件 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'api-hub',
         name: 'VbleApiHub',
         component: () => import('@/vble/views/ApiHubView.vue'),
-        meta: { title: '天气 · 音乐 · 实用接口中心 - 最终幻想：时空之轮' }
+        meta: { title: '天气 · 音乐 · 实用接口中心 - 罪终幻想之太阳的毁灭' }
       },
       {
         path: 'feedback',
         name: 'VbleFeedback',
         component: () => import('@/vble/views/FeedbackView.vue'),
-        meta: { title: '问题反馈 - 最终幻想：时空之轮' }
+        meta: { title: '问题反馈 - 罪终幻想之太阳的毁灭' }
       }
     ]
   },

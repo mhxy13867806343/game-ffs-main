@@ -4474,7 +4474,7 @@ const microLoopScriptCodes = {
   fiber_scheduler: `class_name MicrosecondFiberScheduler
 extends Node
 
-## 最终幻想：时空之轮 - 微秒纤程协作调度器与帧预算守卫
+## 罪终幻想之太阳的毁灭 - 微秒纤程协作调度器与帧预算守卫
 ## 文件路径: res://scripts/core/systems/microsecond_fiber_scheduler.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -4494,7 +4494,7 @@ func execute_tick_fibers(fiber_tasks: Array[Callable]) -> void:
   slab_allocator: `class_name SlabMemoryPoolAllocator
 extends RefCounted
 
-## 最终幻想：时空之轮 - SLAB 页式内存池与零碎片防抖引擎
+## 罪终幻想之太阳的毁灭 - SLAB 页式内存池与零碎片防抖引擎
 ## 文件路径: res://scripts/core/systems/slab_memory_pool_allocator.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -4506,7 +4506,7 @@ static func allocate_fixed_block(block_size_bytes: int, pool_capacity_mb: int) -
   crash_guard: `class_name CrashResilientStateGuard
 extends RefCounted
 
-## 最终幻想：时空之轮 - 段错误静默隔离与运行时热修补桩
+## 罪终幻想之太阳的毁灭 - 段错误静默隔离与运行时热修补桩
 ## 文件路径: res://scripts/core/systems/crash_resilient_state_guard.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 

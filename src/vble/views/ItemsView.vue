@@ -2241,7 +2241,7 @@ const loadRecipeToReactor = (r: AlchemyRecipe) => {
 const alchemyScriptCode = `class_name ItemMixAlchemySystem
 extends RefCounted
 
-## 最终幻想：时空之轮 - 药剂师调合与秘药炼成内核
+## 罪终幻想之太阳的毁灭 - 药剂师调合与秘药炼成内核
 ## 文件路径: res://scripts/items/item_mix_alchemy_system.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -2505,7 +2505,7 @@ const reforgeScriptCodes: Record<ReforgeScriptKey, string> = {
   reforge_engine: `class_name AncientRelicShardReforgeEngine
 extends RefCounted
 
-## 最终幻想：时空之轮 - 太古神兵碎片重铸核心引擎
+## 罪终幻想之太阳的毁灭 - 太古神兵碎片重铸核心引擎
 ## 文件路径: res://scripts/items/ancient_relic_shard_reforge_engine.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -2562,7 +2562,7 @@ func execute_reforge() -> Dictionary:
   transmutation_pipeline: `class_name RuinAlchemyTransmutationPipeline
 extends RefCounted
 
-## 最终幻想：时空之轮 - 遗迹远古炼金升华管线
+## 罪终幻想之太阳的毁灭 - 遗迹远古炼金升华管线
 ## 文件路径: res://scripts/items/ruin_alchemy_transmutation_pipeline.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -2590,7 +2590,7 @@ static func transmute_consumable(source_item_id: String, purity: float, lock_act
   black_market_broker: `class_name BlackMarketVoidArbitrageBroker
 extends RefCounted
 
-## 最终幻想：时空之轮 - 虚空黑市期货对冲经纪人
+## 罪终幻想之太阳的毁灭 - 虚空黑市期货对冲经纪人
 ## 文件路径: res://scripts/items/black_market_void_arbitrage_broker.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 

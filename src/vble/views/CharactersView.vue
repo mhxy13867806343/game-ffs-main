@@ -3062,7 +3062,7 @@ const constellationScriptCodes = {
   constellation_orbit: `class_name HeroConstellationOrbitEngine
 extends Node
 
-## 最终幻想：时空之轮 - 英雄命座星轨与天赋基因仲裁器
+## 罪终幻想之太阳的毁灭 - 英雄命座星轨与天赋基因仲裁器
 ## 文件路径: res://scripts/combat/characters/hero_constellation_orbit_engine.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3083,7 +3083,7 @@ func unlock_constellation_tier(hero_id: String, tier: int) -> Dictionary:
   bond_resonance: `class_name LightDarkBondResonanceBus
 extends RefCounted
 
-## 最终幻想：时空之轮 - 光暗双宿羁绊协同与协防反击总线
+## 罪终幻想之太阳的毁灭 - 光暗双宿羁绊协同与协防反击总线
 ## 文件路径: res://scripts/combat/characters/light_dark_bond_resonance_bus.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3099,7 +3099,7 @@ static func evaluate_bond_assist(hero_a: String, hero_b: String, affinity_pct: f
   awakening_controller: `class_name TranscendentAwakeningController
 extends RefCounted
 
-## 最终幻想：时空之轮 - 超新星觉醒神威与极限伤害破限控制器
+## 罪终幻想之太阳的毁灭 - 超新星觉醒神威与极限伤害破限控制器
 ## 文件路径: res://scripts/combat/characters/transcendent_awakening_controller.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 

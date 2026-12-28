@@ -5264,7 +5264,7 @@ const rebirthScriptCodes = {
   tree_orchestrator: `class_name CrystalJobTreeOrchestrator
 extends Node
 
-## 最终幻想：时空之轮 - 已收录 ${jobsList.length} 职业水晶转职树与命座仲裁器
+## 罪终幻想之太阳的毁灭 - 已收录 ${jobsList.length} 职业水晶转职树与命座仲裁器
 ## 文件路径: res://scripts/combat/jobs/crystal_job_tree_orchestrator.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -5285,7 +5285,7 @@ func evaluate_job_rebirth(job_id: String, base_power: int, stat_multiplier: floa
   fusion_matrix: `class_name PassiveFusionMatrixEngine
 extends RefCounted
 
-## 最终幻想：时空之轮 - 跨职业被动技能自由融合引擎
+## 罪终幻想之太阳的毁灭 - 跨职业被动技能自由融合引擎
 ## 文件路径: res://scripts/combat/jobs/passive_fusion_matrix_engine.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -5301,7 +5301,7 @@ static func fuse_passive_abilities(passives: Array[String], max_slots: int, unre
   rebirth_controller: `class_name SecretArtsRebirthController
 extends RefCounted
 
-## 最终幻想：时空之轮 - 奥义转生与伤害解限爆发控制器
+## 罪终幻想之太阳的毁灭 - 奥义转生与伤害解限爆发控制器
 ## 文件路径: res://scripts/combat/jobs/secret_arts_rebirth_controller.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 

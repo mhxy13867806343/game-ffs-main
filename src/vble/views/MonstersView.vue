@@ -5150,7 +5150,7 @@ const dropScriptCodes = {
   weakness_radar: `class_name MonsterWeaknessRadarResolver
 extends RefCounted
 
-## 最终幻想：时空之轮 - 魔物弱点属性矩阵与易伤穿透解算器
+## 罪终幻想之太阳的毁灭 - 魔物弱点属性矩阵与易伤穿透解算器
 ## 文件路径: res://scripts/combat/monsters/monster_weakness_radar_resolver.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -5175,7 +5175,7 @@ static func resolve_elemental_damage(
   pity_system: `class_name RareDropPitySystemEngine
 extends Node
 
-## 最终幻想：时空之轮 - 太古秘宝稀有掉落与防非保底引擎
+## 罪终幻想之太阳的毁灭 - 太古秘宝稀有掉落与防非保底引擎
 ## 文件路径: res://scripts/combat/monsters/rare_drop_pity_system_engine.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -5202,7 +5202,7 @@ func record_kill_and_roll_loot(monster_id: String, base_rate: float, luck_mult: 
   ecology_spawn: `class_name MonsterEcologySpawnDirector
 extends RefCounted
 
-## 最终幻想：时空之轮 - 全域魔物生态繁衍与动态游荡生成总监
+## 罪终幻想之太阳的毁灭 - 全域魔物生态繁衍与动态游荡生成总监
 ## 文件路径: res://scripts/combat/monsters/monster_ecology_spawn_director.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 

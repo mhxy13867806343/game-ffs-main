@@ -3284,7 +3284,7 @@ const essenceScriptCodes: Record<EssenceScriptKey, string> = {
   infusion_engine: `class_name AncientRelicEssenceInfusionEngine
 extends RefCounted
 
-## 最终幻想：时空之轮 - 圣遗物灵髓注能核心引擎
+## 罪终幻想之太阳的毁灭 - 圣遗物灵髓注能核心引擎
 ## 文件路径: res://scripts/equipment/ancient_relic_essence_infusion_engine.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3332,7 +3332,7 @@ func execute_essence_infusion(base_power: int) -> Dictionary:
   awakening_matrix: `class_name GodhoodDivineAwakeningMatrix
 extends RefCounted
 
-## 最终幻想：时空之轮 - 神格觉醒与词缀锁相概率矩阵
+## 罪终幻想之太阳的毁灭 - 神格觉醒与词缀锁相概率矩阵
 ## 文件路径: res://scripts/equipment/godhood_divine_awakening_matrix.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3350,7 +3350,7 @@ static func roll_divine_affix(lock_active: bool) -> Dictionary:
   divine_seal: `class_name AntiShatterDivineSealGuard
 extends RefCounted
 
-## 最终幻想：时空之轮 - 防碎裂神圣封印与极温保护控制器
+## 罪终幻想之太阳的毁灭 - 防碎裂神圣封印与极温保护控制器
 ## 文件路径: res://scripts/equipment/anti_shatter_divine_seal_guard.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3547,7 +3547,7 @@ const relicScriptCodes = {
   controller: `class_name SealedRelicBreakthroughController
 extends RefCounted
 
-## 最终幻想：时空之轮 - 太古封印神兵解封与破限控制器
+## 罪终幻想之太阳的毁灭 - 太古封印神兵解封与破限控制器
 ## 文件路径: res://scripts/equipment/sealed_relic_breakthrough_controller.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3577,7 +3577,7 @@ static func evaluate_relic(
   synergy_bus: `class_name SetSynergyResonanceBus
 extends RefCounted
 
-## 最终幻想：时空之轮 - 太古神兵套装共鸣总线与光环广播器
+## 罪终幻想之太阳的毁灭 - 太古神兵套装共鸣总线与光环广播器
 ## 文件路径: res://scripts/equipment/set_synergy_resonance_bus.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3598,7 +3598,7 @@ static func broadcast_set_synergy(pieces_count: int, freq_hz: float) -> Dictiona
   dual_wield: `class_name DualWieldDamageResolver
 extends RefCounted
 
-## 最终幻想：时空之轮 - 二刀流零衰减副手双持伤害计算与破限处理器
+## 罪终幻想之太阳的毁灭 - 二刀流零衰减副手双持伤害计算与破限处理器
 ## 文件路径: res://scripts/equipment/dual_wield_damage_resolver.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 

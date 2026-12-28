@@ -20,6 +20,12 @@
       </div>
     </div>
 
+    <!-- 游戏名称 -->
+    <section class="max-w-7xl mx-auto px-3 sm:px-4 text-center pt-2">
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-black text-amber-400 leading-snug tracking-wide whitespace-normal break-words">罪终幻想之太阳的毁灭</h1>
+      <p lang="en" class="mt-1 text-xs sm:text-sm md:text-base text-cyan-300 font-semibold tracking-widest leading-relaxed whitespace-normal break-words">ECLIPSE OF THE SUN</p>
+    </section>
+
     <!-- 天气 / IP / 城市 / 音乐 快捷入口 -->
     <section class="max-w-7xl mx-auto px-3 sm:px-4">
       <LiveStatusStrip />
@@ -137,7 +143,7 @@
                 <div class="absolute inset-0 bg-gradient-to-t from-[#0a0d18] via-[#0a0d18]/50 to-transparent flex flex-col justify-end p-4 sm:p-6">
                   <div class="flex items-center gap-2 mb-1 sm:mb-2">
                     <n-tag size="small" type="warning" round strong>{{ banner.tag }}</n-tag>
-                    <span class="text-[10px] sm:text-xs text-cyan-300 font-mono">CHRONO TWILIGHT</span>
+                    <span lang="en" class="text-[10px] sm:text-xs text-cyan-300 font-mono">ECLIPSE OF THE SUN</span>
                   </div>
                   <h2 class="text-base sm:text-xl md:text-2xl font-black text-white text-glow-amber mb-1 sm:mb-2 leading-snug">
                     {{ banner.title }}
@@ -238,7 +244,8 @@
             
             <div class="mb-4">
               <span class="text-xs text-amber-400 tracking-widest font-semibold uppercase">Standalone JRPG Engine</span>
-              <h3 class="text-xl font-extrabold text-white mt-1">最终幻想：时空之轮</h3>
+              <h3 class="text-xl font-extrabold text-white mt-1 leading-snug break-words">罪终幻想之太阳的毁灭</h3>
+              <p lang="en" class="text-xs text-cyan-300 font-semibold tracking-wider mt-1 leading-snug break-words">ECLIPSE OF THE SUN</p>
               <p class="text-[11px] text-gray-400 mt-1">版本 v2.2.241 · 离线单机桌面运行端</p>
             </div>
 
@@ -1246,7 +1253,11 @@
         <span>本游戏适合 12 周岁以上的玩家使用</span>
       </div>
       <p class="text-[11px] sm:text-xs">健康游戏忠告：抵制不良游戏，拒绝盗版游戏。注意自我保护，谨防受骗上当。适度游戏益脑，沉迷游戏伤身。合理安排时间，享受健康生活。</p>
-      <p class="text-gray-600 text-[11px]">最终幻想：时空之轮 (FF Chrono Twilight) · 单机 JRPG 官方网站. All rights reserved.</p>
+      <p class="text-gray-600 text-[11px] leading-relaxed">
+        <span class="block">罪终幻想之太阳的毁灭</span>
+        <span lang="en" class="block tracking-wider">ECLIPSE OF THE SUN</span>
+        <span class="block">单机 JRPG 官方网站. All rights reserved.</span>
+      </p>
     </div>
   </div>
 </template>
@@ -1580,7 +1591,7 @@ const nexusScriptCodes: Record<NexusScriptKey, string> = {
   hub_engine: `class_name OmniNexusSpacetimeHubEngine
 extends RefCounted
 
-## 最终幻想：时空之轮 - 全域时空裂隙核心门户枢纽引擎
+## 罪终幻想之太阳的毁灭 - 全域时空裂隙核心门户枢纽引擎
 ## 文件路径: res://scripts/core/omni_nexus_spacetime_hub_engine.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -1610,7 +1621,7 @@ func evaluate_hub_performance(resonance_ratio: float) -> Dictionary:
   genesis_orchestrator: `class_name MultiverseGenesisOrchestrator
 extends RefCounted
 
-## 最终幻想：时空之轮 - 多元宇宙创世全息编排器
+## 罪终幻想之太阳的毁灭 - 多元宇宙创世全息编排器
 ## 文件路径: res://scripts/core/multiverse_genesis_orchestrator.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -1629,7 +1640,7 @@ static func synthesize_multiverse_state(entropy: float, resonance: float) -> Dic
   circuit_breaker: `class_name ZeroCopyOmnipotentCircuitBreaker
 extends RefCounted
 
-## 最终幻想：时空之轮 - 零拷贝全息断路器与热插拔守卫
+## 罪终幻想之太阳的毁灭 - 零拷贝全息断路器与热插拔守卫
 ## 文件路径: res://scripts/core/zero_copy_omnipotent_circuit_breaker.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 

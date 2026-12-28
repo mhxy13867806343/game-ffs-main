@@ -1,5 +1,5 @@
 // TypeScript Game Database Module
-// 最终幻想：时空之轮 - 全景项目真实数据库导出
+// 罪终幻想之太阳的毁灭 - 全景项目真实数据库导出
 export const GAME_DATABASE = {
   monsters: [
   {
