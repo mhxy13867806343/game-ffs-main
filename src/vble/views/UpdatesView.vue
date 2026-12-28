@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-0c470e222',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 18:56：记录枯枝复谈、海区练级和两场首领实收',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 18:56:57（上海时间）的本地提交 0c470e222「一代1231：记录枯枝复谈、海区练级和两场首领实收」整理。该提交只改动 docs/GEN1_1231_PROGRESS.md，尚未推送到 origin。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      '新增小节「2026-12-28 18:57 上海时间 · 00/30 枯枝、土将与海角镇」。沿用同步 dfa82c848 的 coins30 私有候选，独立 HOME read26-c30 串行无窗口，从第 12 槽连续实走。未改桌面数值，不计整合版通关',
+      '树屋枯枝首访 176000→226000、信物一件，复谈均不变。世界树泉边库存 2→1，土将首领实收 45000，645G→1006G，土之护符一件。猎人解锁，穿迷雾林返回大陆，第 13 槽 ch04_sea_route 余额 271000',
+      '旧脚本光队 13 级即进海角镇，遇无已读键对白，未进入预期开场。当前博卡要求均级 14，旧练级路段八场仍停在 13 级。未变更正式剧情和门槛',
+      '重读第 13 槽后，光队在海角镇外围练级。实测初始区 0–5 级对 13 级队长收益 0%，海区 13–16 级为 100%。三人自然升至 17 后入镇，博卡首领按预期 271000→316000，1192G→1511G，获得帆船。第 14 槽 ch04_night_song，四首领两剧情回执，无商人来访',
+      '下一批从第 14 槽查帐篷、鱼铺、人鱼湾与水将。docs/PROJECT_SCHEDULE.md 没有变化。configs/ 没有新变化。《冒险手册》源文件没有变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-9b0417a7f',
     version: 'game-2026-12-28',
     date: '2026-12-28',
