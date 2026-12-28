@@ -223,6 +223,29 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-2f93f0b93',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 15:20：记录候选新局神殿首领实收和晶石重访防重',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 15:20:41 +0800（上海时间）的本地提交 2f93f0b93「一代1231：记录候选新局神殿首领实收和晶石重访防重」整理。该提交只修改 docs/GEN1_1231_PROGRESS.md，本批未改游戏逻辑，尚未推送到游戏仓库的 origin。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-28 15:20:41 +0800（上海时间）提交 2f93f0b93，涉及 1 个文件（M 1），共新增 9 行、删除 0 行',
+      '新增小节「2026-12-28 15:19 上海时间 · 00/30 隔离新局首领收入」。沿用 d8ff23912 加 coins04 五份候选，独立目录 homes/read26-c30，无窗口逐次从标题读取最新槽',
+      'train7a、temple7c、flight7a、near7a：战斗反馈 1→2，跳过首战教程，普攻练级后最低等级 1→4。至第 8 槽五人均 9 级，特种币 12000，无一次性领取记录，商人来访 0',
+      'boss7b：预期始源神殿首领固定 45000，实际特种币 12000→57000、金币 1775G→1852G，始源晶石碎片 1 件。再存第 9 槽 ch01_basic_jobs，余额保持 57000',
+      'bossCrystal7d 首次停在晶石对白。冷读第 9 槽重新实走后，首访特种币 57000→107000，基础五职解锁，切光队三人。进出沃水陨石再碰晶石仍为 107000',
+      '第 10 槽 ch02_crash_deist，账本仅首领和 story/ch01_basic_jobs 两笔，未触发商人。仍属私有候选流程，未计整合版通关',
+      '该提交尚未推送到 origin。configs/ 没有新变化。《冒险手册》源文件没有变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-9c315d48a',
     version: 'game-2026-12-28',
     date: '2026-12-28',
