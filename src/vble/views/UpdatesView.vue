@@ -223,6 +223,1537 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec27-afternoon-overview',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 19:02：桌面分支推进到火力船 HD-2D 地表更新',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据本地仓库 antigravity/starlight-academy-20261215 从 7a5074b02 之后到 74cb4b56a 的 74 个提交，以及 codex/world-20261215 从 78cc41197 之后到 857b766b6 的 3 个提交整理。截至 2026-12-28 09:37（上海时间），这些新提交都还没有推送到游戏仓库的 origin。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      '桌面分支最新提交是 2026-12-27 19:02:43（上海时间）的 74cb4b56a「更新火力船 HD-2D 地表与管线表现，删除全部测试审计脚本及历史验证目录」',
+      '世界分支最新提交是 2026-12-27 18:34:52（上海时间）的 857b766b6「同步一代桌面体验排查、分批本地交付及相关排期记录」',
+      '桌面分支领先 origin 74 个提交，世界分支领先 origin 3 个提交。二代分支 codex/hold-sequel-20261223 仍停在 4e31664db',
+      'docs/PROJECT_SCHEDULE.md 在桌面分支新增 13 行 12-27 安排，世界分支新增其中 12 行',
+      '新增 docs/PLAYER_EXPERIENCE_AUDIT_2026-12-27.md，记录 8 条玩家反馈和 21 条排查与联测。文档写明这些记录不能视为全程通关',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-74cb4b56a',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 19:02：更新火力船 HD-2D 地表与管线表现，删除全部测试审计脚本及历史验证目录',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 19:02:43 +0800（上海时间）的提交 74cb4b56a「更新火力船 HD-2D 地表与管线表现，删除全部测试审计脚本及历史验证目录」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 19:02:43 +0800（上海时间）提交 74cb4b56a「更新火力船 HD-2D 地表与管线表现，删除全部测试审计脚本及历史验证目录」',
+      '涉及 3548 个文件（D 3544，M 4）',
+      '修改 4 个文件、删除 3544 个文件。修改涉及火力船地表着色器、地表脚本、json/static/scene/battle/hd2d.json 和 tools/README.md',
+      '删除内容包括 docs/verification 下 2890 个历史验证文件，以及部分测试审计脚本和历史目录',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-7f512eec6',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 18:54：为火力船五张探索地图铺设与战场一致的地表、投影和冷却光照',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 18:54:37 +0800（上海时间）的提交 7f512eec6「为火力船五张探索地图铺设与战场一致的地表、投影和冷却光照」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 18:54:37 +0800（上海时间）提交 7f512eec6「为火力船五张探索地图铺设与战场一致的地表、投影和冷却光照」',
+      '涉及 9 个文件（M 7，A 2）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-a4c6f646e',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 18:51：同步战斗敌名与形态，保留正在选取的敌人行和死亡编号',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 18:51:52 +0800（上海时间）的提交 a4c6f646e「同步战斗敌名与形态，保留正在选取的敌人行和死亡编号」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 18:51:52 +0800（上海时间）提交 a4c6f646e「同步战斗敌名与形态，保留正在选取的敌人行和死亡编号」',
+      '涉及 4 个文件（M 4）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-6fd446523',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 18:48：保留四句居民闲谈的原章节，补记首次进城后的听取与验收',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 18:48:41 +0800（上海时间）的提交 6fd446523「保留四句居民闲谈的原章节，补记首次进城后的听取与验收」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 18:48:41 +0800（上海时间）提交 6fd446523「保留四句居民闲谈的原章节，补记首次进城后的听取与验收」',
+      '涉及 1 个文件（M 1）',
+      '文档变动：M docs/PROJECT_SCHEDULE.md',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-f576da31f',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 18:44：为火力船六种敌人和熔炉之心三种形态接入独立像素立绘',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 18:44:00 +0800（上海时间）的提交 f576da31f「为火力船六种敌人和熔炉之心三种形态接入独立像素立绘」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 18:44:00 +0800（上海时间）提交 f576da31f「为火力船六种敌人和熔炉之心三种形态接入独立像素立绘」',
+      '涉及 7 个文件（M 4，A 3）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-857b766b6',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 18:34：同步一代桌面体验排查、分批本地交付及相关排期记录',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 在 2026-12-27 18:34:52 +0800（上海时间）的提交 857b766b6「同步一代桌面体验排查、分批本地交付及相关排期记录」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'codex/world-20261215 在 2026-12-27 18:34:52 +0800（上海时间）提交 857b766b6「同步一代桌面体验排查、分批本地交付及相关排期记录」',
+      '涉及 2 个文件（A 1，M 1）',
+      '文档变动：A docs/PLAYER_EXPERIENCE_AUDIT_2026-12-27.md、M docs/PROJECT_SCHEDULE.md',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-4ccb333d7',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 18:34：记录两座大厅分段耗时、重开复测和首次等待波动',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 18:34:40 +0800（上海时间）的提交 4ccb333d7「记录两座大厅分段耗时、重开复测和首次等待波动」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 18:34:40 +0800（上海时间）提交 4ccb333d7「记录两座大厅分段耗时、重开复测和首次等待波动」',
+      '涉及 1 个文件（M 1）',
+      '文档变动：M docs/PLAYER_EXPERIENCE_AUDIT_2026-12-27.md',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-4056ffe0d',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 18:34：为火力船四舱、熔炉之心和撤离拦截战接入 HD-2D 战场与炉火',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 18:34:27 +0800（上海时间）的提交 4056ffe0d「为火力船四舱、熔炉之心和撤离拦截战接入 HD-2D 战场与炉火」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 18:34:27 +0800（上海时间）提交 4056ffe0d「为火力船四舱、熔炉之心和撤离拦截战接入 HD-2D 战场与炉火」',
+      '涉及 8 个文件（M 4，A 4）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-cc007aa83',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 18:32：让公会与研习院卡片取得主题后再填文字，减少开窗时的重复排版',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 18:32:11 +0800（上海时间）的提交 cc007aa83「让公会与研习院卡片取得主题后再填文字，减少开窗时的重复排版」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 18:32:11 +0800（上海时间）提交 cc007aa83「让公会与研习院卡片取得主题后再填文字，减少开窗时的重复排版」',
+      '涉及 2 个文件（M 2）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-c21bc0fa6',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 18:28：登记一代月底批次的本地交付与候选留存要求',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 18:28:17 +0800（上海时间）的提交 c21bc0fa6「登记一代月底批次的本地交付与候选留存要求」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 18:28:17 +0800（上海时间）提交 c21bc0fa6「登记一代月底批次的本地交付与候选留存要求」',
+      '涉及 1 个文件（M 1）',
+      '文档变动：M docs/PROJECT_SCHEDULE.md',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-89a3c0d94',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 18:25：海沟下潜后隐藏室外天气与天空，保留海面氛围和各层音频',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 18:25:17 +0800（上海时间）的提交 89a3c0d94「海沟下潜后隐藏室外天气与天空，保留海面氛围和各层音频」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 18:25:17 +0800（上海时间）提交 89a3c0d94「海沟下潜后隐藏室外天气与天空，保留海面氛围和各层音频」',
+      '涉及 2 个文件（M 2）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-9318c2cbd',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 18:23：让施法范围面板沿用青金嵌线，分开图标和选中高亮',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 18:23:12 +0800（上海时间）的提交 9318c2cbd「让施法范围面板沿用青金嵌线，分开图标和选中高亮」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 18:23:12 +0800（上海时间）提交 9318c2cbd「让施法范围面板沿用青金嵌线，分开图标和选中高亮」',
+      '涉及 2 个文件（M 2）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-cd7607fcf',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 18:22：登记首次职业晶石完整对白的已读状态，保留取消与重访的原有结算',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 18:22:31 +0800（上海时间）的提交 cd7607fcf「登记首次职业晶石完整对白的已读状态，保留取消与重访的原有结算」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 18:22:31 +0800（上海时间）提交 cd7607fcf「登记首次职业晶石完整对白的已读状态，保留取消与重访的原有结算」',
+      '涉及 1 个文件（M 1）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-327ff5c6a',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 18:20：记录三个大厅首次及重开耗时、研习院可用范围和已交回的复测结果',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 18:20:37 +0800（上海时间）的提交 327ff5c6a「记录三个大厅首次及重开耗时、研习院可用范围和已交回的复测结果」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 18:20:37 +0800（上海时间）提交 327ff5c6a「记录三个大厅首次及重开耗时、研习院可用范围和已交回的复测结果」',
+      '涉及 1 个文件（M 1）',
+      '文档变动：M docs/PLAYER_EXPERIENCE_AUDIT_2026-12-27.md',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-bf9a6764d',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 18:20：三个大厅按需读取子页与可见卡片，恢复研习院完整学科列表和精简模式空间',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 18:20:09 +0800（上海时间）的提交 bf9a6764d「三个大厅按需读取子页与可见卡片，恢复研习院完整学科列表和精简模式空间」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 18:20:09 +0800（上海时间）提交 bf9a6764d「三个大厅按需读取子页与可见卡片，恢复研习院完整学科列表和精简模式空间」',
+      '涉及 6 个文件（M 5，A 1）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-86abe5ae3',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 18:14：为漩涡鳐、潮泥怪及幼体和水凝胶区分战斗立绘与落影',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 18:14:32 +0800（上海时间）的提交 86abe5ae3「为漩涡鳐、潮泥怪及幼体和水凝胶区分战斗立绘与落影」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 18:14:32 +0800（上海时间）提交 86abe5ae3「为漩涡鳐、潮泥怪及幼体和水凝胶区分战斗立绘与落影」',
+      '涉及 5 个文件（M 3，A 2）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-2ffb67ccd',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 18:10：剧情地图右上角按钮避让队长，离开角落及换场时恢复锚点',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 18:10:01 +0800（上海时间）的提交 2ffb67ccd「剧情地图右上角按钮避让队长，离开角落及换场时恢复锚点」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 18:10:01 +0800（上海时间）提交 2ffb67ccd「剧情地图右上角按钮避让队长，离开角落及换场时恢复锚点」',
+      '涉及 2 个文件（A 1，M 1）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-58039e18f',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 18:08：保留战后完整对白跨帧清理时的已读计数，撤权或取消仍不登记',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 18:08:40 +0800（上海时间）的提交 58039e18f「保留战后完整对白跨帧清理时的已读计数，撤权或取消仍不登记」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 18:08:40 +0800（上海时间）提交 58039e18f「保留战后完整对白跨帧清理时的已读计数，撤权或取消仍不登记」',
+      '涉及 1 个文件（M 1）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-bbe40f3bc',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 18:05：支持城镇和洞窟从开放边缘多向离场，修复近墙移动和返程落点',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 18:05:49 +0800（上海时间）的提交 bbe40f3bc「支持城镇和洞窟从开放边缘多向离场，修复近墙移动和返程落点」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 18:05:49 +0800（上海时间）提交 bbe40f3bc「支持城镇和洞窟从开放边缘多向离场，修复近墙移动和返程落点」',
+      '涉及 21 个文件（M 20，A 1）',
+      '文档变动：M docs/PROJECT_SCHEDULE.md',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-c6363bcaa',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 18:03：汇总二十八条体验记录、首战与存读档实测、卡顿对比及窗口分工',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 18:03:37 +0800（上海时间）的提交 c6363bcaa「汇总二十八条体验记录、首战与存读档实测、卡顿对比及窗口分工」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 18:03:37 +0800（上海时间）提交 c6363bcaa「汇总二十八条体验记录、首战与存读档实测、卡顿对比及窗口分工」',
+      '涉及 1 个文件（M 1）',
+      '文档变动：M docs/PLAYER_EXPERIENCE_AUDIT_2026-12-27.md',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-c59f39dd5',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 18:03：同步桌面场景加载音效需求与验证范围',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 在 2026-12-27 18:03:17 +0800（上海时间）的提交 c59f39dd5「同步桌面场景加载音效需求与验证范围」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'codex/world-20261215 在 2026-12-27 18:03:17 +0800（上海时间）提交 c59f39dd5「同步桌面场景加载音效需求与验证范围」',
+      '涉及 1 个文件（M 1）',
+      '文档变动：M docs/PROJECT_SCHEDULE.md',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-b086f86b8',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 18:02：让战斗魔法与特技按原动画帧在目标脚下投光，减闪时禁用',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 18:02:53 +0800（上海时间）的提交 b086f86b8「让战斗魔法与特技按原动画帧在目标脚下投光，减闪时禁用」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 18:02:53 +0800（上海时间）提交 b086f86b8「让战斗魔法与特技按原动画帧在目标脚下投光，减闪时禁用」',
+      '涉及 4 个文件（M 2，A 2）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-484b05a96',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 18:02：为探索加载页加入轻风与行进脚步，避开房门声和后台预读',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 18:02:45 +0800（上海时间）的提交 484b05a96「为探索加载页加入轻风与行进脚步，避开房门声和后台预读」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 18:02:45 +0800（上海时间）提交 484b05a96「为探索加载页加入轻风与行进脚步，避开房门声和后台预读」',
+      '涉及 8 个文件（M 6，A 2）',
+      '文档变动：M docs/PROJECT_SCHEDULE.md',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-96854d457',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 18:00：选敌期间保留未变化的敌方按钮，避免队员刷新吞掉松开事件',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 18:00:59 +0800（上海时间）的提交 96854d457「选敌期间保留未变化的敌方按钮，避免队员刷新吞掉松开事件」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 18:00:59 +0800（上海时间）提交 96854d457「选敌期间保留未变化的敌方按钮，避免队员刷新吞掉松开事件」',
+      '涉及 1 个文件（M 1）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-2a1da09ad',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 17:59：修复黎恩关等地图上沿无法点地移动和贴墙绕行无响应',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 17:59:48 +0800（上海时间）的提交 2a1da09ad「修复黎恩关等地图上沿无法点地移动和贴墙绕行无响应」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 17:59:48 +0800（上海时间）提交 2a1da09ad「修复黎恩关等地图上沿无法点地移动和贴墙绕行无响应」',
+      '涉及 4 个文件（M 4）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-4bf51615a',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 17:52：为海沟四层与三潮守卫接入独立 HD-2D 战场、地表折光和礁石装饰',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 17:52:27 +0800（上海时间）的提交 4bf51615a「为海沟四层与三潮守卫接入独立 HD-2D 战场、地表折光和礁石装饰」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 17:52:27 +0800（上海时间）提交 4bf51615a「为海沟四层与三潮守卫接入独立 HD-2D 战场、地表折光和礁石装饰」',
+      '涉及 21 个文件（M 9，A 12）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-e2c7e45e6',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 17:51：队伍页按需加载公会、研习院和辅助中心，关闭弹窗时撤下对应提示',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 17:51:33 +0800（上海时间）的提交 e2c7e45e6「队伍页按需加载公会、研习院和辅助中心，关闭弹窗时撤下对应提示」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 17:51:33 +0800（上海时间）提交 e2c7e45e6「队伍页按需加载公会、研习院和辅助中心，关闭弹窗时撤下对应提示」',
+      '涉及 8 个文件（M 7，A 1）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-d772b9f8c',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 17:49：调整存读档筛选栏、图标与空状态边距，长章节按整字省略',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 17:49:05 +0800（上海时间）的提交 d772b9f8c「调整存读档筛选栏、图标与空状态边距，长章节按整字省略」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 17:49:05 +0800（上海时间）提交 d772b9f8c「调整存读档筛选栏、图标与空状态边距，长章节按整字省略」',
+      '涉及 3 个文件（M 3）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-c7e1d6a3c',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 17:35：分开混战、自动停止键和提示，按敌我立绘、名称与游标错开战斗飘字',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 17:35:09 +0800（上海时间）的提交 c7e1d6a3c「分开混战、自动停止键和提示，按敌我立绘、名称与游标错开战斗飘字」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 17:35:09 +0800（上海时间）提交 c7e1d6a3c「分开混战、自动停止键和提示，按敌我立绘、名称与游标错开战斗飘字」',
+      '涉及 4 个文件（A 1，M 3）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-bdbe2a549',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 17:32：预读大陆时一并加载接驳脚本，减少初次进图的主线程停顿',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 17:32:49 +0800（上海时间）的提交 bdbe2a549「预读大陆时一并加载接驳脚本，减少初次进图的主线程停顿」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 17:32:49 +0800（上海时间）提交 bdbe2a549「预读大陆时一并加载接驳脚本，减少初次进图的主线程停顿」',
+      '涉及 1 个文件（M 1）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-d45dddb57',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 17:32：让战果道具区完整显示两行并保留长列表滚动',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 17:32:04 +0800（上海时间）的提交 d45dddb57「让战果道具区完整显示两行并保留长列表滚动」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 17:32:04 +0800（上海时间）提交 d45dddb57「让战果道具区完整显示两行并保留长列表滚动」',
+      '涉及 1 个文件（M 1）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-2cd66760f',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 17:29：首战提示避开队伍与返回键，换场时收起来源提示',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 17:29:50 +0800（上海时间）的提交 2cd66760f「首战提示避开队伍与返回键，换场时收起来源提示」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 17:29:50 +0800（上海时间）提交 2cd66760f「首战提示避开队伍与返回键，换场时收起来源提示」',
+      '涉及 1 个文件（M 1）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-0ec704a99',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 17:29：序章快跳和点档改用异步地图预读，失败可重试并阻止过期读档覆盖进度',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 17:29:49 +0800（上海时间）的提交 0ec704a99「序章快跳和点档改用异步地图预读，失败可重试并阻止过期读档覆盖进度」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 17:29:49 +0800（上海时间）提交 0ec704a99「序章快跳和点档改用异步地图预读，失败可重试并阻止过期读档覆盖进度」',
+      '涉及 4 个文件（M 4）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-c982fef3d',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 17:29：统一标题、建队和队伍页的 HD-2D 视觉，分开地图图例、状态和操作提示',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 17:29:39 +0800（上海时间）的提交 c982fef3d「统一标题、建队和队伍页的 HD-2D 视觉，分开地图图例、状态和操作提示」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 17:29:39 +0800（上海时间）提交 c982fef3d「统一标题、建队和队伍页的 HD-2D 视觉，分开地图图例、状态和操作提示」',
+      '涉及 13 个文件（A 2，M 11）',
+      '文档变动：M docs/PROJECT_SCHEDULE.md',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-e753bc6af',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 17:29：登记桌面玩家体验排查、分派、复现路径和首轮验证',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 17:29:25 +0800（上海时间）的提交 e753bc6af「登记桌面玩家体验排查、分派、复现路径和首轮验证」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 17:29:25 +0800（上海时间）提交 e753bc6af「登记桌面玩家体验排查、分派、复现路径和首轮验证」',
+      '涉及 2 个文件（A 1，M 1）',
+      '文档变动：A docs/PLAYER_EXPERIENCE_AUDIT_2026-12-27.md、M docs/PROJECT_SCHEDULE.md',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-ea75f2f47',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 17:22：让永夜返图沿用月光草地、紫灰石路和银蓝水面，保留晨辉地表',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 17:22:01 +0800（上海时间）的提交 ea75f2f47「让永夜返图沿用月光草地、紫灰石路和银蓝水面，保留晨辉地表」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 17:22:01 +0800（上海时间）提交 ea75f2f47「让永夜返图沿用月光草地、紫灰石路和银蓝水面，保留晨辉地表」',
+      '涉及 4 个文件（M 4）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-369163e1f',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 17:21：复用静态地图目录，按当前剧情一次计算解锁并减少密道和小地图逐帧查询',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 17:21:16 +0800（上海时间）的提交 369163e1f「复用静态地图目录，按当前剧情一次计算解锁并减少密道和小地图逐帧查询」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 17:21:16 +0800（上海时间）提交 369163e1f「复用静态地图目录，按当前剧情一次计算解锁并减少密道和小地图逐帧查询」',
+      '涉及 6 个文件（M 6）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-88b855009',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 17:20：修复选人搜索与浮层焦点丢失，避免网络角标同步阻塞和推迟采样',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 17:20:58 +0800（上海时间）的提交 88b855009「修复选人搜索与浮层焦点丢失，避免网络角标同步阻塞和推迟采样」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 17:20:58 +0800（上海时间）提交 88b855009「修复选人搜索与浮层焦点丢失，避免网络角标同步阻塞和推迟采样」',
+      '涉及 4 个文件（M 4）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-619e8005c',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 17:18：扩展双大陆道路、永夜草林、船战和始源神殿的 HD-2D 布景与光色',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 17:18:55 +0800（上海时间）的提交 619e8005c「扩展双大陆道路、永夜草林、船战和始源神殿的 HD-2D 布景与光色」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 17:18:55 +0800（上海时间）提交 619e8005c「扩展双大陆道路、永夜草林、船战和始源神殿的 HD-2D 布景与光色」',
+      '涉及 17 个文件（M 5，A 12）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-b82448aa4',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 17:18：修正普通遇敌混编和职业 AP 实收，统一探索加载画面并消除移动时逐帧查库',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 17:18:05 +0800（上海时间）的提交 b82448aa4「修正普通遇敌混编和职业 AP 实收，统一探索加载画面并消除移动时逐帧查库」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 17:18:05 +0800（上海时间）提交 b82448aa4「修正普通遇敌混编和职业 AP 实收，统一探索加载画面并消除移动时逐帧查库」',
+      '涉及 20 个文件（M 20）',
+      '文档变动：M docs/PROJECT_SCHEDULE.md',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-b6537e66c',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 16:49：沿用速度行动顺序接入战报、波间整备、实收结算与失败重试',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 16:49:41 +0800（上海时间）的提交 b6537e66c「沿用速度行动顺序接入战报、波间整备、实收结算与失败重试」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 16:49:41 +0800（上海时间）提交 b6537e66c「沿用速度行动顺序接入战报、波间整备、实收结算与失败重试」',
+      '涉及 20 个文件（M 17，A 3）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-68a8bfdb2',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 16:49：接入手记与战前档保护、读档排序筛选、对比和周目入口',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 16:49:37 +0800（上海时间）的提交 68a8bfdb2「接入手记与战前档保护、读档排序筛选、对比和周目入口」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 16:49:37 +0800（上海时间）提交 68a8bfdb2「接入手记与战前档保护、读档排序筛选、对比和周目入口」',
+      '涉及 28 个文件（M 27，A 1）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-1581d560c',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 16:49：接入旅途手记、泉边休整、地图标记和支线探索入口',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 16:49:34 +0800（上海时间）的提交 1581d560c「接入旅途手记、泉边休整、地图标记和支线探索入口」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 16:49:34 +0800（上海时间）提交 1581d560c「接入旅途手记、泉边休整、地图标记和支线探索入口」',
+      '涉及 55 个文件（M 34，A 21）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-ea0ba18e3',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 16:49：保留旧档商人账本和关闭状态的事件接口，维持空货架与零产出',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 16:49:30 +0800（上海时间）的提交 ea0ba18e3「保留旧档商人账本和关闭状态的事件接口，维持空货架与零产出」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 16:49:30 +0800（上海时间）提交 ea0ba18e3「保留旧档商人账本和关闭状态的事件接口，维持空货架与零产出」',
+      '涉及 10 个文件（M 2，A 8）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-1dc39ccfa',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 16:46：恢复公会入口与设施滚动、名录焦点并释放纪念碑回调',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 16:46:59 +0800（上海时间）的提交 1dc39ccfa「恢复公会入口与设施滚动、名录焦点并释放纪念碑回调」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 16:46:59 +0800（上海时间）提交 1dc39ccfa「恢复公会入口与设施滚动、名录焦点并释放纪念碑回调」',
+      '涉及 5 个文件（M 5）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-1e5868b71',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 16:44：接入整队配装、调拨与撤销，防止取消后同帧重复响应',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 16:44:24 +0800（上海时间）的提交 1e5868b71「接入整队配装、调拨与撤销，防止取消后同帧重复响应」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 16:44:24 +0800（上海时间）提交 1e5868b71「接入整队配装、调拨与撤销，防止取消后同帧重复响应」',
+      '涉及 10 个文件（M 5，A 5）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-3d7b7584b',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 16:41：补齐职业精通纪念、转职快捷格提示与魔法收藏',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 16:41:54 +0800（上海时间）的提交 3d7b7584b「补齐职业精通纪念、转职快捷格提示与魔法收藏」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 16:41:54 +0800（上海时间）提交 3d7b7584b「补齐职业精通纪念、转职快捷格提示与魔法收藏」',
+      '涉及 5 个文件（M 3，A 2）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-a579d53a0',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 16:41：补齐工坊合成、居民回访和烬堡重建材料核验',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 16:41:52 +0800（上海时间）的提交 a579d53a0「补齐工坊合成、居民回访和烬堡重建材料核验」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 16:41:52 +0800（上海时间）提交 a579d53a0「补齐工坊合成、居民回访和烬堡重建材料核验」',
+      '涉及 12 个文件（A 9，M 3）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-788d153cd',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 16:41：接入商店订货、误售找回与背包目标预览和战后补给',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 16:41:49 +0800（上海时间）的提交 788d153cd「接入商店订货、误售找回与背包目标预览和战后补给」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 16:41:49 +0800（上海时间）提交 788d153cd「接入商店订货、误售找回与背包目标预览和战后补给」',
+      '涉及 27 个文件（A 15，M 12）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-4e6cae8f6',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 16:38：接入莫古邮递后十九封正文、居民交接、印花和跨档校验',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 16:38:19 +0800（上海时间）的提交 4e6cae8f6「接入莫古邮递后十九封正文、居民交接、印花和跨档校验」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 16:38:19 +0800（上海时间）提交 4e6cae8f6「接入莫古邮递后十九封正文、居民交接、印花和跨档校验」',
+      '涉及 15 个文件（M 13，A 2）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-69258d030',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 16:38：补全手动指令预览、道具与魔法快捷栏和指令记忆',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 16:38:18 +0800（上海时间）的提交 69258d030「补全手动指令预览、道具与魔法快捷栏和指令记忆」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 16:38:18 +0800（上海时间）提交 69258d030「补全手动指令预览、道具与魔法快捷栏和指令记忆」',
+      '涉及 9 个文件（M 4，A 5）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-5e5b30396',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 16:25：整合既有探索站点及独立配置，保留桌面门户、交付条件与支路',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 16:25:46 +0800（上海时间）的提交 5e5b30396「整合既有探索站点及独立配置，保留桌面门户、交付条件与支路」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 16:25:46 +0800（上海时间）提交 5e5b30396「整合既有探索站点及独立配置，保留桌面门户、交付条件与支路」',
+      '涉及 1009 个文件（A 761，M 248）',
+      '该提交新增 761 个文件、修改 248 个文件',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-3a9f6d45b',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 16:25：补齐逐段阅读记忆、村口引导、路线提示与三径探索规则',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 16:25:35 +0800（上海时间）的提交 3a9f6d45b「补齐逐段阅读记忆、村口引导、路线提示与三径探索规则」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 16:25:35 +0800（上海时间）提交 3a9f6d45b「补齐逐段阅读记忆、村口引导、路线提示与三径探索规则」',
+      '涉及 18 个文件（A 14，M 4）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-853170455',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 16:25：共用物品容量校验与装备调拨，记录背包变动及实际施法消耗',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 16:25:33 +0800（上海时间）的提交 853170455「共用物品容量校验与装备调拨，记录背包变动及实际施法消耗」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 16:25:33 +0800（上海时间）提交 853170455「共用物品容量校验与装备调拨，记录背包变动及实际施法消耗」',
+      '涉及 2 个文件（M 2）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-acf7dff71',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 16:21：修复怪物图鉴选中和收藏刷新及导航仪退出泄漏，外置图鉴静态数据',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 16:21:09 +0800（上海时间）的提交 acf7dff71「修复怪物图鉴选中和收藏刷新及导航仪退出泄漏，外置图鉴静态数据」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 16:21:09 +0800（上海时间）提交 acf7dff71「修复怪物图鉴选中和收藏刷新及导航仪退出泄漏，外置图鉴静态数据」',
+      '涉及 3 个文件（M 2，A 1）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-35a9db413',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 16:18：接入栖息地生态、连续讨伐、野外退散与巡游提示',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 16:18:46 +0800（上海时间）的提交 35a9db413「接入栖息地生态、连续讨伐、野外退散与巡游提示」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 16:18:46 +0800（上海时间）提交 35a9db413「接入栖息地生态、连续讨伐、野外退散与巡游提示」',
+      '涉及 11 个文件（M 3，A 8）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-12497d8c0',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 16:18：统一装备套装属性、专武胜场成长及新装备建议规则',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 16:18:44 +0800（上海时间）的提交 12497d8c0「统一装备套装属性、专武胜场成长及新装备建议规则」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 16:18:44 +0800（上海时间）提交 12497d8c0「统一装备套装属性、专武胜场成长及新装备建议规则」',
+      '涉及 7 个文件（M 2，A 5）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-74173036e',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 16:18：补入首领挑战、分队羁绊及营地谈话的结算规则和静态表',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 16:18:43 +0800（上海时间）的提交 74173036e「补入首领挑战、分队羁绊及营地谈话的结算规则和静态表」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 16:18:43 +0800（上海时间）提交 74173036e「补入首领挑战、分队羁绊及营地谈话的结算规则和静态表」',
+      '涉及 9 个文件（A 9）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-85fed909e',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 16:18：衔接太阳之影尾声与通关纪念回看，保留星标槽与播放位置',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 16:18:41 +0800（上海时间）的提交 85fed909e「衔接太阳之影尾声与通关纪念回看，保留星标槽与播放位置」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 16:18:41 +0800（上海时间）提交 85fed909e「衔接太阳之影尾声与通关纪念回看，保留星标槽与播放位置」',
+      '涉及 7 个文件（M 4，A 3）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-76ee98b00',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 16:00：以林地景深和青金面板统一装备与魔法页，留足两行装备说明空间',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 16:00:45 +0800（上海时间）的提交 76ee98b00「以林地景深和青金面板统一装备与魔法页，留足两行装备说明空间」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 16:00:45 +0800（上海时间）提交 76ee98b00「以林地景深和青金面板统一装备与魔法页，留足两行装备说明空间」',
+      '涉及 4 个文件（A 2，M 2）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-0571d5a38',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 15:59：修复战斗状态栏连续重建的悬空回调，统一战斗法术列表与返回键样式',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 15:59:17 +0800（上海时间）的提交 0571d5a38「修复战斗状态栏连续重建的悬空回调，统一战斗法术列表与返回键样式」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 15:59:17 +0800（上海时间）提交 0571d5a38「修复战斗状态栏连续重建的悬空回调，统一战斗法术列表与返回键样式」',
+      '涉及 1 个文件（M 1）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-bca86b433',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 15:57：在首战前加入无奖励引导，设定支持教程回看与离线 HTML 冒险手册',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 15:57:44 +0800（上海时间）的提交 bca86b433「在首战前加入无奖励引导，设定支持教程回看与离线 HTML 冒险手册」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 15:57:44 +0800（上海时间）提交 bca86b433「在首战前加入无奖励引导，设定支持教程回看与离线 HTML 冒险手册」',
+      '涉及 17 个文件（M 14，A 3）',
+      '文档变动：M docs/DJINN_JOURNEY.md',
+      'docs/DJINN_JOURNEY.md 将应声改为轮到同样达级的队员行动时进行，并将「不消耗量表」「行动条消耗」改为「不消耗行动」「行动次数消耗」',
+      '当前 player_manual.json 校验和仍与上次同步一致',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-ac074678c',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 15:53：外置战斗与据点模板、锻造和珍宝参数及商店文案并保留动态结算',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 15:53:07 +0800（上海时间）的提交 ac074678c「外置战斗与据点模板、锻造和珍宝参数及商店文案并保留动态结算」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 15:53:07 +0800（上海时间）提交 ac074678c「外置战斗与据点模板、锻造和珍宝参数及商店文案并保留动态结算」',
+      '涉及 16 个文件（M 14，A 2）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-4a0c5f3c1',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 15:52：为晨辉大陆地表、水面、地点和行走居民加入像素光影',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 15:52:46 +0800（上海时间）的提交 4a0c5f3c1「为晨辉大陆地表、水面、地点和行走居民加入像素光影」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 15:52:46 +0800（上海时间）提交 4a0c5f3c1「为晨辉大陆地表、水面、地点和行走居民加入像素光影」',
+      '涉及 11 个文件（A 7，M 4）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-9f9fd9c66',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 15:51：接入五人建队序章、标题回看和滚动演出所需的旅途与阅读记录',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 15:51:22 +0800（上海时间）的提交 9f9fd9c66「接入五人建队序章、标题回看和滚动演出所需的旅途与阅读记录」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 15:51:22 +0800（上海时间）提交 9f9fd9c66「接入五人建队序章、标题回看和滚动演出所需的旅途与阅读记录」',
+      '涉及 38 个文件（A 28，M 10）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-6ff7a7df6',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 15:45：修复研习院答题和公会派遣按钮调用空刷新的问题',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 15:45:57 +0800（上海时间）的提交 6ff7a7df6「修复研习院答题和公会派遣按钮调用空刷新的问题」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 15:45:57 +0800（上海时间）提交 6ff7a7df6「修复研习院答题和公会派遣按钮调用空刷新的问题」',
+      '涉及 2 个文件（M 2）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-87c954d19',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 15:45：为晨辉草地和密林战斗接入 HD-2D 布景、角色投影、青金界面和命中特效',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 15:45:29 +0800（上海时间）的提交 87c954d19「为晨辉草地和密林战斗接入 HD-2D 布景、角色投影、青金界面和命中特效」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 15:45:29 +0800（上海时间）提交 87c954d19「为晨辉草地和密林战斗接入 HD-2D 布景、角色投影、青金界面和命中特效」',
+      '涉及 15 个文件（A 14，M 1）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-91bdfddd0',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 15:45：外置调合配方、誓师与职业规划数据并核对既有顺序和类型',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 15:45:00 +0800（上海时间）的提交 91bdfddd0「外置调合配方、誓师与职业规划数据并核对既有顺序和类型」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 15:45:00 +0800（上海时间）提交 91bdfddd0「外置调合配方、誓师与职业规划数据并核对既有顺序和类型」',
+      '涉及 7 个文件（M 4，A 3）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-77cafaed9',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 15:40：登记首战前无奖励教程与设定离线帮助的独立安排',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 15:40:34 +0800（上海时间）的提交 77cafaed9「登记首战前无奖励教程与设定离线帮助的独立安排」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 15:40:34 +0800（上海时间）提交 77cafaed9「登记首战前无奖励教程与设定离线帮助的独立安排」',
+      '涉及 1 个文件（M 1）',
+      '文档变动：M docs/PROJECT_SCHEDULE.md',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-e89bfe189',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 15:40：登记一代邮递二十封与特种币七件的实施和隔离验收要求',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 15:40:08 +0800（上海时间）的提交 e89bfe189「登记一代邮递二十封与特种币七件的实施和隔离验收要求」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 15:40:08 +0800（上海时间）提交 e89bfe189「登记一代邮递二十封与特种币七件的实施和隔离验收要求」',
+      '涉及 1 个文件（M 1）',
+      '文档变动：M docs/PROJECT_SCHEDULE.md',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-ed53d0e09',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 15:34：按真实剧情与档位核对章号、收集雷达和名录，修复相册回放及字号读取写旗',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 15:34:16 +0800（上海时间）的提交 ed53d0e09「按真实剧情与档位核对章号、收集雷达和名录，修复相册回放及字号读取写旗」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 15:34:16 +0800（上海时间）提交 ed53d0e09「按真实剧情与档位核对章号、收集雷达和名录，修复相册回放及字号读取写旗」',
+      '涉及 17 个文件（M 16，A 1）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-4e9424a22',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 15:26：登记一代 HD-2D 分批转换与地图遇敌验证安排',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 15:26:23 +0800（上海时间）的提交 4e9424a22「登记一代 HD-2D 分批转换与地图遇敌验证安排」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 15:26:23 +0800（上海时间）提交 4e9424a22「登记一代 HD-2D 分批转换与地图遇敌验证安排」',
+      '涉及 1 个文件（M 1）',
+      '文档变动：M docs/PROJECT_SCHEDULE.md',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-fc7a7d96c',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 15:24：修正存档体检误判并按正式名册统一装备图谱和全域搜索',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 15:24:42 +0800（上海时间）的提交 fc7a7d96c「修正存档体检误判并按正式名册统一装备图谱和全域搜索」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 15:24:42 +0800（上海时间）提交 fc7a7d96c「修正存档体检误判并按正式名册统一装备图谱和全域搜索」',
+      '涉及 6 个文件（M 5，A 1）',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-39a71d9c4',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 15:24：补记一代1231逐条实走验收、首败与复测要求',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 15:24:29 +0800（上海时间）的提交 39a71d9c4「补记一代1231逐条实走验收、首败与复测要求」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 15:24:29 +0800（上海时间）提交 39a71d9c4「补记一代1231逐条实走验收、首败与复测要求」',
+      '涉及 1 个文件（M 1）',
+      '文档变动：M docs/PROJECT_SCHEDULE.md',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-20719fba5',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 15:24：同步桌面战斗移除进度条与速度顺序需求',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 codex/world-20261215 在 2026-12-27 15:24:07 +0800（上海时间）的提交 20719fba5「同步桌面战斗移除进度条与速度顺序需求」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'codex/world-20261215 在 2026-12-27 15:24:07 +0800（上海时间）提交 20719fba5「同步桌面战斗移除进度条与速度顺序需求」',
+      '涉及 1 个文件（M 1）',
+      '文档变动：M docs/PROJECT_SCHEDULE.md',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-9cab8461f',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 15:23：移除战场头像进度条，每回合按敌我有效速度依次行动',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 15:23:33 +0800（上海时间）的提交 9cab8461f「移除战场头像进度条，每回合按敌我有效速度依次行动」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 15:23:33 +0800（上海时间）提交 9cab8461f「移除战场头像进度条，每回合按敌我有效速度依次行动」',
+      '涉及 15 个文件（M 13，D 2）',
+      '文档变动：M docs/PROJECT_SCHEDULE.md',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-81722b5d2',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27 15:07：登记一代1231桌面补全范围、验收与停工时间',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-27 15:07:31 +0800（上海时间）的提交 81722b5d2「登记一代1231桌面补全范围、验收与停工时间」整理。截至 2026-12-28 09:37（上海时间），该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-27 15:07:31 +0800（上海时间）提交 81722b5d2「登记一代1231桌面补全范围、验收与停工时间」',
+      '涉及 1 个文件（M 1）',
+      '文档变动：M docs/PROJECT_SCHEDULE.md',
+      '截至 2026-12-28 09:37（上海时间），该提交尚未推送到 origin。configs/ 没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec27-schedule-experience',
+    version: 'game-2026-12-27',
+    date: '2026-12-27',
+    title: '一代 12-27：排期新增专项补全、速度行动与体验排查等安排',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据桌面分支与世界分支在 2026-12-27 下午至傍晚提交中的 docs/PROJECT_SCHEDULE.md 和 docs/PLAYER_EXPERIENCE_AUDIT_2026-12-27.md 整理。configs/ 没有新变化。',
+    highlights: [
+      '桌面分支排期新增 13 行：一代1231 专项补全、战斗按速度轮流行动、一代1231 全流程逐项验收、全面 HD-2D 视觉分批转换、一代1231 邮递与特种币裁定、首战教程与离线帮助、探索与战斗试玩反馈、体验、卡顿与 UI 排查、HD-2D 界面重叠实测、城镇与洞窟多向离场、场景加载音效、一代1231 分批本地提交、一代1231 四句居民旧闻',
+      '世界分支排期新增前 12 行，没有「一代1231 四句居民旧闻」',
+      '专项补全写明最迟上海时间 2026-12-31 23:59:59 停止，仅在桌面分批本地提交，不推送',
+      '战斗按速度轮流行动写明移除战场左上角头像进度条，每回合敌我一起按速度从快到慢出手，敌人最快时由敌人先行动',
+      '体验排查单写明最初版本 b6537e66c，共 8 条玩家反馈、21 条排查与联测记录；新档连续实走到首战、返图、存档、退出再读，中后期以旧档抽查，不能视为全程通关',
+      '首战后开队伍菜单的最长一帧从 5.91 秒降至 0.26 秒。文档写明完整新档连续通关、长时间运行、真实难度和未抽到的剧情分支仍需单独验收',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec27-78cc41197',
     version: 'game-2026-12-27',
     date: '2026-12-27',
