@@ -200,7 +200,7 @@
             <span>ID: {{ b.id }}</span>
             <span class="text-cyan-300">{{ b.ai }}</span>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 sm:gap-1 text-center bg-slate-900/90 p-2 rounded-lg border border-slate-800 font-mono text-[11px]">
+          <div class="celestial-boss-stats grid grid-cols-2 sm:grid-cols-5 gap-1.5 sm:gap-1 text-center bg-slate-900/90 p-2 rounded-lg border border-slate-800 font-mono text-[11px]">
             <div>
               <div class="text-[9px] text-gray-500">HP</div>
               <div class="font-bold text-rose-300">{{ b.hp.toLocaleString() }}</div>
@@ -4548,5 +4548,15 @@ const filteredVoid23Bosses = computed(() => {
 }
 @media (prefers-color-scheme: dark) {
   .celestial-page .celestial-telemetry-purple { color: #d8b4fe !important; -webkit-text-fill-color: #d8b4fe !important; }
+  .celestial-page .celestial-telemetry-rose { color: #fda4af !important; -webkit-text-fill-color: #fda4af !important; }
+}
+
+/* 首领五项数据：为较长的 HP 数值分配更宽的首列，避免与相邻数值挤在一起 */
+@media (min-width: 640px) {
+  .celestial-page .celestial-boss-stats {
+    grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr));
+    padding-left: 4px;
+    padding-right: 4px;
+  }
 }
 </style>
