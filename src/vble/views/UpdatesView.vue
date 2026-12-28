@@ -223,6 +223,25 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-2222-eight-rifts',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 22:22：台账补记 00/12/24/25/30 八道裂口连战',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 桌面工作区尚未提交的 docs/GEN1_1231_PROGRESS.md 整理。该文件修改于 2026-12-28 22:21:48（上海时间），校验和为 e5d395b5f4a2d8848aa064385752dd233579c545c75b41495355c97618aeb322，分支仍停在本地提交 cb002fe9e。相对 PR 968 已同步的 fdf4cc98，只在文末新增小节「2026-12-28 22:22 上海时间 · 00/12/24/25/30 八道裂口连战」。这段台账仍未提交。',
+    highlights: [
+      '隔离 coins30，Godot 4.6.3，play30-c30rations11 冷读 66459825。药棚购入的特级圣水 4、防护符文实穿与裂口图均保留。海角镇两场普通遭遇各得 24000 特种币，711000→759000。鱼铺买 8 生鱼片与 1 解毒药，1005→165G。黄昏宿舍实扣 60G，满血满魔出营地。第 30 槽 711af942，105G。',
+      'play30-c30waves11 第二次波间整备中，脚本直接向内嵌弹窗输入未能移动焦点。临时独立界面复核后，改从根视口输入上下键和确认键，继续用 F5 推荐、鼠标确认实际物品。未修改游戏或存档。',
+      'play30-c30waves11b 七次整备均显示下一战，冰将之后对纳哈特、艾吉斯各用 1 特级圣水，各解除两项状态。随后五份生鱼片实际各恢复 200 HP，逐次核扣。纯强力斩到末战第 63 回合，第 313 次攻击前守军余 650 HP，随后全灭。未计胜利。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-2215-release-gates',
     version: 'game-2026-12-28',
     date: '2026-12-28',
