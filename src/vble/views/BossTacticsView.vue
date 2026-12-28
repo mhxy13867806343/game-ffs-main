@@ -168,6 +168,7 @@
         <div class="flex flex-wrap gap-1.5">
           <button
             type="button"
+            :aria-pressed="vol03StudioTab === 'sheet'"
             class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
             :class="vol03StudioTab === 'sheet' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
             @click="vol03StudioTab = 'sheet'"
@@ -176,6 +177,7 @@
           </button>
           <button
             type="button"
+            :aria-pressed="vol03StudioTab === 'mechanics'"
             class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
             :class="vol03StudioTab === 'mechanics' ? 'bg-amber-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
             @click="vol03StudioTab = 'mechanics'"
@@ -339,7 +341,7 @@
           <div class="font-bold text-sky-200 text-sm">🪽 BOS-AC-01 翼手龙：闭翼受击 100% 爪击反击</div>
           <div class="flex flex-wrap gap-1.5 items-center">
             <span class="text-gray-400">翼手龙形态：</span>
-            <button v-for="f in bosAcWingForms" :key="f" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="bosAcWingForm === f ? 'bg-sky-500 text-slate-950 border-sky-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="bosAcSetWing(f)">{{ f }}</button>
+            <button v-for="f in bosAcWingForms" :key="f" type="button" :aria-pressed="bosAcWingForm === f" class="px-2 py-0.5 rounded border cursor-pointer" :class="bosAcWingForm === f ? 'bg-sky-500 text-slate-950 border-sky-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="bosAcSetWing(f)">{{ f }}</button>
           </div>
           <div class="text-gray-300">{{ bosAcWingForm === '闭翼形态' ? '闭翼形态：展开双翼包裹躯体，物理/魔法防御提升 1000%，任何受到攻击均会触发必杀反击「爪击风暴」（Claw Storm）。' : '开翼形态：物理防御低，受到攻击正常受创。' }}</div>
           <div class="flex flex-wrap gap-1.5">
@@ -356,7 +358,7 @@
           <div class="font-bold text-orange-300 text-sm">🔥 BOS-AC-02 液态火焰：三形态受击切换与冰属性克制</div>
           <div class="flex flex-wrap gap-1.5 items-center">
             <span class="text-gray-400">当前形态：</span>
-            <button v-for="(f, i) in bosAcLfForms" :key="f" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="bosAcLfForm === i ? 'bg-orange-500 text-slate-950 border-orange-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="bosAcLfForm = i">{{ f }}</button>
+            <button v-for="(f, i) in bosAcLfForms" :key="f" type="button" :aria-pressed="bosAcLfForm === i" class="px-2 py-0.5 rounded border cursor-pointer" :class="bosAcLfForm === i ? 'bg-orange-500 text-slate-950 border-orange-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="bosAcLfForm = i">{{ f }}</button>
           </div>
           <div class="text-gray-300">{{ bosAcLfDesc[bosAcLfForm] }}</div>
           <div class="flex flex-wrap gap-1.5">
@@ -375,7 +377,7 @@
         <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/25 space-y-2">
           <div class="font-bold text-violet-300 text-sm">🐉 BOS-AC-03 古代始祖龙：四形态击败后无缝进入亡灵第 5 形态</div>
           <div class="flex flex-wrap gap-1.5">
-            <button v-for="(f, i) in bosAcAaForms" :key="f" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="bosAcAaForm === i ? 'bg-violet-500 text-white border-violet-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="bosAcAaForm = i; bosAcAaMsg = ''">{{ f }}</button>
+            <button v-for="(f, i) in bosAcAaForms" :key="f" type="button" :aria-pressed="bosAcAaForm === i" class="px-2 py-0.5 rounded border cursor-pointer" :class="bosAcAaForm === i ? 'bg-violet-500 text-white border-violet-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="bosAcAaForm = i; bosAcAaMsg = ''">{{ f }}</button>
           </div>
           <div class="font-mono text-gray-200">当前：{{ bosAcAaForms[bosAcAaForm] }}</div>
           <div class="flex flex-wrap gap-1.5">
@@ -521,6 +523,7 @@
                   v-for="lv in ([1, 2, 3] as const)"
                   :key="lv"
                   type="button"
+                  :aria-pressed="drainSkillLevel === lv"
                   class="flex-1 py-1.5 rounded font-mono font-bold border transition-all cursor-pointer"
                   :class="drainSkillLevel === lv ? 'bg-rose-500 text-white border-rose-400' : 'bg-slate-900 text-gray-400 border-slate-700'"
                   @click="drainSkillLevel = lv"
@@ -534,6 +537,7 @@
               <div class="flex gap-1.5">
                 <button
                   type="button"
+                  :aria-pressed="drainTargetType === 'boss'"
                   class="flex-1 py-1.5 rounded font-mono font-bold border transition-all cursor-pointer"
                   :class="drainTargetType === 'boss' ? 'bg-amber-500 text-slate-950 border-amber-400' : 'bg-slate-900 text-gray-400 border-slate-700'"
                   @click="drainTargetType = 'boss'"
@@ -542,6 +546,7 @@
                 </button>
                 <button
                   type="button"
+                  :aria-pressed="drainTargetType === 'normal'"
                   class="flex-1 py-1.5 rounded font-mono font-bold border transition-all cursor-pointer"
                   :class="drainTargetType === 'normal' ? 'bg-cyan-500 text-slate-950 border-cyan-400' : 'bg-slate-900 text-gray-400 border-slate-700'"
                   @click="drainTargetType = 'normal'"
@@ -4105,6 +4110,7 @@ func get_next_upgrade_cost() -&gt; int:
           <div class="src-tabs-strip inline-flex p-0.5 bg-slate-900 rounded-lg border border-slate-800">
             <button
               type="button"
+              :aria-pressed="activeBossGodotTab === 'tactics'"
               class="px-2.5 py-1 text-xs rounded-md transition cursor-pointer"
               :class="activeBossGodotTab === 'tactics' ? 'bg-rose-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
               @click="activeBossGodotTab = 'tactics'"
@@ -4113,6 +4119,7 @@ func get_next_upgrade_cost() -&gt; int:
             </button>
             <button
               type="button"
+              :aria-pressed="activeBossGodotTab === 'stagger'"
               class="px-2.5 py-1 text-xs rounded-md transition cursor-pointer"
               :class="activeBossGodotTab === 'stagger' ? 'bg-rose-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
               @click="activeBossGodotTab = 'stagger'"
@@ -4121,6 +4128,7 @@ func get_next_upgrade_cost() -&gt; int:
             </button>
             <button
               type="button"
+              :aria-pressed="activeBossGodotTab === 'dual_raid'"
               class="px-2.5 py-1 text-xs rounded-md transition cursor-pointer"
               :class="activeBossGodotTab === 'dual_raid' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
               @click="activeBossGodotTab = 'dual_raid'"
@@ -4406,6 +4414,7 @@ func get_next_upgrade_cost() -&gt; int:
             <div class="src-tabs-strip flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs font-mono">
               <button
                 type="button"
+                :aria-pressed="activeExecutionCodeTab === 'resolver'"
                 class="px-2.5 py-1 rounded transition cursor-pointer"
                 :class="activeExecutionCodeTab === 'resolver' ? 'bg-rose-600 text-white font-bold' : 'text-gray-400 hover:text-gray-200'"
                 @click="activeExecutionCodeTab = 'resolver'"
@@ -4414,6 +4423,7 @@ func get_next_upgrade_cost() -&gt; int:
               </button>
               <button
                 type="button"
+                :aria-pressed="activeExecutionCodeTab === 'stagger'"
                 class="px-2.5 py-1 rounded transition cursor-pointer"
                 :class="activeExecutionCodeTab === 'stagger' ? 'bg-rose-600 text-white font-bold' : 'text-gray-400 hover:text-gray-200'"
                 @click="activeExecutionCodeTab = 'stagger'"
@@ -4422,6 +4432,7 @@ func get_next_upgrade_cost() -&gt; int:
               </button>
               <button
                 type="button"
+                :aria-pressed="activeExecutionCodeTab === 'ward'"
                 class="px-2.5 py-1 rounded transition cursor-pointer"
                 :class="activeExecutionCodeTab === 'ward' ? 'bg-rose-600 text-white font-bold' : 'text-gray-400 hover:text-gray-200'"
                 @click="activeExecutionCodeTab = 'ward'"
@@ -4692,6 +4703,7 @@ func get_next_upgrade_cost() -&gt; int:
             <div class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
               <button
                 type="button"
+                :aria-pressed="activeWorldBossCodeTab === 'fsm'"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activeWorldBossCodeTab === 'fsm' ? 'bg-red-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeWorldBossCodeTab = 'fsm'"
@@ -4700,6 +4712,7 @@ func get_next_upgrade_cost() -&gt; int:
               </button>
               <button
                 type="button"
+                :aria-pressed="activeWorldBossCodeTab === 'piercer'"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activeWorldBossCodeTab === 'piercer' ? 'bg-red-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeWorldBossCodeTab = 'piercer'"
@@ -4708,6 +4721,7 @@ func get_next_upgrade_cost() -&gt; int:
               </button>
               <button
                 type="button"
+                :aria-pressed="activeWorldBossCodeTab === 'breaker'"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activeWorldBossCodeTab === 'breaker' ? 'bg-red-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeWorldBossCodeTab = 'breaker'"

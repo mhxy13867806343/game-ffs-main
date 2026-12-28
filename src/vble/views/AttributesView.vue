@@ -1011,6 +1011,7 @@
                   v-for="spd in [1, 1.5, 2]"
                   :key="spd"
                   type="button"
+                  :aria-pressed="atbSimSpeed === spd"
                   class="px-1.5 py-0.5 rounded text-[10px] font-mono"
                   :class="atbSimSpeed === spd ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
                   @click="atbSimSpeed = spd"
@@ -1043,6 +1044,7 @@
                 <div class="flex items-center gap-1.5">
                   <button
                     type="button"
+                    :aria-pressed="member.status === 'haste'"
                     class="px-2 py-0.5 rounded text-[10px] border transition-all"
                     :class="member.status === 'haste' ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold shadow-[0_0_8px_rgba(245,158,11,0.5)]' : 'bg-slate-950 text-gray-400 border-slate-800 hover:text-amber-300'"
                     @click="setMemberStatus(idx, member.status === 'haste' ? 'normal' : 'haste')"
@@ -1051,6 +1053,7 @@
                   </button>
                   <button
                     type="button"
+                    :aria-pressed="member.status === 'slow'"
                     class="px-2 py-0.5 rounded text-[10px] border transition-all"
                     :class="member.status === 'slow' ? 'bg-blue-500 text-slate-950 border-blue-400 font-bold shadow-[0_0_8px_rgba(59,130,246,0.5)]' : 'bg-slate-950 text-gray-400 border-slate-800 hover:text-blue-300'"
                     @click="setMemberStatus(idx, member.status === 'slow' ? 'normal' : 'slow')"
@@ -1181,6 +1184,7 @@
           v-for="cand in transcendenceCandidates"
           :key="cand.id"
           type="button"
+          :aria-pressed="selectedCandidateId === cand.id"
           class="p-3.5 rounded-xl border text-left transition-all cursor-pointer bg-slate-900/90 hover:scale-[1.02]"
           :class="selectedCandidateId === cand.id ? 'border-amber-400 bg-amber-950/30 shadow-[0_0_15px_rgba(245,158,11,0.3)] ring-1 ring-amber-400/50' : 'border-slate-800 hover:border-slate-700'"
           @click="selectCandidate(cand.id)"
@@ -1923,6 +1927,7 @@
               v-for="preset in badgeHitPresets"
               :key="preset.id"
               type="button"
+              :aria-pressed="badgeActivePreset === preset.id"
               class="px-2 py-1 rounded text-[11px] font-mono border transition-all"
               :class="badgeActivePreset === preset.id
                 ? 'bg-amber-500/25 border-amber-400 text-amber-200 font-bold'
