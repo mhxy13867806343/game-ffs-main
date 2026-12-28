@@ -223,6 +223,29 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-faf050e65',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 15:01：切换分队后撤销旧休整确认并退回未生效住宿费',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 15:01:51 +0800（上海时间）的本地提交 faf050e65「一代1231 · 切换分队后撤销旧休整确认并退回未生效住宿费」整理。该提交修改 docs/GEN1_1231_PROGRESS.md、gdscripts/scene/ui/shop/sleep_shop.gd 和 gdscripts/scene/world/rest_point_choice.gd，尚未推送到游戏仓库的 origin。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-28 15:01:51 +0800（上海时间）提交 faf050e65，涉及 3 个文件（M 3），共新增 41 行、删除 3 行',
+      '营地休整：光队 3 人开窗后切暗队 2 人，旧确认曾将帐篷 3→2、格雷夫 HP 2→41。现在校验开窗时的受控成员，换队撤销旧操作且不写流水。复测保留帐篷 3、格雷夫 2 HP、塞拉 3 HP',
+      '宿屋住宿：付款后切队，旧结束回调曾误治新队并收取 100G。现按报价时的分队核对确认、扣费、淡出和恢复，换队中止未完成住宿、退款并更新预览。复测记录退回 1500G，双方伤势未动',
+      '18 羁绊与夜谈：合击次数、分队宿营与夜谈专项通过，待自然分队和合击命中。19 休整与料理：修复换队后误扣料和住宿费，泉钓、料理、夜谈专项通过，待自然到访',
+      '世界树泉边与营地使用预置光点。咬钩收获青叶鳟 1 尾，制作叶香鳟汤仅扣 1 尾，未耗帐篷、未写休息记录。正式类型首波魔攻仅加 5',
+      'docs/GEN1_1231_PROGRESS.md 新增「2026-12-28 15:01 上海时间 · 18–19」小节，下批接 20，继续核对迷宫返程与单向路线。未计入自然剧情到访或窗口验收',
+      '该提交尚未推送到 origin。configs/ 没有新变化。《冒险手册》源文件没有变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-229bec198',
     version: 'game-2026-12-28',
     date: '2026-12-28',
