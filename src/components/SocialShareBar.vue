@@ -302,11 +302,11 @@ const currentUrl = computed(() => {
 })
 
 const currentTitle = computed(() => {
-  return props.title || (typeof document !== 'undefined' ? document.title : 'GAME FFS 官方门户与智能游戏大典')
+  return props.title || (typeof document !== 'undefined' ? document.title : '罪终幻想之太阳的毁灭 官方门户与智能游戏大典')
 })
 
 const currentDesc = computed(() => {
-  return props.description || 'GAME FFS - 最终幻想时空之轮、裂空之羽与智能游戏矩阵全集'
+  return props.description || '罪终幻想之太阳的毁灭、裂空之羽与智能游戏矩阵全集'
 })
 
 // 生成当前页面的微信二维码
@@ -708,7 +708,7 @@ watch(
   background: #db4437 !important;
 }
 
-/* 时空之轮页面：平板和桌面端同样收成紧凑图标，减少对正文和控件的遮挡 */
+/* 罪终幻想之太阳的毁灭页面：平板和桌面端同样收成紧凑图标，减少对正文和控件的遮挡 */
 @media screen and (min-width: 641px) {
   .share-fab.share-fab-compact {
     bottom: 1.25rem;

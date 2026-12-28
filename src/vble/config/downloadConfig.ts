@@ -19,7 +19,7 @@ export interface DownloadChannel {
 }
 
 export const GAME_DOWNLOAD_INFO = {
-  title: '最终幻想：时空之轮 (FF Chrono Twilight)',
+  title: '罪终幻想之太阳的毁灭',
   subtitle: '双月宇宙 RPG · 客户端下载渠道与运行指引',
   version: 'v2.2.0（原页面记录，包版本待核实）',
   updateDate: '2026-10-21',

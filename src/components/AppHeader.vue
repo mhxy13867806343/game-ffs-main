@@ -1,16 +1,16 @@
 <template>
   <header class="sticky top-0 z-50 w-full bg-[#0a0d14]/90 backdrop-blur-md border-b border-[#1b2333]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 sm:gap-4">
       <!-- 品牌 LOGO -->
-      <router-link to="/" class="flex items-center gap-3 text-decoration-none group shrink-0">
+      <router-link to="/" class="flex items-center gap-3 text-decoration-none group min-w-0 sm:shrink-0">
         <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
           <span class="text-white font-black text-xl tracking-tighter">FF</span>
         </div>
-        <div class="flex flex-col">
-          <span class="text-white font-bold text-base sm:text-lg leading-tight tracking-wider">
-            GAME <span class="text-blue-400">FFS</span>
+        <div class="flex flex-col min-w-0">
+          <span class="text-white font-bold text-base sm:text-lg leading-tight tracking-wide break-words">
+            罪终幻想之太阳的毁灭
           </span>
-          <span class="text-[10px] text-gray-400 tracking-wider">游戏与文档首页</span>
+          <span lang="en" class="text-[10px] text-cyan-400 tracking-wider mt-0.5 leading-tight break-words">ECLIPSE OF THE SUN</span>
         </div>
       </router-link>
 

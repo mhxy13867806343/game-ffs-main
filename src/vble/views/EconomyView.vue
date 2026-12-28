@@ -4924,7 +4924,7 @@ const equilibriumScriptCodes = {
   market: `class_name GlobalMarketEquilibriumEngine
 extends RefCounted
 
-## 最终幻想：时空之轮 - 全域物价宏观均衡与通胀调控引擎
+## 罪终幻想之太阳的毁灭 - 全域物价宏观均衡与通胀调控引擎
 ## 文件路径: res://scripts/economy/global_market_equilibrium_engine.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -4942,7 +4942,7 @@ static func evaluate_market_cpi(inflation_rate: float, hedge_pct: float) -> Dict
   logistics: `class_name MerchantGuildLogisticsHub
 extends RefCounted
 
-## 最终幻想：时空之轮 - 跨界商会物流周转与免税清算中心
+## 罪终幻想之太阳的毁灭 - 跨界商会物流周转与免税清算中心
 ## 文件路径: res://scripts/economy/merchant_guild_logistics_hub.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -4961,7 +4961,7 @@ static func dispatch_cargo_caravan(days: int, zero_tariff: bool) -> Dictionary:
   circuit_breaker: `class_name MacroVolatilityCircuitBreaker
 extends RefCounted
 
-## 最终幻想：时空之轮 - 极端波动日内熔断与平准基金干预器
+## 罪终幻想之太阳的毁灭 - 极端波动日内熔断与平准基金干预器
 ## 文件路径: res://scripts/economy/macro_volatility_circuit_breaker.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 

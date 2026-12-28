@@ -22,9 +22,10 @@
     <!-- 卡片文字信息 -->
     <div class="p-4 flex-1 flex flex-col justify-between">
       <div>
-        <h3 class="text-base font-bold text-white group-hover:text-emerald-400 transition-colors truncate">
+        <h3 class="text-base font-bold text-white group-hover:text-emerald-400 transition-colors" :class="doc.path.startsWith('/vble') ? 'break-words leading-snug' : 'truncate'">
           {{ doc.title }}
         </h3>
+        <p v-if="doc.path.startsWith('/vble')" lang="en" class="text-[10px] text-cyan-400 tracking-wider mt-1 leading-snug break-words">ECLIPSE OF THE SUN</p>
         <p class="text-xs text-gray-400 mt-1 line-clamp-1">
           {{ doc.subtitle }}
         </p>

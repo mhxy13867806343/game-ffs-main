@@ -4789,7 +4789,7 @@ const guardianScriptCodes: Record<GuardianScriptKey, string> = {
   guardian_breaker: `class_name DungeonGuardianOverdriveBreaker
 extends RefCounted
 
-## 最终幻想：时空之轮 - 守门领主狂暴破限解算核心
+## 罪终幻想之太阳的毁灭 - 守门领主狂暴破限解算核心
 ## 文件路径: res://scripts/dungeons/dungeon_guardian_overdrive_breaker.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -4813,7 +4813,7 @@ func evaluate_burst_damage(base_attack: int, stagger_rate: float) -> int:
   temporal_rewind: `class_name LethalTrapTemporalRewindGuard
 extends RefCounted
 
-## 最终幻想：时空之轮 - 致死陷阱时空回溯断路器
+## 罪终幻想之太阳的毁灭 - 致死陷阱时空回溯断路器
 ## 文件路径: res://scripts/dungeons/lethal_trap_temporal_rewind_guard.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -4836,7 +4836,7 @@ static func handle_trap_trigger(is_lethal: bool, rewind_active: bool) -> Diction
   stagger_controller: `class_name CoreStaggerStaminaController
 extends RefCounted
 
-## 最终幻想：时空之轮 - 晶核韧性削能瘫痪控制器
+## 罪终幻想之太阳的毁灭 - 晶核韧性削能瘫痪控制器
 ## 文件路径: res://scripts/dungeons/core_stagger_stamina_controller.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -5036,7 +5036,7 @@ const secretChainScriptCodes = {
   solver: `class_name DungeonTopologyChainSolver
 extends RefCounted
 
-## 最终幻想：时空之轮 - 多层地下城空间拓扑与机关连锁解析器
+## 罪终幻想之太阳的毁灭 - 多层地下城空间拓扑与机关连锁解析器
 ## 文件路径: res://scripts/dungeons/dungeon_topology_chain_solver.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -5061,7 +5061,7 @@ static func solve_multiverse_topology(
   puzzle: `class_name SecretDoorPuzzleManager
 extends RefCounted
 
-## 最终幻想：时空之轮 - 密室符文重力石板与暗门控制器
+## 罪终幻想之太阳的毁灭 - 密室符文重力石板与暗门控制器
 ## 文件路径: res://scripts/dungeons/secret_door_puzzle_manager.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -5075,7 +5075,7 @@ static func evaluate_pressure_plates(plates_active: Array[bool]) -> bool:
   rewind: `class_name TrapDisarmRewindPipeline
 extends RefCounted
 
-## 最终幻想：时空之轮 - 致死陷阱拆除与时空断路回溯管线
+## 罪终幻想之太阳的毁灭 - 致死陷阱拆除与时空断路回溯管线
 ## 文件路径: res://scripts/dungeons/trap_disarm_rewind_pipeline.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 

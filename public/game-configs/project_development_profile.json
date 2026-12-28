@@ -3,7 +3,7 @@
   "description": "项目开发档案：立项与开发周期、所用 AI 开发工具与协作分工、核心技术栈与自动化工程管线",
   "project_identity": {
     "name": "godot-2d-turn-based",
-    "display_name": "最终幻想：时空之轮 · 2D 像素回合制 JRPG（一代桌面版）",
+    "display_name": "罪终幻想之太阳的毁灭 · 2D 像素回合制 JRPG（一代桌面版）",
     "genre": "2D 像素回合制角色扮演游戏（经典 JRPG）",
     "target_platform": "Desktop (macOS / Windows)",
     "portal_url": "https://mhxy13867806343.github.io/game-ffs-main/#/",

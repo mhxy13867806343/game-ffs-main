@@ -4749,7 +4749,7 @@ const warpDriveScriptCodes = {
   drive_core: `class_name SpatiotemporalWarpDriveCore
 extends Node3D
 
-## 最终幻想：时空之轮 - 时空曲率跃迁驱动核心与超光速引擎
+## 罪终幻想之太阳的毁灭 - 时空曲率跃迁驱动核心与超光速引擎
 ## 文件路径: res://scripts/vehicles/spatiotemporal_warp_drive_core.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -4771,7 +4771,7 @@ func engage_warp_jump(destination: Vector3) -> Dictionary:
   damping: `class_name InertialDampingFieldController
 extends RefCounted
 
-## 最终幻想：时空之轮 - 惯性阻尼重力泡与过载吸收器
+## 罪终幻想之太阳的毁灭 - 惯性阻尼重力泡与过载吸收器
 ## 文件路径: res://scripts/vehicles/inertial_damping_field_controller.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -4787,7 +4787,7 @@ static func evaluate_g_force_mitigation(raw_g: float, damping_factor: float) -> 
   stealth_nav: `class_name OmniTerrainStealthNavigator
 extends RefCounted
 
-## 最终幻想：时空之轮 - 全地形隐形避障与安全着陆导航器
+## 罪终幻想之太阳的毁灭 - 全地形隐形避障与安全着陆导航器
 ## 文件路径: res://scripts/vehicles/omni_terrain_stealth_navigator.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 

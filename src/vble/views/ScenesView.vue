@@ -3611,7 +3611,7 @@ const planarScriptCodes: Record<PlanarScriptKey, string> = {
   warp_engine: `class_name WorldPlanarWarpTopologyEngine
 extends RefCounted
 
-## 最终幻想：时空之轮 - 全域位面穿梭拓扑动力学引擎
+## 罪终幻想之太阳的毁灭 - 全域位面穿梭拓扑动力学引擎
 ## 文件路径: res://scripts/scenes/world_planar_warp_topology_engine.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3642,7 +3642,7 @@ func perform_planar_jump(target_scene_id: String) -> Dictionary:
   radar_scanner: `class_name PlanarEcologyRadarScanner
 extends RefCounted
 
-## 最终幻想：时空之轮 - 位面生态雷达与变异抑制扫描器
+## 罪终幻想之太阳的毁灭 - 位面生态雷达与变异抑制扫描器
 ## 文件路径: res://scripts/scenes/planar_ecology_radar_scanner.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3656,7 +3656,7 @@ static func evaluate_threat_barrier(energy_mev: float, damping_active: bool) -> 
   trade_broker: `class_name CrossRealmTradeEquilibriumBroker
 extends RefCounted
 
-## 最终幻想：时空之轮 - 跨界商贸物价均衡经纪人
+## 罪终幻想之太阳的毁灭 - 跨界商贸物价均衡经纪人
 ## 文件路径: res://scripts/scenes/cross_realm_trade_equilibrium_broker.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3851,7 +3851,7 @@ const weatherScriptCodes = {
   controller: `class_name ScenesWeatherCycleController
 extends Node
 
-## 最终幻想：时空之轮 - 已收录场景昼夜光影与气候周期控制器
+## 罪终幻想之太阳的毁灭 - 已收录场景昼夜光影与气候周期控制器
 ## 文件路径: res://scripts/scenes/scenes_weather_cycle_controller.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3875,7 +3875,7 @@ func _get_phase_name() -> String:
   particles: `class_name VolumetricWeatherParticleSystem
 extends GPUParticles3D
 
-## 最终幻想：时空之轮 - 动态体积雷暴沙暴雪雾粒子调度器
+## 罪终幻想之太阳的毁灭 - 动态体积雷暴沙暴雪雾粒子调度器
 ## 文件路径: res://scripts/scenes/volumetric_weather_particle_system.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3888,7 +3888,7 @@ func update_weather_density(density_count: int, absorption_coef: float) -> void:
   camera: `class_name SeamlessWorldRoamingCamera
 extends Camera3D
 
-## 最终幻想：时空之轮 - 全域场景漫游无缝平滑摄像机控制器
+## 罪终幻想之太阳的毁灭 - 全域场景漫游无缝平滑摄像机控制器
 ## 文件路径: res://scripts/scenes/seamless_world_roaming_camera.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 

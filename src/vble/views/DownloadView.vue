@@ -16,9 +16,10 @@
             <n-tag type="info" size="small" round>SHA-256 / Merkle 签名保护</n-tag>
             <span class="text-xs text-gray-400 font-mono">官方哈希清单签发时间: 2026-10-28 23:15 CST</span>
           </div>
-          <h1 class="text-2xl sm:text-3xl md:text-4xl font-black text-white text-glow-amber tracking-tight">
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-black text-white text-glow-amber tracking-tight leading-snug break-words">
             {{ downloadInfo.title }}
           </h1>
+          <p lang="en" class="text-xs sm:text-sm text-cyan-300 font-semibold tracking-widest mt-1 mb-2 leading-relaxed break-words">ECLIPSE OF THE SUN</p>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl">
             提供基于 Godot 4.6 深度定制渲染管道构建的 Windows、macOS (Apple Silicon)、Linux (Steam Deck) 及移动端免安装纯净版客户端与包完整性校验工坊。
           </p>
@@ -2047,7 +2048,7 @@ onMounted(() => {
 const bootloaderScriptCode = `class_name ClientBootloader
 extends Node
 
-## 最终幻想：时空之轮 - 官方单机离线启动加载与多平台自适应调度内核
+## 罪终幻想之太阳的毁灭 - 官方单机离线启动加载与多平台自适应调度内核
 ## 文件路径: res://scripts/core/client_bootloader.gd
 ## 引擎版本: Godot Engine 4.6 LTS (Forward+ / Mobile)
 
@@ -2098,7 +2099,7 @@ func _launch_title_screen() -> void:
 const sha256VerifierScriptCode = `class_name Sha256VerifierUtility
 extends RefCounted
 
-## 最终幻想：时空之轮 - 官方客户端多平台包体哈希校验与断点续传验签工具
+## 罪终幻想之太阳的毁灭 - 官方客户端多平台包体哈希校验与断点续传验签工具
 ## 文件路径: res://scripts/core/sha256_verifier_utility.gd
 ## 引擎版本: Godot Engine 4.6 LTS (Forward+ / Mobile)
 
@@ -2161,7 +2162,7 @@ static func verify_file_sha256(file_path: String, platform_key: String) -> Dicti
 const p2pChunkSwarmEngineCode = `class_name P2pChunkSwarmEngine
 extends RefCounted
 
-## 最终幻想：时空之轮 - 去中心化 P2P 蜂窝分块分发与 Merkle 树验签引擎
+## 罪终幻想之太阳的毁灭 - 去中心化 P2P 蜂窝分块分发与 Merkle 树验签引擎
 ## 文件路径: res://scripts/core/p2p_chunk_swarm_engine.gd
 ## 引擎版本: Godot Engine 4.6 LTS (Forward+ / Mobile)
 
@@ -2438,7 +2439,7 @@ const exportVerificationReceipt = async () => {
   const currentManifest = officialHashes[selectedManifestIndex.value]
   const reportText = [
     '================================================================================',
-    '【最终幻想：时空之轮】官方客户端安全验证报告 (Security Audit Certificate)',
+    '【罪终幻想之太阳的毁灭】官方客户端安全验证报告 (Security Audit Certificate)',
     '================================================================================',
     '版本号: v2.2.241 官方正式稳定版',
     '发布日期: 2026-10-28',
@@ -2929,7 +2930,7 @@ const distScriptCodes = {
   bootloader: `class_name MultiplatformMicroBootloader
 extends Node
 
-## 最终幻想：时空之轮 - 多平台微端启动与边玩边下流式加载器
+## 罪终幻想之太阳的毁灭 - 多平台微端启动与边玩边下流式加载器
 ## 文件路径: res://scripts/core/multiplatform_micro_bootloader.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -2952,7 +2953,7 @@ func stream_download_next_chapter(chapter_id: String) -> void:
   cdn_router: `class_name CdnAdaptiveRouter
 extends RefCounted
 
-## 最终幻想：时空之轮 - 全球 CDN 多节点智能测速与故障转移总线
+## 罪终幻想之太阳的毁灭 - 全球 CDN 多节点智能测速与故障转移总线
 ## 文件路径: res://scripts/net/cdn_adaptive_router.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -2971,7 +2972,7 @@ static func probe_fastest_cdn(endpoints: Array[String]) -> Dictionary:
   merkle_guard: `class_name SilentMerkleAuditGuard
 extends RefCounted
 
-## 最终幻想：时空之轮 - 客户端资产静默校验与完整性审计守卫
+## 罪终幻想之太阳的毁灭 - 客户端资产静默校验与完整性审计守卫
 ## 文件路径: res://scripts/core/silent_merkle_audit_guard.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 

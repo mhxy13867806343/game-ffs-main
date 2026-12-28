@@ -3968,7 +3968,7 @@ const bountyScriptCodes: Record<BountyScriptKey, string> = {
   bounty_dispatcher: `class_name BountyGuildDispatcherSystem
 extends RefCounted
 
-## 最终幻想：时空之轮 - 公会悬赏派遣调度核心系统
+## 罪终幻想之太阳的毁灭 - 公会悬赏派遣调度核心系统
 ## 文件路径: res://scripts/sidequests/bounty_guild_dispatcher_system.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3995,7 +3995,7 @@ func dispatch_bounty(bounty_id: String, difficulty: int, resonance: float, premi
   npc_trust_manager: `class_name NPCTrustEvolutionManager
 extends RefCounted
 
-## 最终幻想：时空之轮 - 居民信赖度与好感演化状态机
+## 罪终幻想之太阳的毁灭 - 居民信赖度与好感演化状态机
 ## 文件路径: res://scripts/sidequests/npc_trust_evolution_manager.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -4017,7 +4017,7 @@ func add_trust(points: int) -> String:
   insurance_guard: `class_name BountyInsuranceRiskGuard
 extends RefCounted
 
-## 最终幻想：时空之轮 - 全额履约保险与紧急信标守护者
+## 罪终幻想之太阳的毁灭 - 全额履约保险与紧急信标守护者
 ## 文件路径: res://scripts/sidequests/bounty_insurance_risk_guard.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -4214,7 +4214,7 @@ const epochQuestScriptCodes = {
   director: `class_name CrossEpochQuestChainDirector
 extends RefCounted
 
-## 最终幻想：时空之轮 - 跨纪元支线任务链流转编排器
+## 罪终幻想之太阳的毁灭 - 跨纪元支线任务链流转编排器
 ## 文件路径: res://scripts/sidequests/cross_epoch_quest_chain_director.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -4233,7 +4233,7 @@ static func evaluate_quest_progress(stage: int, entanglement: float) -> Dictiona
   dialogue: `class_name NPCAffinityDialogueTree
 extends RefCounted
 
-## 最终幻想：时空之轮 - NPC 羁绊好感度与多分支对白决策树
+## 罪终幻想之太阳的毁灭 - NPC 羁绊好感度与多分支对白决策树
 ## 文件路径: res://scripts/sidequests/npc_affinity_dialogue_tree.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -4251,7 +4251,7 @@ static func calculate_affinity(points: int, airship_pact: bool) -> Dictionary:
   loot_matrix: `class_name RelicVaultLootMatrix
 extends RefCounted
 
-## 最终幻想：时空之轮 - 遗迹宝箱掉落概率与防空箱保底矩阵
+## 罪终幻想之太阳的毁灭 - 遗迹宝箱掉落概率与防空箱保底矩阵
 ## 文件路径: res://scripts/sidequests/relic_vault_loot_matrix.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 

@@ -4936,7 +4936,7 @@ const affixScriptCodes = {
   equilibrium_engine: `class_name AffixEquilibriumEngine
 extends Node
 
-## 最终幻想：时空之轮 - 全装备词缀平衡推演与属性极值解算器
+## 罪终幻想之太阳的毁灭 - 全装备词缀平衡推演与属性极值解算器
 ## 文件路径: res://scripts/combat/armory/affix_equilibrium_engine.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -4953,7 +4953,7 @@ func resolve_affix_balance(base_value: int, balance_ratio: float, overflow_activ
   rapid_fire: `class_name RapidFireMultiHitResolver
 extends RefCounted
 
-## 最终幻想：时空之轮 - 全武器乱击多段判定与伤害穿透总线
+## 罪终幻想之太阳的毁灭 - 全武器乱击多段判定与伤害穿透总线
 ## 文件路径: res://scripts/combat/armory/rapid_fire_multi_hit_resolver.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -4968,7 +4968,7 @@ static func execute_rapid_fire(base_weapon_dmg: int, hit_count: int, armor_pen_r
   dual_wield_governor: `class_name UniversalDualWieldGovernor
 extends RefCounted
 
-## 最终幻想：时空之轮 - 全武器自由二刀流与重量零惩罚仲裁器
+## 罪终幻想之太阳的毁灭 - 全武器自由二刀流与重量零惩罚仲裁器
 ## 文件路径: res://scripts/combat/armory/universal_dual_wield_governor.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 

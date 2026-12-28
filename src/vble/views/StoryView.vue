@@ -4426,7 +4426,7 @@ const convergenceScriptCodes: Record<ConvergenceScriptKey, string> = {
   causality_engine: `class_name ParallelTimelineCausalityEngine
 extends RefCounted
 
-## 最终幻想：时空之轮 - 平行世界线因果动力学引擎
+## 罪终幻想之太阳的毁灭 - 平行世界线因果动力学引擎
 ## 文件路径: res://scripts/story/parallel_timeline_causality_engine.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -4454,7 +4454,7 @@ func check_closed_timelike_curve() -> bool:
   decision_pruner: `class_name QuantumDecisionBranchPruner
 extends RefCounted
 
-## 最终幻想：时空之轮 - 量子抉择剪枝与坍缩器
+## 罪终幻想之太阳的毁灭 - 量子抉择剪枝与坍缩器
 ## 文件路径: res://scripts/story/quantum_decision_branch_pruner.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -4471,7 +4471,7 @@ static func collapse_superposition(branches: Array[Dictionary], observer_anchore
   attractor_controller: `class_name AttractorConvergenceController
 extends RefCounted
 
-## 最终幻想：时空之轮 - 吸引子收束引力场控制器
+## 罪终幻想之太阳的毁灭 - 吸引子收束引力场控制器
 ## 文件路径: res://scripts/story/attractor_convergence_controller.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -4657,7 +4657,7 @@ const epicChronicleScriptCodes = {
   orchestrator: `class_name ThirtyChaptersEpicOrchestrator
 extends Node
 
-## 最终幻想：时空之轮 - 已收录 ${chapters.value.length} 章主线剧情流转与状态机编排器
+## 罪终幻想之太阳的毁灭 - 已收录 ${chapters.value.length} 章主线剧情流转与状态机编排器
 ## 文件路径: res://scripts/story/thirty_chapters_epic_orchestrator.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -4674,7 +4674,7 @@ func advance_to_next_beat() -> void:
   convergence: `class_name LightDarkConvergencePipeline
 extends RefCounted
 
-## 最终幻想：时空之轮 - 光暗双线因果交汇与虚空抑制管线
+## 罪终幻想之太阳的毁灭 - 光暗双线因果交汇与虚空抑制管线
 ## 文件路径: res://scripts/story/light_dark_convergence_pipeline.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -4692,7 +4692,7 @@ static func evaluate_convergence(synergy: float, damping: float) -> Dictionary:
   martyr: `class_name DawnWarriorsMartyrPact
 extends RefCounted
 
-## 最终幻想：时空之轮 - 晓之四战士先烈英魂守护与遗志继承控制器
+## 罪终幻想之太阳的毁灭 - 晓之四战士先烈英魂守护与遗志继承控制器
 ## 文件路径: res://scripts/story/dawn_warriors_martyr_pact.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 

@@ -2870,7 +2870,7 @@ const sixStatBreakpoints = [
 const atbResolverScriptCode = `class_name AtbGaugeResolver
 extends RefCounted
 
-## 最终幻想：时空之轮 - 战斗核心 ATB 充能与属性软上限解算器
+## 罪终幻想之太阳的毁灭 - 战斗核心 ATB 充能与属性软上限解算器
 ## 文件路径: res://scripts/combat/atb_gauge_resolver.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3691,7 +3691,7 @@ const armorPenScriptCodes = {
   damage_solver: `class_name ArmorPenetrationDamageSolver
 extends RefCounted
 
-## 最终幻想：时空之轮 - 防御穿透与伤害非线性衰减解算器
+## 罪终幻想之太阳的毁灭 - 防御穿透与伤害非线性衰减解算器
 ## 文件路径: res://scripts/combat/attributes/armor_penetration_damage_solver.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3715,7 +3715,7 @@ static func solve_penetrated_damage(
   growth_tensor: `class_name HexagonStatGrowthTensor
 extends Node
 
-## 最终幻想：时空之轮 - 六维属性成长张量与战力归一化评估器
+## 罪终幻想之太阳的毁灭 - 六维属性成长张量与战力归一化评估器
 ## 文件路径: res://scripts/combat/attributes/hexagon_stat_growth_tensor.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3738,7 +3738,7 @@ func evaluate_combat_power(stats: Dictionary, weight_factor: float) -> int:
   true_damage: `class_name TrueDamageInjectionPipeline
 extends RefCounted
 
-## 最终幻想：时空之轮 - 穿透溢出真实伤害动态注入管道
+## 罪终幻想之太阳的毁灭 - 穿透溢出真实伤害动态注入管道
 ## 文件路径: res://scripts/combat/attributes/true_damage_injection_pipeline.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 

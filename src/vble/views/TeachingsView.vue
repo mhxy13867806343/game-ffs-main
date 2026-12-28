@@ -4315,7 +4315,7 @@ const arcanaScriptCodes = {
   codex_engine: `class_name AncientArcanaCodexEngine
 extends Node
 
-## 最终幻想：时空之轮 - 太古奥术法典与元素连锁解算器
+## 罪终幻想之太阳的毁灭 - 太古奥术法典与元素连锁解算器
 ## 文件路径: res://scripts/combat/teachings/ancient_arcana_codex_engine.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -4337,7 +4337,7 @@ func resolve_elemental_chain(elements: Array[String], base_power: float, overloa
   overload_reactor: `class_name SpellOverloadSurgeReactor
 extends RefCounted
 
-## 最终幻想：时空之轮 - 法术超载涌流与以太聚能反应堆
+## 罪终幻想之太阳的毁灭 - 法术超载涌流与以太聚能反应堆
 ## 文件路径: res://scripts/combat/teachings/spell_overload_surge_reactor.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -4351,7 +4351,7 @@ static func process_mana_overload(raw_cost: int, eco_reduction: float, is_master
   reaction_bus: `class_name ElementalReactionBus
 extends RefCounted
 
-## 最终幻想：时空之轮 - 全相元素反应广播与微秒打断总线
+## 罪终幻想之太阳的毁灭 - 全相元素反应广播与微秒打断总线
 ## 文件路径: res://scripts/combat/teachings/elemental_reaction_bus.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 

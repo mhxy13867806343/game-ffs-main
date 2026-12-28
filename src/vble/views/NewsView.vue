@@ -230,7 +230,7 @@
             </button>
           </div>
           <div class="text-center sm:text-right text-[11px] text-gray-500">
-            © 最终幻想：时空之轮 · 单机离线数据库官方认证归档
+            © 罪终幻想之太阳的毁灭<span lang="en" class="block text-[10px] tracking-wider">ECLIPSE OF THE SUN</span><span class="block">单机离线数据库官方认证归档</span>
           </div>
         </div>
       </div>
@@ -3445,7 +3445,7 @@ const operationsScriptCodes = {
   calendar_manager: `class_name OperationsCalendarManager
 extends Node
 
-## 最终幻想：时空之轮 - 全服活动历法与限时事件调度器
+## 罪终幻想之太阳的毁灭 - 全服活动历法与限时事件调度器
 ## 文件路径: res://scripts/network/operations/operations_calendar_manager.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3469,7 +3469,7 @@ func schedule_server_event(event_id: String, start_timestamp: int, duration_sec:
   welfare_validator: `class_name WelfareRedemptionValidator
 extends RefCounted
 
-## 最终幻想：时空之轮 - 福利兑换码生成与防刷校验引擎
+## 罪终幻想之太阳的毁灭 - 福利兑换码生成与防刷校验引擎
 ## 文件路径: res://scripts/network/operations/welfare_redemption_validator.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3485,7 +3485,7 @@ static func validate_redemption_code(code_string: String, player_uid: String, co
   anti_sybil: `class_name AntiSybilAirdropGuard
 extends RefCounted
 
-## 最终幻想：时空之轮 - 全域空投防脚本女巫攻击守卫
+## 罪终幻想之太阳的毁灭 - 全域空投防脚本女巫攻击守卫
 ## 文件路径: res://scripts/network/operations/anti_sybil_airdrop_guard.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 

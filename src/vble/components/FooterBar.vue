@@ -2,9 +2,9 @@
   <footer class="bg-[#080c16]/95 border-t border-white/8 py-4.5 px-4 mt-10 text-[0.85rem] text-gray-500">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center md:justify-between gap-3">
       <div class="text-center md:text-left leading-relaxed text-xs">
-        <span class="text-amber-400 font-medium">最终幻想：时空之轮 (FF Dimensions)</span>
-        <span class="mx-2 text-gray-700">|</span>
-        <span>2026 Next-Gen JRPG Official Game Portal</span>
+        <div class="text-amber-400 font-medium leading-snug">罪终幻想之太阳的毁灭</div>
+        <div lang="en" class="text-[10px] text-cyan-400 tracking-wider leading-snug">ECLIPSE OF THE SUN</div>
+        <div class="mt-1">2026 Next-Gen JRPG Official Game Portal</div>
       </div>
 
       <!-- 社交一键分享组件 -->

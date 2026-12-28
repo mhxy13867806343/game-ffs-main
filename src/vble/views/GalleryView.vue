@@ -3029,7 +3029,7 @@ const spectrumScriptCodes: Record<SpectrumScriptKey, string> = {
   grating_shader: `shader_type spatial;
 render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
 
-// 最终幻想：时空之轮 - 全息衍射光栅与柯西色散着色器
+// 罪终幻想之太阳的毁灭 - 全息衍射光栅与柯西色散着色器
 // 文件路径: res://shaders/vfx/holographic_grating_spectrum.gdshader
 // 引擎版本: Godot Engine 4.6 LTS
 
@@ -3066,7 +3066,7 @@ void fragment() {
   renderer_pipeline: `class_name FullSpectrumRendererPipeline
 extends RefCounted
 
-## 最终幻想：时空之轮 - 全光谱渲染管线调度编排器
+## 罪终幻想之太阳的毁灭 - 全光谱渲染管线调度编排器
 ## 文件路径: res://scripts/vfx/full_spectrum_renderer_pipeline.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3095,7 +3095,7 @@ func execute_spectrum_compute(color_temp: float) -> Dictionary:
   vram_guard: `class_name VramJitterFreeMemoryGuard
 extends RefCounted
 
-## 最终幻想：时空之轮 - 显存防溢出零抖动保护控制器
+## 罪终幻想之太阳的毁灭 - 显存防溢出零抖动保护控制器
 ## 文件路径: res://scripts/vfx/vram_jitter_free_memory_guard.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3293,7 +3293,7 @@ const activePanoramicScriptTab = ref<'shader' | 'renderer' | 'parallax'>('shader
 const panoramicScriptCodes = {
   shader: `shader_type canvas_item;
 
-// 最终幻想：时空之轮 - 高维全景动态壁纸着色器
+// 罪终幻想之太阳的毁灭 - 高维全景动态壁纸着色器
 // 文件路径: res://shaders/vfx/panoramic_visual_shader.gdshader
 // 引擎版本: Godot Engine 4.6 LTS
 
@@ -3318,7 +3318,7 @@ void fragment() {
   renderer: `class_name WallpaperViewportRenderer
 extends RefCounted
 
-## 最终幻想：时空之轮 - 4K 动态壁纸视口渲染与超分降采样器
+## 罪终幻想之太阳的毁灭 - 4K 动态壁纸视口渲染与超分降采样器
 ## 文件路径: res://scripts/vfx/wallpaper_viewport_renderer.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -3345,7 +3345,7 @@ static func render_frame(
   parallax: `class_name ParallaxCameraController
 extends Node2D
 
-## 最终幻想：时空之轮 - 动态视差摄像机与鼠标位移平滑插值控制器
+## 罪终幻想之太阳的毁灭 - 动态视差摄像机与鼠标位移平滑插值控制器
 ## 文件路径: res://scripts/vfx/parallax_camera_controller.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 

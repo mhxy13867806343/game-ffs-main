@@ -2752,7 +2752,7 @@ const epochScriptCodes = {
   roadmap_manager: `class_name EpochEvolutionRoadmapManager
 extends Node
 
-## 最终幻想：时空之轮 - 纪元演化路线图与关键路径求解器
+## 罪终幻想之太阳的毁灭 - 纪元演化路线图与关键路径求解器
 ## 文件路径: res://scripts/core/roadmap/epoch_evolution_roadmap_manager.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -2772,7 +2772,7 @@ func evaluate_critical_path(milestones: Array[Dictionary], sprint_days: int) -> 
   voting_bus: `class_name CommunityVotingConsensusBus
 extends RefCounted
 
-## 最终幻想：时空之轮 - 玩家共创投票与特性加权决策总线
+## 罪终幻想之太阳的毁灭 - 玩家共创投票与特性加权决策总线
 ## 文件路径: res://scripts/core/roadmap/community_voting_consensus_bus.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -2785,7 +2785,7 @@ static func weigh_community_proposals(votes: int, weight_ratio: float, direct_pi
   canary_guard: `class_name CanaryRolloutRollbackGuard
 extends RefCounted
 
-## 最终幻想：时空之轮 - 金丝雀灰度分流与自动回滚断路器
+## 罪终幻想之太阳的毁灭 - 金丝雀灰度分流与自动回滚断路器
 ## 文件路径: res://scripts/core/roadmap/canary_rollout_rollback_guard.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 

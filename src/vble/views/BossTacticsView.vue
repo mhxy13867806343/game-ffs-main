@@ -6668,7 +6668,7 @@ const dawnScriptCodes = {
   stagger_gauge: `class_name BossStaggerGaugeController
 extends Node
 
-## 最终幻想：时空之轮 - 首领韧性槽击穿与极意虚弱控制器
+## 罪终幻想之太阳的毁灭 - 首领韧性槽击穿与极意虚弱控制器
 ## 文件路径: res://scripts/combat/boss/boss_stagger_gauge_controller.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -6695,7 +6695,7 @@ func trigger_dawn_stagger() -> void:
   countdown_timer: `class_name BossMechanicsCountdownTimer
 extends RefCounted
 
-## 最终幻想：时空之轮 - 首领狂暴倒计时与微秒打断总线
+## 罪终幻想之太阳的毁灭 - 首领狂暴倒计时与微秒打断总线
 ## 文件路径: res://scripts/combat/boss/boss_mechanics_countdown_timer.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
@@ -6716,7 +6716,7 @@ static func evaluate_cast_interruption(cast_remaining_ms: float, player_stagger_
   burst_coordinator: `class_name PartyRaidBurstCoordinator
 extends RefCounted
 
-## 最终幻想：时空之轮 - 团队集火爆发与伤害破限裁决器
+## 罪终幻想之太阳的毁灭 - 团队集火爆发与伤害破限裁决器
 ## 文件路径: res://scripts/combat/boss/party_raid_burst_coordinator.gd
 ## 引擎版本: Godot Engine 4.6 LTS
 
