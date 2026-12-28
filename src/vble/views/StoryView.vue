@@ -126,6 +126,7 @@
         <div class="flex flex-wrap gap-1.5">
           <button
             type="button"
+            :aria-pressed="volStoryContractTab === 'bridge'"
             class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
             :class="volStoryContractTab === 'bridge' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
             @click="volStoryContractTab = 'bridge'"
@@ -134,6 +135,7 @@
           </button>
           <button
             type="button"
+            :aria-pressed="volStoryContractTab === 'wuxing'"
             class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
             :class="volStoryContractTab === 'wuxing' ? 'bg-amber-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
             @click="volStoryContractTab = 'wuxing'"
@@ -1651,6 +1653,7 @@
         v-for="mode in navModes"
         :key="mode.key"
         type="button"
+        :aria-pressed="activeMode === mode.key"
         class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap"
         :class="activeMode === mode.key
           ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold shadow-[0_0_15px_rgba(6,182,212,0.35)]'
@@ -1763,6 +1766,7 @@
             v-for="st in beatStageFilters"
             :key="st.key"
             type="button"
+            :aria-pressed="activeStageFilter === st.key"
             class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer border select-none whitespace-nowrap"
             :class="activeStageFilter === st.key
               ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold shadow-[0_0_12px_rgba(245,158,11,0.45)]'
@@ -1884,6 +1888,7 @@
               <div class="grid grid-cols-2 gap-2">
                 <button
                   type="button"
+                  :aria-pressed="choices.rescue === 'temple'"
                   class="p-2 rounded-lg text-xs font-semibold border transition-all text-left"
                   :class="choices.rescue === 'temple'
                     ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400 font-bold'
@@ -1895,6 +1900,7 @@
                 </button>
                 <button
                   type="button"
+                  :aria-pressed="choices.rescue === 'scholar'"
                   class="p-2 rounded-lg text-xs font-semibold border transition-all text-left"
                   :class="choices.rescue === 'scholar'
                     ? 'bg-amber-500/20 text-amber-300 border-amber-400 font-bold'
@@ -1913,6 +1919,7 @@
               <div class="grid grid-cols-2 gap-2">
                 <button
                   type="button"
+                  :aria-pressed="choices.pact === 'dominate'"
                   class="p-2 rounded-lg text-xs font-semibold border transition-all text-left"
                   :class="choices.pact === 'dominate'
                     ? 'bg-purple-500/20 text-purple-300 border-purple-400 font-bold'
@@ -1924,6 +1931,7 @@
                 </button>
                 <button
                   type="button"
+                  :aria-pressed="choices.pact === 'empathy'"
                   class="p-2 rounded-lg text-xs font-semibold border transition-all text-left"
                   :class="choices.pact === 'empathy'
                     ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400 font-bold'
@@ -2422,6 +2430,7 @@
               v-for="st in convergenceScriptTabs"
               :key="st.key"
               type="button"
+              :aria-pressed="activeConvergenceScriptTab === st.key"
               class="px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer border"
               :class="activeConvergenceScriptTab === st.key
                 ? 'bg-cyan-500 text-slate-950 border-cyan-400 font-bold'
@@ -2584,6 +2593,7 @@
               <div class="grid grid-cols-2 gap-2">
                 <button
                   type="button"
+                  :aria-pressed="selfSacrificeChoice === 'none'"
                   class="p-2.5 rounded-xl text-xs border text-left transition-all"
                   :class="selfSacrificeChoice === 'none'
                     ? 'bg-amber-500/20 border-amber-400 text-amber-300 font-bold shadow-[0_0_12px_rgba(245,158,11,0.2)]'
@@ -2595,6 +2605,7 @@
                 </button>
                 <button
                   type="button"
+                  :aria-pressed="selfSacrificeChoice === 'bartz_lenna'"
                   class="p-2.5 rounded-xl text-xs border text-left transition-all"
                   :class="selfSacrificeChoice === 'bartz_lenna'
                     ? 'bg-purple-500/20 border-purple-400 text-purple-300 font-bold shadow-[0_0_12px_rgba(168,85,247,0.2)]'
@@ -2606,6 +2617,7 @@
                 </button>
                 <button
                   type="button"
+                  :aria-pressed="selfSacrificeChoice === 'faris_krile'"
                   class="p-2.5 rounded-xl text-xs border text-left transition-all"
                   :class="selfSacrificeChoice === 'faris_krile'
                     ? 'bg-sky-500/20 border-sky-400 text-sky-300 font-bold shadow-[0_0_12px_rgba(56,189,248,0.2)]'
@@ -2617,6 +2629,7 @@
                 </button>
                 <button
                   type="button"
+                  :aria-pressed="selfSacrificeChoice === 'galuf_spirit'"
                   class="p-2.5 rounded-xl text-xs border text-left transition-all"
                   :class="selfSacrificeChoice === 'galuf_spirit'
                     ? 'bg-fuchsia-500/20 border-fuchsia-400 text-fuchsia-300 font-bold shadow-[0_0_12px_rgba(217,70,239,0.2)]'
@@ -3208,6 +3221,7 @@
               <div class="src-tabs-strip flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
                 <button
                   type="button"
+                  :aria-pressed="activeEpicChronicleScriptTab === 'orchestrator'"
                   class="px-2.5 py-1 rounded text-xs transition-colors"
                   :class="activeEpicChronicleScriptTab === 'orchestrator' ? 'bg-purple-500/20 text-purple-300 font-bold' : 'text-gray-400 hover:text-white'"
                   @click="activeEpicChronicleScriptTab = 'orchestrator'"
@@ -3216,6 +3230,7 @@
                 </button>
                 <button
                   type="button"
+                  :aria-pressed="activeEpicChronicleScriptTab === 'convergence'"
                   class="px-2.5 py-1 rounded text-xs transition-colors"
                   :class="activeEpicChronicleScriptTab === 'convergence' ? 'bg-purple-500/20 text-purple-300 font-bold' : 'text-gray-400 hover:text-white'"
                   @click="activeEpicChronicleScriptTab = 'convergence'"
@@ -3224,6 +3239,7 @@
                 </button>
                 <button
                   type="button"
+                  :aria-pressed="activeEpicChronicleScriptTab === 'martyr'"
                   class="px-2.5 py-1 rounded text-xs transition-colors"
                   :class="activeEpicChronicleScriptTab === 'martyr' ? 'bg-purple-500/20 text-purple-300 font-bold' : 'text-gray-400 hover:text-white'"
                   @click="activeEpicChronicleScriptTab = 'martyr'"
