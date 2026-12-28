@@ -2968,6 +2968,14 @@ const vol26RouteContracts = [
   .overflow-x-auto table:has(tr > :nth-child(3)) {
     min-width: max(100%, 640px);
   }
+  .overflow-x-auto table:has(tr > :nth-child(3)) > :is(thead, tbody, tfoot) > tr > :is(th, td),
+  .overflow-x-auto table:has(tr > :nth-child(3)) > tr > :is(th, td) {
+    min-width: 96px;
+    overflow-wrap: anywhere;
+  }
+  .overflow-x-auto table:has(tr > :nth-child(3)) > :is(thead, tbody, tfoot) > tr > :is(th, td):first-child {
+    min-width: 96px;
+  }
   .overflow-x-auto:has(> table:has(tr > :nth-child(3))) {
     max-width: 100%;
     scrollbar-width: thin;

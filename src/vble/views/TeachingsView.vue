@@ -2015,12 +2015,12 @@
 
       <!-- 五阶段导师试炼推演终端 -->
       <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="text-lg">💻</span>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-lg shrink-0">💻</span>
             <h3 class="text-sm font-bold text-white font-mono uppercase break-words min-w-0">导师试炼推演控制台 (Mentor Trial Terminal)</h3>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2 shrink-0 ml-auto">
             <span v-if="isTrialSimulating" class="text-xs text-cyan-400 animate-pulse font-mono">
               STAGE {{ trialSimStage }}/5 试炼中
             </span>
@@ -2029,7 +2029,7 @@
             </span>
             <button
               type="button"
-              class="text-xs text-gray-400 hover:text-white px-2 py-0.5 rounded bg-slate-900 border border-slate-800 cursor-pointer"
+              class="text-xs text-gray-400 hover:text-white px-2 py-0.5 rounded bg-slate-900 border border-slate-800 cursor-pointer shrink-0 whitespace-nowrap"
               @click="trialTerminalLogs = []"
             >
               清屏

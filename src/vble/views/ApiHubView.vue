@@ -189,12 +189,13 @@ onMounted(() => {
     color: #075985;
   }
   .api-hub-view [data-city-btn] {
-    background-color: #0284c7;
+    background-color: #0369a1;
     border-color: #0369a1;
-    color: #ffffff;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
   }
   .api-hub-view [data-city-btn]:hover {
-    background-color: #0369a1;
+    background-color: #075985;
   }
 }
 </style>

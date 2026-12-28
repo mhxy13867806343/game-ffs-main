@@ -3643,6 +3643,12 @@ const copyOperationsScript = () => {
   outline: 2px solid #38bdf8;
   outline-offset: 2px;
 }
+.news-pagination-control[aria-current="page"] {
+  background: #1e3a8a;
+  border-color: #60a5fa;
+  color: #ffffff;
+  font-weight: 700;
+}
 .news-pagination-control:disabled {
   opacity: 0.45;
   cursor: not-allowed;
@@ -3652,6 +3658,12 @@ const copyOperationsScript = () => {
     background: #ffffff;
     border-color: #cbd5e1;
     color: #0f172a;
+  }
+  .news-pagination-control[aria-current="page"],
+  .news-pagination-control[aria-current="page"]:not(:disabled):hover {
+    background: #dbeafe;
+    border-color: #1d4ed8;
+    color: #1e3a8a;
   }
   .news-pagination-control:not(:disabled):hover {
     background: #f1f5f9;
