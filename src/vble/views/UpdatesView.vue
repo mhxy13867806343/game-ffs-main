@@ -223,6 +223,65 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-2202-shelter-mail',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 22:02：台账补记后山与酒窖邮路，以及黄昏避难宿舍恢复',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 桌面工作区尚未提交的 docs/GEN1_1231_PROGRESS.md 整理。该文件修改于 2026-12-28 22:02:43（上海时间），分支仍停在本地提交 2e5c91047。这段台账仍未提交。',
+    highlights: [
+      '第 29 组邮递说明改为 002–007、009–016、019 实走冷读通过，008、017、018、020 待逐封实走',
+      'mail30-15 从晨辉郊外牧羊人接到后山清泉黑陆行鸟饲养员，正文 139 字，1 枚、15 点，摘要 a6ef7a89',
+      'mail30-19 从酒窖钢琴演奏家交到古王陵远古英雄英灵，正文 143 字，1 枚、30 点，摘要 2eb7f87c。古王遗都南口直点东北未通行，改经 (640,455) 和 (870,430)',
+      'play30-c30shelter11 冷读保留合流五人、禁换队与合流回执。索尔换上 2139，原 34004 返包。西南避难宿舍实扣 60G，633→573G，特种币 667000 不变。艾吉斯从 0 恢复到 371 HP，五人 HP/MP 全满。第 30 槽 1e98a9b0',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2156-hub-recent',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 21:56：公会与研习院大厅挂载最近访问快捷条，排期记下 Batch 3',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 桌面工作区尚未提交的大厅脚本和排期整理。核对时该分支停在本地提交 2e5c91047。这些改动仍未提交。',
+    highlights: [
+      '新增 hub_recent_bar.gd：记录当前会话在快捷区点开过的模块，最多 4 项；未点击时自动隐藏不占空间，点击胶囊可直接重开对应模块',
+      'academy_hub_menu.gd 与 guild_hub_menu.gd 各新增 1 行，分别以 academy_hub、青色边框和 guild_hub、金色边框安装该快捷条',
+      '排期中定时批量开发一行的状态改为 Batch 1 已完成，Batch 2 已完成，Batch 3 已完成。上一版写的是 Batch 1 已完成并通过无头校验，Batch 2 已完成',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2156-mail-join',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 21:56：提交第014与016封邮路、战舰改制和黄昏合流记录',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 21:56:25（上海时间）的本地提交 2e5c91047「一代1231：核验第014与016封邮路、战舰改制和黄昏合流」整理。该提交只改了 docs/GEN1_1231_PROGRESS.md，新增 10 行、删除 1 行。提交尚未推送。',
+    highlights: [
+      '第 29 组邮递说明改为 002–007、009–014、016 实走冷读通过，008、015、017–020 待逐封实走',
+      'mail30-14 从黑魔回廊 BlackMaster 接到观星台时钟轮盘星术师，阅读 154 字，摘要 68a560f6。mail30-16 从晨辉郊外 TempleMessenger 接到白魔讲堂白眉，阅读 133 字，摘要 13bf9f2e。两封各自 1 枚、20 点，未合并进主线档',
+      '忆纱收 167 战舰零件 1，换得 2139 云桥动力铠 1，再点提示零件不足。古魔道废墟记录双月星图，黑魔法师与魔道士解锁',
+      '21:56 飞抵黄昏界后合流旗生效，实际队伍五人，不能再切换分队。一次性入账 100000，567000→667000。第 30 槽 ch11_eight_rifts，archive30-united 摘要 4fc81b3c562b7b',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-2146-siege-commit',
     version: 'game-2026-12-28',
     date: '2026-12-28',
