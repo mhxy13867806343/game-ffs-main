@@ -2670,7 +2670,7 @@
             </span>
             <button
               type="button"
-              class="text-xs text-gray-400 hover:text-white px-2 py-0.5 rounded bg-slate-900 border border-slate-800 cursor-pointer"
+              class="engine-terminal-clear text-xs text-gray-400 hover:text-white px-2 py-0.5 rounded bg-slate-900 border border-slate-800 cursor-pointer"
               @click="engineTerminalLogs = []"
             >
               清屏
@@ -2725,6 +2725,7 @@
               memory_leak_sanitizer_guard.gd
             </n-button>
           </div>
+          <p class="src-tabs-hint">← 左右滑动查看更多 →</p>
         </div>
 
         <pre class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-cyan-300 font-mono overflow-x-auto leading-relaxed max-h-96">{{ currentEngineCodeSnippet }}</pre>
@@ -3002,6 +3003,7 @@
             <n-button size="small" type="primary" secondary round @click="copyEcsBusCode">
               复制源码
             </n-button>
+            <p class="src-tabs-hint">← 左右滑动查看更多 →</p>
           </div>
         </div>
 
@@ -3203,6 +3205,7 @@
             <n-button type="info" size="tiny" secondary round @click="copyMicroLoopScript">
               复制当前脚本
             </n-button>
+            <p class="src-tabs-hint">← 左右滑动查看更多 →</p>
           </div>
         </div>
 
@@ -4823,6 +4826,61 @@ const vol25ConsistencyLedger = [
     flex-shrink: 0;
     white-space: nowrap;
     max-width: 100%;
+  }
+}
+
+.src-tabs-hint {
+  display: none;
+}
+
+/* 移动端：减少多层卡片叠加的左右留白，给正文和源码页签更多宽度 */
+@media (max-width: 640px) {
+  .systems-page {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  #multithread-sandbox-studio,
+  #ecs-bus-studio,
+  #microsecond-main-loop-memory-studio {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  #multithread-sandbox-studio > .p-5,
+  #ecs-bus-studio > .p-4,
+  #ecs-bus-studio > .p-5,
+  #microsecond-main-loop-memory-studio > .p-4 {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .engine-terminal-clear {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .src-tabs-strip {
+    scrollbar-width: thin;
+    scrollbar-color: #64748b transparent;
+  }
+  .src-tabs-strip::-webkit-scrollbar {
+    height: 4px;
+  }
+  .src-tabs-strip::-webkit-scrollbar-thumb {
+    background: #64748b;
+    border-radius: 4px;
+  }
+  .src-tabs-hint {
+    display: block;
+    flex: 0 0 100%;
+    width: 100%;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #cbd5e1;
+  }
+}
+
+@media (max-width: 640px) and (prefers-color-scheme: light) {
+  .src-tabs-hint {
+    color: #475569;
   }
 }
 </style>

@@ -125,8 +125,12 @@
 
     <button
       v-if="showFloatingBack"
+      ref="floatingBackRef"
       type="button"
       class="manual-floating-back"
+      :class="{ 'is-yielding': floatingBackYields }"
+      :aria-hidden="floatingBackYields ? 'true' : undefined"
+      :tabindex="floatingBackYields ? -1 : undefined"
       @click="backToContents"
     >{{ manual.back }}</button>
   </div>
@@ -158,6 +162,14 @@ const searchRef = ref<HTMLInputElement | null>(null)
 const sidebarRef = ref<HTMLElement | null>(null)
 const articleRef = ref<HTMLElement | null>(null)
 const showFloatingBack = ref(false)
+const floatingBackRef = ref<HTMLButtonElement | null>(null)
+const floatingBackYields = ref(false)
+let floatingBackSize = { width: 116, height: 46 }
+watch(showFloatingBack, async visible => {
+  if (!visible) return
+  await nextTick()
+  onScroll()
+})
 const copiedId = ref('')
 const matchCount = ref(0)
 const matchCursor = ref(-1)
@@ -346,6 +358,32 @@ function updateScroll() {
     const footer = document.querySelector<HTMLElement>('.vble-layout > footer')
     const footerReached = !!footer && footer.getBoundingClientRect().top < window.innerHeight - 64
     showFloatingBack.value = pastContents && !footerReached
+
+    // The footer has its own inline sharing controls; keep its links clear of the floating share button.
+    const share = document.querySelector<HTMLElement>('.share-fab-trigger')
+    const shareTop = share ? share.getBoundingClientRect().top : window.innerHeight - 120
+    const shareFooterReached = !!footer && footer.getBoundingClientRect().top < shareTop + 8
+    document.documentElement.classList.toggle('adventure-manual-footer', shareFooterReached)
+
+    // On narrow screens, let the floating button yield to chapter-end actions, which include their own return button.
+    let yields = false
+    if (showFloatingBack.value && window.matchMedia('(max-width: 800px)').matches) {
+      if (floatingBackRef.value) {
+        const r = floatingBackRef.value.getBoundingClientRect()
+        if (r.width && r.height) floatingBackSize = { width: r.width, height: r.height }
+      }
+      const left = 12, right = left + floatingBackSize.width
+      const bottom = window.innerHeight - 20, top = bottom - floatingBackSize.height
+      const gap = 8
+      for (const el of articleRef.value?.querySelectorAll<HTMLElement>('.manual-section-footer button') ?? []) {
+        const r = el.getBoundingClientRect()
+        if (r.width && r.height && r.right > left - gap && r.left < right + gap && r.bottom > top - gap && r.top < bottom + gap) {
+          yields = true
+          break
+        }
+      }
+    }
+    floatingBackYields.value = yields
   }
   if (Date.now() < scrollLockUntil) return
   const elements = Array.from(articleRef.value?.querySelectorAll<HTMLElement>('[data-section]') ?? [])
@@ -442,6 +480,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   document.documentElement.classList.remove('adventure-manual-active')
+  document.documentElement.classList.remove('adventure-manual-footer')
   document.body.classList.remove('adventure-manual-active')
   observer?.disconnect()
   window.removeEventListener('scroll', onScroll)
@@ -580,8 +619,9 @@ mark { background: var(--m-mark); color: var(--m-mark-text); border-radius: 3px;
 mark.current-match { outline: 2px solid #f97316; outline-offset: 1px; }
 .manual-empty { padding: 24px; background: var(--m-surface); border-radius: 10px; }
 .manual-empty p { margin-bottom: 12px; }
+.manual-floating-back.is-yielding { visibility: hidden; pointer-events: none; }
 .manual-floating-back {
-  position: fixed; left: 20px; bottom: 76px; z-index: 900;
+  position: fixed; left: 20px; bottom: 20px; z-index: 900;
   padding: 9px 16px; border-radius: 999px;
   border: 1px solid var(--m-border);
   background: var(--m-surface); color: var(--m-accent);
@@ -602,8 +642,8 @@ mark.current-match { outline: 2px solid #f97316; outline-offset: 1px; }
     --m-mark-text: #422006;
   }
 }
-/* Tablet / small desktop: keep the manual clear of the fixed right-side dock (58px wide, shown from 768px). */
-@media (min-width: 768px) and (max-width: 1279px) {
+/* Tablet / desktop: keep the manual clear of the fixed right-side dock (58px wide, shown from 768px). */
+@media (min-width: 768px) and (max-width: 1339px) {
   .adventure-manual { margin-right: 54px; }
   .manual-floating-back { bottom: 20px; }
 }
@@ -645,10 +685,9 @@ body.adventure-manual-active {
   overflow-x: clip !important;
 }
 
-/* On the manual page (<=1279px, including 768/1024px), tuck the floating share button
-   into a compact bottom-right icon above GlobalMusicPlayer so it never covers the left
-   TOC or chapter-bottom "返回目录 ↑" links. */
-@media (max-width: 1279px) {
+/* On the manual page, tuck the floating share button into a compact bottom-right icon
+   above GlobalMusicPlayer so it never covers the left TOC or "返回目录 ↑" buttons. */
+@media screen {
   html.adventure-manual-active .share-fab {
     left: auto;
     right: 0.75rem;
@@ -665,6 +704,17 @@ body.adventure-manual-active {
   html.adventure-manual-active .share-fab-label,
   html.adventure-manual-active .share-fab-count {
     display: none;
+  }
+  html.adventure-manual-active.adventure-manual-footer .share-fab {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* Short viewports: place sharing to the left of the vertically centered right-side dock. */
+@media screen and (min-width: 768px) and (max-height: 735px) {
+  html.adventure-manual-active .share-fab {
+    right: 70px;
   }
 }
 </style>
