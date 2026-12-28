@@ -223,6 +223,30 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-2021-rest-title-rename',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 20:29：休息林地休整、王陵结算、007 受阻与品牌统一',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 20:27:12（上海时间）的新提交 5680ac64e，以及截至 20:28 仍未提交的标题页改动整理。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      '分组台账 20:18 小节末尾新增休息林地与遗都记录。play30-c30rest.log 从标题读返村自动档后到休息林地，帐篷已消耗，临时脚本误等大陆没有的对白窗口',
+      'play30-c30rest2.log 复测扣帐篷 1，光队 48/0/0 恢复为 351/281/281，未扣币。正常飞抵遗都进旧酒馆，戈闻结算键与专项一致。王陵茜罗剧情一次性实收 50000，188000→238000。回城后遇等级提示，未触发首领开场',
+      'play30-c30oldout.log 核对王陵已完成、戒指武器仍穿戴，提示光队均级 25.3、需 27。大陆 (920,568) 新增第 24 槽 ch08_knight_returns，摘要 f655a39b',
+      '提交 5680ac64e 另记 007 尚未通过。secondmail7、thirdmail7 已进弦月岛并取信，正文 139 字。第四、五次卡在沙月城东行，门落在屏幕 (992,273)，点击未换图。未计投递或冷读',
+      '排期新增「一代桌面 · 标题页主标题更名与英文副标题」：主菜单标题更名为「罪终幻想之太阳的毁灭」，下方增加英文副标题「ECLIPSE OF THE SUN」，并同步更新退出确认提示文案。负责人为 Antigravity，待无头校验与窗口实机预览确认',
+      '代码里标题由「最终幻想录」改为「罪终幻想之太阳的毁灭」，字号由 74 改为 46。副标题节点实际显示为拉开字距的「E C L I P S E   O F   T H E   S U N」。退出确认改为「确定要退出《罪终幻想之太阳的毁灭》吗？」',
+      '排期随后新增「一代桌面 · 品牌统一与日蚀氛围/热更断点/弹窗动效升级」。project.godot 的项目名改为「罪终幻想之太阳的毁灭」。尾声页标题同步更名并加上英文副标题。制作人员面板首行改为「《罪终幻想之太阳的毁灭》（ECLIPSE OF THE SUN）· 2D 经典回合制 RPG」',
+      '新增 hd2d_panel_motion.gd（60 行）通用弹窗入场动效，研习院和公会弹窗各接入一行。热更新模拟增加第 6 场景断网续传，浮层增加可折叠的更新说明和断点续传重试。标题大气层增加日蚀纹章、左侧余烬金屑与标题金线流金扫光。负责人为 Antigravity，待无头回归校验与窗口实机预览确认',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-2018-tavern-mail5-title',
     version: 'game-2026-12-28',
     date: '2026-12-28',
