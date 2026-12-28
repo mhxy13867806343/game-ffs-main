@@ -286,10 +286,10 @@
             <div class="space-y-2">
               <div class="flex justify-between"><span class="text-gray-400">演示限回合上限 Y</span><span class="font-mono text-amber-300">{{ tlHudLimit }}</span></div>
               <input v-model.number="tlHudLimit" type="range" min="3" max="20" step="1" class="w-full accent-amber-400 cursor-pointer" />
-              <div class="flex justify-between"><span class="text-gray-400">剩余回合 X</span><span class="font-mono" :style="{ color: tlHudTone.color }">{{ tlHudRemaining }}</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">剩余回合 X</span><span class="battle-hud-value font-mono" :style="{ color: tlHudTone.color }">{{ tlHudRemaining }}</span></div>
               <input v-model.number="tlHudRemaining" type="range" :min="1" :max="tlHudLimit" step="1" class="w-full accent-rose-400 cursor-pointer" />
             </div>
-            <div class="p-3 rounded-lg border space-y-1.5" :style="{ borderColor: tlHudTone.color + '66', background: tlHudTone.bg }">
+            <div class="battle-hud-preview p-3 rounded-lg border space-y-1.5" :style="{ borderColor: tlHudTone.color + '66', background: tlHudTone.bg }">
               <div class="text-[10px] text-gray-400">左上角回合指示器预览（§5）</div>
               <div class="font-mono font-bold text-sm" :style="{ color: tlHudTone.color }">
                 决战剩余：{{ tlHudRemaining }} / {{ tlHudLimit }} {{ tlHudTone.label }}
@@ -1372,7 +1372,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
                   ? 'bg-cyan-950/40 border-cyan-400/80 shadow-md shadow-cyan-900/30'
                   : 'bg-slate-900/80 border-slate-800'"
               >
-                <div class="flex items-center justify-between">
+                <div class="battle-unit-head flex items-center justify-between">
                   <div class="flex items-center gap-2">
                     <span class="text-base">{{ unit.icon }}</span>
                     <span class="font-bold text-gray-200">{{ unit.name }}</span>
@@ -1393,7 +1393,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
                     </span>
                     <button
                       type="button"
-                      class="px-1.5 py-0.5 rounded text-[10px] bg-slate-800 hover:bg-slate-700 text-gray-300 border border-slate-700 cursor-pointer"
+                      class="battle-status-button px-1.5 py-0.5 rounded text-[10px] bg-slate-800 hover:bg-slate-700 text-gray-300 border border-slate-700 cursor-pointer"
                       @click="cycleUnitStatus(unit)"
                     >
                       状态: {{ unit.status }}
@@ -3117,7 +3117,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             </span>
             <button
               type="button"
-              class="text-[10px] text-gray-400 hover:text-cyan-300 cursor-pointer"
+              class="studio-reset-button text-[10px] text-gray-400 hover:text-cyan-300 cursor-pointer"
               @click="resetOverdriveParams"
             >
               重置参数
@@ -3784,6 +3784,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
 </template>
 
 <script setup lang="ts">
+import '@/vble/styles/core-interactions.css'
 import { ref, computed, onUnmounted , onMounted, watch} from 'vue'
 import { extractStudioAnchorFromHash, STUDIO_TAB_EVENT } from '../utils/studioAnchor'
 import { useMessage } from 'naive-ui'
@@ -6340,6 +6341,42 @@ const slime3Contracts = [
   }
   .sub-src-tabs > .n-button {
     flex-shrink: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .studio-reset-button {
+    flex-shrink: 0;
+    white-space: nowrap;
+    margin-left: 0.5rem;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  /* 保留文档中的 HUD 色阶，浅色模式下使用深色预览底 */
+  .battle-tactics-page .battle-hud-preview {
+    background: #0f172a !important;
+  }
+  .battle-tactics-page .battle-hud-preview > div:not(:nth-child(2)) {
+    color: #e2e8f0 !important;
+    -webkit-text-fill-color: #e2e8f0 !important;
+  }
+  .battle-tactics-page .battle-hud-value {
+    color: #78350f !important;
+    -webkit-text-fill-color: #78350f !important;
+  }
+}
+@media (max-width: 640px) {
+  .battle-unit-head {
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+  .battle-unit-head > * {
+    max-width: 100%;
+  }
+  .battle-status-button {
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 }
 </style>

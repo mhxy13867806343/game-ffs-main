@@ -146,14 +146,22 @@
   <!-- 模式三：全局悬浮吸附展开式 (Floating Mode) -->
   <aside
     v-else
+    ref="floatingRef"
     class="share-fab fixed left-3 bottom-8 z-[9999] select-none flex flex-col items-start gap-2"
+    :class="{
+      'share-fab-compact': isVbleRoute && !isManualRoute,
+      'share-fab-yield': yielding && !isOpen
+    }"
+    :style="lift ? { transform: 'translateY(-' + lift + 'px)' } : undefined"
     aria-label="一键社交分享工具栏"
   >
     <!-- 展开后的分享面板 -->
     <transition name="share-slide">
       <div
         v-if="isOpen"
-        class="bg-[#101726]/95 backdrop-blur-xl border border-cyan-500/40 rounded-2xl p-3.5 shadow-[0_10px_35px_rgba(0,0,0,0.7),0_0_20px_rgba(6,182,212,0.25)] flex flex-col gap-3 min-w-[280px] max-w-[340px]"
+        ref="panelRef"
+        class="share-floating-panel bg-[#101726]/95 backdrop-blur-xl border border-cyan-500/40 rounded-2xl p-3.5 shadow-[0_10px_35px_rgba(0,0,0,0.7),0_0_20px_rgba(6,182,212,0.25)] flex flex-col gap-3 min-w-[280px] max-w-[340px]"
+        :style="panelShift ? { position: 'relative', left: -panelShift + 'px' } : undefined"
       >
         <div class="flex items-center justify-between pb-2 border-b border-white/10 text-xs">
           <span class="font-bold text-cyan-300 flex items-center gap-1.5">
@@ -242,7 +250,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount, nextTick, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import QRCode from 'qrcode'
 import 'social-share.js/dist/css/share.min.css'
@@ -322,6 +330,9 @@ function toggleWechatQr() {
 
 function toggleShare() {
   isOpen.value = !isOpen.value
+  if (isOpen.value && isVbleRoute.value && !isManualRoute.value) {
+    lift.value = 0
+  }
   if (isOpen.value && !wechatQrCodeUrl.value) {
     generateWechatQr()
   }
@@ -382,8 +393,148 @@ async function copyCurrentUrl() {
   }
 }
 
+const floatingRef = ref<HTMLElement | null>(null)
+const panelRef = ref<HTMLElement | null>(null)
+const isVbleRoute = computed(() => route.path === '/vble' || route.path.startsWith('/vble/'))
+const isManualRoute = computed(() => route.name === 'VbleAdventureManual')
+const yielding = ref(false)
+const lift = ref(0)
+const panelShift = ref(0)
+let shareFrame = 0
+let shareObserver: MutationObserver | null = null
+
+type ShareBox = { left: number; top: number; right: number; bottom: number }
+function intersects(a: ShareBox, b: ShareBox, gap = 0) {
+  return a.left < b.right + gap && a.right > b.left - gap && a.top < b.bottom + gap && a.bottom > b.top - gap
+}
+
+function updateFloatingShare() {
+  shareFrame = 0
+  const floating = floatingRef.value
+  if (!floating || props.mode !== 'floating') return
+
+  // Keep the opened manual panel clear of the right-hand dock without moving its trigger.
+  const panel = panelRef.value
+  const dock = document.querySelector<HTMLElement>('[aria-label="右侧快捷功能悬浮栏"]')
+  let shift = 0
+  if (panel && isManualRoute.value && dock) {
+    const d = dock.getBoundingClientRect()
+    // Use layout widths so the opening scale animation does not affect the final clearance.
+    const f = floating.getBoundingClientRect()
+    const right = f.right - parseFloat(getComputedStyle(floating).paddingRight || '0')
+    const top = f.top + panel.offsetTop
+    const original = { left: right - panel.offsetWidth, right, top, bottom: top + panel.offsetHeight }
+    if (d.width && d.height && getComputedStyle(dock).display !== 'none' && intersects(original, d, 8)) {
+      shift = Math.max(0, Math.ceil(original.right - d.left + 8))
+    }
+  }
+  panelShift.value = shift
+
+  if (!isVbleRoute.value || isManualRoute.value) {
+    yielding.value = false
+    lift.value = 0
+    return
+  }
+  if (isOpen.value) return
+
+  const trigger = floating.querySelector<HTMLElement>('.share-fab-trigger')
+  if (!trigger) return
+  const t = trigger.getBoundingClientRect()
+  const base = { left: t.left, right: t.right, top: t.top + lift.value, bottom: t.bottom + lift.value }
+
+  const footer = document.querySelector<HTMLElement>('.vble-layout > footer')
+  if (footer) {
+    const f = footer.getBoundingClientRect()
+    if (f.height && f.top < base.bottom + 8) {
+      yielding.value = true
+      lift.value = 0
+      return
+    }
+  }
+
+  const obstacles: ShareBox[] = []
+  const root = document.querySelector('.vble-layout')
+  if (root) {
+    for (const el of root.querySelectorAll<HTMLElement>('a, button, input, select, textarea, summary, [role="button"], [role="tab"], .social-share')) {
+      const r = el.getBoundingClientRect()
+      if (!r.width || !r.height || r.bottom < 0 || r.top > window.innerHeight) continue
+      if (r.right < base.left - 4 || r.left > base.right + 4) continue
+      const cs = getComputedStyle(el)
+      if (cs.visibility === 'hidden' || cs.display === 'none') continue
+      // Ignore controls scrolled out of an internal clipping container.
+      let left = r.left, right = r.right, top = r.top, bottom = r.bottom
+      for (let p = el.parentElement; p && p !== root; p = p.parentElement) {
+        const ps = getComputedStyle(p)
+        if (ps.overflowX !== 'visible' || ps.overflowY !== 'visible') {
+          const pr = p.getBoundingClientRect()
+          if (ps.overflowX !== 'visible') { left = Math.max(left, pr.left); right = Math.min(right, pr.right) }
+          if (ps.overflowY !== 'visible') { top = Math.max(top, pr.top); bottom = Math.min(bottom, pr.bottom) }
+        }
+      }
+      if (right > left && bottom > top) obstacles.push({ left, right, top, bottom })
+    }
+  }
+
+  const header = document.querySelector<HTMLElement>('.vble-layout > header')
+  const minTop = (header?.getBoundingClientRect().bottom ?? 0) + 8
+  const dockRect = dock?.getBoundingClientRect()
+  let chosen: number | null = null
+  for (const offset of [0, 56, 112, 168]) {
+    const box = { left: base.left, right: base.right, top: base.top - offset, bottom: base.bottom - offset }
+    if (box.top < minTop) break
+    if (dockRect && dockRect.width && dockRect.height && intersects(box, dockRect, 4)) continue
+    if (!obstacles.some(o => intersects(box, o, 4))) {
+      chosen = offset
+      break
+    }
+  }
+  yielding.value = chosen === null
+  lift.value = chosen ?? 0
+}
+
+function scheduleFloatingShare() {
+  if (props.mode !== 'floating' || shareFrame) return
+  shareFrame = window.requestAnimationFrame(updateFloatingShare)
+}
+
+function onShareKeydown(e: KeyboardEvent) {
+  if (props.mode === 'floating' && e.key === 'Escape' && isOpen.value) {
+    isOpen.value = false
+    showWechatQr.value = false
+    floatingRef.value?.querySelector<HTMLElement>('.share-fab-trigger')?.focus()
+  }
+}
+
 onMounted(() => {
   generateWechatQr()
+  if (props.mode === 'floating') {
+    window.addEventListener('scroll', scheduleFloatingShare, { passive: true, capture: true })
+    window.addEventListener('resize', scheduleFloatingShare)
+    window.addEventListener('keydown', onShareKeydown)
+    shareObserver = new MutationObserver(scheduleFloatingShare)
+    shareObserver.observe(document.body, { childList: true, subtree: true })
+    scheduleFloatingShare()
+  }
+})
+
+onBeforeUnmount(() => {
+  if (shareFrame) window.cancelAnimationFrame(shareFrame)
+  shareObserver?.disconnect()
+  window.removeEventListener('scroll', scheduleFloatingShare, true)
+  window.removeEventListener('resize', scheduleFloatingShare)
+  window.removeEventListener('keydown', onShareKeydown)
+})
+
+watch([isOpen, showWechatQr, () => route.fullPath], async () => {
+  await nextTick()
+  scheduleFloatingShare()
+})
+
+watch(() => route.fullPath, () => {
+  if (props.mode === 'floating') {
+    isOpen.value = false
+    showWechatQr.value = false
+  }
 })
 
 watch(
@@ -550,6 +701,69 @@ watch(
 }
 :deep(.icon-google:hover) {
   background: #db4437 !important;
+}
+
+/* 时空之轮页面：平板和桌面端同样收成紧凑图标，减少对正文和控件的遮挡 */
+@media screen and (min-width: 641px) {
+  .share-fab.share-fab-compact {
+    bottom: 1.25rem;
+  }
+  .share-fab-compact .share-fab-trigger {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+  }
+  .share-fab-compact .share-fab-label,
+  .share-fab-compact .share-fab-count {
+    display: none;
+  }
+}
+
+.share-fab.share-fab-yield {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.share-fab .share-floating-panel {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 340px;
+  max-width: calc(100vw - 24px);
+}
+
+@media screen and (min-width: 768px) {
+  .share-fab .share-floating-panel {
+    max-width: calc(100vw - 94px);
+  }
+}
+
+.share-fab-trigger:focus-visible {
+  outline: 3px solid #0e7490;
+  outline-offset: 3px;
+}
+
+/* 矮屏：微信二维码放入面板内，面板可滚动，避免二维码超出视口顶部 */
+@media screen and (max-height: 735px) {
+  .share-fab .share-floating-panel {
+    max-height: calc(100vh - 150px);
+    max-height: calc(100dvh - 150px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .share-fab .share-floating-panel > * {
+    flex-shrink: 0;
+  }
+  .share-fab .share-floating-panel .wechat-trigger-wrapper {
+    position: static;
+  }
+  .share-fab .share-floating-panel .wechat-popover {
+    position: static;
+    transform: none;
+    margin: 0;
+    animation: none;
+  }
 }
 
 /* 移动端：悬浮「一键分享」收成小圆钮，只显示图标，减少遮挡正文与底部控件；桌面端保持原样 */

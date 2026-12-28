@@ -179,7 +179,7 @@
         <div class="flex items-start sm:items-center gap-2">
           <span class="text-xl">📜</span>
           <div>
-            <div class="flex items-center gap-2">
+            <div class="armory-wrap-row flex items-center gap-2">
               <span class="font-bold text-gray-100">{{ activeHeroJobRule.name }}</span>
               <n-tag size="tiny" type="warning">{{ activeHeroJobRule.role }}</n-tag>
               <n-tag v-if="activeHeroJobRule.canDualWield" size="tiny" type="error">天然二刀流</n-tag>
@@ -244,12 +244,12 @@
             :class="activeHero.loadout.weapon ? 'border-amber-500/60 shadow-[0_0_12px_rgba(245,158,11,0.2)]' : 'border-slate-800 hover:border-slate-700'"
             @click="activeHero.loadout.weapon ? openItemInspector(activeHero.loadout.weapon) : openSlotPicker('weapon')"
           >
-            <div class="flex items-center justify-between mb-1.5">
+            <div class="armory-slot-head flex items-center justify-between mb-1.5">
               <div class="flex items-center gap-2">
                 <span class="text-lg">🗡️</span>
                 <span class="text-xs font-bold text-gray-200">主手武器 (Main Weapon)</span>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="armory-slot-actions flex items-center gap-2">
                 <n-tag v-if="activeHero.loadout.weapon" size="tiny" type="warning">{{ activeHero.loadout.weapon.typeName }}</n-tag>
                 <n-button v-if="activeHero.loadout.weapon" size="tiny" quaternary type="info" @click.stop="openItemInspector(activeHero.loadout.weapon)">
                   🔍 立绘详情
@@ -277,12 +277,12 @@
             :class="activeHero.loadout.offhand ? 'border-blue-500/60 shadow-[0_0_12px_rgba(59,130,246,0.2)]' : 'border-slate-800 hover:border-slate-700'"
             @click="activeHero.loadout.offhand ? openItemInspector(activeHero.loadout.offhand) : openSlotPicker('offhand')"
           >
-            <div class="flex items-center justify-between mb-1.5">
+            <div class="armory-slot-head flex items-center justify-between mb-1.5">
               <div class="flex items-center gap-2">
                 <span class="text-lg">🛡️</span>
                 <span class="text-xs font-bold text-gray-200">副手装具 (Off-hand / Shield)</span>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="armory-slot-actions flex items-center gap-2">
                 <n-tag v-if="activeHero.loadout.offhand" size="tiny" type="info">{{ activeHero.loadout.offhand.typeName }}</n-tag>
                 <n-button v-if="activeHero.loadout.offhand" size="tiny" quaternary type="info" @click.stop="openItemInspector(activeHero.loadout.offhand)">
                   🔍 立绘详情
@@ -310,12 +310,12 @@
             :class="activeHero.loadout.head ? 'border-purple-500/60 shadow-[0_0_12px_rgba(168,85,247,0.2)]' : 'border-slate-800 hover:border-slate-700'"
             @click="activeHero.loadout.head ? openItemInspector(activeHero.loadout.head) : openSlotPicker('head')"
           >
-            <div class="flex items-center justify-between mb-1.5">
+            <div class="armory-slot-head flex items-center justify-between mb-1.5">
               <div class="flex items-center gap-2">
                 <span class="text-lg">🪖</span>
                 <span class="text-xs font-bold text-gray-200">头部防具 (Headgear / Ribbon)</span>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="armory-slot-actions flex items-center gap-2">
                 <n-tag v-if="activeHero.loadout.head" size="tiny" type="default">{{ activeHero.loadout.head.typeName }}</n-tag>
                 <n-button v-if="activeHero.loadout.head" size="tiny" quaternary type="info" @click.stop="openItemInspector(activeHero.loadout.head)">
                   🔍 立绘详情
@@ -343,12 +343,12 @@
             :class="activeHero.loadout.body ? 'border-emerald-500/60 shadow-[0_0_12px_rgba(16,185,129,0.2)]' : 'border-slate-800 hover:border-slate-700'"
             @click="activeHero.loadout.body ? openItemInspector(activeHero.loadout.body) : openSlotPicker('body')"
           >
-            <div class="flex items-center justify-between mb-1.5">
+            <div class="armory-slot-head flex items-center justify-between mb-1.5">
               <div class="flex items-center gap-2">
                 <span class="text-lg">🥋</span>
                 <span class="text-xs font-bold text-gray-200">身体防具 (Body Armor / Robe)</span>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="armory-slot-actions flex items-center gap-2">
                 <n-tag v-if="activeHero.loadout.body" size="tiny" type="success">{{ activeHero.loadout.body.typeName }}</n-tag>
                 <n-button v-if="activeHero.loadout.body" size="tiny" quaternary type="info" @click.stop="openItemInspector(activeHero.loadout.body)">
                   🔍 立绘详情
@@ -376,12 +376,12 @@
             :class="activeHero.loadout.accessory ? 'border-rose-500/60 shadow-[0_0_12px_rgba(244,63,94,0.2)]' : 'border-slate-800 hover:border-slate-700'"
             @click="activeHero.loadout.accessory ? openItemInspector(activeHero.loadout.accessory) : openSlotPicker('accessory')"
           >
-            <div class="flex items-center justify-between mb-1.5">
+            <div class="armory-slot-head flex items-center justify-between mb-1.5">
               <div class="flex items-center gap-2">
                 <span class="text-lg">💍</span>
                 <span class="text-xs font-bold text-gray-200">特殊饰品 (Accessory / Ring)</span>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="armory-slot-actions flex items-center gap-2">
                 <n-tag v-if="activeHero.loadout.accessory" size="tiny" type="error">{{ activeHero.loadout.accessory.typeName }}</n-tag>
                 <n-button v-if="activeHero.loadout.accessory" size="tiny" quaternary type="info" @click.stop="openItemInspector(activeHero.loadout.accessory)">
                   🔍 立绘详情
@@ -593,7 +593,7 @@
         <div class="flex items-center gap-2">
           <span class="text-xl">⚔️</span>
           <div>
-            <h3 class="text-base font-bold text-gray-100 flex items-center gap-2">
+            <h3 class="armory-wrap-row text-base font-bold text-gray-100 flex items-center gap-2">
               <span>二刀流双持双武法则与源氏护手验算工坊 (Dual Wield Studio)</span>
               <n-tag size="tiny" type="warning" round>dual_wield_rules.gd</n-tag>
             </h3>
@@ -764,7 +764,7 @@
         <div class="flex items-center gap-2">
           <span class="text-xl">🏛️</span>
           <div>
-            <h3 class="text-base font-bold text-gray-100 flex items-center gap-2">
+            <h3 class="armory-wrap-row text-base font-bold text-gray-100 flex items-center gap-2">
               <span>{{ sealedAltarWeaponIds.length }}大封印神兵解封契约与战时追加追击验算工坊 (Sealed Weapons Studio)</span>
               <n-tag size="tiny" type="warning" round>sealed_weapon_rules.gd</n-tag>
             </h3>
@@ -951,7 +951,7 @@
         <div class="flex items-center gap-2">
           <span class="text-xl">🌈</span>
           <div>
-            <h3 class="text-base font-bold text-gray-100 flex items-center gap-2">
+            <h3 class="armory-wrap-row text-base font-bold text-gray-100 flex items-center gap-2">
               <span>极罕彩虹尾巴终极神兵契约与换装投影工坊 (Rainbow Tail Weapons Studio)</span>
               <n-tag size="tiny" type="info" round>tail_weapon_rules.gd</n-tag>
             </h3>
@@ -1148,7 +1148,7 @@
         <div class="flex items-center gap-2">
           <span class="text-xl">👑</span>
           <div>
-            <h3 class="text-base font-bold text-gray-100 flex items-center gap-2">
+            <h3 class="armory-wrap-row text-base font-bold text-gray-100 flex items-center gap-2">
               <span>主角本命神兵契约与角色专属验算工坊 (Personal Exclusive Weapons Studio)</span>
               <n-tag size="tiny" type="error" round>personal_equipment_rules.gd</n-tag>
             </h3>
@@ -1501,7 +1501,7 @@
                 <div class="text-lg sm:text-xl font-black text-purple-400 font-mono mt-1">
                   +{{ calculatedRefinedAttackPower.toLocaleString() }}
                 </div>
-                <div class="text-[9px] text-purple-500/80 mt-0.5">淬火与谐波总附加</div>
+                <div class="armory-telemetry-purple text-[9px] text-purple-500/80 mt-0.5">淬火与谐波总附加</div>
               </div>
 
               <div class="p-3.5 rounded-xl bg-slate-950/80 border border-amber-500/20">
@@ -1509,7 +1509,7 @@
                 <div class="text-lg sm:text-xl font-black text-amber-400 font-mono mt-1">
                   {{ calculatedCritDamageMultiplier }}
                 </div>
-                <div class="text-[9px] text-amber-500/80 mt-0.5">词缀相干性加权</div>
+                <div class="armory-telemetry-amber text-[9px] text-amber-500/80 mt-0.5">词缀相干性加权</div>
               </div>
 
               <div class="p-3.5 rounded-xl bg-slate-950/80 border border-emerald-500/20">
@@ -1517,7 +1517,7 @@
                 <div class="text-lg sm:text-xl font-black text-emerald-400 font-mono mt-1">
                   {{ calculatedReforgeSuccessChance }}
                 </div>
-                <div class="text-[9px] text-emerald-500/80 mt-0.5">防爆护身符增益后</div>
+                <div class="armory-telemetry-emerald text-[9px] text-emerald-500/80 mt-0.5">防爆护身符增益后</div>
               </div>
 
               <div class="p-3.5 rounded-xl bg-slate-950/80 border border-cyan-500/20">
@@ -1525,7 +1525,7 @@
                 <div class="text-base sm:text-lg font-black text-cyan-400 font-mono mt-1">
                   {{ calculatedRuneTier }}
                 </div>
-                <div class="text-[9px] text-cyan-500/80 mt-0.5">太古神殿评阶</div>
+                <div class="armory-telemetry-cyan text-[9px] text-cyan-500/80 mt-0.5">太古神殿评阶</div>
               </div>
             </div>
 
@@ -1555,7 +1555,7 @@
           </div>
 
           <!-- 快捷操作按钮 -->
-          <div class="flex gap-2">
+          <div class="armory-forge-actions flex gap-2">
             <button
               type="button"
               class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white font-bold text-xs shadow-lg shadow-purple-600/30 transition-all cursor-pointer flex items-center justify-center gap-1.5"
@@ -1578,7 +1578,7 @@
 
       <!-- 五阶段符文锻造推演终端 -->
       <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
-        <div class="flex items-center justify-between">
+        <div class="armory-terminal-head flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="text-lg">💻</span>
             <h3 class="text-sm font-bold text-white font-mono uppercase">太古符文锻造控制台 (Ancient Rune Forge Terminal)</h3>
@@ -1976,19 +1976,19 @@
           v-for="item in displayedCatalogItems"
           :key="item.id"
           class="bg-[#121626]/90 border rounded-xl p-4 shadow-lg flex flex-col justify-between transition-all cursor-pointer relative group"
-          :class="isHeroEquippable(activeHero, item) ? 'border-slate-800 hover:border-amber-400/70 hover:shadow-[0_0_15px_rgba(245,158,11,0.2)]' : 'border-red-900/30 opacity-70 bg-slate-950/40'"
+          :class="isHeroEquippable(activeHero, item) ? 'border-slate-800 hover:border-amber-400/70 hover:shadow-[0_0_15px_rgba(245,158,11,0.2)]' : 'armory-unavailable border-red-900/30 opacity-70 bg-slate-950/40'"
           @click="openItemInspector(item)"
         >
           <div>
             <!-- 头部：图标 + 名字 + 稀有度 + 职业适配徽标 -->
-            <div class="flex items-start justify-between gap-2 mb-2">
+            <div class="armory-item-head flex items-start justify-between gap-2 mb-2">
               <div class="flex items-center gap-2">
                 <span class="text-xl filter drop-shadow">{{ item.icon }}</span>
                 <div>
                   <div class="font-bold text-gray-100 text-sm group-hover:text-amber-300 transition-colors">
                     {{ item.name }}
                   </div>
-                  <div class="text-[10px] text-amber-500 font-mono">{{ item.rarityText }}</div>
+                  <div class="armory-rarity text-[10px] text-amber-500 font-mono">{{ item.rarityText }}</div>
                 </div>
               </div>
 
@@ -2870,6 +2870,7 @@
 </template>
 
 <script setup lang="ts">
+import '@/vble/styles/core-interactions.css'
 import { ref, computed, onMounted } from 'vue'
 import { useMessage } from 'naive-ui'
 import {
@@ -5321,6 +5322,97 @@ const jobSwitchResult = computed(() => {
   }
   .armory-src-head .src-tabs-strip > button {
     flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+.armory-page .armory-unavailable {
+  opacity: 1;
+  border-style: dashed;
+}
+@media (max-width: 640px) {
+  .armory-wrap-row {
+    flex-wrap: wrap;
+    gap: 0.375rem 0.5rem;
+  }
+  .armory-wrap-row > :deep(.n-tag) {
+    flex-shrink: 0;
+    max-width: 100%;
+  }
+  .armory-forge-actions {
+    flex-wrap: wrap;
+  }
+  .armory-forge-actions > button:first-child {
+    flex: 1 1 100%;
+  }
+  .armory-forge-actions > button:last-child {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+  .armory-terminal-head {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .armory-terminal-head > div:first-child {
+    min-width: 0;
+  }
+  .armory-terminal-head > div:last-child {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .armory-item-head {
+    flex-wrap: wrap;
+  }
+  .armory-item-head > div:first-child {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .armory-item-head > div:last-child {
+    align-items: flex-start;
+    max-width: 100%;
+  }
+}
+@media (prefers-color-scheme: light) {
+  .armory-page .armory-rarity,
+  .armory-page .armory-telemetry-amber { color: #92400e !important; -webkit-text-fill-color: #92400e !important; }
+  .armory-page .armory-telemetry-purple { color: #6b21a8 !important; -webkit-text-fill-color: #6b21a8 !important; }
+  .armory-page .armory-telemetry-emerald { color: #065f46 !important; -webkit-text-fill-color: #065f46 !important; }
+  .armory-page .armory-telemetry-cyan { color: #155e75 !important; -webkit-text-fill-color: #155e75 !important; }
+}
+@media (prefers-color-scheme: dark) {
+  .armory-page .armory-telemetry-purple { color: #d8b4fe !important; -webkit-text-fill-color: #d8b4fe !important; }
+}
+
+/* 移动端：多列表格保持可读列宽，在自身容器内横向滚动 */
+@media (max-width: 767px) {
+  .overflow-x-auto > table:has(tr > :nth-child(3)) {
+    min-width: max(100%, 640px);
+  }
+  .overflow-x-auto:has(> table:has(tr > :nth-child(3))) {
+    max-width: 100%;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 640px) {
+  .armory-slot-head {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .armory-slot-head > div:first-child {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .armory-slot-actions {
+    flex-wrap: wrap;
+    max-width: 100%;
+    width: 100%;
+  }
+  .armory-slot-actions > :deep(.n-tag),
+  .armory-slot-actions > :deep(.n-button) {
+    flex-shrink: 0;
+    max-width: 100%;
     white-space: nowrap;
   }
 }
