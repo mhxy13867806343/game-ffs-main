@@ -223,6 +223,49 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-1ef8d7cf4',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 14:36：记录回顾鼠标确认、双模式继承冷读和神殿重试断点',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 14:36:28 +0800（上海时间）的本地提交 1ef8d7cf4「一代1231 · 记录回顾鼠标确认、双模式继承冷读和神殿重试断点」整理。该提交只修改 docs/GEN1_1231_PROGRESS.md，尚未推送到游戏仓库的 origin。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-28 14:36:28 +0800（上海时间）提交 1ef8d7cf4，涉及 1 个文件（M 1），共新增 11 行、删除 2 行',
+      '09 回顾弹窗：向根窗口按弹窗偏移先移动再按下、松开后，确认按钮收到事件，进入大陆唯一匹配第 17 槽，原档未动；记录写明无需改游戏',
+      '09 预置普通和梦魇继承冷读已核：两种模式均保留正确开关、二周目、通关 1 次和清除星标；未计自然通关继承',
+      '10 旧档失败还原、再战胜利已核。五人均为 freelancer，未转职不获 AP，实测四人各获 119 经验，AP 全部不变，保留游戏规则',
+      'docs/GEN1_1231_PROGRESS.md 新增「2026-12-28 14:36 上海时间 · 09–10」小节，下一批对未转职标志与零 AP 单独断言，接续复盘和返图防重',
+      '该提交尚未推送到 origin。configs/ 没有新变化。《冒险手册》源文件没有变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-34697a7c5',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 14:30：记录锁档拦截及跨周目筛选定位、对照专项',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 14:30:35 +0800（上海时间）的本地提交 34697a7c5「一代1231 · 记录锁档拦截及跨周目筛选定位、对照专项」整理。该提交只修改 docs/GEN1_1231_PROGRESS.md，尚未推送到游戏仓库的 origin。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-28 14:30:35 +0800（上海时间）提交 34697a7c5，涉及 1 个文件（M 1），共新增 11 行、删除 2 行',
+      '08 存档保护：第 17 槽上锁后，单删、含首尾槽的混删、菜单覆盖及整表导入均返回锁定错误，内存列表和文件摘要未变',
+      '09 存读档定位：日期倒序下的对照，以及四种排序、星标和周目筛选、滚动、关键词定位后按回车进入，已核；回顾弹窗的模拟点击未触发确认，回车通过不计鼠标通过',
+      'docs/GEN1_1231_PROGRESS.md 新增「2026-12-28 14:30 上海时间 · 08–09」小节，下一批定位回顾弹窗点击，再核对普通、梦魇继承及 10 战报重试',
+      '该提交尚未推送到 origin。configs/ 没有新变化。《冒险手册》源文件没有变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-206845bfc',
     version: 'game-2026-12-28',
     date: '2026-12-28',
