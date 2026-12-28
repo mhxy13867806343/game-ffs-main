@@ -270,3 +270,44 @@
 @media (prefers-color-scheme: light) {
   .systems-page .text-emerald-400 { color: #065f46 !important; -webkit-text-fill-color: #065f46 !important; }
 }
+
+/* 复测补充：道具页亮色当前页码、道具/画廊/首页渐变按钮的对比度 */
+@media (prefers-color-scheme: light) {
+  .items-page .items-pagination-control[aria-current="page"] {
+    color: #1e40af !important;
+    -webkit-text-fill-color: #1e40af !important;
+  }
+}
+.items-page .n-button.n-button--primary-type.bg-gradient-to-r.from-teal-500,
+.home-portal .n-button.n-button--primary-type.bg-gradient-to-r.from-indigo-500 {
+  background-image: none !important;
+  background-color: #0f766e !important;
+  --n-color: #0f766e !important;
+  --n-color-hover: #115e59 !important;
+  --n-color-pressed: #115e59 !important;
+  --n-color-focus: #0f766e !important;
+}
+.items-page .n-button.n-button--primary-type.bg-gradient-to-r.from-teal-500:hover,
+.home-portal .n-button.n-button--primary-type.bg-gradient-to-r.from-indigo-500:hover {
+  background-color: #115e59 !important;
+}
+.items-page .n-button.n-button--primary-type.bg-gradient-to-r.from-teal-500,
+.items-page .n-button.n-button--primary-type.bg-gradient-to-r.from-teal-500 .n-button__content,
+.items-page .n-button.n-button--primary-type.bg-gradient-to-r.from-teal-500 .n-button__icon,
+.home-portal .n-button.n-button--primary-type.bg-gradient-to-r.from-indigo-500,
+.home-portal .n-button.n-button--primary-type.bg-gradient-to-r.from-indigo-500 .n-button__content,
+.home-portal .n-button.n-button--primary-type.bg-gradient-to-r.from-indigo-500 .n-button__icon {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.items-page button.bg-gradient-to-r.from-cyan-500.to-blue-600,
+.gallery-page button.bg-gradient-to-r.from-amber-500.to-purple-600 {
+  background-image: none !important;
+  background-color: #155e75 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.items-page button.bg-gradient-to-r.from-cyan-500.to-blue-600:hover,
+.gallery-page button.bg-gradient-to-r.from-amber-500.to-purple-600:hover {
+  background-color: #164e63 !important;
+}
