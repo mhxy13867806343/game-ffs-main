@@ -64,7 +64,10 @@
               </button>
             </div>
           </div>
-          <div v-if="!filteredFiles.length" class="text-xs text-gray-500 p-3 text-center">没有匹配的文件</div>
+          <div v-if="!filteredFiles.length" class="text-xs text-gray-500 p-3 text-center space-y-2" role="status">
+            <div>没有匹配的文件</div>
+            <button type="button" class="configs-reset-search px-2.5 py-1 rounded-md text-[11px] font-bold border border-slate-700 bg-slate-800 text-cyan-300 hover:border-cyan-400 cursor-pointer" @click="keyword = ''">清空搜索</button>
+          </div>
         </div>
       </aside>
 
@@ -127,6 +130,7 @@ import { useMessage } from 'naive-ui'
 import { marked } from 'marked'
 import SocialShareBar from '@/components/SocialShareBar.vue'
 import { gameConfigFiles, type GameConfigFile } from '../data/gameConfigsData'
+import '@/vble/styles/core-interactions.css'
 
 const route = useRoute()
 const router = useRouter()

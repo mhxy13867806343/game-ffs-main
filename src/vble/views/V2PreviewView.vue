@@ -128,6 +128,7 @@
 </template>
 
 <script setup lang="ts">
+import '@/vble/styles/core-interactions.css'
 const timeline = [
   { era: '纪元 0 年', title: '一代结局', text: '混沌言昭死后，五人迎战太阳投下的影子。四人战死，索尔逃脱，双子获救。' },
   { era: '纪元 1–100 年', title: '晶能复兴', text: '始源晶石解密，光暗合流重建；研习院与公会转型星象联合学府。' },
