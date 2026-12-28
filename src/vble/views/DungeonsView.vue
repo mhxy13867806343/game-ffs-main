@@ -1068,6 +1068,7 @@
         <button
           v-for="t in tiers"
           :key="t.id"
+          type="button"
           :aria-pressed="selectedTier === t.id"
           class="px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold transition-all duration-200 border cursor-pointer select-none"
           :class="selectedTier === t.id
@@ -1227,7 +1228,7 @@
           >
             <span>{{ d.icon }}</span>
             <span>{{ d.name }}</span>
-            <n-tag size="tiny" :type="d.tagType" round>{{ d.difficulty }}</n-tag>
+            <n-tag size="tiny" :type="d.tagType" round class="dungeon-preset-tag" :class="{ 'dungeon-preset-tag-active': selectedDungeonPreset.id === d.id }">{{ d.difficulty }}</n-tag>
           </button>
         </div>
 
@@ -3299,6 +3300,7 @@ import { useMessage, type InputInst } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
 import { dungeonProgression } from '../config/dungeonProgression'
 import { usePagination } from '@/composables/usePagination'
+import '@/vble/styles/core-interactions.css'
 
 const message = useMessage()
 

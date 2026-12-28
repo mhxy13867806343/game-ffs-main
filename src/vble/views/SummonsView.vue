@@ -116,6 +116,7 @@
           v-for="cat in rankCategories"
           :key="cat.key"
           type="button"
+          :aria-pressed="activeRank === cat.key"
           class="px-3 py-1 rounded-lg text-xs font-medium transition-all"
           :class="activeRank === cat.key ? 'bg-cyan-600 text-white shadow-[0_0_10px_rgba(6,182,212,0.5)]' : 'bg-slate-800 text-gray-400 hover:text-gray-200'"
           @click="activeRank = cat.key"
@@ -209,6 +210,26 @@
             </button>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- 检索无结果空态 -->
+    <div
+      v-if="filteredSummons.length === 0"
+      role="status"
+      class="summons-empty-state p-6 text-center rounded-xl border border-slate-700 bg-slate-900/80"
+    >
+      <p class="text-base font-semibold text-gray-200">当前筛选下没有匹配的召唤兽</p>
+      <p class="text-sm text-gray-400 mt-2 break-words">
+        当前品级：{{ rankCategories.find(c => c.key === activeRank)?.label }}；关键词：{{ searchKeyword.trim() || '未设置' }}。
+        请调整上方品级或关键词后重试。
+      </p>
+      <div class="flex flex-wrap justify-center gap-3 mt-4">
+        <button
+          type="button"
+          class="summons-reset-filter px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-600 bg-slate-800 text-cyan-300 hover:border-cyan-400 cursor-pointer"
+          @click="resetSummonsFilters"
+        >重置筛选</button>
       </div>
     </div>
 
@@ -1942,6 +1963,7 @@
 import { ref, computed, onUnmounted } from 'vue'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
+import '@/vble/styles/core-interactions.css'
 
 const message = useMessage()
 const gameStore = useGameStore()
@@ -1949,6 +1971,10 @@ const gameStore = useGameStore()
 // 检索与筛选状态
 const activeRank = ref('all')
 const searchKeyword = ref('')
+const resetSummonsFilters = () => {
+  activeRank.value = 'all'
+  searchKeyword.value = ''
+}
 const selectedSummonId = ref('bahamut')
 const copiedCode = ref(false)
 
