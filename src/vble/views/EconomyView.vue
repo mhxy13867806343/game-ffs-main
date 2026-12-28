@@ -5288,5 +5288,6 @@ const manekiStackNote = computed(() =>
 }
 @media (prefers-color-scheme: dark) {
   .economy-page .eco-telemetry-purple { color: #d8b4fe !important; -webkit-text-fill-color: #d8b4fe !important; }
+  .economy-page .eco-telemetry-rose { color: #fda4af !important; -webkit-text-fill-color: #fda4af !important; }
 }
 </style>

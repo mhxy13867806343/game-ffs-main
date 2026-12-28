@@ -2575,7 +2575,7 @@
             <n-tag size="small" type="warning" round>res://scripts/combat/armory/</n-tag>
           </div>
           <div class="src-tabs-row flex flex-wrap items-center gap-2 max-w-full min-w-0">
-            <n-radio-group class="src-tabs-strip" v-model:value="activeAffixScriptTab" size="small">
+            <n-radio-group class="src-tabs-strip armory-affix-tabs" v-model:value="activeAffixScriptTab" size="small">
               <n-radio-button value="equilibrium_engine">词缀平衡引擎</n-radio-button>
               <n-radio-button value="rapid_fire">八连乱击总线</n-radio-button>
               <n-radio-button value="dual_wield_governor">二刀流仲裁器</n-radio-button>
@@ -5469,6 +5469,15 @@ const jobSwitchResult = computed(() => {
     flex-shrink: 0;
     max-width: 100%;
     white-space: nowrap;
+  }
+}
+
+/* 装备详情弹窗传送到页面根节点之外，单独保证亮色模式下选中词缀脚本页签的对比度 */
+@media (prefers-color-scheme: light) {
+  .armory-affix-tabs :deep(.n-radio-button--checked),
+  .armory-affix-tabs :deep(.n-radio-button--checked .n-radio__label) {
+    color: #1e40af !important;
+    -webkit-text-fill-color: #1e40af !important;
   }
 }
 </style>
