@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-2057-monster-rewards',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 21:02：未提交的怪物列表收益展示与栖息地数值分化',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 桌面工作区截至 2026-12-28 21:03（上海时间）尚未提交的排期、怪物列表和栖息地数值改动整理。该分支仍停在本地提交 bb2c121d9，没有新提交。排期写明待无头校验与窗口实机预览确认。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      '排期中「一代桌面 · 怪物列表全量扩充至 8,400+ 只与虚拟滚动升级」一行再次改写，新增独立「活动区域/地标」行与 12 格属性收益网格，突出经验 EXP、金币 G、职业点 AP，并写明回填主线首领真实收益、补齐 avis/fiend 译名、优化排序按钮与右上角开发齿轮避让。负责人为 Antigravity，待无头校验与窗口实机预览确认',
+      '未跟踪的 title_monster_list_panel.gd 由 1972 行增至 2051 行。卡片新增「活动区域：」一行',
+      '属性网格为 3 行 × 4 列：HP、MP、物攻、物防、魔攻、魔防、速度、精神、经验 EXP、金币 G、职业点 AP、逃跑。主线首领收益在原值为 0 时用剧情战数据回填',
+      'avis 译为「飞禽」，fiend 译为「妖魔」。排序按钮改为较大的 HD-2D 按钮，默认仍是等级升序',
+      '21:02 排期同一行又补上共享 habitat_stat_profile.gd，让战斗与图鉴实现万象怪物一怪一数值分化，并写明细化次元城/四季守卫梯度、修复右侧越界裁切',
+      '新增未跟踪文件 habitat_stat_profile.gd（157 行）。habitat_encounter.gd 和 title_monster_list_panel.gd 都改为调用它计算栖息地怪物属性与奖励。图鉴文件增至 2074 行。这些改动仍未提交',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-2052-monster-sort',
     version: 'game-2026-12-28',
     date: '2026-12-28',
