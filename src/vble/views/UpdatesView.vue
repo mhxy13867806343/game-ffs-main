@@ -223,6 +223,45 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-2112-shadow-commit',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 21:12：提交影乡传承、寄体首领奖励与族长回访记录',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 21:12:16（上海时间）的本地提交 ef5a985af「一代1231：核实影乡传承、寄体首领奖励与族长回访」整理。该提交只改了 docs/GEN1_1231_PROGRESS.md。提交尚未推送。',
+    highlights: [
+      '第 24 组用药与补给补上背包推荐及战中用药实走通过，待自然战后补给。第 25 组职业与魔法补上影乡六项传承实走通过，待自然精通',
+      '21:06 影乡与刃无传承小节随提交写入。影乡一条改为「与老族长交谈取得证言」，train9d 改为从织造城内自动档返大陆',
+      '新增 ninja3、ninja4 和 21:12 的 play30-c30ninja5.log。第 24 回合清掉最后的寄生体，未戴戒指实收 45000，408000→453000。忍者与盗贼解锁',
+      '第 30 槽 ch10_mysidia，大陆 (400,808)，暗队 34 级，846G，已归档到 archive30-ch10。二访目标余额差 597000',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2108-dev-data-studio',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 21:08：未提交的开发期数据工坊与热更新覆盖',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 桌面工作区截至 2026-12-28 21:18（上海时间）尚未提交的开发期数据工坊文件整理。该分支仍停在本地提交 bb2c121d9，没有新提交。排期和一代台账在这次核对中没有再改。这些文件仍在陆续写入。',
+    highlights: [
+      'game_state.gd 在开发辅助可用时挂上新增的 dev_data_hot_reload.gd。data_loader.gd 增加 res://local/dev_data_studio/overlay/，仅编辑器开发期优先读取覆盖表，导出包仍直读正式配置',
+      'dev_data_hot_reload.gd 共 127 行，监听 local/dev_data_studio/manifest.json。变更后清空静态表缓存；剧情管理器可用时还会重新读取剧情数据并刷新目录，然后提示已热更新开发数据',
+      'tools/dev_data_studio 新增 data_store.py（21:15:59 增至 1173 行）、widgets.py（21:17:07 增至 2194 行）、main.py（21:17:36 增至 619 行）、README.md、run.sh、launch.command，以及 21:15 新增的 project_locator.py（181 行，项目自动发现与设置持久化），以及 build_mac.py（118 行，打包独立 macOS .app 和 .dmg）。窗口标题为「罪终幻想 · 开发期数据工坊 (Dev Data Studio - 仅开发使用)」。README 写明仅限开发期，导出包不加载覆盖目录，发布前备份并支持回滚。这些改动仍未提交',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-2106-shadow-isle',
     version: 'game-2026-12-28',
     date: '2026-12-28',
