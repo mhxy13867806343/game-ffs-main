@@ -256,7 +256,7 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-3 gap-2.5 text-center font-mono bg-slate-900/90 p-3 rounded-lg border border-slate-800">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-center font-mono bg-slate-900/90 p-3 rounded-lg border border-slate-800">
             <div>
               <div class="text-[10px] text-gray-400">单次消耗 (Lv×50)</div>
               <div class="text-sm font-black text-amber-300">{{ gilTossSpent.toLocaleString() }} G</div>
@@ -274,7 +274,7 @@
           </div>
 
           <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
               <span class="text-gray-300 font-bold">🏪 商店 50% 向下取整回购铁律 (ECO-AC-01):</span>
               <span class="font-mono text-amber-300">购入价 {{ shopSamplePrice.toLocaleString() }} G → 回购价 {{ Math.floor(shopSamplePrice * 0.5).toLocaleString() }} G</span>
             </div>
@@ -2037,7 +2037,7 @@
                 <div class="text-lg font-black text-rose-400 font-mono mt-1">
                   {{ calculatedAetherNetValue.toLocaleString() }} <span class="text-xs font-normal">Gil</span>
                 </div>
-                <div class="text-[9px] text-rose-500/80 mt-0.5">通胀调和结算公允估价</div>
+                <div class="eco-telemetry-rose text-[9px] text-rose-500/80 mt-0.5">通胀调和结算公允估价</div>
               </div>
 
               <div class="p-3 rounded-lg bg-slate-950/80 border border-amber-500/20">
@@ -2045,7 +2045,7 @@
                 <div class="text-lg font-black text-amber-400 font-mono mt-1">
                   {{ calculatedFuturesExpectedYield.toLocaleString() }} <span class="text-xs font-normal">Gil</span>
                 </div>
-                <div class="text-[9px] text-amber-500/80 mt-0.5">跨次元掉期合约套利</div>
+                <div class="eco-telemetry-amber text-[9px] text-amber-500/80 mt-0.5">跨次元掉期合约套利</div>
               </div>
 
               <div class="p-3 rounded-lg bg-slate-950/80 border border-cyan-500/20">
@@ -2053,7 +2053,7 @@
                 <div class="text-lg font-black text-cyan-400 font-mono mt-1">
                   {{ calculatedHedgeEfficiency }}
                 </div>
-                <div class="text-[9px] text-cyan-500/80 mt-0.5">流动性池抗通胀韧性</div>
+                <div class="eco-telemetry-cyan text-[9px] text-cyan-500/80 mt-0.5">流动性池抗通胀韧性</div>
               </div>
 
               <div class="p-3 rounded-lg bg-slate-950/80 border border-purple-500/20">
@@ -2061,7 +2061,7 @@
                 <div class="text-lg font-black text-purple-400 font-mono mt-1">
                   {{ calculatedRiskSpread }}
                 </div>
-                <div class="text-[9px] text-purple-500/80 mt-0.5">杠杆平仓风险偏好度</div>
+                <div class="eco-telemetry-purple text-[9px] text-purple-500/80 mt-0.5">杠杆平仓风险偏好度</div>
               </div>
             </div>
 
@@ -2755,6 +2755,8 @@
 </template>
 
 <script setup lang="ts">
+import '@/vble/styles/core-interactions.css'
+
 const leg16Cases = [
   { label: '全部 bool', sample: '{ "pyramid": false, "tail_pink": true, "2111": false }', ok: true, verdict: '✅ 通过：集合完整、键精确匹配、每值都为 bool' },
   { label: '值为 1', sample: '{ "pyramid": 1 }', ok: false, verdict: '❌ 整份拒绝：1 不是 bool，在钱包、SQL、Story 写入前整份拒' },
@@ -3814,13 +3816,22 @@ const getCurrencyRateToGil = (curr: 'gil' | 'abp' | 'shard' | 'crystal'): number
   }
 }
 
+const normalizedSwapAmount = computed(() => {
+  const n = Number(swapAmount.value)
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0
+})
+
 const calculatedSwapResult = computed(() => {
+  const amount = normalizedSwapAmount.value
+  if (amount <= 0) {
+    return { netYield: 0, targetUnit: swapTargetCurrency.value.toUpperCase() }
+  }
   if (swapSourceCurrency.value === swapTargetCurrency.value) {
-    return { netYield: swapAmount.value, targetUnit: swapTargetCurrency.value.toUpperCase() }
+    return { netYield: amount, targetUnit: swapTargetCurrency.value.toUpperCase() }
   }
   const sourceRate = getCurrencyRateToGil(swapSourceCurrency.value)
   const targetRate = getCurrencyRateToGil(swapTargetCurrency.value)
-  const grossGil = swapAmount.value * sourceRate
+  const grossGil = amount * sourceRate
   const netGil = grossGil * 0.98 // 扣除 2% 商会手续费
   const yieldAmount = Math.floor(netGil / targetRate)
   return {
@@ -3981,16 +3992,21 @@ const executeCurrencySwap = () => {
     message.warning('源货币与目标货币相同，无需兑换！')
     return
   }
+  const amount = normalizedSwapAmount.value
+  if (amount < 1) {
+    message.warning('请输入有效的正整数兑换数量（至少为 1）！')
+    return
+  }
   const currentSourceStock = playerVault.value[swapSourceCurrency.value]
-  if (currentSourceStock < swapAmount.value) {
+  if (currentSourceStock < amount) {
     message.error(`金库库存不足！您当前仅有 ${currentSourceStock} ${swapSourceCurrency.value.toUpperCase()}`)
     return
   }
 
   const result = calculatedSwapResult.value
-  playerVault.value[swapSourceCurrency.value] -= swapAmount.value
+  playerVault.value[swapSourceCurrency.value] -= amount
   playerVault.value[swapTargetCurrency.value] += result.netYield
-  auctionLogs.value.unshift(`💱【外汇结算】成功将 ${swapAmount.value} ${swapSourceCurrency.value.toUpperCase()} 兑换为 ${result.netYield.toLocaleString()} ${result.targetUnit} (扣除 2% 商会手续费)`)
+  auctionLogs.value.unshift(`💱【外汇结算】成功将 ${amount} ${swapSourceCurrency.value.toUpperCase()} 兑换为 ${result.netYield.toLocaleString()} ${result.targetUnit} (扣除 2% 商会手续费)`)
   message.success(`跨界兑换成功！净获得 ${result.netYield.toLocaleString()} ${result.targetUnit}`)
 }
 
@@ -5241,5 +5257,36 @@ const manekiStackNote = computed(() =>
   flex: 0 0 auto;
   width: max-content;
   max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .economy-page :deep(.n-tag) {
+    max-width: 100%;
+    height: auto;
+    min-height: 24px;
+    padding: 4px 10px;
+    line-height: 1.35;
+    white-space: normal;
+  }
+  .economy-page :deep(.n-tag.n-tag--round) {
+    border-radius: 12px;
+  }
+  .economy-page :deep(.n-tag__content) {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .economy-page .eco-telemetry-rose { color: #9f1239 !important; -webkit-text-fill-color: #9f1239 !important; }
+  .economy-page .eco-telemetry-amber { color: #92400e !important; -webkit-text-fill-color: #92400e !important; }
+  .economy-page .eco-telemetry-cyan { color: #155e75 !important; -webkit-text-fill-color: #155e75 !important; }
+  .economy-page .eco-telemetry-purple { color: #6b21a8 !important; -webkit-text-fill-color: #6b21a8 !important; }
+}
+@media (prefers-color-scheme: dark) {
+  .economy-page .eco-telemetry-purple { color: #d8b4fe !important; -webkit-text-fill-color: #d8b4fe !important; }
 }
 </style>

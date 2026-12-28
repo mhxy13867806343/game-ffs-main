@@ -2,7 +2,7 @@
   <div class="armory-page p-3 sm:p-5 max-w-7xl mx-auto space-y-6">
     <!-- 头部横幅 -->
     <div class="text-center">
-      <n-tag type="warning" size="small" round class="mb-2">VBLE Armory Sandbox, Affix Equilibrium &amp; Stat Extremum Studio v2.2.334</n-tag>
+      <n-tag type="warning" size="small" round class="armory-hero-tag mb-2">VBLE Armory Sandbox, Affix Equilibrium &amp; Stat Extremum Studio v2.2.334</n-tag>
       <h1 class="text-2xl sm:text-3xl font-extrabold text-glow-amber mb-2">⚔️ 全域神装配装全息拓扑、四人队伍极意协同与伤害天花板穿透模拟工坊</h1>
       <p class="text-gray-400 max-w-3xl mx-auto text-xs sm:text-sm">
         支持光暗双队已收录主角独立配装、本命神兵契约，以及太古全域神兵附魔符文锻造、词缀洗练与太古共鸣升阶工坊！
@@ -899,7 +899,7 @@
 
         <!-- 命中与追击效果呈现 -->
         <div v-if="lastSealedAttackResult" class="p-3 bg-slate-900 rounded-lg border border-slate-800 space-y-2">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-1.5">
             <span class="text-xs font-bold text-gray-200">
               攻击结算分析：{{ lastSealedAttackResult.summary }}
             </span>
@@ -1096,7 +1096,7 @@
 
         <!-- 攻击与吸血/伤害结果呈现 -->
         <div v-if="lastTailActionResult" class="p-3 bg-slate-900 rounded-lg border border-slate-800 space-y-2">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-1.5">
             <span class="text-xs font-bold text-gray-200">
               动作结算分析：{{ lastTailActionResult.summary }}
             </span>
@@ -1282,7 +1282,7 @@
 
         <!-- 共鸣效果呈现 -->
         <div v-if="lastPersonalResonanceResult" class="p-3 bg-slate-900 rounded-lg border border-slate-800 space-y-2">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-1.5">
             <span class="text-xs font-bold text-gray-200">
               共鸣核验结论：{{ lastPersonalResonanceResult.summary }}
             </span>
@@ -1948,11 +1948,21 @@
         </div>
 
         <!-- 筛选切换 -->
-        <div class="flex items-center gap-2">
-          <n-switch v-model:value="showOnlyCompatible" size="small">
-            <template #checked>仅显示【{{ activeHero.name }}】可穿装备</template>
-            <template #unchecked>显示全库所有装备 (含限制项)</template>
-          </n-switch>
+        <div class="armory-filter-switch flex flex-wrap items-center gap-2 max-w-full">
+          <n-switch
+            v-model:value="showOnlyCompatible"
+            size="medium"
+            :aria-label="showOnlyCompatible ? '仅显示【' + activeHero.name + '】可穿装备' : '显示全库所有装备 (含限制项)'"
+          />
+          <span
+            role="button"
+            tabindex="0"
+            class="armory-filter-switch-label cursor-pointer select-none text-xs sm:text-sm font-semibold leading-snug"
+            :class="{ 'is-active': showOnlyCompatible }"
+            @click="showOnlyCompatible = !showOnlyCompatible"
+            @keydown.enter.prevent="showOnlyCompatible = !showOnlyCompatible"
+            @keydown.space.prevent="showOnlyCompatible = !showOnlyCompatible"
+          >{{ showOnlyCompatible ? '仅显示【' + activeHero.name + '】可穿装备' : '显示全库所有装备 (含限制项)' }}</span>
         </div>
       </div>
 
@@ -2196,7 +2206,7 @@
         <div v-if="activeHeroEquipmentComparison" class="p-3.5 bg-gradient-to-r from-slate-900/90 via-[#151c30] to-slate-900/90 rounded-xl border border-cyan-500/30 space-y-2 text-xs">
           <!-- 结构化拒绝提示 (unavailable) -->
           <div v-if="activeHeroEquipmentComparison.status === 'unavailable'" class="p-3 bg-rose-950/40 rounded-lg border border-rose-500/50 space-y-1.5">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-rose-300 font-bold flex items-center gap-1.5">
                 <span>🚫</span>
                 <span>【{{ activeHero.name }}】装备只读对比受阻（拒绝穿戴）：</span>
@@ -2560,12 +2570,12 @@
       <!-- Godot 4.6 LTS 源码展台 -->
       <div class="space-y-3 bg-slate-950/80 p-4 rounded-xl border border-slate-800">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
-          <div class="flex items-center gap-2">
+          <div class="armory-wrap-row flex flex-wrap items-center gap-2 min-w-0">
             <span class="text-xs font-bold text-gray-300 font-mono">GODOT 4.6 LTS ARMORY EQUILIBRIUM ENGINE</span>
             <n-tag size="small" type="warning" round>res://scripts/combat/armory/</n-tag>
           </div>
-          <div class="flex items-center gap-2">
-            <n-radio-group v-model:value="activeAffixScriptTab" size="small">
+          <div class="src-tabs-row flex flex-wrap items-center gap-2 max-w-full min-w-0">
+            <n-radio-group class="src-tabs-strip" v-model:value="activeAffixScriptTab" size="small">
               <n-radio-button value="equilibrium_engine">词缀平衡引擎</n-radio-button>
               <n-radio-button value="rapid_fire">八连乱击总线</n-radio-button>
               <n-radio-button value="dual_wield_governor">二刀流仲裁器</n-radio-button>
@@ -5286,20 +5296,37 @@ const jobSwitchResult = computed(() => {
   }
 }
 
-/* 移动端（≤640px）：长文本 n-tag（顶部版本标签、二刀流状态标签等）允许在卡片内换行，避免超出视口右侧 */
+/* 移动端（≤640px）：长文本 n-tag（顶部版本标签、二刀流状态标签等）允许在卡片内自然换行，避免两行胶囊圆角裁切与文字拥挤 */
 @media (max-width: 640px) {
   .armory-page :deep(.n-tag) {
     max-width: 100%;
     height: auto;
-    min-height: 22px;
-    padding-top: 3px;
-    padding-bottom: 3px;
+    min-height: 24px;
+    padding: 4px 10px;
+    line-height: 1.35;
     white-space: normal;
+    text-align: left;
+  }
+  .armory-page :deep(.n-tag.n-tag--round) {
+    border-radius: 12px;
   }
   .armory-page :deep(.n-tag__content) {
     white-space: normal;
-    word-break: break-word;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    word-break: normal;
     line-height: 1.35;
+  }
+  .armory-page :deep(.armory-hero-tag) {
+    text-align: center;
+  }
+  .armory-page .src-tabs-strip :deep(.n-radio-button) {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .armory-page .armory-filter-switch :deep(.n-switch) {
+    max-width: 100%;
   }
 }
 
@@ -5323,6 +5350,34 @@ const jobSwitchResult = computed(() => {
   .armory-src-head .src-tabs-strip > button {
     flex-shrink: 0;
     white-space: nowrap;
+  }
+}
+
+/* 装备筛选开关旁的文字标签：开关本体不再承载长文案，标签文字在亮/暗模式下均保持高对比 */
+.armory-page .armory-filter-switch-label {
+  color: #e2e8f0;
+  -webkit-text-fill-color: #e2e8f0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+.armory-page .armory-filter-switch-label.is-active {
+  color: #93c5fd;
+  -webkit-text-fill-color: #93c5fd;
+}
+.armory-page .armory-filter-switch-label:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+@media (prefers-color-scheme: light) {
+  .armory-page .armory-filter-switch-label {
+    color: #0f172a;
+    -webkit-text-fill-color: #0f172a;
+  }
+  .armory-page .armory-filter-switch-label.is-active {
+    color: #1e3a8a;
+    -webkit-text-fill-color: #1e3a8a;
   }
 }
 
