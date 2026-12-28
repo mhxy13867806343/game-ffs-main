@@ -576,6 +576,7 @@
         v-for="cat in vehicleCategories"
         :key="cat.id"
         type="button"
+        :aria-pressed="activeCategory === cat.id"
         class="p-4 rounded-xl text-left cursor-pointer transition-all border bg-slate-900/90 hover:scale-[1.02]"
         :class="activeCategory === cat.id ? 'border-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.25)] ring-1 ring-amber-400/50' : 'border-slate-800 hover:border-slate-700'"
         @click="activeCategory = cat.id"
@@ -2031,7 +2032,7 @@
         </div>
 
         <div class="h-44 p-3 rounded-xl bg-black/90 border border-slate-900 font-mono text-xs overflow-y-auto space-y-1 text-gray-300">
-          <div v-if="orbitalTerminalLogs.length === 0" class="text-gray-600 italic">
+          <div v-if="orbitalTerminalLogs.length === 0" class="text-gray-400 italic">
             [终端待命中] 点击“启动五阶段星海轨道弹弓推演”以解算天体引力井、双曲逃逸弹道与潮汐应力...
           </div>
           <div v-for="(log, idx) in orbitalTerminalLogs" :key="idx" class="leading-relaxed">
@@ -2640,6 +2641,7 @@
 </template>
 
 <script setup lang="ts">
+import '@/vble/styles/core-interactions.css'
 
 // VOL.06 §3.2 地宫完成度公式推演（展示台；输入为展示用）
 const dc06Opened = ref(0)

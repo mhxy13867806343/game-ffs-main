@@ -2326,7 +2326,7 @@
             <span class="text-amber-400 select-none">›</span>
             <span :class="log.color || 'text-gray-300'">{{ log.text }}</span>
           </div>
-          <div v-if="bountyLogs.length === 0" class="text-gray-600 italic">
+          <div v-if="bountyLogs.length === 0" class="text-gray-400 italic">
             等待启动推演... 点击上方【启动全流程悬赏派遣推演】按键开始推演。
           </div>
         </div>
@@ -2453,10 +2453,10 @@
     </div>
 
     <!-- 无结果兜底 -->
-    <div v-else class="text-center py-12 bg-[#121626]/60 border border-slate-800 rounded-xl space-y-2">
-      <span class="text-3xl block">🔍</span>
-      <p class="text-gray-300 font-bold">暂无匹配的支线探索资料</p>
-      <p class="text-xs text-gray-500">可尝试重置分类筛选或清除搜索关键词</p>
+    <div v-else class="text-center py-12 bg-[#121626]/60 border border-slate-800 rounded-xl space-y-2" role="status">
+      <span class="text-3xl block" aria-hidden="true">🔍</span>
+      <p class="text-gray-200 font-bold">暂无匹配的支线探索资料</p>
+      <p class="text-xs text-gray-400">可尝试重置分类筛选或清除搜索关键词</p>
       <n-button size="small" type="primary" secondary @click="resetSearch">重置筛选</n-button>
     </div>
 
@@ -2719,6 +2719,7 @@
 </template>
 
 <script setup lang="ts">
+import '@/vble/styles/core-interactions.css'
 import { ref, computed, onUnmounted } from 'vue'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
