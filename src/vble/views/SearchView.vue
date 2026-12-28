@@ -111,18 +111,24 @@
 
       <div class="text-xs text-gray-400 font-mono">
         全景匹配 <strong class="text-cyan-400 font-bold text-sm">{{ filteredResults.length }}</strong> 条档案
+        <span v-if="filteredResults.length > pageSize" class="ml-1 text-gray-500">
+          （当前显示第 {{ pageStartIndex }}–{{ pageEndIndex }} 条）
+        </span>
       </div>
     </div>
 
     <!-- 搜索结果网格列表 -->
-    <div v-if="filteredResults.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div v-if="filteredResults.length > 0" class="space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
       <div
-        v-for="res in filteredResults"
+        v-for="res in paginatedResults"
         :key="res.key"
         role="button"
         tabindex="0"
-        class="p-5 rounded-xl bg-[#0f1422]/90 border border-slate-800 transition-all duration-300 hover:border-cyan-400/50 hover:shadow-[0_0_20px_rgba(6,182,212,0.15)] flex flex-col justify-between cursor-pointer group"
+        class="p-5 rounded-xl bg-[#0f1422]/90 border border-slate-800 transition-all duration-300 hover:border-cyan-400/50 hover:shadow-[0_0_20px_rgba(6,182,212,0.15)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 flex flex-col justify-between cursor-pointer group"
         @click="openItem(res)"
+        @keydown.enter.prevent="openItem(res)"
+        @keydown.space.prevent="openItem(res)"
       >
         <div class="space-y-3">
           <div class="flex items-start justify-between gap-2">
@@ -162,6 +168,17 @@
             </router-link>
           </span>
         </div>
+      </div>
+      </div>
+
+      <div v-if="filteredResults.length > pageSize" class="flex justify-center pt-2">
+        <n-pagination
+          v-model:page="currentPage"
+          :item-count="filteredResults.length"
+          :page-size="pageSize"
+          :page-slot="7"
+          size="medium"
+        />
       </div>
     </div>
 
@@ -1278,6 +1295,26 @@ const filteredResults = computed(() => {
   if (selectedCategory.value === 'all') return allIndexedResults.value
   return allIndexedResults.value.filter(r => r.category === selectedCategory.value)
 })
+
+const pageSize = 18
+const currentPage = ref(1)
+
+watch([keyword, selectedCategory], () => {
+  currentPage.value = 1
+})
+
+const paginatedResults = computed(() => {
+  const start = (currentPage.value - 1) * pageSize
+  return filteredResults.value.slice(start, start + pageSize)
+})
+
+const pageStartIndex = computed(() =>
+  filteredResults.value.length === 0 ? 0 : (currentPage.value - 1) * pageSize + 1
+)
+
+const pageEndIndex = computed(() =>
+  Math.min(currentPage.value * pageSize, filteredResults.value.length)
+)
 
 const getCategoryCount = (catId: string) => {
   if (catId === 'all') return allIndexedResults.value.length

@@ -2106,19 +2106,6 @@ const filteredPortal27Volumes = computed(() => {
 .adventure-manual-entry-title { color: #ffe1a1; }
 .adventure-manual-entry-desc { color: #e4ebf6; }
 .adventure-manual-entry-action { color: #8fe2e5; }
-/* Keep homepage cards, text and controls clear of the fixed 58px right-side dock. */
-@media (min-width: 768px) and (max-width: 1400px) {
-  .home-portal {
-    box-sizing: border-box;
-    padding-right: 52px;
-  }
-}
-@media (min-width: 1401px) and (max-width: 1503px) {
-  .home-portal {
-    box-sizing: border-box;
-    padding-right: calc(752px - 50vw);
-  }
-}
 @media (prefers-color-scheme: light) {
   .adventure-manual-entry { background: linear-gradient(100deg, #fffbeb, #f0fdfa); border-color: #d6c49b; }
   .adventure-manual-entry-title { color: #854d0e; }
