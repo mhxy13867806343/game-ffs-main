@@ -4737,7 +4737,9 @@ const vol25ConsistencyLedger = [
 
 /* 移动端：多列表格保持列宽并在容器内横向滚动，避免列被挤窄逐字竖排 */
 @media (max-width: 767px) {
-  .overflow-x-auto > table.m-scroll-table {
+  .overflow-x-auto > table.m-scroll-table,
+  .overflow-x-auto > table:has(tr > :nth-child(3)),
+  .overflow-x-auto table:has(tr > :nth-child(3)) {
     min-width: max(100%, 640px);
   }
 }

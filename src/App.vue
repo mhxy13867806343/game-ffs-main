@@ -57,7 +57,15 @@ const themeOverrides = computed<GlobalThemeOverrides>(() => ({
     primaryColor: '#3b82f6',
     primaryColorHover: '#60a5fa',
     primaryColorPressed: '#2563eb',
-    baseColor: prefersDark.value ? '#0b0e14' : '#f1f5f9'
+    baseColor: prefersDark.value ? '#0b0e14' : '#f1f5f9',
+    ...(prefersDark.value
+      ? {}
+      : {
+          warningColor: '#92400e',
+          warningColorHover: '#78350f',
+          warningColorPressed: '#451a03',
+          warningColorSuppl: '#92400e'
+        })
   }
 }))
 </script>

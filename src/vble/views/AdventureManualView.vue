@@ -530,16 +530,16 @@ onBeforeUnmount(() => {
 .manual-downloads .manual-download-primary { background: var(--m-active); border-color: var(--m-accent); font-weight: 600; }
 .manual-download-status { color: var(--m-muted); font-size: 13px; min-width: 0; }
 .manual-section-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px 18px; }
-.manual-layout { display: grid; grid-template-columns: 246px minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); padding: 24px 32px 64px; }
+.manual-layout { display: grid; grid-template-columns: 246px minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); padding: 24px 32px 96px; }
 .manual-sidebar { min-width: 0; }
 .manual-nav {
   position: sticky;
   top: calc(var(--manual-top) + 16px);
-  max-height: calc(100vh - var(--manual-top) - 32px);
-  max-height: calc(100dvh - var(--manual-top) - 32px);
+  max-height: calc(100vh - var(--manual-top) - 92px);
+  max-height: calc(100dvh - var(--manual-top) - 92px);
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 0 10px 10px 0;
+  padding: 0 10px 24px 0;
 }
 .manual-toc-title { display: block; color: var(--m-heading); letter-spacing: .2em; margin-bottom: 12px; }
 .manual-toc-toggle { display: none; }
@@ -605,6 +605,7 @@ mark.current-match { outline: 2px solid #f97316; outline-offset: 1px; }
 /* Tablet / small desktop: keep the manual clear of the fixed right-side dock (58px wide, shown from 768px). */
 @media (min-width: 768px) and (max-width: 1279px) {
   .adventure-manual { margin-right: 54px; }
+  .manual-floating-back { bottom: 20px; }
 }
 @media (max-width: 800px) {
   .manual-header { padding: 28px 20px; }
@@ -616,7 +617,7 @@ mark.current-match { outline: 2px solid #f97316; outline-offset: 1px; }
   .manual-downloads .manual-download-primary, .manual-download-status { grid-column: 1 / -1; }
   .manual-download-status:empty { display: none; }
   .manual-section-actions { justify-content: flex-start; gap: 8px 14px; }
-  .manual-layout { display: block; padding: 16px 16px 40px; }
+  .manual-layout { display: block; padding: 16px 16px 88px; }
   .manual-sidebar { margin-bottom: 28px; }
   .manual-nav { position: static; max-height: none; overflow: visible; padding: 0; border: 1px solid var(--m-border); border-radius: 10px; background: var(--m-surface); }
   .manual-toc-title { display: none; }
@@ -627,7 +628,7 @@ mark.current-match { outline: 2px solid #f97316; outline-offset: 1px; }
   .manual-section h2 { font-size: 1.3rem; gap: 10px; }
   .manual-section ol { padding: 16px 14px 16px 36px; }
   .manual-section pre { padding: 16px; }
-  .manual-floating-back { left: 12px; bottom: 76px; }
+  .manual-floating-back { left: 12px; bottom: 20px; }
 }
 @media print {
   .adventure-manual { background: white; color: black; border: 0; }
@@ -642,6 +643,29 @@ mark.current-match { outline: 2px solid #f97316; outline-offset: 1px; }
 html.adventure-manual-active,
 body.adventure-manual-active {
   overflow-x: clip !important;
+}
+
+/* On the manual page (<=1279px, including 768/1024px), tuck the floating share button
+   into a compact bottom-right icon above GlobalMusicPlayer so it never covers the left
+   TOC or chapter-bottom "返回目录 ↑" links. */
+@media (max-width: 1279px) {
+  html.adventure-manual-active .share-fab {
+    left: auto;
+    right: 0.75rem;
+    bottom: 4.75rem;
+    align-items: flex-end;
+  }
+  html.adventure-manual-active .share-fab-trigger {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+  }
+  html.adventure-manual-active .share-fab-label,
+  html.adventure-manual-active .share-fab-count {
+    display: none;
+  }
 }
 </style>
 

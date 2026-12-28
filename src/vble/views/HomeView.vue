@@ -2106,6 +2106,11 @@ const filteredPortal27Volumes = computed(() => {
 .adventure-manual-entry-title { color: #ffe1a1; }
 .adventure-manual-entry-desc { color: #e4ebf6; }
 .adventure-manual-entry-action { color: #8fe2e5; }
+@media (min-width: 768px) and (max-width: 1360px) {
+  .adventure-manual-entry {
+    padding-right: 4rem;
+  }
+}
 @media (prefers-color-scheme: light) {
   .adventure-manual-entry { background: linear-gradient(100deg, #fffbeb, #f0fdfa); border-color: #d6c49b; }
   .adventure-manual-entry-title { color: #854d0e; }
