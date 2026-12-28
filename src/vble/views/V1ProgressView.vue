@@ -731,6 +731,16 @@
       </ul>
     </section>
 
+    <!-- 12-28 本地提交 -->
+    <section class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+      <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>📌</span> 12-28 一代本地提交</h2>
+      <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
+        <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">13:10</span><span><strong class="text-white">按当前出战队伍平均等级限制剧情 Boss 开场与挑战</strong>：<code>antigravity/starlight-academy-20261215</code> 在 2026-12-28 13:10:24 +0800（上海时间）提交 <code>ca469eafa</code>「按当前出战队伍平均等级限制剧情 Boss 开场与挑战」，涉及 6 个文件（M 6），共新增 41 行、删除 1 行。上次同步记到该分支的 <code>74cb4b56a</code>。文档变动：<code>M docs/PROJECT_SCHEDULE.md</code>。<code>codex/world-20261215</code> 仍停在 <code>857b766b6</code>。<code>codex/hold-sequel-20261223</code> 仍停在 <code>4e31664db</code>，<code>codex/necropolis-20261216</code> 仍停在 <code>fb343a6c5</code>。截至 2026-12-28 13:15（上海时间）的核对，桌面分支领先其 <code>origin</code> 75 个提交，这次提交尚未推送；世界分支仍领先其 <code>origin</code> 3 个提交。桌面工作区没有未提交改动。<code>configs/</code> 仍是 17 个文件，目录校验和仍是 <code>c8734524bee5e2ecb03d711315a06232ef43d985692ffd17915171ec83eaece9</code>。<code>json/static/scene/ui/player_manual.json</code> 的校验和仍是 <code>576e4debf4764cb6976e4530be77bf5dcbbf47ae69c8dd83cc79746e26cb93dd</code>，没有变化。</span></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">13:10</span><span><strong class="text-white">出战队伍平均等级低于首领等级时，不触发该场剧情和战斗</strong>：开场对白和地图交互共用门槛。当前节拍没有 <code>encounter_id</code>，或查到的首领等级不大于 0 时，不拦截。首领等级先看 <code>json/static/scene/world/story_encounter_resolver.json</code> 新增的 <code>BOSS_LEVELS</code>，其中 <code>boka_pirate</code> 为 14；没有这项时再看限回合配置的 <code>recommended_level</code>，再查战役名录。太阳之影按混沌言昭的等级计算，代码注释写明太阳之影紧接混沌言昭，途中没有练级机会。战役名录中混沌言昭的 <code>recommended_level</code> 是 50。比较时按出战顺序计入倒地角色，后备不参与，最多计入前五位，用等级总和与「首领等级 × 计入人数」比较，不四舍五入。未达到时提示「出战队伍平均等级为 %.1f，达到 %d 级后才能挑战此处的首领。」剧情地图的开场会显示这句并返回，不播放开场对白。山洞场景的开场同样显示这句并返回；节拍无法推进时，改为显示返回的原因，提示时长由 2.4 秒改为 3.5 秒。</span></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">13:10</span><span><strong class="text-white">排期新增「剧情 Boss 等级限制」</strong>：桌面分支的 <code>docs/PROJECT_SCHEDULE.md</code> 新增 1 行，日期为 2026-12-28。内容是：当前出战主角平均等级低于 Boss 等级时，不触发该场剧情和战斗，达到同级即可挑战。负责人为 Codex。说明写明分队按当前队伍，合流取前五位；沿用限回合配置及战役名录，海盗按港区 14 级，太阳之影与混沌言昭同为 50 级；保留普通剧情与战后结算，里程碑不变。桌面分支当前排期校验和为 <code>fd5edf6c474f9d92fd6243c0b3be97816fe7c836872ecab4029ef49341ea2efd</code>。世界分支的排期没有这一行，校验和仍是 <code>2578d4694b359cefb598c58f722445b35213937f7415afcf35f24c8865d20611</code>。</span></li>
+      </ul>
+    </section>
+
     <!-- 后续安排 -->
     <section class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
       <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>🧭</span> 后续安排（摘自交接报告）</h2>
