@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-9c315d48a',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 15:14：核对商人候选经济、静态数据与站点存档，记录新局至预言者',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 15:14:22 +0800（上海时间）的本地提交 9c315d48a「一代1231：核对商人候选经济、静态数据与站点存档，记录新局至预言者」整理。该提交只修改 docs/GEN1_1231_PROGRESS.md，本批未改游戏逻辑，尚未推送到游戏仓库的 origin。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-28 15:14:22 +0800（上海时间）提交 9c315d48a，涉及 1 个文件（M 1），共新增 13 行、删除 3 行',
+      '30 特种币与商人：隔离模拟购齐七件，待自然收入、三访与新周目实走后接入。七件购买等 232 项通过，单周目模拟 162 项通过。桌面货架仍空',
+      '31 静态数据：调合、JP、变体与共享目录专项通过，待自然动态结算。32 世界站点：脚本、面板和两槽冷读专项通过',
+      '29 第 10 槽仍在 ch01_harmonia_prison。004 要求完成 ch06_memory_girl，余下最早可核的是 013，020 要求 ch12_epilogue 且有通关星标。未改旗跳关',
+      '00/30 私有候选从空 HOME 新建五人队，跳过序章并正式存一槽。依次冷读后，归乡村长、王宫王命、预言者均完成，第四槽 ch00_arrive_temple。仅作候选自然收入验证，尚未通关',
+      '该提交尚未推送到 origin。configs/ 没有新变化。《冒险手册》源文件没有变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-d8ff23912',
     version: 'game-2026-12-28',
     date: '2026-12-28',
