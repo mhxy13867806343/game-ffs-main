@@ -2404,7 +2404,7 @@
             <span class="text-indigo-400 select-none">›</span>
             <span :class="log.color || 'text-gray-300'">{{ log.text }}</span>
           </div>
-          <div v-if="convergenceLogs.length === 0" class="text-gray-600 italic">
+          <div v-if="convergenceLogs.length === 0" class="text-gray-400 italic">
             等待启动推演... 点击上方【启动全流程世界线收束推演】按键开始推演。
           </div>
         </div>
@@ -3199,13 +3199,13 @@
 
         <!-- Godot 4.6 LTS 源码展台 (3 Tabs) -->
         <div class="p-5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-xs font-mono font-bold">GODOT 4.6 LTS</span>
-              <h3 class="text-sm font-bold text-white">主线剧情状态机与光暗交汇引擎源码展台</h3>
+          <div class="src-tabs-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-xs font-mono font-bold shrink-0">GODOT 4.6 LTS</span>
+              <h3 class="text-sm font-bold text-white min-w-0 break-words">主线剧情状态机与光暗交汇引擎源码展台</h3>
             </div>
-            <div class="flex items-center gap-2">
-              <div class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
+            <div class="src-tabs-row flex items-center gap-2 min-w-0">
+              <div class="src-tabs-strip flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
                 <button
                   type="button"
                   class="px-2.5 py-1 rounded text-xs transition-colors"
@@ -3245,6 +3245,7 @@
 </template>
 
 <script setup lang="ts">
+import '@/vble/styles/core-interactions.css'
 const cel03Talk = ref(false)
 const cel03Battle = ref(false)
 const cel03Msg = ref('')
@@ -5003,8 +5004,38 @@ const vol24ExtraPalettes = [
 
 /* 移动端：多列表格保持列宽并在容器内横向滚动，避免列被挤窄逐字竖排 */
 @media (max-width: 767px) {
-  .overflow-x-auto > table.m-scroll-table {
+  .overflow-x-auto > table.m-scroll-table,
+  .overflow-x-auto > table:has(tr > :nth-child(3)),
+  .overflow-x-auto table:has(tr > :nth-child(3)) {
     min-width: max(100%, 640px);
+  }
+  .overflow-x-auto:has(> table:has(tr > :nth-child(3))) {
+    max-width: 100%;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* 移动端与平板（≤1023px）：源码展台页签条在卡片内换行/横向滚动，避免右侧裁切 */
+@media (max-width: 1023px) {
+  .src-tabs-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .src-tabs-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .src-tabs-strip > button {
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 }
 

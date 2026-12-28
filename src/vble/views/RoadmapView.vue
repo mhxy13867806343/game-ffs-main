@@ -1358,6 +1358,7 @@
 </template>
 
 <script setup lang="ts">
+import '@/vble/styles/core-interactions.css'
 type Nc26Place = 'world' | 'north_cave' | 'north_cave_2' | 'north_cave_3' | 'wind_altar_in'
 interface Nc26Door { from: Nc26Place; label: string; to: Nc26Place; pos: string }
 const nc26Trust = ref(false)
@@ -2958,6 +2959,19 @@ const vol26RouteContracts = [
     flex-shrink: 0;
     white-space: nowrap;
     max-width: 100%;
+  }
+}
+
+/* 移动端：多列表格保持可读列宽并在容器内横向滚动，避免列被挤窄逐字竖排 */
+@media (max-width: 767px) {
+  .overflow-x-auto > table:has(tr > :nth-child(3)),
+  .overflow-x-auto table:has(tr > :nth-child(3)) {
+    min-width: max(100%, 640px);
+  }
+  .overflow-x-auto:has(> table:has(tr > :nth-child(3))) {
+    max-width: 100%;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
   }
 }
 </style>
