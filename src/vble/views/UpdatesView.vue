@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-206845bfc',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 14:25：记录序章双路径、片尾专项与备份恢复冷读',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 14:25:41 +0800（上海时间）的本地提交 206845bfc「记录一代1231序章双路径、片尾专项与备份恢复冷读」整理。该提交只修改 docs/GEN1_1231_PROGRESS.md，尚未推送到游戏仓库的 origin。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-28 14:25:41 +0800（上海时间）提交 206845bfc，涉及 1 个文件（M 1），共新增 12 行、删除 3 行',
+      '06 动态序章：两个空目录从标题新游戏进入，完整播放和点击跳过均进入晨辉大陆并新增正式槽；完整播放档重启后冷读一致',
+      '07 片尾与纪念：预置结局专项已核星标与回看，待自然撤离、第五只碗与落盘；未验自然通关、星标冷读、纪念卡导出及窗口音画',
+      '08 存档保护：备份恢复与冷读已核，待锁定槽覆盖拦截；同名及写入原档路径均被拒，未覆盖系统文件选择窗',
+      'docs/GEN1_1231_PROGRESS.md 新增「2026-12-28 14:26 上海时间 · 06–08」小节，下一批核对 08 锁定槽覆盖、混删及整表导入保护，再接 09 定位与对比',
+      '该提交尚未推送到 origin。configs/ 没有新变化。《冒险手册》源文件没有变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-b7e441737',
     version: 'game-2026-12-28',
     date: '2026-12-28',
