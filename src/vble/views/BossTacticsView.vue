@@ -640,7 +640,7 @@
             </div>
             <div>
               <label class="text-gray-400 block mb-1">HP&lt;20% 战中三向抉择分支:</label>
-              <div class="flex gap-1.5">
+              <div class="boss-reaper-choices flex gap-1.5">
                 <button
                   v-for="opt in reaperChoiceOptions"
                   :key="opt.key"
@@ -3306,7 +3306,7 @@ func get_next_upgrade_cost() -&gt; int:
         <!-- 底部快捷载入与独立战术详单跳转按钮 -->
         <div class="pt-4 mt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
           <span class="text-[11px] font-mono text-cyan-300 font-bold">阶段: {{ boss.phases }} 阶转相</span>
-          <div class="flex items-center gap-2">
+          <div class="boss-card-actions flex items-center gap-2">
             <router-link :to="'/vble/boss-tactics/' + boss.id">
               <n-button type="error" size="small" round secondary class="shadow-sm">
                 <template #icon><span>📑</span></template>
@@ -4319,7 +4319,7 @@ func get_next_upgrade_cost() -&gt; int:
             </span>
             <button
               type="button"
-              class="text-[10px] text-gray-400 hover:text-rose-300 cursor-pointer"
+              class="studio-reset-button text-[10px] text-gray-400 hover:text-rose-300 cursor-pointer"
               @click="resetExecutionParams"
             >
               重置参数
@@ -4931,6 +4931,7 @@ func get_next_upgrade_cost() -&gt; int:
 </template>
 
 <script setup lang="ts">
+import '@/vble/styles/core-interactions.css'
 import { ref, computed, onUnmounted } from 'vue'
 import { useMessage } from 'naive-ui'
 import { bossTacticsList, type BossTacticItem } from '../config/bossTactics'
@@ -7512,6 +7513,32 @@ function bosAcShStart() {
   }
   .spec-src-title > span {
     max-width: 100%;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .studio-reset-button {
+    flex-shrink: 0;
+    white-space: nowrap;
+    margin-left: 0.5rem;
+  }
+}
+
+@media (max-width: 1339px) {
+  .boss-reaper-choices {
+    flex-wrap: wrap;
+  }
+  .boss-reaper-choices > button {
+    flex: 1 0 auto;
+    white-space: nowrap;
+  }
+  .boss-card-actions {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .boss-card-actions > button {
+    flex-shrink: 0;
     white-space: nowrap;
   }
 }

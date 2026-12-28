@@ -307,7 +307,7 @@
 
               <!-- 初始 HP 与 每级生命成长 -->
               <div class="p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 grid grid-cols-3 gap-2 items-center">
-                <span class="font-bold text-red-500">基础生命 (HP):</span>
+                <span class="attr-hp-label font-bold text-red-500">基础生命 (HP):</span>
                 <div>
                   <span class="text-[10px] text-gray-400 block">1 级初始 HP</span>
                   <n-input-number v-model:value="customStatsConfig.hp.base" :min="50" size="tiny" />
@@ -2124,6 +2124,7 @@
 </template>
 
 <script setup lang="ts">
+import '@/vble/styles/core-interactions.css'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
 import { jobsList } from '../config/jobsConfig'
@@ -4077,6 +4078,25 @@ const badgeContractEvidence = [
     flex-shrink: 0;
     white-space: nowrap;
     max-width: 100%;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .attributes-page .attr-hp-label {
+    color: #b91c1c !important;
+    -webkit-text-fill-color: #b91c1c !important;
+  }
+}
+
+/* 移动端：多列表格保持可读列宽，在自身容器内横向滚动 */
+@media (max-width: 767px) {
+  .overflow-x-auto > table:has(tr > :nth-child(3)) {
+    min-width: max(100%, 640px);
+  }
+  .overflow-x-auto:has(> table:has(tr > :nth-child(3))) {
+    max-width: 100%;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
   }
 }
 </style>
