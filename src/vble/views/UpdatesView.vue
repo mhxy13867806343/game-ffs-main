@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-6fd4448aa',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 13:40：显示主线首领练级差额并在战后升级达标时提示',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 13:40:42 +0800（上海时间）的本地提交 6fd4448aa「显示主线首领练级差额并在战后升级达标时提示」整理。该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-28 13:40:42 +0800（上海时间）提交 6fd4448aa「显示主线首领练级差额并在战后升级达标时提示」，涉及 6 个文件（M 6），共新增 30 行、删除 2 行',
+      '地图追踪栏和进行中的任务日志在尚未达标时，把括号里的「未达标」换成「出战成员合计还差 %d 级」',
+      '战后升级若使同一进行中的主线首领等级要求达标，升级标题改为「等级提升 · 主线首领等级已达标（%d 级）」',
+      '只核对本场升级前后同一进行中的目标。代码注释写明按实际入账等级核对，避免预估升级被装备拦截时误报',
+      'docs/PROJECT_SCHEDULE.md 新增 2026-12-28「一代桌面 · 主线首领练级进度与达标提示」一行。codex/world-20261215 仍停在 857b766b6',
+      '该提交尚未推送到 origin。configs/ 没有新变化。《冒险手册》源文件没有变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-1afe26c85',
     version: 'game-2026-12-28',
     date: '2026-12-28',
