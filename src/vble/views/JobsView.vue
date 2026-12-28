@@ -684,7 +684,7 @@
         >
           <span>🔮</span>
           <span>{{ jobsList.length }} 职业水晶转职树、被动融合与奥义转生工坊</span>
-          <n-badge value="v2.2.332" type="success" />
+          <n-badge class="jobs-success-version-badge" value="v2.2.332" type="success" />
         </button>
       </div>
     </div>
@@ -5663,7 +5663,7 @@ const simConvertedHp = computed(() => {
 }
 
 /* 暗色模式：职业页签上的 warning 版本徽标（v2.2.263 / v2.2.282）为 Naive 默认橙底白字，对比度约 2.5:1；
-   success 版本徽标（v2.2.332）约 3.7:1。加深底色使白字对比度 >= 4.5:1，亮色模式沿用 theme-system 既有配色 */
+   success 版本徽标（v2.2.332）约 3.7:1。加深底色使白字对比度 >= 4.5:1，亮色模式的 warning 徽标沿用 theme-system 既有配色 */
 @media (prefers-color-scheme: dark) {
   .jobs-page :deep(.n-badge[style*="240, 138, 0"] .n-badge-sup) {
     background-color: #92400e !important;
@@ -5672,6 +5672,15 @@ const simConvertedHp = computed(() => {
   .jobs-page :deep(.n-badge[style*="42, 148, 125"] .n-badge-sup) {
     background-color: #047857 !important;
     color: #ffffff !important;
+  }
+}
+
+/* 亮色模式：success 版本徽标（v2.2.332）白字对比度仅 3.38:1 */
+@media (prefers-color-scheme: light) {
+  .jobs-page :deep(.jobs-success-version-badge .n-badge-sup) {
+    background-color: #047857 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
   }
 }
 </style>
