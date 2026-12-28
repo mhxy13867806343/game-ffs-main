@@ -223,6 +223,64 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-2130-formula-engine',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 21:30：未提交的开发期数据工坊增加联动公式',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 桌面工作区截至 2026-12-28 21:30（上海时间）尚未提交的开发期数据工坊文件整理。该分支停在本地提交 704db9584。这些工坊文件仍未提交。',
+    highlights: [
+      '新增 formula_engine.py，438 行，说明是用 AST 安全求值的关联属性公式引擎，并持久化用户预设',
+      'data_store.py 变为 1094 行，新增 compute_linked_sync 与 batch_linked_sync。widgets.py 增至 2510 行，加入实时联动、可编辑联动公式和勾选联动同步',
+      'main.py 增至 638 行。这些文件仍未提交，也尚未推送',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2126-oldnews-mysidia',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 21:26：提交四句旧闻自然回访、满槽覆盖与秘法都攻城首战',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 21:26:30（上海时间）的本地提交 704db9584「一代1231：记录四句旧闻自然回访、满槽覆盖与秘法都攻城首战」整理。该提交只改了 docs/GEN1_1231_PROGRESS.md，新增 9 行、删除 1 行。提交尚未推送。',
+    highlights: [
+      '第 23 组居民与烬堡改为：回访、交料与药铺专项通过，候选版自然进城四句旧闻及二次交谈通过，待整合版复测',
+      '新增小节「2026-12-28 21:22 上海时间 · 23 四句旧闻与 00/25/30 秘法都备战」。工厂城与旧王国的两次交谈均依次显示两句原文、一句旧闻、一句近况；秘法都两次点击学生均依次显示两句原文、两句旧闻与一句近况',
+      '满槽后通过存档界面确认覆盖隔离副本末槽，前 29 槽逐条不变，摘要 5265cbd0。光队练级至 34/35/33 后门槛放行',
+      '观星台观测后三门课程含 mirage_meteor。苏菲攻城首战第 40 回合团灭，第 39 回合最后一次攻击前攻城阵仍有 3736 HP，未计过关',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2125-dev-overlay',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 21:25：开发期覆盖表写入装备价格与林地野狼数值',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据桌面工作区被忽略的 local/dev_data_studio/ 覆盖文件整理。equipment 覆盖表修改于 2026-12-28 21:24:37（上海时间），怪物覆盖表和 manifest 修改于 21:25:29。正式 json 没有改动，这些覆盖没有提交。',
+    highlights: [
+      'manifest revision 2，note 为 save_overlay:monsters/normal_monsters.json，列出 equipment/equipment.json 与 monsters/normal_monsters.json',
+      '覆盖表中狙击者价格 1200→4184、售价 600→1395、攻击 12→17；刺客小刀价格 1800→3695、售价 900→1848；秘银匕首价格 700→1677、售价 350→838',
+      '覆盖表中林地野狼经验 12→9、金币 10→8、HP 28→26、最大 HP 28→21、物攻 10→6、物防 4→3、魔攻 10→8、魔防 4→3、速度 8→7、精神 8→6',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-2112-shadow-commit',
     version: 'game-2026-12-28',
     date: '2026-12-28',
