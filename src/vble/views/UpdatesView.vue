@@ -223,6 +223,64 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-2215-release-gates',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 22:15：新增导出门控与怪物资源健康自检，排期记下 Batch 5',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 桌面工作区尚未提交的 tools/audit_title_and_release_gates.gd 和 docs/PROJECT_SCHEDULE.md 整理。两处修改于 2026-12-28 22:15:41（上海时间），分支停在本地提交 cb002fe9e。这些改动仍未提交。',
+    highlights: [
+      '新增 audit_title_and_release_gates.gd，81 行。脚本只读检查导出门控字符串、品牌名、标题素材，以及怪物数量、立绘和活动区域',
+      '门控检查覆盖 title_update_simulator.gd、quick_assist.gd、data_loader.gd 和 title_monster_list_panel.gd，要求包含编辑器且非导出模板的判断',
+      '排期状态新增 Batch 5 已完成。Batch 4 的写法去掉了 0.65s，并把「已完成」改成「完成」',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2208-rift-stock',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 22:08：提交第015与019封邮路、黄昏住宿和裂口备战记录',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 22:08:55（上海时间）的本地提交 cb002fe9e「一代1231：核验第015与019封邮路、黄昏住宿和裂口备战」整理。该提交只改了 docs/GEN1_1231_PROGRESS.md。此前未提交、已在 PR 967 同步的 22:02 邮路和宿舍记录随这次提交入库，下面只记其后新增的内容。提交尚未推送。',
+    highlights: [
+      'play30-c30train11 在营地西南自然遭遇守护巨像，金币 573→1952，未掉特种币。第 30 槽 663220e2',
+      '裂口遭遇后 2301 实收 44000，667000→711000。瓦达发 109 一份，联合研究帐篷两次交谈共发 2047 一份。末槽 4c37cefb，纳哈特带石化',
+      '22:08 play30-c30stock11 用金针解除纳哈特石化，艾吉斯装备 2047。裂口救济药棚批量购入后实扣 1220G，剩 1005G。archive30-rift 摘要 66459825da6d35',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2205-eclipse-mood',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 22:05：标题页按时段切换日蚀三态氛围，标题 BGM 以 0.65 秒淡入',
+    category: 'ui',
+    categoryName: '交互与动效',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 桌面工作区在 2026-12-28 22:05:50（上海时间）的未提交改动整理。对照的是这三处相对 PR 967 已同步版本的实际差异。这些改动仍未提交。',
+    highlights: [
+      'main_menu_atmosphere_fx.gd 由 312 行增至 347 行。按系统小时划分 dawn、eclipse_dusk、starlight_night：17–19 点为日蚀黄昏，20 点至次日 5 点为星夜，其余为晨曦',
+      '绘制时增加随时段变化的天光底晕，并把标题处日蚀光晕从固定金色改为随时段变化的颜色。周围放射线仍是原来的金色',
+      'main_menu.gd 在播放标题 BGM 后，非无头时先把音量降低 18 dB，再用 0.65 秒正弦缓出补间回到原音量。这段只有淡入',
+      '排期状态缩短了 Batch 1 至 Batch 3 的写法，并新增 Batch 4 已完成：标题日蚀三态时段氛围光影与 0.65s 标题 BGM 柔和淡入',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-2202-shelter-mail',
     version: 'game-2026-12-28',
     date: '2026-12-28',
