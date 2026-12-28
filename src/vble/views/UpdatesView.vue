@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-1934-title-update-simulator',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 19:37：工作区未提交的标题页热更新模拟组件',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 19:37（上海时间）仍未提交的工作区改动整理。该分支最新本地提交仍是 7bebe3d65。排期新增一行写明该组件待无头全场景校验与窗口实机预览确认，因此不记为已经完成验收。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      'docs/PROJECT_SCHEDULE.md 新增一行「一代桌面 · 标题页热更新模拟组件」：新增开发期标题页热更新模拟遮罩，覆盖毛玻璃模糊底层主按钮、模式 1 更新后进入、模式 2 更新后重启、模式 0 无需更新、多波次动态追加补丁与非 WiFi 流量确认；正式导出包自动隐藏，不改原主菜单逻辑与里程碑。负责人为 Antigravity，状态为待无头全场景校验与窗口实机预览确认',
+      'main_menu.gd 未提交新增 96 行，预加载 title_update_overlay.gd 和 title_update_simulator.gd，仅开发模拟可用时挂载左下角「更新模拟」按钮，并在首次打开时自动打开默认场景',
+      '新增未跟踪浮层 title_update_overlay.gd，注释写明这是标题页热更新浮层，支持多波次动态补丁、非 WiFi 确认与模式 1/2 收尾',
+      '另有未跟踪的 title_update_simulator.gd 和 update_backdrop_blur.gdshader。前者提供模拟数据，后者用于背景模糊',
+      '这些改动尚未提交，也尚未推送。排期仍写待校验，没有记录已经通过的复测结果',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-7bebe3d65',
     version: 'game-2026-12-28',
     date: '2026-12-28',
