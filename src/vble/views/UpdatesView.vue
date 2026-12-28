@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-1541-task-tracker',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 15:41：收起剧情任务栏后缩小上下留白，避免挡住飞龙巢入口',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 工作区在 2026-12-28 15:41（上海时间）尚未提交的 gdscripts/scene/world/exploration_task_tracker.gd 整理。该分支仍停在本地提交 4486a303f，没有新提交。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      '桌面分支仍停在 4486a303f。工作区未提交改动只有 gdscripts/scene/world/exploration_task_tracker.gd，新增 14 行、删除 4 行',
+      '边距容器改为成员 _margin。注释写明：收起后只保留标题按钮；装饰框的上下留白也会拦截鼠标，挡住龙栖岭的飞龙巢入口',
+      '收起时隐藏 FrameOverlay，上边距和下边距改为 4；展开时恢复上边距 40、下边距 36。左右边距仍为 28',
+      '这次工作区改动没有附带复测记录，尚未提交到游戏仓库',
+      'configs/ 没有新变化。《冒险手册》源文件没有变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-4486a303f',
     version: 'game-2026-12-28',
     date: '2026-12-28',
