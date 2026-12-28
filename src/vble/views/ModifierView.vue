@@ -241,84 +241,84 @@
 
               <!-- 六维基础属性与每级成长直接修改网格 -->
               <div class="space-y-2">
-                <div class="text-gray-300 font-semibold flex items-center justify-between">
+                <div class="text-gray-300 font-semibold flex flex-wrap items-center justify-between gap-1.5">
                   <span>六维基础属性修改 (支持自由修改初始点数与成长步进):</span>
                   <span class="text-[11px] text-amber-400">公式: 最终属性 = 初始值 + (等级-1) × 成长步进</span>
                 </div>
 
                 <!-- 力量 STR -->
-                <div class="p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 grid grid-cols-12 gap-2 items-center">
-                  <div class="col-span-3 font-bold text-red-400">力量 (STR):</div>
-                  <div class="col-span-4">
+                <div class="p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 grid grid-cols-2 sm:grid-cols-12 gap-2 items-center">
+                  <div class="col-span-2 sm:col-span-3 font-bold text-red-400">力量 (STR):</div>
+                  <div class="col-span-1 sm:col-span-4">
                     <span class="text-[10px] text-gray-400 block">1 级初始点数</span>
                     <n-input-number v-model:value="editStats.strBase" :min="1" size="tiny" />
                   </div>
-                  <div class="col-span-5">
+                  <div class="col-span-1 sm:col-span-5">
                     <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ editStats.strGrowth }}/级)</span>
                     <n-input-number v-model:value="editStats.strGrowth" :min="1" size="tiny" />
                   </div>
                 </div>
 
                 <!-- 敏捷 AGI -->
-                <div class="p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 grid grid-cols-12 gap-2 items-center">
-                  <div class="col-span-3 font-bold text-green-400">敏捷 (AGI):</div>
-                  <div class="col-span-4">
+                <div class="p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 grid grid-cols-2 sm:grid-cols-12 gap-2 items-center">
+                  <div class="col-span-2 sm:col-span-3 font-bold text-green-400">敏捷 (AGI):</div>
+                  <div class="col-span-1 sm:col-span-4">
                     <span class="text-[10px] text-gray-400 block">1 级初始点数</span>
                     <n-input-number v-model:value="editStats.agiBase" :min="1" size="tiny" />
                   </div>
-                  <div class="col-span-5">
+                  <div class="col-span-1 sm:col-span-5">
                     <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ editStats.agiGrowth }}/级)</span>
                     <n-input-number v-model:value="editStats.agiGrowth" :min="1" size="tiny" />
                   </div>
                 </div>
 
                 <!-- 体质 VIT -->
-                <div class="p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 grid grid-cols-12 gap-2 items-center">
-                  <div class="col-span-3 font-bold text-amber-400">体质 (VIT):</div>
-                  <div class="col-span-4">
+                <div class="p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 grid grid-cols-2 sm:grid-cols-12 gap-2 items-center">
+                  <div class="col-span-2 sm:col-span-3 font-bold text-amber-400">体质 (VIT):</div>
+                  <div class="col-span-1 sm:col-span-4">
                     <span class="text-[10px] text-gray-400 block">1 级初始点数</span>
                     <n-input-number v-model:value="editStats.vitBase" :min="1" size="tiny" />
                   </div>
-                  <div class="col-span-5">
+                  <div class="col-span-1 sm:col-span-5">
                     <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ editStats.vitGrowth }}/级)</span>
                     <n-input-number v-model:value="editStats.vitGrowth" :min="1" size="tiny" />
                   </div>
                 </div>
 
                 <!-- 魔力 MAG -->
-                <div class="p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 grid grid-cols-12 gap-2 items-center">
-                  <div class="col-span-3 font-bold text-cyan-400">魔力 (MAG):</div>
-                  <div class="col-span-4">
+                <div class="p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 grid grid-cols-2 sm:grid-cols-12 gap-2 items-center">
+                  <div class="col-span-2 sm:col-span-3 font-bold text-cyan-400">魔力 (MAG):</div>
+                  <div class="col-span-1 sm:col-span-4">
                     <span class="text-[10px] text-gray-400 block">1 级初始点数</span>
                     <n-input-number v-model:value="editStats.magBase" :min="1" size="tiny" />
                   </div>
-                  <div class="col-span-5">
+                  <div class="col-span-1 sm:col-span-5">
                     <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ editStats.magGrowth }}/级)</span>
                     <n-input-number v-model:value="editStats.magGrowth" :min="1" size="tiny" />
                   </div>
                 </div>
 
                 <!-- 精神 SPR -->
-                <div class="p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 grid grid-cols-12 gap-2 items-center">
-                  <div class="col-span-3 font-bold text-blue-400">精神 (SPR):</div>
-                  <div class="col-span-4">
+                <div class="p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 grid grid-cols-2 sm:grid-cols-12 gap-2 items-center">
+                  <div class="col-span-2 sm:col-span-3 font-bold text-blue-400">精神 (SPR):</div>
+                  <div class="col-span-1 sm:col-span-4">
                     <span class="text-[10px] text-gray-400 block">1 级初始点数</span>
                     <n-input-number v-model:value="editStats.sprBase" :min="1" size="tiny" />
                   </div>
-                  <div class="col-span-5">
+                  <div class="col-span-1 sm:col-span-5">
                     <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ editStats.sprGrowth }}/级)</span>
                     <n-input-number v-model:value="editStats.sprGrowth" :min="1" size="tiny" />
                   </div>
                 </div>
 
                 <!-- 基础 HP 与 MP 直接修改 -->
-                <div class="p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 grid grid-cols-12 gap-2 items-center">
-                  <div class="col-span-3 font-bold text-red-500">生命值 (HP):</div>
-                  <div class="col-span-4">
+                <div class="p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 grid grid-cols-2 sm:grid-cols-12 gap-2 items-center">
+                  <div class="col-span-2 sm:col-span-3 font-bold text-red-500">生命值 (HP):</div>
+                  <div class="col-span-1 sm:col-span-4">
                     <span class="text-[10px] text-gray-400 block">1 级初始 HP</span>
                     <n-input-number v-model:value="editStats.hpBase" :min="50" size="tiny" />
                   </div>
-                  <div class="col-span-5">
+                  <div class="col-span-1 sm:col-span-5">
                     <span class="text-[10px] text-gray-400 block">每级成长 HP (+{{ editStats.hpGrowth }})</span>
                     <n-input-number v-model:value="editStats.hpGrowth" :min="10" size="tiny" />
                   </div>
@@ -1089,6 +1089,7 @@ import { useRoute } from 'vue-router'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
 import { WORLD_SCENES } from '../config/scenesConfig'
+import '@/vble/styles/core-interactions.css'
 
 const route = useRoute()
 const gameStore = useGameStore()
@@ -1205,20 +1206,30 @@ const targetInputHP = ref<number | null>(500)
 const targetInputSTR = ref<number | null>(null)
 const reverseSolvedLevel = ref(10)
 
+const safeNum = (val: unknown, fallback: number, min = 1): number => {
+  const n = Number(val)
+  return Number.isFinite(n) ? Math.max(min, n) : fallback
+}
+const safeLevel = computed(() => Math.max(1, Math.min(255, Math.floor(safeNum(currentLevel.value, 1, 1)))))
+
 const handleReverseHPInput = (val: number | null) => {
-  if (val && val > 0) {
+  if (val !== null && Number.isFinite(val) && val > 0) {
     targetInputSTR.value = null
-    const diff = val - editStats.hpBase
-    const calculated = Math.max(1, Math.min(255, Math.ceil(diff / editStats.hpGrowth) + 1))
+    const hpBase = safeNum(editStats.hpBase, 50, 1)
+    const hpGrowth = safeNum(editStats.hpGrowth, 10, 1)
+    const diff = val - hpBase
+    const calculated = Math.max(1, Math.min(255, Math.ceil(diff / hpGrowth) + 1))
     reverseSolvedLevel.value = calculated
   }
 }
 
 const handleReverseSTRInput = (val: number | null) => {
-  if (val && val > 0) {
+  if (val !== null && Number.isFinite(val) && val > 0) {
     targetInputHP.value = null
-    const diff = val - editStats.strBase
-    const calculated = Math.max(1, Math.min(255, Math.ceil(diff / editStats.strGrowth) + 1))
+    const strBase = safeNum(editStats.strBase, 1, 1)
+    const strGrowth = safeNum(editStats.strGrowth, 1, 1)
+    const diff = val - strBase
+    const calculated = Math.max(1, Math.min(255, Math.ceil(diff / strGrowth) + 1))
     reverseSolvedLevel.value = calculated
   }
 }
@@ -1229,7 +1240,8 @@ const quickSetHP = (hp: number) => {
 }
 
 const getEstimatedHP = (level: number) => {
-  return editStats.hpBase + (level - 1) * editStats.hpGrowth
+  const lv = Math.max(1, Math.min(255, Math.floor(safeNum(level, 1, 1))))
+  return safeNum(editStats.hpBase, 50, 1) + (lv - 1) * safeNum(editStats.hpGrowth, 10, 1)
 }
 
 const applyReverseLevel = () => {
@@ -1237,14 +1249,14 @@ const applyReverseLevel = () => {
   message.success(`已成功设置角色等级为求解值 Lv.${reverseSolvedLevel.value}`)
 }
 
-// 计算最终数值
-const computedFinalHP = computed(() => editStats.hpBase + (currentLevel.value - 1) * editStats.hpGrowth)
-const computedFinalMP = computed(() => 50 + (currentLevel.value - 1) * 12 + editStats.magBase * 2)
-const computedFinalSTR = computed(() => editStats.strBase + (currentLevel.value - 1) * editStats.strGrowth)
-const computedFinalAGI = computed(() => editStats.agiBase + (currentLevel.value - 1) * editStats.agiGrowth)
-const computedFinalVIT = computed(() => editStats.vitBase + (currentLevel.value - 1) * editStats.vitGrowth)
-const computedFinalMAG = computed(() => editStats.magBase + (currentLevel.value - 1) * editStats.magGrowth)
-const computedFinalSPR = computed(() => editStats.sprBase + (currentLevel.value - 1) * editStats.sprGrowth)
+// 计算最终数值（防止输入框清空返回 null/NaN 时出现负数或 NaN）
+const computedFinalHP = computed(() => safeNum(editStats.hpBase, 50, 1) + (safeLevel.value - 1) * safeNum(editStats.hpGrowth, 10, 1))
+const computedFinalMP = computed(() => 50 + (safeLevel.value - 1) * 12 + safeNum(editStats.magBase, 1, 1) * 2)
+const computedFinalSTR = computed(() => safeNum(editStats.strBase, 1, 1) + (safeLevel.value - 1) * safeNum(editStats.strGrowth, 1, 1))
+const computedFinalAGI = computed(() => safeNum(editStats.agiBase, 1, 1) + (safeLevel.value - 1) * safeNum(editStats.agiGrowth, 1, 1))
+const computedFinalVIT = computed(() => safeNum(editStats.vitBase, 1, 1) + (safeLevel.value - 1) * safeNum(editStats.vitGrowth, 1, 1))
+const computedFinalMAG = computed(() => safeNum(editStats.magBase, 1, 1) + (safeLevel.value - 1) * safeNum(editStats.magGrowth, 1, 1))
+const computedFinalSPR = computed(() => safeNum(editStats.sprBase, 1, 1) + (safeLevel.value - 1) * safeNum(editStats.sprGrowth, 1, 1))
 const computedPAtk = computed(() => Math.round(computedFinalSTR.value * 1.5 + computedFinalAGI.value * 0.5))
 const computedCombatPower = computed(() => {
   return Math.round(
@@ -2252,6 +2264,24 @@ const copyActiveGmCode = () => {
   .modifier-action-row :deep(.n-button__content) {
     white-space: normal;
     text-align: left;
+    line-height: 1.35;
+  }
+  .modifier-page :deep(.n-tag) {
+    max-width: 100%;
+    height: auto;
+    min-height: 24px;
+    padding: 4px 10px;
+    line-height: 1.35;
+    white-space: normal;
+  }
+  .modifier-page :deep(.n-tag.n-tag--round) {
+    border-radius: 12px;
+  }
+  .modifier-page :deep(.n-tag__content) {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
     line-height: 1.35;
   }
 }

@@ -200,7 +200,7 @@
             <span>ID: {{ b.id }}</span>
             <span class="text-cyan-300">{{ b.ai }}</span>
           </div>
-          <div class="grid grid-cols-5 gap-1 text-center bg-slate-900/90 p-2 rounded-lg border border-slate-800 font-mono text-[11px]">
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 sm:gap-1 text-center bg-slate-900/90 p-2 rounded-lg border border-slate-800 font-mono text-[11px]">
             <div>
               <div class="text-[9px] text-gray-500">HP</div>
               <div class="font-bold text-rose-300">{{ b.hp.toLocaleString() }}</div>
@@ -2012,7 +2012,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
                 <div class="text-lg sm:text-xl font-black text-rose-400 font-mono mt-1">
                   {{ calculatedCosmicExpansionRate }}
                 </div>
-                <div class="text-[9px] text-rose-500/80 mt-0.5">哈勃参数动态微积分</div>
+                <div class="celestial-telemetry-rose text-[9px] text-rose-500/80 mt-0.5">哈勃参数动态微积分</div>
               </div>
 
               <div class="p-3.5 rounded-xl bg-slate-950/80 border border-purple-500/20">
@@ -2020,7 +2020,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
                 <div class="text-lg sm:text-xl font-black text-purple-400 font-mono mt-1">
                   {{ calculatedNegativeEnergyDensity }}
                 </div>
-                <div class="text-[9px] text-purple-500/80 mt-0.5">引力透镜负压强势能</div>
+                <div class="celestial-telemetry-purple text-[9px] text-purple-500/80 mt-0.5">引力透镜负压强势能</div>
               </div>
 
               <div class="p-3.5 rounded-xl bg-slate-950/80 border border-cyan-500/20">
@@ -2028,7 +2028,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
                 <div class="text-lg sm:text-xl font-black text-cyan-400 font-mono mt-1">
                   {{ calculatedQuantumVacuumSafety }}
                 </div>
-                <div class="text-[9px] text-cyan-500/80 mt-0.5">亚稳态穿隧阻尼指数</div>
+                <div class="celestial-telemetry-cyan text-[9px] text-cyan-500/80 mt-0.5">亚稳态穿隧阻尼指数</div>
               </div>
 
               <div class="p-3.5 rounded-xl bg-slate-950/80 border border-emerald-500/20">
@@ -2036,7 +2036,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
                 <div class="text-xs sm:text-sm font-black text-emerald-400 font-mono mt-1 truncate">
                   {{ calculatedCausalityPreservation }}
                 </div>
-                <div class="text-[9px] text-emerald-500/80 mt-0.5">时序一致性监控</div>
+                <div class="celestial-telemetry-emerald text-[9px] text-emerald-500/80 mt-0.5">时序一致性监控</div>
               </div>
             </div>
 
@@ -2604,6 +2604,8 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
 </template>
 
 <script setup lang="ts">
+import '@/vble/styles/core-interactions.css'
+
 const solForms = [
   { n: 1, name: '日冕初生态', look: '悬浮赤金光球，日珥环绕', trait: '基础均衡形态，全属性抗性 50%' },
   { n: 2, name: '耀斑核爆态', look: '烈焰翻滚的狂暴火柱', trait: '火属性吸收，全体火伤害翻倍，每动附加灼烧' },
@@ -4505,5 +4507,46 @@ const filteredVoid23Bosses = computed(() => {
     max-width: 100%;
     min-width: 0;
   }
+  .celestial-page :deep(.n-tag) {
+    max-width: 100%;
+    height: auto;
+    min-height: 24px;
+    padding: 4px 10px;
+    line-height: 1.35;
+    white-space: normal;
+  }
+  .celestial-page :deep(.n-tag.n-tag--round) {
+    border-radius: 12px;
+  }
+  .celestial-page :deep(.n-tag__content) {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+  }
+}
+
+@media (max-width: 1023px) {
+  .celestial-page .src-tabs-strip:deep(.n-radio-group) {
+    display: inline-flex;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .celestial-page .src-tabs-strip :deep(.n-radio-button) {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .celestial-page .celestial-telemetry-rose { color: #9f1239 !important; -webkit-text-fill-color: #9f1239 !important; }
+  .celestial-page .celestial-telemetry-purple { color: #6b21a8 !important; -webkit-text-fill-color: #6b21a8 !important; }
+  .celestial-page .celestial-telemetry-cyan { color: #155e75 !important; -webkit-text-fill-color: #155e75 !important; }
+  .celestial-page .celestial-telemetry-emerald { color: #065f46 !important; -webkit-text-fill-color: #065f46 !important; }
+}
+@media (prefers-color-scheme: dark) {
+  .celestial-page .celestial-telemetry-purple { color: #d8b4fe !important; -webkit-text-fill-color: #d8b4fe !important; }
 }
 </style>

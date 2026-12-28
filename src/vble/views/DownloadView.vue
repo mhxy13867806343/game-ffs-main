@@ -1,5 +1,5 @@
 <template>
-  <div class="max-w-7xl mx-auto px-3 sm:px-4 py-6 sm:py-8 space-y-8 min-h-[calc(100vh-120px)]">
+  <div class="download-page max-w-7xl mx-auto px-3 sm:px-4 py-6 sm:py-8 space-y-8 min-h-[calc(100vh-120px)]">
     <!-- 顶部面包屑与标题区 -->
     <div class="border-b border-slate-800/80 pb-6">
       <div class="flex items-center gap-2 text-xs text-gray-400 mb-2">
@@ -1092,7 +1092,7 @@
                 <div class="text-lg sm:text-xl font-black text-emerald-400 font-mono mt-1">
                   {{ calculatedDeltaPatchSize }}
                 </div>
-                <div class="text-[9px] text-emerald-500/80 mt-0.5">基准 1.24 GB 原包体积</div>
+                <div class="dl-telemetry-emerald text-[9px] text-emerald-500/80 mt-0.5">基准 1.24 GB 原包体积</div>
               </div>
 
               <div class="p-3.5 rounded-xl bg-slate-950/80 border border-cyan-500/20">
@@ -1100,7 +1100,7 @@
                 <div class="text-lg sm:text-xl font-black text-cyan-400 font-mono mt-1">
                   {{ calculatedCompressionRatio }}
                 </div>
-                <div class="text-[9px] text-cyan-500/80 mt-0.5">Zstandard 流式压制收益</div>
+                <div class="dl-telemetry-cyan text-[9px] text-cyan-500/80 mt-0.5">Zstandard 流式压制收益</div>
               </div>
 
               <div class="p-3.5 rounded-xl bg-slate-950/80 border border-amber-500/20">
@@ -1108,7 +1108,7 @@
                 <div class="text-lg sm:text-xl font-black text-amber-400 font-mono mt-1">
                   {{ calculatedPatchApplyTime }}
                 </div>
-                <div class="text-[9px] text-amber-500/80 mt-0.5">下载与二进制重构总计</div>
+                <div class="dl-telemetry-amber text-[9px] text-amber-500/80 mt-0.5">下载与二进制重构总计</div>
               </div>
 
               <div class="p-3.5 rounded-xl bg-slate-950/80 border border-purple-500/20">
@@ -1116,7 +1116,7 @@
                 <div class="text-lg sm:text-xl font-black text-purple-400 font-mono mt-1">
                   {{ calculatedIntegrityConfidence }}
                 </div>
-                <div class="text-[9px] text-purple-500/80 mt-0.5">多层哈希树验证</div>
+                <div class="dl-telemetry-purple text-[9px] text-purple-500/80 mt-0.5">多层哈希树验证</div>
               </div>
             </div>
 
@@ -1417,13 +1417,13 @@
 
         <!-- Godot 4.6 LTS 源码展台 (3 Tabs) -->
         <div class="p-5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-xs font-mono font-bold">GODOT 4.6 LTS</span>
-              <h3 class="text-sm font-bold text-white">多平台微端启动与边玩边下流式引擎源码展台</h3>
+          <div class="dl-src-head flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <span class="dl-cyan-chip px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-xs font-mono font-bold shrink-0">GODOT 4.6 LTS</span>
+              <h3 class="text-sm font-bold text-white min-w-0">多平台微端启动与边玩边下流式引擎源码展台</h3>
             </div>
-            <div class="flex items-center gap-2">
-              <div class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
+            <div class="src-tabs-row flex flex-wrap items-center gap-2 max-w-full min-w-0">
+              <div class="src-tabs-strip flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
                 <button
                   type="button"
                   class="px-2.5 py-1 rounded text-xs transition-colors"
@@ -1467,7 +1467,7 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="text-xl">⚙️</span>
-              <h3 class="text-base font-bold text-white font-mono">
+              <h3 class="text-base font-bold text-white font-mono break-all min-w-0">
                 {{ activeEngineScript === 'bootloader'
                   ? 'res://scripts/core/client_bootloader.gd'
                   : activeEngineScript === 'verifier'
@@ -1659,6 +1659,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useMessage, useNotification } from 'naive-ui'
+import '@/vble/styles/core-interactions.css'
 import {
   GAME_DOWNLOAD_INFO,
   DOWNLOAD_CHANNELS,
@@ -3015,12 +3016,72 @@ const copyDistScript = () => {
   }
 }
 
-/* 移动端：多平台微端分发工坊的「重置参数 / 激发分发推演 / 导出发行证书」按钮行在 390px 下超出右侧；允许换行 */
+/* 移动端：多列表格（官方 SHA-256 校验对照表）保持可读列宽并在容器内横向滚动 */
+@media (max-width: 767px) {
+  .download-page .overflow-x-auto > table:has(tr > :nth-child(3)) {
+    min-width: max(100%, 640px);
+  }
+  .download-page .overflow-x-auto:has(> table:has(tr > :nth-child(3))) {
+    max-width: 100%;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* 移动端与平板（≤1023px）：源码页签条在卡片内横向滚动，避免右侧裁切 */
+@media (max-width: 1023px) {
+  .download-page .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .download-page .src-tabs-strip > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+/* 移动端：多平台微端分发工坊按钮行与长标签换行 */
 @media (max-width: 640px) {
   .download-dist-actions {
     flex-wrap: wrap;
     max-width: 100%;
     min-width: 0;
   }
+  .download-page :deep(.n-tag) {
+    max-width: 100%;
+    height: auto;
+    min-height: 24px;
+    padding: 4px 10px;
+    line-height: 1.35;
+    white-space: normal;
+  }
+  .download-page :deep(.n-tag.n-tag--round) {
+    border-radius: 12px;
+  }
+  .download-page :deep(.n-tag__content) {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .download-page .dl-telemetry-emerald { color: #065f46 !important; -webkit-text-fill-color: #065f46 !important; }
+  .download-page .dl-telemetry-cyan,
+  .download-page .dl-cyan-chip,
+  .download-page [class~="bg-cyan-500/20"][class~="text-cyan-400"],
+  .download-page [class~="bg-cyan-500/20"][class~="text-cyan-300"] {
+    color: #155e75 !important;
+    -webkit-text-fill-color: #155e75 !important;
+  }
+  .download-page .dl-telemetry-amber { color: #92400e !important; -webkit-text-fill-color: #92400e !important; }
+  .download-page .dl-telemetry-purple { color: #6b21a8 !important; -webkit-text-fill-color: #6b21a8 !important; }
+}
+@media (prefers-color-scheme: dark) {
+  .download-page .dl-telemetry-purple { color: #d8b4fe !important; -webkit-text-fill-color: #d8b4fe !important; }
 }
 </style>
