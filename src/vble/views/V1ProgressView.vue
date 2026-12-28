@@ -849,6 +849,8 @@
 </template>
 
 <script setup lang="ts">
+import '@/vble/styles/core-interactions.css'
+
 const summaryCards = [
   { label: '一代状态', value: '基本完成', note: '进入收尾打磨与验收', color: 'text-emerald-400' },
   { label: '主线范围', value: '序章 + 30 章', note: '第 30 章混沌言昭终战收官', color: 'text-cyan-400' },

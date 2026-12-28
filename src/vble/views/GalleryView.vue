@@ -115,6 +115,7 @@
           v-for="cat in categories"
           :key="cat.id"
           type="button"
+          :aria-pressed="selectedCategory === cat.id"
           class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all"
           :class="selectedCategory === cat.id ? 'bg-cyan-600 text-white shadow-[0_0_12px_rgba(6,182,212,0.4)]' : 'bg-slate-800 text-gray-300 hover:text-white'"
           @click="selectedCategory = cat.id"
@@ -396,6 +397,7 @@
             v-for="preset in crtPresets"
             :key="preset.id"
             type="button"
+            :aria-pressed="selectedCrtPresetId === preset.id"
             class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all border cursor-pointer select-none flex items-center gap-1.5"
             :class="selectedCrtPresetId === preset.id
               ? 'bg-amber-600 text-slate-950 border-amber-400 font-black shadow-lg shadow-amber-500/30 ring-2 ring-amber-400/50'
@@ -458,6 +460,7 @@
                   v-for="(_img, idx) in crtSampleImages"
                   :key="idx"
                   type="button"
+                  :aria-pressed="selectedCrtSampleIndex === idx"
                   class="px-2 py-0.5 rounded text-[10px] border cursor-pointer"
                   :class="selectedCrtSampleIndex === idx ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold' : 'bg-stone-800 text-stone-300 border-stone-700'"
                   @click="selectedCrtSampleIndex = idx"
@@ -584,6 +587,7 @@
           v-for="preset in gradingPresets"
           :key="preset.id"
           type="button"
+          :aria-pressed="selectedGradingPresetId === preset.id"
           class="px-2.5 py-1 text-xs rounded border transition-all cursor-pointer flex items-center gap-1"
           :class="selectedGradingPresetId === preset.id
             ? 'bg-cyan-950/80 border-cyan-400 text-white font-bold shadow-md shadow-cyan-500/20 ring-1 ring-cyan-400/50'
@@ -628,6 +632,7 @@
                   v-for="(_img, idx) in crtSampleImages"
                   :key="idx"
                   type="button"
+                  :aria-pressed="selectedGradingSampleIndex === idx"
                   class="px-2 py-0.5 rounded text-[10px] border cursor-pointer"
                   :class="selectedGradingSampleIndex === idx ? 'bg-cyan-500 text-slate-950 border-cyan-400 font-bold' : 'bg-slate-900 text-slate-300 border-slate-700'"
                   @click="selectedGradingSampleIndex = idx"
@@ -1014,6 +1019,7 @@
           <div class="inline-flex p-0.5 bg-slate-900 rounded-lg border border-slate-800 flex-wrap">
             <button
               type="button"
+              :aria-pressed="activeGalleryGodotTab === 'volumetric'"
               class="px-2.5 py-1 text-xs rounded-md transition cursor-pointer"
               :class="activeGalleryGodotTab === 'volumetric' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
               @click="activeGalleryGodotTab = 'volumetric'"
@@ -1022,6 +1028,7 @@
             </button>
             <button
               type="button"
+              :aria-pressed="activeGalleryGodotTab === 'orchestrator'"
               class="px-2.5 py-1 text-xs rounded-md transition cursor-pointer"
               :class="activeGalleryGodotTab === 'orchestrator' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
               @click="activeGalleryGodotTab = 'orchestrator'"
@@ -1030,6 +1037,7 @@
             </button>
             <button
               type="button"
+              :aria-pressed="activeGalleryGodotTab === 'vfx'"
               class="px-2.5 py-1 text-xs rounded-md transition cursor-pointer"
               :class="activeGalleryGodotTab === 'vfx' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
               @click="activeGalleryGodotTab = 'vfx'"
@@ -1038,6 +1046,7 @@
             </button>
             <button
               type="button"
+              :aria-pressed="activeGalleryGodotTab === 'grading'"
               class="px-2.5 py-1 text-xs rounded-md transition cursor-pointer"
               :class="activeGalleryGodotTab === 'grading' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
               @click="activeGalleryGodotTab = 'grading'"
@@ -1372,6 +1381,7 @@
               v-for="st in spectrumScriptTabs"
               :key="st.key"
               type="button"
+              :aria-pressed="activeSpectrumScriptTab === st.key"
               class="px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer border"
               :class="activeSpectrumScriptTab === st.key
                 ? 'bg-cyan-500 text-slate-950 border-cyan-400 font-bold'
@@ -1619,6 +1629,7 @@
             <div class="gal-badge-src-strip flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
               <button
                 type="button"
+                :aria-pressed="activePanoramicScriptTab === 'shader'"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activePanoramicScriptTab === 'shader' ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activePanoramicScriptTab = 'shader'"
@@ -1627,6 +1638,7 @@
               </button>
               <button
                 type="button"
+                :aria-pressed="activePanoramicScriptTab === 'renderer'"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activePanoramicScriptTab === 'renderer' ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activePanoramicScriptTab = 'renderer'"
@@ -1635,6 +1647,7 @@
               </button>
               <button
                 type="button"
+                :aria-pressed="activePanoramicScriptTab === 'parallax'"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activePanoramicScriptTab === 'parallax' ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activePanoramicScriptTab = 'parallax'"
@@ -1892,6 +1905,7 @@
             <div class="gal-badge-src-strip flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
               <button
                 type="button"
+                :aria-pressed="activeArchiveScriptTab === 'shader'"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeArchiveScriptTab === 'shader' ? 'bg-indigo-500/20 text-indigo-300 font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeArchiveScriptTab = 'shader'"
@@ -1900,6 +1914,7 @@
               </button>
               <button
                 type="button"
+                :aria-pressed="activeArchiveScriptTab === 'manager'"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeArchiveScriptTab === 'manager' ? 'bg-indigo-500/20 text-indigo-300 font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeArchiveScriptTab = 'manager'"
@@ -1908,6 +1923,7 @@
               </button>
               <button
                 type="button"
+                :aria-pressed="activeArchiveScriptTab === 'verifier'"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeArchiveScriptTab === 'verifier' ? 'bg-indigo-500/20 text-indigo-300 font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeArchiveScriptTab = 'verifier'"
@@ -1957,6 +1973,7 @@
 import { ref, computed } from 'vue'
 import { useMessage } from 'naive-ui'
 import { galleryList, type GalleryItem } from '../config/galleryConfig'
+import '@/vble/styles/core-interactions.css'
 
 const message = useMessage()
 
