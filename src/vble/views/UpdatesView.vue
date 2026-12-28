@@ -223,6 +223,29 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-4486a303f',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 15:38：记录军需官、飞龙巢返程与猎龙首领自然结算',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 15:38:24 +0800（上海时间）的本地提交 4486a303f「一代1231：记录军需官、飞龙巢返程与猎龙首领自然结算」整理。该提交只修改 docs/GEN1_1231_PROGRESS.md，本批未改游戏逻辑，尚未推送到游戏仓库的 origin。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-28 15:38:24 +0800（上海时间）提交 4486a303f，涉及 1 个文件（M 1），共新增 9 行、删除 0 行',
+      '新增小节「2026-12-28 15:38 上海时间 · 00/30 龙栖岭」。继续同一 coins30 私有候选及 read26-c30 新局，桌面代码未改',
+      '从第 10 槽经大陆至晨辉王宫军需官，购买 2137 五件，1871G→371G，特种币保持 119000。光队纳哈特、塞拉、艾吉斯各装备一件，第 11 槽冷读保留原账本',
+      '飞龙巢门户中心在屏幕 x=1300，超出 1280 视口。鼠标点击路径多次未走动，坐标与追踪栏标题重合，鼠标路径待单独确认。后改用方向键进入',
+      '重读第 11 槽，方向键进飞龙巢，完成苍岚交谈，经 BackRidge 回到龙栖岭。泉边库存 3→2，塞拉 0→141 HP。猎龙队首领预期 45000 特种币，实际 131000→176000，440G→645G，猎龙队徽章一枚。龙骑士已解锁',
+      '第 12 槽 ch03_shipwreck，三项固定领取记录，商人未到访。只计私有候选实走',
+      '该提交尚未推送到 origin。configs/ 没有新变化。《冒险手册》源文件没有变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-2f93f0b93',
     version: 'game-2026-12-28',
     date: '2026-12-28',
