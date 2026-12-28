@@ -223,6 +223,47 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-2010-menu-button-hd2d',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 20:10：未提交的主菜单按钮 HD-2D 动效',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 桌面工作区截至 2026-12-28 20:11（上海时间）尚未提交的主菜单按钮动效改动整理。该分支仍停在本地提交 d599548ea。排期写明待无头校验与窗口实机预览确认。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      '新增未跟踪文件 main_menu_button_animator.gd（501 行）和 main_button_slide.gdshader（8 行）',
+      '动效层注释写明：交错入场、悬停右移、切角流光、呼吸金辉与双菱形追踪指针。着色器只在顶点阶段平移按钮，避免改动布局或影响像素釉面与字体',
+      'main_menu.gd 在此前已同步的标题页热更新模拟接入之外，挂上按钮动效层；若本帧将自动弹出热更新模拟遮罩，则先挂起指针与粒子，关闭遮罩后再播放按钮级联入场',
+      '排期新增「一代桌面 · 主菜单按钮 HD-2D 动效」：顶点级错峰入场滑入、悬停/焦点右移、切角斜向流光扫光、流金呼吸光晕、双菱形追踪指针与星尘粒子，遵循防闪烁与无头静默，不改动原按钮节点与布局。负责人为 Antigravity，待无头校验与窗口实机预览确认',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-d599548ea',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 20:07：记录009邮递冷读、暗队补给与阿斯摩返程结算',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 20:07:17（上海时间）的本地提交 d599548ea「一代1231：记录009邮递冷读、暗队补给与阿斯摩返程结算」整理。该提交只改动 docs/GEN1_1231_PROGRESS.md，尚未推送到 origin。20:04 未提交台账里的第 009 封邮递冷读、暗队补给和阿斯摩战败已在上次同步写入，这次提交把该内容入库，并在同一小节末尾补上 20:07 复测。此前已同步的标题页热更新模拟未提交改动仍在，内容没有再变。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      '20:04 小节末尾新增：20:07 复测 play30-c30asimo2.log，从第 22 槽先去鱼铺补货 771→51G，返回沙月城，第 25 回合击败阿斯摩',
+      '暗队未戴 2301，首领一次性实收 45000，119000→164000，取得沙漠之核 1 件，返场未重复结算',
+      '大陆 (400,1408) 新增第 23 槽 ch08_ruined_kingdom，449G，暗队均为 28 级，摘要 bbab223f',
+      '下批已备第 23 槽独立副本，串行运行 letter9 的 5 23 与 7 23。主档沿 c30asimo2.gd 冷读进第八章，留意光队两名队员倒地，先休整。候选仍仅首访购入两件，尚未接入正式版',
+      '分组台账第 29 组「邮递」仍是：001 实景和 38 端点通过，004、006、009–013 实走冷读通过，005、007、008、014–020 待逐封实走',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-2004-mail9-dark-supply',
     version: 'game-2026-12-28',
     date: '2026-12-28',
