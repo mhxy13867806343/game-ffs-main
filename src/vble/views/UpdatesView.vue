@@ -223,6 +223,29 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-8bf74171d',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 14:51：记录八波挑战、整队调拨冷读和套装专武专项',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 14:51:50 +0800（上海时间）的本地提交 8bf74171d「一代1231 · 记录八波挑战、整队调拨冷读和套装专武专项」整理。该提交只修改 docs/GEN1_1231_PROGRESS.md，本批未改游戏代码，尚未推送到游戏仓库的 origin。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-28 14:51:50 +0800（上海时间）提交 8bf74171d，涉及 1 个文件（M 1），共新增 15 行、删除 5 行',
+      '11 指令与快捷栏：同键分人、取消、消耗、重放、限额与选目标时换人拦截通过。回复选队友、火焰选敌时分别尝试把行动权切给其余四人，均被拒',
+      '12–13 使用 rift_generals 正式八波配置和战报接口。两波专项和八将配置通过，待自然八将、后备轮换；八波胜败及条件专项通过，待自然挑战与手记冷读。未计自然八将或真实后备换入',
+      '14 村内购买、调拨、取消、撤销、三套切换及冷读通过。向皮具婆婆花 80G 买一件皮夹克，余额 1420G，皮夹克总量始终为一',
+      '15 五件成长与两套属性专项通过，待自然胜场和换装界面。两套各三件共 16 种组合，修正脚本预期后通过',
+      'docs/GEN1_1231_PROGRESS.md 新增「2026-12-28 14:51 上海时间 · 11–15」小节，下批接 16。已备商店脚本尚未运行',
+      '该提交尚未推送到 origin。configs/ 没有新变化。《冒险手册》源文件没有变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-e3ddb49b8',
     version: 'game-2026-12-28',
     date: '2026-12-28',
