@@ -223,6 +223,50 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-e3ddb49b8',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 14:46：波间补给未生效时不再回写队伍或追加战报',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 14:46:49 +0800（上海时间）的本地提交 e3ddb49b8「一代1231 · 波间补给未生效时不再回写队伍或追加战报」整理。该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-28 14:46:49 +0800（上海时间）提交 e3ddb49b8，涉及 2 个文件（M 2），共新增 14 行、删除 3 行',
+      '波间整备仅在道具生效时发出用药信号；无效用药只在整备面板提示，避免宿主按成功用药回写队伍并追加战报',
+      '11 开启指令限制后，实按 R 和 1 检验拒绝，未进入选人，原行动者、指令记忆、库存和 15 MP 不变',
+      '12 预置两波补给、速度顺序、金币与返图通过，未计入正式八将或试炼通关',
+      'docs/GEN1_1231_PROGRESS.md 新增「2026-12-28 14:46 上海时间 · 11–12」小节，下一批核对 11 切换行动者的旧目标、12 正式连战与轮换前置，再接 13',
+      '该提交尚未推送到 origin。configs/ 没有新变化。《冒险手册》源文件没有变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-67f4a1d6c',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 14:41：核实神殿重战防重、职业 AP 与实战快捷键冷读',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 14:41:31 +0800（上海时间）的本地提交 67f4a1d6c「一代1231 · 核实神殿重战防重、职业 AP 与实战快捷键冷读」整理。该提交只修改 docs/GEN1_1231_PROGRESS.md，尚未推送到游戏仓库的 origin。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-28 14:41:31 +0800（上海时间）提交 67f4a1d6c，涉及 1 个文件（M 1），共新增 12 行、删除 2 行',
+      '10 战报与重试：神殿失败、还原、重战、复盘关闭和返图防重通过，待终战分支。全员未转职，AP 无增加',
+      '10 预置转白魔、黑魔后调用个人收据与结算接口：基础 3 AP，白魔含圣水 5、后备黑魔 3、自由人 0，合计 8 与各自到账一致。未代替自然转职实战',
+      '11 指令与快捷栏：同键分人、取消、实际消耗与重放已核，待换人失效及限制开启。重启读第 2 槽后步行遇敌，战胜返图位置与两人绑定正确',
+      'docs/GEN1_1231_PROGRESS.md 新增「2026-12-28 14:41 上海时间 · 10–11」小节。本批为旧档、预置和新档局部流程，未计自然通关',
+      '该提交尚未推送到 origin。configs/ 没有新变化。《冒险手册》源文件没有变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-1ef8d7cf4',
     version: 'game-2026-12-28',
     date: '2026-12-28',
