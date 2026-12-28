@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-1841-resume',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 18:41：排期记录恢复开发，分组台账补记第 20 组飞龙巢入口专项',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 18:41:54（上海时间）的本地提交 dfa82c848「一代1231：收起任务追踪时释放飞龙巢入口点击区域」整理。上次同步记到 4486a303f。该提交尚未推送到 origin。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      'docs/PROJECT_SCHEDULE.md 新增 1 行「一代桌面 · 一代1231 恢复开发」：用户要求继续完成 00–32 的未完功能，仍以 12 月 31 日为截止。说明写明 18:39 上海时间恢复当前对话每五分钟接续，沿用分组台账，优先解决实走阻塞，再做同版流程验收',
+      'docs/GEN1_1231_PROGRESS.md 新增小节「2026-12-28 18:41 上海时间 · 恢复 20、29、30」，写明从已推送的 4486a303f 接续',
+      '第 20 组首败 beforetracker20.log：龙栖岭任务栏收起仍高 115，点击飞龙巢命中 TaskToggle，角色未移动。空白运行态只套剧情旗时能移动但未过图，未计通过',
+      '随后桌面独立 HOME 载入候选第 12 槽副本，鼠标连续收起、展开、再收起，栏高 47→308→47，原点击位置不再命中控件，玩家步行触发 ToNest，成功载入 longqi_nest（tracker20.log）。仅计入口专项',
+      '提交同时包含此前 15:41 已同步的任务栏留白改动，内容没有再变。configs/ 没有新变化。《冒险手册》源文件没有变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-1541-task-tracker',
     version: 'game-2026-12-28',
     date: '2026-12-28',
