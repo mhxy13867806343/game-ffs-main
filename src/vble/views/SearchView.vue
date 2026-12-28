@@ -99,6 +99,7 @@
           v-for="cat in filterCategories"
           :key="cat.id"
           type="button"
+          :aria-pressed="selectedCategory === cat.id"
           class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1"
           :class="selectedCategory === cat.id ? 'bg-cyan-600 text-white shadow-md' : 'bg-slate-800 text-gray-300 hover:text-white'"
           @click="selectedCategory = cat.id"
@@ -183,12 +184,19 @@
     </div>
 
     <!-- 无结果提示 -->
-    <div v-else-if="keyword.trim()" class="text-center py-16 p-8 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3">
+    <div v-else-if="keyword.trim()" role="status" class="search-empty-state text-center py-16 p-8 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3">
       <div class="text-4xl">🔭</div>
       <div class="text-base font-bold text-gray-300">未检索到与 “{{ keyword }}” 相关的档案内容</div>
       <p class="text-xs text-gray-500 max-w-md mx-auto leading-relaxed">
         请尝试简化搜索词或选用上方热门词汇。本引擎已支持魔物、地城、神装、职业、角色、召唤兽、载具、支线与调合全域跨表搜索。
       </p>
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
+        <button
+          type="button"
+          class="search-reset-filter px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-600 bg-slate-800 text-cyan-300 hover:border-cyan-400 cursor-pointer"
+          @click="resetSearchFilters"
+        >重置检索</button>
+      </div>
     </div>
 
     <!-- 初始引导 -->
@@ -834,6 +842,7 @@ import { ref, computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
+import '@/vble/styles/core-interactions.css'
 import { mixRecipes } from '../config/mixRecipes'
 import { bossTacticsList, hasBossTactic } from '../config/bossTactics'
 import { jobsList } from '../config/jobsConfig'
@@ -848,6 +857,10 @@ const gameStore = useGameStore()
 
 const keyword = ref((route.query.q as string) || '')
 const selectedCategory = ref('all')
+const resetSearchFilters = () => {
+  keyword.value = ''
+  selectedCategory.value = 'all'
+}
 const selectedFocalWord = ref('odin')
 const graphDepth = ref(2)
 const enableReverseTrace = ref(true)

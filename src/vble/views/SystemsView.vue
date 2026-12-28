@@ -3220,6 +3220,7 @@
 
 <script setup lang="ts">
 import { extractStudioAnchorFromHash, STUDIO_TAB_EVENT } from '../utils/studioAnchor'
+import '@/vble/styles/core-interactions.css'
 import { useMessage } from 'naive-ui'
 import { getGodotNoticesByListPath } from '../config/godotNoticesConfig'
 import { mainStoryBeatsList } from '../config/mainStoryBeatsConfig'

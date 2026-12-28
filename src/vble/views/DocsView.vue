@@ -120,6 +120,7 @@
           v-for="cat in categories"
           :key="cat"
           type="button"
+          :aria-pressed="selectedCategory === cat"
           class="px-3 py-1 rounded-lg text-xs font-medium transition-all"
           :class="selectedCategory === cat ? 'bg-cyan-600 text-white shadow-md' : 'bg-slate-800 text-gray-400 hover:text-gray-200'"
           @click="selectedCategory = cat"
@@ -218,6 +219,26 @@
             </button>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- 检索无结果空态 -->
+    <div
+      v-if="filteredDocs.length === 0"
+      role="status"
+      class="docs-empty-state p-6 text-center rounded-xl border border-slate-700 bg-slate-900/80"
+    >
+      <p class="text-base font-semibold text-gray-200">当前筛选下没有匹配的白皮书</p>
+      <p class="text-sm text-gray-400 mt-2 break-words">
+        当前分类：{{ selectedCategory }}；关键词：{{ searchKeyword.trim() || '未设置' }}。
+        请调整上方分类或关键词后重试。
+      </p>
+      <div class="flex flex-wrap justify-center gap-3 mt-4">
+        <button
+          type="button"
+          class="docs-reset-filter px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-600 bg-slate-800 text-cyan-300 hover:border-cyan-400 cursor-pointer"
+          @click="resetDocsFilters"
+        >重置筛选</button>
       </div>
     </div>
 
@@ -1237,11 +1258,16 @@ import {
 import { jobsList } from '../config/jobsConfig'
 import { vol05ShopTiers } from '../config/vol05ShopTierConfig'
 import { voidStages } from '../config/celestialConfig'
+import '@/vble/styles/core-interactions.css'
 
 const message = useMessage()
 
 const selectedCategory = ref('全部类别')
 const searchKeyword = ref('')
+const resetDocsFilters = () => {
+  selectedCategory.value = '全部类别'
+  searchKeyword.value = ''
+}
 const selectedDocCode = ref('04_JOB_SYSTEM')
 const coverageWeight = ref(95)
 const enableUpstreamStrictCheck = ref(true)
