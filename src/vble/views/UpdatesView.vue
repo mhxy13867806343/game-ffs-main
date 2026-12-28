@@ -223,6 +223,44 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-2236-eight-generals',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 22:36：提交八将七次整备和统一结算，记录商人预算缺口',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 569c9e608「一代1231：核验八将七次整备和统一结算，记录商人跨门槛预算缺口」整理。提交时间 2026-12-28 22:36:29（上海时间），只改 docs/GEN1_1231_PROGRESS.md，校验和为 0b261c0cd42da7973d99a3911a5ba319f03b2a6a0d927cff369990f84ebfd8c3。',
+    highlights: [
+      '提交写入此前未提交的 22:22 小节，并追加 play30-c30waves11c：艾吉斯从特技分组使用水遁与火遁，MP 逐次扣 18。第八战切换分组时临时脚本访问已释放的按钮，停止该隔离进程，不计战败。d 版加长波间等待、刷新后重新按技能编号取按钮并校验行动者，末战改用火遁。',
+      '22:36 play30-c30waves11d 第 30 槽重新进入，七次整备，实耗特级圣水 1 和生鱼片 7，第 48 回合第 257 次攻击击破裂口守军。五人存活、无异常，统一结算暗物质 144 共 8，2301 双倍实收 90000，仅记一次。余额 849000，2367G。',
+      '30 自然流程暴露预算问题。战前等级 41/44/40/40/40，战后 76/78/75/74/74。胜利页账本仍为 1 访，返图再出大陆后正式槽已为 3 访，商人仍只有首访两笔，距购齐缺 2851000。不能将本档认作七件通过。七件未接入，未推送。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2235-monster-compare',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 22:35：排期记下 Batch 7，怪物列表新增双怪对比',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 桌面工作区尚未提交的 docs/PROJECT_SCHEDULE.md 和 title_monster_list_panel.gd 整理。排期修改于 2026-12-28 22:35:57（上海时间），校验和为 097fd45e43329e0bddf840f0234f1e5676cfa4b3b18447090e739a49d2038d1d；怪物列表修改于 22:35:56（上海时间），校验和为 9a400f019e4e03a3c7465806ac080bf8e3f39d8502728f8f8c092a5204b704c9。这些改动仍未提交。',
+    highlights: [
+      '22:25 排期状态曾记 Batch 6 已完成：全怪物图鉴新增「元素弱点」下拉筛选。22:35 状态改为「Batch 1–6 完成并通过全绿无头校验；Batch 7（全怪物图鉴新增「对比」按钮与双怪 12 项属性并排差值对比浮层）已完成」',
+      'title_monster_list_panel.gd 由 22:26 的 2245 行增至 2437 行。22:26 已有弱点下拉：全部弱点，以及火、冰、雷、风、土、水、圣、暗',
+      '卡片新增「对比」按钮。先选一只作为对比目标 A，再点另一只，打开「双怪属性并排对比」。浮层并排显示 12 项：等级、HP、MP、物攻、物防、魔攻、魔防、速度、精神、经验、金币、职业点，中间显示 A 减 B 的差值',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-2222-eight-rifts',
     version: 'game-2026-12-28',
     date: '2026-12-28',
