@@ -223,6 +223,155 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-2305-batch10',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 23:05：排期记下 Batch 10，怪物列表新增重置筛选',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 桌面工作区尚未提交的 docs/PROJECT_SCHEDULE.md 和 title_monster_list_panel.gd 整理。两处修改时间都是 2026-12-28 23:05:36（上海时间）。排期校验和为 ba877d43c0cc7a7194e5e16c23c12af1609a09c139b69bbf29afd12c12f56315，怪物列表校验和为 d179c6c24c11f653a2de8a06bb808884fec71179ca4ea792843f832484278898。这些改动仍未提交。',
+    highlights: [
+      '排期中定时批量开发一行的状态，由 22:55 的 Batch 9 记录，改为「Batch 1–9 全部完成并通过全绿无头校验；Batch 10（全怪物图鉴新增「重置筛选」一键清空分类/等级/弱点/搜索条件）已完成」。相对 22:55 的排期，只有这一处状态变化。',
+      'title_monster_list_panel.gd 由 22:35 的 2437 行增至 2456 行。等级行在弱点下拉之后新增「重置筛选」按钮 ResetFiltersButton。',
+      '按下后播放点击音效，把分类、等级段和弱点恢复为全部，清空搜索词和搜索框，把弱点下拉选回第一项，刷新分类与等级按钮样式，再重新筛选。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2305-mail-commit',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 23:05：提交战斗列表点击拦截、深渊菜单修复与邮路核验',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 f6d3fc816「一代1231：阻止战斗列表点击穿透，修复深渊菜单切场空引用并核验邮路」整理。提交时间 2026-12-28 23:05:50（上海时间），改了台账、battle_scene_input.gd 和 coliseum_abyss_scene.gd。提交后的台账校验和为 bb69b960332f064c890adb13b39dd485815ffc5c5f0992e14f61437dd1520cde。该提交尚未推送。',
+    highlights: [
+      '提交把此前未提交的 22:49 小节和 23:01 小节写入台账，并在 23:01 小节末尾追加 23:05 续测。',
+      '23:05 续测，c30d40 直接挑战暴虐远古龙第 24 轮战败，最后一次出手前首领余 2302 HP。c30d40b 从同一中断 F5 推荐不死鸟之尾，艾吉斯 0→125，库存 6→5，余额不变，第 22 轮战败。',
+      '保留 homes/read26-c30d47d，后续从 40 层 1799000 继续，优先核验战中复活和补给；首领掉落、解封、商人二三访仍未通过。战斗列表点击拦截和深渊菜单键先标记已处理，也随这次提交写入。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2301-abyss-floors',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 23:01：台账补记战斗列表点击、深渊菜单与楼层实走',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 桌面工作区尚未提交的 docs/GEN1_1231_PROGRESS.md 整理。该文件修改于 2026-12-28 23:01:11（上海时间），校验和为 4f4ea52a975486815a2bbf9735dcdc7a65e74fcd450c3bc19a3bb96fd8838639，分支仍停在本地提交 569c9e608。相对 22:49 的 1dd6505f，文末新增小节「2026-12-28 23:01 上海时间 · 11 / 24 战斗列表点击、30 深渊菜单与楼层」。这段台账仍未提交。',
+    highlights: [
+      '隔离 coins30，Godot 4.6.3。c30descend 首次点击风珠未计入，校正测试窗口原点后 c30d49 从 49 层走至 47 层并中断。c30d47 在 41 层遭两只巨蜥团灭。c30d47b 第五轮点生鱼片 (215.89,460.99)，结算提前开始，指令角色由 4 变 2，待用物为空，库存仍为 7。',
+      'battle_scene_input.gd 在道具或技能列表可见期间拦住坐标选人和角色直接点击，保留 GUI 处理。隔离输入探针中，打开列表时普攻 / 换人由 3 / 2 变为 0 / 0，关闭后为 3 / 2。另修复深渊 F5 先切场景再取视口的空引用，c30d47c 虽到 40 层但报两次 coliseum_abyss_scene.gd:536，改为先标记输入已处理。',
+      'c30d47d 同一 47 层中断另开目录，F5 用针、解谜、战斗、返场、菜单中断均无脚本报错。五次生鱼片中三次点位命中后方敌人 0，均正确进入选人，确认后塞拉每次回复 200，库存 7→2。实戴戒指 1539000→1799000，到 40 层，正式槽仍为 711af942。仅为隔离候选分支实走，尚未接入七件商品，未计入整合通关。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2300-abyss-menu',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 23:00：深渊场景打开队伍菜单前先标记菜单键已处理',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 桌面工作区尚未提交的 gdscripts/scene/map/coliseum_abyss_scene.gd 整理。该文件修改于 2026-12-28 23:00:45（上海时间），校验和为 664e8c791fa3f053431aa51bed2dd21cfdce1cee5c2c667579f1761388a0ea5d，现为 706 行。分支仍停在本地提交 569c9e608。这处改动仍未提交。',
+    highlights: [
+      '_unhandled_input 在按下菜单键时，原先先调用 EXPLORE.open_party_menu(self, RUN.SCENE_PATH, _player)，再标记输入已处理。',
+      '现在先执行 get_viewport().set_input_as_handled()，再打开队伍菜单。新增注释写明：打开队伍菜单会立即移除本场景，先标记输入已处理。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2258-action-list',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 22:58：指令列表可见时，点击不再穿透到场上角色',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 桌面工作区尚未提交的 gdscripts/scene/battle/battleScene/battle_scene_input.gd 整理。该文件修改于 2026-12-28 22:58:20（上海时间），校验和为 5780f3ef703462da0157f7ad50aef83f879cbcdcd33aa4b938c99c06d789ce40，现为 576 行。分支仍停在本地提交 569c9e608。这处改动仍未提交。',
+    highlights: [
+      '新增注释写明：指令面板在 GUI 分发前已收到按下事件。列表及淡出期间不能让同一次点击穿透到场上角色。',
+      '新增 _action_list_visible()，读取 UI/ItemDialog；节点存在且在树中可见时返回真。',
+      '_select_target_visual_from_position、_handle_enemy_visual_click 和 _handle_party_visual_click 在开头检查该方法，列表可见时直接返回假，不再按场上位置选目标。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2255-batch9',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 22:55：排期记下 Batch 9，标题更新浮层补充退树释放',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 桌面工作区尚未提交的 docs/PROJECT_SCHEDULE.md 和 title_update_overlay.gd 整理。排期修改于 2026-12-28 22:55:35（上海时间），校验和为 01c272f3eb74b3015ae0ed9bc998be4fd701236a34abef6faf4d698c214791cb；标题更新浮层修改于 22:55:34（上海时间），校验和为 db809ee20c8efb6e08d448d3b5d276d56d68c7936479a997b1b73d8a0f501914。分支仍停在本地提交 569c9e608。这些改动仍未提交。',
+    highlights: [
+      '排期中定时批量开发一行的状态，由 22:46 的「Batch 1–7 完成并通过全绿无头校验；Batch 8（体验与辅助中心 qol_experience_hub_menu.gd 接入最近访问快捷条并完成三大大厅脚本无头加载校验）已完成」，改为「Batch 1–8 全部完成；Batch 9（补充 title_update_overlay.gd 退树释放与 git 暂存区/DevDataStudio 零入库隔离核查）已完成，全部三套无头校验全绿」。相对 22:46 的排期，只有这一处状态变化。',
+      'title_update_overlay.gd 现为 1114 行。当前文件有 _exit_tree()：若 _blur_tween 不为空且仍有效，就停止该补间并置空；然后清空 _preset_buttons，并把 _blur_material 置空。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2249-mail-abyss',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 22:49：台账补记 008、017 邮路实走与深渊筹款分支',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 桌面工作区尚未提交的 docs/GEN1_1231_PROGRESS.md 整理。该文件修改于 2026-12-28 22:49:49（上海时间），校验和为 1dd6505fc40d088c788c932fe8ca416f919df4e807492f9eb9b2b643164be533，分支仍停在本地提交 569c9e608。相对已同步的 0b261c0c，分组表「29 邮递」改为 002–017、019 实走冷读通过，只剩 018、020 待逐封实走，并在文末新增小节「2026-12-28 22:49 上海时间 · 29 世界树及研究帐篷、30 深渊筹款分支」。',
+    highlights: [
+      '隔离 coins30，Godot 4.6.3，主线第 30 槽 504a2371 两份独立副本。008 改用大陆已解锁的世界树入口；017 先向西走近研究帐篷，再从帐篷内向南走到出口可见后点击。两条线路从迷雾林北飞到 y=999 时西行都停在 (1008.5,999)，改由 y=966 西行抵达裂口。未改地图。',
+      'mail30-8-run、cold 世界树精灵守卫至世界裂口测绘信使，正文 140 字，1 枚、25 点，摘要 76898cfb。mail30-17-run、cold 研究帐篷学者至迷雾林森林哨戒队长，正文 125 字，1 枚、20 点，摘要 553b53af。均核对寄收取消重试、交付前后阅读、前 29 槽不变、冷读回访两端及正式档不变。剩 018 需完成 ch11_empty_armor，020 需完成 ch12_epilogue 并持通关星标。',
+      '30 对照经济规格 3.4 与 story_merchant_visit.gd，商人出现后离图即消耗机会，未擅改门槛。深渊分支从战前自然槽 711af942 进入。play30-c30arena 首战流沙巨蜥两只，实戴 2301，759000→1019000，返图后中断。c30resume 再胜两场，逐场 260000，第三胜最高 51 级、1539000。深渊排除商人，仍只 1 访 2 笔，正式槽未改。这只证明场内筹款，不代表已带出、已购买或通关。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2246-batch8',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 22:46：排期记下 Batch 8，体验与辅助中心接入最近访问快捷条',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 桌面工作区尚未提交的 docs/PROJECT_SCHEDULE.md 和 qol_experience_hub_menu.gd 整理。排期修改于 2026-12-28 22:46:00（上海时间），校验和为 1cf060915a88a512e5421fd8bba878347f8e52f808e204fa86116e9b08a8b7a9；体验与辅助中心脚本修改于 22:45:59（上海时间），校验和为 4bd7e60780e3fa27ee8d85630af15d5559030b0ae9995d3233003c25880e19b2。分支仍停在本地提交 569c9e608。这些改动仍未提交。',
+    highlights: [
+      '排期中定时批量开发一行的状态，由「Batch 1–6 完成并通过全绿无头校验；Batch 7（全怪物图鉴新增「对比」按钮与双怪 12 项属性并排差值对比浮层）已完成」，改为「Batch 1–7 完成并通过全绿无头校验；Batch 8（体验与辅助中心 qol_experience_hub_menu.gd 接入最近访问快捷条并完成三大大厅脚本无头加载校验）已完成」。相对上次同步的排期，只有这一处状态变化。',
+      'qol_experience_hub_menu.gd 相对已提交版本新增 1 行，现为 2257 行。新增行在工具行加入按钮之后，调用 hub_recent_bar.gd 的 install，参数为 root、tools_scroll、tools_row、"qol_hub" 和 UI.BORDER_GOLD。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-2236-eight-generals',
     version: 'game-2026-12-28',
     date: '2026-12-28',
