@@ -223,6 +223,29 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-229bec198',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 14:57：核对村店与船团交易、手记切档和羁绊夜谈',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 14:57:05 +0800（上海时间）的本地提交 229bec198「一代1231 · 核对村店与船团交易、手记切档和羁绊夜谈」整理。该提交只修改 docs/GEN1_1231_PROGRESS.md，本批未改游戏逻辑，尚未推送到游戏仓库的 origin。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-28 14:57:05 +0800（上海时间）提交 229bec198，涉及 1 个文件（M 1），共新增 13 行、删除 3 行',
+      '16 商店：村店交易与冷读、船团满包及找回专项通过，待自然航路。村店余款不足时拒绝整单找回，七笔流水与余额吻合',
+      '16 船团补给：高级恢复药堆满 9999 时整单找回拒绝且不动资金、流水、凭据。存档再读保留 39G、保留量 1、补货量 4。未计自然航路',
+      '17 旅途手记：入口、搜索、切档、旧档及预置星标档通过。从标题按 2→1→2 读 11 组两槽，book17.log 记录 686 项断言',
+      '18 羁绊与夜谈：合击次数和夜谈专项通过，待实际分队、合击命中与宿营。合击倍率 1.25，跨波仅一次',
+      'docs/GEN1_1231_PROGRESS.md 新增「2026-12-28 14:57 上海时间 · 16–18」小节，下一批接 18 实际分队与 19 休整、料理，随后核对 20 标记、迷宫与返程',
+      '该提交尚未推送到 origin。configs/ 没有新变化。《冒险手册》源文件没有变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-8bf74171d',
     version: 'game-2026-12-28',
     date: '2026-12-28',
