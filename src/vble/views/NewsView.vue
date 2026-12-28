@@ -1,5 +1,5 @@
 <template>
-  <div class="max-w-7xl mx-auto px-3 sm:px-4 py-6 sm:py-8 space-y-6 min-h-[calc(100vh-120px)]">
+  <div class="news-page max-w-7xl mx-auto px-3 sm:px-4 py-6 sm:py-8 space-y-6 min-h-[calc(100vh-120px)]">
     <!-- 面包屑导航与页眉 -->
     <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
       <div class="min-w-0 flex-1">
@@ -1714,6 +1714,7 @@
 </template>
 
 <script setup lang="ts">
+import '@/vble/styles/core-interactions.css'
 import { ref, computed, reactive, watch, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useMessage } from 'naive-ui'
@@ -3617,6 +3618,57 @@ const copyOperationsScript = () => {
     flex-wrap: wrap;
     max-width: 100%;
     min-width: 0;
+  }
+}
+
+/* 资讯分页翻页按钮：亮暗模式对比度、焦点环与禁用态清晰度 */
+.news-pagination-control {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.7);
+  color: #e2e8f0;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.news-pagination-control:not(:disabled):hover {
+  border-color: rgba(56, 189, 248, 0.7);
+  color: #ffffff;
+}
+.news-pagination-control:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+.news-pagination-control[aria-current="page"] {
+  background: #1e3a8a;
+  border-color: #60a5fa;
+  color: #ffffff;
+  font-weight: 700;
+}
+.news-pagination-control:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+@media (prefers-color-scheme: light) {
+  .news-pagination-control {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #0f172a;
+  }
+  .news-pagination-control[aria-current="page"],
+  .news-pagination-control[aria-current="page"]:not(:disabled):hover {
+    background: #dbeafe;
+    border-color: #1d4ed8;
+    color: #1e3a8a;
+  }
+  .news-pagination-control:not(:disabled):hover {
+    background: #f1f5f9;
+    border-color: #0284c7;
+    color: #0369a1;
   }
 }
 </style>

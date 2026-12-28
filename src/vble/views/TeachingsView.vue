@@ -1342,7 +1342,7 @@
               <div>
                 <label class="text-gray-400 block mb-1">人物等级 (LV)</label>
                 <input
-                  v-model.number="simCaster.level"
+                  v-model.number="simCaster.level" @blur="sanitizeSimInputs"
                   type="number"
                   min="1"
                   max="99"
@@ -1352,7 +1352,7 @@
               <div>
                 <label class="text-gray-400 block mb-1">当前生命 (HP)</label>
                 <input
-                  v-model.number="simCaster.hp"
+                  v-model.number="simCaster.hp" @blur="sanitizeSimInputs"
                   type="number"
                   min="1"
                   max="9999"
@@ -1362,7 +1362,7 @@
               <div>
                 <label class="text-gray-400 block mb-1">物理攻击力 (Atk)</label>
                 <input
-                  v-model.number="simCaster.atk"
+                  v-model.number="simCaster.atk" @blur="sanitizeSimInputs"
                   type="number"
                   min="1"
                   max="255"
@@ -1372,7 +1372,7 @@
               <div>
                 <label class="text-gray-400 block mb-1">魔法力 / 智力 (Int)</label>
                 <input
-                  v-model.number="simCaster.int"
+                  v-model.number="simCaster.int" @blur="sanitizeSimInputs"
                   type="number"
                   min="1"
                   max="255"
@@ -1382,7 +1382,7 @@
               <div>
                 <label class="text-gray-400 block mb-1">敏捷速度 (Agi)</label>
                 <input
-                  v-model.number="simCaster.agi"
+                  v-model.number="simCaster.agi" @blur="sanitizeSimInputs"
                   type="number"
                   min="1"
                   max="255"
@@ -1392,7 +1392,7 @@
               <div>
                 <label class="text-gray-400 block mb-1">精神治愈 (Spi)</label>
                 <input
-                  v-model.number="simCaster.spi"
+                  v-model.number="simCaster.spi" @blur="sanitizeSimInputs"
                   type="number"
                   min="1"
                   max="255"
@@ -1423,7 +1423,7 @@
             <div>
               <label class="text-xs text-gray-400 mb-1 block">目标等级 (LV)</label>
               <input
-                v-model.number="simTargetLevel"
+                v-model.number="simTargetLevel" @blur="sanitizeSimInputs"
                 type="number"
                 min="1"
                 max="99"
@@ -2015,12 +2015,12 @@
 
       <!-- 五阶段导师试炼推演终端 -->
       <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="text-lg">💻</span>
-            <h3 class="text-sm font-bold text-white font-mono uppercase">导师试炼推演控制台 (Mentor Trial Terminal)</h3>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-lg shrink-0">💻</span>
+            <h3 class="text-sm font-bold text-white font-mono uppercase break-words min-w-0">导师试炼推演控制台 (Mentor Trial Terminal)</h3>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2 shrink-0 ml-auto">
             <span v-if="isTrialSimulating" class="text-xs text-cyan-400 animate-pulse font-mono">
               STAGE {{ trialSimStage }}/5 试炼中
             </span>
@@ -2029,7 +2029,7 @@
             </span>
             <button
               type="button"
-              class="text-xs text-gray-400 hover:text-white px-2 py-0.5 rounded bg-slate-900 border border-slate-800 cursor-pointer"
+              class="text-xs text-gray-400 hover:text-white px-2 py-0.5 rounded bg-slate-900 border border-slate-800 cursor-pointer shrink-0 whitespace-nowrap"
               @click="trialTerminalLogs = []"
             >
               清屏
@@ -2038,7 +2038,7 @@
         </div>
 
         <div class="h-44 p-3 rounded-xl bg-black/90 border border-slate-900 font-mono text-xs overflow-y-auto space-y-1 text-gray-300">
-          <div v-if="trialTerminalLogs.length === 0" class="text-gray-600 italic">
+          <div v-if="trialTerminalLogs.length === 0" class="text-gray-400 italic">
             [终端待命中] 点击“启动五阶段太古导师试炼”以解算心相共鸣、魔物基因烙印与宗师秘传结业...
           </div>
           <div v-for="(log, idx) in trialTerminalLogs" :key="idx" class="leading-relaxed">
@@ -2531,6 +2531,7 @@
 </template>
 
 <script setup lang="ts">
+import '@/vble/styles/core-interactions.css'
 import { ref, computed, reactive , onMounted, onUnmounted} from 'vue'
 import { extractStudioAnchorFromHash, STUDIO_TAB_EVENT } from '../utils/studioAnchor'
 import { useMessage } from 'naive-ui'
@@ -2839,9 +2840,26 @@ interface SimulationOutput {
 
 const simulationResult = ref<SimulationOutput | null>(null)
 
+const clampSimInt = (val: unknown, min: number, max: number, fallback: number) => {
+  const num = Number(val)
+  if (!Number.isFinite(num)) return fallback
+  return Math.min(max, Math.max(min, Math.round(num)))
+}
+
+const sanitizeSimInputs = () => {
+  simCaster.level = clampSimInt(simCaster.level, 1, 99, 45)
+  simCaster.hp = clampSimInt(simCaster.hp, 1, 9999, 2400)
+  simCaster.atk = clampSimInt(simCaster.atk, 1, 255, 140)
+  simCaster.int = clampSimInt(simCaster.int, 1, 255, 120)
+  simCaster.agi = clampSimInt(simCaster.agi, 1, 255, 78)
+  simCaster.spi = clampSimInt(simCaster.spi, 1, 255, 85)
+  simTargetLevel.value = clampSimInt(simTargetLevel.value, 1, 99, 45)
+}
+
 const runSimulation = () => {
   const skill = currentSimSkill.value
   if (!skill) return
+  sanitizeSimInputs()
 
   let dmg = 0
   let dmgType = '伤害总量'
@@ -2854,7 +2872,7 @@ const runSimulation = () => {
 
   switch (skill.id) {
     case 'hero-cover':
-      dmg = Math.round((600 * 0.5) - (targetDef * 1.25))
+      dmg = Math.max(1, Math.round((600 * 0.5) - (targetDef * 1.25)))
       dmgType = '受击减伤抵御'
       trigger = '100% 替濒死队友承受伤害'
       status = '自带 50% 纯减伤护盾'
@@ -2862,7 +2880,7 @@ const runSimulation = () => {
       break
     case 'hero-holyslash':
       const holyMul = simTargetType.value === 'undead' ? 2.0 : 1.0
-      dmg = Math.round((simCaster.atk * 3.5 + simCaster.spi * 2.0 - targetDef * 0.5) * holyMul)
+      dmg = Math.max(1, Math.round((simCaster.atk * 3.5 + simCaster.spi * 2.0 - targetDef * 0.5) * holyMul))
       dmgType = `${holyMul > 1 ? '🔥 圣属性弱点暴击！' : '单体圣剑破魔'}`
       trigger = '净化施法者全部减益状态'
       status = holyMul > 1 ? '对冥界不死生物造成 2.0 倍特攻暴击' : '稳定圣属性破除'
@@ -2914,7 +2932,7 @@ const runSimulation = () => {
         status = '无视物理护甲重创'
         breakdown = `攻击力 ${simCaster.atk} × 8.0 (同级共振倍率) = ${dmg}`
       } else {
-        dmg = Math.round(simCaster.atk * 1.0 - targetDef * 0.5)
+        dmg = Math.max(1, Math.round(simCaster.atk * 1.0 - targetDef * 0.5))
         dmgType = '普通哥布林重拳'
         trigger = `施法者(${simCaster.level}) 与目标(${simTargetLevel.value}) 等级不同`
         status = '常规普攻倍率'
