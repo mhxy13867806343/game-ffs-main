@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-2052-monster-sort',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 20:52：未提交的怪物列表等级与 HP 排序',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 桌面工作区截至 2026-12-28 20:55（上海时间）尚未提交的排期和怪物列表改动整理。该分支仍停在本地提交 bb2c121d9，没有新提交。排期写明待无头校验与窗口实机预览确认。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      '排期中已有的「一代桌面 · 怪物列表全量扩充至 8,400+ 只与虚拟滚动升级」一行被改写，补上按等级/HP 排序（默认等级升序，底端达 Lv.200），并修正亡灵之城不死族 Lv.199 数值读取。负责人为 Antigravity，待无头校验与窗口实机预览确认',
+      '未跟踪的 title_monster_list_panel.gd 由 1904 行增至 1972 行。默认排序为等级升序，按钮初始文案为「排序：等级 ↑」',
+      '排序按钮依次切换为等级降序、HP 降序、默认分组，再回到等级升序。亡灵之城相关读取在缺省时使用等级 199。副标题会显示最高 Lv.200',
+      '这些改动仍未提交。分组台账没有新变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-2048-mail7-monster-expand',
     version: 'game-2026-12-28',
     date: '2026-12-28',
