@@ -84,6 +84,7 @@
               v-for="layer in portalDagLayers"
               :key="layer.id"
               type="button"
+              :aria-pressed="selectedPortalDagLayer === layer.id"
               class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer"
               :class="selectedPortalDagLayer === layer.id ? 'bg-cyan-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700 hover:text-white'"
               @click="selectedPortalDagLayer = layer.id"
@@ -168,6 +169,7 @@
                   v-for="tab in newsTabs"
                   :key="tab.id"
                   type="button"
+                  :aria-pressed="activeNewsTab === tab.id"
                   class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer border select-none whitespace-nowrap"
                   :class="activeNewsTab === tab.id
                     ? 'bg-cyan-500 text-slate-950 border-cyan-400 font-bold shadow-[0_0_12px_rgba(6,182,212,0.45)]'
@@ -251,6 +253,7 @@
 
             <!-- 巨型下载客户端启动按钮 (直通网盘下载中心) -->
             <button
+              type="button"
               class="w-full py-3.5 sm:py-4 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 text-slate-950 font-black text-base sm:text-lg shadow-[0_0_25px_rgba(245,158,11,0.5)] hover:brightness-110 active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer mb-2 group"
               :title="`点击进入客户端下载中心，获取已收录 ${DOWNLOAD_CHANNELS.length} 大网盘资源`"
               @click="router.push('/vble/download')"
@@ -402,6 +405,7 @@
           <n-button
             v-for="hero in homeHeroShowcase"
             :key="hero.id"
+            :aria-pressed="selectedHeroId === hero.id"
             size="small"
             :type="selectedHeroId === hero.id ? 'primary' : 'default'"
             round
@@ -908,6 +912,7 @@
                 v-for="st in nexusScriptTabs"
                 :key="st.key"
                 type="button"
+                :aria-pressed="activeNexusScriptTab === st.key"
                 class="px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer border"
                 :class="activeNexusScriptTab === st.key
                   ? 'bg-cyan-500 text-slate-950 border-cyan-400 font-bold'
@@ -1227,6 +1232,7 @@
               <n-button
                 v-for="codeTab in cosmicCodeTabs"
                 :key="codeTab.id"
+                :aria-pressed="activeCosmicCodeTab === codeTab.id"
                 size="tiny"
                 round
                 :type="activeCosmicCodeTab === codeTab.id ? 'info' : 'default'"
@@ -1273,6 +1279,7 @@ import {
 } from '../config/homePortalConfig'
 import SocialShareBar from '@/components/SocialShareBar.vue'
 import LiveStatusStrip from '../components/LiveStatusStrip.vue'
+import '@/vble/styles/core-interactions.css'
 import { DOWNLOAD_CHANNELS } from '../config/downloadConfig'
 import { jobsList } from '../config/jobsConfig'
 import { bossTacticsList } from '../config/bossTactics'

@@ -70,6 +70,7 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from "vue"
+import '@/vble/styles/core-interactions.css'
 
 const giscusHost = ref<HTMLElement | null>(null)
 

@@ -55,6 +55,7 @@
         <button
           v-for="tab in tabOptions"
           :key="tab.id"
+          type="button"
           :aria-pressed="activeTab === tab.id"
           class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer border select-none flex items-center gap-1.5"
           :class="activeTab === tab.id
@@ -431,6 +432,7 @@
                 v-for="ing in alchemyIngredients"
                 :key="'a-' + ing.id"
                 type="button"
+                :aria-pressed="selectedIngA.id === ing.id"
                 class="p-2 rounded-lg border text-xs text-left transition-all cursor-pointer flex items-center gap-1.5"
                 :class="selectedIngA.id === ing.id ? 'bg-cyan-950/80 border-cyan-400 text-white font-bold shadow-[0_0_10px_rgba(6,182,212,0.3)]' : 'bg-slate-950/60 border-slate-800 text-gray-300 hover:border-slate-700'"
                 @click="selectedIngA = ing"
@@ -452,6 +454,7 @@
                 v-for="ing in alchemyIngredients"
                 :key="'b-' + ing.id"
                 type="button"
+                :aria-pressed="selectedIngB.id === ing.id"
                 class="p-2 rounded-lg border text-xs text-left transition-all cursor-pointer flex items-center gap-1.5"
                 :class="selectedIngB.id === ing.id ? 'bg-amber-950/80 border-amber-400 text-white font-bold shadow-[0_0_10px_rgba(245,158,11,0.3)]' : 'bg-slate-950/60 border-slate-800 text-gray-300 hover:border-slate-700'"
                 @click="selectedIngB = ing"
@@ -504,11 +507,12 @@
             <h3 class="text-base font-bold text-white">药剂师调合全谱系秘典清单 (Chemist Alchemy Codex)</h3>
           </div>
           <!-- 分类筛选器 -->
-          <div class="flex items-center gap-1 text-xs">
+          <div class="flex flex-wrap items-center gap-1 text-xs">
             <button
               v-for="cat in ['全部', '破限增益', '神圣净化', '毁灭打击', '逆转控制']"
               :key="cat"
               type="button"
+              :aria-pressed="recipeFilter === cat"
               class="px-2 py-0.5 rounded text-[11px] transition-all"
               :class="recipeFilter === cat ? 'bg-emerald-500 text-slate-950 font-bold' : 'bg-slate-900 text-gray-400 hover:text-white border border-slate-800'"
               @click="recipeFilter = cat"
@@ -883,6 +887,7 @@
               v-for="st in scriptTabs"
               :key="st.key"
               type="button"
+              :aria-pressed="activeScriptTab === st.key"
               class="px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer border"
               :class="activeScriptTab === st.key
                 ? 'bg-cyan-500 text-slate-950 border-cyan-400 font-bold'
@@ -1152,6 +1157,7 @@
             <n-button
               v-for="codeTab in brewCodeTabs"
               :key="codeTab.id"
+              :aria-pressed="activeBrewCodeTab === codeTab.id"
               size="tiny"
               round
               :type="activeBrewCodeTab === codeTab.id ? 'info' : 'default'"
@@ -1844,6 +1850,7 @@ import { mixRecipes } from '../config/mixRecipes'
 const mixRecipesOnlyThree = mixRecipes.filter(r => ['圣水炸弹 (Holy Water Bomb)', '龙之吐息 (Dragon Breath)', '生命灵药 (Elixir Mix)'].includes(r.name))
 
 import { useMessage } from 'naive-ui'
+import '@/vble/styles/core-interactions.css'
 
 const itemsGodotNotices = getGodotNoticesByListPath('/vble/items')
 const message = useMessage()
