@@ -341,7 +341,11 @@ async function copyChapter(id: string) {
 function updateScroll() {
   frame = 0
   if (contentsRef.value) {
-    showFloatingBack.value = contentsRef.value.getBoundingClientRect().bottom < navHeight.value
+    const pastContents = contentsRef.value.getBoundingClientRect().bottom < navHeight.value
+    // Hide the floating button once the site footer scrolls up to it, so footer links stay readable and clickable.
+    const footer = document.querySelector<HTMLElement>('.vble-layout > footer')
+    const footerReached = !!footer && footer.getBoundingClientRect().top < window.innerHeight - 64
+    showFloatingBack.value = pastContents && !footerReached
   }
   if (Date.now() < scrollLockUntil) return
   const elements = Array.from(articleRef.value?.querySelectorAll<HTMLElement>('[data-section]') ?? [])
@@ -597,6 +601,10 @@ mark.current-match { outline: 2px solid #f97316; outline-offset: 1px; }
     --m-mark: #fde68a;
     --m-mark-text: #422006;
   }
+}
+/* Tablet / small desktop: keep the manual clear of the fixed right-side dock (58px wide, shown from 768px). */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .adventure-manual { margin-right: 54px; }
 }
 @media (max-width: 800px) {
   .manual-header { padding: 28px 20px; }
