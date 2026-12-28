@@ -17,6 +17,7 @@
 
       <!-- 快速复制链接 -->
       <button
+        type="button"
         class="self-start md:self-auto shrink-0 px-3.5 py-1.5 rounded-lg bg-cyan-950/60 hover:bg-cyan-900/80 border border-cyan-500/30 text-cyan-300 hover:text-cyan-100 text-xs font-medium flex items-center gap-1.5 cursor-pointer transition-all hover:scale-105 active:scale-95"
         @click="copyCurrentUrl"
       >
@@ -48,7 +49,7 @@
           >
             <div class="w-full flex items-center justify-between pb-1.5 mb-1.5 border-b border-white/10 text-[11px] text-cyan-300 font-medium">
               <span>微信扫一扫分享</span>
-              <button class="text-gray-400 hover:text-white" @click="showWechatQr = false">✕</button>
+              <button type="button" aria-label="关闭微信二维码" class="text-gray-400 hover:text-white" @click="showWechatQr = false">✕</button>
             </div>
             <div class="bg-white p-1.5 rounded-lg shadow-inner">
               <img v-if="wechatQrCodeUrl" :src="wechatQrCodeUrl" alt="微信二维码" class="w-32 h-32 block" />
@@ -107,7 +108,7 @@
           >
             <div class="w-full flex items-center justify-between pb-1 mb-1 border-b border-white/10 text-[11px] text-cyan-300 font-medium">
               <span>微信扫一扫分享</span>
-              <button class="text-gray-400 hover:text-white" @click="showWechatQr = false">✕</button>
+              <button type="button" aria-label="关闭微信二维码" class="text-gray-400 hover:text-white" @click="showWechatQr = false">✕</button>
             </div>
             <div class="bg-white p-1 rounded-md">
               <img v-if="wechatQrCodeUrl" :src="wechatQrCodeUrl" alt="微信二维码" class="w-28 h-28 block" />
@@ -134,6 +135,7 @@
     </div>
 
     <button
+      type="button"
       class="ml-1 px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white border border-white/10 text-xs cursor-pointer flex items-center gap-1 transition-colors"
       @click="copyCurrentUrl"
       title="复制页面网址"
@@ -169,6 +171,7 @@
             <span>一键社交分享 ({{ allSites.length }}个平台)</span>
           </span>
           <button
+            type="button"
             class="text-gray-400 hover:text-white text-xs p-0.5 rounded cursor-pointer"
             @click="isOpen = false"
             title="收起分享栏"
@@ -196,7 +199,7 @@
               >
                 <div class="w-full flex items-center justify-between pb-1 mb-1 border-b border-white/10 text-[11px] text-cyan-300 font-medium">
                   <span>微信扫一扫</span>
-                  <button class="text-gray-400 hover:text-white" @click="showWechatQr = false">✕</button>
+                  <button type="button" aria-label="关闭微信二维码" class="text-gray-400 hover:text-white" @click="showWechatQr = false">✕</button>
                 </div>
                 <div class="bg-white p-1 rounded-md">
                   <img v-if="wechatQrCodeUrl" :src="wechatQrCodeUrl" alt="微信二维码" class="w-28 h-28 block" />
@@ -224,6 +227,7 @@
 
         <!-- 复制当前页面链接辅助按钮 -->
         <button
+          type="button"
           class="w-full mt-1 py-1.5 px-3 rounded-lg bg-cyan-950/60 hover:bg-cyan-900/80 border border-cyan-500/30 text-cyan-300 hover:text-cyan-200 text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
           @click="copyCurrentUrl"
         >
@@ -235,10 +239,11 @@
 
     <!-- 悬浮触发圆形药丸按钮 -->
     <button
+      type="button"
       class="share-fab-trigger flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600 hover:from-cyan-500 hover:to-blue-500 text-white shadow-[0_4px_20px_rgba(6,182,212,0.4)] border border-cyan-300/40 cursor-pointer transition-all hover:scale-105 active:scale-95 group"
       :class="{ '!bg-slate-800 !border-slate-600': isOpen }"
       @click="toggleShare"
-      title="点击展开一键分享到微博、QQ、微信、豆瓣、Twitter等{{ allSites.length }}个社交平台"
+      :title="`点击展开一键分享到微博、QQ、微信、豆瓣、Twitter等${allSites.length}个社交平台`"
       :aria-label="isOpen ? '收起一键分享' : '展开一键分享'"
       :aria-expanded="isOpen"
     >
