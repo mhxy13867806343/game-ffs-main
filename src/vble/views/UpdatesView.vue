@@ -223,6 +223,50 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-b7e441737',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 14:20：修复同日委托清单缺损和进度误判，补齐装备检索词条',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 14:20:15 +0800（上海时间）的本地提交 b7e441737「一代1231 · 修复同日委托清单缺损和进度误判，补齐装备检索词条」整理。该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-28 14:20:15 +0800（上海时间）提交 b7e441737，涉及 4 个文件（M 4），共新增 39 行、删除 13 行',
+      '装备图谱在打开时生成公开词条，检索和详情共用这份词条',
+      '每日委托新增清单有效性判定；同日旧档只补回缺损清单，不重置已领取的委托',
+      '存档体检把不是数组、或未通过有效性判定的每日生成清单记为未知',
+      'docs/GEN1_1231_PROGRESS.md 新增「2026-12-28 14:20 · 04 至 06」小节，记录同日委托修复、装备检索和标题回看的无窗口专项',
+      '该提交尚未推送到 origin。configs/ 没有新变化。《冒险手册》源文件没有变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2685e658f',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 14:14：修正旅团名录误计勋章，并单独核验实战青魔法书库',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-28 14:14:45 +0800（上海时间）的本地提交 2685e658f「一代1231 · 修正旅团名录误计勋章并单独核验实战青魔法书库」整理。该提交尚未推送到游戏仓库的 origin。configs/ 没有新变化。《冒险手册》源文件 player_manual.json 没有变化。',
+    highlights: [
+      'antigravity/starlight-academy-20261215 在 2026-12-28 14:14:45 +0800（上海时间）提交 2685e658f，涉及 4 个文件（M 4），共新增 27 行、删除 8 行',
+      '旅团名录计数改为只认编号列表，不再把同名进度字典当作领奖凭据；重复、未知编号不增计，旧序列化列表仍可读',
+      '存档体检页分开展示当前实战青魔法书库和资源特效典籍；书库有效时显示已习得门数，含重复或未知编号时提示无法核验',
+      'docs/GEN1_1231_PROGRESS.md 新增「2026-12-28 14:14 · 02 至 04」小节，记录隔离无窗口专项，并写明这些证据不计自然通关',
+      '提交之后的装备图谱、每日委托和存档体检修改，已在 14:20 的 b7e441737 中提交',
+      '该提交尚未推送到 origin。configs/ 没有新变化。《冒险手册》源文件没有变化',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-7eadff71d',
     version: 'game-2026-12-28',
     date: '2026-12-28',
