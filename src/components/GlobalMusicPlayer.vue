@@ -10,25 +10,27 @@
       class="flex items-center gap-2 pl-1.5 pr-2 py-1.5 rounded-full bg-[#0d1322]/95 border border-cyan-500/35 shadow-[0_8px_30px_rgba(0,0,0,0.55)] backdrop-blur-md max-w-[calc(100vw-1.5rem)]"
     >
       <button
+        type="button"
         class="relative w-9 h-9 rounded-full overflow-hidden bg-slate-800 border border-white/10 flex-shrink-0 cursor-pointer p-0"
         :title="player.floatingExpanded ? '收起' : '展开播放器'"
+        :aria-label="player.floatingExpanded ? '收起' : '展开播放器'"
         @click="player.floatingExpanded = true"
       >
         <img v-if="player.current?.cover" :src="player.current.cover" alt="" class="w-full h-full object-cover" :class="{ 'animate-spin-slow': player.isPlaying }" referrerpolicy="no-referrer" />
         <span v-else class="text-base">🎵</span>
       </button>
-      <button class="min-w-0 max-w-[120px] sm:max-w-[180px] text-left bg-transparent border-0 p-0 cursor-pointer" @click="player.floatingExpanded = true">
+      <button type="button" class="min-w-0 max-w-[120px] sm:max-w-[180px] text-left bg-transparent border-0 p-0 cursor-pointer" :aria-label="'展开播放器：' + (player.current?.name || '音乐播放器')" @click="player.floatingExpanded = true">
         <div class="text-xs font-bold text-white truncate">{{ player.current?.name || '音乐播放器' }}</div>
         <div class="text-[10px] text-gray-400 truncate">{{ player.current?.singer || '网易云音乐 · TinyAI' }}</div>
       </button>
-      <button class="ctrl-btn" title="上一首" @click="player.prev()">⏮</button>
-      <button class="ctrl-btn ctrl-main" :title="player.isPlaying ? '暂停' : '播放'" @click="player.togglePlay()">
+      <button type="button" class="ctrl-btn" title="上一首" aria-label="上一首" @click="player.prev()">⏮</button>
+      <button type="button" class="ctrl-btn ctrl-main" :title="player.isPlaying ? '暂停' : '播放'" :aria-label="player.isPlaying ? '暂停' : '播放'" @click="player.togglePlay()">
         <span v-if="player.isLoading" class="inline-block animate-spin">◌</span>
         <span v-else>{{ player.isPlaying ? '⏸' : '▶' }}</span>
       </button>
-      <button class="ctrl-btn" title="下一首" @click="player.next()">⏭</button>
-      <router-link to="/vble/api-hub" class="ctrl-btn no-underline" title="打开音乐与接口中心">⤢</router-link>
-      <button class="ctrl-btn text-gray-500" title="收起播放器" @click="player.floatingVisible = false">✕</button>
+      <button type="button" class="ctrl-btn" title="下一首" aria-label="下一首" @click="player.next()">⏭</button>
+      <router-link to="/vble/api-hub" class="ctrl-btn no-underline" title="打开音乐与接口中心" aria-label="打开音乐与接口中心">⤢</router-link>
+      <button type="button" class="ctrl-btn text-gray-300 hover:text-white" title="收起播放器" aria-label="收起播放器" @click="player.floatingVisible = false">✕</button>
     </div>
 
     <!-- 展开状态：小面板 -->
@@ -46,7 +48,7 @@
           <div class="text-[11px] text-gray-400 truncate">{{ player.current?.singer || '搜索歌曲或开启背景音乐' }}</div>
         </div>
         <router-link to="/vble/api-hub" class="text-[11px] text-cyan-300 no-underline hover:text-cyan-200 whitespace-nowrap">完整播放器 →</router-link>
-        <button class="ctrl-btn" title="收起" @click="player.floatingExpanded = false">—</button>
+        <button type="button" class="ctrl-btn" title="收起" aria-label="收起播放器面板" @click="player.floatingExpanded = false">—</button>
       </div>
 
       <div v-if="player.statusMessage" class="text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/25 rounded-lg px-2 py-1 leading-snug">
@@ -69,17 +71,17 @@
       </div>
 
       <div class="flex items-center justify-between">
-        <button class="ctrl-btn" :title="loopTitle" @click="player.cycleLoopMode()">{{ loopIcon }}</button>
+        <button type="button" class="ctrl-btn" :title="loopTitle" :aria-label="loopTitle" @click="player.cycleLoopMode()">{{ loopIcon }}</button>
         <div class="flex items-center gap-1.5">
-          <button class="ctrl-btn" title="上一首" @click="player.prev()">⏮</button>
-          <button class="ctrl-btn ctrl-main" :title="player.isPlaying ? '暂停' : '播放'" @click="player.togglePlay()">
+          <button type="button" class="ctrl-btn" title="上一首" aria-label="上一首" @click="player.prev()">⏮</button>
+          <button type="button" class="ctrl-btn ctrl-main" :title="player.isPlaying ? '暂停' : '播放'" :aria-label="player.isPlaying ? '暂停' : '播放'" @click="player.togglePlay()">
             <span v-if="player.isLoading" class="inline-block animate-spin">◌</span>
             <span v-else>{{ player.isPlaying ? '⏸' : '▶' }}</span>
           </button>
-          <button class="ctrl-btn" title="下一首" @click="player.next()">⏭</button>
+          <button type="button" class="ctrl-btn" title="下一首" aria-label="下一首" @click="player.next()">⏭</button>
         </div>
         <div class="flex items-center gap-1">
-          <button class="ctrl-btn" :title="player.muted ? '取消静音' : '静音'" @click="player.toggleMute()">{{ player.muted ? '🔇' : '🔊' }}</button>
+          <button type="button" class="ctrl-btn" :title="player.muted ? '取消静音' : '静音'" :aria-label="player.muted ? '取消静音' : '静音'" @click="player.toggleMute()">{{ player.muted ? '🔇' : '🔊' }}</button>
           <input
             type="range"
             min="0"
@@ -95,6 +97,7 @@
 
       <div class="flex items-center gap-2 pt-0.5">
         <button
+          type="button"
           class="flex-1 text-[11px] font-bold rounded-lg px-2 py-1.5 border cursor-pointer transition-colors"
           :class="player.bgmMode ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300' : 'bg-slate-800/80 border-slate-700 text-gray-200 hover:border-emerald-400/60'"
           :disabled="player.bgmLoading"
@@ -102,7 +105,7 @@
         >
           {{ player.bgmLoading ? '加载中…' : player.bgmMode ? '🎼 背景音乐播放中' : '🎼 开启背景音乐' }}
         </button>
-        <button class="text-[11px] rounded-lg px-2 py-1.5 border border-slate-700 bg-slate-800/80 text-gray-400 cursor-pointer hover:text-white" @click="player.floatingVisible = false">
+        <button type="button" class="text-[11px] rounded-lg px-2 py-1.5 border border-slate-700 bg-slate-800/80 text-gray-300 cursor-pointer hover:text-white" @click="player.floatingVisible = false">
           隐藏
         </button>
       </div>

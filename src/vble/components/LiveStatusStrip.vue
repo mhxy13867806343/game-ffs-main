@@ -21,16 +21,20 @@
       <span>🎵</span>
       <span class="truncate max-w-[160px] text-gray-300">{{ player.current ? player.current.name + ' - ' + player.current.singer : '网易云音乐' }}</span>
       <button
+        type="button"
         class="strip-btn"
         :title="player.isPlaying ? '暂停' : '播放'"
+        :aria-label="player.isPlaying ? '暂停' : '播放'"
         data-strip-toggle
         @click="onToggle"
       >{{ player.isLoading ? '◌' : player.isPlaying ? '⏸' : '▶' }}</button>
-      <button v-if="player.current" class="strip-btn" title="下一首" @click="player.next()">⏭</button>
+      <button v-if="player.current" type="button" class="strip-btn" title="下一首" aria-label="下一首" @click="player.next()">⏭</button>
       <button
+        type="button"
         class="strip-btn"
         :class="{ 'text-emerald-300': player.bgmMode }"
         :title="player.bgmMode ? '背景音乐播放中' : '开启背景音乐'"
+        :aria-label="player.bgmMode ? '背景音乐播放中' : '开启背景音乐'"
         :disabled="player.bgmLoading"
         data-strip-bgm
         @click="player.startBgm('piano')"

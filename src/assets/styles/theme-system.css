@@ -1881,3 +1881,14 @@ html :is(.docs-page, .gallery-page, .boss-tactics-page, .music-panel) [role="but
     -webkit-text-fill-color: #fda4af !important;
   }
 }
+
+/* 首页门户与军械库可交互卡片键盘焦点环 */
+html :is(.home-portal, .armory-page) [role="button"]:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+@media (prefers-color-scheme: light) {
+  html :is(.home-portal, .armory-page) [role="button"]:focus-visible {
+    outline-color: #0369a1;
+  }
+}

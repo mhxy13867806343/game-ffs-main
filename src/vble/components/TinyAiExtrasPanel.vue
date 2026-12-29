@@ -4,6 +4,8 @@
       <button
         v-for="t in tabs"
         :key="t.key"
+        type="button"
+        :aria-pressed="tab === t.key"
         class="text-xs px-3 py-1.5 rounded-lg border cursor-pointer transition-colors font-semibold"
         :class="tab === t.key ? 'bg-violet-500/20 border-violet-400/60 text-violet-300' : 'bg-slate-800/60 border-slate-700 text-gray-300 hover:border-violet-500/40'"
         :data-extra-tab="t.key"
@@ -16,7 +18,7 @@
     <div v-if="state[tab].loading" class="text-xs text-gray-500 py-6 text-center">加载中…</div>
     <div v-else-if="state[tab].error" class="text-xs text-rose-300 py-4">
       {{ state[tab].error }}
-      <button class="ml-2 text-cyan-300 bg-transparent border-0 cursor-pointer" @click="load(tab, true)">重试</button>
+      <button type="button" class="ml-2 text-cyan-300 bg-transparent border-0 cursor-pointer" @click="load(tab, true)">重试</button>
     </div>
 
     <!-- 每日一句 -->
@@ -27,8 +29,8 @@
         <span v-if="quote.category_name" class="ml-2 px-1.5 py-0.5 rounded bg-violet-500/15 text-violet-300 border border-violet-500/30">{{ quote.category_name }}</span>
       </div>
       <div class="flex gap-2">
-        <button class="xbtn" @click="load('quote', true)">换一句</button>
-        <button class="xbtn" @click="copy(quote.content)">{{ copied ? '已复制' : '复制' }}</button>
+        <button type="button" class="xbtn" @click="load('quote', true)">换一句</button>
+        <button type="button" class="xbtn" @click="copy(quote.content)">{{ copied ? '已复制' : '复制' }}</button>
       </div>
     </div>
 
@@ -88,7 +90,7 @@
           <div class="text-[10px] text-gray-500">{{ w.data?.date }} · {{ w.data?.utc_offset }}</div>
         </div>
       </div>
-      <button class="xbtn" @click="load('time', true)">刷新</button>
+      <button type="button" class="xbtn" @click="load('time', true)">刷新</button>
     </div>
 
     <!-- 60 秒新闻 -->
@@ -159,6 +161,8 @@
         <button
           v-for="p in hotPlatforms"
           :key="p.key"
+          type="button"
+          :aria-pressed="hotPlatform === p.key"
           class="text-[11px] px-2.5 py-1 rounded-full border cursor-pointer"
           :class="hotPlatform === p.key ? 'bg-rose-500/20 border-rose-400/60 text-rose-200' : 'bg-slate-800/80 border-slate-700 text-gray-300'"
           @click="switchHot(p.key)"
