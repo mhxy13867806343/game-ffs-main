@@ -223,6 +223,71 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-1322-eight-generals-chaos-victory',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 13:22：记录八将、帝都与混沌胜局及太阳之影告别待验',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 8c122883a「记录八将、帝都与混沌胜局及太阳之影告别待验」整理。提交时间 2026-12-29 13:22:57（上海时间），改了 1 个文件，新增 8 行、删除 1 行。',
+    highlights: [
+      'docs/GEN1_1231_PROGRESS.md 表格「32 世界站点」结果列从「32 组累计 248 站，141/141 标准面板已有实测和冷读记录，专项与自然分支分开统计」改为「32 组累计 251 站，141/141 标准面板已有实测和冷读记录，专项与自然分支分开统计」。',
+      '文末新增「2026-12-29 · 13:20 上海时间 · 八将至终战前」。00 固定 e5645b582。上一轮第 69 回合进程中断，无结算。从同一战前档 3a1f23c3 重新实走，71 回合、七次波间整备后清完八将，暗物质 144 共八份，66→2328 G，胜场 74→75、首领 11→12，十对羁绊各加一胜。仅第 30 槽变化，胜局 84722865。见 /tmp/gen1same00.Xj9rpiHA/play30-eight_relay11.log 与 /tmp/won00._niiwezl/save_records.json。',
+      '00 续走新晶石消耗八份暗物质，帝都下水道领钥匙 110，再领被拒。左右卫战完成四次猜拳，15 回合过关，取得神将徽章和帝都许可证。瓦达开路后 12 回合击败皇帝，获得预言帝杖，晴川甲独存 481 HP。对应中断档 55e482cd、91166a0c、120cdd70、f7644ddb、157d1334，正式档保持不变。背包两份不死鸟之尾复活纳哈特和格雷夫至各 585 HP，混沌言昭两次败北，敌余 535 和 374 HP。下一步先领瓦达祝福，必要时回帝都住宿。日志同目录 play30-late_*、play30-end_*。',
+      '01 导航仪提交 43dd45bd2、2eea179d0，按晶石、领卡及瓦达开路进度指引。25 职业试炼独立分支分别验证双职业解锁 37→39、星骑士 37→38，未合档。32 站点清单六项补完，累计 251 站，见 /tmp/bloom32.6hYOWbQJ/branch32.md。30 在 c1e507b3d 另起同版新档，前 12 槽已写入，树屋首次交谈与复谈通过，续走世界树。旧版通关与新版三访分别验收，未推送。',
+      '同节新增「13:22 续记」。01 提交 2431174e3，补齐倒地人数、复苏余量和非之世界入口切换。00 从 157d1334 复苏两人、领取瓦达祝福并复谈，绕行至东北入口，12 回合击败混沌言昭。战后自动档 f55b31d0。太阳之影第 30 回合第 88 次攻击击碎投影，实战信号已到，脚本漏接独立告别对话 SunShadowFarewell，未计作返图或通关。见 play30-vward_phoenix00.log。已单独补测告别输入。30 第 13 槽 814ad23f，土将实收 45000 币。',
+      '提交后的 docs/GEN1_1231_PROGRESS.md SHA-256 为 8c245d39190d2dba95b83da738afe38e5830598631d9e2ac00ab5a63f80c66cc。该提交尚未推送。截至该提交，该分支领先远端 92 个提交，远端仍停在 918ebf093。',
+      'docs/PROJECT_SCHEDULE.md 工作区校验和仍是 c1d686b111f515226d9aa3a85621ef839257c4a3e026e20a19f1bebc30c2eb22，与上次同步相同。configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1321-chaos-compass-fallen',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 13:21：混沌言昭备战显示倒地与复苏余量，入场后改指中央回声',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 2431174e3「混沌言昭备战显示倒地与复苏余量，入场后改指中央回声」整理。提交时间 2026-12-29 13:21:05（上海时间），改了 1 个文件，新增 10 行。',
+    highlights: [
+      'gdscripts/scene/ui/qol_v1_mainline_compass_panel.gd 的 _current_goal 新增注释：混沌战按均级放行，倒地的队员也计入均级；另列可用的复苏手段。',
+      '当前节点为 ch12_chaos_yan_zhao，且当前地图是 nil_palace 或 nil_world 时进入这段处理。若当前地图是 nil_world，任务说明改为「调查中央的混沌回声。末阶段言昭行动后会回血，留好爆发技能。战前可从西侧回宫殿，经狭缝返回帝都。」',
+      '随后统计出战队伍前 5 名中生命值小于等于 0 的人数。倒地人数大于 0 时，若背包中物品 7 的数量大于 0，补上「背包有不死鸟之尾 ×数量，可复苏队员。」；若当前地图是 nil_palace，再接上 ROUTES.route_hint("nil_palace") 返回的路线提示。然后把「倒地人数 名出战队员倒地。」和上述补充写在原任务说明前面，中间换行。',
+      '这段处理位于瓦达开路后的狭缝导航之后、入场等级检查之前。这次提交没有附带实机验证结果。该提交尚未推送。截至该提交，该分支领先远端 91 个提交，远端仍停在 918ebf093。',
+      'configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1316-wada-rift-north-gate',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 13:16：瓦达开路后在导航仪标明狭缝北门与可选休整路线',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 2eea179d0「瓦达开路后在导航仪标明狭缝北门与可选休整路线」整理。提交时间 2026-12-29 13:16:08（上海时间），改了 1 个文件，新增 9 行。',
+    highlights: [
+      'gdscripts/scene/ui/qol_v1_mainline_compass_panel.gd 的 _current_goal 新增注释：瓦达开路后仍在狭缝。有人倒地时保留北门方向，休整不作为进殿前置。',
+      '当前节点为 ch12_emperor_yan_zhao，且当前地图是 rift 时，读取 ROUTES.route_hint("rift")。若 capital_permit_reward.gd 的 can_enter() 为假，任务说明改为这段路线提示。',
+      '若 can_enter() 为真，任务说明改为「从狭缝北门进殿。」后接原任务说明。若当前队伍中有生命值小于等于 0 的成员，再补上「如需休整，」和这段路线提示。',
+      '这段处理位于晶石与钥匙卡导航之后、入场等级检查之前。这次提交没有附带实机验证结果。该提交尚未推送。截至该提交，该分支领先远端 90 个提交，远端仍停在 918ebf093。',
+      'configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-1312-crystal-capital-compass',
     version: 'game-2026-12-29',
     date: '2026-12-29',
