@@ -223,6 +223,30 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-1329-same-build-clear-star',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 13:29：记录同版实走通关星、投影双分支及普通和梦魇二周目冷读',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 b76c72d1d「记录同版实走通关星、投影双分支及普通和梦魇二周目冷读」整理。提交时间 2026-12-29 13:29:11（上海时间），改了 1 个文件，新增 9 行、删除 2 行。',
+    highlights: [
+      'docs/GEN1_1231_PROGRESS.md 开头说明由「尚未取得同版全流程通过证据。」改为「固定版 e5645b582 已从新档自然实走至通关星，见 12 月 29 日 13:28 记录。商人整合版另验。」',
+      '表格「32 世界站点」结果列从「32 组累计 251 站，141/141 标准面板已有实测和冷读记录，专项与自然分支分开统计」改为「32 组累计 252 站，141/141 标准面板已有实测和冷读记录，专项与自然分支分开统计」。',
+      '文末新增「2026-12-29 · 13:28 上海时间 · 同版新档至通关星」。00 固定 e5645b582 无头自然实走，使用正常中断与场景续读。标题续读 f55b31d0，击碎太阳之影，六句告别后回图，868c7dcd。救回双子后 20092a5b，尚未登记通关。尾声首次脚本点击越界，重读同一中断档，滚动到「继续探索」并点击，返回大陆 (1680, 788)。第 30 槽 d804f0b0，前 29 槽与 84722865 逐项相同。证据在 /tmp/gen1same00.Xj9rpiHA/play30-dawn_phoenix00.log、play30-dawn_rescue00.log、play30-roll_star00.log 和 /tmp/star00.CioY89oF/save_records.json。',
+      '04 读档页实开体检，星标、继承资格、通关一次，C 级实收 20000 G 和一件万灵药，共 22328 G，无待领。见 /tmp/gen1_04_star.Uv1ipWh7/evidence.txt。07 从同一场景自动档自然走未击碎分支，六句告别、救援、尾声、星标 a3355977 冷读和回放通过，见 /tmp/sunbranch07.ZDA6CvJi/evidence.txt。两分支分开保留。混沌战记第 78 胜、首领第 15 胜、图鉴第 44 种，投影未重复计胜或羁绊。',
+      '25 八项晶石试炼分别在独立副本实走并重启验证，见 /tmp/gen1-25-onion.cWGYwdAy/trials.tsv。32 铁矿窟三段及升降机返程冷读通过，作为一站计入 252 站，见 /tmp/iron32.BqhEtwOH/proof.txt。专项不计入主线星标档。新版三访、两种二周目与可见窗口验收另记，未推送。',
+      '同节新增「13:29 二周目」。00 仅在独立备份副本实点管理存档，腾出第 29 槽，原星标前移至第 29 槽且内容不变。从标题选星标、普通继承、新增第 30 槽，重启冷读 5133e986 到 ch00_homecoming。中级、22328 G、周目 2、通关次数 1，星标和继承资格已重置。见上述目录 play30-fresh_star00.log、play30-fresh_cold00.log。09 独立副本从标题勾选梦魇，经临时腾槽和中断续读后另存第 29 槽，保留前 28 槽与第 30 槽星标。重启后五人等级回到 1，职业成长和姓名保留，见 /tmp/09nightstar.Tus7cUYE/verify.txt。',
+      '提交后的 docs/GEN1_1231_PROGRESS.md SHA-256 为 36a8571c1659770c57d136d2eb65db14e4620aa1b5424bb7e8c4ea44ce0672cb。该提交尚未推送。截至该提交，该分支领先远端 93 个提交，远端仍停在 918ebf093。',
+      'docs/PROJECT_SCHEDULE.md 工作区校验和仍是 c1d686b111f515226d9aa3a85621ef839257c4a3e026e20a19f1bebc30c2eb22，与上次同步相同。configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-1322-eight-generals-chaos-victory',
     version: 'game-2026-12-29',
     date: '2026-12-29',
