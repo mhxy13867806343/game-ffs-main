@@ -225,14 +225,14 @@
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="text-gray-400 block mb-1">当前骑乘载具:</label>
-              <select v-model="simVehicleIdx" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-white text-xs">
+              <label for="vehicles-sim-vehicle" class="text-gray-400 block mb-1">当前骑乘载具:</label>
+              <select id="vehicles-sim-vehicle" name="vehicles-sim-vehicle" v-model="simVehicleIdx" aria-label="当前骑乘载具" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-white text-xs">
                 <option v-for="(v, idx) in vol06VehicleCols" :key="v" :value="idx">{{ v }}</option>
               </select>
             </div>
             <div>
-              <label class="text-gray-400 block mb-1">脚下 Tile 地形 (terrain_type):</label>
-              <select v-model="simTerrainIdx" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-white text-xs">
+              <label for="vehicles-sim-terrain" class="text-gray-400 block mb-1">脚下 Tile 地形 (terrain_type):</label>
+              <select id="vehicles-sim-terrain" name="vehicles-sim-terrain" v-model="simTerrainIdx" aria-label="脚下 Tile 地形" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-white text-xs">
                 <option v-for="(row, idx) in vol06TerrainMatrix" :key="row.terrain" :value="idx">{{ row.terrain }}</option>
               </select>
             </div>
@@ -398,10 +398,10 @@
           <div class="font-bold text-emerald-300 text-sm">🧭 §3.2 地宫完成度公式推演（展示台）</div>
           <div class="font-mono text-cyan-200 text-[11px]">Dungeon Completion = (Opened Chests + Discovered Secret Rooms) / (Total Chests + Total Secret Rooms) × 100%</div>
           <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
-            <label class="space-y-0.5"><span class="text-gray-400">Opened Chests</span><input v-model.number="dc06Opened" type="number" min="0" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200" /></label>
-            <label class="space-y-0.5"><span class="text-gray-400">Discovered Secret Rooms</span><input v-model.number="dc06Secret" type="number" min="0" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200" /></label>
-            <label class="space-y-0.5"><span class="text-gray-400">Total Chests</span><input v-model.number="dc06TotalChests" type="number" min="0" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200" /></label>
-            <label class="space-y-0.5"><span class="text-gray-400">Total Secret Rooms</span><input v-model.number="dc06TotalSecret" type="number" min="0" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200" /></label>
+            <label for="vehicles-dc06-opened" class="space-y-0.5"><span class="text-gray-400">Opened Chests</span><input id="vehicles-dc06-opened" name="vehicles-dc06-opened" v-model.number="dc06Opened" type="number" min="0" aria-label="Opened Chests" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200" /></label>
+            <label for="vehicles-dc06-secret" class="space-y-0.5"><span class="text-gray-400">Discovered Secret Rooms</span><input id="vehicles-dc06-secret" name="vehicles-dc06-secret" v-model.number="dc06Secret" type="number" min="0" aria-label="Discovered Secret Rooms" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200" /></label>
+            <label for="vehicles-dc06-total-chests" class="space-y-0.5"><span class="text-gray-400">Total Chests</span><input id="vehicles-dc06-total-chests" name="vehicles-dc06-total-chests" v-model.number="dc06TotalChests" type="number" min="0" aria-label="Total Chests" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200" /></label>
+            <label for="vehicles-dc06-total-secret" class="space-y-0.5"><span class="text-gray-400">Total Secret Rooms</span><input id="vehicles-dc06-total-secret" name="vehicles-dc06-total-secret" v-model.number="dc06TotalSecret" type="number" min="0" aria-label="Total Secret Rooms" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200" /></label>
           </div>
           <div class="font-mono text-amber-200" data-dc06-result>{{ dc06Result }}</div>
           <div class="text-[10px] text-gray-500">按 VOL.06 §3.2 公式计算；四个输入为展示用输入，初始 0 非文档规定。总数为 0 或输入不是有效数字时不计算。§3.2 写「两项统计值」但只给出这一条完成度公式，另一项文档未给出，不补写。展示台不是罗盘运行时。</div>
@@ -931,8 +931,10 @@
 
           <div class="space-y-3 text-xs">
             <div>
-              <label class="text-gray-400 block mb-1">选择公鸟亲本 (Sire ♂):</label>
+              <label for="vehicles-chocobo-sire" class="text-gray-400 block mb-1">选择公鸟亲本 (Sire ♂):</label>
               <select
+                id="vehicles-chocobo-sire"
+                name="vehicles-chocobo-sire"
                 v-model="selectedSireId"
                 class="w-full bg-slate-950 border border-slate-700 text-xs text-gray-200 rounded-lg p-2 focus:border-amber-400 focus:outline-none"
               >
@@ -943,8 +945,10 @@
             </div>
 
             <div>
-              <label class="text-gray-400 block mb-1">选择母鸟亲本 (Dam ♀):</label>
+              <label for="vehicles-chocobo-dam" class="text-gray-400 block mb-1">选择母鸟亲本 (Dam ♀):</label>
               <select
+                id="vehicles-chocobo-dam"
+                name="vehicles-chocobo-dam"
                 v-model="selectedDamId"
                 class="w-full bg-slate-950 border border-slate-700 text-xs text-gray-200 rounded-lg p-2 focus:border-amber-400 focus:outline-none"
               >
@@ -955,8 +959,10 @@
             </div>
 
             <div>
-              <label class="text-gray-400 block mb-1">培育投喂营养坚果 (Breeding Nut):</label>
+              <label for="vehicles-chocobo-nut" class="text-gray-400 block mb-1">培育投喂营养坚果 (Breeding Nut):</label>
               <select
+                id="vehicles-chocobo-nut"
+                name="vehicles-chocobo-nut"
                 v-model="selectedNutId"
                 class="w-full bg-slate-950 border border-slate-700 text-xs text-gray-200 rounded-lg p-2 focus:border-amber-400 focus:outline-none"
               >
@@ -1096,8 +1102,10 @@
 
           <div class="space-y-3 text-xs">
             <div>
-              <label class="text-gray-400 block mb-1">动力引擎核心 (Propulsion Engine):</label>
+              <label for="vehicles-engine-module" class="text-gray-400 block mb-1">动力引擎核心 (Propulsion Engine):</label>
               <select
+                id="vehicles-engine-module"
+                name="vehicles-engine-module"
                 v-model="selectedEngineId"
                 class="w-full bg-slate-950 border border-slate-700 text-xs text-gray-200 rounded-lg p-2 focus:border-amber-400 focus:outline-none"
               >
@@ -1108,8 +1116,10 @@
             </div>
 
             <div>
-              <label class="text-gray-400 block mb-1">探知与声呐系统 (Sensory & Radar):</label>
+              <label for="vehicles-radar-module" class="text-gray-400 block mb-1">探知与声呐系统 (Sensory & Radar):</label>
               <select
+                id="vehicles-radar-module"
+                name="vehicles-radar-module"
                 v-model="selectedRadarId"
                 class="w-full bg-slate-950 border border-slate-700 text-xs text-gray-200 rounded-lg p-2 focus:border-amber-400 focus:outline-none"
               >
@@ -1120,8 +1130,10 @@
             </div>
 
             <div>
-              <label class="text-gray-400 block mb-1">装甲与生命维持舱 (Armor & Life Support):</label>
+              <label for="vehicles-hull-module" class="text-gray-400 block mb-1">装甲与生命维持舱 (Armor & Life Support):</label>
               <select
+                id="vehicles-hull-module"
+                name="vehicles-hull-module"
                 v-model="selectedHullId"
                 class="w-full bg-slate-950 border border-slate-700 text-xs text-gray-200 rounded-lg p-2 focus:border-amber-400 focus:outline-none"
               >
@@ -1142,8 +1154,10 @@
 
           <div class="space-y-3 text-xs">
             <div>
-              <label class="text-gray-400 block mb-1">启航港口基地 (Port of Departure):</label>
+              <label for="vehicles-route-origin" class="text-gray-400 block mb-1">启航港口基地 (Port of Departure):</label>
               <select
+                id="vehicles-route-origin"
+                name="vehicles-route-origin"
                 v-model="routeOrigin"
                 class="w-full bg-slate-950 border border-slate-700 text-xs text-gray-200 rounded-lg p-2 focus:border-cyan-400 focus:outline-none"
               >
@@ -1154,8 +1168,10 @@
             </div>
 
             <div>
-              <label class="text-gray-400 block mb-1">目标航程彼岸 (Target Destination):</label>
+              <label for="vehicles-route-dest" class="text-gray-400 block mb-1">目标航程彼岸 (Target Destination):</label>
               <select
+                id="vehicles-route-dest"
+                name="vehicles-route-dest"
                 v-model="routeDestination"
                 class="w-full bg-slate-950 border border-slate-700 text-xs text-gray-200 rounded-lg p-2 focus:border-cyan-400 focus:outline-none"
               >
@@ -1296,10 +1312,13 @@
           <div class="space-y-4 text-xs">
             <div>
               <div class="flex justify-between mb-1">
-                <span class="text-gray-400">折跃曲率能级 (Warp Factor):</span>
+                <label for="vehicles-warp-factor" class="text-gray-400">折跃曲率能级 (Warp Factor):</label>
                 <span class="font-mono font-bold text-amber-300">Warp {{ warpFactor.toFixed(1) }}</span>
               </div>
               <input
+                id="vehicles-warp-factor"
+                name="vehicles-warp-factor"
+                aria-label="折跃曲率能级 (Warp Factor)"
                 v-model.number="warpFactor"
                 type="range"
                 min="1.0"
@@ -1315,10 +1334,13 @@
 
             <div>
               <div class="flex justify-between mb-1">
-                <span class="text-gray-400">防护罩谐振偏振角 (Shield Angle):</span>
+                <label for="vehicles-shield-angle" class="text-gray-400">防护罩谐振偏振角 (Shield Angle):</label>
                 <span class="font-mono font-bold text-cyan-300">{{ shieldPolarization }}°</span>
               </div>
               <input
+                id="vehicles-shield-angle"
+                name="vehicles-shield-angle"
+                aria-label="防护罩谐振偏振角 (Shield Angle)"
                 v-model.number="shieldPolarization"
                 type="range"
                 min="0"
@@ -1335,10 +1357,13 @@
 
             <div>
               <div class="flex justify-between mb-1">
-                <span class="text-gray-400">反物质湮灭燃料配比 (Antimatter Ratio):</span>
+                <label for="vehicles-antimatter-ratio" class="text-gray-400">反物质湮灭燃料配比 (Antimatter Ratio):</label>
                 <span class="font-mono font-bold text-rose-300">{{ antimatterRatio }}%</span>
               </div>
               <input
+                id="vehicles-antimatter-ratio"
+                name="vehicles-antimatter-ratio"
+                aria-label="反物质湮灭燃料配比 (Antimatter Ratio)"
                 v-model.number="antimatterRatio"
                 type="range"
                 min="10"
@@ -1556,6 +1581,9 @@
             <span class="font-mono text-amber-300 font-bold">{{ propulsionAetherCharge }}%</span>
           </div>
           <input
+            id="vehicles-propulsion-aether"
+            name="vehicles-propulsion-aether"
+            aria-label="推进器以太充盈率"
             v-model.number="propulsionAetherCharge"
             type="range"
             min="20"
@@ -1578,6 +1606,9 @@
             <span class="font-mono text-cyan-300 font-bold">{{ magneticNozzleContainment }}%</span>
           </div>
           <input
+            id="vehicles-magnetic-nozzle"
+            name="vehicles-magnetic-nozzle"
+            aria-label="导流喷嘴磁约束"
             v-model.number="magneticNozzleContainment"
             type="range"
             min="40"
@@ -1600,6 +1631,9 @@
             <span class="font-mono text-emerald-300 font-bold">{{ antiGravityCompensation }}%</span>
           </div>
           <input
+            id="vehicles-antigravity-comp"
+            name="vehicles-antigravity-comp"
+            aria-label="反重力悬浮补偿"
             v-model.number="antiGravityCompensation"
             type="range"
             min="10"
@@ -1622,6 +1656,9 @@
             <span class="font-mono text-rose-300 font-bold">{{ inertialDampingThreshold.toFixed(1) }} G</span>
           </div>
           <input
+            id="vehicles-inertial-damping"
+            name="vehicles-inertial-damping"
+            aria-label="惯性阻尼过载阈值"
             v-model.number="inertialDampingThreshold"
             type="range"
             min="1.0"
@@ -1656,7 +1693,7 @@
         </div>
         <div class="flex items-center gap-3 shrink-0">
           <label class="flex items-center gap-2 cursor-pointer text-xs text-gray-300 select-none">
-            <input v-model="enableCryoCoolantInjection" type="checkbox" class="accent-amber-400 rounded cursor-pointer" />
+            <input id="vehicles-cryo-coolant" name="vehicles-cryo-coolant" v-model="enableCryoCoolantInjection" type="checkbox" class="accent-amber-400 rounded cursor-pointer" />
             <span>开启以太深冷液氮注入 (Cryo Injection, 热稳态 +25%)</span>
           </label>
           <button
