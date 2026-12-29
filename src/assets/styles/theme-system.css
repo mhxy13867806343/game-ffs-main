@@ -1856,3 +1856,28 @@ html :is(.docs-page, .gallery-page, .boss-tactics-page, .music-panel) [role="but
     opacity: 1 !important;
   }
 }
+
+/* 线上复测补充：文档页暗色模式渐变按钮与头部「魔物大典」链接对比度 */
+@media (prefers-color-scheme: dark) {
+  html .docs-page .n-button.n-button--primary-type.bg-gradient-to-r[class~="from-teal-500"] {
+    background-image: none !important;
+    background-color: #0f766e !important;
+  }
+  html .docs-page .n-button.n-button--primary-type.bg-gradient-to-r[class~="from-teal-500"]:hover {
+    background-color: #115e59 !important;
+  }
+  html .docs-page .n-button.n-button--primary-type.bg-gradient-to-r[class~="from-teal-500"],
+  html .docs-page .n-button.n-button--primary-type.bg-gradient-to-r[class~="from-teal-500"] .n-button__content,
+  html .docs-page .n-button.n-button--primary-type.bg-gradient-to-r[class~="from-teal-500"] .n-button__icon,
+  html .docs-page .n-button.n-button--primary-type.bg-gradient-to-r[class~="from-teal-500"] .n-button__icon span {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+  html .docs-page a.n-button.n-button--error-type.n-button--secondary.vble-nav-link,
+  html .docs-page a.n-button.n-button--error-type.n-button--secondary.vble-nav-link .n-button__content,
+  html .docs-page a.n-button.n-button--error-type.n-button--secondary.vble-nav-link .n-button__icon,
+  html .docs-page a.n-button.n-button--error-type.n-button--secondary.vble-nav-link .n-button__icon span {
+    color: #fda4af !important;
+    -webkit-text-fill-color: #fda4af !important;
+  }
+}
