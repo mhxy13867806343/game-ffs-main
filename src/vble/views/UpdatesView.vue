@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-1217-mysidia-compass',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 12:17：秘法都备战导航同时列出入城未达标成员和攻城舰均级差',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 6c62ec580「秘法都备战导航同时列出入城未达标成员和攻城舰均级差」整理。提交时间 2026-12-29 12:17:56（上海时间），改了 1 个文件，新增 9 行、删除 5 行。',
+    highlights: [
+      'qol_v1_mainline_compass_panel.gd 的注释写明秘法都入城按每人等级，攻城舰按出战均级。两者可能同时未达标，分别列出缺口。',
+      '原先只有影乡首访在尚未进入该地图、且入场判定未通过时，单独提示出战成员均需达到的等级和还需练级的成员。现在影乡和秘法都都走这段入场判定。',
+      '影乡仍单独返回原来的练级提示。秘法都把入城未达标成员写在原有任务说明前面，再继续显示原来的主线标题、说明和提示。',
+      '这次提交没有附带实机验证结果。configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-1215-experience-pins',
     version: 'game-2026-12-29',
     date: '2026-12-29',
