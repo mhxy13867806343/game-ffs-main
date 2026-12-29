@@ -1652,3 +1652,55 @@ header[class~="z-50"] a[href="#/"] [class~="from-blue-500"] > span.tracking-tigh
     -webkit-text-fill-color: #cbd5e1 !important;
   }
 }
+
+/* 属性页与载具页：线上点检发现的文字及按钮对比度修复 */
+html .vehicles-page #orbital-warp-studio button[class~="from-purple-600"][class~="to-cyan-600"]:not(:disabled) {
+  background-image: none !important;
+  background-color: #1e3a8a !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html .vehicles-page #orbital-warp-studio button[class~="from-purple-600"][class~="to-cyan-600"]:not(:disabled):hover {
+  background-color: #172554 !important;
+}
+html .vehicles-page #orbital-warp-studio button[class~="from-purple-600"][class~="to-cyan-600"]:not(:disabled) span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html .vehicles-page #orbital-warp-studio span.animate-pulse.text-emerald-400 {
+  animation: none !important;
+  opacity: 1 !important;
+}
+@media (prefers-color-scheme: light) {
+  html .attributes-page button[class~="hover:scale-[1.02]"][aria-pressed] .n-tag .n-tag__content {
+    color: #1e3a8a !important;
+    -webkit-text-fill-color: #1e3a8a !important;
+  }
+  html .vehicles-page #orbital-warp-studio [class~="text-purple-500/80"] {
+    color: #6b21a8 !important;
+    -webkit-text-fill-color: #6b21a8 !important;
+  }
+  html .vehicles-page #orbital-warp-studio [class~="text-amber-500/80"] {
+    color: #78350f !important;
+    -webkit-text-fill-color: #78350f !important;
+  }
+  html .vehicles-page #orbital-warp-studio [class~="text-cyan-500/80"] {
+    color: #155e75 !important;
+    -webkit-text-fill-color: #155e75 !important;
+  }
+  html .vehicles-page #orbital-warp-studio [class~="text-emerald-500/80"],
+  html .vehicles-page #orbital-warp-studio span.animate-pulse.text-emerald-400 {
+    color: #064e3b !important;
+    -webkit-text-fill-color: #064e3b !important;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  html .vehicles-page #orbital-warp-studio [class~="text-purple-500/80"] {
+    color: #d8b4fe !important;
+    -webkit-text-fill-color: #d8b4fe !important;
+  }
+  html .vehicles-page #vol06-vehicle-contract-studio td[class~="text-rose-400/70"] {
+    color: #fda4af !important;
+    -webkit-text-fill-color: #fda4af !important;
+  }
+}
