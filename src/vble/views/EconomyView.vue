@@ -150,6 +150,7 @@
               v-for="tab in tabletConfigs"
               :key="tab.key"
               type="button"
+              :aria-pressed="!!activeTablets[tab.key]"
               class="p-2 rounded-lg border text-left transition-all cursor-pointer font-mono"
               :class="activeTablets[tab.key] ? 'bg-amber-500/20 border-amber-400 text-amber-200' : 'bg-slate-900 border-slate-800 text-gray-500'"
               @click="activeTablets[tab.key] = !activeTablets[tab.key]"
@@ -185,7 +186,7 @@
           <div class="mt-2 p-2.5 rounded-lg bg-slate-900/90 border border-amber-500/30 space-y-2 text-[11px]">
             <div class="font-bold text-amber-200">§7 完整 v1 组件严格 bool 校验推演</div>
             <div class="flex flex-wrap gap-1.5">
-              <button v-for="c in leg16Cases" :key="c.label" type="button" class="px-2 py-0.5 rounded border cursor-pointer font-mono" :class="leg16Case === c.label ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="leg16Case = c.label">{{ c.label }}</button>
+              <button :aria-pressed="leg16Case === c.label" v-for="c in leg16Cases" :key="c.label" type="button" class="px-2 py-0.5 rounded border cursor-pointer font-mono" :class="leg16Case === c.label ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="leg16Case = c.label">{{ c.label }}</button>
             </div>
             <pre class="p-2 rounded bg-slate-950 border border-slate-800 font-mono text-[10px] text-gray-300 whitespace-pre-wrap">{{ leg16Current.sample }}</pre>
             <div class="font-mono" :class="leg16Current.ok ? 'text-emerald-300' : 'text-rose-300'">{{ leg16Current.verdict }}</div>
@@ -295,7 +296,7 @@
               <div v-if="ecoSellConfirmOpen" class="p-2 rounded bg-amber-950/40 border border-amber-500/40 space-y-1">
                 <div class="text-amber-200 font-bold">★4+ 二次确认弹窗（演示）</div>
                 <div class="text-gray-300">确认出售该稀有度道具？回购将按 floor(购入价 × 0.5)。</div>
-                <div class="flex gap-2">
+                <div class="flex flex-wrap gap-2">
                   <button type="button" class="px-2 py-1 rounded bg-emerald-600 text-slate-950 text-[11px] font-bold cursor-pointer" @click="ecoSellConfirmOpen = false">确认出售</button>
                   <button type="button" class="px-2 py-1 rounded bg-slate-800 text-gray-300 text-[11px] cursor-pointer" @click="ecoSellConfirmOpen = false">取消</button>
                 </div>
@@ -962,7 +963,7 @@
               <div class="text-[10px] text-gray-400 truncate">{{ tail.dropRateText }}</div>
             </div>
 
-            <div class="pt-2 mt-1 border-t border-slate-800/80 flex items-center justify-between gap-1">
+            <div class="pt-2 mt-1 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-1">
               <button
                 type="button"
                 class="w-5 h-5 rounded bg-slate-800 hover:bg-slate-700 text-gray-200 text-xs font-bold flex items-center justify-center cursor-pointer transition-colors"
@@ -1030,7 +1031,7 @@
               <p class="text-[11px] text-gray-400 leading-snug">
                 针对【{{ currentTailDef.sourceMonster }}】发起挑战，模拟 Godot 4.6 RNG 随机掷骰。
               </p>
-              <div class="flex gap-2 pt-1">
+              <div class="flex flex-wrap gap-2 pt-1">
                 <button
                   type="button"
                   class="flex-1 py-1.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-all cursor-pointer shadow"
@@ -1069,6 +1070,7 @@
                 v-for="tier in currentTailDef.tiers"
                 :key="tier.tier"
                 type="button"
+                :aria-pressed="selectedAwakenTier === tier.tier"
                 class="p-2.5 rounded-lg border text-left transition-all cursor-pointer"
                 :class="selectedAwakenTier === tier.tier
                   ? 'bg-cyan-950/60 border-cyan-400 text-cyan-300 shadow-[0_0_12px_rgba(6,182,212,0.3)]'
@@ -1182,7 +1184,7 @@
           </p>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <n-button size="small" secondary type="warning" @click="resetStudioParams">
             重置参数
           </n-button>
@@ -1410,7 +1412,7 @@
 
             <!-- 出价操作 -->
             <div class="space-y-2 pt-1">
-              <div class="flex gap-2">
+              <div class="flex flex-wrap gap-2">
                 <button
                   type="button"
                   class="flex-1 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-all disabled:opacity-50 cursor-pointer"
@@ -1573,6 +1575,7 @@
                 v-for="lot in marketLotsList"
                 :key="lot.id"
                 type="button"
+                :aria-pressed="selectedMarketLotId === lot.id"
                 class="p-2 rounded-lg border text-left transition-all cursor-pointer"
                 :class="selectedMarketLotId === lot.id
                   ? 'bg-amber-950/60 border-amber-400 text-amber-300 shadow-[0_0_10px_rgba(245,158,11,0.3)]'
@@ -1655,7 +1658,7 @@
               </button>
             </div>
 
-            <div class="flex gap-2">
+            <div class="flex flex-wrap gap-2">
               <button
                 type="button"
                 class="flex-1 py-2 rounded-lg bg-gradient-to-r from-purple-700 to-indigo-700 hover:from-purple-600 hover:to-indigo-600 text-white font-bold text-xs transition-all cursor-pointer disabled:opacity-40"
@@ -2091,7 +2094,7 @@
           </div>
 
           <!-- 模拟与导出按钮 -->
-          <div class="flex gap-2">
+          <div class="flex flex-wrap gap-2">
             <button
               type="button"
               class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-purple-600 hover:from-rose-500 hover:to-purple-500 text-white font-bold text-xs shadow-lg shadow-rose-600/30 transition-all cursor-pointer flex items-center justify-center gap-1.5"
@@ -2160,6 +2163,7 @@
           <div class="src-tabs-strip flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800">
             <button
               type="button"
+              :aria-pressed="activeCodeTab === 'alchemy'"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
               :class="activeCodeTab === 'alchemy' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
               @click="activeCodeTab = 'alchemy'"
@@ -2168,6 +2172,7 @@
             </button>
             <button
               type="button"
+              :aria-pressed="activeCodeTab === 'tail'"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
               :class="activeCodeTab === 'tail' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
               @click="activeCodeTab = 'tail'"
@@ -2176,6 +2181,7 @@
             </button>
             <button
               type="button"
+              :aria-pressed="activeCodeTab === 'auction'"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
               :class="activeCodeTab === 'auction' ? 'bg-purple-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
               @click="activeCodeTab = 'auction'"
@@ -2184,6 +2190,7 @@
             </button>
             <button
               type="button"
+              :aria-pressed="activeCodeTab === 'finance'"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
               :class="activeCodeTab === 'finance' ? 'bg-rose-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
               @click="activeCodeTab = 'finance'"
@@ -2192,6 +2199,7 @@
             </button>
             <button
               type="button"
+              :aria-pressed="activeCodeTab === 'futures'"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
               :class="activeCodeTab === 'futures' ? 'bg-emerald-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
               @click="activeCodeTab = 'futures'"
@@ -2200,6 +2208,7 @@
             </button>
             <button
               type="button"
+              :aria-pressed="activeCodeTab === 'amm'"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
               :class="activeCodeTab === 'amm' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
               @click="activeCodeTab = 'amm'"
@@ -2461,6 +2470,7 @@
             <div class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
               <button
                 type="button"
+                :aria-pressed="activePrimalCodeTab === 'broker'"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activePrimalCodeTab === 'broker' ? 'bg-amber-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activePrimalCodeTab = 'broker'"
@@ -2469,6 +2479,7 @@
               </button>
               <button
                 type="button"
+                :aria-pressed="activePrimalCodeTab === 'breaker'"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activePrimalCodeTab === 'breaker' ? 'bg-amber-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activePrimalCodeTab = 'breaker'"
@@ -2477,6 +2488,7 @@
               </button>
               <button
                 type="button"
+                :aria-pressed="activePrimalCodeTab === 'auction'"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activePrimalCodeTab === 'auction' ? 'bg-amber-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activePrimalCodeTab = 'auction'"
@@ -2515,7 +2527,7 @@
             提供城邦商会零关税互通、太古央行吉尔平准基金干预、以太期货期权套期保值与 Godot 4.6 LTS 底层宏观金融风控状态机。
           </p>
         </div>
-        <div class="studio-action-row flex items-center gap-2">
+        <div class="studio-action-row flex flex-wrap items-center gap-2">
           <n-button size="small" round secondary type="warning" @click="resetEquilibriumDefaults">
             <template #icon><span>↺</span></template>
             重置参数
@@ -2715,9 +2727,10 @@
             <h3 class="text-sm font-bold text-white">太古宏观金融风控与物价均衡引擎源码展台</h3>
           </div>
           <div class="flex items-center gap-2">
-            <div class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
+            <div class="flex flex-wrap bg-slate-900 rounded-lg p-0.5 border border-slate-800">
               <button
                 type="button"
+                :aria-pressed="activeEquilibriumScriptTab === 'market'"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeEquilibriumScriptTab === 'market' ? 'bg-amber-500/20 text-amber-300 font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeEquilibriumScriptTab = 'market'"
@@ -2726,6 +2739,7 @@
               </button>
               <button
                 type="button"
+                :aria-pressed="activeEquilibriumScriptTab === 'logistics'"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeEquilibriumScriptTab === 'logistics' ? 'bg-amber-500/20 text-amber-300 font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeEquilibriumScriptTab = 'logistics'"
@@ -2734,6 +2748,7 @@
               </button>
               <button
                 type="button"
+                :aria-pressed="activeEquilibriumScriptTab === 'circuit_breaker'"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeEquilibriumScriptTab === 'circuit_breaker' ? 'bg-amber-500/20 text-amber-300 font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeEquilibriumScriptTab = 'circuit_breaker'"

@@ -158,6 +158,7 @@
             v-for="tab in void23StageTabs"
             :key="tab.key"
             type="button"
+            :aria-pressed="selectedVoid23Stage === tab.key"
             class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer border"
             :class="selectedVoid23Stage === tab.key
               ? 'bg-purple-500 text-white border-purple-400 shadow-sm'
@@ -284,12 +285,12 @@
            </div>
            <div v-if="fiveDialogMsg" class="font-mono text-lime-200">{{ fiveDialogMsg }}</div>
            <div class="flex flex-wrap gap-1.5">
-             <button v-for="s in fiveSpirits" :key="s.key" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="fiveSel === s.key ? 'bg-lime-500 text-slate-950 border-lime-400 font-bold' : (fiveAlive[s.key] ? 'bg-slate-950 text-gray-300 border-slate-700' : 'bg-slate-950 text-gray-500 border-slate-800 line-through')" @click="fiveSel = s.key">{{ s.name }}</button>
+             <button :aria-pressed="fiveSel === s.key" v-for="s in fiveSpirits" :key="s.key" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="fiveSel === s.key ? 'bg-lime-500 text-slate-950 border-lime-400 font-bold' : (fiveAlive[s.key] ? 'bg-slate-950 text-gray-300 border-slate-700' : 'bg-slate-950 text-gray-500 border-slate-800 line-through')" @click="fiveSel = s.key">{{ s.name }}</button>
            </div>
            <div class="font-mono text-gray-200">{{ fiveCurrent.name }} · 定位：{{ fiveCurrent.role }} · 特性：{{ fiveCurrent.trait }} · {{ fiveAlive[fiveSel] ? '在场' : '已减员' }}</div>
            <div class="flex flex-wrap gap-1.5">
              <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="fiveAct">让所选守护行动</button>
-             <button type="button" class="px-2 py-0.5 rounded border border-rose-500/50 bg-rose-900/40 text-rose-100 cursor-pointer" @click="fiveToggleDown">切换所选守护在场 / 减员</button>
+             <button :aria-pressed="!fiveAlive[fiveSel]" type="button" class="px-2 py-0.5 rounded border border-rose-500/50 bg-rose-900/40 text-rose-100 cursor-pointer" @click="fiveToggleDown">切换所选守护在场 / 减员</button>
              <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="fiveReset">重置</button>
            </div>
            <div v-if="fiveLog.length" class="font-mono text-gray-200 space-y-0.5 max-h-44 overflow-auto">
@@ -303,7 +304,7 @@
       <div class="p-3 rounded-xl bg-slate-950/70 border border-amber-500/30 text-[11px] text-gray-300 space-y-2">
         <div class="font-bold text-amber-300">☀️ VOL.09 §6.2 / §6.3 太阳 25 形态轮换 · 每回合 5 动 · 太阳镜拟态心控推演</div>
         <div class="flex flex-wrap gap-1">
-          <button v-for="f in solForms" :key="f.n" type="button" class="px-1.5 py-0.5 rounded border cursor-pointer font-mono" :class="solForm === f.n ? 'border-amber-400 bg-amber-500/30 text-amber-100' : (f.n >= 21 && f.n <= 24 ? 'border-purple-500/50 bg-purple-900/30 text-purple-200' : 'border-slate-700 bg-slate-900 text-gray-300')" @click="solPickForm(f.n)">{{ String(f.n).padStart(2, '0') }}</button>
+          <button :aria-pressed="solForm === f.n" v-for="f in solForms" :key="f.n" type="button" class="px-1.5 py-0.5 rounded border cursor-pointer font-mono" :class="solForm === f.n ? 'border-amber-400 bg-amber-500/30 text-amber-100' : (f.n >= 21 && f.n <= 24 ? 'border-purple-500/50 bg-purple-900/30 text-purple-200' : 'border-slate-700 bg-slate-900 text-gray-300')" @click="solPickForm(f.n)">{{ String(f.n).padStart(2, '0') }}</button>
           <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="solRandomForm">随机变换形态</button>
         </div>
         <div class="font-mono text-amber-200">形态 {{ String(solForm).padStart(2, '0') }}. {{ solCurrent.name }}</div>
@@ -320,13 +321,13 @@
         <div class="pt-2 border-t border-slate-800 space-y-1">
           <div class="flex flex-wrap items-center gap-2">
             <span>主角 A（§6.3 举例）：</span>
-            <button v-for="h in solHeroes" :key="h" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="solHero === h ? 'border-purple-400 bg-purple-500/30 text-purple-100' : 'border-slate-700 bg-slate-900 text-gray-300'" @click="solPickHero(h)">{{ h }}</button>
+            <button :aria-pressed="solHero === h" v-for="h in solHeroes" :key="h" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="solHero === h ? 'border-purple-400 bg-purple-500/30 text-purple-100' : 'border-slate-700 bg-slate-900 text-gray-300'" @click="solPickHero(h)">{{ h }}</button>
           </div>
           <div class="font-mono" :class="solEnthralled ? 'text-rose-300' : 'text-emerald-300'">{{ solEnthralled ? solHero + '：SOLAR_ENTHRALLED（太阳镜控心）· 能力同步飙升至太阳神级 · 必中 · 绝不自伤，只攻击其余存活队友' : solHero + '：未受控' }}</div>
           <div class="flex flex-wrap gap-1.5">
             <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="solCleanse">万灵药 / 清醒剂</button>
             <button type="button" class="px-2 py-0.5 rounded border border-emerald-500/50 bg-emerald-900/40 text-emerald-100 cursor-pointer" @click="solBreakMimic">其余队友集火打破拟态</button>
-            <button type="button" class="px-2 py-0.5 rounded border border-rose-500/50 bg-rose-900/40 text-rose-100 cursor-pointer" @click="solOthersDown = !solOthersDown">{{ solOthersDown ? '其余队友已全部倒地（点击复原）' : '其余未受控队友全部倒地' }}</button>
+            <button :aria-pressed="solOthersDown" type="button" class="px-2 py-0.5 rounded border border-rose-500/50 bg-rose-900/40 text-rose-100 cursor-pointer" @click="solOthersDown = !solOthersDown">{{ solOthersDown ? '其余队友已全部倒地（点击复原）' : '其余未受控队友全部倒地' }}</button>
           </div>
           <div v-if="solMimicMsg" class="font-mono text-cyan-200">{{ solMimicMsg }}</div>
           <div v-if="solEnthralled && solOthersDown" class="font-mono text-rose-300 font-bold">其余未受控队友全部阵亡：立即判定全队沦陷，触发 Game Over 结算。</div>
@@ -463,6 +464,7 @@
             <span class="text-[11px] text-gray-500">空间编码: {{ stg.id }}</span>
             <button
               type="button"
+              :aria-pressed="selectedStageId === stg.id"
               class="px-2.5 py-1 rounded text-xs font-semibold transition-all flex items-center gap-1"
               :class="selectedStageId === stg.id ? 'bg-purple-500 text-white font-bold' : 'bg-slate-800 text-purple-300 hover:bg-slate-750 border border-purple-900/50'"
               @click="selectedStageId = stg.id; scrollToStudio()"
@@ -497,6 +499,7 @@
           <p class="text-[11px] text-gray-400 leading-snug">{{ el.desc }}</p>
           <button
             type="button"
+            :aria-pressed="selectedElementResonance === el.name"
             class="mt-2 text-[10px] px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-300 hover:text-white"
           >
             {{ selectedElementResonance === el.name ? '✓ 当前激活' : '点击激活' }}
@@ -522,7 +525,7 @@
           </p>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <n-button size="small" secondary type="warning" @click="resetStudioParams">
             重置参数
           </n-button>
@@ -1229,6 +1232,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <button
                   type="button"
+                  :aria-pressed="lunarPhaseAngle === 180"
                   class="p-2 rounded bg-slate-950 border border-slate-800 hover:border-red-400 text-[11px] text-left transition-all"
                   @click="applyLunarPreset('red_perigee')"
                 >
@@ -1238,6 +1242,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
 
                 <button
                   type="button"
+                  :aria-pressed="lunarPhaseAngle === 90"
                   class="p-2 rounded bg-slate-950 border border-slate-800 hover:border-blue-400 text-[11px] text-left transition-all"
                   @click="applyLunarPreset('blue_full')"
                 >
@@ -1247,6 +1252,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
 
                 <button
                   type="button"
+                  :aria-pressed="lunarPhaseAngle === 0"
                   class="p-2 rounded bg-slate-950 border border-slate-800 hover:border-purple-400 text-[11px] text-left transition-all"
                   @click="applyLunarPreset('eclipse_void')"
                 >
@@ -1368,6 +1374,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
         <span class="text-xs font-bold text-gray-400">⚡ 快捷极限情境套用:</span>
         <button
           type="button"
+          :aria-pressed="selectedSingularityTier === 1 && anchorWindTune === 95 && anchorWaterTune === 95 && anchorFireTune === 95 && anchorEarthTune === 95"
           class="px-2.5 py-1 text-xs rounded bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 hover:bg-emerald-900 transition cursor-pointer"
           @click="applySealPreset('perfect')"
         >
@@ -1375,6 +1382,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
         </button>
         <button
           type="button"
+          :aria-pressed="selectedSingularityTier === 3 && anchorWindTune === 65 && anchorWaterTune === 60 && anchorFireTune === 85 && anchorEarthTune === 70"
           class="px-2.5 py-1 text-xs rounded bg-yellow-950/80 border border-yellow-500/50 text-yellow-300 hover:bg-yellow-900 transition cursor-pointer"
           @click="applySealPreset('tier3_test')"
         >
@@ -1382,6 +1390,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
         </button>
         <button
           type="button"
+          :aria-pressed="selectedSingularityTier === 4 && anchorWindTune === 40 && anchorWaterTune === 35 && anchorFireTune === 50 && anchorEarthTune === 50"
           class="px-2.5 py-1 text-xs rounded bg-rose-950/80 border border-rose-500/50 text-rose-300 hover:bg-rose-900 transition cursor-pointer"
           @click="applySealPreset('tier4_crisis')"
         >
@@ -1400,6 +1409,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
             v-for="tier in singularityTiers"
             :key="tier.stage"
             type="button"
+            :aria-pressed="selectedSingularityTier === tier.stage"
             class="p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between"
             :class="selectedSingularityTier === tier.stage
               ? 'bg-purple-950/50 border-purple-400 text-white shadow-lg shadow-purple-500/20 ring-1 ring-purple-400/50'
@@ -2066,7 +2076,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
           </div>
 
           <!-- 快捷操作按钮 -->
-          <div class="flex gap-2">
+          <div class="flex flex-wrap gap-2">
             <button
               type="button"
               class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-purple-600 hover:from-rose-500 hover:to-purple-500 text-white font-bold text-xs shadow-lg shadow-rose-600/30 transition-all cursor-pointer flex items-center justify-center gap-1.5"
@@ -2139,6 +2149,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
           <div class="src-tabs-strip inline-flex p-0.5 bg-slate-900 rounded-lg border border-slate-800">
             <button
               type="button"
+              :aria-pressed="activeCelestialGodotTab === 'gravity'"
               class="px-2.5 py-1 text-xs rounded-md transition cursor-pointer"
               :class="activeCelestialGodotTab === 'gravity' ? 'bg-purple-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
               @click="activeCelestialGodotTab = 'gravity'"
@@ -2147,6 +2158,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
             </button>
             <button
               type="button"
+              :aria-pressed="activeCelestialGodotTab === 'singularity'"
               class="px-2.5 py-1 text-xs rounded-md transition cursor-pointer"
               :class="activeCelestialGodotTab === 'singularity' ? 'bg-purple-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
               @click="activeCelestialGodotTab = 'singularity'"
@@ -2155,6 +2167,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
             </button>
             <button
               type="button"
+              :aria-pressed="activeCelestialGodotTab === 'tidal_inversion'"
               class="px-2.5 py-1 text-xs rounded-md transition cursor-pointer"
               :class="activeCelestialGodotTab === 'tidal_inversion' ? 'bg-purple-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
               @click="activeCelestialGodotTab = 'tidal_inversion'"
@@ -2163,6 +2176,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
             </button>
             <button
               type="button"
+              :aria-pressed="activeCelestialGodotTab === 'dark_energy'"
               class="px-2.5 py-1 text-xs rounded-md transition cursor-pointer"
               :class="activeCelestialGodotTab === 'dark_energy' ? 'bg-rose-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
               @click="activeCelestialGodotTab = 'dark_energy'"
@@ -2198,7 +2212,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
             提供 {{ solarPlanetsList.length }} 大天体潮汐锁定、视界时间膨胀超慢速减速、霍金辐射负能量逆流汲取与 Godot 4.6 LTS 底层实机黑洞奇点反应堆仿真控制流。
           </p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <n-button size="small" round secondary type="info" @click="resetSingularityDefaults">
             <template #icon><span>↺</span></template>
             重置参数
@@ -2378,8 +2392,9 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
               提供生产级奇点反应堆核心、引力波干涉检测仪与视界时间膨胀控制器实机代码。
             </p>
           </div>
-          <div class="src-tabs-row src-btn-tabs flex items-center gap-2">
+          <div class="src-tabs-row src-btn-tabs flex flex-wrap items-center gap-2">
             <n-button
+              :aria-pressed="activeSingularityCodeTab === codeTab.id"
               v-for="codeTab in singularityCodeTabs"
               :key="codeTab.id"
               size="tiny"
