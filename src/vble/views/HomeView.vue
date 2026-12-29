@@ -133,8 +133,14 @@
               <div
                 v-for="banner in homeCarouselBanners"
                 :key="banner.id"
+                role="button"
+                tabindex="0"
+                :aria-label="'查看专题：' + banner.title"
                 class="carousel-slide relative h-full w-full cursor-pointer"
                 @click="router.push(banner.link)"
+                @keydown.enter.prevent="router.push(banner.link)"
+                @keydown.space.prevent
+                @keyup.space.prevent="router.push(banner.link)"
               >
                 <img
                   :src="banner.image"
@@ -193,8 +199,14 @@
             <!-- 头条推荐文章 -->
             <div
               v-if="headlineNews"
+              role="button"
+              tabindex="0"
+              :aria-label="'查看精选资讯：' + headlineNews.title"
               class="headline-box p-3 bg-gradient-to-r from-red-950/30 via-slate-900/60 to-transparent rounded-xl border border-red-900/30 mb-3 cursor-pointer hover:border-red-500/50 transition-all flex items-center justify-between gap-2"
               @click="router.push(headlineNews.link)"
+              @keydown.enter.prevent="router.push(headlineNews.link)"
+              @keydown.space.prevent
+              @keyup.space.prevent="router.push(headlineNews.link)"
             >
               <div class="flex items-center gap-2 overflow-hidden">
                 <n-tag size="tiny" type="error" round>精选</n-tag>
@@ -210,8 +222,14 @@
               <div
                 v-for="item in filteredNews"
                 :key="item.id"
+                role="button"
+                tabindex="0"
+                :aria-label="'查看资讯：' + item.title"
                 class="news-row py-2.5 flex items-center justify-between hover:bg-slate-800/40 px-2 rounded cursor-pointer transition-colors gap-2"
                 @click="router.push(item.link)"
+                @keydown.enter.prevent="router.push(item.link)"
+                @keydown.space.prevent
+                @keyup.space.prevent="router.push(item.link)"
               >
                 <div class="flex items-center gap-2 overflow-hidden">
                   <n-tag size="tiny" :type="item.tagType">{{ item.typeLabel }}</n-tag>
@@ -227,13 +245,14 @@
             <!-- 底部更多档案直通入口 -->
             <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-xs">
               <span class="text-gray-500">更多版本通告与探索机密</span>
-              <span
-                class="text-amber-400 hover:text-amber-300 font-semibold cursor-pointer inline-flex items-center gap-1 group transition-colors"
+              <button
+                type="button"
+                class="text-amber-400 hover:text-amber-300 font-semibold cursor-pointer inline-flex items-center gap-1 group transition-colors bg-transparent border-0 p-0"
                 @click="navigateToMoreNews"
               >
                 <span>进入单机档案列表</span>
                 <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
-              </span>
+              </button>
             </div>
           </n-card>
         </div>
@@ -261,7 +280,16 @@
               <span class="text-xl sm:text-2xl group-hover:scale-110 transition-transform">📥</span>
               <span>下载游戏客户端 (全网盘)</span>
             </button>
-            <div class="text-[11px] text-gray-400 mb-4 flex items-center justify-center gap-2 cursor-pointer hover:text-cyan-300 transition-colors" @click="router.push('/vble/download')">
+            <div
+              role="button"
+              tabindex="0"
+              aria-label="进入客户端下载中心（123云盘、百度、阿里、夸克）"
+              class="text-[11px] text-gray-400 mb-4 flex items-center justify-center gap-2 cursor-pointer hover:text-cyan-300 transition-colors"
+              @click="router.push('/vble/download')"
+              @keydown.enter.prevent="router.push('/vble/download')"
+              @keydown.space.prevent
+              @keyup.space.prevent="router.push('/vble/download')"
+            >
               <span class="text-cyan-400 font-semibold">⚡ 123云盘</span>
               <span class="text-slate-600">|</span>
               <span class="text-blue-400 font-semibold">🟢 百度</span>
@@ -274,8 +302,14 @@
             <!-- 经典运营快捷功能磁贴 (更新/规划/礼包/极罕尾巴/白皮书/图鉴) -->
             <div class="grid grid-cols-2 gap-2 text-xs">
               <div
+                role="button"
+                tabindex="0"
+                aria-label="前往最新更新"
                 class="p-2.5 bg-blue-950/40 rounded-lg border border-cyan-500/30 hover:border-cyan-400 cursor-pointer transition-all flex items-center gap-2"
                 @click="router.push('/vble/updates')"
+                @keydown.enter.prevent="router.push('/vble/updates')"
+                @keydown.space.prevent
+                @keyup.space.prevent="router.push('/vble/updates')"
               >
                 <span class="text-base">🔄</span>
                 <div class="text-left">
@@ -285,8 +319,14 @@
               </div>
 
               <div
+                role="button"
+                tabindex="0"
+                aria-label="前往功能规划路线图"
                 class="p-2.5 bg-amber-950/40 rounded-lg border border-amber-500/30 hover:border-amber-400 cursor-pointer transition-all flex items-center gap-2"
                 @click="router.push('/vble/roadmap')"
+                @keydown.enter.prevent="router.push('/vble/roadmap')"
+                @keydown.space.prevent
+                @keyup.space.prevent="router.push('/vble/roadmap')"
               >
                 <span class="text-base">🚀</span>
                 <div class="text-left">
@@ -296,8 +336,14 @@
               </div>
 
               <div
+                role="button"
+                tabindex="0"
+                aria-label="前往通关礼包与支线"
                 class="p-2.5 bg-slate-900/80 rounded-lg border border-slate-800 hover:border-cyan-400/50 cursor-pointer transition-all flex items-center gap-2"
                 @click="router.push('/vble/sidequests')"
+                @keydown.enter.prevent="router.push('/vble/sidequests')"
+                @keydown.space.prevent
+                @keyup.space.prevent="router.push('/vble/sidequests')"
               >
                 <span class="text-base">🎁</span>
                 <div class="text-left">
@@ -307,8 +353,14 @@
               </div>
 
               <div
+                role="button"
+                tabindex="0"
+                aria-label="前往极罕尾巴与神器兑换"
                 class="p-2.5 bg-slate-900/80 rounded-lg border border-slate-800 hover:border-cyan-400/50 cursor-pointer transition-all flex items-center gap-2"
                 @click="router.push('/vble/economy')"
+                @keydown.enter.prevent="router.push('/vble/economy')"
+                @keydown.space.prevent
+                @keyup.space.prevent="router.push('/vble/economy')"
               >
                 <span class="text-base">🦊</span>
                 <div class="text-left">
@@ -318,8 +370,14 @@
               </div>
 
               <div
+                role="button"
+                tabindex="0"
+                aria-label="前往架构白皮书"
                 class="p-2.5 bg-slate-900/80 rounded-lg border border-slate-800 hover:border-cyan-400/50 cursor-pointer transition-all flex items-center gap-2"
                 @click="router.push('/vble/docs')"
+                @keydown.enter.prevent="router.push('/vble/docs')"
+                @keydown.space.prevent
+                @keyup.space.prevent="router.push('/vble/docs')"
               >
                 <span class="text-base">📜</span>
                 <div class="text-left">
@@ -329,8 +387,14 @@
               </div>
 
               <div
+                role="button"
+                tabindex="0"
+                aria-label="前往全域图鉴离线检索"
                 class="p-2.5 bg-slate-900/80 rounded-lg border border-slate-800 hover:border-cyan-400/50 cursor-pointer transition-all flex items-center gap-2"
                 @click="router.push('/vble/search')"
+                @keydown.enter.prevent="router.push('/vble/search')"
+                @keydown.space.prevent
+                @keyup.space.prevent="router.push('/vble/search')"
               >
                 <span class="text-base">🔍</span>
                 <div class="text-left">

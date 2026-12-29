@@ -248,7 +248,13 @@
           <div
             class="p-3.5 rounded-xl border transition-all cursor-pointer bg-[#121626]/90"
             :class="activeHero.loadout.weapon ? 'border-amber-500/60 shadow-[0_0_12px_rgba(245,158,11,0.2)]' : 'border-slate-800 hover:border-slate-700'"
+            role="button"
+            tabindex="0"
+            :aria-label="'主手武器槽位：' + (activeHero.loadout.weapon ? activeHero.loadout.weapon.name + '（查看详情）' : '点击挑选装备')"
             @click="activeHero.loadout.weapon ? openItemInspector(activeHero.loadout.weapon) : openSlotPicker('weapon')"
+            @keydown.enter.self.prevent="activeHero.loadout.weapon ? openItemInspector(activeHero.loadout.weapon) : openSlotPicker('weapon')"
+            @keydown.space.self.prevent
+            @keyup.space.self.prevent="activeHero.loadout.weapon ? openItemInspector(activeHero.loadout.weapon) : openSlotPicker('weapon')"
           >
             <div class="armory-slot-head flex items-center justify-between mb-1.5">
               <div class="flex items-center gap-2">
@@ -281,7 +287,13 @@
           <div
             class="p-3.5 rounded-xl border transition-all cursor-pointer bg-[#121626]/90"
             :class="activeHero.loadout.offhand ? 'border-blue-500/60 shadow-[0_0_12px_rgba(59,130,246,0.2)]' : 'border-slate-800 hover:border-slate-700'"
+            role="button"
+            tabindex="0"
+            :aria-label="'副手盾牌或法器槽位：' + (activeHero.loadout.offhand ? activeHero.loadout.offhand.name + '（查看详情）' : '点击挑选装备')"
             @click="activeHero.loadout.offhand ? openItemInspector(activeHero.loadout.offhand) : openSlotPicker('offhand')"
+            @keydown.enter.self.prevent="activeHero.loadout.offhand ? openItemInspector(activeHero.loadout.offhand) : openSlotPicker('offhand')"
+            @keydown.space.self.prevent
+            @keyup.space.self.prevent="activeHero.loadout.offhand ? openItemInspector(activeHero.loadout.offhand) : openSlotPicker('offhand')"
           >
             <div class="armory-slot-head flex items-center justify-between mb-1.5">
               <div class="flex items-center gap-2">
@@ -314,7 +326,13 @@
           <div
             class="p-3.5 rounded-xl border transition-all cursor-pointer bg-[#121626]/90"
             :class="activeHero.loadout.head ? 'border-purple-500/60 shadow-[0_0_12px_rgba(168,85,247,0.2)]' : 'border-slate-800 hover:border-slate-700'"
+            role="button"
+            tabindex="0"
+            :aria-label="'头部防具槽位：' + (activeHero.loadout.head ? activeHero.loadout.head.name + '（查看详情）' : '点击挑选装备')"
             @click="activeHero.loadout.head ? openItemInspector(activeHero.loadout.head) : openSlotPicker('head')"
+            @keydown.enter.self.prevent="activeHero.loadout.head ? openItemInspector(activeHero.loadout.head) : openSlotPicker('head')"
+            @keydown.space.self.prevent
+            @keyup.space.self.prevent="activeHero.loadout.head ? openItemInspector(activeHero.loadout.head) : openSlotPicker('head')"
           >
             <div class="armory-slot-head flex items-center justify-between mb-1.5">
               <div class="flex items-center gap-2">
@@ -347,7 +365,13 @@
           <div
             class="p-3.5 rounded-xl border transition-all cursor-pointer bg-[#121626]/90"
             :class="activeHero.loadout.body ? 'border-emerald-500/60 shadow-[0_0_12px_rgba(16,185,129,0.2)]' : 'border-slate-800 hover:border-slate-700'"
+            role="button"
+            tabindex="0"
+            :aria-label="'身体防具槽位：' + (activeHero.loadout.body ? activeHero.loadout.body.name + '（查看详情）' : '点击挑选装备')"
             @click="activeHero.loadout.body ? openItemInspector(activeHero.loadout.body) : openSlotPicker('body')"
+            @keydown.enter.self.prevent="activeHero.loadout.body ? openItemInspector(activeHero.loadout.body) : openSlotPicker('body')"
+            @keydown.space.self.prevent
+            @keyup.space.self.prevent="activeHero.loadout.body ? openItemInspector(activeHero.loadout.body) : openSlotPicker('body')"
           >
             <div class="armory-slot-head flex items-center justify-between mb-1.5">
               <div class="flex items-center gap-2">
@@ -380,7 +404,13 @@
           <div
             class="p-3.5 rounded-xl border transition-all cursor-pointer bg-[#121626]/90"
             :class="activeHero.loadout.accessory ? 'border-rose-500/60 shadow-[0_0_12px_rgba(244,63,94,0.2)]' : 'border-slate-800 hover:border-slate-700'"
+            role="button"
+            tabindex="0"
+            :aria-label="'饰品槽位：' + (activeHero.loadout.accessory ? activeHero.loadout.accessory.name + '（查看详情）' : '点击挑选装备')"
             @click="activeHero.loadout.accessory ? openItemInspector(activeHero.loadout.accessory) : openSlotPicker('accessory')"
+            @keydown.enter.self.prevent="activeHero.loadout.accessory ? openItemInspector(activeHero.loadout.accessory) : openSlotPicker('accessory')"
+            @keydown.space.self.prevent
+            @keyup.space.self.prevent="activeHero.loadout.accessory ? openItemInspector(activeHero.loadout.accessory) : openSlotPicker('accessory')"
           >
             <div class="armory-slot-head flex items-center justify-between mb-1.5">
               <div class="flex items-center gap-2">
@@ -1378,9 +1408,15 @@
           <div
             v-for="rune in runeSchoolsList"
             :key="rune.id"
+            role="button"
+            tabindex="0"
+            :aria-pressed="selectedRuneSchoolId === rune.id"
             class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
             :class="selectedRuneSchoolId === rune.id ? `${rune.color} ring-2 ring-purple-400 shadow-[0_0_20px_rgba(168,85,247,0.3)]` : 'border-slate-800 bg-slate-950/60 hover:border-slate-700'"
             @click="selectedRuneSchoolId = rune.id"
+            @keydown.enter.prevent="selectedRuneSchoolId = rune.id"
+            @keydown.space.prevent
+            @keyup.space.prevent="selectedRuneSchoolId = rune.id"
           >
             <div class="flex items-center justify-between mb-2">
               <span class="text-2xl">{{ rune.icon }}</span>
