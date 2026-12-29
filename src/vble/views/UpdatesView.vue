@@ -223,6 +223,48 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-1259-multiwave-replay',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 12:59：多波战斗仅在终局记录回放及连胜',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 c1e507b3d「多波战斗仅在终局记录回放及连胜，按实际难度与动态血量统计伤害」整理。提交时间 2026-12-29 12:59:33（上海时间），改了 2 个文件，新增 36 行、删除 19 行。',
+    highlights: [
+      'qol_battle_bridge.gd 把开战时的难度换算和敌群血量快照收进 bind_replay_wave。注释写明换波和换形态共用首波的难度入口，演员的缩放标记防止重复换算，战报只刷新血量基线。换波时清空上一波血量、生命上限和半血触发记录，并把新出现的敌名并入敌群摘要。',
+      '注释写明队友倒地或复活会按比例重算强敌生命上限，这部分变化不属于实际伤害。生命上限变化且此前生命大于 0 时，先按新旧上限比例换算上一拍生命，再比较实际掉血。',
+      '连胜在结果为「战败」「败北」或「全灭」时清零。注释写明中间波胜利后仍可能败退，回放、连胜和评级只在整场结束时写入。结果为胜利且还有下一波时，不写入这次记录。',
+      'battle_scene.gd 把首波战报绑定挪到体验桥接绑定之后。注释写明首波在难度换算完成后记录真实入场生命，倒流仍由开局还原完成后绑定。进入下一波时，若存在 QoLBattleBridge，则调用 bind_replay_wave。',
+      '这次提交没有附带实机验证结果。该提交尚未推送。configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1258-rift-compass-progress',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 12:58：裂口导航按领取进度指向研究帐篷或瓦达',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 ad8c88a89「裂口导航按领取进度指向研究帐篷或瓦达，避免重复取图领符文」整理。提交时间 2026-12-29 12:58:52（上海时间），改了 1 个文件，新增 7 行、删除 1 行。',
+    highlights: [
+      'qol_v1_mainline_compass_panel.gd 新增注释：离开集落后仍按瓦达和学者的领取记录指路，装备符文不会重置进度。',
+      '当前节点为 ch11_eight_rifts，且剧情标记 npc_tw_rift_map_received 为真时，按防护符文是否已领取改写任务说明。',
+      '若 npc_tw_protective_rune_received 也为真，说明改为「裂口图和防护符文已到手。备好解石药，找裂口集落中央的瓦达连战八将。」否则改为「裂口图已到手。去裂口集落西南的研究帐篷，找学者领取防护符文。」',
+      '这段改写在入区缺员检查之前。尚未进入目标地图且入场判定未通过时，裂口仍把「入区未达标」和未达标成员写在这段说明前面。',
+      '这次提交没有附带实机验证结果。该提交尚未推送。configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-1252-reunion-rift-record',
     version: 'game-2026-12-29',
     date: '2026-12-29',
