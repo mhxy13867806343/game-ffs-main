@@ -223,6 +223,25 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-1038-merchant-atlas-source',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 10:38：按正式货架与本档解锁进度标注图谱和全域搜索的神秘商人装备来源',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 eddc6886c「按正式货架与本档解锁进度标注图谱和全域搜索的神秘商人装备来源」整理。提交时间 2026-12-29 10:38:14（上海时间），改了 2 个文件，新增 26 行、删除 2 行。',
+    highlights: [
+      'qol_v1_armory_atlas_panel.gd 读取正式商人货架。注释写明正式货架校验商品名、类别和 source_id；见过商人后，仅对已购及当前解锁的装备公开出处。',
+      '账本有效且来访次数大于 0 时，公开当前可购买的货号，以及已有订单中的货号。已公开的货架装备分组记为「神秘商人」，出处记为「剧情特种金币兑换」；尚未公开的记为「指定商店」。',
+      '深渊层首领限定仍优先按原唯一掉落标注。全域搜索共用 get_all_equipment() 这份目录。图谱文案新增「神秘商人」和「剧情特种金币兑换」。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-1034-ending-toolbar',
     version: 'game-2026-12-29',
     date: '2026-12-29',
