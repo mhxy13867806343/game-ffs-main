@@ -223,6 +223,80 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-1046-factory-merchant-notes',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 10:46：记录工厂城第十九槽与商人继承、手记、回访的分项证据',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 bcc1bb91a「记录工厂城第十九槽与商人继承、手记、回访的分项证据」整理。提交时间 2026-12-29 10:46:04（上海时间），改了 1 个文件，新增 16 行、删除 8 行。',
+    highlights: [
+      'docs/GEN1_1231_PROGRESS.md 更新 05、07、09、13、17、26、29、32。05 记商人五件装备与两件道具的解锁前后搜索通过，待可见窗口验收。32 改为累计 55 站冷读回访通过。',
+      '文末新增 10:45 记录：00 固定版从第 14 槽继续，完成冥河水之宝珠、补给、火将、飞空艇与工厂城，存至第 19 槽 ch06_warship_core。该版未启用商人，不与 30 的七件商品通关混计。',
+      '09 整合版梦魇继承通过，五人等级归 1，职业成长及 10009000 特种金币保留，七件商品和账本清空。233a2fe1a 的选中档确认提示在隔离版复测普通、梦魇、取消和十组显示条件，七行完整。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1045-ngplus-merchant-preview',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 10:45：新周目确认时预告选中档的特种币余额、商人商品和账本去留',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 233a2fe1a「新周目确认时预告选中档的特种币余额、商人商品和账本去留」整理。提交时间 2026-12-29 10:45:10（上海时间），改了 1 个文件，新增 22 行、删除 1 行。',
+    highlights: [
+      'ng_plus_page.gd 新增商人继承说明。注释写明旧档可能只有背包或已穿戴的商品，仅在没有余额和账本时用副本核对实际清退范围。',
+      '需要提示时写明特种金币全额继承；固定顺序货架时写明神秘商人的商品不继承（含已装备物品），并写明商人账本重置，来访、购买和领奖记录清空。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1043-merchant-inherit-scroll',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 10:43：说明神秘商人商品与余额的继承差异，修正极意卷轴有效期',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 6dc637274「说明神秘商人商品与余额的继承差异，修正极意卷轴有效期」整理。提交时间 2026-12-29 10:43:48（上海时间），改了 2 个文件，新增 2 行、删除 2 行。',
+    highlights: [
+      'story_merchant_panel.json 的离开提示改为「依次购买，每件限一，离开即收摊。剧情与深渊竞技场可赚币。新周目保留余额，不继承本店商品。」',
+      'item.json 中「地狱断章·极意卷轴」的描述改为「本周目持有时，全队对敌武器暴击伤害提高 20%，普通命中不变。」',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1042-omni-merchant-item-source',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 10:42：全域搜索按订单解锁商人道具出处，道具和装备共用一次货架读取',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 54cdca13f「全域搜索按订单解锁商人道具出处，道具和装备共用一次货架读取」整理。提交时间 2026-12-29 10:42:32（上海时间），改了 2 个文件，新增 18 行、删除 15 行。',
+    highlights: [
+      'qol_v1_armory_atlas_panel.gd 把商人出处整理改为公开的 merchant_sources()。注释写明每次建目录只核一次正式货架，按商品类别分开编号，未见商人或尚未解锁时不把出处写进索引。',
+      '结果按 equipment 和 item 分开。已公开的货号记为「神秘商人」和「剧情特种金币兑换」，未公开的记为「指定商店」。账本有效且来访次数大于 0 时，公开当前可购买的货号以及已有订单中的货号。',
+      'qol_v1_omni_search_panel.gd 打开时只读取一次货架。道具若属于商人道具货号，就写出来源标签；装备条目使用同一次读取的装备部分。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-1038-merchant-atlas-source',
     version: 'game-2026-12-29',
     date: '2026-12-29',
