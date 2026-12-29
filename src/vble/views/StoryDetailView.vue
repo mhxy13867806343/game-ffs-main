@@ -3,8 +3,8 @@
     <!-- 顶部导航与面包屑 -->
     <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-slate-900/90 border border-slate-700 shadow-lg">
       <div class="flex flex-wrap items-center gap-x-3 gap-y-2 min-w-0">
-        <router-link to="/vble/story">
-          <n-button type="primary" round secondary size="medium">
+        <router-link custom to="/vble/story" v-slot="{ href, navigate, isExactActive }">
+          <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="primary" round secondary size="medium" class="vble-nav-link">
             <template #icon><span>←</span></template>
             返回全域编年史
           </n-button>
@@ -30,8 +30,8 @@
       <div class="text-4xl mb-3">⚠️</div>
       <h2 class="text-xl font-bold text-white mb-2">未找到指定剧情纪元</h2>
       <p class="text-sm text-slate-300 mb-4">该章节 ID 不在当前网页归档中，请从编年史列表重新进入。</p>
-      <router-link to="/vble/story">
-        <n-button type="primary" round>返回编年史列表</n-button>
+      <router-link custom to="/vble/story" v-slot="{ href, navigate, isExactActive }">
+        <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="primary" round class="vble-nav-link">返回编年史列表</n-button>
       </router-link>
     </div>
 
@@ -79,13 +79,13 @@
               <div class="text-xs text-slate-400">守关决战首领</div>
               <div class="text-sm font-bold text-rose-400 mt-0.5 flex flex-wrap items-center justify-start lg:justify-end gap-1.5">
                 <span>{{ chapter.boss_name || '未收录' }}</span>
-                <router-link v-if="chapter.boss_id && hasBossTactic(chapter.boss_id)" class="shrink-0" :to="'/vble/boss-tactics/' + chapter.boss_id">
-                  <n-button size="tiny" text type="error">攻坚对策 →</n-button>
+                <router-link custom v-if="chapter.boss_id && hasBossTactic(chapter.boss_id)" :to="'/vble/boss-tactics/' + chapter.boss_id" v-slot="{ href, navigate, isExactActive }">
+                  <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" text type="error" class="shrink-0 vble-nav-link">攻坚对策 →</n-button>
                 </router-link>
                 <span v-else-if="chapter.boss_id" class="inline-flex flex-wrap items-center gap-1.5 text-xs font-normal text-slate-400">
                   未收录该首领的独立攻坚对策
-                  <router-link to="/vble/boss-tactics" class="shrink-0">
-                    <n-button size="tiny" text type="info">首领战术总览 →</n-button>
+                  <router-link custom to="/vble/boss-tactics" v-slot="{ href, navigate, isExactActive }">
+                    <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" text type="info" class="shrink-0 vble-nav-link">首领战术总览 →</n-button>
                   </router-link>
                 </span>
               </div>
@@ -158,8 +158,8 @@
                   <div class="text-sm font-bold text-amber-300">{{ hero.name }}</div>
                   <div class="text-xs text-slate-400 mt-0.5">{{ hero.title }}</div>
                 </div>
-                <router-link :to="'/vble/characters/' + hero.id">
-                  <n-button size="tiny" round secondary type="warning">英雄详情 →</n-button>
+                <router-link custom :to="'/vble/characters/' + hero.id" v-slot="{ href, navigate, isExactActive }">
+                  <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" round secondary type="warning" class="vble-nav-link">英雄详情 →</n-button>
                 </router-link>
               </div>
             </div>

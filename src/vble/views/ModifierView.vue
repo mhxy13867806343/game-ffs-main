@@ -31,8 +31,8 @@
             <template #icon><span>💾</span></template>
             GM内存热补丁工坊
           </n-button>
-          <router-link to="/vble/characters">
-            <n-button type="info" size="medium" round secondary class="shadow-md">
+          <router-link custom to="/vble/characters" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="info" size="medium" round secondary class="shadow-md vble-nav-link">
               <template #icon><span>👥</span></template>
               英雄传记
             </n-button>
@@ -48,14 +48,14 @@
             <template #icon><span>🛠️</span></template>
             词缀炼金工坊
           </n-button>
-          <router-link to="/vble/armory">
-            <n-button type="warning" size="medium" round secondary class="shadow-md">
+          <router-link custom to="/vble/armory" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="warning" size="medium" round secondary class="shadow-md vble-nav-link">
               <template #icon><span>⚔️</span></template>
               配装模拟器
             </n-button>
           </router-link>
-          <router-link to="/vble">
-            <n-button size="medium" round tertiary>
+          <router-link custom to="/vble" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round tertiary class="vble-nav-link">
               返回首页
             </n-button>
           </router-link>
@@ -122,8 +122,7 @@
               :options="sceneOptions"
               size="small"
               style="flex: 1;"
-              @update:value="handleSceneChange"
-            />
+              @update:value="handleSceneChange" aria-label="关联场景地下城" />
             <n-button size="small" type="warning" secondary @click="applySceneLevel">
               应用场景等级
             </n-button>
@@ -162,7 +161,7 @@
                   placeholder="例如输入 500"
                   size="small"
                   @update:value="handleReverseHPInput"
-                >
+                  :input-props="{ 'aria-label': '输入期望生命值 (HP)' }">
                   <template #suffix>HP</template>
                 </n-input-number>
               </div>
@@ -177,7 +176,7 @@
                   placeholder="例如输入 300"
                   size="small"
                   @update:value="handleReverseSTRInput"
-                >
+                  :input-props="{ 'aria-label': '输入期望力量值 (STR)' }">
                   <template #suffix>点</template>
                 </n-input-number>
               </div>
@@ -202,14 +201,16 @@
           <!-- 逆向反推解算结果展示卡 -->
           <div class="lg:col-span-5 p-4 rounded-xl bg-slate-950/90 border border-amber-500/30 text-center space-y-2.5">
             <div class="text-xs text-gray-400">根据当前设置反推得出目标等级</div>
-            <div class="text-3xl font-black text-amber-400 font-mono">
-              Lv. {{ reverseSolvedLevel }}
+            <div class="text-3xl font-black text-amber-400 font-mono" aria-live="polite">
+              {{ hasReverseTarget ? 'Lv. ' + reverseSolvedLevel : '—' }}
             </div>
             <div class="text-xs text-gray-300">
-              实际达成血量: <strong class="text-red-400 font-mono">{{ getEstimatedHP(reverseSolvedLevel) }} HP</strong>
+              <template v-if="!hasReverseTarget">请输入期望达成的血量或力量</template>
+              <template v-else-if="reverseMode === 'str'">实际达成力量: <strong class="text-red-400 font-mono">{{ safeNum(editStats.strBase, 1, 1) + (reverseSolvedLevel - 1) * safeNum(editStats.strGrowth, 1, 1) }} STR</strong></template>
+              <template v-else>实际达成血量: <strong class="text-red-400 font-mono">{{ getEstimatedHP(reverseSolvedLevel) }} HP</strong></template>
             </div>
-            <n-button size="small" type="primary" block @click="applyReverseLevel">
-              一键将当前等级应用为 Lv.{{ reverseSolvedLevel }}
+            <n-button size="small" type="primary" block :disabled="!hasReverseTarget" @click="applyReverseLevel">
+              {{ hasReverseTarget ? '一键将当前等级应用为 Lv.' + reverseSolvedLevel : '一键应用反推等级' }}
             </n-button>
           </div>
         </div>
@@ -231,8 +232,7 @@
                       :min="1"
                       :max="255"
                       size="small"
-                      style="width: 100px;"
-                    />
+                      style="width: 100px;"  :input-props="{ 'aria-label': '当前角色等级 (Level)' }" />
                     <span class="text-sm font-bold text-amber-400">级</span>
                   </div>
                 </div>
@@ -257,11 +257,11 @@
                   <div class="col-span-2 sm:col-span-3 font-bold text-red-400">力量 (STR):</div>
                   <div class="col-span-1 sm:col-span-4">
                     <span class="text-[10px] text-gray-400 block">1 级初始点数</span>
-                    <n-input-number v-model:value="editStats.strBase" :min="1" size="tiny" />
+                    <n-input-number v-model:value="editStats.strBase" :min="1" size="tiny"  :input-props="{ 'aria-label': '力量 (STR) 1 级初始点数' }" />
                   </div>
                   <div class="col-span-1 sm:col-span-5">
                     <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ editStats.strGrowth }}/级)</span>
-                    <n-input-number v-model:value="editStats.strGrowth" :min="1" size="tiny" />
+                    <n-input-number v-model:value="editStats.strGrowth" :min="1" size="tiny"  :input-props="{ 'aria-label': '力量 (STR) 每级成长点数' }" />
                   </div>
                 </div>
 
@@ -270,11 +270,11 @@
                   <div class="col-span-2 sm:col-span-3 font-bold text-green-400">敏捷 (AGI):</div>
                   <div class="col-span-1 sm:col-span-4">
                     <span class="text-[10px] text-gray-400 block">1 级初始点数</span>
-                    <n-input-number v-model:value="editStats.agiBase" :min="1" size="tiny" />
+                    <n-input-number v-model:value="editStats.agiBase" :min="1" size="tiny"  :input-props="{ 'aria-label': '敏捷 (AGI) 1 级初始点数' }" />
                   </div>
                   <div class="col-span-1 sm:col-span-5">
                     <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ editStats.agiGrowth }}/级)</span>
-                    <n-input-number v-model:value="editStats.agiGrowth" :min="1" size="tiny" />
+                    <n-input-number v-model:value="editStats.agiGrowth" :min="1" size="tiny"  :input-props="{ 'aria-label': '敏捷 (AGI) 每级成长点数' }" />
                   </div>
                 </div>
 
@@ -283,11 +283,11 @@
                   <div class="col-span-2 sm:col-span-3 font-bold text-amber-400">体质 (VIT):</div>
                   <div class="col-span-1 sm:col-span-4">
                     <span class="text-[10px] text-gray-400 block">1 级初始点数</span>
-                    <n-input-number v-model:value="editStats.vitBase" :min="1" size="tiny" />
+                    <n-input-number v-model:value="editStats.vitBase" :min="1" size="tiny"  :input-props="{ 'aria-label': '体质 (VIT) 1 级初始点数' }" />
                   </div>
                   <div class="col-span-1 sm:col-span-5">
                     <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ editStats.vitGrowth }}/级)</span>
-                    <n-input-number v-model:value="editStats.vitGrowth" :min="1" size="tiny" />
+                    <n-input-number v-model:value="editStats.vitGrowth" :min="1" size="tiny"  :input-props="{ 'aria-label': '体质 (VIT) 每级成长点数' }" />
                   </div>
                 </div>
 
@@ -296,11 +296,11 @@
                   <div class="col-span-2 sm:col-span-3 font-bold text-cyan-400">魔力 (MAG):</div>
                   <div class="col-span-1 sm:col-span-4">
                     <span class="text-[10px] text-gray-400 block">1 级初始点数</span>
-                    <n-input-number v-model:value="editStats.magBase" :min="1" size="tiny" />
+                    <n-input-number v-model:value="editStats.magBase" :min="1" size="tiny"  :input-props="{ 'aria-label': '魔力 (MAG) 1 级初始点数' }" />
                   </div>
                   <div class="col-span-1 sm:col-span-5">
                     <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ editStats.magGrowth }}/级)</span>
-                    <n-input-number v-model:value="editStats.magGrowth" :min="1" size="tiny" />
+                    <n-input-number v-model:value="editStats.magGrowth" :min="1" size="tiny"  :input-props="{ 'aria-label': '魔力 (MAG) 每级成长点数' }" />
                   </div>
                 </div>
 
@@ -309,11 +309,11 @@
                   <div class="col-span-2 sm:col-span-3 font-bold text-blue-400">精神 (SPR):</div>
                   <div class="col-span-1 sm:col-span-4">
                     <span class="text-[10px] text-gray-400 block">1 级初始点数</span>
-                    <n-input-number v-model:value="editStats.sprBase" :min="1" size="tiny" />
+                    <n-input-number v-model:value="editStats.sprBase" :min="1" size="tiny"  :input-props="{ 'aria-label': '精神 (SPR) 1 级初始点数' }" />
                   </div>
                   <div class="col-span-1 sm:col-span-5">
                     <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ editStats.sprGrowth }}/级)</span>
-                    <n-input-number v-model:value="editStats.sprGrowth" :min="1" size="tiny" />
+                    <n-input-number v-model:value="editStats.sprGrowth" :min="1" size="tiny"  :input-props="{ 'aria-label': '精神 (SPR) 每级成长点数' }" />
                   </div>
                 </div>
 
@@ -322,11 +322,11 @@
                   <div class="col-span-2 sm:col-span-3 font-bold text-red-500">生命值 (HP):</div>
                   <div class="col-span-1 sm:col-span-4">
                     <span class="text-[10px] text-gray-400 block">1 级初始 HP</span>
-                    <n-input-number v-model:value="editStats.hpBase" :min="50" size="tiny" />
+                    <n-input-number v-model:value="editStats.hpBase" :min="50" size="tiny"  :input-props="{ 'aria-label': '生命值 (HP) 1 级初始 HP' }" />
                   </div>
                   <div class="col-span-1 sm:col-span-5">
                     <span class="text-[10px] text-gray-400 block">每级成长 HP (+{{ editStats.hpGrowth }})</span>
-                    <n-input-number v-model:value="editStats.hpGrowth" :min="10" size="tiny" />
+                    <n-input-number v-model:value="editStats.hpGrowth" :min="10" size="tiny"  :input-props="{ 'aria-label': '生命值 (HP) 每级成长 HP' }" />
                   </div>
                 </div>
               </div>
@@ -1102,7 +1102,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, reactive } from 'vue'
+import { ref, computed, reactive, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
@@ -1166,6 +1166,11 @@ const sceneOptions = computed(() => {
 })
 
 const selectedSceneId = ref('wind-shrine')
+watch(() => route.query.sceneId, (sceneId) => {
+  selectedSceneId.value = typeof sceneId === 'string' && sceneOptions.value.some(s => s.value === sceneId)
+    ? sceneId
+    : 'wind-shrine'
+}, { immediate: true })
 
 const currentSceneName = computed(() => {
   return sceneOptions.value.find(s => s.value === selectedSceneId.value)?.name || '风之神殿'
@@ -1222,7 +1227,6 @@ const handleSelectChar = (charId: string) => {
 // 逆向求解器
 const targetInputHP = ref<number | null>(500)
 const targetInputSTR = ref<number | null>(null)
-const reverseSolvedLevel = ref(10)
 
 const safeNum = (val: unknown, fallback: number, min = 1): number => {
   const n = Number(val)
@@ -1230,25 +1234,31 @@ const safeNum = (val: unknown, fallback: number, min = 1): number => {
 }
 const safeLevel = computed(() => Math.max(1, Math.min(255, Math.floor(safeNum(currentLevel.value, 1, 1)))))
 
+const reverseMode = ref<'hp' | 'str'>('hp')
+const reverseTarget = computed(() => reverseMode.value === 'hp' ? targetInputHP.value : targetInputSTR.value)
+const hasReverseTarget = computed(() =>
+  typeof reverseTarget.value === 'number' && Number.isFinite(reverseTarget.value) && reverseTarget.value > 0
+)
+const reverseSolvedLevel = computed(() => {
+  const val = reverseTarget.value
+  if (!hasReverseTarget.value || val === null) return 1
+  const isHP = reverseMode.value === 'hp'
+  const base = isHP ? safeNum(editStats.hpBase, 50, 1) : safeNum(editStats.strBase, 1, 1)
+  const growth = isHP ? safeNum(editStats.hpGrowth, 10, 1) : safeNum(editStats.strGrowth, 1, 1)
+  return Math.max(1, Math.min(255, Math.ceil((val - base) / growth) + 1))
+})
+
 const handleReverseHPInput = (val: number | null) => {
   if (val !== null && Number.isFinite(val) && val > 0) {
+    reverseMode.value = 'hp'
     targetInputSTR.value = null
-    const hpBase = safeNum(editStats.hpBase, 50, 1)
-    const hpGrowth = safeNum(editStats.hpGrowth, 10, 1)
-    const diff = val - hpBase
-    const calculated = Math.max(1, Math.min(255, Math.ceil(diff / hpGrowth) + 1))
-    reverseSolvedLevel.value = calculated
   }
 }
 
 const handleReverseSTRInput = (val: number | null) => {
   if (val !== null && Number.isFinite(val) && val > 0) {
+    reverseMode.value = 'str'
     targetInputHP.value = null
-    const strBase = safeNum(editStats.strBase, 1, 1)
-    const strGrowth = safeNum(editStats.strGrowth, 1, 1)
-    const diff = val - strBase
-    const calculated = Math.max(1, Math.min(255, Math.ceil(diff / strGrowth) + 1))
-    reverseSolvedLevel.value = calculated
   }
 }
 
@@ -1263,6 +1273,7 @@ const getEstimatedHP = (level: number) => {
 }
 
 const applyReverseLevel = () => {
+  if (!hasReverseTarget.value) return
   currentLevel.value = reverseSolvedLevel.value
   message.success(`已成功设置角色等级为求解值 Lv.${reverseSolvedLevel.value}`)
 }
@@ -1311,7 +1322,18 @@ const handleMaxOverpower = () => {
 
 const handleResetDefault = () => {
   currentLevel.value = 1
+  Object.assign(editStats, {
+    strBase: 25, strGrowth: 3,
+    agiBase: 20, agiGrowth: 2,
+    vitBase: 22, vitGrowth: 3,
+    magBase: 15, magGrowth: 2,
+    sprBase: 18, sprGrowth: 2,
+    hpBase: 120, hpGrowth: 45
+  })
   handleSelectChar(selectedCharId.value)
+  targetInputHP.value = 500
+  targetInputSTR.value = null
+  reverseMode.value = 'hp'
   message.info('已恢复初始默认属性配置')
 }
 

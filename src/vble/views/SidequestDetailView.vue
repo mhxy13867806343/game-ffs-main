@@ -2,8 +2,8 @@
   <div class="sidequest-detail-page p-3 sm:p-6 max-w-6xl mx-auto space-y-6 text-slate-100">
     <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-slate-900/90 border border-slate-700 shadow-lg">
       <div class="flex flex-wrap items-center gap-3 min-w-0">
-        <router-link to="/vble/sidequests">
-          <n-button type="warning" round secondary size="medium">
+        <router-link custom to="/vble/sidequests" v-slot="{ href, navigate, isExactActive }">
+          <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="warning" round secondary size="medium" class="vble-nav-link">
             <template #icon><span>←</span></template>
             返回支线任务列表
           </n-button>
@@ -26,8 +26,8 @@
       <div class="text-4xl mb-3" aria-hidden="true">⚠️</div>
       <h2 class="text-xl font-bold text-white mb-2">未找到指定支线任务档案</h2>
       <p class="text-sm text-slate-300 mb-4">该委托 ID 不在当前网页归档中，请从支线列表重新进入。</p>
-      <router-link to="/vble/sidequests">
-        <n-button type="primary" round>返回支线总览</n-button>
+      <router-link custom to="/vble/sidequests" v-slot="{ href, navigate, isExactActive }">
+        <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="primary" round class="vble-nav-link">返回支线总览</n-button>
       </router-link>
     </div>
 
@@ -113,8 +113,8 @@
               <span class="text-[10px] text-cyan-300 font-mono shrink-0">{{ q.type }}</span>
             </router-link>
           </div>
-          <router-link to="/vble/scenes" class="block pt-1">
-            <n-button block size="small" round secondary type="info">前往场景城镇</n-button>
+          <router-link custom to="/vble/scenes" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" block size="small" round secondary type="info" class="block pt-1 vble-nav-link">前往场景城镇</n-button>
           </router-link>
         </section>
       </div>

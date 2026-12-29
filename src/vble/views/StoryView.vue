@@ -65,38 +65,38 @@
             <template #icon><span>🧭</span></template>
             章节↔节拍与五行色盘契约
           </n-button>
-          <router-link to="/vble/docs/01_WORLD_BIBLE">
-            <n-button type="info" size="medium" round secondary class="shadow-md">
+          <router-link custom to="/vble/docs/01_WORLD_BIBLE" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="info" size="medium" round secondary class="shadow-md vble-nav-link">
               <template #icon><span>📖</span></template>
               世界圣经 (VOL.01)
             </n-button>
           </router-link>
-          <router-link to="/vble/docs/10_CRYSTALS_ELEMENTS">
-            <n-button type="warning" size="medium" round secondary class="shadow-md">
+          <router-link custom to="/vble/docs/10_CRYSTALS_ELEMENTS" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="warning" size="medium" round secondary class="shadow-md vble-nav-link">
               <template #icon><span>💎</span></template>
               {{ chapters.length }} 章编年 (VOL.10)
             </n-button>
           </router-link>
-          <router-link to="/vble/docs/24_SCENE_GENERATION">
-            <n-button type="info" size="medium" round secondary class="shadow-md">
+          <router-link custom to="/vble/docs/24_SCENE_GENERATION" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="info" size="medium" round secondary class="shadow-md vble-nav-link">
               <template #icon><span>🎨</span></template>
               场景生成 (VOL.24)
             </n-button>
           </router-link>
-          <router-link to="/vble/scenes">
-            <n-button type="info" size="medium" round secondary class="shadow-md">
+          <router-link custom to="/vble/scenes" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="info" size="medium" round secondary class="shadow-md vble-nav-link">
               <template #icon><span>🗺️</span></template>
               {{ OFFICIAL_GEOGRAPHY_NOTES.length }} 处全域风土
             </n-button>
           </router-link>
-          <router-link to="/vble/docs">
-            <n-button type="warning" size="medium" round secondary class="shadow-md">
+          <router-link custom to="/vble/docs" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="warning" size="medium" round secondary class="shadow-md vble-nav-link">
               <template #icon><span>📜</span></template>
               架构白皮书
             </n-button>
           </router-link>
-          <router-link to="/vble">
-            <n-button size="medium" round tertiary>
+          <router-link custom to="/vble" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round tertiary class="vble-nav-link">
               返回首页
             </n-button>
           </router-link>
@@ -1698,8 +1698,8 @@
           class="border border-slate-700/60 bg-[#121626]/90 rounded-xl"
         >
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div class="space-y-2">
-              <div class="flex items-center gap-2">
+            <div class="min-w-0 flex-1 space-y-2 break-words">
+              <div class="flex flex-wrap items-center gap-2">
                 <span class="text-xs px-2 py-0.5 rounded bg-amber-900/40 text-amber-300 font-bold font-mono">
                   ACT.{{ ch.index }}
                 </span>
@@ -1712,16 +1712,16 @@
               </div>
             </div>
 
-            <div class="flex-shrink-0 space-y-2 p-3.5 bg-slate-950/70 rounded-xl border border-slate-800 text-xs text-left md:text-right min-w-[220px]">
+            <div class="w-full min-w-0 md:w-auto md:max-w-[45%] md:flex-shrink-0 space-y-2 p-3.5 bg-slate-950/70 rounded-xl border border-slate-800 text-xs text-left md:text-right md:min-w-[220px] break-words">
               <div class="text-gray-300">⚔️ 首领: <strong class="text-rose-400">{{ ch.boss_name }}</strong></div>
               <div class="text-gray-300">🏰 发生地: <strong class="text-cyan-300">{{ ch.dungeon_name }}</strong></div>
               <div class="text-gray-300">⚡ 战力建议: <strong class="text-amber-300">{{ ch.recommended_level }}</strong></div>
-              <div class="text-amber-300 text-[11px] pt-1 border-t border-slate-800 truncate font-medium">
+              <div class="text-amber-300 text-[11px] pt-1 border-t border-slate-800 break-words font-medium">
                 🎁 {{ ch.rewards }}
               </div>
               <div class="pt-2 border-t border-slate-800/80 flex justify-end">
-                <router-link :to="'/vble/story/' + ch.id">
-                  <n-button size="small" type="primary" round secondary class="shadow-sm">
+                <router-link custom :to="'/vble/story/' + ch.id" v-slot="{ href, navigate, isExactActive }">
+                  <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" type="primary" round secondary class="shadow-sm vble-nav-link">
                     <template #icon><span>📖</span></template>
                     进入纪元独立档案 →
                   </n-button>
@@ -1761,7 +1761,7 @@
 
       <!-- 筛选与搜索工具栏 -->
       <div class="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-xl bg-[#121626]/80 border border-slate-800">
-        <div class="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0 scrollbar-none">
+        <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto pb-1 sm:pb-0" role="group" aria-label="按主线阶段筛选">
           <button
             v-for="st in beatStageFilters"
             :key="st.key"
@@ -1777,9 +1777,10 @@
             <span class="ml-1 text-[10px] opacity-80 font-mono">({{ getStageCount(st.key) }})</span>
           </button>
         </div>
-        <div class="w-full sm:w-72">
+        <div class="w-full sm:w-72 shrink-0">
           <n-input
             v-model:value="beatSearchKeyword"
+            :input-props="{ 'aria-label': '搜索主线目标节拍' }"
             placeholder="搜索节拍代号 / 场景 / 居民 / 动作..."
             clearable
             size="small"
@@ -1787,6 +1788,11 @@
             <template #prefix>🔍</template>
           </n-input>
         </div>
+      </div>
+
+      <div v-if="activeStageFilter !== 'all' || beatSearchKeyword.trim()" class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs text-gray-300" role="status">匹配 {{ filteredBeats.length }} / {{ mainStoryBeatsList.length }} 个主线节拍</span>
+        <n-button v-if="filteredBeats.length > 0" size="small" quaternary @click="resetBeatSearch">重置筛选</n-button>
       </div>
 
       <!-- 节拍卡片列表 -->
@@ -1799,7 +1805,7 @@
         >
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <!-- 左侧核心行动与场景 -->
-            <div class="space-y-2">
+            <div class="min-w-0 flex-1 space-y-2 break-words">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-xs px-2 py-0.5 rounded bg-amber-900/40 text-amber-300 font-bold font-mono">
                   {{ beat.id }}
@@ -1830,14 +1836,14 @@
             </div>
 
             <!-- 右侧技术规约与坐标雷达 -->
-            <div class="flex-shrink-0 space-y-1.5 p-3.5 bg-slate-950/70 rounded-xl border border-slate-800 text-xs text-left lg:text-right min-w-[260px]">
-              <div class="flex items-center lg:justify-end gap-1.5">
+            <div class="w-full min-w-0 lg:w-auto lg:max-w-[45%] lg:flex-shrink-0 space-y-1.5 p-3.5 bg-slate-950/70 rounded-xl border border-slate-800 text-xs text-left lg:text-right lg:min-w-[260px] break-words">
+              <div class="flex flex-wrap items-center lg:justify-end gap-1.5">
                 <span class="text-gray-400">现场实体:</span>
                 <strong :class="beat.hasResidentMarker ? 'text-emerald-400' : 'text-gray-400'">
                   {{ beat.residentName ? `${beat.residentName} (${beat.residentNpcId || '匿名居民'})` : '无固定居民 (保持null)' }}
                 </strong>
               </div>
-              <div class="flex items-center lg:justify-end gap-1.5">
+              <div class="flex flex-wrap items-center lg:justify-end gap-1.5">
                 <span class="text-gray-400">实机世界坐标:</span>
                 <strong class="text-cyan-300 font-mono">{{ beat.coords }}</strong>
               </div>
@@ -3684,7 +3690,7 @@ const filteredChapters = computed(() => {
   return chapters.value.filter((c: any) => {
     if (selectedParty.value === 'light') return c.party?.includes('light')
     if (selectedParty.value === 'dark') return c.party?.includes('dark')
-    if (selectedParty.value === 'both') return c.party?.includes('both') || c.party?.includes('opening')
+    if (selectedParty.value === 'both') return c.party?.includes('both') || c.party?.includes('opening') || c.party?.includes('united')
     return true
   })
 })
@@ -3726,26 +3732,21 @@ const matchBeatStage = (beat: MainStoryBeat, key: string) => {
   return false
 }
 
+const searchedBeats = computed(() => {
+  const kw = beatSearchKeyword.value.trim().toLowerCase()
+  if (!kw) return mainStoryBeatsList
+  return mainStoryBeatsList.filter(beat =>
+    [beat.id, beat.title, beat.act, beat.action, beat.mapName, beat.mapId, beat.residentName, beat.residentNpcId, beat.details, beat.coords]
+      .some(value => String(value ?? '').toLowerCase().includes(kw))
+  )
+})
+
 const getStageCount = (key: string) => {
-  return mainStoryBeatsList.filter(b => matchBeatStage(b, key)).length
+  return searchedBeats.value.filter(b => matchBeatStage(b, key)).length
 }
 
 const filteredBeats = computed(() => {
-  return mainStoryBeatsList.filter(beat => {
-    if (!matchBeatStage(beat, activeStageFilter.value)) return false
-    if (beatSearchKeyword.value.trim()) {
-      const kw = beatSearchKeyword.value.trim().toLowerCase()
-      const inId = beat.id.toLowerCase().includes(kw)
-      const inTitle = beat.title.toLowerCase().includes(kw)
-      const inAct = beat.act.toLowerCase().includes(kw)
-      const inAction = beat.action.toLowerCase().includes(kw)
-      const inMap = beat.mapName.toLowerCase().includes(kw) || beat.mapId.toLowerCase().includes(kw)
-      const inResident = (beat.residentName || '').toLowerCase().includes(kw) || (beat.residentNpcId || '').toLowerCase().includes(kw)
-      const inDetails = beat.details.toLowerCase().includes(kw)
-      if (!inId && !inTitle && !inAct && !inAction && !inMap && !inResident && !inDetails) return false
-    }
-    return true
-  })
+  return searchedBeats.value.filter(beat => matchBeatStage(beat, activeStageFilter.value))
 })
 
 const resetBeatSearch = () => {

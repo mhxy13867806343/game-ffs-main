@@ -104,13 +104,13 @@
             <template #icon><span>🌊</span></template>
             前往元素连锁沙盘
           </n-button>
-          <router-link to="/vble/boss-tactics">
-            <n-button size="medium" round tertiary>
+          <router-link custom to="/vble/boss-tactics" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round tertiary class="vble-nav-link">
               首领攻坚全鉴
             </n-button>
           </router-link>
-          <router-link to="/vble">
-            <n-button size="medium" round tertiary>
+          <router-link custom to="/vble" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round tertiary class="vble-nav-link">
               返回首页
             </n-button>
           </router-link>
@@ -185,7 +185,7 @@
           <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
             <div v-for="(slot, i) in vol11Slots" :key="i" class="p-2 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1">
               <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="slot.inSlot" /> 出战槽 {{ i + 1 }}</label>
-              <div class="flex items-center gap-1"><span class="text-gray-400">等级</span><input type="number" min="1" v-model.number="slot.level" class="w-16 px-1 rounded bg-slate-950 border border-slate-700 text-white font-mono" :data-vol11-level="i" /></div>
+              <div class="flex items-center gap-1"><span class="text-gray-400">等级</span><input type="number" min="1" v-model.number="slot.level" :aria-label="'出战槽 ' + (i + 1) + ' 等级'" class="w-16 px-1 rounded bg-slate-950 border border-slate-700 text-white font-mono" :data-vol11-level="i" /></div>
               <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="slot.ko" /> 开战即 K.O.</label>
             </div>
           </div>
@@ -810,7 +810,7 @@ static func check_turn_limit_exceeded(current_round: int, max_turns: int, has_al
                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
                      <div v-for="(m, i) in gentle12Party" :key="i" class="p-1.5 rounded bg-slate-950 border border-slate-800 space-y-1">
                        <div class="flex items-center justify-between"><span>出战者 {{ i + 1 }}</span><label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="m.alive" /> 存活</label></div>
-                       <div class="flex items-center gap-1"><span class="text-gray-400">HP</span><input type="number" min="0" v-model.number="m.hp" class="w-14 px-1 rounded bg-slate-900 border border-slate-700 text-white font-mono" /><span class="text-gray-400">MP</span><input type="number" min="0" v-model.number="m.mp" class="w-14 px-1 rounded bg-slate-900 border border-slate-700 text-white font-mono" /></div>
+                       <div class="flex items-center gap-1"><span class="text-gray-400">HP</span><input type="number" min="0" v-model.number="m.hp" :aria-label="'出战者 ' + (i + 1) + ' HP'" class="w-14 px-1 rounded bg-slate-900 border border-slate-700 text-white font-mono" /><span class="text-gray-400">MP</span><input type="number" min="0" v-model.number="m.mp" :aria-label="'出战者 ' + (i + 1) + ' MP'" class="w-14 px-1 rounded bg-slate-900 border border-slate-700 text-white font-mono" /></div>
                      </div>
                    </div>
                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="gentle12Immune" data-gentle12-immune /> 首存活者对混乱免疫</label>
@@ -6059,6 +6059,13 @@ function vol11Snapshot() {
     vol11AvgMsg.value = '没有编入出战槽的成员'
     return
   }
+  const invalidIndex = vol11Slots.value.findIndex(s =>
+    s.inSlot && (String(s.level).trim() === '' || !Number.isFinite(Number(s.level)) || Number(s.level) < 1)
+  )
+  if (invalidIndex >= 0) {
+    vol11AvgMsg.value = '出战槽 ' + (invalidIndex + 1) + ' 的等级无效，请输入大于或等于 1 的等级'
+    return
+  }
   const avg = Math.floor(members.reduce((a, s) => a + Number(s.level || 0), 0) / members.length)
   vol11LockedAvg.value = avg
   partyAvgLevelSim.value = avg
@@ -6070,11 +6077,25 @@ function vol11Snapshot() {
 }
 function vol11Dragon() {
   if (vol11LockedAvg.value === null) { vol11Msg.value = '请先按开战瞬间计算平均等级'; return }
+  const invalidIndex = vol11Slots.value.findIndex(s =>
+    s.inSlot && (String(s.level).trim() === '' || !Number.isFinite(Number(s.level)) || Number(s.level) < 1)
+  )
+  if (invalidIndex >= 0) {
+    vol11Msg.value = '出战槽 ' + (invalidIndex + 1) + ' 的等级无效，请输入大于或等于 1 的等级'
+    return
+  }
   vol11Slots.value.forEach(s => { if (s.inSlot) s.level = Number(s.level) + 20 })
   vol11Msg.value = '战斗中饮用「龙之力」：出战成员临时 +20 级。不重新计算 T_limit，仍为开战锁定值（开战 floor(Party.AvgLevel) = ' + vol11LockedAvg.value + '）'
 }
 function vol11Black() {
   if (vol11LockedAvg.value === null) { vol11Msg.value = '请先按开战瞬间计算平均等级'; return }
+  const invalidIndex = vol11Slots.value.findIndex(s =>
+    s.inSlot && (String(s.level).trim() === '' || !Number.isFinite(Number(s.level)) || Number(s.level) < 1)
+  )
+  if (invalidIndex >= 0) {
+    vol11Msg.value = '出战槽 ' + (invalidIndex + 1) + ' 的等级无效，请输入大于或等于 1 的等级'
+    return
+  }
   const halved = vol11Slots.value.filter(s => s.inSlot).map(s => Number(s.level) / 2)
   vol11Msg.value = '受到「黑之冲击」：等级减半，当前出战成员等级的一半为 ' + halved.join(' / ') + '。不重新计算 T_limit，仍为开战锁定值（开战 floor(Party.AvgLevel) = ' + vol11LockedAvg.value + '）'
 }
@@ -6140,6 +6161,14 @@ const gentle12StatLeft = ref(0)
 const gentle12ChaosLeft = ref(0)
 const gentle12Applied = ref(false)
 function gentle12Apply() {
+  const affected = gentle12Party.value.filter(m => m.alive).slice(0, 5)
+  const invalid = affected.find(m =>
+    [m.hp, m.mp].some(v => String(v).trim() === '' || !Number.isFinite(Number(v)) || Number(v) < 0)
+  )
+  if (invalid) {
+    gentle12Msg.value = '出战者 ' + (gentle12Party.value.indexOf(invalid) + 1) + ' 的 HP 或 MP 无效，请输入大于或等于 0 的数值'
+    return
+  }
   let seen = 0
   const rows: string[] = []
   let first = -1

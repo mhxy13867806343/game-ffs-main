@@ -26,7 +26,7 @@
             >
               <span>🗝️</span>
               <span>支线秘闻与时空寻宝白皮书 (VOL.07)</span>
-              <span class="text-[10px] opacity-70 group-hover:translate-x-0.5 transition-transform">→</span>
+              <span aria-hidden="true" class="text-[10px] group-hover:translate-x-0.5 transition-transform">→</span>
             </router-link>
             <router-link
               to="/vble/docs/20_NPC_INTERACTIONS"
@@ -34,7 +34,7 @@
             >
               <span>🤝</span>
               <span>NPC交互与信赖矩阵白皮书 (VOL.20)</span>
-              <span class="text-[10px] opacity-70 group-hover:translate-x-0.5 transition-transform">→</span>
+              <span aria-hidden="true" class="text-[10px] group-hover:translate-x-0.5 transition-transform">→</span>
             </router-link>
           </div>
         </div>
@@ -83,13 +83,13 @@
             <template #icon><span>🏇</span></template>
             VOL.07 十支线与赛鸟赔率
           </n-button>
-          <router-link to="/vble/dungeons">
-            <n-button size="medium" round tertiary>
+          <router-link custom to="/vble/dungeons" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round tertiary class="vble-nav-link">
               查看全域地宫
             </n-button>
           </router-link>
-          <router-link to="/vble">
-            <n-button size="medium" round tertiary>
+          <router-link custom to="/vble" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round tertiary class="vble-nav-link">
               返回首页
             </n-button>
           </router-link>
@@ -310,7 +310,7 @@
             <div class="mt-2 p-2.5 rounded-lg bg-slate-900/90 border border-amber-500/30 space-y-1.5">
               <div class="font-bold text-amber-200">§6.3 赌场代币兑换柜台推演</div>
               <div class="flex justify-between"><span class="text-gray-400">持有代币（展示用输入，初始值非文档规定）</span><span class="font-mono text-amber-300" data-ex07-coins>{{ ex07Coins }}</span></div>
-              <input v-model.number="ex07Coins" type="range" min="0" max="40000" step="500" class="w-full accent-amber-400 cursor-pointer" />
+              <input v-model.number="ex07Coins" type="range" aria-label="持有代币" min="0" max="40000" step="500" class="w-full accent-amber-400 cursor-pointer" />
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
                 <div v-for="it in ex07Items" :key="it.name" class="p-1.5 rounded bg-slate-950 border border-slate-800 space-y-0.5">
                   <div class="text-gray-200">{{ it.name }}</div>
@@ -2371,11 +2371,12 @@
 
     <!-- 筛选与搜索工具栏 -->
     <div class="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-xl bg-[#121626]/80 border border-slate-800">
-      <div class="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0 scrollbar-none">
+      <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto pb-1 sm:pb-0" role="group" aria-label="按支线分类筛选">
         <button
           v-for="cat in typeFilters"
           :key="cat.key"
           type="button"
+          :aria-pressed="activeFilter === cat.key"
           class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer border select-none whitespace-nowrap"
           :class="activeFilter === cat.key
             ? 'bg-cyan-500 text-slate-950 border-cyan-400 font-bold shadow-[0_0_12px_rgba(6,182,212,0.45)]'
@@ -2386,16 +2387,22 @@
           <span class="ml-1 text-[10px] opacity-80 font-mono">({{ getFilterCount(cat.key) }})</span>
         </button>
       </div>
-      <div class="w-full sm:w-72">
+      <div class="w-full sm:w-72 shrink-0">
         <n-input
           v-model:value="searchKeyword"
-          placeholder="搜索任务标题 / 触发地 / 奖励..."
+          :input-props="{ 'aria-label': '搜索支线任务' }"
+          placeholder="搜索任务编号 / 标题 / 前置线索 / 奖励..."
           clearable
           size="small"
         >
-          <template #prefix>🔍</template>
+          <template #prefix><span aria-hidden="true">🔍</span></template>
         </n-input>
       </div>
+    </div>
+
+    <div v-if="activeFilter !== 'all' || searchKeyword.trim()" class="flex flex-wrap items-center justify-between gap-2">
+      <span class="text-xs text-gray-300" role="status">匹配 {{ filteredSidequests.length }} / {{ sidequests.length }} 条支线资料</span>
+      <n-button v-if="filteredSidequests.length > 0" size="small" quaternary @click="resetSearch">重置筛选</n-button>
     </div>
 
     <!-- 支线卡片网格 -->
@@ -2407,8 +2414,8 @@
         class="border border-slate-700/60 bg-[#121626]/90 rounded-xl"
       >
         <template #header>
-          <div class="flex items-center justify-between">
-            <span class="text-base md:text-lg font-bold text-amber-300">{{ quest.title }}</span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="min-w-0 break-words text-base md:text-lg font-bold text-amber-300">{{ quest.title }}</span>
             <n-tag size="small" :type="quest.type === '神兵' ? 'warning' : quest.type === '悬赏讨伐' ? 'error' : 'info'">
               {{ quest.type }}
             </n-tag>
@@ -2439,10 +2446,10 @@
         </div>
 
         <template #action>
-          <div class="flex items-center justify-between pt-1">
-            <span class="text-[11px] font-mono text-cyan-300 font-bold">ID: {{ quest.id }}</span>
-            <router-link :to="'/vble/sidequests/' + quest.id">
-              <n-button size="small" type="warning" round secondary class="shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span class="min-w-0 break-all text-[11px] font-mono text-cyan-300 font-bold">ID: {{ quest.id }}</span>
+            <router-link custom :to="'/vble/sidequests/' + quest.id" v-slot="{ href, navigate, isExactActive }">
+              <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" type="warning" round secondary class="shadow-sm vble-nav-link">
                 <template #icon><span>📜</span></template>
                 查看独立侦测详单 →
               </n-button>
@@ -2761,23 +2768,21 @@ const matchCategory = (quest: any, key: string) => {
   return false
 }
 
+const searchedSidequests = computed(() => {
+  const kw = searchKeyword.value.trim().toLowerCase()
+  if (!kw) return sidequests.value
+  return sidequests.value.filter((quest: any) =>
+    [quest.id, quest.title, quest.type, quest.region, quest.trigger, quest.reward, quest.desc, quest.status, quest.validation]
+      .some(value => String(value ?? '').toLowerCase().includes(kw))
+  )
+})
+
 const getFilterCount = (key: string) => {
-  return sidequests.value.filter(q => matchCategory(q, key)).length
+  return searchedSidequests.value.filter(q => matchCategory(q, key)).length
 }
 
 const filteredSidequests = computed(() => {
-  return sidequests.value.filter(quest => {
-    if (!matchCategory(quest, activeFilter.value)) return false
-    if (searchKeyword.value.trim()) {
-      const kw = searchKeyword.value.trim().toLowerCase()
-      const t = String(quest.title || '').toLowerCase()
-      const r = String(quest.region || '').toLowerCase()
-      const rew = String(quest.reward || '').toLowerCase()
-      const d = String(quest.desc || '').toLowerCase()
-      if (!t.includes(kw) && !r.includes(kw) && !rew.includes(kw) && !d.includes(kw)) return false
-    }
-    return true
-  })
+  return searchedSidequests.value.filter(quest => matchCategory(quest, activeFilter.value))
 })
 
 const resetSearch = () => {
