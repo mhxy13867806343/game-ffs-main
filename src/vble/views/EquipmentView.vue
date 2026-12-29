@@ -638,7 +638,7 @@
 
         <n-input
           v-model:value="searchQuery"
-          :input-props="{ 'aria-label': '搜索神兵名称、特权或来源' }"
+          :input-props="{ id: 'equipment-catalog-search', name: 'equipment-catalog-search', 'aria-label': '搜索神兵名称、特权或来源' }"
           placeholder="搜索神兵名称、特权或来源..."
           size="small"
           clearable
@@ -742,8 +742,11 @@
 
             <!-- 主手武器 -->
             <div class="space-y-1">
-              <label class="text-xs text-gray-300 font-semibold">右手主武器 (Main Hand):</label>
+              <label for="equipment-dw-main-weapon" class="text-xs text-gray-300 font-semibold">右手主武器 (Main Hand):</label>
               <select
+                id="equipment-dw-main-weapon"
+                name="equipment-dw-main-weapon"
+                aria-label="右手主武器 (Main Hand)"
                 v-model="dwState.mainWeaponId"
                 class="w-full bg-slate-900 border border-slate-700 text-white rounded p-2 text-xs focus:border-amber-400 outline-none"
               >
@@ -755,8 +758,11 @@
 
             <!-- 副手武器 -->
             <div class="space-y-1">
-              <label class="text-xs text-gray-300 font-semibold">左手副武器 (Off Hand):</label>
+              <label for="equipment-dw-off-weapon" class="text-xs text-gray-300 font-semibold">左手副武器 (Off Hand):</label>
               <select
+                id="equipment-dw-off-weapon"
+                name="equipment-dw-off-weapon"
+                aria-label="左手副武器 (Off Hand)"
                 v-model="dwState.offWeaponId"
                 class="w-full bg-slate-900 border border-slate-700 text-white rounded p-2 text-xs focus:border-amber-400 outline-none"
               >
@@ -768,8 +774,11 @@
 
             <!-- 魔法剑附魔 -->
             <div class="space-y-1">
-              <label class="text-xs text-gray-300 font-semibold">魔法剑附魔 (Spellblade):</label>
+              <label for="equipment-dw-spellblade" class="text-xs text-gray-300 font-semibold">魔法剑附魔 (Spellblade):</label>
               <select
+                id="equipment-dw-spellblade"
+                name="equipment-dw-spellblade"
+                aria-label="魔法剑附魔 (Spellblade)"
                 v-model="dwState.spellblade"
                 class="w-full bg-slate-900 border border-slate-700 text-white rounded p-2 text-xs focus:border-amber-400 outline-none"
               >
@@ -819,8 +828,11 @@
 
             <!-- 目标首领与防御 -->
             <div class="space-y-1 pt-2 border-t border-slate-800">
-              <label class="text-xs text-gray-300 font-semibold block mb-1">靶标受击目标 (Target):</label>
+              <label for="equipment-dw-target-boss" class="text-xs text-gray-300 font-semibold block mb-1">靶标受击目标 (Target):</label>
               <select
+                id="equipment-dw-target-boss"
+                name="equipment-dw-target-boss"
+                aria-label="靶标受击目标 (Target)"
                 v-model="dwTargetBoss"
                 class="w-full bg-slate-900 border border-slate-700 text-white rounded p-2 text-xs focus:border-amber-400 outline-none"
                 @change="syncTargetDef"
@@ -1027,8 +1039,11 @@
 
               <!-- 主手选择 -->
               <div class="space-y-1">
-                <label class="text-[11px] text-gray-400 block">主手太古神兵 (Primary Relic):</label>
+                <label for="equipment-primary-relic" class="text-[11px] text-gray-400 block">主手太古神兵 (Primary Relic):</label>
                 <select
+                  id="equipment-primary-relic"
+                  name="equipment-primary-relic"
+                  aria-label="主手太古神兵 (Primary Relic)"
                   v-model="primaryRelicId"
                   class="w-full bg-slate-950 border border-slate-700 text-xs text-amber-300 font-bold rounded-lg p-2 focus:border-amber-400 focus:outline-none"
                 >
@@ -1040,8 +1055,11 @@
 
               <!-- 副手/共鸣契约神兵选择 -->
               <div class="space-y-1">
-                <label class="text-[11px] text-gray-400 block">副手/共鸣神兵 (Secondary Relic):</label>
+                <label for="equipment-secondary-relic" class="text-[11px] text-gray-400 block">副手/共鸣神兵 (Secondary Relic):</label>
                 <select
+                  id="equipment-secondary-relic"
+                  name="equipment-secondary-relic"
+                  aria-label="副手/共鸣神兵 (Secondary Relic)"
                   v-model="secondaryRelicId"
                   class="w-full bg-slate-950 border border-slate-700 text-xs text-cyan-300 font-bold rounded-lg p-2 focus:border-cyan-400 focus:outline-none"
                 >
@@ -1101,8 +1119,11 @@
 
               <!-- 附魔宝石选择 -->
               <div>
-                <label class="text-[11px] text-gray-400 block mb-1">太古附魔宝石注入 (Enchant Gem):</label>
+                <label for="equipment-enchant-gem" class="text-[11px] text-gray-400 block mb-1">太古附魔宝石注入 (Enchant Gem):</label>
                 <select
+                  id="equipment-enchant-gem"
+                  name="equipment-enchant-gem"
+                  aria-label="太古附魔宝石注入 (Enchant Gem)"
                   v-model="selectedGemId"
                   class="w-full bg-slate-950 border border-slate-700 text-xs text-gray-200 rounded-lg p-2 focus:border-cyan-400 focus:outline-none"
                 >
@@ -1159,8 +1180,11 @@
               </div>
 
               <div>
-                <label class="text-[11px] text-gray-400 block mb-1">推演挑战目标 (Simulation Target):</label>
+                <label for="equipment-boss-target" class="text-[11px] text-gray-400 block mb-1">推演挑战目标 (Simulation Target):</label>
                 <select
+                  id="equipment-boss-target"
+                  name="equipment-boss-target"
+                  aria-label="推演挑战目标 (Simulation Target)"
                   v-model="selectedBossTargetId"
                   class="w-full bg-slate-950 border border-slate-700 text-xs text-gray-200 rounded-lg p-2 focus:border-amber-400 focus:outline-none"
                 >

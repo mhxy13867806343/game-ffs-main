@@ -1704,3 +1704,76 @@ html .vehicles-page #orbital-warp-studio span.animate-pulse.text-emerald-400 {
     -webkit-text-fill-color: #fda4af !important;
   }
 }
+
+/* 秘传、系统与装备页：本地预检发现的启用态按钮及文字对比度修复 */
+html :is(.teachings-page, .systems-page) button[class~="from-cyan-600"][class~="to-purple-600"]:not(:disabled),
+html .teachings-page button[class~="from-cyan-500"][class~="to-blue-600"]:not(:disabled),
+html .teachings-page button[class~="from-cyan-500"][class~="to-purple-600"]:not(:disabled) {
+  background-image: none !important;
+  background-color: #1e3a8a !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html :is(.teachings-page, .systems-page) button[class~="from-cyan-600"][class~="to-purple-600"]:not(:disabled):hover,
+html .teachings-page button[class~="from-cyan-500"][class~="to-blue-600"]:not(:disabled):hover,
+html .teachings-page button[class~="from-cyan-500"][class~="to-purple-600"]:not(:disabled):hover {
+  background-color: #172554 !important;
+}
+html :is(.teachings-page, .systems-page) button[class~="from-cyan-600"][class~="to-purple-600"]:not(:disabled) span,
+html .teachings-page button[class~="from-cyan-500"][class~="to-blue-600"]:not(:disabled) span,
+html .teachings-page button[class~="from-cyan-500"][class~="to-purple-600"]:not(:disabled) span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html .teachings-page span.animate-pulse[class~="text-emerald-400"],
+html .equipment-page span.animate-pulse[class~="text-amber-400"] {
+  animation: none !important;
+  opacity: 1 !important;
+}
+@media (prefers-color-scheme: light) {
+  html .teachings-page .n-button[class~="from-amber-400"][class~="to-rose-500"]:not(.n-button--disabled),
+  html .teachings-page .n-button[class~="from-amber-400"][class~="to-rose-500"]:not(.n-button--disabled) .n-button__content,
+  html .teachings-page .n-button[class~="from-amber-400"][class~="to-rose-500"]:not(.n-button--disabled) .n-button__icon,
+  html .teachings-page .n-button[class~="from-amber-400"][class~="to-rose-500"]:not(.n-button--disabled) .n-button__icon span {
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
+  }
+  html .teachings-page [class~="text-purple-500/80"] {
+    color: #6b21a8 !important;
+    -webkit-text-fill-color: #6b21a8 !important;
+  }
+  html .teachings-page [class~="text-amber-500/80"] {
+    color: #78350f !important;
+    -webkit-text-fill-color: #78350f !important;
+  }
+  html .teachings-page [class~="text-cyan-500/80"] {
+    color: #155e75 !important;
+    -webkit-text-fill-color: #155e75 !important;
+  }
+  html .teachings-page [class~="text-emerald-500/80"],
+  html .teachings-page span.animate-pulse[class~="text-emerald-400"] {
+    color: #064e3b !important;
+    -webkit-text-fill-color: #064e3b !important;
+  }
+  html :is(.teachings-page, .equipment-page) span[class~="opacity-70"][class~="group-hover:translate-x-0.5"] {
+    opacity: 1 !important;
+  }
+  html .equipment-page span.animate-pulse[class~="text-amber-400"] {
+    color: #78350f !important;
+    -webkit-text-fill-color: #78350f !important;
+  }
+  html .equipment-page span[class~="text-amber-500"][class~="select-none"] {
+    color: #92400e !important;
+    -webkit-text-fill-color: #92400e !important;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  html .teachings-page [class~="text-purple-500/80"] {
+    color: #d8b4fe !important;
+    -webkit-text-fill-color: #d8b4fe !important;
+  }
+}
+html .teachings-page button.cursor-pointer span[class~="bg-amber-500"][class~="text-slate-950"] {
+  color: #020617 !important;
+  -webkit-text-fill-color: #020617 !important;
+}

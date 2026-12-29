@@ -125,8 +125,8 @@
           </div>
           <div class="mt-2 p-2.5 rounded-lg bg-slate-950/80 border border-rose-500/25 space-y-2 text-[11px]">
             <div class="font-bold text-rose-200">SAVE-E02 / SYS-AC-03 读档版本闸门推演</div>
-            <div class="flex justify-between"><span class="text-gray-400">样本 schema_version</span><span class="font-mono text-amber-300">{{ saveSchemaSample }}</span></div>
-            <input v-model.number="saveSchemaSample" type="range" min="1" max="99" step="1" class="w-full accent-rose-400 cursor-pointer" />
+            <div class="flex justify-between"><label for="systems-save-schema-sample" class="text-gray-400">样本 schema_version</label><span class="font-mono text-amber-300">{{ saveSchemaSample }}</span></div>
+            <input id="systems-save-schema-sample" name="systems-save-schema-sample" aria-label="样本 schema_version" v-model.number="saveSchemaSample" type="range" min="1" max="99" step="1" class="w-full accent-rose-400 cursor-pointer" />
             <div class="font-mono" :class="saveSchemaVerdict.ok ? 'text-emerald-300' : 'text-rose-300'">{{ saveSchemaVerdict.msg }}</div>
             <div class="text-[10px] text-gray-500">当前链最新 = 5。默认可试 99 触发拒绝。展示台不是真实读档。</div>
           </div>
@@ -159,8 +159,8 @@
                 :class="autosaveContext === 'boarding' ? 'bg-rose-500 text-slate-950 border-rose-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'"
                 @click="autosaveContext = 'boarding'">Boarding</button>
             </div>
-            <div class="flex justify-between"><span class="text-gray-400">距上次自动存档（秒）</span><span class="font-mono text-amber-300">{{ autosaveSinceLast }}s</span></div>
-            <input v-model.number="autosaveSinceLast" type="range" min="0" max="60" step="1" class="w-full accent-cyan-400 cursor-pointer" />
+            <div class="flex justify-between"><label for="systems-autosave-since-last" class="text-gray-400">距上次自动存档（秒）</label><span class="font-mono text-amber-300">{{ autosaveSinceLast }}s</span></div>
+            <input id="systems-autosave-since-last" name="systems-autosave-since-last" aria-label="距上次自动存档（秒）" v-model.number="autosaveSinceLast" type="range" min="0" max="60" step="1" class="w-full accent-cyan-400 cursor-pointer" />
             <div class="flex flex-wrap gap-1.5">
               <button type="button" class="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-gray-200 cursor-pointer" @click="tryAutosave('map')">进入新地图</button>
               <button type="button" class="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-gray-200 cursor-pointer" @click="tryAutosave('boss')">首领战前（免节流）</button>
@@ -173,8 +173,8 @@
            <div class="mt-2 p-2.5 rounded-lg bg-slate-950/80 border border-amber-500/25 space-y-2 text-[11px]">
              <div class="font-bold text-amber-200">SAVE-E05 无效地图 / 道具 ID 读档丢弃推演</div>
              <div class="flex flex-wrap gap-3">
-               <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="e05BadMap" class="accent-amber-400" /><span>存档引用了不存在的地图 ID</span></label>
-               <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="e05BadItem" class="accent-amber-400" /><span>存档引用了不存在的道具 ID</span></label>
+               <label class="flex items-center gap-1.5 cursor-pointer"><input id="systems-e05-bad-map" name="systems-e05-bad-map" type="checkbox" v-model="e05BadMap" class="accent-amber-400" /><span>存档引用了不存在的地图 ID</span></label>
+               <label class="flex items-center gap-1.5 cursor-pointer"><input id="systems-e05-bad-item" name="systems-e05-bad-item" type="checkbox" v-model="e05BadItem" class="accent-amber-400" /><span>存档引用了不存在的道具 ID</span></label>
              </div>
              <div class="flex flex-wrap gap-1.5">
                <button type="button" class="px-2 py-1 rounded border border-amber-500/50 bg-amber-900/40 text-amber-100 cursor-pointer" @click="e05Load">读档</button>
@@ -1147,11 +1147,11 @@
                 <span class="text-gray-400 text-[10px] block mb-1">晨辉酒馆首购状态:</span>
                 <div class="flex items-center gap-3">
                   <label class="flex items-center gap-1 cursor-pointer text-gray-300 text-xs">
-                    <input type="checkbox" v-model="intelFlags.tavern_ale_read" />
+                    <input id="systems-intel-tavern-ale" name="systems-intel-tavern-ale" type="checkbox" v-model="intelFlags.tavern_ale_read" />
                     <span>麦酒情报 (10G)</span>
                   </label>
                   <label class="flex items-center gap-1 cursor-pointer text-gray-300 text-xs">
-                    <input type="checkbox" v-model="intelFlags.tavern_stout_read" />
+                    <input id="systems-intel-tavern-stout" name="systems-intel-tavern-stout" type="checkbox" v-model="intelFlags.tavern_stout_read" />
                     <span>黑啤情报 (25G)</span>
                   </label>
                 </div>
@@ -1159,17 +1159,17 @@
 
               <div>
                 <span class="text-gray-400 text-[10px] block mb-1">动态地点过滤 (已购聚合):</span>
-                <n-select v-model:value="selectedLocation" size="tiny" :options="availableLocations.map(l => ({ label: l === 'all' ? '全部已购地点' : l, value: l }))" />
+                <n-select aria-label="动态地点过滤" v-model:value="selectedLocation" size="tiny" :options="availableLocations.map(l => ({ label: l === 'all' ? '全部已购地点' : l, value: l }))" />
               </div>
 
               <div>
                 <span class="text-gray-400 text-[10px] block mb-1">章节分段选择器 (Sections):</span>
-                <n-select v-model:value="selectedSection" size="tiny" :options="sectionOptions.map((s: any) => ({ label: s.title, value: s.id }))" />
+                <n-select aria-label="章节分段选择器" v-model:value="selectedSection" size="tiny" :options="sectionOptions.map((s: any) => ({ label: s.title, value: s.id }))" />
               </div>
 
               <div>
-                <span class="text-gray-400 text-[10px] block mb-1">快速关键词检索:</span>
-                <n-input v-model:value="activeQuery" size="tiny" placeholder="检索标题 / 地点..." clearable />
+                <label for="systems-intel-query" class="text-gray-400 text-[10px] block mb-1">快速关键词检索:</label>
+                <n-input v-model:value="activeQuery" :input-props="{ id: 'systems-intel-query', name: 'systems-intel-query', 'aria-label': '快速关键词检索' }" size="tiny" placeholder="检索标题 / 地点..." clearable />
               </div>
             </div>
 
@@ -1432,17 +1432,17 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 bg-slate-900/60 p-3 rounded-lg border border-slate-800">
               <div class="space-y-1">
                 <div class="text-gray-400 text-[10px] font-bold">选择施法秘术 (Magic Spell):</div>
-                <n-select v-model:value="selectedMysidiaSpell" size="small" :options="mysidiaSpellOptions" />
+                <n-select aria-label="选择施法秘术" v-model:value="selectedMysidiaSpell" size="small" :options="mysidiaSpellOptions" />
               </div>
 
               <div class="space-y-1">
                 <div class="text-gray-400 text-[10px] font-bold">目标阵营与遭遇环境:</div>
                 <label class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer mt-1">
-                  <input type="checkbox" v-model="mysidiaTargetIsFriend" />
+                  <input id="systems-mysidia-target-friend" name="systems-mysidia-target-friend" type="checkbox" v-model="mysidiaTargetIsFriend" />
                   <span>目标为友方同伴 (Team Party)</span>
                 </label>
                 <label class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer">
-                  <input type="checkbox" v-model="mysidiaIsBossEncounter" />
+                  <input id="systems-mysidia-boss-encounter" name="systems-mysidia-boss-encounter" type="checkbox" v-model="mysidiaIsBossEncounter" />
                   <span>当前处于 Boss 战遭遇</span>
                 </label>
               </div>
@@ -1450,7 +1450,7 @@
               <div class="space-y-1">
                 <div class="text-gray-400 text-[10px] font-bold">专属圣物 (Item 2121):</div>
                 <label class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer mt-1">
-                  <input type="checkbox" v-model="mysidiaHasItem2121" />
+                  <input id="systems-mysidia-has-item-2121" name="systems-mysidia-has-item-2121" type="checkbox" v-model="mysidiaHasItem2121" />
                   <span>佩戴白魔专属圣物 (2121)</span>
                 </label>
                 <div class="text-[10px] text-cyan-400 mt-1">
@@ -1459,11 +1459,14 @@
               </div>
 
               <div class="space-y-1">
-                <div class="text-gray-400 text-[10px] font-bold">目标当前生命值 (Target HP):</div>
+                <label for="systems-mysidia-target-hp" class="text-gray-400 text-[10px] font-bold block">目标当前生命值 (Target HP):</label>
                 <div class="flex items-center gap-2">
                   <span class="text-xs font-mono text-amber-400 font-bold">{{ mysidiaTargetHp }} / 4000</span>
                 </div>
                 <input
+                  id="systems-mysidia-target-hp"
+                  name="systems-mysidia-target-hp"
+                  aria-label="目标当前生命值 (Target HP)"
                   type="range"
                   v-model.number="mysidiaTargetHp"
                   :min="0"
@@ -1589,11 +1592,11 @@
               <div class="space-y-1">
                 <div class="text-gray-400 text-[10px] font-bold">通关凭证状态 (Clear Certificate):</div>
                 <label class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer mt-1">
-                  <input type="checkbox" v-model="ngHasClearStar" />
+                  <input id="systems-ng-has-clear-star" name="systems-ng-has-clear-star" type="checkbox" v-model="ngHasClearStar" />
                   <span>持有通关星标 (clear_star)</span>
                 </label>
                 <label class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer">
-                  <input type="checkbox" v-model="ngIsEligible" />
+                  <input id="systems-ng-is-eligible" name="systems-ng-is-eligible" type="checkbox" v-model="ngIsEligible" />
                   <span>拥有 NG+ 继承资质 (eligible)</span>
                 </label>
               </div>
@@ -1621,7 +1624,7 @@
               <div class="space-y-1">
                 <div class="text-gray-400 text-[10px] font-bold">周目跃迁挑战选择:</div>
                 <label class="flex items-center gap-1.5 text-xs text-rose-300 cursor-pointer mt-1">
-                  <input type="checkbox" v-model="ngNightmareMode" />
+                  <input id="systems-ng-nightmare-mode" name="systems-ng-nightmare-mode" type="checkbox" v-model="ngNightmareMode" />
                   <span>开启【梦魇模式】(Nightmare Mode)</span>
                 </label>
                 <div class="text-[10px] text-gray-500">怪群强度拉升，全Boss附带二阶段狂暴</div>
