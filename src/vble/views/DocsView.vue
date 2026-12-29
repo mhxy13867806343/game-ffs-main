@@ -130,7 +130,7 @@
       </div>
 
       <div class="flex items-center gap-3">
-        <n-input
+        <n-input :input-props="{ id: 'docs-search', name: 'docs-search', 'aria-label': '搜索标题、要点、VOL.N 或文档 CODE' }"
           v-model:value="searchKeyword"
           placeholder="搜索标题、要点、VOL.N 或文档 CODE..."
           size="small"
@@ -279,8 +279,8 @@
 
           <div class="space-y-3 text-xs">
             <div>
-              <label class="text-gray-400 block mb-1">选择白皮书架构卷册</label>
-              <n-select
+              <span id="docs-selected-doc-code-label" class="text-gray-400 block mb-1">选择白皮书架构卷册</span>
+              <n-select aria-label="选择白皮书架构卷册" aria-labelledby="docs-selected-doc-code-label"
                 v-model:value="selectedDocCode"
                 :options="docSelectOptions"
                 size="small"
@@ -292,17 +292,17 @@
                 <span>实机代码覆盖率测试权重:</span>
                 <span class="font-mono text-cyan-400 font-bold text-sm">{{ coverageWeight }}%</span>
               </div>
-              <n-slider v-model:value="coverageWeight" :min="50" :max="100" :step="5" />
+              <n-slider aria-label="实机代码覆盖率测试权重 滑杆" v-model:value="coverageWeight" :min="50" :max="100" :step="5" />
             </div>
 
             <div class="pt-2 border-t border-slate-800 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">开启【前置依赖规范强校验】:</span>
-                <n-switch v-model:value="enableUpstreamStrictCheck" size="small" />
+                <n-switch aria-label="开启【前置依赖规范强校验】" v-model:value="enableUpstreamStrictCheck" size="small" />
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">开启【GDScript 双向接口一致性】:</span>
-                <n-switch v-model:value="enableGdscriptBinding" size="small" />
+                <n-switch aria-label="开启【GDScript 双向接口一致性】" v-model:value="enableGdscriptBinding" size="small" />
               </div>
             </div>
           </div>
@@ -416,7 +416,7 @@
               :key="d.code"
               class="text-[11px] text-cyan-300 hover:text-cyan-200 cursor-pointer flex items-center justify-between truncate group/item"
             >
-              <span class="truncate hover:underline" @click="selectForTopology(d)">
+              <span role="button" tabindex="0" @keydown.enter.self.prevent="selectForTopology(d)" @keydown.space.self.prevent @keyup.space.self.prevent="selectForTopology(d)" class="truncate hover:underline" @click="selectForTopology(d)">
                 Vol.{{ String(d.volume).padStart(2, '0') }} {{ d.title.split('(')[0] }}
               </span>
               <router-link :to="'/vble/docs/' + d.code" class="text-amber-400 hover:text-amber-300 text-[10px] ml-1 opacity-70 group-hover/item:opacity-100 transition-opacity">
@@ -474,8 +474,8 @@
 
             <!-- 领域选择器 -->
             <div class="space-y-1.5">
-              <label class="text-[11px] text-gray-400 block">选择典籍规范领域 (Codex Domain):</label>
-              <select
+              <label for="docs-selected-codex-domain-id" class="text-[11px] text-gray-400 block">选择典籍规范领域 (Codex Domain):</label>
+              <select id="docs-selected-codex-domain-id" name="docs-selected-codex-domain-id" aria-label="选择典籍规范领域 (Codex Domain)"
                 v-model="selectedCodexDomainId"
                 class="w-full bg-slate-950 border border-slate-700 text-xs text-cyan-300 font-bold rounded-lg p-2 focus:border-cyan-400 focus:outline-none"
                 @change="onCodexDomainChanged"
@@ -541,7 +541,7 @@
                 <span>规范覆盖与执行权重:</span>
                 <span class="font-mono font-bold text-cyan-300">{{ codexCoverageWeight }}%</span>
               </div>
-              <input
+              <input id="docs-codex-coverage-weight" name="docs-codex-coverage-weight" aria-label="规范覆盖与执行权重"
                 v-model.number="codexCoverageWeight"
                 type="range"
                 min="60"
@@ -555,7 +555,7 @@
                 <span>跨卷交叉依赖完备度:</span>
                 <span class="font-mono font-bold text-amber-400">{{ codexDependencyRate }}%</span>
               </div>
-              <input
+              <input id="docs-codex-dependency-rate" name="docs-codex-dependency-rate" aria-label="跨卷交叉依赖完备度"
                 v-model.number="codexDependencyRate"
                 type="range"
                 min="70"
@@ -645,7 +645,7 @@
         <div class="src-tabs-row flex items-center gap-2">
           <!-- 双 Tab 切换 -->
           <div class="src-tabs-strip inline-flex p-0.5 bg-slate-900 rounded-lg border border-slate-800">
-            <button
+            <button :aria-pressed="activeDocGodotTab === 'registry'"
               type="button"
               class="px-2.5 py-1 text-xs rounded-md transition cursor-pointer"
               :class="activeDocGodotTab === 'registry' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -653,7 +653,7 @@
             >
               📄 whitepaper_registry.gd
             </button>
-            <button
+            <button :aria-pressed="activeDocGodotTab === 'orchestrator'"
               type="button"
               class="px-2.5 py-1 text-xs rounded-md transition cursor-pointer"
               :class="activeDocGodotTab === 'orchestrator' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -785,7 +785,7 @@
 
       <!-- 文档工程流派原型卡 ({{ docArchetypes.length }}) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div
+        <div role="button" tabindex="0" :aria-pressed="selectedDocArchetype.id === archetype.id" @keydown.enter.self.prevent="selectDocArchetype(archetype)" @keydown.space.self.prevent @keyup.space.self.prevent="selectDocArchetype(archetype)"
           v-for="archetype in docArchetypes"
           :key="archetype.id"
           @click="selectDocArchetype(archetype)"
@@ -822,28 +822,28 @@
                 <span>倒排检索分词深度 (Index Token Depth)</span>
                 <span class="font-mono text-cyan-400 font-bold">{{ indexTokenDepth }} Grams</span>
               </div>
-              <n-slider v-model:value="indexTokenDepth" :min="1" :max="8" :step="1" />
+              <n-slider aria-label="倒排检索分词深度 (Index Token Depth) 滑杆" v-model:value="indexTokenDepth" :min="1" :max="8" :step="1" />
             </div>
             <div>
               <div class="flex justify-between text-gray-300 mb-1">
                 <span>API 交互沙盒超时阈值 (Sandbox Timeout)</span>
                 <span class="font-mono text-amber-400 font-bold">{{ sandboxTimeout }} ms</span>
               </div>
-              <n-slider v-model:value="sandboxTimeout" :min="10" :max="500" :step="10" />
+              <n-slider aria-label="API 交互沙盒超时阈值 (Sandbox Timeout) 滑杆" v-model:value="sandboxTimeout" :min="10" :max="500" :step="10" />
             </div>
             <div>
               <div class="flex justify-between text-gray-300 mb-1">
                 <span>白皮书交叉规范校验等级 (Validation Strictness)</span>
                 <span class="font-mono text-emerald-400 font-bold">{{ validationStrictness }} %</span>
               </div>
-              <n-slider v-model:value="validationStrictness" :min="60" :max="100" :step="1" />
+              <n-slider aria-label="白皮书交叉规范校验等级 (Validation Strictness) 滑杆" v-model:value="validationStrictness" :min="60" :max="100" :step="1" />
             </div>
             <div>
               <div class="flex justify-between text-gray-300 mb-1">
                 <span>实机代码双向绑定精度 (Godot Sync Precision)</span>
                 <span class="font-mono text-purple-400 font-bold">{{ godotSyncPrecision }} %</span>
               </div>
-              <n-slider v-model:value="godotSyncPrecision" :min="70" :max="99" :step="1" />
+              <n-slider aria-label="实机代码双向绑定精度 (Godot Sync Precision) 滑杆" v-model:value="godotSyncPrecision" :min="70" :max="99" :step="1" />
             </div>
           </div>
         </div>
@@ -859,21 +859,21 @@
                 <div class="text-gray-200 font-semibold">跨卷交叉依赖死循环拓扑自动熔断</div>
                 <div class="text-[10px] text-gray-400">检测循环引用规范图谱，自动切断软依赖以防解析器死锁</div>
               </div>
-              <n-switch v-model:value="enableCircularDepBreaker" />
+              <n-switch aria-label="跨卷交叉依赖死循环拓扑自动熔断" v-model:value="enableCircularDepBreaker" />
             </div>
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
               <div>
                 <div class="text-gray-200 font-semibold">离线 WebAssembly 全文模糊向量检索引擎</div>
                 <div class="text-[10px] text-gray-400">无需服务端交互，在客户端实现 100% 毫秒级语义相似度召回</div>
               </div>
-              <n-switch v-model:value="enableWasmVectorSearch" />
+              <n-switch aria-label="离线 WebAssembly 全文模糊向量检索引擎" v-model:value="enableWasmVectorSearch" />
             </div>
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
               <div>
                 <div class="text-gray-200 font-semibold">实机 Godot 4.6 LTS 代码与规范实时热同步</div>
                 <div class="text-[10px] text-gray-400">修改规范时自动反射生成对应 GDScript 契约接口与验证桩</div>
               </div>
-              <n-switch v-model:value="enableGodotHotSync" />
+              <n-switch aria-label="实机 Godot 4.6 LTS 代码与规范实时热同步" v-model:value="enableGodotHotSync" />
             </div>
           </div>
 
@@ -952,7 +952,7 @@
             </p>
           </div>
           <div class="studio-src-tabs src-tabs-row src-btn-tabs flex items-center gap-2">
-            <n-button
+            <n-button :aria-pressed="activeDocCodeTab === codeTab.id"
               v-for="codeTab in docCodeTabs"
               :key="codeTab.id"
               size="tiny"
@@ -1013,7 +1013,7 @@
 
       <!-- 4 维核心契约域选择卡片 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div
+        <div role="button" tabindex="0" :aria-pressed="selectedSpecArchetype === arch.id" @keydown.enter.self.prevent="selectedSpecArchetype = arch.id" @keydown.space.self.prevent @keyup.space.self.prevent="selectedSpecArchetype = arch.id"
           v-for="arch in specArchetypes"
           :key="arch.id"
           class="p-4 rounded-xl border transition-all duration-300 cursor-pointer relative overflow-hidden flex flex-col justify-between"
@@ -1055,7 +1055,7 @@
               <span class="text-gray-300">契约校验严格级别 (Strictness):</span>
               <span class="font-mono text-teal-400 font-bold">{{ contractStrictness }}%</span>
             </div>
-            <n-slider v-model:value="contractStrictness" :min="70" :max="100" :step="1" />
+            <n-slider aria-label="契约校验严格级别 (Strictness) 滑杆" v-model:value="contractStrictness" :min="70" :max="100" :step="1" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>70% 宽松模式</span>
               <span>85% 标准生产</span>
@@ -1068,7 +1068,7 @@
               <span class="text-gray-300">语义溯源穿透深度 (Trace Depth):</span>
               <span class="font-mono text-teal-400 font-bold">{{ traceabilityDepth }} 级深度</span>
             </div>
-            <n-slider v-model:value="traceabilityDepth" :min="1" :max="10" :step="1" />
+            <n-slider aria-label="语义溯源穿透深度 (Trace Depth) 滑杆" v-model:value="traceabilityDepth" :min="1" :max="10" :step="1" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>1 级 (单层直接依赖)</span>
               <span>5 级 (跨模块穿透)</span>
@@ -1081,7 +1081,7 @@
               <span class="text-gray-300">冗余依赖裁剪比率 (Redundancy Pruning):</span>
               <span class="font-mono text-teal-400 font-bold">{{ redundancyFilterRate }}%</span>
             </div>
-            <n-slider v-model:value="redundancyFilterRate" :min="50" :max="100" :step="1" />
+            <n-slider aria-label="冗余依赖裁剪比率 (Redundancy Pruning) 滑杆" v-model:value="redundancyFilterRate" :min="50" :max="100" :step="1" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>50% 保留弱引用</span>
               <span>75% 剪枝中间件</span>
@@ -1094,7 +1094,7 @@
               <span class="text-gray-300">跨卷交叉校验吞吐 (Cross-Ref Bandwidth):</span>
               <span class="font-mono text-teal-400 font-bold">{{ crossRefBandwidth }} QPS</span>
             </div>
-            <n-slider v-model:value="crossRefBandwidth" :min="100" :max="2000" :step="50" />
+            <n-slider aria-label="跨卷交叉校验吞吐 (Cross-Ref Bandwidth) 滑杆" v-model:value="crossRefBandwidth" :min="100" :max="2000" :step="50" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>100 QPS 低载轻量</span>
               <span>1000 QPS 稳态流水线</span>
@@ -1114,7 +1114,7 @@
                 <div class="text-xs font-bold text-gray-200">阻止环形依赖死锁</div>
                 <div class="text-[10px] text-gray-500">Tarjan 算法实时熔断循环引用环路</div>
               </div>
-              <n-switch v-model:value="enforceZeroCycle" size="small" />
+              <n-switch aria-label="阻止环形依赖死锁" v-model:value="enforceZeroCycle" size="small" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-slate-800">
@@ -1122,7 +1122,7 @@
                 <div class="text-xs font-bold text-gray-200">强制 GDScript 4.6 LTS 强类型</div>
                 <div class="text-[10px] text-gray-500">编译期强制所有形参和返回声明类型</div>
               </div>
-              <n-switch v-model:value="strictTypeSignatures" size="small" />
+              <n-switch aria-label="强制 GDScript 4.6 LTS 强类型" v-model:value="strictTypeSignatures" size="small" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-slate-800">
@@ -1130,7 +1130,7 @@
                 <div class="text-xs font-bold text-gray-200">自动生成 GUT 单元测试代码</div>
                 <div class="text-[10px] text-gray-500">根据白皮书断言动态生成测试套件</div>
               </div>
-              <n-switch v-model:value="autoGenerateTests" size="small" />
+              <n-switch aria-label="自动生成 GUT 单元测试代码" v-model:value="autoGenerateTests" size="small" />
             </div>
           </div>
 
@@ -1217,7 +1217,7 @@
             </p>
           </div>
           <div class="studio-src-tabs src-tabs-row src-btn-tabs flex items-center gap-2">
-            <n-button
+            <n-button :aria-pressed="activeSpecCodeTab === codeTab.id"
               v-for="codeTab in specCodeTabs"
               :key="codeTab.id"
               size="tiny"

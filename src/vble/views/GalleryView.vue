@@ -209,8 +209,8 @@
 
           <div class="space-y-3 text-xs">
             <div>
-              <label class="text-gray-400 block mb-1">选定魔导特效管线 (Active Effect)</label>
-              <n-select
+              <span id="gallery-selected-vfx-pipeline-label" class="text-gray-400 block mb-1">选定魔导特效管线 (Active Effect)</span>
+              <n-select aria-label="选定魔导特效管线 (Active Effect)" aria-labelledby="gallery-selected-vfx-pipeline-label"
                 v-model:value="selectedVfxPipeline"
                 :options="vfxPipelineOptions"
                 size="small"
@@ -222,7 +222,7 @@
                 <span>每秒粒子发射密度 (Particles / sec):</span>
                 <span class="font-mono text-cyan-400 font-bold text-sm">{{ particleDensity }} 个</span>
               </div>
-              <n-slider v-model:value="particleDensity" :min="100" :max="3000" :step="100" />
+              <n-slider aria-label="每秒粒子发射密度 (Particles / sec) 滑杆" v-model:value="particleDensity" :min="100" :max="3000" :step="100" />
             </div>
 
             <div>
@@ -230,17 +230,17 @@
                 <span>HDR 辉光绽放倍率 (Bloom Intensity):</span>
                 <span class="font-mono text-amber-400 font-bold">{{ bloomIntensity.toFixed(1) }}x</span>
               </div>
-              <n-slider v-model:value="bloomIntensity" :min="0.5" :max="3.0" :step="0.1" />
+              <n-slider aria-label="HDR 辉光绽放倍率 (Bloom Intensity) 滑杆" v-model:value="bloomIntensity" :min="0.5" :max="3.0" :step="0.1" />
             </div>
 
             <div class="pt-2 border-t border-slate-800 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">开启【空间扭曲折射 (Screen Refraction)】:</span>
-                <n-switch v-model:value="enableRefraction" size="small" />
+                <n-switch aria-label="开启【空间扭曲折射 (Screen Refraction)】" v-model:value="enableRefraction" size="small" />
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">开启【GPU 批处理粒子合并 (Batching)】:</span>
-                <n-switch v-model:value="enableGpuBatching" size="small" />
+                <n-switch aria-label="开启【GPU 批处理粒子合并 (Batching)】" v-model:value="enableGpuBatching" size="small" />
               </div>
             </div>
           </div>
@@ -254,8 +254,8 @@
 
           <div class="space-y-3 text-xs">
             <div>
-              <label class="text-gray-400 block mb-1">目标硬件与渲染后端 (Hardware Backend)</label>
-              <n-select
+              <span id="gallery-target-hardware-label" class="text-gray-400 block mb-1">目标硬件与渲染后端 (Hardware Backend)</span>
+              <n-select aria-label="目标硬件与渲染后端 (Hardware Backend)" aria-labelledby="gallery-target-hardware-label"
                 v-model:value="targetHardware"
                 :options="hardwareOptions"
                 size="small"
@@ -267,17 +267,17 @@
                 <span>动态分辨率缩放 (FSR / TSR):</span>
                 <span class="font-mono text-cyan-400 font-bold">{{ dynamicResolution }}%</span>
               </div>
-              <n-slider v-model:value="dynamicResolution" :min="50" :max="100" :step="5" />
+              <n-slider aria-label="动态分辨率缩放 (FSR / TSR) 滑杆" v-model:value="dynamicResolution" :min="50" :max="100" :step="5" />
             </div>
 
             <div class="pt-2 border-t border-slate-800 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">开启【半精度浮点计算 (FP16 Mode)】:</span>
-                <n-switch v-model:value="enableFP16" size="small" />
+                <n-switch aria-label="开启【半精度浮点计算 (FP16 Mode)】" v-model:value="enableFP16" size="small" />
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">允许【动态光影投射到地表 Tilemap】:</span>
-                <n-switch v-model:value="enableTileLighting" size="small" />
+                <n-switch aria-label="允许【动态光影投射到地表 Tilemap】" v-model:value="enableTileLighting" size="small" />
               </div>
             </div>
           </div>
@@ -501,7 +501,7 @@
               <span>扫描线浓度 (Scanlines Intensity):</span>
               <span class="font-mono text-amber-400 font-bold">{{ Math.round(crtScanlineOpacity * 100) }}%</span>
             </div>
-            <n-slider v-model:value="crtScanlineOpacity" :min="0" :max="1" :step="0.05" />
+            <n-slider aria-label="扫描线浓度 (Scanlines Intensity) 滑杆" v-model:value="crtScanlineOpacity" :min="0" :max="1" :step="0.05" />
           </div>
 
           <!-- 棱镜色差分离 -->
@@ -510,7 +510,7 @@
               <span>RGB 棱镜色差分离 (Chromatic Aberration):</span>
               <span class="font-mono text-cyan-400 font-bold">{{ crtAberration }} px</span>
             </div>
-            <n-slider v-model:value="crtAberration" :min="0" :max="12" :step="1" />
+            <n-slider aria-label="RGB 棱镜色差分离 (Chromatic Aberration) 滑杆" v-model:value="crtAberration" :min="0" :max="12" :step="1" />
           </div>
 
           <!-- 显像管暗角深度 -->
@@ -519,7 +519,7 @@
               <span>边缘暗角深度 (Vignette Darkness):</span>
               <span class="font-mono text-purple-400 font-bold">{{ Math.round(crtVignette * 100) }}%</span>
             </div>
-            <n-slider v-model:value="crtVignette" :min="0" :max="1" :step="0.05" />
+            <n-slider aria-label="边缘暗角深度 (Vignette Darkness) 滑杆" v-model:value="crtVignette" :min="0" :max="1" :step="0.05" />
           </div>
 
           <!-- 荧光粉泛光辉光 -->
@@ -528,18 +528,18 @@
               <span>荧光粉泛光辉光 (Phosphor Glow Bloom):</span>
               <span class="font-mono text-emerald-400 font-bold">{{ crtGlow.toFixed(1) }}x</span>
             </div>
-            <n-slider v-model:value="crtGlow" :min="0.8" :max="2.0" :step="0.1" />
+            <n-slider aria-label="荧光粉泛光辉光 (Phosphor Glow Bloom) 滑杆" v-model:value="crtGlow" :min="0.8" :max="2.0" :step="0.1" />
           </div>
 
           <!-- 显像管曲面变形开关 -->
           <div class="pt-2 border-t border-slate-800 space-y-2 text-xs">
             <div class="flex items-center justify-between">
               <span class="text-gray-300">开启【球面桶形几何失真 (Barrel Distortion)】:</span>
-              <n-switch v-model:value="crtCurvature" size="small" />
+              <n-switch aria-label="开启【球面桶形几何失真 (Barrel Distortion)】" v-model:value="crtCurvature" size="small" />
             </div>
             <div class="flex items-center justify-between">
               <span class="text-gray-300">开启【复古怀旧色调滤镜 (Sepia/Tint)】:</span>
-              <n-switch v-model:value="crtVintageTint" size="small" />
+              <n-switch aria-label="开启【复古怀旧色调滤镜 (Sepia/Tint)】" v-model:value="crtVintageTint" size="small" />
             </div>
           </div>
 
@@ -687,7 +687,7 @@
               <span>曝光度补偿 (Exposure Bias):</span>
               <span class="font-mono text-cyan-400 font-bold">{{ gradingExposure > 0 ? '+' : '' }}{{ gradingExposure.toFixed(2) }} EV</span>
             </div>
-            <n-slider v-model:value="gradingExposure" :min="-1.5" :max="1.5" :step="0.05" />
+            <n-slider aria-label="曝光度补偿 (Exposure Bias) 滑杆" v-model:value="gradingExposure" :min="-1.5" :max="1.5" :step="0.05" />
           </div>
 
           <!-- 色温 -->
@@ -696,7 +696,7 @@
               <span>色温平衡 (Color Temperature):</span>
               <span class="font-mono text-amber-400 font-bold">{{ gradingColorTemp }} K</span>
             </div>
-            <n-slider v-model:value="gradingColorTemp" :min="3200" :max="7800" :step="100" />
+            <n-slider aria-label="色温平衡 (Color Temperature) 滑杆" v-model:value="gradingColorTemp" :min="3200" :max="7800" :step="100" />
             <div class="flex justify-between text-[9px] text-gray-500">
               <span>3200K 暖金晨曦</span>
               <span>5500K 中性日光</span>
@@ -710,7 +710,7 @@
               <span>动态对比度 (Contrast Ratio):</span>
               <span class="font-mono text-purple-400 font-bold">{{ gradingContrast.toFixed(2) }}x</span>
             </div>
-            <n-slider v-model:value="gradingContrast" :min="0.6" :max="1.8" :step="0.05" />
+            <n-slider aria-label="动态对比度 (Contrast Ratio) 滑杆" v-model:value="gradingContrast" :min="0.6" :max="1.8" :step="0.05" />
           </div>
 
           <!-- 饱和度 -->
@@ -719,18 +719,18 @@
               <span>色彩饱和度 (Saturation):</span>
               <span class="font-mono text-emerald-400 font-bold">{{ gradingSaturation.toFixed(2) }}x</span>
             </div>
-            <n-slider v-model:value="gradingSaturation" :min="0.0" :max="2.2" :step="0.05" />
+            <n-slider aria-label="色彩饱和度 (Saturation) 滑杆" v-model:value="gradingSaturation" :min="0.0" :max="2.2" :step="0.05" />
           </div>
 
           <!-- 特效开关组 -->
           <div class="pt-2 border-t border-slate-800 space-y-2 text-xs">
             <div class="flex items-center justify-between">
               <span class="text-gray-300">开启【ACES Filmic 电影色调映射曲线】:</span>
-              <n-switch v-model:value="gradingAces" size="small" />
+              <n-switch aria-label="开启【ACES Filmic 电影色调映射曲线】" v-model:value="gradingAces" size="small" />
             </div>
             <div class="flex items-center justify-between">
               <span class="text-gray-300">开启【微量动态胶片噪点 (Film Grain)】:</span>
-              <n-switch v-model:value="gradingFilmGrain" size="small" />
+              <n-switch aria-label="开启【微量动态胶片噪点 (Film Grain)】" v-model:value="gradingFilmGrain" size="small" />
             </div>
           </div>
 
@@ -789,7 +789,7 @@
 
       <!-- 渲染预设 Stances -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div
+        <div role="button" tabindex="0" :aria-pressed="selectedVolumetricStanceId === stance.id" @keydown.enter.self.prevent="applyVolumetricStance(stance.id)" @keydown.space.self.prevent @keyup.space.self.prevent="applyVolumetricStance(stance.id)"
           v-for="stance in volumetricStances"
           :key="stance.id"
           class="p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between"
@@ -946,7 +946,7 @@
               <span>雾介质基础密度 (Fog Media Density):</span>
               <span class="font-mono text-cyan-400 font-bold">{{ volumetricDensity.toFixed(2) }}</span>
             </div>
-            <n-slider v-model:value="volumetricDensity" :min="0.01" :max="1.0" :step="0.01" />
+            <n-slider aria-label="雾介质基础密度 (Fog Media Density) 滑杆" v-model:value="volumetricDensity" :min="0.01" :max="1.0" :step="0.01" />
             <div class="flex justify-between text-[9px] text-gray-500">
               <span>0.01 薄雾清晨</span>
               <span>0.50 密林烟障</span>
@@ -960,7 +960,7 @@
               <span>光线步进采样步数 (Raymarch Steps):</span>
               <span class="font-mono text-amber-400 font-bold">{{ volumetricSteps }} Steps</span>
             </div>
-            <n-slider v-model:value="volumetricSteps" :min="16" :max="128" :step="4" />
+            <n-slider aria-label="光线步进采样步数 (Raymarch Steps) 滑杆" v-model:value="volumetricSteps" :min="16" :max="128" :step="4" />
           </div>
 
           <!-- 单次散射反照率 -->
@@ -969,7 +969,7 @@
               <span>单次散射反照率 (Single Scattering Albedo):</span>
               <span class="font-mono text-purple-400 font-bold">{{ Math.round(volumetricAlbedo * 100) }}%</span>
             </div>
-            <n-slider v-model:value="volumetricAlbedo" :min="0.1" :max="1.0" :step="0.01" />
+            <n-slider aria-label="单次散射反照率 (Single Scattering Albedo) 滑杆" v-model:value="volumetricAlbedo" :min="0.1" :max="1.0" :step="0.01" />
           </div>
 
           <!-- ACES 曝光补偿 -->
@@ -978,22 +978,22 @@
               <span>ACES 电影曝光补偿 (Exposure Bias):</span>
               <span class="font-mono text-emerald-400 font-bold">{{ volumetricExposure > 0 ? '+' : '' }}{{ volumetricExposure.toFixed(2) }} EV</span>
             </div>
-            <n-slider v-model:value="volumetricExposure" :min="-3.0" :max="3.0" :step="0.05" />
+            <n-slider aria-label="ACES 电影曝光补偿 (Exposure Bias) 滑杆" v-model:value="volumetricExposure" :min="-3.0" :max="3.0" :step="0.05" />
           </div>
 
           <!-- 高阶光影算法开关 -->
           <div class="pt-2 border-t border-slate-800 space-y-2 text-xs">
             <div class="flex items-center justify-between">
               <span class="text-gray-300">开启【Henyey-Greenstein 各向异性正向散射 (g=0.76)】:</span>
-              <n-switch v-model:value="volumetricAnisotropy" size="small" />
+              <n-switch aria-label="开启【Henyey-Greenstein 各向异性正向散射 (g=0.76)】" v-model:value="volumetricAnisotropy" size="small" />
             </div>
             <div class="flex items-center justify-between">
               <span class="text-gray-300">开启【时域重投影反走样去噪 (Temporal Reprojection TAA)】:</span>
-              <n-switch v-model:value="volumetricDenoise" size="small" />
+              <n-switch aria-label="开启【时域重投影反走样去噪 (Temporal Reprojection TAA)】" v-model:value="volumetricDenoise" size="small" />
             </div>
             <div class="flex items-center justify-between">
               <span class="text-gray-300">开启【低差异蓝噪点射线抖动 (Blue Noise Jitter)】:</span>
-              <n-switch v-model:value="volumetricJitter" size="small" />
+              <n-switch aria-label="开启【低差异蓝噪点射线抖动 (Blue Noise Jitter)】" v-model:value="volumetricJitter" size="small" />
             </div>
           </div>
 
@@ -1096,7 +1096,7 @@
 
       <!-- 光谱着色器流派选择卡 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div
+        <div role="button" tabindex="0" :aria-pressed="selectedSpectrumId === spec.id" @keydown.enter.self.prevent="selectedSpectrumId = spec.id" @keydown.space.self.prevent @keyup.space.self.prevent="selectedSpectrumId = spec.id"
           v-for="spec in spectrumArchetypes"
           :key="spec.id"
           class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
@@ -1146,7 +1146,7 @@
               </span>
               <span class="font-mono text-amber-400 font-bold">{{ gratingDensity }} 条/mm</span>
             </div>
-            <n-slider
+            <n-slider aria-label="全息衍射光栅常数 (Grating Density) 滑杆"
               v-model:value="gratingDensity"
               :min="100"
               :max="1200"
@@ -1168,7 +1168,7 @@
               </span>
               <span class="font-mono text-cyan-400 font-bold">{{ dispersionIndex.toFixed(2) }}</span>
             </div>
-            <n-slider
+            <n-slider aria-label="双折射柯西色散指数 (Dispersion Index) 滑杆"
               v-model:value="dispersionIndex"
               :min="1.10"
               :max="2.50"
@@ -1190,7 +1190,7 @@
               </span>
               <span class="font-mono text-rose-400 font-bold">{{ colorTemperature }} K</span>
             </div>
-            <n-slider
+            <n-slider aria-label="黑体辐射有效色温 (Color Temperature) 滑杆"
               v-model:value="colorTemperature"
               :min="2000"
               :max="12000"
@@ -1212,7 +1212,7 @@
               </span>
               <span class="font-mono text-purple-400 font-bold">{{ rayBounceDepth }} 次反弹</span>
             </div>
-            <n-slider
+            <n-slider aria-label="光线追踪采样反弹深度 (Ray Bounce Depth) 滑杆"
               v-model:value="rayBounceDepth"
               :min="1"
               :max="8"
@@ -1242,7 +1242,7 @@
                 </div>
                 <div class="text-[11px] text-gray-400">历史帧抖动平滑，低算力开销消除高频斑点</div>
               </div>
-              <n-switch v-model:value="temporalDenoiseTSR" size="small" />
+              <n-switch aria-label="时间序列时空联合降噪 (TAA/TSR)" v-model:value="temporalDenoiseTSR" size="small" />
             </div>
 
             <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-3">
@@ -1252,7 +1252,7 @@
                 </div>
                 <div class="text-[11px] text-gray-400">限制 HDR 瞬时峰值辉光突变，呵护视力健康</div>
               </div>
-              <n-switch v-model:value="photosensitiveAegis" size="small" />
+              <n-switch aria-label="光敏性防过曝安全滤镜" v-model:value="photosensitiveAegis" size="small" />
             </div>
 
             <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-3">
@@ -1262,7 +1262,7 @@
                 </div>
                 <div class="text-[11px] text-gray-400">超 4GB 预警阈值时自适应降采样，杜绝卡顿</div>
               </div>
-              <n-switch v-model:value="vramZeroJitterLock" size="small" />
+              <n-switch aria-label="VRAM 显存溢出零抖动保护阀" v-model:value="vramZeroJitterLock" size="small" />
             </div>
           </div>
 
@@ -1444,7 +1444,7 @@
 
       <!-- 全景壁纸视觉原型 -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div
+        <div role="button" tabindex="0" :aria-pressed="selectedPanoramicArchetype === archetype.id" @keydown.enter.self.prevent="selectPanoramicArchetype(archetype.id)" @keydown.space.self.prevent @keyup.space.self.prevent="selectPanoramicArchetype(archetype.id)"
           v-for="archetype in panoramicArchetypes"
           :key="archetype.id"
           class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
@@ -1484,7 +1484,7 @@
               <span class="text-gray-300">动态着色器帧率预算 (FPS):</span>
               <span class="text-cyan-400 font-mono font-bold">{{ shaderFpsBudget }} FPS (极速微秒响应)</span>
             </div>
-            <n-slider v-model:value="shaderFpsBudget" :min="30" :max="144" :step="1" />
+            <n-slider aria-label="动态着色器帧率预算 (FPS) 滑杆" v-model:value="shaderFpsBudget" :min="30" :max="144" :step="1" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>30 FPS 节能</span>
               <span>60 FPS 标准</span>
@@ -1497,7 +1497,7 @@
               <span class="text-gray-300">4K 超分抗锯齿采样倍率 (x):</span>
               <span class="text-amber-400 font-mono font-bold">{{ superSampleFactor.toFixed(1) }}x (TSR 超采样)</span>
             </div>
-            <n-slider v-model:value="superSampleFactor" :min="1.0" :max="4.0" :step="0.5" />
+            <n-slider aria-label="4K 超分抗锯齿采样倍率 (x) 滑杆" v-model:value="superSampleFactor" :min="1.0" :max="4.0" :step="0.5" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>1.0x 原生</span>
               <span>2.0x 双倍超分</span>
@@ -1510,7 +1510,7 @@
               <span class="text-gray-300">动态色差与以太辉光强度:</span>
               <span class="text-purple-400 font-mono font-bold">{{ chromaticAberration.toFixed(2) }} (柯西色散)</span>
             </div>
-            <n-slider v-model:value="chromaticAberration" :min="0.05" :max="1.00" :step="0.05" />
+            <n-slider aria-label="动态色差与以太辉光强度 滑杆" v-model:value="chromaticAberration" :min="0.05" :max="1.00" :step="0.05" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>0.05 微弱色散</span>
               <span>0.35 柔和魔导</span>
@@ -1523,7 +1523,7 @@
               <span class="text-gray-300">全息像素网格密度 (Grid):</span>
               <span class="text-emerald-400 font-mono font-bold">{{ pixelGridDensity }} Px (复古点阵)</span>
             </div>
-            <n-slider v-model:value="pixelGridDensity" :min="64" :max="512" :step="32" />
+            <n-slider aria-label="全息像素网格密度 (Grid) 滑杆" v-model:value="pixelGridDensity" :min="64" :max="512" :step="32" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>64 粗颗粒</span>
               <span>256 经典 SFC</span>
@@ -1540,7 +1540,7 @@
             <div class="text-xs font-bold text-white">动态视差鼠标位移追踪</div>
             <div class="text-[10px] text-gray-400 mt-0.5">多层景深按光标平滑插值微移</div>
           </div>
-          <n-switch v-model:value="enableParallaxMouseTracking" size="small" />
+          <n-switch aria-label="动态视差鼠标位移追踪" v-model:value="enableParallaxMouseTracking" size="small" />
         </div>
 
         <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between">
@@ -1548,7 +1548,7 @@
             <div class="text-xs font-bold text-white">实时屏幕空间反射与折射</div>
             <div class="text-[10px] text-gray-400 mt-0.5">水体与虚空镜面以太全反射</div>
           </div>
-          <n-switch v-model:value="enableRealtimeScreenRefraction" size="small" />
+          <n-switch aria-label="实时屏幕空间反射与折射" v-model:value="enableRealtimeScreenRefraction" size="small" />
         </div>
 
         <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between">
@@ -1556,7 +1556,7 @@
             <div class="text-xs font-bold text-white">无损 4K 动态壁纸一键导出</div>
             <div class="text-[10px] text-gray-400 mt-0.5">打包 WebM/MP4 动态壁纸资源</div>
           </div>
-          <n-switch v-model:value="enableLosslessWallpaperExport" size="small" />
+          <n-switch aria-label="无损 4K 动态壁纸一键导出" v-model:value="enableLosslessWallpaperExport" size="small" />
         </div>
       </div>
 
@@ -1700,7 +1700,7 @@
 
       <!-- 视觉归档方案卡片 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div
+        <div role="button" tabindex="0" :aria-pressed="selectedArchiveArchetype === archetype.id" @keydown.enter.self.prevent="selectVisualArchiveArchetype(archetype.id)" @keydown.space.self.prevent @keyup.space.self.prevent="selectVisualArchiveArchetype(archetype.id)"
           v-for="archetype in visualArchiveArchetypes"
           :key="archetype.id"
           class="p-4 rounded-xl border transition-all cursor-pointer flex flex-col justify-between"
@@ -1745,7 +1745,7 @@
                 </span>
                 <span class="font-mono text-cyan-400 font-bold">{{ archiveColorSaturation }}%</span>
               </div>
-              <n-slider v-model:value="archiveColorSaturation" :min="80" :max="160" :step="1" />
+              <n-slider aria-label="原画色彩饱和度与动态色域 滑杆" v-model:value="archiveColorSaturation" :min="80" :max="160" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>80% (自然素雅)</span>
                 <span>120% (标准推荐)</span>
@@ -1760,7 +1760,7 @@
                 </span>
                 <span class="font-mono text-amber-400 font-bold">{{ archiveHdrBloomThreshold.toFixed(2) }}</span>
               </div>
-              <n-slider v-model:value="archiveHdrBloomThreshold" :min="0.50" :max="3.00" :step="0.05" />
+              <n-slider aria-label="高光 HDR 泛光扩散阈值 滑杆" v-model:value="archiveHdrBloomThreshold" :min="0.50" :max="3.00" :step="0.05" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>0.50 (强光弥漫)</span>
                 <span>1.40 (电影级阈值)</span>
@@ -1775,7 +1775,7 @@
                 </span>
                 <span class="font-mono text-emerald-400 font-bold">{{ archiveCasSharpness.toFixed(2) }}</span>
               </div>
-              <n-slider v-model:value="archiveCasSharpness" :min="0.00" :max="1.00" :step="0.05" />
+              <n-slider aria-label="纹理超分辨率锐化强度 (CAS) 滑杆" v-model:value="archiveCasSharpness" :min="0.00" :max="1.00" :step="0.05" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>0.00 (无锐化柔焦)</span>
                 <span>0.45 (自适应中位)</span>
@@ -1790,7 +1790,7 @@
                 </span>
                 <span class="font-mono text-purple-400 font-bold">{{ archiveSnapshotDepth }} 份</span>
               </div>
-              <n-slider v-model:value="archiveSnapshotDepth" :min="5" :max="50" :step="1" />
+              <n-slider aria-label="视觉归档历史快照留存深度 滑杆" v-model:value="archiveSnapshotDepth" :min="5" :max="50" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>5 份 (轻量缓存)</span>
                 <span>24 份 (标准编年史)</span>
@@ -1812,7 +1812,7 @@
                 <div class="text-xs text-gray-200">Rec.2020 色调映射</div>
                 <div class="text-[10px] text-gray-400">硬件级广色域色彩空间自适应压缩</div>
               </div>
-              <n-switch v-model:value="archiveRec2020Mapping" size="small" />
+              <n-switch aria-label="Rec.2020 色调映射" v-model:value="archiveRec2020Mapping" size="small" />
             </div>
 
             <div class="flex items-center justify-between py-1 border-b border-slate-800/60">
@@ -1820,7 +1820,7 @@
                 <div class="text-xs text-gray-200">GPU 零拷贝纹理驻留</div>
                 <div class="text-[10px] text-gray-400">DMA Direct-VRAM 流式显存缓存</div>
               </div>
-              <n-switch v-model:value="archiveZeroCopyStreaming" size="small" />
+              <n-switch aria-label="GPU 零拷贝纹理驻留" v-model:value="archiveZeroCopyStreaming" size="small" />
             </div>
 
             <div class="flex items-center justify-between py-1">
@@ -1828,7 +1828,7 @@
                 <div class="text-xs text-gray-200">时空防伪水印校验</div>
                 <div class="text-[10px] text-gray-400">频域隐形水印与 SHA-256 溯源验真</div>
               </div>
-              <n-switch v-model:value="archiveWatermarkVerify" size="small" />
+              <n-switch aria-label="时空防伪水印校验" v-model:value="archiveWatermarkVerify" size="small" />
             </div>
           </div>
 

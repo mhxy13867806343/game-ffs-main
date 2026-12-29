@@ -36,6 +36,8 @@
         <div class="flex items-center gap-2 text-[11px] text-gray-400 font-mono">
           <span class="w-9 text-right">{{ fmt(player.currentTime) }}</span>
           <input
+            id="music-player-seek"
+            name="music-player-seek"
             type="range"
             min="0"
             :max="player.duration || 0"
@@ -51,20 +53,22 @@
 
         <!-- 控制按钮 -->
         <div class="flex items-center justify-between gap-2 flex-wrap">
-          <button class="pbtn" :title="loopTitle" data-player-loop @click="player.cycleLoopMode()">
+          <button type="button" class="pbtn" :title="loopTitle" data-player-loop :aria-label="loopTitle" @click="player.cycleLoopMode()">
             {{ loopIcon }} <span class="text-[10px] ml-1 hidden sm:inline">{{ loopTitle }}</span>
           </button>
           <div class="flex items-center gap-2">
-            <button class="pbtn" title="上一首" data-player-prev @click="player.prev()">⏮</button>
-            <button class="pbtn pbtn-main" :title="player.isPlaying ? '暂停' : '播放'" data-player-toggle @click="player.togglePlay()">
+            <button type="button" class="pbtn" title="上一首" data-player-prev aria-label="上一首" @click="player.prev()">⏮</button>
+            <button type="button" class="pbtn pbtn-main" :title="player.isPlaying ? '暂停' : '播放'" data-player-toggle :aria-label="player.isPlaying ? '暂停' : '播放'" @click="player.togglePlay()">
               <span v-if="player.isLoading" class="inline-block animate-spin">◌</span>
               <span v-else>{{ player.isPlaying ? '⏸' : '▶' }}</span>
             </button>
-            <button class="pbtn" title="下一首" data-player-next @click="player.next()">⏭</button>
+            <button type="button" class="pbtn" title="下一首" data-player-next aria-label="下一首" @click="player.next()">⏭</button>
           </div>
           <div class="flex items-center gap-1.5">
-            <button class="pbtn" :title="player.muted ? '取消静音' : '静音'" @click="player.toggleMute()">{{ player.muted ? '🔇' : '🔊' }}</button>
+            <button type="button" class="pbtn" :title="player.muted ? '取消静音' : '静音'" :aria-label="player.muted ? '取消静音' : '静音'" @click="player.toggleMute()">{{ player.muted ? '🔇' : '🔊' }}</button>
             <input
+              id="music-player-volume"
+              name="music-player-volume"
               type="range"
               min="0"
               max="1"
@@ -86,6 +90,7 @@
           </div>
           <div class="flex flex-wrap gap-1.5">
             <button
+              type="button"
               v-for="p in BGM_PRESETS"
               :key="p.key"
               class="text-[11px] px-2.5 py-1 rounded-full border cursor-pointer transition-colors"
@@ -94,6 +99,7 @@
                 : 'bg-slate-800/80 border-slate-700 text-gray-300 hover:border-emerald-400/60'"
               :disabled="player.bgmLoading"
               :data-bgm-preset="p.key"
+              :aria-pressed="player.bgmMode && player.queueTitle.includes(p.label.replace(/^\S+\s/, ''))"
               @click="player.startBgm(p.key)"
             >
               {{ p.label }}
@@ -118,6 +124,12 @@
             :class="i === player.activeLyricIndex ? 'text-cyan-300 font-bold text-sm sm:text-base' : 'text-gray-400 hover:text-gray-200'"
             :data-lyric-active="i === player.activeLyricIndex ? 'true' : undefined"
             @click="player.seek(line.time)"
+            role="button"
+            tabindex="0"
+            :aria-current="i === player.activeLyricIndex ? 'true' : undefined"
+            @keydown.enter.self.prevent="player.seek(line.time)"
+            @keydown.space.self.prevent
+            @keyup.space.self.prevent="player.seek(line.time)"
           >
             {{ line.text }}
           </p>
@@ -127,13 +139,15 @@
 
     <!-- 右侧：搜索 / 排行榜 / 歌单 / 队列 -->
     <div class="lg:col-span-7 p-4 sm:p-5 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
-      <div class="flex flex-wrap gap-1.5">
+      <div class="flex flex-wrap gap-1.5" role="group" aria-label="音乐播放器分类">
         <button
+          type="button"
           v-for="t in tabs"
           :key="t.key"
           class="text-xs px-3 py-1.5 rounded-lg border cursor-pointer transition-colors font-semibold"
           :class="tab === t.key ? 'bg-cyan-500/20 border-cyan-400/60 text-cyan-200' : 'bg-slate-800/60 border-slate-700 text-gray-300 hover:border-cyan-500/40'"
           :data-music-tab="t.key"
+          :aria-pressed="tab === t.key"
           @click="switchTab(t.key)"
         >
           {{ t.label }}
@@ -144,6 +158,9 @@
       <div v-if="tab === 'search'" class="space-y-3">
         <form class="flex gap-2" @submit.prevent="doSearch()">
           <input
+            id="music-player-search"
+            name="music-player-search"
+            aria-label="搜索网易云音乐：歌名、歌手"
             v-model="keyword"
             type="search"
             placeholder="搜索网易云音乐：歌名、歌手…"
@@ -156,6 +173,7 @@
         </form>
         <div class="flex flex-wrap gap-1.5">
           <button
+            type="button"
             v-for="k in hotKeywords"
             :key="k"
             class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800/80 border border-slate-700 text-gray-300 cursor-pointer hover:border-cyan-400/60"
@@ -170,8 +188,8 @@
         <div v-if="searchResults.length" class="flex items-center justify-between text-[11px] text-gray-500">
           <span>共约 {{ searchTotal }} 条结果</span>
           <div class="flex gap-2">
-            <button class="px-2 py-0.5 rounded border border-slate-700 bg-slate-800/60 text-gray-300 cursor-pointer disabled:opacity-40" :disabled="searchOffset === 0 || searchLoading" @click="changePage(-1)">上一页</button>
-            <button class="px-2 py-0.5 rounded border border-slate-700 bg-slate-800/60 text-gray-300 cursor-pointer disabled:opacity-40" :disabled="searchLoading || searchOffset + pageSize >= searchTotal" @click="changePage(1)">下一页</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-800/60 text-gray-300 cursor-pointer disabled:opacity-40" :disabled="searchOffset === 0 || searchLoading" @click="changePage(-1)">上一页</button>
+            <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-800/60 text-gray-300 cursor-pointer disabled:opacity-40" :disabled="searchLoading || searchOffset + pageSize >= searchTotal" @click="changePage(1)">下一页</button>
           </div>
         </div>
       </div>
@@ -182,6 +200,7 @@
         <div v-if="!activeToplist" class="grid grid-cols-2 sm:grid-cols-3 gap-2" data-toplist-grid>
           <div v-if="toplistLoading" class="col-span-full text-xs text-gray-500">榜单加载中…</div>
           <button
+            type="button"
             v-for="tl in toplists"
             :key="tl.id"
             class="flex items-center gap-2 p-2 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-cyan-400/60 cursor-pointer text-left"
@@ -196,9 +215,9 @@
         </div>
         <div v-else class="space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <button class="text-xs text-cyan-300 bg-transparent border-0 cursor-pointer p-0" @click="activeToplist = null">← 返回榜单列表</button>
+            <button type="button" class="text-xs text-cyan-300 bg-transparent border-0 cursor-pointer p-0" @click="activeToplist = null">← 返回榜单列表</button>
             <div class="text-xs font-bold text-white">{{ activeToplist.name }}</div>
-            <button class="text-[11px] px-2 py-0.5 rounded border border-cyan-500/40 bg-cyan-500/15 text-cyan-200 cursor-pointer" @click="player.playList(toplistSongs, 0, activeToplist.name)">▶ 播放全部</button>
+            <button type="button" class="text-[11px] px-2 py-0.5 rounded border border-cyan-500/40 bg-cyan-500/15 text-cyan-200 cursor-pointer" @click="player.playList(toplistSongs, 0, activeToplist.name)">▶ 播放全部</button>
           </div>
           <TrackList :tracks="toplistSongs" :loading="toplistSongsLoading" show-rank @play="onPlayFrom(toplistSongs, $event, activeToplist!.name)" />
         </div>
@@ -208,6 +227,9 @@
       <div v-else-if="tab === 'playlist'" class="space-y-3">
         <form class="flex gap-2" @submit.prevent="loadPlaylist()">
           <input
+            id="music-player-playlist"
+            name="music-player-playlist"
+            aria-label="网易云歌单 ID"
             v-model="playlistId"
             type="text"
             placeholder="输入网易云歌单 ID，例如 3778678"
@@ -221,6 +243,7 @@
         <div class="flex flex-wrap gap-1.5 text-[11px]">
           <span class="text-gray-500 self-center">推荐：</span>
           <button
+            type="button"
             v-for="p in playlistPresets"
             :key="p.id"
             class="px-2 py-0.5 rounded-full bg-slate-800/80 border border-slate-700 text-gray-300 cursor-pointer hover:border-cyan-400/60"
@@ -236,7 +259,7 @@
             <div class="text-sm font-bold text-white truncate">{{ playlist.name }}</div>
             <div class="text-[11px] text-gray-400">{{ playlist.creator }} · {{ playlist.songs.length }} 首 · 播放 {{ formatCount(playlist.play_count) }}</div>
           </div>
-          <button class="text-[11px] px-2 py-1 rounded border border-cyan-500/40 bg-cyan-500/15 text-cyan-200 cursor-pointer" @click="player.playList(playlist.songs, 0, playlist.name)">▶ 播放全部</button>
+          <button type="button" class="text-[11px] px-2 py-1 rounded border border-cyan-500/40 bg-cyan-500/15 text-cyan-200 cursor-pointer" @click="player.playList(playlist.songs, 0, playlist.name)">▶ 播放全部</button>
         </div>
         <TrackList v-if="playlist" :tracks="playlist.songs" :loading="playlistLoading" show-rank @play="onPlayFrom(playlist!.songs, $event, playlist!.name)" />
       </div>
@@ -254,11 +277,15 @@
             class="flex items-center gap-2 py-1.5 px-1 rounded cursor-pointer hover:bg-slate-800/50"
             :class="{ 'bg-cyan-500/10': i === player.currentIndex }"
             @click="player.playIndex(i)"
+            :aria-current="i === player.currentIndex ? 'true' : undefined"
           >
             <span class="w-6 text-center text-[11px] font-mono" :class="i === player.currentIndex ? 'text-cyan-300' : 'text-gray-500'">
               {{ i === player.currentIndex && player.isPlaying ? '🔊' : i + 1 }}
             </span>
-            <div class="min-w-0 flex-1">
+            <div class="min-w-0 flex-1" role="button" tabindex="0"
+                @keydown.enter.self.prevent="player.playIndex(i)"
+                @keydown.space.self.prevent
+                @keyup.space.self.prevent="player.playIndex(i)">
               <div class="text-xs truncate" :class="i === player.currentIndex ? 'text-cyan-200 font-bold' : 'text-gray-200'">
                 {{ t.name }}
                 <span v-if="player.unplayableIds.includes(t.id)" class="ml-1 text-[10px] text-amber-400">（暂无播放地址）</span>
@@ -266,7 +293,7 @@
               <div class="text-[10px] text-gray-500 truncate">{{ t.singer }}</div>
             </div>
             <span class="text-[10px] text-gray-500 font-mono">{{ fmt((t.duration || 0) / 1000) }}</span>
-            <button class="text-gray-500 hover:text-rose-300 bg-transparent border-0 cursor-pointer text-xs px-1" title="从队列移除" @click.stop="player.removeFromQueue(i)">✕</button>
+            <button type="button" class="text-gray-500 hover:text-rose-300 bg-transparent border-0 cursor-pointer text-xs px-1" title="从队列移除" :aria-label="'从队列移除：' + t.name" @click.stop="player.removeFromQueue(i)">✕</button>
           </li>
         </ul>
       </div>
@@ -470,7 +497,25 @@ const TrackList = defineComponent({
               key: t.id,
               class: ['flex items-center gap-2.5 py-1.5 px-1.5 rounded cursor-pointer hover:bg-slate-800/50', isCurrent ? 'bg-cyan-500/10' : ''],
               'data-track-id': t.id,
-              onClick: () => emit('play', i)
+              onClick: () => emit('play', i),
+              role: 'button',
+              tabindex: 0,
+              'aria-current': isCurrent ? 'true' : undefined,
+              onKeydown: (e: KeyboardEvent) => {
+                if (e.target !== e.currentTarget) return;
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  emit('play', i);
+                } else if (e.key === ' ') {
+                  e.preventDefault();
+                }
+              },
+              onKeyup: (e: KeyboardEvent) => {
+                if (e.target === e.currentTarget && e.key === ' ') {
+                  e.preventDefault();
+                  emit('play', i);
+                }
+              }
             },
             [
               h(
