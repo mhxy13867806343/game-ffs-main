@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-1408-three-seal-gear-retry',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 14:08：补记三印配装、北门二战用药和魂狱重试验收',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 45432e0df「补记三印配装、北门二战用药和魂狱重试验收」整理。提交时间 2026-12-29 14:08:39（上海时间），改了 1 个文件，新增 6 行。',
+    highlights: [
+      'docs/GEN1_1231_PROGRESS.md 文末新增「12 月 29 日 14:08 · 三印配装、北门再战与存读档」。01 在 ad172cae2 增加当周目三印导航，双印不提前提示，三印传送后指向北门及东侧恢复晶石。见 /tmp/compass01relay.K0WHZHiD/handoff.txt。待最终胜利自然档复验指引收起。',
+      '14 从 739d7546 经菜单换装并保存为 89708ded，五人面板攻击合计 1484→1742，装备与背包总量、前 29 槽、三印回执不变。00 标题读回、恢复后再战艾诺，第一形态 9 回合败退，敌方 60000→45897。24 核对复活 7 次、万灵药 1 次，第 4 回合全员存活时合计恢复 6903 HP；败后保留三印、3328 金，无终门首奖。战术和换装均有变化，伤害差异不单归因于装备。下一步验证补给与可用职业技能。',
+      '10 在 de5786a72 分别冷读魂狱两份返图自动档，八条战报及奖励保留；另一次同进程救援后重开，双头龙首击 25000→24636，未覆盖败局。09、08 核对欧米茄中断档 e91837a9 在确认后消耗，正式档与交接原件保留。均为独立验证，仅本地提交。',
+      '提交后的 docs/GEN1_1231_PROGRESS.md SHA-256 为 8f310ab9f97a8ae6b98cc7131051d1d4f2651f7a4863d49256301d6bf230a6a7。该提交尚未推送。截至该提交，该分支领先远端 100 个提交，远端仍停在 918ebf093。',
+      'docs/PROJECT_SCHEDULE.md 工作区校验和仍是 c1d686b111f515226d9aa3a85621ef839257c4a3e026e20a19f1bebc30c2eb22，与上次同步相同。configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-1402-clear-compass-north-gate',
     version: 'game-2026-12-29',
     date: '2026-12-29',
