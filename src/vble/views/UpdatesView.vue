@@ -223,6 +223,52 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-1312-crystal-capital-compass',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 13:12：晶石破障后指向帝都东门，领卡后改引御座',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 43dd45bd2「晶石破障后指向帝都东门，领卡后改引御座」整理。提交时间 2026-12-29 13:12:36（上海时间），改了 1 个文件，新增 7 行。',
+    highlights: [
+      'qol_v1_mainline_compass_panel.gd 的 _current_goal 新增注释：晶石破障后先过东门。拿到内廷钥匙卡就改指御座，避免在下水道重复找近卫。',
+      '当前节点为 ch11_empty_armor，且剧情标记 npc_em_inner_key_received 为真时，任务说明改为「内廷钥匙卡已到手。」后接「调查中央御座迎战左右卫。战后记得带走帝都许可证。」若当前地图是 empire_sewer，两句之间插入「南口回帝都广场，」。',
+      '当前节点为 ch11_empty_armor，尚未设置 npc_em_inner_key_received，且当前地图是 new_crystal 时，在原任务说明前加上 ROUTES.route_hint("new_crystal") 返回的路线提示。',
+      '这段处理位于裂口导航处理之后、入场等级检查之前。',
+      '这次提交没有附带实机验证结果。该提交尚未推送。截至该提交，该分支领先远端 89 个提交，远端仍停在 918ebf093。configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1302-multiwave-replay-rift-preparation',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 13:02：记录多波攻城回放验收、跨版奖励及裂口整备进度',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 7fb2e8075「记录多波攻城回放验收、跨版奖励及裂口整备进度」整理。提交时间 2026-12-29 13:02:49（上海时间），改了 1 个文件，新增 8 行、删除 2 行。',
+    highlights: [
+      'docs/GEN1_1231_PROGRESS.md 表格「10 战报与重试」依据列从「b6537e66c 胜负页」改为「b6537e66c 胜负页、c1e507b3d 多波回放」，结果列未改。',
+      '表格「32 世界站点」结果列从「32 组累计 226 站，141/141 标准面板已有实测和冷读记录，剩余 20 项详见 11:49 交接」改为「32 组累计 248 站，141/141 标准面板已有实测和冷读记录，专项与自然分支分开统计」。',
+      'docs/GEN1_1231_PROGRESS.md 文末新增「2026-12-29 · 13:02 上海时间 · 多波回放与八将整备」。00 已合入 c1e507b3d。首波和后续波按难度记录入场血量，排除动态上限调整，只在终局写回放、评级及连胜。提交版和含本机其他改动的工作区分别与上次 116 项专项通过的版本逐文件核对，外部音效与画面改动未提交。10 组从 d5793a4f 跨版实走，第 26 回合炮台清空未结算，第 93 回合击败主舰，回放伤害 16091，连胜 69→70，54→613 G，引擎一件，特种币 45000 一次。返图保存 f66751e2。另一次败退回到战前，恢复位置、回放、69 连胜和 35 份补给。见 /tmp/g10replay.9N8boS9y 下 victory-audit.txt、return-audit.txt。30 组跨版冷读确认货架七件、未补发历史奖励。另从 c1e507b3d 开新档推进同版三访。',
+      '00 固定版 e5645b582 无头实走。裂口图和防护符文实领，研究员再访不重发，ab80a269。米洛装备符文，药棚购特级圣水四份、特级以太和不死鸟之尾各一，1606→386 G，646ab47d。卖蜥蜴尾后买生鱼片四份、解毒草一份，余 66 G。战前档 /tmp/rifts00.Ediuk4Po/save_records.json，3a1f23c3。火、冰两波已过，整备用两份特级圣水解除塞拉和米洛石化与停止。详见 /tmp/gen1same00.Xj9rpiHA/play30-eight_ready11d.log。八将最终结算待验证。',
+      '01 本地提交 ad8c88a89，导航按领图和符文进度指向下一站。11 核实战斗快捷栏收起时逃跑按钮不可聚焦，展开后键鼠均只提交一次。32 晶花演化六关、泰昆与沃水引力星帆共六段均两星，重启后保留，见 /tmp/bloom32.6hYOWbQJ/handoff.md。未推送。',
+      'docs/GEN1_1231_PROGRESS.md 提交版和工作区的 SHA-256 均为 a38e022552381f79377dd967578ff7dd8ca6b58a59aa013ecd67c0573803e442。',
+      '该提交尚未推送。截至该提交，该分支领先远端 88 个提交，远端仍停在 918ebf093。',
+      'docs/PROJECT_SCHEDULE.md 工作区内容与上次同步相同。',
+      'configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-1259-multiwave-replay',
     version: 'game-2026-12-29',
     date: '2026-12-29',
