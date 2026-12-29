@@ -223,6 +223,64 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-0917-hunt-chain',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:17：连续讨伐手记补明剧情战、退散与成功逃跑的计数边界',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 a192a1852「补明连续讨伐手记中剧情战、退散与成功逃跑的计数边界」整理。提交时间 2026-12-29 09:17:32（上海时间），改了 1 个文件，新增 1 行、删除 1 行。这三次 09:17 的本地提交尚未推送，远端同名分支仍停在 918ebf093。',
+    highlights: [
+      'json/static/systems/hunt_chain.json 的 guide 把「混合敌群、逃跑或战败中断」改为「混合敌群、成功逃跑或战败中断」。',
+      '原文「剧情、悬赏和首领战不参与。」改为「剧情、悬赏和首领战保留连胜，不计场次，也不消耗驱魔香。弱敌退散或驱魔香避战同样保留连胜。」',
+      'configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0917-shop-care',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:17：药店按战后补血缺口和批购预算填单',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 b9df55773「一代1231：药店按战后补血缺口和批购预算填单」整理。提交时间 2026-12-29 09:17:26（上海时间），改了 4 个文件，新增 60 行、删除 2 行。',
+    highlights: [
+      'shop_party_needs.gd 在开启战后补血且仍有缺口时，按现有库存、保留数、容量和预算计算可填的恢复药数量。批量订单会先扣除其他商品占用的金币。',
+      '可填数量大于当前草稿时出现填单按钮；预算或容量不足时保留原单。填单只写入草稿并定位货架，仍由玩家确认购买。需求或报价变化时要求重新打开队伍需求。',
+      'docs/PROJECT_SCHEDULE.md 新增 2026-12-29「一代桌面 · 一代1231 多窗口两分钟扩展」一行，排期校验和变为 d6035b6ba68785b9f94c254ed3abe03a0aa82953163d259520cf05d2fe55be51。',
+      'docs/GEN1_1231_PROGRESS.md 新增「2026-12-29 · 16 / 24 药店按战后补血缺口填单」。无窗口复测中，确认购买后恢复药 3→208，12441→1891 G；另一轮在其他商品改为 80 件后，旧报价被拒，重开按剩余预算仅填 8 瓶。记录写明未验窗口排版与整合版全流程。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0917-field-workbench',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:17：野外工坊追踪仅查询缺料，入库后更新缺口与制作提示',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 51bde7c30「野外工坊追踪仅查询缺料，入库即时更新缺口与制作提示」整理。提交时间 2026-12-29 09:17:18（上海时间），改了 2 个文件，新增 33 行、删除 10 行。',
+    highlights: [
+      'field_workbench.gd 连接库存变化。仅当当前配方的计划与预览不同时刷新，避免无关掉落冲掉地点提示或制作回执。',
+      '正在追踪的配方查询材料出没地点时，只查询仍缺的材料；已经不缺时刷新面板并返回。',
+      '材料已齐时，若成品空间不足，提示「成品空间不足，请减少份数。」，否则提示「材料已齐，可在合成页确认制作。」',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-2329-title-commit',
     version: 'game-2026-12-28',
     date: '2026-12-28',
