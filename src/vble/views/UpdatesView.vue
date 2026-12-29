@@ -223,6 +223,82 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-0943-wave-intermission',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:43：波间整备核对手记、周目与实时轮换资格，拒绝旧面板换人',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 f8eb6fc1b「波间整备核对手记、周目与实时轮换资格，拒绝旧面板换人」整理。提交时间 2026-12-29 09:43:49（上海时间），改了 1 个文件，新增 9 行、删除 1 行。截至本次核对，该分支领先远端 20 个提交，尚未推送，远端同名分支仍停在 918ebf093。',
+    highlights: [
+      '波间整备在就绪时记下当时的手记和周目。核对是否仍是本场战斗时，周目变化或手记已被替换都会返回否。',
+      '确认轮换并继续时，会再读当前遭遇的 allow_party_rotation。注释写明同一遭遇可原地撤销轮换资格，不能只信任建窗时的开关。出场与入场选择控件也必须仍然有效。',
+      'configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0941-battle-shortcuts',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:41：战斗快捷绑定与指令记忆核验本场手记和队伍，拒绝跨档旧操作',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 a92dc583f「战斗快捷绑定与指令记忆核验本场手记和队伍，拒绝跨档旧操作」整理。提交时间 2026-12-29 09:41:38（上海时间），改了 2 个文件，新增 24 行、删除 3 行。该提交之后还有波间整备的本地提交，见同日稍后的记录。',
+    highlights: [
+      '道具页就绪时记下当时的队伍运行态、手记和周目。注释写明快捷栏归属整场战斗，换波和换人仍用同一份手记，切档后旧输入永久失效。',
+      '绑定快捷键、记住手动指令、召回条目和战斗指令召回，都会先核对本场快捷栏。魔法分类下绑定还要求当前角色等于切到该模式时记下的角色。',
+      'configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0940-hub-exit-refresh',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:40：研习院和公会大厅退场时取消子面板延迟刷新，避免访问已释放控件',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 6d94ea2b4「研习院和公会大厅退场时取消子面板延迟刷新，避免访问已释放控件」整理。提交时间 2026-12-29 09:40:45（上海时间），改了 4 个文件，新增 27 行、删除 22 行。其后还有战斗快捷栏的本地提交，见同日稍后的记录。',
+    highlights: [
+      '研习院和公会大厅改为由大厅自身延迟派发子面板退出后的刷新。注释写明同帧退场时随大厅撤销，避免延迟闭包再访问已释放的卡片和标签。',
+      '台账新增「2026-12-29 · 09:40 上海时间 · 两院退场和分组验收」。04 记录自然档公会入口结算、重启读取与防重通过，并写明同时退出大厅与子面板会调用已释放控件，修改后单独关闭子面板均刷新一次，同时退出均不再刷新。',
+      '同一台账还记录 15 的换装试穿与晋阶专项、20 的救援后返程，以及 25 的转职后治疗术与旧档收藏按钮拦截。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0939-magic-favorite-book',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:39：魔法收藏绑定打开时的手记，阻止换档后旧行改写新档',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 0c33ee6e3「魔法收藏绑定打开时的手记，阻止换档后旧行改写新档」整理。提交时间 2026-12-29 09:39:09（上海时间），改了 1 个文件，新增 6 行、删除 2 行。该提交之后还有两院退场和战斗快捷栏的本地提交，见同日稍后的记录。',
+    highlights: [
+      '魔法页在就绪时记下当时的 journey_log。注释写明读档可保留同一队伍容器，旧页收藏不能落到替换后的手记。',
+      '切换收藏时，若打开时记下的手记已不是当前手记，或收藏来源已变化，则直接返回。写入前再核对一次，收藏写入打开时记下的手记。',
+      '该提交只改了 gdscripts/scene/ui/partyMenu/magic_page.gd，docs/ 没有随这次提交变动。configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-0936-daily-contract',
     version: 'game-2026-12-29',
     date: '2026-12-29',
