@@ -223,6 +223,248 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-0936-daily-contract',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:36：公会每日委托校验当日清单，并修复换档发错星尘和旧面板派遣',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 d0b1d5408「公会每日委托校验当日清单，修复换档发错星尘和旧面板派遣」整理。提交时间 2026-12-29 09:36:07（上海时间），改了 3 个文件，新增 27 行、删除 4 行。截至本次核对，该分支领先远端 16 个提交，尚未推送，远端同名分支仍停在 918ebf093。',
+    highlights: [
+      '不在当日清单中的委托会被拒绝。结算时先保存委托状态并加星尘，再加金币，避免金币通知同步读档后把星尘发给新档。',
+      '每日委托面板记录打开时的档案。切档后旧面板关闭，旧的战术和派遣按钮不再替另一队接单。',
+      '台账记录自然 ch11_eight_rifts 存档副本连按两次仅得 380 G、11 星尘，另起进程读回 485 G、51 星尘。29 的 018、020 在预置前置后连续投递及冷读通过，待自然解锁。',
+      'configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0935-upstream-minimap',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:35：救援后在展开的小地图标出已开放的逆流出口和距离',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 dac9be380「救援后在展开的小地图标出已开放的逆流出口和距离」整理。提交时间 2026-12-29 09:35:25（上海时间），改了 1 个文件，新增 27 行、删除 2 行。其后还有每日委托的本地提交，见同日稍后的记录。',
+    highlights: [
+      '非之世界在通往 restored_world 的终章路线已打开后，展开的小地图会标出 ToRestored。出口仍须核对可见性、碰撞和锁自身是否显示。',
+      '附近地标原先不列出门牌未显示的出口；已开放的逆流出口即使门牌只在近处显示，也会列入，从而可以显示距离。',
+      'configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0934-equipment-hints',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:34：换装与试穿显示本人套装件数、已激活效果和专属装备胜场成长',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 7cd5f3beb「换装与试穿显示本人套装件数、已激活效果和专属装备胜场成长」整理。提交时间 2026-12-29 09:34:49（上海时间），改了 3 个文件，新增 52 行、删除 9 行。',
+    highlights: [
+      '换装页在候选说明前显示当前角色的套装件数和已激活效果，以及专属装备的胜场与成长状态。零胜和封顶也显示，阈值与荣誉页相同。',
+      '试穿对比按候选装备投影后的穿着列出同样的提示。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0933-nil-return',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:33：补齐非之世界封路、裂口救援与南侧逆流返程提示',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 dac9b91ed「补齐非之世界封路、裂口救援与南侧逆流返程提示」整理。提交时间 2026-12-29 09:33:27（上海时间），改了 1 个文件，新增 10 行、删除 1 行。其后还有换装提示与小地图出口的本地提交，见同日稍后的记录。',
+    highlights: [
+      'expedition_progress.gd 在非之世界已封路、且通往 restored_world 的终章路线尚未打开时，追加「来路已封 · 」加上当前主线步骤文字。太阳之影未完成时取 ch12_sun_shadow，已完成时取 ch12_twins_saved。',
+      '终章封路后，若出口是 ToRestored 且目标是 restored_world，标题前加上「南侧石桥」，并允许这条逆向出口进入返程提示。',
+      'configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0932-search-atlas',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:32：全域搜索和装备图谱读档后重建目录，并拦截旧档收藏和鉴赏',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 6ceaf052d「全域搜索和装备图谱读档重建目录，保留筛选并拦截旧档收藏和鉴赏」整理。提交时间 2026-12-29 09:32:43（上海时间），改了 2 个文件，新增 65 行。',
+    highlights: [
+      '全域搜索和装备图谱记下打开时的剧情旗表、队伍运行态和周目。来源已变时，选择、筛选、翻页、收藏、鉴赏和领奖不再执行。',
+      '切档后沿用原筛选条件，按新档重建目录，页码回到 0，并清空选中项和详情滚动。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0932-cold-read',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:32：核对导航双槽、两院领奖与探索冷读进度',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 b99a90381「一代1231：核对导航双槽、两院领奖与探索冷读进度」整理。提交时间 2026-12-29 09:32:12（上海时间），改了 1 个文件，新增 12 行、删除 6 行。',
+    highlights: [
+      '台账把 01 记为体验中心入口、同帧保护与双槽冷读通过，待自然流程验收；02 记为结算及跨档专项通过，待自然战斗后返图打开速查；03 记为预置资格领奖、重载及防重通过，待从零竞速与远征。',
+      '22 记为天气、预告与接触战斗场景通过，待完整战斗。28 记为三镇残图、机关、三泉鱼获与暗门专项冷读通过，待全程自然探索。29 补记 018、020 分段实景冷读通过，待连续实走。',
+      '09:31 记录写明导航按槽索引 0→1→0 冷读后篇章与勾选正确。开拓者铜印受金币通知重入时，原发 700 G、40 星尘，修后单领和批领只结算一次。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0930-memoir',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:30：回忆墙与名录切档后重建，阻止旧短句和领奖写入新档',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 5fca6cebf「回忆墙与名录切档重建，阻止旧短句和领奖操作写入新档」整理。提交时间 2026-12-29 09:30:34（上海时间），改了 3 个文件，新增 46 行、删除 7 行。',
+    highlights: [
+      '新增 qol_v1_memoir_session.gd。名录和回忆墙的按钮、草稿及领奖反馈只属于打开时的档案。',
+      '切档后若菜单仍在原场景，关闭旧页并按原打开函数重建，避免旧控件的延迟信号写入新档。',
+      '回忆墙的切换瞬间、星级、推荐短句、保存短句、点亮领奖、复制和全亮礼赞，在来源已变时直接返回。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0929-compass',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:29：主线导航仪切档时重定位篇章，并拦截旧档备战操作',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 7dbacc9e4「主线导航仪切档时重定位篇章并拦截旧档备战操作」整理。提交时间 2026-12-29 09:29:52（上海时间），改了 2 个文件，新增 23 行、删除 1 行。',
+    highlights: [
+      '导航仪记录打开时的剧情旗表、队伍运行态和周目。切档后，篇章按钮、备战勾选、精简模式和自动扫描不再改写新档。',
+      '切档且面板仍打开时，下一帧把篇章改回当前存档的主线阶段，并提示「已按当前存档更新主线阶段与备战清单。」',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0928-medal-receipt',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:28：公会勋章先记收据，防止金币通知重入重复发奖',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 ed2e92bf2「公会勋章单领和一键领取先记收据，防止金币通知重入重复发奖」整理。提交时间 2026-12-29 09:28:15（上海时间），改了 1 个文件，新增 9 行、删除 6 行。',
+    highlights: [
+      'guild_chronicle_system.gd 新增 _commit_medals：先保存已领勋章和称号，再加星尘，最后加金币。',
+      '单领和一键领取都改为先记下收据，再发放奖励，避免金币通知同步再次领奖或读档后回写旧档。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0927-group-handoff',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:27：记录双复苏药配单与四组专项验收进度',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 89a312b2f「一代1231：记录双复苏药配单与四组专项验收进度」整理。提交时间 2026-12-29 09:27:16（上海时间），改了 1 个文件，新增 6 行。',
+    highlights: [
+      '台账新增「2026-12-29 · 09:27 上海时间 · 分组交接」。隔离测试把世界树露水加入临时货架后，草稿已有 1 件露水时，F5 只填 1 件不死鸟之尾，重开两种都不再建议添购，12441 G 不变。记录写明未测试双药成交与窗口布局。',
+      '02 青魔法速查的模拟受招、胜利结算、筛选、跨档与关闭清理通过，待自然战斗返图。22 预报与接触战斗数据专项一致；当时退出出现战斗资源错误，待区分原因。',
+      '29 分别完成 018、020 交付，50、100 点，各 1 枚印花，待重启及连续路线。30 自然路线 35 层补给、34 层中断冷读，余 4659000、首访两件。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0925-roaming-boss',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:25：巡游首领接触时保留预告队序和领队等级加成',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 06273f722「巡游首领接触时保留预告队序和领队等级加成」整理。提交时间 2026-12-29 09:25:20（上海时间），改了 2 个文件，新增 17 行、删除 4 行。',
+    highlights: [
+      '接触巡游首领时沿用预告顺序，不再按图鉴顺序替换领队。预告中的首领若已不可用，则撤销该次遭遇。',
+      '只固定标记已展示的领队等级加成。跨区接触仍按当地等级重算。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0925-blue-magic',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:25：青魔法速查随战后书库与切档刷新，并拦截旧档收藏及预演',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 da6becb38「青魔法速查随战后书库与切档刷新，拦截旧档收藏及预演」整理。提交时间 2026-12-29 09:25:17（上海时间），改了 1 个文件，新增 22 行。',
+    highlights: [
+      '速查打开期间比较队伍、剧情旗表、周目和青魔法书库。战斗结算直接替换书库时也会刷新，并提示「已按当前档案更新研习记录和收藏。」',
+      '收藏和预演在来源已不是当前档案、按钮已禁用或面板正在关闭时直接返回。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0925-revive-fill',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:25：药店按倒地人数和现有订单补齐随身复苏药',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 f2b24c76b「一代1231：按倒地人数和现有订单补齐随身复苏药，记录四窗口接续」整理。提交时间 2026-12-29 09:25:14（上海时间），改了 4 个文件，新增 53 行、删除 10 行。',
+    highlights: [
+      '队伍需求在仍有复苏缺口时，为可购买的随身复苏药增加填单按钮。批量订单会扣除其他随身复苏药草稿，避免同一缺口填两遍，并为其他商品预留金币。',
+      '填单只写入草稿，仍由玩家确认购买。报价变化时提示重新打开队伍需求。',
+      '排期新增「一代桌面 · 一代1231 四窗口定时接续」。台账记录隔离药店中两人倒地后变为一人，旧报价失效，重新填入不死鸟之尾 1 件，确认后 12441→11641 G。未验双复苏药同店及窗口排版。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-0917-hunt-chain',
     version: 'game-2026-12-29',
     date: '2026-12-29',
