@@ -1449,3 +1449,34 @@ button:not(.n-button):active:not(:disabled) {
     -webkit-text-fill-color: #ffffff !important;
   }
 }
+
+/* 首页顶栏搜索框：暗色模式下占位文字 rgba(255,255,255,0.38) 在 #121824 上约 3.56:1，提亮到 #94a3b8。 */
+@media (prefers-color-scheme: dark) {
+  header .n-input .n-input__placeholder {
+    color: #94a3b8 !important;
+  }
+}
+
+/* 右侧快捷栏「游戏下载」标签：amber-600 (#d97706) 在白色栏底上约 3.18:1，加深为 amber-800。 */
+aside[aria-label="右侧快捷功能悬浮栏"] .bg-white span.text-amber-600 {
+  color: #92400e !important;
+}
+
+/* VBLE 顶栏「搜寻」及移动端搜索按钮：深色底 + 浅色文字，亮暗模式通用 */
+header[class~="z-[1000]"] .n-button.n-button--primary-type.n-button--secondary:not(.n-button--disabled) {
+  background-color: #1e3a8a !important;
+}
+header[class~="z-[1000]"] .n-button.n-button--primary-type.n-button--secondary:not(.n-button--disabled),
+header[class~="z-[1000]"] .n-button.n-button--primary-type.n-button--secondary:not(.n-button--disabled) .n-button__content {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* 首页顶栏品牌标识 */
+header[class~="z-50"] a[href="#/"] [class~="from-blue-500"]:has(> span.tracking-tighter) {
+  background-image: linear-gradient(to bottom right, #1d4ed8, #4338ca) !important;
+}
+header[class~="z-50"] a[href="#/"] [class~="from-blue-500"] > span.tracking-tighter {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
