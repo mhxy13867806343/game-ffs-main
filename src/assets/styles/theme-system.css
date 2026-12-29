@@ -1484,3 +1484,19 @@ header[class~="z-50"] a[href="#/"] [class~="from-blue-500"] > span.tracking-tigh
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+/* 属性页怪物元素矩阵「土」：text-amber-500 在亮色模式下被映射为白底的 slate-900/80 卡片上约 2.14:1，加深为 amber-800。 */
+@media (prefers-color-scheme: light) {
+  .attributes-page span.text-amber-500 {
+    color: #92400e !important;
+    -webkit-text-fill-color: #92400e !important;
+  }
+}
+
+/* 顶栏导航当前页角标：暗色模式下 amber-400 叠在 amber-500/25 与当前项 cyan-400/25 底色上约 4.37:1，提亮为 amber-200。 */
+@media (prefers-color-scheme: dark) {
+  a.nav-item > span[class~="bg-amber-500/25"] {
+    color: #fde68a !important;
+    -webkit-text-fill-color: #fde68a !important;
+  }
+}
