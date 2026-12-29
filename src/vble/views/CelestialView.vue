@@ -103,8 +103,8 @@
             <template #icon><span>🌌</span></template>
             前往星体演算沙盘
           </n-button>
-          <router-link to="/vble/dungeons">
-            <n-button size="medium" round tertiary>
+          <router-link custom to="/vble/dungeons" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round tertiary class="vble-nav-link">
               查看迷宫秘境
             </n-button>
           </router-link>

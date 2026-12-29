@@ -18,10 +18,8 @@
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 self-start xl:self-auto xl:max-w-[460px] xl:justify-end">
-          <router-link to="/vble"><n-button type="info" size="medium" round secondary>← 返回一代首页</n-button></router-link>
-          <a href="https://api.tinyaii.cn/" target="_blank" rel="noopener noreferrer" class="no-underline">
-            <n-button size="medium" round quaternary>TinyAI 接口站 ↗</n-button>
-          </a>
+          <router-link custom to="/vble" v-slot="{ href, navigate, isExactActive }"><n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="info" size="medium" round secondary class="vble-nav-link">← 返回一代首页</n-button></router-link>
+          <n-button tag="a" href="https://api.tinyaii.cn/" target="_blank" rel="noopener noreferrer" size="medium" round quaternary class="no-underline vble-nav-link">TinyAI 接口站 ↗</n-button>
         </div>
       </div>
     </div>

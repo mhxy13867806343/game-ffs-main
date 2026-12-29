@@ -1,8 +1,8 @@
 <template>
   <div class="home-portal space-y-8 md:space-y-10">
     <!-- 顶部单机发布广播条 -->
-    <div class="portal-marquee flex items-center justify-between px-3 md:px-4 py-2 bg-gradient-to-r from-amber-950/40 via-purple-950/50 to-cyan-950/40 border-y border-amber-500/20 text-xs">
-      <div class="flex items-center gap-2 overflow-hidden">
+    <div class="portal-marquee flex items-center justify-between gap-3 px-3 md:px-4 py-2 bg-gradient-to-r from-amber-950/40 via-purple-950/50 to-cyan-950/40 border-y border-amber-500/20 text-xs">
+      <div class="flex items-center gap-2 min-w-0 overflow-hidden">
         <span class="px-2 py-0.5 rounded bg-red-600 text-white font-bold text-[10px] md:text-[11px] animate-pulse flex-shrink-0">RELEASE</span>
         <span class="text-amber-300 font-semibold flex-shrink-0">【v2.2.372 全域{{ whitepapersList.length }}卷契约总成版】</span>
         <span class="text-gray-300 truncate text-[11px] md:text-xs">
@@ -463,8 +463,8 @@
               <n-button type="default" size="small" secondary @click="router.push('/vble/jobs')">
                 转职继承树
               </n-button>
-              <router-link :to="'/vble/characters/' + activeHero.id">
-                <n-button type="warning" size="small" secondary>
+              <router-link custom :to="'/vble/characters/' + activeHero.id" v-slot="{ href, navigate, isExactActive }">
+                <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="warning" size="small" secondary class="vble-nav-link">
                   <template #icon><span>📖</span></template>
                   查看独立档案 →
                 </n-button>
@@ -953,8 +953,8 @@
             <span>🏛️</span> {{ allSubsystems.length }} 大游戏机制沙盘与子系统全矩阵
           </h2>
         </div>
-        <router-link to="/vble/docs">
-          <n-button size="small" round secondary type="warning">
+        <router-link custom to="/vble/docs" v-slot="{ href, navigate, isExactActive }">
+          <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" round secondary type="warning" class="vble-nav-link">
             <template #icon><span>📜</span></template>
             {{ whitepapersList.length }} 卷架构白皮书
           </n-button>

@@ -3,8 +3,8 @@
     <!-- 顶部导航与面包屑 -->
     <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-slate-900/90 border border-slate-700 shadow-lg">
       <div class="flex flex-wrap items-center gap-x-3 gap-y-2 min-w-0">
-        <router-link to="/vble/docs">
-          <n-button type="info" round secondary size="medium">
+        <router-link custom to="/vble/docs" v-slot="{ href, navigate, isExactActive }">
+          <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="info" round secondary size="medium" class="vble-nav-link">
             <template #icon><span>←</span></template>
             返回白皮书索引
           </n-button>
@@ -21,23 +21,16 @@
         </span>
       </div>
       <div class="wp-header-actions flex flex-wrap items-center gap-2 min-w-0 max-w-full">
-        <router-link v-if="doc?.relatedRoute" :to="doc.relatedRoute.path">
-          <n-button size="small" round secondary type="success">
+        <router-link custom v-if="doc?.relatedRoute" :to="doc.relatedRoute.path" v-slot="{ href, navigate, isExactActive }">
+          <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" round secondary type="success" class="vble-nav-link">
             <template #icon><span>{{ doc.relatedRoute.icon }}</span></template>
             直达业务工坊: {{ doc.relatedRoute.label }}
           </n-button>
         </router-link>
-        <a
-          v-for="e in docEntryLinks"
-          :key="e.href"
-          :href="e.href"
-          class="inline-flex"
-        >
-          <n-button class="wp-action-entry" size="small" round secondary type="info">
+        <n-button tag="a" v-for="e in docEntryLinks" :key="e.href" :href="e.href" class="wp-action-entry inline-flex vble-nav-link" size="small" round secondary type="info">
             <template #icon><span>🔗</span></template>
             文中入口: {{ e.shortLabel }}
           </n-button>
-        </a>
         <n-button class="wp-action-copy" size="small" round secondary type="warning" @click="copyMarkdown">
           <template #icon><span>📋</span></template>
           复制全文 Markdown
@@ -54,8 +47,8 @@
       <div class="text-4xl mb-3">⚠️</div>
       <h2 class="text-xl font-bold text-white mb-2">未找到指定白皮书卷册</h2>
       <p class="text-sm text-slate-300 mb-4">该白皮书 ID 不在当前网页归档中，请从白皮书目录重新进入。</p>
-      <router-link to="/vble/docs">
-        <n-button type="primary" round>返回白皮书全景目录</n-button>
+      <router-link custom to="/vble/docs" v-slot="{ href, navigate, isExactActive }">
+        <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="primary" round class="vble-nav-link">返回白皮书全景目录</n-button>
       </router-link>
     </div>
 
@@ -291,16 +284,16 @@
         <!-- 底部翻卷导航 -->
         <div class="wp-prev-next mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <router-link v-if="prevDoc" :to="'/vble/docs/' + prevDoc.code">
-              <n-button round secondary type="info" size="medium">
+            <router-link custom v-if="prevDoc" :to="'/vble/docs/' + prevDoc.code" v-slot="{ href, navigate, isExactActive }">
+              <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" round secondary type="info" size="medium" class="vble-nav-link">
                 <template #icon><span>←</span></template>
                 上一卷: VOL.{{ String(prevDoc.volume).padStart(2, '0') }} {{ prevDoc.title.split('(')[0].trim() }}
               </n-button>
             </router-link>
           </div>
           <div>
-            <router-link v-if="nextDoc" :to="'/vble/docs/' + nextDoc.code">
-              <n-button round secondary type="primary" size="medium">
+            <router-link custom v-if="nextDoc" :to="'/vble/docs/' + nextDoc.code" v-slot="{ href, navigate, isExactActive }">
+              <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" round secondary type="primary" size="medium" class="vble-nav-link">
                 下一卷: VOL.{{ String(nextDoc.volume).padStart(2, '0') }} {{ nextDoc.title.split('(')[0].trim() }}
                 <template #icon><span>→</span></template>
               </n-button>

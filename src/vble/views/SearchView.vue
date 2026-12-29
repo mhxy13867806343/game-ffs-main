@@ -52,8 +52,8 @@
             <template #icon><span>🕸️</span></template>
             关联图谱沙盘
           </n-button>
-          <router-link to="/vble">
-            <n-button size="medium" round tertiary>
+          <router-link custom to="/vble" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round tertiary class="vble-nav-link">
               返回游戏首页
             </n-button>
           </router-link>

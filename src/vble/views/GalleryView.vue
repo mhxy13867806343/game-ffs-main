@@ -75,8 +75,8 @@
             <template #icon><span>✨</span></template>
             前往粒子着色器沙盘
           </n-button>
-          <router-link to="/vble/news">
-            <n-button size="medium" round tertiary>
+          <router-link custom to="/vble/news" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round tertiary class="vble-nav-link">
               查看开发日志
             </n-button>
           </router-link>

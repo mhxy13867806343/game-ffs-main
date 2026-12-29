@@ -20,17 +20,17 @@
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 self-start xl:self-auto xl:max-w-[460px] xl:justify-end">
-          <router-link to="/vble/v2">
-            <n-button type="primary" size="medium" round class="shadow-md font-bold">
+          <router-link custom to="/vble/v2" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="primary" size="medium" round class="shadow-md font-bold vble-nav-link">
               <template #icon><span>🚀</span></template>
               前往二代页面 →
             </n-button>
           </router-link>
-          <router-link to="/vble/updates">
-            <n-button type="info" size="medium" round secondary>更新日志</n-button>
+          <router-link custom to="/vble/updates" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="info" size="medium" round secondary class="vble-nav-link">更新日志</n-button>
           </router-link>
-          <router-link to="/vble">
-            <n-button size="medium" round tertiary>返回一代首页</n-button>
+          <router-link custom to="/vble" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round tertiary class="vble-nav-link">返回一代首页</n-button>
           </router-link>
         </div>
       </div>
@@ -972,8 +972,8 @@
         <div class="text-base font-bold text-white">🚀 二代《星海方舟》</div>
         <p class="text-xs text-gray-300 mt-1">一代结局 300 年后的独立篇章，已有独立预告页面。</p>
       </div>
-      <router-link to="/vble/v2">
-        <n-button type="primary" round class="font-bold">跳转到二代页面 →</n-button>
+      <router-link custom to="/vble/v2" v-slot="{ href, navigate, isExactActive }">
+        <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="primary" round class="font-bold vble-nav-link">跳转到二代页面 →</n-button>
       </router-link>
     </section>
   </div>

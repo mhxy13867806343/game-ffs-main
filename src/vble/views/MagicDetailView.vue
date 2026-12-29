@@ -2,8 +2,8 @@
   <div class="magic-detail-page p-3 sm:p-6 max-w-6xl mx-auto space-y-6 text-slate-100">
     <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-slate-900/90 border border-slate-700 shadow-lg">
       <div class="flex flex-wrap items-center gap-3 min-w-0">
-        <router-link to="/vble/items">
-          <n-button type="info" round secondary size="medium">
+        <router-link custom to="/vble/items" v-slot="{ href, navigate, isExactActive }">
+          <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="info" round secondary size="medium" class="vble-nav-link">
             <template #icon><span>←</span></template>
             返回道具大典
           </n-button>
@@ -26,8 +26,8 @@
       <div class="text-4xl mb-3" aria-hidden="true">⚠️</div>
       <h2 class="text-xl font-bold text-white mb-2">未找到指定魔法档案</h2>
       <p class="text-sm text-slate-300 mb-4">该魔法 ID 不在当前网页归档中，请从道具大典的魔法列表重新进入。</p>
-      <router-link to="/vble/items">
-        <n-button type="primary" round>返回道具总览</n-button>
+      <router-link custom to="/vble/items" v-slot="{ href, navigate, isExactActive }">
+        <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="primary" round class="vble-nav-link">返回道具总览</n-button>
       </router-link>
     </div>
 

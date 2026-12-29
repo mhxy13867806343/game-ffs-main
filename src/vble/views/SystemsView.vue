@@ -20,18 +20,18 @@
         <n-button size="small" type="info" secondary @click="scrollToMultithreadStudio">
           🧵 跨线程沙盒工坊
         </n-button>
-        <router-link to="/vble/docs/08_SYSTEM_ARCHITECTURE">
-          <n-button size="small" type="primary" secondary>
+        <router-link custom to="/vble/docs/08_SYSTEM_ARCHITECTURE" v-slot="{ href, navigate, isExactActive }">
+          <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" type="primary" secondary class="vble-nav-link">
             📖 系统架构白皮书 (VOL.08)
           </n-button>
         </router-link>
-        <router-link to="/vble/docs/25_MASTER_GAME_DESIGN_DOCUMENT">
-          <n-button size="small" type="warning" secondary>
+        <router-link custom to="/vble/docs/25_MASTER_GAME_DESIGN_DOCUMENT" v-slot="{ href, navigate, isExactActive }">
+          <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" type="warning" secondary class="vble-nav-link">
             🏛️ 游戏设计总纲 (VOL.25)
           </n-button>
         </router-link>
-        <router-link to="/vble/updates">
-          <n-button size="small" type="info" secondary>
+        <router-link custom to="/vble/updates" v-slot="{ href, navigate, isExactActive }">
+          <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" type="info" secondary class="vble-nav-link">
             🔄 查看最新开发日志
           </n-button>
         </router-link>

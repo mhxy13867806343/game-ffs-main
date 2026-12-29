@@ -15,7 +15,7 @@
       </router-link>
 
       <!-- 搜索框 -->
-      <div class="flex-1 max-w-md hidden sm:block">
+      <div class="flex-1 min-w-0 max-w-md hidden sm:block">
         <n-input
           :value="modelValue"
           size="small"
@@ -31,8 +31,8 @@
       </div>
 
       <!-- 右侧统计 -->
-      <div class="flex items-center gap-2">
-        <span class="text-xs text-gray-400 bg-[#121824] border border-[#1e273a] px-3 py-1 rounded-full">
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="text-xs text-gray-400 bg-[#121824] border border-[#1e273a] px-3 py-1 rounded-full whitespace-nowrap">
           <span class="text-blue-400 font-bold font-mono">{{ totalGames }}</span> 款游戏 ·
           <span class="text-emerald-400 font-bold font-mono">{{ totalDocs }}</span> 篇文档
         </span>

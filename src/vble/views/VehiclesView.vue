@@ -97,14 +97,14 @@
             <template #icon><span>🧭</span></template>
             VOL.06 地形停靠与状态机
           </n-button>
-          <router-link to="/vble/docs/06_TRAVEL_VEHICLES">
-            <n-button size="medium" round secondary type="warning" class="shadow-md">
+          <router-link custom to="/vble/docs/06_TRAVEL_VEHICLES" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round secondary type="warning" class="shadow-md vble-nav-link">
               <template #icon><span>📖</span></template>
               载具矩阵白皮书 (VOL.06)
             </n-button>
           </router-link>
-          <router-link to="/vble/scenes">
-            <n-button size="medium" round tertiary>
+          <router-link custom to="/vble/scenes" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round tertiary class="vble-nav-link">
               查看世界地图
             </n-button>
           </router-link>
@@ -634,8 +634,8 @@
         <div class="pt-4 mt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 flex-wrap">
           <span class="text-[11px] text-gray-500">分类: {{ veh.category }}</span>
           <div class="flex items-center gap-2">
-            <router-link :to="'/vble/vehicles/' + veh.id">
-              <n-button size="tiny" round secondary type="info">
+            <router-link custom :to="'/vble/vehicles/' + veh.id" v-slot="{ href, navigate, isExactActive }">
+              <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" round secondary type="info" class="vble-nav-link">
                 独立档案 →
               </n-button>
             </router-link>

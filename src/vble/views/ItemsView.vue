@@ -306,8 +306,8 @@
           </div>
 
           <div class="pt-2 mt-1 border-t border-slate-800/80 flex justify-end">
-            <router-link :to="'/vble/items/' + item.id">
-              <n-button size="tiny" round secondary type="info">
+            <router-link custom :to="'/vble/items/' + item.id" v-slot="{ href, navigate, isExactActive }">
+              <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" round secondary type="info" class="vble-nav-link">
                 独立档案 →
               </n-button>
             </router-link>
@@ -348,8 +348,8 @@
           </div>
 
           <div class="pt-2 mt-1 border-t border-slate-800/80 flex justify-end">
-            <router-link :to="'/vble/armors/' + armor.id">
-              <n-button size="tiny" round secondary type="warning">
+            <router-link custom :to="'/vble/armors/' + armor.id" v-slot="{ href, navigate, isExactActive }">
+              <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" round secondary type="warning" class="vble-nav-link">
                 独立档案 →
               </n-button>
             </router-link>
@@ -380,8 +380,8 @@
           <p class="text-gray-300 leading-relaxed">{{ m.effect }}</p>
 
           <div class="pt-2 mt-1 border-t border-slate-800/80 flex justify-end">
-            <router-link :to="'/vble/magic/' + m.id">
-              <n-button size="tiny" round secondary type="error">
+            <router-link custom :to="'/vble/magic/' + m.id" v-slot="{ href, navigate, isExactActive }">
+              <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" round secondary type="error" class="vble-nav-link">
                 独立档案 →
               </n-button>
             </router-link>
@@ -1461,11 +1461,11 @@
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <router-link to="/vble/docs/05_EQUIPMENT_ECONOMY">
-            <n-button size="small" type="success" secondary round>📖 VOL.05 调合白皮书</n-button>
+          <router-link custom to="/vble/docs/05_EQUIPMENT_ECONOMY" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" type="success" secondary round class="vble-nav-link">📖 VOL.05 调合白皮书</n-button>
           </router-link>
-          <router-link to="/vble/docs/04_JOB_SYSTEM">
-            <n-button size="small" type="info" secondary round>📘 VOL.04 青魔法专卷</n-button>
+          <router-link custom to="/vble/docs/04_JOB_SYSTEM" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" type="info" secondary round class="vble-nav-link">📘 VOL.04 青魔法专卷</n-button>
           </router-link>
         </div>
       </div>

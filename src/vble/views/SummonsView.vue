@@ -75,8 +75,8 @@
             <template #icon><span>✨</span></template>
             前往神明降临工坊
           </n-button>
-          <router-link to="/vble/jobs">
-            <n-button size="medium" round tertiary>
+          <router-link custom to="/vble/jobs" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round tertiary class="vble-nav-link">
               查看召唤师职业
             </n-button>
           </router-link>
@@ -194,8 +194,8 @@
         <div class="pt-4 mt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
           <span class="text-[11px] font-mono text-cyan-300 font-bold">ID: {{ s.id }}</span>
           <div class="flex items-center gap-2">
-            <router-link :to="'/vble/summons/' + s.id">
-              <n-button size="small" type="warning" round secondary class="shadow-sm">
+            <router-link custom :to="'/vble/summons/' + s.id" v-slot="{ href, navigate, isExactActive }">
+              <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" type="warning" round secondary class="shadow-sm vble-nav-link">
                 <template #icon><span>🐉</span></template>
                 查看契约档案 →
               </n-button>
@@ -1765,11 +1765,11 @@
           </p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <router-link to="/vble/docs/04_JOB_SYSTEM">
-            <n-button size="small" type="primary" secondary round>📘 VOL.04 职业白皮书</n-button>
+          <router-link custom to="/vble/docs/04_JOB_SYSTEM" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" type="primary" secondary round class="vble-nav-link">📘 VOL.04 职业白皮书</n-button>
           </router-link>
-          <router-link to="/vble/docs/07_SIDEQUESTS_SECRETS">
-            <n-button size="small" type="info" secondary round>📗 VOL.07 支线白皮书</n-button>
+          <router-link custom to="/vble/docs/07_SIDEQUESTS_SECRETS" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" type="info" secondary round class="vble-nav-link">📗 VOL.07 支线白皮书</n-button>
           </router-link>
         </div>
       </div>

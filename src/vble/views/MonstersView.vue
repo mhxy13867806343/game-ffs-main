@@ -26,8 +26,8 @@
         <n-button size="tiny" type="warning" secondary @click="scrollToEcologyStudio">
           🌿 前往生态演化与基因突变工坊
         </n-button>
-        <router-link to="/vble/docs/27_CROSS_WORLD_BOSSES_AND_MONSTERS_SPEC">
-          <n-button size="tiny" type="info" secondary>
+        <router-link custom to="/vble/docs/27_CROSS_WORLD_BOSSES_AND_MONSTERS_SPEC" v-slot="{ href, navigate, isExactActive }">
+          <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" type="info" secondary class="vble-nav-link">
             📖 研读跨界魔物大典 (VOL.27)
           </n-button>
         </router-link>
@@ -78,11 +78,11 @@
           >
             <template #prefix><span>🔍</span></template>
           </n-input>
-          <router-link to="/vble/docs/17_CROSS_WORLD_BOSSES">
-            <n-button size="tiny" type="warning" secondary>VOL.17 跨界生态</n-button>
+          <router-link custom to="/vble/docs/17_CROSS_WORLD_BOSSES" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" type="warning" secondary class="vble-nav-link">VOL.17 跨界生态</n-button>
           </router-link>
-          <router-link to="/vble/docs/27_CROSS_WORLD_BOSSES_AND_MONSTERS_SPEC">
-            <n-button size="tiny" type="primary" secondary>VOL.27 全景大典</n-button>
+          <router-link custom to="/vble/docs/27_CROSS_WORLD_BOSSES_AND_MONSTERS_SPEC" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" type="primary" secondary class="vble-nav-link">VOL.27 全景大典</n-button>
           </router-link>
         </div>
       </div>
@@ -106,8 +106,8 @@
           </div>
           <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
             <span class="text-[10px] font-mono text-emerald-300 truncate">{{ ch.crossVolumeTag }}</span>
-            <router-link :to="ch.docPath">
-              <n-button size="tiny" type="info" secondary>{{ ch.docLabel }} →</n-button>
+            <router-link custom :to="ch.docPath" v-slot="{ href, navigate, isExactActive }">
+              <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" type="info" secondary class="vble-nav-link">{{ ch.docLabel }} →</n-button>
             </router-link>
           </div>
         </div>
@@ -1945,12 +1945,8 @@
             <span class="text-[10px] text-amber-400 font-mono">
               {{ m.exp }} EXP
             </span>
-            <router-link
-              v-if="hasBossTactic(m.id)"
-              :to="'/vble/bosses/' + m.id"
-              @click.stop
-            >
-              <n-button size="tiny" round secondary type="error">
+            <router-link custom v-if="hasBossTactic(m.id)" :to="'/vble/bosses/' + m.id" v-slot="{ href, navigate, isExactActive }">
+              <n-button tag="a" :href="href" @click.stop="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" round secondary type="error" class="vble-nav-link">
                 独立战术详单 →
               </n-button>
             </router-link>
@@ -2181,11 +2177,11 @@
             该目标已由王城酒馆看板立项通缉。完成特定阶段前置讨伐后可接取，击破后前往酒馆领赏员处一次性领取高额金币与专属神兵防具。
           </p>
           <div class="flex flex-wrap gap-2 pt-1">
-            <router-link to="/vble/boss-tactics">
-              <n-button size="tiny" type="warning" secondary>🛡️ 查看首领攻坚战术</n-button>
+            <router-link custom to="/vble/boss-tactics" v-slot="{ href, navigate, isExactActive }">
+              <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" type="warning" secondary class="vble-nav-link">🛡️ 查看首领攻坚战术</n-button>
             </router-link>
-            <router-link to="/vble/sidequests">
-              <n-button size="tiny" type="info" secondary>📜 查阅酒馆悬赏委托</n-button>
+            <router-link custom to="/vble/sidequests" v-slot="{ href, navigate, isExactActive }">
+              <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" type="info" secondary class="vble-nav-link">📜 查阅酒馆悬赏委托</n-button>
             </router-link>
           </div>
         </div>

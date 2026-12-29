@@ -85,25 +85,25 @@
             <template #icon><span>🌌</span></template>
             前往迷宫探秘沙盘
           </n-button>
-          <router-link to="/vble/docs/02_DUNGEON_TOPOLOGY">
-            <n-button size="medium" round secondary type="warning" class="shadow-md">
+          <router-link custom to="/vble/docs/02_DUNGEON_TOPOLOGY" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round secondary type="warning" class="shadow-md vble-nav-link">
               <template #icon><span>📖</span></template>
               地貌拓扑白皮书 (VOL.02)
             </n-button>
           </router-link>
-          <router-link to="/vble/docs/23_RUIN_METEOR_REEF">
-            <n-button size="medium" round secondary type="warning" class="shadow-md">
+          <router-link custom to="/vble/docs/23_RUIN_METEOR_REEF" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round secondary type="warning" class="shadow-md vble-nav-link">
               <template #icon><span>🌌</span></template>
               陨星之礁与远古遗迹 (VOL.23)
             </n-button>
           </router-link>
-          <router-link to="/vble/scenes">
-            <n-button size="medium" round tertiary>
+          <router-link custom to="/vble/scenes" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round tertiary class="vble-nav-link">
               世界区域风土
             </n-button>
           </router-link>
-          <router-link to="/vble">
-            <n-button size="medium" round tertiary>
+          <router-link custom to="/vble" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round tertiary class="vble-nav-link">
               返回首页
             </n-button>
           </router-link>
@@ -1131,8 +1131,8 @@
 
           <div class="flex justify-between items-center pt-2 border-t border-slate-800 relative z-10">
             <span class="text-xs text-rose-400 truncate max-w-[150px]">👹 {{ d.monsters }}</span>
-            <router-link :to="'/vble/dungeons/' + d.id" @click.stop>
-              <n-button size="tiny" type="info" round secondary class="shadow-sm">
+            <router-link custom :to="'/vble/dungeons/' + d.id" v-slot="{ href, navigate, isExactActive }">
+              <n-button tag="a" :href="href" @click.stop="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" type="info" round secondary class="shadow-sm vble-nav-link">
                 查看独立档案 →
               </n-button>
             </router-link>
