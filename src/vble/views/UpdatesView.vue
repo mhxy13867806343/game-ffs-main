@@ -223,6 +223,79 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-1019-twin-rescue-read',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 10:19：双子救援旁白按完整台词独立记读，保留瓦达开路的居民来源',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 65c18ff06「双子救援旁白按完整台词独立记读，保留瓦达开路的居民来源」整理。提交时间 2026-12-29 10:19:22（上海时间），改了 1 个文件，新增 5 行、删除 1 行。',
+    highlights: [
+      'finale_sequence.gd 在救援演出时按节拍和 intro 分开显示开场旁白，其余情况仍保留瓦达开路的居民来源。',
+      '注释写明开路首句来自仍在场的瓦达；救援演出开场是旁白，沿用无居民来源。救援旁白与进图开场同属一个节拍，按各自完整正文分开记读。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1019-enemy-list-center',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 10:19：战斗左下敌方名单按存活行数整体上下居中',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 f618f2aa2「战斗左下敌方名单按存活行数整体上下居中」整理。提交时间 2026-12-29 10:19:07（上海时间），改了 2 个文件，新增 4 行。',
+    highlights: [
+      '排期新增「一代桌面 · 战斗敌方名单上下居中」：左下角按当前存活名单整体居中，单行对齐右侧第三行。保留原行高、点击区域和大字滚动。',
+      '结果写明随敌人减少自动重排，保留目标编号，里程碑不变。代码注释写明名单未满时上下平分余量，大字模式溢出时仍从首行滚动。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1018-schedule-seven-batch2',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 10:18：排期更新 7 项独立功能校验结果，并新增扩展二批',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 工作区尚未提交的 docs/PROJECT_SCHEDULE.md 整理。文件修改时间 2026-12-29 10:18:16（上海时间），工作区校验和为 d23c375ba93c64ede71a8962a630038658f52320c3ebe397cde49067badbee1d。',
+    highlights: [
+      '此前已同步的「7 项独立功能与视听/性能打磨」状态，由「待跑全量自动化校验并记录结果」改为「已通过全部无头与 Python 自动化校验」。',
+      '新增「7 项独立功能扩展二批」，记录按键映射、F12 截图、迷你 BGM 随身听、资料馆深化、UI 皮肤、默认关闭的监视浮标和离线 HTML 百科。状态写明已完成并通过全部无头校验、三语 PO 262 条对齐与 RELEASE_GATES_AUDIT_PASSED。',
+      '这些排期改动仍未提交。configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1017-sun-shadow-farewell',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 10:17：太阳之影告别按战果与实际台词登记已读，保留跳过与单次返场',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 2c6d2416c「太阳之影告别按战果与实际台词登记已读，保留跳过与单次返场」整理。提交时间 2026-12-29 10:17:28（上海时间），改了 1 个文件，新增 2 行、删除 1 行。',
+    highlights: [
+      'sun_shadow_finale.gd 的告别对白改为按本次完整台词登记已读。注释写明两种战果与建队姓名都会改变告别正文。',
+      '原有说明仍写明跳过告别对白与自然读完都回到裂口，只由后续尾声页登记通关星。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-1012-crystal-chain-saves',
     version: 'game-2026-12-29',
     date: '2026-12-29',
