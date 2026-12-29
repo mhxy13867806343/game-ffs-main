@@ -223,6 +223,68 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-1215-experience-pins',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 12:15：阻止体验中心换档后旧星标覆盖新存档置顶列表',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 a1f2fdbed「阻止体验中心换档后旧星标覆盖新存档置顶列表，保留筛选和扩展字段」整理。提交时间 2026-12-29 12:15:25（上海时间），改了 1 个文件，新增 22 行、删除 5 行。',
+    highlights: [
+      'qol_experience_hub_menu.gd 的注释写明置顶属于当前手记，保留原筛选和搜索，每次建行都从这份手记读回列表。',
+      '每次重建列表时重新读取当前手记的置顶，并记下当时的剧情旗表。点击星标时，若旧行、面板或宿主已待删除，则直接返回。',
+      '若剧情旗表已变化，或当前置顶已和建行时读到的不同，则重建列表并返回，避免旧行的星标状态改动另一份手记。剧情变化时延迟重建，面板退出时断开连接。',
+      '此前进度记录写明 02 组体验中心跨档置顶仍为候选，等待原版与修复版对照。这次提交没有附带对照结果，不能据此写成对照已经通过。该提交尚未推送。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1212-shadow-supply-stations',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 12:12：记录影乡补给、随舰治疗和四处站点冷读验证',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 976986004「记录影乡补给、随舰治疗和四处站点冷读验证」整理。提交时间 2026-12-29 12:12:49（上海时间），改了 1 个文件，新增 5 行。',
+    highlights: [
+      'docs/GEN1_1231_PROGRESS.md 文末新增「2026-12-29 · 12:13 上海时间 · 影乡整备与站点复访」。',
+      '00 固定版 e5645b582 同档实走。古王遗都三胜，暗队两人 30→34 级，508→1023 G。海角镇购入 10 份生鱼片，库存 5→15，余 23 G。',
+      '两人黑暗，眼药仅一份，改走烬堡登舰。随舰医务员免费解除异常，HP 从 353、350 回满至各 509，MP 各 102，未消耗眼药。三次满槽确认后第 30 槽摘要依次为 b873ea18、ff32b240、55a3a212，重启已回到影乡。记录写明寄体胜局与第十章另计。',
+      '32 组石纹窟三层拓碑、永曜外垒三曜祭台、伊水村钟阵和双叉塔双顶专项冷读通过。02 组体验中心跨档置顶仍为候选，等待原版与修复版对照。未推送。',
+      'configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1207-schedule-devdatastudio',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 12:07：排期新增 DevDataStudio 全量测试、公式校准与「--」逻辑适配',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 工作区尚未提交的 docs/PROJECT_SCHEDULE.md 整理。文件修改时间 2026-12-29 12:07:41（上海时间），工作区校验和由 ea44450f71bbcec3093480b3017501841014d1f34847d8e9ba85afefd0b4143c 变为 c1d686b111f515226d9aa3a85621ef839257c4a3e026e20a19f1bebc30c2eb22。本地提交仍为 2ceaac5f3，没有新的提交。',
+    highlights: [
+      '文末新增一行「一代桌面 · DevDataStudio 全量测试、公式校准与 -- 逻辑适配」，负责人为 Antigravity。',
+      '该行写明定时巡检至 17:35，每 5 分钟一轮：核对 ItemData、EquipmentData 与 shop_page_trade.gd 原逻辑，并新增 DataStore.resolve_trade_state()。剧情、重要、不可买卖道具在表格与表单统一显示 --，且禁止误改。',
+      '按全仓 122 只怪物与 365 件装备实测回归弹性重构 formula_engine.py，修复 sell_price: orig 硬编码覆盖、通配符覆盖失效、reward/sell_price 反向误改，并新增 item 域与 QDoubleSpinBox。完成 3,799 份 JSON（18,436 条记录）逐条体检，以及模块 #1–#8 各 1,000 次压力测试全绿。',
+      '状态写明第 1 轮 #1–#8 全部 1000/1000 PASS；模块 #9–#24 与 .app 重打包由定时任务持续推进至 17:35。排期写明严格隔离 tools/dev_data_studio/ 与 local/dev_data_studio/，不入库。这是本机开发期数据工坊的排期记录，不是已发布的游戏功能，也不能写成后续模块已经完成。',
+      '这条排期改动仍未提交。configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-1203-shadow-retry',
     version: 'game-2026-12-29',
     date: '2026-12-29',
