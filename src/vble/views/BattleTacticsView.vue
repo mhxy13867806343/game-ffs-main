@@ -138,6 +138,7 @@
         <div class="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            :aria-pressed="vol11Vol12Tab === 'turn16'"
             class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border"
             :class="vol11Vol12Tab === 'turn16'
               ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-sm'
@@ -148,6 +149,7 @@
           </button>
           <button
             type="button"
+            :aria-pressed="vol11Vol12Tab === 'rpsSlime'"
             class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border"
             :class="vol11Vol12Tab === 'rpsSlime'
               ? 'bg-amber-500 text-slate-950 border-amber-400 shadow-sm'
@@ -300,13 +302,13 @@
             <div class="space-y-2">
               <div class="text-gray-400">回合末裁决场景（§4.1）</div>
               <div class="flex flex-wrap gap-1.5">
-                <button type="button" class="px-2 py-1 rounded border text-[11px] cursor-pointer"
+                <button type="button" :aria-pressed="tlVerdictScene === 'clutch'" class="px-2 py-1 rounded border text-[11px] cursor-pointer"
                   :class="tlVerdictScene === 'clutch' ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'"
                   @click="tlVerdictScene = 'clutch'">压哨击杀</button>
-                <button type="button" class="px-2 py-1 rounded border text-[11px] cursor-pointer"
+                <button type="button" :aria-pressed="tlVerdictScene === 'timeout'" class="px-2 py-1 rounded border text-[11px] cursor-pointer"
                   :class="tlVerdictScene === 'timeout' ? 'bg-rose-500 text-slate-950 border-rose-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'"
                   @click="tlVerdictScene = 'timeout'">超时敌方仍存活</button>
-                <button type="button" class="px-2 py-1 rounded border text-[11px] cursor-pointer"
+                <button type="button" :aria-pressed="tlVerdictScene === 'flee'" class="px-2 py-1 rounded border text-[11px] cursor-pointer"
                   :class="tlVerdictScene === 'flee' ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'"
                   @click="tlVerdictScene = 'flee'">尝试逃跑</button>
               </div>
@@ -318,7 +320,7 @@
           <div class="font-bold text-amber-300 text-sm">🧰 §3 普通迷宫宝箱怪：全域锁定 3 回合 · 第 4 回合初吞噬（独立推演，不是神龙硬核开关）</div>
           <div class="flex flex-wrap gap-3 items-center">
             <span class="text-gray-400">宝箱怪（§3 举例）：</span>
-            <button v-for="m in chest11Kinds" :key="m" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="chest11Kind === m ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="chest11Kind = m; chest11Reset()">{{ m }}</button>
+            <button :aria-pressed="chest11Kind === m" v-for="m in chest11Kinds" :key="m" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="chest11Kind === m ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="chest11Kind = m; chest11Reset()">{{ m }}</button>
           </div>
           <div class="flex justify-between"><span class="text-gray-400">队伍平均等级（展示用，宝箱怪不适用等级递减）</span><span class="font-mono text-amber-300">Lv.{{ chest11AvgLv }}</span></div>
           <input v-model.number="chest11AvgLv" type="range" min="1" max="99" step="1" class="w-full accent-amber-400 cursor-pointer" />
@@ -756,11 +758,11 @@ static func check_turn_limit_exceeded(current_round: int, max_turns: int, has_al
             <div class="font-mono" :class="slime12Physical.miss ? 'text-rose-300' : 'text-emerald-300'" data-slime12-physical>{{ slime12Physical.text }}</div>
             <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center gap-2">
               <span class="text-gray-400">目标：</span>
-              <button v-for="s in slime3Contracts" :key="s.id" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="slime12Target === s.id ? 'bg-cyan-300 text-slate-950 border-cyan-200 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="slime12Target = s.id">{{ s.name }}</button>
+              <button :aria-pressed="slime12Target === s.id" v-for="s in slime3Contracts" :key="s.id" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="slime12Target === s.id ? 'bg-cyan-300 text-slate-950 border-cyan-200 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="slime12Target = s.id">{{ s.name }}</button>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-gray-400">法术 magic_id：</span>
-              <button v-for="m in slime12Magics" :key="m" type="button" class="px-2 py-0.5 rounded border cursor-pointer font-mono" :class="slime12Magic === m ? 'bg-amber-300 text-slate-950 border-amber-200 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="slime12Magic = m">{{ m }}</button>
+              <button :aria-pressed="slime12Magic === m" v-for="m in slime12Magics" :key="m" type="button" class="px-2 py-0.5 rounded border cursor-pointer font-mono" :class="slime12Magic === m ? 'bg-amber-300 text-slate-950 border-amber-200 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="slime12Magic = m">{{ m }}</button>
             </div>
             <div class="flex flex-wrap gap-3">
               <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="slime12Elem" data-slime12-elem /> 属性匹配</label>
@@ -773,7 +775,7 @@ static func check_turn_limit_exceeded(current_round: int, max_turns: int, has_al
           <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-500/40 space-y-2 text-xs">
             <div class="font-bold text-slate-200">💨 §6 全局 MISS 浮字与向后撤步身法推演</div>
             <div class="flex flex-wrap gap-1.5">
-              <button v-for="c in miss12Cases" :key="c.id" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="miss12Pick === c.id ? 'bg-slate-300 text-slate-950 border-slate-200 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="miss12Pick = c.id">{{ c.label }}</button>
+              <button :aria-pressed="miss12Pick === c.id" v-for="c in miss12Cases" :key="c.id" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="miss12Pick === c.id ? 'bg-slate-300 text-slate-950 border-slate-200 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="miss12Pick = c.id">{{ c.label }}</button>
             </div>
             <button type="button" class="px-2 py-0.5 rounded border border-slate-400/60 bg-slate-800 text-slate-100 cursor-pointer" @click="miss12Play">触发 MISS</button>
             <div class="relative h-20 rounded bg-slate-950 border border-slate-800 overflow-hidden">
@@ -830,8 +832,8 @@ static func check_turn_limit_exceeded(current_round: int, max_turns: int, has_al
               <div class="mt-2 p-2.5 rounded-lg bg-slate-950/80 border border-amber-500/25 space-y-2 text-[11px]">
                 <div class="font-bold text-amber-200">9.1 第 28 章神将开局一次猜拳 · 结果推演</div>
                 <div class="flex flex-wrap gap-1.5">
-                  <button type="button" class="px-2 py-1 rounded border cursor-pointer" :class="rps12Outcome === 'win' ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="rps12Outcome = 'win'">我方猜拳获胜</button>
-                  <button type="button" class="px-2 py-1 rounded border cursor-pointer" :class="rps12Outcome === 'lose' ? 'bg-rose-500 text-slate-950 border-rose-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="rps12Outcome = 'lose'">我方猜拳失败</button>
+                  <button :aria-pressed="rps12Outcome === 'win'" type="button" class="px-2 py-1 rounded border cursor-pointer" :class="rps12Outcome === 'win' ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="rps12Outcome = 'win'">我方猜拳获胜</button>
+                  <button :aria-pressed="rps12Outcome === 'lose'" type="button" class="px-2 py-1 rounded border cursor-pointer" :class="rps12Outcome === 'lose' ? 'bg-rose-500 text-slate-950 border-rose-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="rps12Outcome = 'lose'">我方猜拳失败</button>
                 </div>
                 <div v-if="rps12Outcome === 'lose'" class="flex flex-wrap gap-3">
                   <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="rps12FirstImmune" class="accent-rose-400" /><span>首存活者免疫即死</span></label>
@@ -1332,11 +1334,12 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             高精推演 Godot 引擎 ATB 时钟驱动（battle_atb_clock.gd）、加速/缓慢充能倍率、待命青白呼吸光环与经典多职业连招倍率公式！
           </p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <n-button size="small" secondary type="warning" @click="resetAtbStudio">
             🔄 重置演练台
           </n-button>
           <n-button
+            :aria-pressed="isAtbRunning"
             size="small"
             :type="isAtbRunning ? 'error' : 'primary'"
             class="font-bold shadow"
@@ -1545,16 +1548,16 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
         <span class="text-gray-400 font-semibold flex items-center gap-1">
           <span>⚡</span> 经典属性连携爆发预设：
         </span>
-        <n-button size="tiny" round secondary type="error" @click="applyElementalPreset('vaporize')">
+        <n-button :aria-pressed="bossWeakElement === 'fire' && chainStacks === 4 && heroAttackers[0]?.selectedAction === 'flare_rapidfire' && heroAttackers[2]?.selectedAction === 'water_ninjutsu'" size="tiny" round secondary type="error" @click="applyElementalPreset('vaporize')">
           冰火两重天·超导蒸发 (2.8x)
         </n-button>
-        <n-button size="tiny" round secondary type="info" @click="applyElementalPreset('overload')">
+        <n-button :aria-pressed="bossWeakElement === 'lightning' && chainStacks === 4 && heroAttackers[0]?.selectedAction === 'thunder_slash' && heroAttackers[3]?.selectedAction === 'thundaga_burst'" size="tiny" round secondary type="info" @click="applyElementalPreset('overload')">
           风雷狂涌·激化过载 (3.2x)
         </n-button>
-        <n-button size="tiny" round secondary type="warning" @click="applyElementalPreset('annihilation')">
+        <n-button :aria-pressed="bossWeakElement === 'holy' && chainStacks === 4 && heroAttackers[1]?.selectedAction === 'dualcast_holy' && heroAttackers[3]?.selectedAction === 'megaflare_summon'" size="tiny" round secondary type="warning" @click="applyElementalPreset('annihilation')">
           圣光暗影·虚空湮灭 (4.0x)
         </n-button>
-        <n-button size="tiny" round secondary type="success" @click="applyElementalPreset('crystal')">
+        <n-button :aria-pressed="bossWeakElement === 'water' && chainStacks === 3 && heroAttackers[1]?.selectedAction === 'comet_barrage' && heroAttackers[2]?.selectedAction === 'water_ninjutsu'" size="tiny" round secondary type="success" @click="applyElementalPreset('crystal')">
           地崩水涌·晶化固结 (2.5x)
         </n-button>
       </div>
@@ -1626,7 +1629,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
                 触发四段元素连锁全爆发
               </n-button>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <n-button size="small" secondary type="info" class="flex-1" @click="exportTacticsChainCert">
                 <template #icon><span>📜</span></template>
                 导出实战战术方案
@@ -1724,6 +1727,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
           <div class="flex flex-wrap items-center gap-2">
             <button
               type="button"
+              :aria-pressed="activeTacticsGdTab === 'elemental'"
               class="px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all"
               :class="activeTacticsGdTab === 'elemental'
                 ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm'
@@ -1734,6 +1738,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             </button>
             <button
               type="button"
+              :aria-pressed="activeTacticsGdTab === 'atb'"
               class="px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all"
               :class="activeTacticsGdTab === 'atb'
                 ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-sm'
@@ -1744,7 +1749,8 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             </button>
             <button
               type="button"
-              class="px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all"
+              :aria-pressed="activeTacticsGdTab === 'priority'"
+              class="px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all max-w-full [overflow-wrap:anywhere]"
               :class="activeTacticsGdTab === 'priority'
                 ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40 shadow-sm'
                 : 'bg-slate-900 text-gray-400 border border-slate-800 hover:text-white'"
@@ -1843,8 +1849,9 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
 
         <!-- 出拳交互区 -->
         <div class="text-center space-y-3">
-          <div class="rps-action-row flex justify-center gap-3">
+          <div class="rps-action-row flex flex-wrap justify-center gap-3">
             <n-button
+              :aria-pressed="userChoice === choice"
               v-for="choice in ['scissors', 'rock', 'paper']"
               :key="choice"
               size="medium"
@@ -2383,7 +2390,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             <n-button size="small" type="info" secondary :disabled="isSingingInterrupted" @click="pulseSinging(5)">
               ⏩ 连续歌唱 5 次脉冲
             </n-button>
-            <n-button size="small" type="error" secondary @click="toggleSingingSilence">
+            <n-button :aria-pressed="isSingingInterrupted" class="battle-singing-toggle" size="small" type="error" secondary @click="toggleSingingSilence">
               {{ isSingingInterrupted ? '🍃 解除异常/复活 (恢复歌唱)' : '🛑 敌方施加【沉默/睡眠】(强制打断)' }}
             </n-button>
           </div>
@@ -2730,6 +2737,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             ⏩ 单步 +100ms
           </n-button>
           <n-button
+            :aria-pressed="isMicroAtbRunning"
             size="small"
             :type="isMicroAtbRunning ? 'error' : 'primary'"
             class="font-bold shadow"
@@ -2959,7 +2967,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
           </p>
         </div>
 
-        <div class="studio-action-row flex items-center gap-2 shrink-0">
+        <div class="studio-action-row flex flex-wrap items-center gap-2 shrink-0">
           <n-button
             type="primary"
             size="small"
@@ -3204,6 +3212,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             <div class="src-tabs-strip flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs font-mono">
               <button
                 type="button"
+                :aria-pressed="activeOverdriveCodeTab === 'engine'"
                 class="px-2.5 py-1 rounded transition cursor-pointer"
                 :class="activeOverdriveCodeTab === 'engine' ? 'bg-cyan-600 text-white font-bold' : 'text-gray-400 hover:text-gray-200'"
                 @click="activeOverdriveCodeTab = 'engine'"
@@ -3212,6 +3221,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
               </button>
               <button
                 type="button"
+                :aria-pressed="activeOverdriveCodeTab === 'resolver'"
                 class="px-2.5 py-1 rounded transition cursor-pointer"
                 :class="activeOverdriveCodeTab === 'resolver' ? 'bg-cyan-600 text-white font-bold' : 'text-gray-400 hover:text-gray-200'"
                 @click="activeOverdriveCodeTab = 'resolver'"
@@ -3220,6 +3230,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
               </button>
               <button
                 type="button"
+                :aria-pressed="activeOverdriveCodeTab === 'controller'"
                 class="px-2.5 py-1 rounded transition cursor-pointer"
                 :class="activeOverdriveCodeTab === 'controller' ? 'bg-cyan-600 text-white font-bold' : 'text-gray-400 hover:text-gray-200'"
                 @click="activeOverdriveCodeTab = 'controller'"
@@ -3490,6 +3501,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             <div class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
               <button
                 type="button"
+                :aria-pressed="activeAtbFrameCodeTab === 'scheduler'"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activeAtbFrameCodeTab === 'scheduler' ? 'bg-emerald-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeAtbFrameCodeTab = 'scheduler'"
@@ -3498,6 +3510,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
               </button>
               <button
                 type="button"
+                :aria-pressed="activeAtbFrameCodeTab === 'sync'"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activeAtbFrameCodeTab === 'sync' ? 'bg-emerald-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeAtbFrameCodeTab = 'sync'"
@@ -3506,6 +3519,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
               </button>
               <button
                 type="button"
+                :aria-pressed="activeAtbFrameCodeTab === 'stagger'"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activeAtbFrameCodeTab === 'stagger' ? 'bg-emerald-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeAtbFrameCodeTab = 'stagger'"
@@ -3544,7 +3558,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             提供四圣骑锋矢阵、双魔导星轨阵、影刃死囚绝杀阵与全知贤者同调阵，支持 99999999 真实伤害天花板破限、时间冻结等待与 Godot 4.6 LTS 连携时序总线。
           </p>
         </div>
-        <div class="studio-action-row flex items-center gap-2">
+        <div class="studio-action-row flex flex-wrap items-center gap-2">
           <n-button size="small" round secondary type="info" @click="resetOmniAtbDefaults">
             <template #icon><span>↺</span></template>
             重置参数
@@ -3747,6 +3761,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             <div class="sub-src-strip flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
               <button
                 type="button"
+                :aria-pressed="activeOmniAtbScriptTab === 'coordinator'"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeOmniAtbScriptTab === 'coordinator' ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeOmniAtbScriptTab = 'coordinator'"
@@ -3755,6 +3770,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
               </button>
               <button
                 type="button"
+                :aria-pressed="activeOmniAtbScriptTab === 'formation_bus'"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeOmniAtbScriptTab === 'formation_bus' ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeOmniAtbScriptTab = 'formation_bus'"
@@ -3763,6 +3779,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
               </button>
               <button
                 type="button"
+                :aria-pressed="activeOmniAtbScriptTab === 'damage_uncap'"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeOmniAtbScriptTab === 'damage_uncap' ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeOmniAtbScriptTab = 'damage_uncap'"
@@ -6377,6 +6394,21 @@ const slime3Contracts = [
   .battle-status-button {
     flex-shrink: 0;
     white-space: nowrap;
+  }
+}
+/* 窄屏：较长的歌唱切换按钮限制宽度并允许文案内换行 */
+@media (max-width: 640px) {
+  .battle-singing-toggle {
+    max-width: 100%;
+    height: auto;
+    min-height: 28px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  .battle-singing-toggle :deep(.n-button__content) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
   }
 }
 </style>

@@ -7,7 +7,7 @@
       <p class="text-gray-400 max-w-3xl mx-auto text-xs sm:text-sm">
         支持光暗双队已收录主角独立配装、本命神兵契约，以及太古全域神兵附魔符文锻造、词缀洗练与太古共鸣升阶工坊！
       </p>
-      <div class="armory-quick-actions flex justify-center gap-2 mt-3">
+      <div class="armory-quick-actions flex flex-wrap justify-center gap-2 mt-3">
         <n-button size="small" type="success" secondary @click="scrollToAffixEquilibriumStudio">
           ⚖️ 全角色词缀平衡与属性极值工坊
         </n-button>
@@ -72,8 +72,9 @@
         </div>
 
         <!-- 队伍阵营筛选 -->
-        <div class="flex items-center gap-1.5 shrink-0">
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0 max-w-full">
           <n-button
+            :aria-pressed="heroFilterParty === filter.value"
             v-for="filter in partyFilters"
             :key="filter.value"
             size="tiny"
@@ -164,7 +165,7 @@
         </div>
 
         <!-- 快捷操作按钮 -->
-        <div class="md:col-span-2 flex md:flex-col justify-end gap-1.5">
+        <div class="md:col-span-2 flex max-md:flex-wrap md:flex-col justify-end gap-1.5">
           <n-button size="tiny" type="primary" secondary @click="applyOptimalLoadoutForHero(activeHero)">
             ✨ TA的最强配装
           </n-button>
@@ -201,8 +202,9 @@
       <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-700/60 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div class="flex items-center gap-2">
           <span class="text-amber-400 font-bold">📋 装备方案快照 (每角色 {{ equipmentPresetSlots.length }} 份独立预设)：</span>
-          <div class="flex items-center gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5">
             <n-button
+              :aria-pressed="activePresetIndex === pIdx"
               v-for="pIdx in equipmentPresetSlots"
               :key="pIdx"
               size="tiny"
@@ -214,7 +216,7 @@
             </n-button>
           </div>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <n-button size="tiny" type="info" secondary @click="saveCurrentPreset">
             💾 保存为方案 {{ activePresetIndex }}
           </n-button>
@@ -249,7 +251,7 @@
                 <span class="text-lg">🗡️</span>
                 <span class="text-xs font-bold text-gray-200">主手武器 (Main Weapon)</span>
               </div>
-              <div class="armory-slot-actions flex items-center gap-2">
+              <div class="armory-slot-actions flex flex-wrap items-center gap-2">
                 <n-tag v-if="activeHero.loadout.weapon" size="tiny" type="warning">{{ activeHero.loadout.weapon.typeName }}</n-tag>
                 <n-button v-if="activeHero.loadout.weapon" size="tiny" quaternary type="info" @click.stop="openItemInspector(activeHero.loadout.weapon)">
                   🔍 立绘详情
@@ -282,7 +284,7 @@
                 <span class="text-lg">🛡️</span>
                 <span class="text-xs font-bold text-gray-200">副手装具 (Off-hand / Shield)</span>
               </div>
-              <div class="armory-slot-actions flex items-center gap-2">
+              <div class="armory-slot-actions flex flex-wrap items-center gap-2">
                 <n-tag v-if="activeHero.loadout.offhand" size="tiny" type="info">{{ activeHero.loadout.offhand.typeName }}</n-tag>
                 <n-button v-if="activeHero.loadout.offhand" size="tiny" quaternary type="info" @click.stop="openItemInspector(activeHero.loadout.offhand)">
                   🔍 立绘详情
@@ -315,7 +317,7 @@
                 <span class="text-lg">🪖</span>
                 <span class="text-xs font-bold text-gray-200">头部防具 (Headgear / Ribbon)</span>
               </div>
-              <div class="armory-slot-actions flex items-center gap-2">
+              <div class="armory-slot-actions flex flex-wrap items-center gap-2">
                 <n-tag v-if="activeHero.loadout.head" size="tiny" type="default">{{ activeHero.loadout.head.typeName }}</n-tag>
                 <n-button v-if="activeHero.loadout.head" size="tiny" quaternary type="info" @click.stop="openItemInspector(activeHero.loadout.head)">
                   🔍 立绘详情
@@ -348,7 +350,7 @@
                 <span class="text-lg">🥋</span>
                 <span class="text-xs font-bold text-gray-200">身体防具 (Body Armor / Robe)</span>
               </div>
-              <div class="armory-slot-actions flex items-center gap-2">
+              <div class="armory-slot-actions flex flex-wrap items-center gap-2">
                 <n-tag v-if="activeHero.loadout.body" size="tiny" type="success">{{ activeHero.loadout.body.typeName }}</n-tag>
                 <n-button v-if="activeHero.loadout.body" size="tiny" quaternary type="info" @click.stop="openItemInspector(activeHero.loadout.body)">
                   🔍 立绘详情
@@ -381,7 +383,7 @@
                 <span class="text-lg">💍</span>
                 <span class="text-xs font-bold text-gray-200">特殊饰品 (Accessory / Ring)</span>
               </div>
-              <div class="armory-slot-actions flex items-center gap-2">
+              <div class="armory-slot-actions flex flex-wrap items-center gap-2">
                 <n-tag v-if="activeHero.loadout.accessory" size="tiny" type="error">{{ activeHero.loadout.accessory.typeName }}</n-tag>
                 <n-button v-if="activeHero.loadout.accessory" size="tiny" quaternary type="info" @click.stop="openItemInspector(activeHero.loadout.accessory)">
                   🔍 立绘详情
@@ -1555,7 +1557,7 @@
           </div>
 
           <!-- 快捷操作按钮 -->
-          <div class="armory-forge-actions flex gap-2">
+          <div class="armory-forge-actions flex flex-wrap gap-2">
             <button
               type="button"
               class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white font-bold text-xs shadow-lg shadow-purple-600/30 transition-all cursor-pointer flex items-center justify-center gap-1.5"
@@ -1623,6 +1625,7 @@
           </div>
           <div class="src-tabs-strip flex items-center gap-2">
             <n-button
+              :aria-pressed="activeGdRuneTab === 'enchant'"
               size="tiny"
               :type="activeGdRuneTab === 'enchant' ? 'primary' : 'default'"
               secondary
@@ -1631,6 +1634,7 @@
               ancient_relic_rune_enchantment_engine.gd
             </n-button>
             <n-button
+              :aria-pressed="activeGdRuneTab === 'reforge'"
               size="tiny"
               :type="activeGdRuneTab === 'reforge' ? 'primary' : 'default'"
               secondary
@@ -1639,6 +1643,7 @@
               affix_reforge_probability_matrix.gd
             </n-button>
             <n-button
+              :aria-pressed="activeGdRuneTab === 'harmonics'"
               size="tiny"
               :type="activeGdRuneTab === 'harmonics' ? 'primary' : 'default'"
               secondary
@@ -1898,6 +1903,7 @@
             <div class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
               <button
                 type="button"
+                :aria-pressed="activePartyCodeTab === 'matrix'"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activePartyCodeTab === 'matrix' ? 'bg-amber-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activePartyCodeTab = 'matrix'"
@@ -1906,6 +1912,7 @@
               </button>
               <button
                 type="button"
+                :aria-pressed="activePartyCodeTab === 'exchanger'"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activePartyCodeTab === 'exchanger' ? 'bg-amber-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activePartyCodeTab = 'exchanger'"
@@ -1914,6 +1921,7 @@
               </button>
               <button
                 type="button"
+                :aria-pressed="activePartyCodeTab === 'breaker'"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activePartyCodeTab === 'breaker' ? 'bg-amber-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activePartyCodeTab = 'breaker'"
@@ -1969,6 +1977,7 @@
       <!-- 槽位类别快速筛选按钮 -->
       <div class="flex flex-wrap items-center gap-2">
         <n-button
+          :aria-pressed="activeCatalogSlot === st.value"
           v-for="st in slotCategoryFilters"
           :key="st.value"
           size="tiny"
@@ -2083,7 +2092,7 @@
               {{ item.origin }}
             </div>
 
-            <div class="flex items-center gap-1.5 shrink-0">
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0 max-w-full">
               <!-- 查看立绘与详情按钮 -->
               <n-button size="tiny" quaternary type="info" @click="openItemInspector(item)">
                 🖼️ 立绘
@@ -2732,7 +2741,7 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono">
           <div v-for="w in invIds" :key="w" class="p-2 rounded bg-slate-900 border border-slate-800 space-y-1">
             <div class="flex justify-between"><span class="text-gray-300">{{ w }}</span><span class="text-amber-300">背包 {{ invBag[w] }}</span></div>
-            <div class="flex gap-1">
+            <div class="flex flex-wrap gap-1">
               <button type="button" class="px-1.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="invBag[w] = Math.max(0, invBag[w] - 1)">−</button>
               <button type="button" class="px-1.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="invBag[w] = Math.min(9999, invBag[w] + 1)">+</button>
               <button type="button" class="px-1.5 rounded border border-rose-500/40 bg-slate-950 text-rose-200 cursor-pointer" @click="invBag[w] = 9999">9999</button>
@@ -2788,8 +2797,8 @@
           <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="sealUnequip">卸下副手</button>
           <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="sealEquipShield">装盾</button>
           <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="sealTryNew">尝试新穿戴副手</button>
-          <button type="button" class="px-2 py-0.5 rounded border border-rose-500/40 bg-slate-950 text-rose-200 cursor-pointer" @click="sealFlag = false">Story 切换：撤去二刀流旗</button>
-          <button type="button" class="px-2 py-0.5 rounded border border-emerald-500/40 bg-slate-950 text-emerald-200 cursor-pointer" @click="sealFlag = true">Story 切换：恢复二刀流严格 true</button>
+          <button :aria-pressed="!sealFlag" type="button" class="px-2 py-0.5 rounded border border-rose-500/40 bg-slate-950 text-rose-200 cursor-pointer" @click="sealFlag = false">Story 切换：撤去二刀流旗</button>
+          <button :aria-pressed="sealFlag" type="button" class="px-2 py-0.5 rounded border border-emerald-500/40 bg-slate-950 text-emerald-200 cursor-pointer" @click="sealFlag = true">Story 切换：恢复二刀流严格 true</button>
         </div>
         <div v-if="sealLog.length" class="font-mono text-gray-200 space-y-0.5">
           <div v-for="(l, i) in sealLog" :key="i">{{ l }}</div>
@@ -2799,10 +2808,10 @@
       <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-3 text-xs">
         <h3 class="text-sm font-bold text-amber-300">⏱️ VOL.15 §3 / A.2 普攻逐手时序与中途停止推演（主手 → 副手）</h3>
         <div class="flex flex-wrap gap-1.5">
-          <button v-for="c in seqCommands" :key="c" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="seqCommand === c ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="seqCommand = c">{{ c }}</button>
+          <button :aria-pressed="seqCommand === c" v-for="c in seqCommands" :key="c" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="seqCommand === c ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="seqCommand = c">{{ c }}</button>
         </div>
         <div class="flex flex-wrap gap-1.5">
-          <button v-for="o in seqOutcomes" :key="o.key" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="seqOutcome === o.key ? 'bg-orange-500 text-slate-950 border-orange-400 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="seqOutcome = o.key">主手结果：{{ o.label }}</button>
+          <button :aria-pressed="seqOutcome === o.key" v-for="o in seqOutcomes" :key="o.key" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="seqOutcome === o.key ? 'bg-orange-500 text-slate-950 border-orange-400 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="seqOutcome = o.key">主手结果：{{ o.label }}</button>
         </div>
         <div class="flex flex-wrap gap-1.5">
           <button type="button" class="px-2 py-0.5 rounded border border-amber-500/50 bg-amber-900/40 text-amber-100 cursor-pointer" @click="seqRun">执行一次行动</button>

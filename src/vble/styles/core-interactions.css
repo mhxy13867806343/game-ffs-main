@@ -370,3 +370,103 @@
 .boss-tactics-page button.bg-violet-500.text-white:hover {
   background-color: #5b21b6 !important;
 }
+
+/* 12-29 补充：战斗法则、经济、天体与配装模拟页渐变按钮对比度（白字+深底，亮暗模式均满足 AA） */
+.battle-tactics-page button.bg-gradient-to-r.from-cyan-500.to-blue-600,
+.battle-tactics-page button.bg-gradient-to-r.from-cyan-500.to-blue-600 span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.battle-tactics-page button.bg-gradient-to-r.from-cyan-500.to-blue-600 {
+  background-image: none !important;
+  background-color: #155e75 !important;
+}
+.battle-tactics-page button.bg-gradient-to-r.from-cyan-500.to-blue-600:hover:not(:disabled) {
+  background-color: #164e63 !important;
+}
+.economy-page button.bg-gradient-to-r.from-rose-600.to-purple-600,
+.celestial-page button.bg-gradient-to-r.from-rose-600.to-purple-600,
+.economy-page button.bg-gradient-to-r.from-rose-600.to-purple-600 span,
+.celestial-page button.bg-gradient-to-r.from-rose-600.to-purple-600 span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.economy-page button.bg-gradient-to-r.from-rose-600.to-purple-600,
+.celestial-page button.bg-gradient-to-r.from-rose-600.to-purple-600 {
+  background-image: none !important;
+  background-color: #9f1239 !important;
+}
+.economy-page button.bg-gradient-to-r.from-rose-600.to-purple-600:hover:not(:disabled),
+.celestial-page button.bg-gradient-to-r.from-rose-600.to-purple-600:hover:not(:disabled) {
+  background-color: #881337 !important;
+}
+.celestial-page button.bg-gradient-to-r.from-purple-500.to-indigo-600,
+.celestial-page .n-button.bg-gradient-to-r.from-purple-400.to-indigo-500,
+.celestial-page button.bg-gradient-to-r.from-purple-500.to-indigo-600 span,
+.celestial-page .n-button.bg-gradient-to-r.from-purple-400.to-indigo-500 span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.celestial-page button.bg-gradient-to-r.from-purple-500.to-indigo-600,
+.celestial-page .n-button.bg-gradient-to-r.from-purple-400.to-indigo-500 {
+  background-image: none !important;
+  background-color: #5b21b6 !important;
+}
+.celestial-page .n-button.bg-gradient-to-r.from-purple-400.to-indigo-500 {
+  --n-color: #5b21b6 !important;
+  --n-color-hover: #4c1d95 !important;
+  --n-color-pressed: #4c1d95 !important;
+  --n-color-focus: #5b21b6 !important;
+}
+.celestial-page button.bg-gradient-to-r.from-purple-500.to-indigo-600:hover:not(:disabled),
+.celestial-page .n-button.bg-gradient-to-r.from-purple-400.to-indigo-500:hover:not(:disabled) {
+  background-color: #4c1d95 !important;
+}
+.armory-page button.bg-gradient-to-r.from-purple-600.to-cyan-600,
+.armory-page button.bg-gradient-to-r.from-purple-600.to-cyan-600 span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.armory-page button.bg-gradient-to-r.from-purple-600.to-cyan-600 {
+  background-image: none !important;
+  background-color: #6b21a8 !important;
+}
+.armory-page button.bg-gradient-to-r.from-purple-600.to-cyan-600:hover:not(:disabled) {
+  background-color: #581c87 !important;
+}
+
+/* 其余亮暗模式低对比度文字与脉冲状态文字 */
+:is(.economy-page, .celestial-page, .armory-page) span.animate-pulse.text-emerald-400,
+:is(.economy-page, .celestial-page, .armory-page) div.animate-pulse.text-emerald-400,
+:is(.economy-page, .celestial-page, .armory-page) span.animate-pulse:is(.text-rose-400, .text-purple-400) {
+  animation: none !important;
+  opacity: 1 !important;
+}
+@media (prefers-color-scheme: light) {
+  :is(.battle-tactics-page, .celestial-page) .opacity-70.group-hover\:translate-x-0\.5 {
+    opacity: 1 !important;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :is(.battle-tactics-page, .economy-page, .celestial-page, .armory-page) .n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary),
+  :is(.battle-tactics-page, .economy-page, .celestial-page, .armory-page) .n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary) .n-button__content,
+  :is(.battle-tactics-page, .economy-page, .celestial-page, .armory-page) .n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary) .n-button__icon {
+    color: #fda4af !important;
+    -webkit-text-fill-color: #fda4af !important;
+  }
+  .battle-tactics-page .text-red-400\/80 {
+    color: #fca5a5 !important;
+    -webkit-text-fill-color: #fca5a5 !important;
+  }
+  :is(.economy-page, .celestial-page, .armory-page) .animate-pulse.text-emerald-400 {
+    color: #6ee7b7 !important;
+    -webkit-text-fill-color: #6ee7b7 !important;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .celestial-page .text-rose-500.font-extrabold {
+    color: #9f1239 !important;
+    -webkit-text-fill-color: #9f1239 !important;
+  }
+}
