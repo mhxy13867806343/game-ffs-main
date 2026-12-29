@@ -187,8 +187,11 @@
               <div class="font-mono text-cyan-300 mt-0.5">{{ ninjaBaseNonWeaponAtk }} ATK</div>
             </div>
             <div>
-              <label class="text-gray-400 block mb-1">主手白名单匕首:</label>
+              <label for="teachings-ninja-main-hand" class="text-gray-400 block mb-1">主手白名单匕首:</label>
               <select
+                id="teachings-ninja-main-hand"
+                name="teachings-ninja-main-hand"
+                aria-label="主手白名单匕首"
                 v-model="ninjaMainHandId"
                 class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white font-mono text-xs"
               >
@@ -198,8 +201,11 @@
               </select>
             </div>
             <div>
-              <label class="text-gray-400 block mb-1">副手白名单匕首 (offhand):</label>
+              <label for="teachings-ninja-off-hand" class="text-gray-400 block mb-1">副手白名单匕首 (offhand):</label>
               <select
+                id="teachings-ninja-off-hand"
+                name="teachings-ninja-off-hand"
+                aria-label="副手白名单匕首"
                 v-model="ninjaOffHandId"
                 class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white font-mono text-xs"
               >
@@ -439,8 +445,8 @@
           <div class="font-bold text-teal-200">🥷 VOL.15 A.1 授课窗口、交互分支与六个严格 bool 旗推演</div>
           <div class="text-gray-400">导师 shadow_isle / 节点 RenWu / npc_i_gekkoh (640, 400)</div>
           <div class="flex flex-wrap gap-3">
-            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="teach15Two" class="accent-teal-400" /><span>ch09_two_stories 已完成</span></label>
-            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="teach15Leave" class="accent-teal-400" /><span>ch09_leave_unconfirmed 已完成</span></label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="teachings-ch09-two" name="teachings-ch09-two" type="checkbox" v-model="teach15Two" class="accent-teal-400" /><span>ch09_two_stories 已完成</span></label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="teachings-ch09-leave" name="teachings-ch09-leave" type="checkbox" v-model="teach15Leave" class="accent-teal-400" /><span>ch09_leave_unconfirmed 已完成</span></label>
           </div>
           <div class="font-mono" data-teach15-window>{{ teach15Open ? '授课窗口开放：对白窄选择「学习传承／继续原剧情／离开」' : '授课窗口未开放' + (teach15Leave ? '：告别完成后导师隐藏，旧离场档不补授' : '：ch09_two_stories 尚未完成') }}</div>
           <div v-if="teach15Open" class="flex flex-wrap gap-1.5">
@@ -531,16 +537,16 @@
           <div class="font-bold text-purple-200 text-sm">🧾 §4 / A.2 / A.3 教材购买事务 · 跨渠道共享已购 · SAVEPOINT 回滚（展示台）</div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div class="space-y-1.5">
-              <div class="flex items-center gap-2"><span class="text-gray-400">教材</span>
-                <select v-model="mysCourse" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono cursor-pointer">
+              <div class="flex items-center gap-2"><label for="teachings-mys-course" class="text-gray-400">教材</label>
+                <select id="teachings-mys-course" name="teachings-mys-course" aria-label="密西迪亚授课教材" v-model="mysCourse" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono cursor-pointer">
                   <option v-for="c in mysCourses" :key="c.id" :value="c.id">{{ c.id }}（{{ c.name }}）{{ c.price.toLocaleString() }} G</option>
                 </select>
               </div>
-              <div class="flex justify-between"><span class="text-gray-400">钱包金币</span><span class="font-mono text-amber-300">{{ mysWallet.toLocaleString() }} G</span></div>
-              <input v-model.number="mysWallet" type="range" min="0" max="70000" step="100" class="w-full accent-amber-400 cursor-pointer" />
-              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="mysValidSource" class="accent-purple-400" /><span>真实地图 + 真实 NPC + 有效访问上下文</span></label>
-              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="mysForceFail" class="accent-rose-400" /><span>模拟必需步骤失败</span></label>
-              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="mysPeerCacheFail" class="accent-rose-400" /><span>模拟其他 active=1 同伴缓存失败</span></label>
+              <div class="flex justify-between"><label for="teachings-mys-wallet" class="text-gray-400">钱包金币</label><span class="font-mono text-amber-300">{{ mysWallet.toLocaleString() }} G</span></div>
+              <input id="teachings-mys-wallet" name="teachings-mys-wallet" aria-label="钱包金币" v-model.number="mysWallet" type="range" min="0" max="70000" step="100" class="w-full accent-amber-400 cursor-pointer" />
+              <label class="flex items-center gap-2 cursor-pointer"><input id="teachings-mys-valid-source" name="teachings-mys-valid-source" type="checkbox" v-model="mysValidSource" class="accent-purple-400" /><span>真实地图 + 真实 NPC + 有效访问上下文</span></label>
+              <label class="flex items-center gap-2 cursor-pointer"><input id="teachings-mys-force-fail" name="teachings-mys-force-fail" type="checkbox" v-model="mysForceFail" class="accent-rose-400" /><span>模拟必需步骤失败</span></label>
+              <label class="flex items-center gap-2 cursor-pointer"><input id="teachings-mys-peer-cache-fail" name="teachings-mys-peer-cache-fail" type="checkbox" v-model="mysPeerCacheFail" class="accent-rose-400" /><span>模拟其他 active=1 同伴缓存失败</span></label>
               <div class="flex flex-wrap gap-1.5">
                 <button type="button" class="px-2 py-1 rounded border border-purple-500/50 bg-purple-900/40 text-purple-100 cursor-pointer" @click="mysBuy('mysidia')">在密西迪亚购买</button>
                 <button type="button" class="px-2 py-1 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="mysBuy('origin')">在原渠道购买（精灵之里 / 幻影后店）</button>
@@ -743,8 +749,8 @@
           <div class="mt-2 p-2.5 rounded-lg bg-slate-900/90 border border-cyan-500/25 space-y-2">
             <div class="font-bold text-cyan-200 text-[11px]">A.3 旗值推演（hero_teaching_v1_holy_slash）</div>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="text-gray-400">Story.flags 样本</span>
-              <select v-model="hroFlagSample" class="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-[11px] text-gray-200 font-mono cursor-pointer">
+              <label for="teachings-hro-flag-sample" class="text-gray-400">Story.flags 样本</label>
+              <select id="teachings-hro-flag-sample" name="teachings-hro-flag-sample" aria-label="Story.flags 样本" v-model="hroFlagSample" class="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-[11px] text-gray-200 font-mono cursor-pointer">
                 <option v-for="opt in hroFlagSamples" :key="opt.key" :value="opt.key">{{ opt.label }}</option>
               </select>
             </div>
@@ -754,8 +760,8 @@
           </div>
           <div class="mt-2 p-2.5 rounded-lg bg-slate-900/90 border border-amber-500/25 space-y-2">
             <div class="font-bold text-amber-200 text-[11px]">A.1 圣光斩倍率计算（基准 × 1.45）</div>
-            <div class="flex justify-between"><span class="text-gray-400">基准伤害（展示用输入，非合同伤害）</span><span class="font-mono text-amber-300" data-holy-base>{{ holy13Base }}</span></div>
-            <input v-model.number="holy13Base" type="range" min="100" max="4000" step="100" class="w-full accent-amber-400 cursor-pointer" />
+            <div class="flex justify-between"><label for="teachings-holy13-base" class="text-gray-400">基准伤害（展示用输入，非合同伤害）</label><span class="font-mono text-amber-300" data-holy-base>{{ holy13Base }}</span></div>
+            <input id="teachings-holy13-base" name="teachings-holy13-base" aria-label="圣光斩基准伤害" v-model.number="holy13Base" type="range" min="100" max="4000" step="100" class="w-full accent-amber-400 cursor-pointer" />
             <div class="font-mono text-gray-200" data-holy-result>{{ holy13Base }} × 1.45 = {{ holy13Result }}</div>
             <div class="text-[10px] text-gray-500">A.1：倍率 1.45x，0 MP，单个敌人，本次属性固定为「圣」，不与武器元素叠算，无额外必中 / 暴击 / 对不死加成。物理命中、防御、阵型与圣属性抗性沿既有规则，本卷未给出这些公式，故结果只是基准乘 1.45，不含取整约定。展示台不是战斗运行时。</div>
           </div>
@@ -765,9 +771,9 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div class="space-y-1.5">
               <div class="text-gray-400">A.2 授课资格条件</div>
-              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="hroRealNpc" class="accent-emerald-400" /><span>真实 NPC + old_kingdom_tomb + 近距</span></label>
-              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="hroKnightReturnsDone" class="accent-emerald-400" /><span>ch08_knight_returns 已 COMPLETED</span></label>
-              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="hroBagHasSpace" class="accent-amber-400" /><span>背包有空位（仅影响徽章）</span></label>
+              <label class="flex items-center gap-2 cursor-pointer"><input id="teachings-hro-real-npc" name="teachings-hro-real-npc" type="checkbox" v-model="hroRealNpc" class="accent-emerald-400" /><span>真实 NPC + old_kingdom_tomb + 近距</span></label>
+              <label class="flex items-center gap-2 cursor-pointer"><input id="teachings-hro-knight-returns-done" name="teachings-hro-knight-returns-done" type="checkbox" v-model="hroKnightReturnsDone" class="accent-emerald-400" /><span>ch08_knight_returns 已 COMPLETED</span></label>
+              <label class="flex items-center gap-2 cursor-pointer"><input id="teachings-hro-bag-has-space" name="teachings-hro-bag-has-space" type="checkbox" v-model="hroBagHasSpace" class="accent-amber-400" /><span>背包有空位（仅影响徽章）</span></label>
               <div class="text-[11px] text-gray-500">不可作为授课依据：caller 字典、读档残余票据、持有道具 2045、npc_o_knight_crest_received 旗、旧战斗胜利或旧目标完成。</div>
               <button type="button" class="px-2 py-1 rounded border border-emerald-500/50 bg-emerald-900/40 text-emerald-100 cursor-pointer" @click="hroTeachInteract">与 npc_o_ghost_hero 交互</button>
             </div>
@@ -1313,8 +1319,11 @@
               <span>1️⃣</span> 选择参演绝技
             </h3>
             <div>
-              <label class="text-xs text-gray-400 mb-1 block">秘传法门</label>
+              <label for="teachings-sim-skill" class="text-xs text-gray-400 mb-1 block">秘传法门</label>
               <select
+                id="teachings-sim-skill"
+                name="teachings-sim-skill"
+                aria-label="秘传法门"
                 v-model="simSelectedSkillId"
                 class="w-full bg-slate-800 border border-slate-700 text-white rounded p-2 text-xs focus:border-cyan-500 outline-none"
               >
@@ -1340,8 +1349,11 @@
             </h3>
             <div class="grid grid-cols-2 gap-3 text-xs">
               <div>
-                <label class="text-gray-400 block mb-1">人物等级 (LV)</label>
+                <label for="teachings-sim-caster-level" class="text-gray-400 block mb-1">人物等级 (LV)</label>
                 <input
+                  id="teachings-sim-caster-level"
+                  name="teachings-sim-caster-level"
+                  aria-label="人物等级 (LV)"
                   v-model.number="simCaster.level" @blur="sanitizeSimInputs"
                   type="number"
                   min="1"
@@ -1350,8 +1362,11 @@
                 />
               </div>
               <div>
-                <label class="text-gray-400 block mb-1">当前生命 (HP)</label>
+                <label for="teachings-sim-caster-hp" class="text-gray-400 block mb-1">当前生命 (HP)</label>
                 <input
+                  id="teachings-sim-caster-hp"
+                  name="teachings-sim-caster-hp"
+                  aria-label="当前生命 (HP)"
                   v-model.number="simCaster.hp" @blur="sanitizeSimInputs"
                   type="number"
                   min="1"
@@ -1360,8 +1375,11 @@
                 />
               </div>
               <div>
-                <label class="text-gray-400 block mb-1">物理攻击力 (Atk)</label>
+                <label for="teachings-sim-caster-atk" class="text-gray-400 block mb-1">物理攻击力 (Atk)</label>
                 <input
+                  id="teachings-sim-caster-atk"
+                  name="teachings-sim-caster-atk"
+                  aria-label="物理攻击力 (Atk)"
                   v-model.number="simCaster.atk" @blur="sanitizeSimInputs"
                   type="number"
                   min="1"
@@ -1370,8 +1388,11 @@
                 />
               </div>
               <div>
-                <label class="text-gray-400 block mb-1">魔法力 / 智力 (Int)</label>
+                <label for="teachings-sim-caster-int" class="text-gray-400 block mb-1">魔法力 / 智力 (Int)</label>
                 <input
+                  id="teachings-sim-caster-int"
+                  name="teachings-sim-caster-int"
+                  aria-label="魔法力 / 智力 (Int)"
                   v-model.number="simCaster.int" @blur="sanitizeSimInputs"
                   type="number"
                   min="1"
@@ -1380,8 +1401,11 @@
                 />
               </div>
               <div>
-                <label class="text-gray-400 block mb-1">敏捷速度 (Agi)</label>
+                <label for="teachings-sim-caster-agi" class="text-gray-400 block mb-1">敏捷速度 (Agi)</label>
                 <input
+                  id="teachings-sim-caster-agi"
+                  name="teachings-sim-caster-agi"
+                  aria-label="敏捷速度 (Agi)"
                   v-model.number="simCaster.agi" @blur="sanitizeSimInputs"
                   type="number"
                   min="1"
@@ -1390,8 +1414,11 @@
                 />
               </div>
               <div>
-                <label class="text-gray-400 block mb-1">精神治愈 (Spi)</label>
+                <label for="teachings-sim-caster-spi" class="text-gray-400 block mb-1">精神治愈 (Spi)</label>
                 <input
+                  id="teachings-sim-caster-spi"
+                  name="teachings-sim-caster-spi"
+                  aria-label="精神治愈 (Spi)"
                   v-model.number="simCaster.spi" @blur="sanitizeSimInputs"
                   type="number"
                   min="1"
@@ -1408,8 +1435,11 @@
               <span>3️⃣</span> 演习目标木桩
             </h3>
             <div>
-              <label class="text-xs text-gray-400 mb-1 block">目标类型</label>
+              <label for="teachings-sim-target-type" class="text-xs text-gray-400 mb-1 block">目标类型</label>
               <select
+                id="teachings-sim-target-type"
+                name="teachings-sim-target-type"
+                aria-label="目标类型"
                 v-model="simTargetType"
                 class="w-full bg-slate-800 border border-slate-700 text-white rounded p-2 text-xs focus:border-cyan-500 outline-none"
               >
@@ -1421,8 +1451,11 @@
               </select>
             </div>
             <div>
-              <label class="text-xs text-gray-400 mb-1 block">目标等级 (LV)</label>
+              <label for="teachings-sim-target-level" class="text-xs text-gray-400 mb-1 block">目标等级 (LV)</label>
               <input
+                id="teachings-sim-target-level"
+                name="teachings-sim-target-level"
+                aria-label="目标等级 (LV)"
                 v-model.number="simTargetLevel" @blur="sanitizeSimInputs"
                 type="number"
                 min="1"
@@ -1553,12 +1586,15 @@
           <!-- 白魔圣光极化率 -->
           <div class="space-y-2">
             <div class="flex justify-between items-center text-xs">
-              <span class="text-gray-300 font-semibold flex items-center gap-1.5">
+              <label for="teachings-white-polarity" class="text-gray-300 font-semibold flex items-center gap-1.5">
                 <span>⚪</span> 太古白魔极化率
-              </span>
+              </label>
               <span class="font-mono text-cyan-300 font-bold">{{ whitePolarity }}%</span>
             </div>
             <input
+              id="teachings-white-polarity"
+              name="teachings-white-polarity"
+              aria-label="太古白魔极化率"
               v-model.number="whitePolarity"
               type="range"
               min="0"
@@ -1575,12 +1611,15 @@
           <!-- 黑魔陨石极化率 -->
           <div class="space-y-2">
             <div class="flex justify-between items-center text-xs">
-              <span class="text-gray-300 font-semibold flex items-center gap-1.5">
+              <label for="teachings-dark-polarity" class="text-gray-300 font-semibold flex items-center gap-1.5">
                 <span>⚫</span> 太古黑魔极化率
-              </span>
+              </label>
               <span class="font-mono text-purple-300 font-bold">{{ darkPolarity }}%</span>
             </div>
             <input
+              id="teachings-dark-polarity"
+              name="teachings-dark-polarity"
+              aria-label="太古黑魔极化率"
               v-model.number="darkPolarity"
               type="range"
               min="0"
@@ -1597,12 +1636,15 @@
           <!-- 导师共鸣频率 -->
           <div class="space-y-2">
             <div class="flex justify-between items-center text-xs">
-              <span class="text-gray-300 font-semibold flex items-center gap-1.5">
+              <label for="teachings-mentor-resonance" class="text-gray-300 font-semibold flex items-center gap-1.5">
                 <span>✨</span> 导师共鸣频率
-              </span>
+              </label>
               <span class="font-mono text-amber-300 font-bold">{{ mentorResonance.toFixed(1) }}x</span>
             </div>
             <input
+              id="teachings-mentor-resonance"
+              name="teachings-mentor-resonance"
+              aria-label="导师共鸣频率"
               v-model.number="mentorResonance"
               type="range"
               min="1.0"
@@ -1619,12 +1661,15 @@
           <!-- 施法者以太过载率 -->
           <div class="space-y-2">
             <div class="flex justify-between items-center text-xs">
-              <span class="text-gray-300 font-semibold flex items-center gap-1.5">
+              <label for="teachings-aether-overdrive" class="text-gray-300 font-semibold flex items-center gap-1.5">
                 <span>⚡</span> 施法以太过载率
-              </span>
+              </label>
               <span class="font-mono text-rose-300 font-bold">{{ aetherOverdrive }}%</span>
             </div>
             <input
+              id="teachings-aether-overdrive"
+              name="teachings-aether-overdrive"
+              aria-label="施法以太过载率"
               v-model.number="aetherOverdrive"
               type="range"
               min="50"
@@ -1659,7 +1704,7 @@
           </div>
           <div class="flex items-center gap-3 shrink-0">
             <label class="flex items-center gap-2 cursor-pointer text-xs text-gray-300 select-none">
-              <input v-model="enableDualcastCatalyst" type="checkbox" class="accent-cyan-400 rounded cursor-pointer" />
+              <input id="teachings-enable-dualcast-catalyst" name="teachings-enable-dualcast-catalyst" v-model="enableDualcastCatalyst" type="checkbox" class="accent-cyan-400 rounded cursor-pointer" />
               <span>装配双重施法以太透镜 (Dualcast Lens, 耗蓝 -25%)</span>
             </label>
             <button
