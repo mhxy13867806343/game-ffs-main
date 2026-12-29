@@ -90,13 +90,14 @@
       </div>
 
       <div class="p-5 rounded-2xl bg-slate-900/95 border border-slate-700 space-y-3">
-        <h2 class="text-base font-bold text-white border-b border-slate-800 pb-2">🗂️ 拓扑演进邻近节点</h2>
+        <h2 class="text-base font-bold text-white border-b border-slate-800 pb-2">🗂️ {{ isMapOnly ? '其他已收录地图' : '拓扑演进邻近节点' }}</h2>
         <div class="flex flex-wrap gap-2">
           <router-link
             v-for="node in nearbyProgression"
             :key="node.id"
             :to="'/vble/dungeons/' + node.id"
-            class="px-3 py-1.5 rounded-xl border text-xs transition-colors"
+            :aria-current="node.id === dungeon.id ? 'page' : undefined"
+            class="px-3 py-1.5 rounded-xl border text-xs transition-colors max-w-full break-words"
             :class="node.id === dungeon.id
               ? 'bg-cyan-950/50 border-cyan-500/40 text-cyan-200 font-bold'
               : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-600'"
@@ -105,7 +106,10 @@
             <span v-if="node.tier" class="text-slate-500 font-mono ml-1">{{ node.tier }}</span>
           </router-link>
         </div>
-        <p class="text-[11px] text-slate-500">
+        <p v-if="isMapOnly" class="text-[11px] text-slate-500">
+          该地图未列入地宫拓扑；此处按地图图鉴收录顺序展示邻近的地图条目。
+        </p>
+        <p v-else class="text-[11px] text-slate-500">
           仅链接拓扑配置中的节点；部分节点可能只有名称与阶位，详情页会如实显示“未收录”字段。
         </p>
       </div>
@@ -179,8 +183,18 @@ const dungeon = computed<DungeonDetailModel | null>(() => {
   return null
 })
 
-const nearbyProgression = computed(() => {
+const isMapOnly = computed(() => {
+  return dungeon.value?.sourceLabel === '地图图鉴' && !dungeonProgression.some(p => p.id === dungeonId.value)
+})
+
+const nearbyProgression = computed<{ id: string; name: string; tier?: string }[]>(() => {
   const id = dungeonId.value
+  if (isMapOnly.value) {
+    const maps: { id: string; name: string; tier?: string }[] = GAME_DATABASE.maps || []
+    const mapIndex = maps.findIndex(m => m.id === id)
+    const start = Math.max(0, mapIndex - 3)
+    return maps.slice(start, start + 8)
+  }
   const idx = dungeonProgression.findIndex(p => p.id === id)
   if (idx < 0) return dungeonProgression.slice(0, 8)
   const start = Math.max(0, idx - 3)
