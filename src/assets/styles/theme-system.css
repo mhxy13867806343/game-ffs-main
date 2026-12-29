@@ -1547,3 +1547,17 @@ header[class~="z-50"] a[href="#/"] [class~="from-blue-500"] > span.tracking-tigh
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+/* 接口中心 (#/vble/api-hub) 亮色模式：「换一句」「复制」按钮与播放器主播放按钮为浅色文字叠在浅底上（约 1.0~1.1:1），加深文字颜色。 */
+@media (prefers-color-scheme: light) {
+  button.xbtn {
+    color: #5b21b6 !important;
+    -webkit-text-fill-color: #5b21b6 !important;
+    background-color: rgba(139, 92, 246, 0.08) !important;
+  }
+  button.pbtn-main,
+  button.pbtn-main span {
+    color: #155e75 !important;
+    -webkit-text-fill-color: #155e75 !important;
+  }
+}
