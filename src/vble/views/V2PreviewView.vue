@@ -23,14 +23,14 @@
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 self-start xl:self-auto xl:max-w-[460px] xl:justify-end">
-          <router-link to="/vble">
-            <n-button type="info" size="medium" round class="shadow-md font-bold">
+          <router-link custom to="/vble" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="info" size="medium" round class="shadow-md font-bold vble-nav-link">
               <template #icon><span>←</span></template>
               返回一代首页
             </n-button>
           </router-link>
-          <router-link to="/vble/v1-progress">
-            <n-button type="success" size="medium" round secondary>← 一代开发进度纪要</n-button>
+          <router-link custom to="/vble/v1-progress" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="success" size="medium" round secondary class="vble-nav-link">← 一代开发进度纪要</n-button>
           </router-link>
         </div>
       </div>
@@ -119,9 +119,9 @@
         <p class="text-xs text-gray-300 mt-1">一代官方门户、开发进度纪要与更新日志。</p>
       </div>
       <div class="flex flex-wrap gap-2">
-        <router-link to="/vble"><n-button type="info" round class="font-bold">← 返回一代首页</n-button></router-link>
-        <router-link to="/vble/v1-progress"><n-button type="success" round secondary>一代开发进度纪要</n-button></router-link>
-        <router-link to="/vble/updates"><n-button round tertiary>更新日志</n-button></router-link>
+        <router-link custom to="/vble" v-slot="{ href, navigate, isExactActive }"><n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="info" round class="font-bold vble-nav-link">← 返回一代首页</n-button></router-link>
+        <router-link custom to="/vble/v1-progress" v-slot="{ href, navigate, isExactActive }"><n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="success" round secondary class="vble-nav-link">一代开发进度纪要</n-button></router-link>
+        <router-link custom to="/vble/updates" v-slot="{ href, navigate, isExactActive }"><n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" round tertiary class="vble-nav-link">更新日志</n-button></router-link>
       </div>
     </section>
   </div>

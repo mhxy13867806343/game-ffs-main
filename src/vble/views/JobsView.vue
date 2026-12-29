@@ -8,8 +8,8 @@
         当前目录收录 {{ jobsList.length }} 个职业，其中水晶职业 {{ jobsList.filter(j => j.crystal !== 'special').length }} 个；支持多维分类查阅、双职业构筑连锁、自由人全被动继承、进阶转生太古奥义与极限命座星图推演。
       </p>
       <div class="flex flex-wrap justify-center gap-2 mt-3">
-        <router-link to="/vble/docs/04_JOB_SYSTEM">
-          <n-button size="tiny" type="warning" secondary round>
+        <router-link custom to="/vble/docs/04_JOB_SYSTEM" v-slot="{ href, navigate, isExactActive }">
+          <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" type="warning" secondary round class="vble-nav-link">
             📖 研读职业体系与转职成长白皮书 (VOL.04)
           </n-button>
         </router-link>
@@ -871,8 +871,8 @@
           <template #action>
             <div class="flex items-center justify-between pt-1">
               <span class="text-[11px] font-mono text-cyan-300 font-bold">ID: {{ job.id }}</span>
-              <router-link :to="'/vble/jobs/' + job.id">
-                <n-button size="small" type="warning" round secondary class="shadow-sm">
+              <router-link custom :to="'/vble/jobs/' + job.id" v-slot="{ href, navigate, isExactActive }">
+                <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" type="warning" round secondary class="shadow-sm vble-nav-link">
                   <template #icon><span>📖</span></template>
                   查看职业独立全息档案 →
                 </n-button>

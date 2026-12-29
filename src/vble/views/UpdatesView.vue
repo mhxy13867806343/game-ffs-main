@@ -30,26 +30,26 @@
             <template #icon><span>⚡</span></template>
             测试更新弹窗
           </n-button>
-          <router-link to="/vble/v1-progress">
-            <n-button type="success" size="medium" round secondary class="shadow-md">
+          <router-link custom to="/vble/v1-progress" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="success" size="medium" round secondary class="shadow-md vble-nav-link">
               <template #icon><span>📗</span></template>
               一代开发进度纪要
             </n-button>
           </router-link>
-          <router-link to="/vble/v2">
-            <n-button type="primary" size="medium" round secondary class="shadow-md">
+          <router-link custom to="/vble/v2" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="primary" size="medium" round secondary class="shadow-md vble-nav-link">
               <template #icon><span>🚀</span></template>
               二代《星海方舟》
             </n-button>
           </router-link>
-          <router-link to="/vble/roadmap">
-            <n-button type="warning" size="medium" round secondary class="shadow-md">
+          <router-link custom to="/vble/roadmap" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="warning" size="medium" round secondary class="shadow-md vble-nav-link">
               <template #icon><span>🚀</span></template>
               查看未来功能规划
             </n-button>
           </router-link>
-          <router-link to="/vble">
-            <n-button size="medium" round tertiary>
+          <router-link custom to="/vble" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round tertiary class="vble-nav-link">
               返回首页
             </n-button>
           </router-link>

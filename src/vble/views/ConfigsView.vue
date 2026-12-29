@@ -24,8 +24,8 @@
             <template #icon><span>📋</span></template>
             {{ allCopied ? '已复制全部！' : '复制全部文件' }}
           </n-button>
-          <router-link to="/vble">
-            <n-button size="medium" round tertiary>返回首页</n-button>
+          <router-link custom to="/vble" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round tertiary class="vble-nav-link">返回首页</n-button>
           </router-link>
         </div>
       </div>
@@ -100,9 +100,7 @@
             <n-button size="small" type="primary" round @click="copyFile(current)">
               {{ copiedName === current.name ? '✅ 已复制' : '📋 复制内容' }}
             </n-button>
-            <a :href="downloadHref(current)" :download="current.name" class="no-underline">
-              <n-button size="small" secondary round>⬇️ 下载原文件</n-button>
-            </a>
+            <n-button tag="a" :href="downloadHref(current)" :download="current.name" size="small" secondary round class="no-underline vble-nav-link">⬇️ 下载原文件</n-button>
           </div>
         </div>
 

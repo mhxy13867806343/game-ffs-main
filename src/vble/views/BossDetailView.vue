@@ -3,8 +3,8 @@
     <!-- 顶部导航与面包屑 -->
     <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-slate-900/90 border border-slate-700 shadow-lg">
       <div class="flex flex-wrap items-center gap-x-3 gap-y-2 min-w-0">
-        <router-link to="/vble/boss-tactics">
-          <n-button type="error" round secondary size="medium">
+        <router-link custom to="/vble/boss-tactics" v-slot="{ href, navigate, isExactActive }">
+          <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="error" round secondary size="medium" class="vble-nav-link">
             <template #icon><span>←</span></template>
             返回首领攻坚战术
           </n-button>
@@ -30,8 +30,8 @@
       <div class="text-4xl mb-3">⚠️</div>
       <h2 class="text-xl font-bold text-white mb-2">未找到首领攻坚档案</h2>
       <p class="text-sm text-slate-300 mb-4">该首领 ID 不在当前网页归档中，请从首领战术列表重新进入。</p>
-      <router-link to="/vble/boss-tactics">
-        <n-button type="primary" round>返回首领攻坚列表</n-button>
+      <router-link custom to="/vble/boss-tactics" v-slot="{ href, navigate, isExactActive }">
+        <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="primary" round class="vble-nav-link">返回首领攻坚列表</n-button>
       </router-link>
     </div>
 

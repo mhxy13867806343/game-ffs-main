@@ -2,8 +2,8 @@
   <div class="character-detail-page p-3 sm:p-6 max-w-6xl mx-auto space-y-6 text-slate-100">
     <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-slate-900/90 border border-slate-700 shadow-lg">
       <div class="flex flex-wrap items-center gap-3 min-w-0">
-        <router-link to="/vble/characters">
-          <n-button type="warning" round secondary size="medium">
+        <router-link custom to="/vble/characters" v-slot="{ href, navigate, isExactActive }">
+          <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="warning" round secondary size="medium" class="vble-nav-link">
             <template #icon><span>←</span></template>
             返回英雄列表
           </n-button>
@@ -26,8 +26,8 @@
       <div class="text-4xl mb-3" aria-hidden="true">⚠️</div>
       <h2 class="text-xl font-bold text-white mb-2">未找到指定英雄档案</h2>
       <p class="text-sm text-slate-300 mb-4">该英雄 ID 不在当前网页归档中，请从英雄列表重新进入。</p>
-      <router-link to="/vble/characters">
-        <n-button type="primary" round>返回英雄传记总览</n-button>
+      <router-link custom to="/vble/characters" v-slot="{ href, navigate, isExactActive }">
+        <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="primary" round class="vble-nav-link">返回英雄传记总览</n-button>
       </router-link>
     </div>
 
@@ -114,11 +114,11 @@
               class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2"
             >
               <div class="text-sm font-bold text-amber-300">{{ job.name }}</div>
-              <router-link v-if="resolveJobId(job.id)" class="shrink-0" :to="'/vble/jobs/' + resolveJobId(job.id)">
-                <n-button size="tiny" round secondary type="info">职业档案</n-button>
+              <router-link custom v-if="resolveJobId(job.id)" :to="'/vble/jobs/' + resolveJobId(job.id)" v-slot="{ href, navigate, isExactActive }">
+                <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" round secondary type="info" class="shrink-0 vble-nav-link">职业档案</n-button>
               </router-link>
-              <router-link v-else class="shrink-0" to="/vble/jobs" title="未收录该职业的独立档案">
-                <n-button size="tiny" round secondary type="info">职业列表</n-button>
+              <router-link custom v-else to="/vble/jobs" v-slot="{ href, navigate, isExactActive }">
+                <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" title="未收录该职业的独立档案" size="tiny" round secondary type="info" class="shrink-0 vble-nav-link">职业列表</n-button>
               </router-link>
             </div>
           </div>
@@ -132,8 +132,8 @@
               class="p-2.5 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-between gap-2"
             >
               <div class="text-xs text-slate-200">{{ ch.title }}</div>
-              <router-link :to="'/vble/story/' + ch.id">
-                <n-button size="tiny" text type="warning">章节详情 →</n-button>
+              <router-link custom :to="'/vble/story/' + ch.id" v-slot="{ href, navigate, isExactActive }">
+                <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" text type="warning" class="vble-nav-link">章节详情 →</n-button>
               </router-link>
             </div>
           </div>

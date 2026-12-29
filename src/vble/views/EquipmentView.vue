@@ -111,20 +111,20 @@
             <template #icon><span>✨</span></template>
             太古神兵共鸣工坊
           </n-button>
-          <router-link to="/vble/armory">
-            <n-button type="info" size="medium" round secondary class="shadow-md">
+          <router-link custom to="/vble/armory" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="info" size="medium" round secondary class="shadow-md vble-nav-link">
               <template #icon><span>🛡️</span></template>
               配装模拟器
             </n-button>
           </router-link>
-          <router-link to="/vble/economy">
-            <n-button type="warning" size="medium" round secondary class="shadow-md">
+          <router-link custom to="/vble/economy" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="warning" size="medium" round secondary class="shadow-md vble-nav-link">
               <template #icon><span>🦚</span></template>
               极罕尾巴兑换
             </n-button>
           </router-link>
-          <router-link to="/vble">
-            <n-button size="medium" round tertiary>
+          <router-link custom to="/vble" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round tertiary class="vble-nav-link">
               返回首页
             </n-button>
           </router-link>
@@ -689,8 +689,8 @@
           <template #action>
             <div class="flex items-center justify-between pt-1">
               <span class="text-[11px] font-mono text-cyan-300 font-bold">ID: {{ eq.id }}</span>
-              <router-link :to="'/vble/equipment/' + eq.id">
-                <n-button size="small" type="warning" round secondary class="shadow-sm">
+              <router-link custom :to="'/vble/equipment/' + eq.id" v-slot="{ href, navigate, isExactActive }">
+                <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" type="warning" round secondary class="shadow-sm vble-nav-link">
                   <template #icon><span>⚔️</span></template>
                   神装全息独立检视 →
                 </n-button>

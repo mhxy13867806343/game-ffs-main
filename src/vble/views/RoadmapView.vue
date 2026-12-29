@@ -21,8 +21,8 @@
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 self-start xl:self-auto xl:max-w-[460px] xl:justify-end">
-          <router-link to="/vble/updates">
-            <n-button type="info" size="medium" round secondary class="shadow-md">
+          <router-link custom to="/vble/updates" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="info" size="medium" round secondary class="shadow-md vble-nav-link">
               <template #icon><span>🔄</span></template>
               查看更新日志
             </n-button>
@@ -39,20 +39,20 @@
             <template #icon><span>🚀</span></template>
             甘特拓扑与路线图工坊
           </n-button>
-          <router-link to="/vble/docs/26_LATEST_DEV_SPEC">
-            <n-button type="error" size="medium" round secondary class="shadow-md">
+          <router-link custom to="/vble/docs/26_LATEST_DEV_SPEC" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="error" size="medium" round secondary class="shadow-md vble-nav-link">
               <template #icon><span>⚙️</span></template>
               全域研发规程 (VOL.26)
             </n-button>
           </router-link>
-          <router-link to="/vble/docs">
-            <n-button type="warning" size="medium" round secondary class="shadow-md">
+          <router-link custom to="/vble/docs" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="warning" size="medium" round secondary class="shadow-md vble-nav-link">
               <template #icon><span>📜</span></template>
               {{ whitepapersList.length }} 卷架构白皮书
             </n-button>
           </router-link>
-          <router-link to="/vble">
-            <n-button size="medium" round tertiary>
+          <router-link custom to="/vble" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round tertiary class="vble-nav-link">
               返回首页
             </n-button>
           </router-link>
@@ -539,8 +539,8 @@
                 </li>
               </ul>
               <div v-if="selectedEpoch.id === 'epoch-2'" class="pt-2 border-t border-slate-800">
-                <router-link to="/vble/docs">
-                  <n-button size="tiny" type="success" secondary round class="w-full">
+                <router-link custom to="/vble/docs" v-slot="{ href, navigate, isExactActive }">
+                  <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" type="success" secondary round class="w-full vble-nav-link">
                     📖 研读 {{ whitepapersList.length }} 卷核心架构白皮书 →
                   </n-button>
                 </router-link>

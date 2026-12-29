@@ -101,20 +101,20 @@
             <template #icon><span>🔮</span></template>
             太古白黑禁术工坊
           </n-button>
-          <router-link to="/vble/jobs">
-            <n-button type="info" size="medium" round secondary class="shadow-md">
+          <router-link custom to="/vble/jobs" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="info" size="medium" round secondary class="shadow-md vble-nav-link">
               <template #icon><span>⚔️</span></template>
               职业矩阵
             </n-button>
           </router-link>
-          <router-link to="/vble/monsters">
-            <n-button type="warning" size="medium" round secondary class="shadow-md">
+          <router-link custom to="/vble/monsters" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="warning" size="medium" round secondary class="shadow-md vble-nav-link">
               <template #icon><span>👾</span></template>
               魔物与首领
             </n-button>
           </router-link>
-          <router-link to="/vble">
-            <n-button size="medium" round tertiary>
+          <router-link custom to="/vble" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round tertiary class="vble-nav-link">
               返回首页
             </n-button>
           </router-link>
@@ -1076,8 +1076,8 @@
 
             <!-- 研习模拟入口与独立详单跳转 -->
             <div class="pt-2 flex items-center justify-between">
-              <router-link :to="'/vble/teachings/' + tech.id">
-                <n-button size="tiny" type="warning" round secondary class="shadow-sm">
+              <router-link custom :to="'/vble/teachings/' + tech.id" v-slot="{ href, navigate, isExactActive }">
+                <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" type="warning" round secondary class="shadow-sm vble-nav-link">
                   <template #icon><span>📖</span></template>
                   查看独立档案 →
                 </n-button>

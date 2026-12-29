@@ -67,20 +67,20 @@
             <template #icon><span>📐</span></template>
             前往架构拓扑沙盘
           </n-button>
-          <router-link to="/vble/docs/25_MASTER_GAME_DESIGN_DOCUMENT">
-            <n-button type="info" size="medium" round secondary class="shadow-md">
+          <router-link custom to="/vble/docs/25_MASTER_GAME_DESIGN_DOCUMENT" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="info" size="medium" round secondary class="shadow-md vble-nav-link">
               <template #icon><span>🏛️</span></template>
               设计总纲 (VOL.25)
             </n-button>
           </router-link>
-          <router-link to="/vble/docs/27_CROSS_WORLD_BOSSES_AND_MONSTERS_SPEC">
-            <n-button type="error" size="medium" round secondary class="shadow-md">
+          <router-link custom to="/vble/docs/27_CROSS_WORLD_BOSSES_AND_MONSTERS_SPEC" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="error" size="medium" round secondary class="shadow-md vble-nav-link">
               <template #icon><span>🐉</span></template>
               魔物大典 (VOL.27)
             </n-button>
           </router-link>
-          <router-link to="/vble/systems">
-            <n-button size="medium" round tertiary>
+          <router-link custom to="/vble/systems" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round tertiary class="vble-nav-link">
               查看系统架构
             </n-button>
           </router-link>
@@ -198,14 +198,14 @@
           </button>
 
           <div class="flex flex-wrap items-center gap-2">
-            <router-link v-if="doc.relatedRoute" :to="doc.relatedRoute.path">
-              <n-button size="small" type="success" round secondary class="shadow-sm">
+            <router-link custom v-if="doc.relatedRoute" :to="doc.relatedRoute.path" v-slot="{ href, navigate, isExactActive }">
+              <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" type="success" round secondary class="shadow-sm vble-nav-link">
                 <template #icon><span>{{ doc.relatedRoute.icon }}</span></template>
                 {{ doc.relatedRoute.label }}
               </n-button>
             </router-link>
-            <router-link :to="'/vble/docs/' + doc.code">
-              <n-button size="small" type="primary" round secondary class="shadow-sm">
+            <router-link custom :to="'/vble/docs/' + doc.code" v-slot="{ href, navigate, isExactActive }">
+              <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" type="primary" round secondary class="shadow-sm vble-nav-link">
                 <template #icon><span>📖</span></template>
                 阅读独立全卷 →
               </n-button>

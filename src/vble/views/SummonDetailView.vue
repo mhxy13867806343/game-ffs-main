@@ -2,8 +2,8 @@
   <div class="summon-detail-page p-3 sm:p-6 max-w-6xl mx-auto space-y-6 text-slate-100">
     <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-slate-900/90 border border-slate-700 shadow-lg">
       <div class="flex flex-wrap items-center gap-3 min-w-0">
-        <router-link to="/vble/summons">
-          <n-button type="warning" round secondary size="medium">
+        <router-link custom to="/vble/summons" v-slot="{ href, navigate, isExactActive }">
+          <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="warning" round secondary size="medium" class="vble-nav-link">
             <template #icon><span>←</span></template>
             返回召唤兽矩阵
           </n-button>
@@ -26,8 +26,8 @@
       <div class="text-4xl mb-3" aria-hidden="true">⚠️</div>
       <h2 class="text-xl font-bold text-white mb-2">未找到指定召唤兽契约档案</h2>
       <p class="text-sm text-slate-300 mb-4">该巨灵 ID 不在当前网页归档中，请从召唤列表重新进入。</p>
-      <router-link to="/vble/summons">
-        <n-button type="primary" round>返回召唤兽列表</n-button>
+      <router-link custom to="/vble/summons" v-slot="{ href, navigate, isExactActive }">
+        <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="primary" round class="vble-nav-link">返回召唤兽列表</n-button>
       </router-link>
     </div>
 
@@ -112,8 +112,8 @@
               <span class="text-[10px] text-cyan-300 shrink-0">{{ s.cost }}</span>
             </router-link>
           </div>
-          <router-link to="/vble/dungeons" class="block pt-1">
-            <n-button block size="small" round secondary type="warning">前往秘境地图</n-button>
+          <router-link custom to="/vble/dungeons" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" block size="small" round secondary type="warning" class="block pt-1 vble-nav-link">前往秘境地图</n-button>
           </router-link>
         </section>
       </div>

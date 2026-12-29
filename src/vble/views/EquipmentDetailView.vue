@@ -2,8 +2,8 @@
   <div class="equipment-detail-page p-3 sm:p-6 max-w-6xl mx-auto space-y-6 text-slate-100">
     <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-slate-900/90 border border-slate-700 shadow-lg">
       <div class="flex flex-wrap items-center gap-3 min-w-0">
-        <router-link to="/vble/equipment">
-          <n-button type="info" round secondary size="medium">
+        <router-link custom to="/vble/equipment" v-slot="{ href, navigate, isExactActive }">
+          <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="info" round secondary size="medium" class="vble-nav-link">
             <template #icon><span>←</span></template>
             返回神兵装备矩阵
           </n-button>
@@ -26,8 +26,8 @@
       <div class="text-4xl mb-3" aria-hidden="true">⚠️</div>
       <h2 class="text-xl font-bold text-white mb-2">未找到指定神装档案</h2>
       <p class="text-sm text-slate-300 mb-4">该装备 ID 不在当前网页归档中，请从装备矩阵列表重新进入。</p>
-      <router-link to="/vble/equipment">
-        <n-button type="primary" round>返回神兵装备库</n-button>
+      <router-link custom to="/vble/equipment" v-slot="{ href, navigate, isExactActive }">
+        <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="primary" round class="vble-nav-link">返回神兵装备库</n-button>
       </router-link>
     </div>
 
@@ -108,14 +108,14 @@
       <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/95 border border-slate-700 space-y-3">
         <h2 class="text-base font-bold text-white border-b border-slate-800 pb-2">🔗 相关入口</h2>
         <div class="flex flex-wrap gap-2">
-          <router-link to="/vble/equipment">
-            <n-button size="small" round secondary type="info">返回神兵图鉴</n-button>
+          <router-link custom to="/vble/equipment" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" round secondary type="info" class="vble-nav-link">返回神兵图鉴</n-button>
           </router-link>
-          <router-link v-if="equip.tailSource" to="/vble/economy">
-            <n-button size="small" round secondary type="warning">返回隐士洞窟兑换</n-button>
+          <router-link custom v-if="equip.tailSource" to="/vble/economy" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" round secondary type="warning" class="vble-nav-link">返回隐士洞窟兑换</n-button>
           </router-link>
-          <router-link to="/vble/armory">
-            <n-button size="small" round secondary type="warning">前往配装模拟器</n-button>
+          <router-link custom to="/vble/armory" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" round secondary type="warning" class="vble-nav-link">前往配装模拟器</n-button>
           </router-link>
         </div>
       </div>
