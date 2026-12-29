@@ -223,6 +223,62 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-1025-epilogue-south-bridge',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 10:25：尾声导航标明双子已获救并指向南桥出口',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 62ffe3f6a「尾声导航标明双子已获救并指向南桥出口」整理。提交时间 2026-12-29 10:25:03（上海时间），改了 1 个文件，新增 6 行。',
+    highlights: [
+      'qol_v1_mainline_compass_panel.gd 在尾声节拍、当前地图为非之世界、且双子救援已完成时，若路线提示非空，显示「双子已获救。」并附上路线提示。',
+      '注释写明救援后仍在非之世界，先指向已开放的南桥；过桥后恢复纪事人的具体位置。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1023-finale-progress',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 10:23：记录终局对白、救援与第十八封信分段实走',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 27f7a111d「一代1231：记录终局对白、救援与第十八封信分段实走」整理。提交时间 2026-12-29 10:23:25（上海时间），改了 1 个文件，新增 12 行、删除 6 行。',
+    highlights: [
+      'docs/GEN1_1231_PROGRESS.md 更新 01、10、28、29、30、32。29 记为 001–019 已有自然档证据，018 寄收与冷读通过，020 等通关星标。30 记为候选三访、七件、太阳之影及双子救援通过，10009000 特种币，待星标及真实继承。',
+      '新增 10:23 终局对白与自然分支：26 候选 2c6d2416c、65c18ff06 已合入。10 正式战斗场景 21 项、07 正式地图首读和重启快进各 9 句通过，均预置影战结果。',
+      '00 固定版 e5645b582 击败帝国猎龙队，第 12 槽 ch03_shipwreck。迷雾林获得叶纹信物 1 件，重访不重发。记录写明测试脚本遇到的转场超时、镜头外点击未认定为游戏缺陷。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1022-twins-compass-todo',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 10:22：撤离导航仪将双子救援显示为待办，按存档姓名提示单人行动',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 83e92ddfc「撤离导航仪将双子救援显示为待办，按存档姓名提示单人行动」整理。提交时间 2026-12-29 10:22:24（上海时间），改了 1 个文件，新增 6 行。',
+    highlights: [
+      'qol_v1_mainline_compass_panel.gd 在当前节拍为 ch12_twins_saved 时，把导航目标显示为「救回双子」，不再沿用完成后的结果标题。',
+      '注释写明调查裂口前只提示行动，避免误以为双子已经获救。若存档标记 sun_shadow_survivor 为 sol，再按存档显示名提示独自行动，无需补齐队伍。',
+      'configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-1019-twin-rescue-read',
     version: 'game-2026-12-29',
     date: '2026-12-29',
