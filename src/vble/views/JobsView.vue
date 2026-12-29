@@ -967,8 +967,10 @@
               <span>2️⃣</span> 目标就任职业与 JLV 阶梯
             </div>
             <div>
-              <label class="text-[11px] text-gray-400 mb-1 block">目标职业 (Target Job)</label>
+              <label for="jobs-studio-target-job" class="text-[11px] text-gray-400 mb-1 block">目标职业 (Target Job)</label>
               <select
+                id="jobs-studio-target-job"
+                name="jobs-studio-target-job"
                 v-model="studioSelectedJobId"
                 class="w-full bg-slate-800 border border-slate-700 text-white rounded p-2 text-xs focus:border-cyan-500 outline-none"
               >
@@ -1133,12 +1135,12 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 bg-slate-900/70 p-3 rounded-lg border border-slate-800">
           <div>
             <span class="text-gray-400 text-[10px] block mb-1">受测英雄 (ACTORS):</span>
-            <n-select v-model:value="selectedMasteryActor" size="small" :options="masteryActorOptions" />
+            <n-select v-model:value="selectedMasteryActor" size="small" :options="masteryActorOptions" aria-label="受测英雄 (ACTORS)" />
           </div>
 
           <div>
             <span class="text-gray-400 text-[10px] block mb-1">当前就任职业 (Current Job):</span>
-            <n-select v-model:value="selectedMasteryCurrentJob" size="small" :options="masteryCurrentJobOptions" />
+            <n-select v-model:value="selectedMasteryCurrentJob" size="small" :options="masteryCurrentJobOptions" aria-label="当前就任职业 (Current Job)" />
           </div>
 
           <div class="sm:col-span-2">
@@ -1263,7 +1265,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
             <div>
               <span class="text-gray-400 text-[10px] block mb-1 font-bold">选择施展战术特技 (Job Technique):</span>
-              <n-select v-model:value="selectedTechniqueId" size="small" :options="techniqueSelectOptions" />
+              <n-select v-model:value="selectedTechniqueId" size="small" :options="techniqueSelectOptions" aria-label="选择施展战术特技 (Job Technique)" />
             </div>
 
             <div>
@@ -1386,6 +1388,7 @@
                 v-model:value="synergyPrimaryJobId"
                 :options="primaryJobSelectOptions"
                 size="small"
+                aria-label="主修职业 (Primary Job)"
               />
               <div class="text-[11px] text-gray-400 flex items-center justify-between pt-1">
                 <span>固有特性: <strong class="text-amber-300">{{ selectedPrimaryJobObj?.innateAbility }}</strong></span>
@@ -1405,6 +1408,7 @@
                 v-model:value="synergySecondaryAbilityId"
                 :options="secondaryAbilityOptions"
                 size="small"
+                aria-label="副修战斗指令槽 (!Command Slot)"
               />
               <div class="text-[11px] text-gray-300 leading-relaxed bg-slate-950 p-2 rounded border border-slate-800">
                 {{ selectedSecondaryAbilityObj?.desc }}
@@ -1423,6 +1427,7 @@
                 v-model:value="synergyPassiveTraitId"
                 :options="passiveTraitOptions"
                 size="small"
+                aria-label="被动共鸣特性槽 (Passive Resonance)"
               />
               <div class="text-[11px] text-gray-300 leading-relaxed bg-slate-950 p-2 rounded border border-slate-800">
                 {{ selectedPassiveTraitObj?.desc }}
@@ -1874,15 +1879,18 @@ static func resolve_battle_commands(hero: HeroData) -> Array[BattleAction]:
             <!-- 时长滑块与推演结果面板 -->
             <div class="lg:col-span-6 space-y-3">
               <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-gray-300">推演挂机时长 (Duration):</span>
+                <label for="jobs-farm-duration" class="font-bold text-gray-300">推演挂机时长 (Duration):</label>
                 <span class="font-mono font-bold text-cyan-300">{{ farmDurationMinutes }} 分钟 ({{ (farmDurationMinutes / 60).toFixed(1) }} 小时)</span>
               </div>
               <input
+                id="jobs-farm-duration"
+                name="jobs-farm-duration"
                 type="range"
                 min="10"
                 max="300"
                 step="10"
                 v-model.number="farmDurationMinutes"
+                aria-label="推演挂机时长（分钟）"
                 class="w-full accent-cyan-400 cursor-pointer"
               />
 
@@ -2069,8 +2077,10 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
 
               <!-- 转生职业选择 -->
               <div class="space-y-1">
-                <label class="text-[11px] text-gray-400 block">进阶转生职业流派 (Transcendence Job):</label>
+                <label for="jobs-transcendence-job" class="text-[11px] text-gray-400 block">进阶转生职业流派 (Transcendence Job):</label>
                 <select
+                  id="jobs-transcendence-job"
+                  name="jobs-transcendence-job"
                   v-model="selectedTranscendenceJobId"
                   class="w-full bg-slate-950 border border-slate-700 text-xs text-purple-300 font-bold rounded-lg p-2 focus:border-purple-400 focus:outline-none"
                 >
@@ -2176,8 +2186,10 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
               </div>
 
               <div>
-                <label class="text-[11px] text-gray-400 block mb-1">靶场对战目标 (Target Dummy):</label>
+                <label for="jobs-transcendence-target" class="text-[11px] text-gray-400 block mb-1">靶场对战目标 (Target Dummy):</label>
                 <select
+                  id="jobs-transcendence-target"
+                  name="jobs-transcendence-target"
                   v-model="selectedTranscendenceTargetId"
                   class="w-full bg-slate-950 border border-slate-700 text-xs text-gray-200 rounded-lg p-2 focus:border-purple-400 focus:outline-none"
                 >

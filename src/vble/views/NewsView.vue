@@ -304,6 +304,7 @@
             clearable
             size="small"
             round
+            :input-props="{ id: 'news-search', name: 'news-search', 'aria-label': '搜索资讯标题、攻略关键词' }"
           >
             <template #prefix>
               <span class="text-gray-400">🔍</span>
@@ -524,8 +525,10 @@
             </div>
 
             <div class="space-y-1">
-              <label class="text-xs text-gray-300">标题：</label>
+              <label for="news-qa-title" class="text-xs text-gray-300">标题：</label>
               <input
+                id="news-qa-title"
+                name="news-qa-title"
                 v-model="newQa.title"
                 type="text"
                 placeholder="例如：神龙宝箱的海啸怎么无伤防御？"
@@ -534,8 +537,10 @@
             </div>
 
             <div class="space-y-1">
-              <label class="text-xs text-gray-300">分类领域：</label>
+              <label for="news-qa-category" class="text-xs text-gray-300">分类领域：</label>
               <select
+                id="news-qa-category"
+                name="news-qa-category"
                 v-model="newQa.category"
                 class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-amber-400"
               >
@@ -547,8 +552,10 @@
             </div>
 
             <div class="space-y-1">
-              <label class="text-xs text-gray-300">内容描述：</label>
+              <label for="news-qa-content" class="text-xs text-gray-300">内容描述：</label>
               <textarea
+                id="news-qa-content"
+                name="news-qa-content"
                 v-model="newQa.content"
                 rows="3"
                 placeholder="描述您在单机探索中遇到的疑难或攻坚巧思..."
@@ -692,8 +699,10 @@
 
             <div class="space-y-3 text-xs">
               <div>
-                <label class="text-gray-400 block mb-1">选择导入的原版存档年代:</label>
+                <label for="news-save-origin" class="text-gray-400 block mb-1">选择导入的原版存档年代:</label>
                 <select
+                  id="news-save-origin"
+                  name="news-save-origin"
                   v-model="sourceSaveVersion"
                   class="w-full bg-slate-950 border border-slate-700 text-xs text-gray-200 rounded-lg p-2 focus:border-amber-400 focus:outline-none"
                   @change="handleSourceVersionChange"

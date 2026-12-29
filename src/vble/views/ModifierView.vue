@@ -257,11 +257,11 @@
                   <div class="col-span-2 sm:col-span-3 font-bold text-red-400">力量 (STR):</div>
                   <div class="col-span-1 sm:col-span-4">
                     <span class="text-[10px] text-gray-400 block">1 级初始点数</span>
-                    <n-input-number v-model:value="editStats.strBase" :min="1" size="tiny"  :input-props="{ 'aria-label': '力量 (STR) 1 级初始点数' }" />
+                    <n-input-number v-model:value="editStats.strBase" :min="1" size="tiny" :input-props="{ 'aria-label': '力量 (STR) 1 级初始点数' }" @blur="restoreClearedEditStats" />
                   </div>
                   <div class="col-span-1 sm:col-span-5">
-                    <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ editStats.strGrowth }}/级)</span>
-                    <n-input-number v-model:value="editStats.strGrowth" :min="1" size="tiny"  :input-props="{ 'aria-label': '力量 (STR) 每级成长点数' }" />
+                    <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ safeNum(editStats.strGrowth, 1, 1) }}/级)</span>
+                    <n-input-number v-model:value="editStats.strGrowth" :min="1" size="tiny" :input-props="{ 'aria-label': '力量 (STR) 每级成长点数' }" @blur="restoreClearedEditStats" />
                   </div>
                 </div>
 
@@ -270,11 +270,11 @@
                   <div class="col-span-2 sm:col-span-3 font-bold text-green-400">敏捷 (AGI):</div>
                   <div class="col-span-1 sm:col-span-4">
                     <span class="text-[10px] text-gray-400 block">1 级初始点数</span>
-                    <n-input-number v-model:value="editStats.agiBase" :min="1" size="tiny"  :input-props="{ 'aria-label': '敏捷 (AGI) 1 级初始点数' }" />
+                    <n-input-number v-model:value="editStats.agiBase" :min="1" size="tiny" :input-props="{ 'aria-label': '敏捷 (AGI) 1 级初始点数' }" @blur="restoreClearedEditStats" />
                   </div>
                   <div class="col-span-1 sm:col-span-5">
-                    <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ editStats.agiGrowth }}/级)</span>
-                    <n-input-number v-model:value="editStats.agiGrowth" :min="1" size="tiny"  :input-props="{ 'aria-label': '敏捷 (AGI) 每级成长点数' }" />
+                    <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ safeNum(editStats.agiGrowth, 1, 1) }}/级)</span>
+                    <n-input-number v-model:value="editStats.agiGrowth" :min="1" size="tiny" :input-props="{ 'aria-label': '敏捷 (AGI) 每级成长点数' }" @blur="restoreClearedEditStats" />
                   </div>
                 </div>
 
@@ -283,11 +283,11 @@
                   <div class="col-span-2 sm:col-span-3 font-bold text-amber-400">体质 (VIT):</div>
                   <div class="col-span-1 sm:col-span-4">
                     <span class="text-[10px] text-gray-400 block">1 级初始点数</span>
-                    <n-input-number v-model:value="editStats.vitBase" :min="1" size="tiny"  :input-props="{ 'aria-label': '体质 (VIT) 1 级初始点数' }" />
+                    <n-input-number v-model:value="editStats.vitBase" :min="1" size="tiny" :input-props="{ 'aria-label': '体质 (VIT) 1 级初始点数' }" @blur="restoreClearedEditStats" />
                   </div>
                   <div class="col-span-1 sm:col-span-5">
-                    <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ editStats.vitGrowth }}/级)</span>
-                    <n-input-number v-model:value="editStats.vitGrowth" :min="1" size="tiny"  :input-props="{ 'aria-label': '体质 (VIT) 每级成长点数' }" />
+                    <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ safeNum(editStats.vitGrowth, 1, 1) }}/级)</span>
+                    <n-input-number v-model:value="editStats.vitGrowth" :min="1" size="tiny" :input-props="{ 'aria-label': '体质 (VIT) 每级成长点数' }" @blur="restoreClearedEditStats" />
                   </div>
                 </div>
 
@@ -296,11 +296,11 @@
                   <div class="col-span-2 sm:col-span-3 font-bold text-cyan-400">魔力 (MAG):</div>
                   <div class="col-span-1 sm:col-span-4">
                     <span class="text-[10px] text-gray-400 block">1 级初始点数</span>
-                    <n-input-number v-model:value="editStats.magBase" :min="1" size="tiny"  :input-props="{ 'aria-label': '魔力 (MAG) 1 级初始点数' }" />
+                    <n-input-number v-model:value="editStats.magBase" :min="1" size="tiny" :input-props="{ 'aria-label': '魔力 (MAG) 1 级初始点数' }" @blur="restoreClearedEditStats" />
                   </div>
                   <div class="col-span-1 sm:col-span-5">
-                    <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ editStats.magGrowth }}/级)</span>
-                    <n-input-number v-model:value="editStats.magGrowth" :min="1" size="tiny"  :input-props="{ 'aria-label': '魔力 (MAG) 每级成长点数' }" />
+                    <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ safeNum(editStats.magGrowth, 1, 1) }}/级)</span>
+                    <n-input-number v-model:value="editStats.magGrowth" :min="1" size="tiny" :input-props="{ 'aria-label': '魔力 (MAG) 每级成长点数' }" @blur="restoreClearedEditStats" />
                   </div>
                 </div>
 
@@ -309,11 +309,11 @@
                   <div class="col-span-2 sm:col-span-3 font-bold text-blue-400">精神 (SPR):</div>
                   <div class="col-span-1 sm:col-span-4">
                     <span class="text-[10px] text-gray-400 block">1 级初始点数</span>
-                    <n-input-number v-model:value="editStats.sprBase" :min="1" size="tiny"  :input-props="{ 'aria-label': '精神 (SPR) 1 级初始点数' }" />
+                    <n-input-number v-model:value="editStats.sprBase" :min="1" size="tiny" :input-props="{ 'aria-label': '精神 (SPR) 1 级初始点数' }" @blur="restoreClearedEditStats" />
                   </div>
                   <div class="col-span-1 sm:col-span-5">
-                    <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ editStats.sprGrowth }}/级)</span>
-                    <n-input-number v-model:value="editStats.sprGrowth" :min="1" size="tiny"  :input-props="{ 'aria-label': '精神 (SPR) 每级成长点数' }" />
+                    <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ safeNum(editStats.sprGrowth, 1, 1) }}/级)</span>
+                    <n-input-number v-model:value="editStats.sprGrowth" :min="1" size="tiny" :input-props="{ 'aria-label': '精神 (SPR) 每级成长点数' }" @blur="restoreClearedEditStats" />
                   </div>
                 </div>
 
@@ -322,11 +322,11 @@
                   <div class="col-span-2 sm:col-span-3 font-bold text-red-500">生命值 (HP):</div>
                   <div class="col-span-1 sm:col-span-4">
                     <span class="text-[10px] text-gray-400 block">1 级初始 HP</span>
-                    <n-input-number v-model:value="editStats.hpBase" :min="50" size="tiny"  :input-props="{ 'aria-label': '生命值 (HP) 1 级初始 HP' }" />
+                    <n-input-number v-model:value="editStats.hpBase" :min="50" size="tiny" :input-props="{ 'aria-label': '生命值 (HP) 1 级初始 HP' }" @blur="restoreClearedEditStats" />
                   </div>
                   <div class="col-span-1 sm:col-span-5">
-                    <span class="text-[10px] text-gray-400 block">每级成长 HP (+{{ editStats.hpGrowth }})</span>
-                    <n-input-number v-model:value="editStats.hpGrowth" :min="10" size="tiny"  :input-props="{ 'aria-label': '生命值 (HP) 每级成长 HP' }" />
+                    <span class="text-[10px] text-gray-400 block">每级成长 HP (+{{ safeNum(editStats.hpGrowth, 10, 10) }})</span>
+                    <n-input-number v-model:value="editStats.hpGrowth" :min="10" size="tiny" :input-props="{ 'aria-label': '生命值 (HP) 每级成长 HP' }" @blur="restoreClearedEditStats" />
                   </div>
                 </div>
               </div>
@@ -1231,6 +1231,21 @@ const targetInputSTR = ref<number | null>(null)
 const safeNum = (val: unknown, fallback: number, min = 1): number => {
   const n = Number(val)
   return Number.isFinite(n) ? Math.max(min, n) : fallback
+}
+
+const restoreClearedEditStats = () => {
+  editStats.strBase = safeNum(editStats.strBase, 25, 1)
+  editStats.strGrowth = safeNum(editStats.strGrowth, 3, 1)
+  editStats.agiBase = safeNum(editStats.agiBase, 20, 1)
+  editStats.agiGrowth = safeNum(editStats.agiGrowth, 2, 1)
+  editStats.vitBase = safeNum(editStats.vitBase, 22, 1)
+  editStats.vitGrowth = safeNum(editStats.vitGrowth, 3, 1)
+  editStats.magBase = safeNum(editStats.magBase, 15, 1)
+  editStats.magGrowth = safeNum(editStats.magGrowth, 2, 1)
+  editStats.sprBase = safeNum(editStats.sprBase, 18, 1)
+  editStats.sprGrowth = safeNum(editStats.sprGrowth, 2, 1)
+  editStats.hpBase = safeNum(editStats.hpBase, 120, 50)
+  editStats.hpGrowth = safeNum(editStats.hpGrowth, 45, 10)
 }
 const safeLevel = computed(() => Math.max(1, Math.min(255, Math.floor(safeNum(currentLevel.value, 1, 1)))))
 
