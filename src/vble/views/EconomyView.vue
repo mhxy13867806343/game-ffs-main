@@ -212,7 +212,7 @@
           </div>
           <div class="mt-2 p-2.5 rounded-lg bg-slate-900/90 border border-emerald-500/30 space-y-2 text-[11px]">
             <div class="font-bold text-emerald-200">§3 四石板收据提交推演（首次提交加额度，重复提交不增）</div>
-            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="tab16Bound" class="accent-emerald-400" /><span>来源 provider 已绑定（文档写明四石板真实 provider 仍未绑定，默认不勾选）</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="economy-tab16-bound" name="economy-tab16-bound" type="checkbox" v-model="tab16Bound" class="accent-emerald-400" /><span>来源 provider 已绑定（文档写明四石板真实 provider 仍未绑定，默认不勾选）</span></label>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
               <div v-for="tab in tabletConfigs" :key="tab.key" class="flex items-center justify-between gap-1 p-1.5 rounded bg-slate-950 border border-slate-800">
                 <span class="text-gray-200">{{ tab.name }} <span class="font-mono text-amber-300">+{{ tab.credit }}</span> · <span class="font-mono" :class="tab16Receipt[tab.key] ? 'text-emerald-300' : 'text-gray-500'">{{ tab16Receipt[tab.key] ? '收据 true' : '收据 false' }}</span></span>
@@ -286,8 +286,8 @@
             <div class="mt-2 p-2.5 rounded-lg bg-slate-950/80 border border-cyan-500/25 space-y-2 text-[11px]">
               <div class="font-bold text-cyan-200">ECO-AC-02 / §5.3 出售闸门与非卖品均价回购推演</div>
               <div class="flex flex-wrap items-center gap-2">
-                <span class="text-gray-400">尝试出售</span>
-                <select v-model="ecoSellSample" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono cursor-pointer">
+                <label for="economy-sell-sample" class="text-gray-400">尝试出售</label>
+                <select id="economy-sell-sample" name="economy-sell-sample" v-model="ecoSellSample" aria-label="尝试出售的示例道具" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono cursor-pointer">
                   <option v-for="opt in ecoSellSamples" :key="opt.key" :value="opt.key">{{ opt.label }}</option>
                 </select>
                 <button type="button" class="px-2 py-1 rounded border text-[11px] cursor-pointer bg-slate-900 text-gray-200 border-slate-700" @click="ecoSellConfirmOpen = ecoSellVerdict.needsConfirm">模拟点出售</button>
@@ -302,8 +302,8 @@
                 </div>
               </div>
               <div class="pt-1 border-t border-slate-800 space-y-1">
-                <div class="flex justify-between"><span class="text-gray-400">非卖品：同阶同类武器均价</span><span class="font-mono text-amber-300">{{ ecoUnpricedAvg.toLocaleString() }} G</span></div>
-                <input v-model.number="ecoUnpricedAvg" type="range" min="100" max="60000" step="100" class="w-full accent-amber-400 cursor-pointer" />
+                <div class="flex justify-between"><label for="economy-unpriced-avg" class="text-gray-400">非卖品：同阶同类武器均价</label><span class="font-mono text-amber-300">{{ ecoUnpricedAvg.toLocaleString() }} G</span></div>
+                <input id="economy-unpriced-avg" name="economy-unpriced-avg" v-model.number="ecoUnpricedAvg" type="range" min="100" max="60000" step="100" aria-label="非卖品同阶同类武器均价" class="w-full accent-amber-400 cursor-pointer" />
                 <div class="font-mono text-cyan-300">非卖品回购 = floor(均价 × 0.5) = {{ Math.floor(ecoUnpricedAvg * 0.5).toLocaleString() }} G（§5.3）</div>
               </div>
             </div>
@@ -1388,6 +1388,7 @@
               <label for="economy-auction-lot" class="text-gray-400 block mb-1">选择当前拍品标的:</label>
               <select
                 id="economy-auction-lot"
+                name="economy-auction-lot"
                 v-model="selectedAuctionId"
                 class="w-full bg-slate-950 border border-slate-700 text-xs text-gray-200 rounded-lg p-2 focus:border-amber-400 focus:outline-none"
                 @change="resetAuctionLot"
@@ -1470,6 +1471,7 @@
               <label for="economy-zeninage-targets" class="text-gray-400 block mb-1">战场敌方目标数 (Target Count):</label>
               <select
                 id="economy-zeninage-targets"
+                name="economy-zeninage-targets"
                 v-model.number="targetCount"
                 class="w-full bg-slate-950 border border-slate-700 text-xs text-gray-200 rounded-lg p-2 focus:border-cyan-400 focus:outline-none"
               >
@@ -1742,8 +1744,10 @@
 
               <div class="grid grid-cols-2 gap-2">
                 <div>
-                  <label class="text-[10px] text-gray-400 block mb-0.5">从源货币支出:</label>
+                  <label for="economy-swap-source" class="text-[10px] text-gray-400 block mb-0.5">从源货币支出:</label>
                   <select
+                    id="economy-swap-source"
+                    name="economy-swap-source"
                     v-model="swapSourceCurrency"
                     class="w-full bg-slate-900 border border-slate-700 text-xs text-gray-200 rounded p-1.5 focus:outline-none focus:border-cyan-400"
                   >
@@ -1754,8 +1758,10 @@
                   </select>
                 </div>
                 <div>
-                  <label class="text-[10px] text-gray-400 block mb-0.5">兑入目标资产:</label>
+                  <label for="economy-swap-target" class="text-[10px] text-gray-400 block mb-0.5">兑入目标资产:</label>
                   <select
+                    id="economy-swap-target"
+                    name="economy-swap-target"
                     v-model="swapTargetCurrency"
                     class="w-full bg-slate-900 border border-slate-700 text-xs text-gray-200 rounded p-1.5 focus:outline-none focus:border-cyan-400"
                   >
@@ -1768,8 +1774,11 @@
               </div>
 
               <div>
-                <label class="text-[10px] text-gray-400 block mb-0.5">兑换数量:</label>
+                <label for="economy-swap-amount" class="text-[10px] text-gray-400 block mb-0.5">兑换数量:</label>
                 <input
+                  id="economy-swap-amount"
+                  name="economy-swap-amount"
+                  aria-label="兑换数量"
                   v-model.number="swapAmount"
                   type="number"
                   min="1"

@@ -144,7 +144,7 @@
             </p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="text-xs text-gray-400 block mb-1">输入期望血量 (HP):</label>
+                <label for="attr-target-hp" class="text-xs text-gray-400 block mb-1">输入期望血量 (HP):</label>
                 <n-input-number
                   v-model:value="targetInputHP"
                   :min="100"
@@ -153,13 +153,13 @@
                   placeholder="例如 500"
                   size="small"
                   @update:value="handleReverseHPInput"
-                  :input-props="{ 'aria-label': '输入期望血量 (HP)' }">
+                  :input-props="{ id: 'attr-target-hp', name: 'attr-target-hp', 'aria-label': '输入期望血量 (HP)' }">
                   <template #suffix>HP</template>
                 </n-input-number>
               </div>
 
               <div>
-                <label class="text-xs text-gray-400 block mb-1">输入期望力量 (STR):</label>
+                <label for="attr-target-str" class="text-xs text-gray-400 block mb-1">输入期望力量 (STR):</label>
                 <n-input-number
                   v-model:value="targetInputSTR"
                   :min="10"
@@ -168,7 +168,7 @@
                   placeholder="例如 300"
                   size="small"
                   @update:value="handleReverseSTRInput"
-                  :input-props="{ 'aria-label': '输入期望力量 (STR)' }">
+                  :input-props="{ id: 'attr-target-str', name: 'attr-target-str', 'aria-label': '输入期望力量 (STR)' }">
                   <template #suffix>点</template>
                 </n-input-number>
               </div>
@@ -241,7 +241,7 @@
                 <span class="font-bold text-red-400">力量 (STR):</span>
                 <div>
                   <span class="text-[10px] text-gray-400 block">1 级初始</span>
-                  <n-input-number v-model:value="customStatsConfig.str.base" :min="1" size="tiny"  :input-props="{ 'aria-label': '力量 (STR) 1 级初始' }" @blur="restoreClearedStats" />
+                  <n-input-number v-model:value="customStatsConfig.str.base" :min="1" size="tiny"  :input-props="{ id: 'attr-str-base', name: 'attr-str-base', 'aria-label': '力量 (STR) 1 级初始' }" @blur="restoreClearedStats" />
                 </div>
                 <div>
                   <span class="text-[10px] text-gray-400 block">2 级数值 (+{{ customStatsConfig.str.growth }}/级)</span>
@@ -249,7 +249,7 @@
                     :value="effectiveStatsConfig.str.base + effectiveStatsConfig.str.growth"
                     :min="effectiveStatsConfig.str.base"
                     size="tiny"
-                    @update:value="(v: number | null) => handleLevel2Change('str', v)"  :input-props="{ 'aria-label': '力量 (STR) 2 级数值' }" />
+                    @update:value="(v: number | null) => handleLevel2Change('str', v)"  :input-props="{ id: 'attr-str-lv2', name: 'attr-str-lv2', 'aria-label': '力量 (STR) 2 级数值' }" />
                 </div>
               </div>
 
@@ -258,7 +258,7 @@
                 <span class="font-bold text-green-400">敏捷 (AGI):</span>
                 <div>
                   <span class="text-[10px] text-gray-400 block">1 级初始</span>
-                  <n-input-number v-model:value="customStatsConfig.agi.base" :min="1" size="tiny"  :input-props="{ 'aria-label': '敏捷 (AGI) 1 级初始' }" @blur="restoreClearedStats" />
+                  <n-input-number v-model:value="customStatsConfig.agi.base" :min="1" size="tiny"  :input-props="{ id: 'attr-agi-base', name: 'attr-agi-base', 'aria-label': '敏捷 (AGI) 1 级初始' }" @blur="restoreClearedStats" />
                 </div>
                 <div>
                   <span class="text-[10px] text-gray-400 block">2 级数值 (+{{ customStatsConfig.agi.growth }}/级)</span>
@@ -266,7 +266,7 @@
                     :value="effectiveStatsConfig.agi.base + effectiveStatsConfig.agi.growth"
                     :min="effectiveStatsConfig.agi.base"
                     size="tiny"
-                    @update:value="(v: number | null) => handleLevel2Change('agi', v)"  :input-props="{ 'aria-label': '敏捷 (AGI) 2 级数值' }" />
+                    @update:value="(v: number | null) => handleLevel2Change('agi', v)"  :input-props="{ id: 'attr-agi-lv2', name: 'attr-agi-lv2', 'aria-label': '敏捷 (AGI) 2 级数值' }" />
                 </div>
               </div>
 
@@ -275,7 +275,7 @@
                 <span class="font-bold text-amber-400">体质 (VIT):</span>
                 <div>
                   <span class="text-[10px] text-gray-400 block">1 级初始</span>
-                  <n-input-number v-model:value="customStatsConfig.vit.base" :min="1" size="tiny"  :input-props="{ 'aria-label': '体质 (VIT) 1 级初始' }" @blur="restoreClearedStats" />
+                  <n-input-number v-model:value="customStatsConfig.vit.base" :min="1" size="tiny"  :input-props="{ id: 'attr-vit-base', name: 'attr-vit-base', 'aria-label': '体质 (VIT) 1 级初始' }" @blur="restoreClearedStats" />
                 </div>
                 <div>
                   <span class="text-[10px] text-gray-400 block">2 级数值 (+{{ customStatsConfig.vit.growth }}/级)</span>
@@ -283,7 +283,7 @@
                     :value="effectiveStatsConfig.vit.base + effectiveStatsConfig.vit.growth"
                     :min="effectiveStatsConfig.vit.base"
                     size="tiny"
-                    @update:value="(v: number | null) => handleLevel2Change('vit', v)"  :input-props="{ 'aria-label': '体质 (VIT) 2 级数值' }" />
+                    @update:value="(v: number | null) => handleLevel2Change('vit', v)"  :input-props="{ id: 'attr-vit-lv2', name: 'attr-vit-lv2', 'aria-label': '体质 (VIT) 2 级数值' }" />
                 </div>
               </div>
 
@@ -292,7 +292,7 @@
                 <span class="font-bold text-cyan-400">魔力 (MAG):</span>
                 <div>
                   <span class="text-[10px] text-gray-400 block">1 级初始</span>
-                  <n-input-number v-model:value="customStatsConfig.mag.base" :min="1" size="tiny"  :input-props="{ 'aria-label': '魔力 (MAG) 1 级初始' }" @blur="restoreClearedStats" />
+                  <n-input-number v-model:value="customStatsConfig.mag.base" :min="1" size="tiny"  :input-props="{ id: 'attr-mag-base', name: 'attr-mag-base', 'aria-label': '魔力 (MAG) 1 级初始' }" @blur="restoreClearedStats" />
                 </div>
                 <div>
                   <span class="text-[10px] text-gray-400 block">2 级数值 (+{{ customStatsConfig.mag.growth }}/级)</span>
@@ -300,7 +300,7 @@
                     :value="effectiveStatsConfig.mag.base + effectiveStatsConfig.mag.growth"
                     :min="effectiveStatsConfig.mag.base"
                     size="tiny"
-                    @update:value="(v: number | null) => handleLevel2Change('mag', v)"  :input-props="{ 'aria-label': '魔力 (MAG) 2 级数值' }" />
+                    @update:value="(v: number | null) => handleLevel2Change('mag', v)"  :input-props="{ id: 'attr-mag-lv2', name: 'attr-mag-lv2', 'aria-label': '魔力 (MAG) 2 级数值' }" />
                 </div>
               </div>
 
@@ -309,11 +309,11 @@
                 <span class="attr-hp-label font-bold text-red-500">基础生命 (HP):</span>
                 <div>
                   <span class="text-[10px] text-gray-400 block">1 级初始 HP</span>
-                  <n-input-number v-model:value="customStatsConfig.hp.base" :min="50" size="tiny"  :input-props="{ 'aria-label': '生命值 (HP) 1 级初始' }" @blur="restoreClearedStats" />
+                  <n-input-number v-model:value="customStatsConfig.hp.base" :min="50" size="tiny"  :input-props="{ id: 'attr-hp-base', name: 'attr-hp-base', 'aria-label': '生命值 (HP) 1 级初始' }" @blur="restoreClearedStats" />
                 </div>
                 <div>
                   <span class="text-[10px] text-gray-400 block">每级成长 HP (+{{ customStatsConfig.hp.growth }})</span>
-                  <n-input-number v-model:value="customStatsConfig.hp.growth" :min="10" size="tiny"  :input-props="{ 'aria-label': '生命值 (HP) 每级成长' }" @blur="restoreClearedStats" />
+                  <n-input-number v-model:value="customStatsConfig.hp.growth" :min="10" size="tiny"  :input-props="{ id: 'attr-hp-growth', name: 'attr-hp-growth', 'aria-label': '生命值 (HP) 每级成长' }" @blur="restoreClearedStats" />
                 </div>
               </div>
 
@@ -341,7 +341,7 @@
                   :min="1"
                   :max="255"
                   size="tiny"
-                  style="width: 90px;"  :input-props="{ 'aria-label': '当前角色等级' }" @blur="restoreClearedLevel" />
+                  style="width: 90px;"  :input-props="{ id: 'attr-char-level-growth', name: 'attr-char-level-growth', 'aria-label': '当前角色等级' }" @blur="restoreClearedLevel" />
                 <span class="text-sm font-bold text-amber-400">级</span>
               </div>
             </div>
@@ -438,7 +438,7 @@
             <div class="flex justify-between items-center text-xs mb-2">
               <span class="text-gray-400">当前等级:</span>
               <div class="flex items-center gap-1">
-                <n-input-number v-model:value="characterLevel" :min="1" :max="255" size="tiny" style="width: 90px;"  :input-props="{ 'aria-label': '当前角色等级' }" @blur="restoreClearedLevel" />
+                <n-input-number v-model:value="characterLevel" :min="1" :max="255" size="tiny" style="width: 90px;"  :input-props="{ id: 'attr-char-level-curve', name: 'attr-char-level-curve', 'aria-label': '当前角色等级' }" @blur="restoreClearedLevel" />
                 <span class="text-lg font-black text-amber-400">级</span>
               </div>
             </div>
@@ -1226,11 +1226,14 @@
                 <span class="font-mono font-bold text-amber-300">{{ statValues[stat.key] }} / 255</span>
               </div>
               <input
+                :id="'attr-transcend-' + stat.key"
+                :name="'attr-transcend-' + stat.key"
                 v-model.number="statValues[stat.key]"
                 type="range"
                 min="99"
                 max="255"
                 step="1"
+                :aria-label="stat.name + ' (' + stat.key.toUpperCase() + ') 越界推演数值'"
                 class="w-full accent-amber-400 cursor-pointer"
               />
               <div class="flex justify-between text-[9px] text-gray-500 font-mono">
@@ -1939,23 +1942,23 @@
 
           <div class="space-y-2 text-xs">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-gray-400">结果来源 (source)</span>
-              <select v-model="badgeHitSource" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono text-[11px]">
+              <label for="attr-badge-hit-source" class="text-gray-400">结果来源 (source)</label>
+              <select id="attr-badge-hit-source" name="attr-badge-hit-source" v-model="badgeHitSource" aria-label="结果来源 (source)" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono text-[11px]">
                 <option value="hit">逐 hit 实伤结果</option>
                 <option value="calculated">calculated 显示值</option>
               </select>
             </div>
             <div class="flex items-center justify-between gap-2">
-              <span class="text-gray-400">HP 变化值 (正=伤害, 负=吸收/回复)</span>
-              <input v-model.number="badgeHitValue" type="number" class="w-28 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono text-[11px] text-right" />
+              <label for="attr-badge-hit-value" class="text-gray-400">HP 变化值 (正=伤害, 负=吸收/回复)</label>
+              <input id="attr-badge-hit-value" name="attr-badge-hit-value" v-model.number="badgeHitValue" type="number" aria-label="HP 变化值" class="w-28 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono text-[11px] text-right" />
             </div>
             <label class="flex items-center justify-between gap-2 cursor-pointer">
               <span class="text-gray-400">strict critical === true</span>
-              <input v-model="badgeStrictCritical" type="checkbox" class="accent-amber-400" />
+              <input id="attr-badge-strict-crit" name="attr-badge-strict-crit" v-model="badgeStrictCritical" type="checkbox" class="accent-amber-400" />
             </label>
             <div class="flex items-center justify-between gap-2">
-              <span class="text-gray-400">element_multiplier</span>
-              <select v-model="badgeElementMode" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono text-[11px]">
+              <label for="attr-badge-elem-mode" class="text-gray-400">element_multiplier</label>
+              <select id="attr-badge-elem-mode" name="attr-badge-elem-mode" v-model="badgeElementMode" aria-label="element_multiplier 类型" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono text-[11px]">
                 <option value="finite">有限数值</option>
                 <option value="infinity">Infinity</option>
                 <option value="nan">NaN</option>
@@ -1964,10 +1967,10 @@
             </div>
             <div v-if="badgeElementMode === 'finite'" class="space-y-1">
               <div class="flex items-center justify-between">
-                <span class="text-gray-500">倍率</span>
+                <label for="attr-badge-elem-value" class="text-gray-500">倍率</label>
                 <span class="font-mono text-cyan-300">{{ badgeElementValue.toFixed(2) }}x</span>
               </div>
-              <input v-model.number="badgeElementValue" type="range" min="0" max="2" step="0.25" class="w-full accent-cyan-400 cursor-pointer" />
+              <input id="attr-badge-elem-value" name="attr-badge-elem-value" v-model.number="badgeElementValue" type="range" min="0" max="2" step="0.25" aria-label="属性克制倍率" class="w-full accent-cyan-400 cursor-pointer" />
             </div>
           </div>
         </div>
@@ -2020,10 +2023,10 @@
               <div class="text-[10px] text-gray-500">沿用上方 HP 变化值。仅当该值为负（吸收/回复）时，绿色「+绝对值」向上浮动。浮动距离与时长文档未给出，动画只表现向上方向。</div>
             </div>
             <div class="space-y-1.5">
-              <div class="flex justify-between"><span class="text-gray-400">受创前 HP（展示用）</span><span class="font-mono text-amber-300">{{ damp08Before }}%</span></div>
-              <input v-model.number="damp08Before" type="range" min="0" max="100" step="1" class="w-full accent-amber-400 cursor-pointer" />
-              <div class="flex justify-between"><span class="text-gray-400">受创后真实 HP（展示用）</span><span class="font-mono text-amber-300">{{ damp08After }}%</span></div>
-              <input v-model.number="damp08After" type="range" min="0" max="100" step="1" class="w-full accent-amber-400 cursor-pointer" />
+              <div class="flex justify-between"><label for="attr-damp08-before" class="text-gray-400">受创前 HP（展示用）</label><span class="font-mono text-amber-300">{{ damp08Before }}%</span></div>
+              <input id="attr-damp08-before" name="attr-damp08-before" v-model.number="damp08Before" type="range" min="0" max="100" step="1" aria-label="受创前 HP 百分比" class="w-full accent-amber-400 cursor-pointer" />
+              <div class="flex justify-between"><label for="attr-damp08-after" class="text-gray-400">受创后真实 HP（展示用）</label><span class="font-mono text-amber-300">{{ damp08After }}%</span></div>
+              <input id="attr-damp08-after" name="attr-damp08-after" v-model.number="damp08After" type="range" min="0" max="100" step="1" aria-label="受创后真实 HP 百分比" class="w-full accent-amber-400 cursor-pointer" />
               <button type="button" class="px-2 py-0.5 rounded border border-emerald-500/50 bg-emerald-900/30 text-emerald-100 cursor-pointer" @click="damp08Play">受到伤害</button>
               <div class="relative h-5 rounded bg-slate-800 overflow-hidden" data-damp08>
                 <div class="absolute inset-y-0 left-0 bg-rose-200/80" :style="{ width: damp08Buffer + '%', transition: damp08Animate ? 'width 1.5s linear' : 'none' }"></div>
