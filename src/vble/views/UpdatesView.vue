@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-1735-dev-data-studio',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 17:35：补充提交开发数据工坊自测脚本与工坊模块更新',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 63057f124「补充提交开发数据工坊自测脚本与工坊模块更新」整理。提交时间 2026-12-29 17:35:02（上海时间），改了 9 个文件，新增 399 行、删除 12 行。',
+    highlights: [
+      '提交说明写明新增 tools/dev_data_studio/self_test.py，并提交 balance_sandbox、build_mac、dev_bridge、health_validator、main、save_studio、widgets 与 README.md 的源码更新。',
+      '这 9 个文件都在 tools/dev_data_studio/ 下：新增 self_test.py，其余 8 个为修改。官方文档不展开该本地开发工坊的实现细节。',
+      'docs/PROJECT_SCHEDULE.md 的内容校验和仍是 c1d686b111f515226d9aa3a85621ef839257c4a3e026e20a19f1bebc30c2eb22，docs/GEN1_1231_PROGRESS.md 的校验和仍是 ef79d67f132e587a3b59bc43ba74570941d82fa2192bd4a3b3895cbff3b18100，都没有变化。configs/ 与 player_manual.json 没有变化。',
+      '核对时该分支与 origin/antigravity/starlight-academy-20261215 一致，远端已指向 63057f124。codex/world-20261215 仍停在 857b766b6。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-1534-boss-levels-roster',
     version: 'game-2026-12-29',
     date: '2026-12-29',
