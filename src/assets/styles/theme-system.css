@@ -1500,3 +1500,50 @@ header[class~="z-50"] a[href="#/"] [class~="from-blue-500"] > span.tracking-tigh
     -webkit-text-fill-color: #fde68a !important;
   }
 }
+
+/* 周二 14:30 线上复测补充：最新更新页头部次级按钮、地宫/魔物/更新页分页当前页、一代首页版本徽章与地宫 Auto Solve 按钮的启用态对比度 */
+@media (prefers-color-scheme: light) {
+  .updates-view .n-button.n-button--secondary:not(.n-button--disabled),
+  .updates-view .n-button.n-button--secondary:not(.n-button--disabled) .n-button__content,
+  .updates-view .n-button.n-button--secondary:not(.n-button--disabled) .n-button__icon,
+  .updates-view .n-button.n-button--secondary:not(.n-button--disabled) .n-button__icon span {
+    color: #1e3a8a !important;
+    -webkit-text-fill-color: #1e3a8a !important;
+  }
+  .updates-view .n-button.n-button--success-type.n-button--secondary:not(.n-button--disabled),
+  .updates-view .n-button.n-button--success-type.n-button--secondary:not(.n-button--disabled) .n-button__content,
+  .updates-view .n-button.n-button--success-type.n-button--secondary:not(.n-button--disabled) .n-button__icon,
+  .updates-view .n-button.n-button--success-type.n-button--secondary:not(.n-button--disabled) .n-button__icon span {
+    color: #14532d !important;
+    -webkit-text-fill-color: #14532d !important;
+  }
+  :is(.dungeons-view, .monsters-page, .updates-view) .n-pagination .n-pagination-item--active,
+  :is(.dungeons-pagination-control, .monsters-pagination-control)[aria-current="page"] {
+    color: #1e3a8a !important;
+    -webkit-text-fill-color: #1e3a8a !important;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .updates-view .n-button.n-button--primary-type.n-button--secondary:not(.n-button--disabled),
+  .updates-view .n-button.n-button--primary-type.n-button--secondary:not(.n-button--disabled) .n-button__content,
+  .updates-view .n-button.n-button--primary-type.n-button--secondary:not(.n-button--disabled) .n-button__icon,
+  .updates-view .n-button.n-button--primary-type.n-button--secondary:not(.n-button--disabled) .n-button__icon span {
+    color: #bfdbfe !important;
+    -webkit-text-fill-color: #bfdbfe !important;
+  }
+}
+.home-portal span.animate-pulse[class~="from-red-600"][class~="to-yellow-500"],
+.home-portal span.animate-pulse[class~="from-indigo-600"][class~="to-teal-500"] {
+  background-image: none !important;
+  background-color: #1e3a8a !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  animation: none !important;
+  opacity: 1 !important;
+}
+.dungeons-view button[class~="from-purple-600"][class~="to-purple-600"] {
+  background-image: none !important;
+  background-color: #581c87 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
