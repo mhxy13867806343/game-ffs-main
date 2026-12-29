@@ -1777,3 +1777,36 @@ html .teachings-page button.cursor-pointer span[class~="bg-amber-500"][class~="t
   color: #020617 !important;
   -webkit-text-fill-color: #020617 !important;
 }
+
+/* 军械库模拟页：亮/暗色模式遥测附注与状态指示对比度修复 */
+html .armory-page span.animate-pulse[class~="text-emerald-400"],
+html .armory-page span.animate-pulse[class~="text-purple-400"] {
+  animation: none !important;
+  opacity: 1 !important;
+}
+@media (prefers-color-scheme: light) {
+  html .armory-page [class~="text-purple-500/80"],
+  html .armory-page span.animate-pulse[class~="text-purple-400"] {
+    color: #6b21a8 !important;
+    -webkit-text-fill-color: #6b21a8 !important;
+  }
+  html .armory-page [class~="text-amber-500/80"] {
+    color: #78350f !important;
+    -webkit-text-fill-color: #78350f !important;
+  }
+  html .armory-page [class~="text-cyan-500/80"] {
+    color: #155e75 !important;
+    -webkit-text-fill-color: #155e75 !important;
+  }
+  html .armory-page [class~="text-emerald-500/80"],
+  html .armory-page span.animate-pulse[class~="text-emerald-400"] {
+    color: #064e3b !important;
+    -webkit-text-fill-color: #064e3b !important;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  html .armory-page [class~="text-purple-500/80"] {
+    color: #d8b4fe !important;
+    -webkit-text-fill-color: #d8b4fe !important;
+  }
+}

@@ -131,16 +131,17 @@
         <!-- 职业切换 -->
         <div class="md:col-span-5 space-y-1.5">
           <div class="flex items-center justify-between">
-            <label class="text-xs text-gray-300 font-bold flex items-center gap-1.5">
+            <span id="armory-hero-job-label" class="text-xs text-gray-300 font-bold flex items-center gap-1.5">
               <span>🎭 设定【{{ activeHero.name }}】当前职业:</span>
-            </label>
+            </span>
             <span v-if="activeHero.jobId === 'freelancer'" class="text-[11px] text-amber-400 font-semibold">
               ⭐ 自由人全通穿
             </span>
           </div>
           <n-select
             v-model:value="activeHero.jobId"
-              aria-label="当前角色职业"
+            aria-label="当前角色职业"
+            aria-labelledby="armory-hero-job-label"
             :options="jobOptions"
             size="small"
             @update:value="handleActiveHeroJobChange"
@@ -150,11 +151,11 @@
         <!-- 等级调整 -->
         <div class="md:col-span-5 space-y-1.5">
           <div class="flex items-center justify-between text-xs">
-            <label class="text-gray-300 font-bold">🎚️ 角色等级 (Lv.1 ~ 255):</label>
+            <label for="armory-hero-level" class="text-gray-300 font-bold">🎚️ 角色等级 (Lv.1 ~ 255):</label>
             <div class="flex items-center gap-1">
               <n-input-number
                 v-model:value="activeHero.level"
-                :input-props="{ 'aria-label': '角色等级 (Lv.1 ~ 255)' }"
+                :input-props="{ id: 'armory-hero-level', name: 'armory-hero-level', 'aria-label': '角色等级 (Lv.1 ~ 255)' }"
                 @blur="restoreClearedHeroLevel"
                 :min="1"
                 :max="255"
@@ -164,7 +165,7 @@
               <span class="text-amber-400 font-mono font-bold text-xs">级</span>
             </div>
           </div>
-          <n-slider v-model:value="activeHero.level" :min="1" :max="255" :step="1" />
+          <n-slider v-model:value="activeHero.level" aria-label="角色等级滑杆 (Lv.1 ~ 255)" :min="1" :max="255" :step="1" />
         </div>
 
         <!-- 快捷操作按钮 -->
@@ -680,16 +681,16 @@
 
         <!-- 资格开关栏 -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-slate-900/70 p-3 rounded-lg border border-slate-800">
-          <label class="flex items-center gap-2 text-xs text-gray-200 cursor-pointer">
-            <input type="checkbox" v-model="dwFlagTeaching" />
+          <label for="armory-dw-flag-teaching" class="flex items-center gap-2 text-xs text-gray-200 cursor-pointer">
+            <input id="armory-dw-flag-teaching" name="armory-dw-flag-teaching" type="checkbox" v-model="dwFlagTeaching" aria-label="忍者传授旗标 (Teaching Flag)" />
             <span>忍者传授旗标 (Teaching Flag)</span>
           </label>
-          <label class="flex items-center gap-2 text-xs text-gray-200 cursor-pointer">
-            <input type="checkbox" v-model="dwJobMastery" />
+          <label for="armory-dw-job-mastery" class="flex items-center gap-2 text-xs text-gray-200 cursor-pointer">
+            <input id="armory-dw-job-mastery" name="armory-dw-job-mastery" type="checkbox" v-model="dwJobMastery" aria-label="忍者精通被动 (Mastery Inherit)" />
             <span>忍者精通被动 (Mastery Inherit)</span>
           </label>
-          <label class="flex items-center gap-2 text-xs text-gray-200 cursor-pointer">
-            <input type="checkbox" v-model="dwHasGenjiGlove" />
+          <label for="armory-dw-genji-glove" class="flex items-center gap-2 text-xs text-gray-200 cursor-pointer">
+            <input id="armory-dw-genji-glove" name="armory-dw-genji-glove" type="checkbox" v-model="dwHasGenjiGlove" aria-label="佩戴源氏护手 (Relic Genji)" />
             <span>佩戴【源氏护手】(Relic Genji)</span>
           </label>
         </div>
@@ -698,17 +699,17 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="space-y-1">
             <span class="text-gray-400 text-[10px] block font-bold">主手武器 (Mainhand Slot):</span>
-            <n-select v-model:value="dwMainhandWeapon" size="small" :options="dwMainhandOptions" />
+            <n-select v-model:value="dwMainhandWeapon" aria-label="主手武器 (Mainhand Slot)" size="small" :options="dwMainhandOptions" />
           </div>
 
           <div class="space-y-1">
             <span class="text-gray-400 text-[10px] block font-bold">副手武器 (Offhand Weapon Slot):</span>
-            <n-select v-model:value="dwOffhandWeapon" size="small" :options="dwOffhandOptions" />
+            <n-select v-model:value="dwOffhandWeapon" aria-label="副手武器 (Offhand Weapon Slot)" size="small" :options="dwOffhandOptions" />
           </div>
 
           <div class="space-y-1">
             <span class="text-gray-400 text-[10px] block font-bold">副手盾牌 (Shield Slot - 互斥槽):</span>
-            <n-select v-model:value="dwShield" size="small" :options="dwShieldOptions" />
+            <n-select v-model:value="dwShield" aria-label="副手盾牌 (Shield Slot)" size="small" :options="dwShieldOptions" />
           </div>
         </div>
 
@@ -853,34 +854,34 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 bg-slate-900/70 p-3 rounded-lg border border-slate-800">
           <div>
             <span class="text-gray-400 text-[10px] block mb-1 font-bold">主手封印神兵 (Sealed Weapon):</span>
-            <n-select v-model:value="selectedSealedWeaponId" size="small" :options="sealedWeaponSelectOptions" />
+            <n-select v-model:value="selectedSealedWeaponId" aria-label="主手封印神兵 (Sealed Weapon)" size="small" :options="sealedWeaponSelectOptions" />
           </div>
 
           <div>
             <span class="text-gray-400 text-[10px] block mb-1 font-bold">攻击动作模式 (Kind):</span>
-            <n-select v-model:value="sealedAttackKind" size="small" :options="sealedAttackKindOptions" />
+            <n-select v-model:value="sealedAttackKind" aria-label="攻击动作模式 (Kind)" size="small" :options="sealedAttackKindOptions" />
           </div>
 
           <div class="space-y-1">
             <span class="text-gray-400 text-[10px] block font-bold">副手槽位排他性核验:</span>
-            <label class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer mt-0.5">
-              <input type="checkbox" v-model="hasOffhandWeaponEquipped" />
+            <label for="armory-sealed-offhand-weapon" class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer mt-0.5">
+              <input id="armory-sealed-offhand-weapon" name="armory-sealed-offhand-weapon" type="checkbox" v-model="hasOffhandWeaponEquipped" aria-label="封印神兵测试：佩戴副手武器" />
               <span>佩戴副手武器 (触发互斥)</span>
             </label>
-            <label class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer">
-              <input type="checkbox" v-model="hasShieldEquipped" />
+            <label for="armory-sealed-shield" class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer">
+              <input id="armory-sealed-shield" name="armory-sealed-shield" type="checkbox" v-model="hasShieldEquipped" aria-label="封印神兵测试：佩戴盾牌" />
               <span>佩戴盾牌 (与双手弓互斥)</span>
             </label>
           </div>
 
           <div class="space-y-1">
             <span class="text-gray-400 text-[10px] block font-bold">战时负面状态遵从:</span>
-            <label class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer mt-0.5">
-              <input type="checkbox" v-model="isSealedSilenced" />
+            <label for="armory-sealed-silenced" class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer mt-0.5">
+              <input id="armory-sealed-silenced" name="armory-sealed-silenced" type="checkbox" v-model="isSealedSilenced" aria-label="角色处于沉默状态 (Silence)" />
               <span>角色处于【沉默】(Silence)</span>
             </label>
-            <label class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer">
-              <input type="checkbox" v-model="isMagicLocked" />
+            <label for="armory-sealed-magic-locked" class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer">
+              <input id="armory-sealed-magic-locked" name="armory-sealed-magic-locked" type="checkbox" v-model="isMagicLocked" aria-label="战场处于禁魔环境" />
               <span>战场处于【禁魔】环境</span>
             </label>
           </div>
@@ -1041,29 +1042,32 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 bg-slate-900/70 p-3 rounded-lg border border-slate-800">
           <div>
             <span class="text-gray-400 text-[10px] block mb-1 font-bold">主手彩尾神兵 (Tail Weapon):</span>
-            <n-select v-model:value="selectedTailWeaponId" size="small" :options="tailWeaponSelectOptions" />
+            <n-select v-model:value="selectedTailWeaponId" aria-label="主手彩尾神兵 (Tail Weapon)" size="small" :options="tailWeaponSelectOptions" />
           </div>
 
           <div class="space-y-1">
             <span class="text-gray-400 text-[10px] block font-bold">槽位排他性核验:</span>
-            <label class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer mt-0.5">
-              <input type="checkbox" v-model="tailHasOffhandWeapon" />
+            <label for="armory-tail-offhand-weapon" class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer mt-0.5">
+              <input id="armory-tail-offhand-weapon" name="armory-tail-offhand-weapon" type="checkbox" v-model="tailHasOffhandWeapon" aria-label="彩尾神兵测试：佩戴副手武器" />
               <span>佩戴副手武器 (触发互斥)</span>
             </label>
-            <label class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer">
-              <input type="checkbox" v-model="tailHasShield" />
+            <label for="armory-tail-shield" class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer">
+              <input id="armory-tail-shield" name="armory-tail-shield" type="checkbox" v-model="tailHasShield" aria-label="彩尾神兵测试：佩戴副手盾牌" />
               <span>佩戴副手盾牌 (与连弩互斥)</span>
             </label>
           </div>
 
           <div class="space-y-1">
-            <span class="text-gray-400 text-[10px] block font-bold">角色当前生命状态 (HP/MaxHP):</span>
+            <label for="armory-tail-hero-hp" class="text-gray-400 text-[10px] block font-bold">角色当前生命状态 (HP/MaxHP):</label>
             <div class="flex items-center gap-2">
               <span class="text-xs font-mono text-cyan-400 font-bold">{{ tailHeroHp }} / 3200</span>
               <span v-if="tailHeroHp === 3200" class="text-[10px] text-amber-400 font-bold">⭐ 满血创世爆发</span>
             </div>
             <input
+              id="armory-tail-hero-hp"
+              name="armory-tail-hero-hp"
               type="range"
+              aria-label="角色当前生命值 (HP/MaxHP)"
               v-model.number="tailHeroHp"
               :min="1"
               :max="3200"
@@ -1238,22 +1242,22 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 bg-slate-900/70 p-3 rounded-lg border border-slate-800">
           <div>
             <span class="text-gray-400 text-[10px] block mb-1 font-bold">测试佩戴角色 (Hero Candidate):</span>
-            <n-select v-model:value="selectedPersonalHeroId" size="small" :options="personalHeroSelectOptions" />
+            <n-select v-model:value="selectedPersonalHeroId" aria-label="测试佩戴角色 (Hero Candidate)" size="small" :options="personalHeroSelectOptions" />
           </div>
 
           <div>
             <span class="text-gray-400 text-[10px] block mb-1 font-bold">待装备本命神兵 (Personal Equipment):</span>
-            <n-select v-model:value="selectedPersonalItemId" size="small" :options="personalItemSelectOptions" />
+            <n-select v-model:value="selectedPersonalItemId" aria-label="待装备本命神兵 (Personal Equipment)" size="small" :options="personalItemSelectOptions" />
           </div>
 
           <div class="space-y-1">
             <span class="text-gray-400 text-[10px] block font-bold">槽位冲突排他性核验:</span>
-            <label class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer mt-0.5">
-              <input type="checkbox" v-model="personalHasOffhandWeapon" />
+            <label for="armory-personal-offhand-weapon" class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer mt-0.5">
+              <input id="armory-personal-offhand-weapon" name="armory-personal-offhand-weapon" type="checkbox" v-model="personalHasOffhandWeapon" aria-label="本命神兵测试：佩戴副手武器" />
               <span>佩戴副手武器 (触发全员互斥)</span>
             </label>
-            <label class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer">
-              <input type="checkbox" v-model="personalHasTwoHandWeapon" />
+            <label for="armory-personal-two-hand-weapon" class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer">
+              <input id="armory-personal-two-hand-weapon" name="armory-personal-two-hand-weapon" type="checkbox" v-model="personalHasTwoHandWeapon" aria-label="本命神兵测试：主手装配双手武器" />
               <span>主手装配双手武器 (与埃癸斯盾互斥)</span>
             </label>
           </div>
@@ -1408,7 +1412,7 @@
                 <span>神兵符文淬炼阶数 (Rune Refine Level)</span>
                 <span class="font-mono font-bold text-purple-400">+{{ runeRefineLevel }} 阶</span>
               </div>
-              <n-slider v-model:value="runeRefineLevel" :min="1" :max="15" :step="1" />
+              <n-slider v-model:value="runeRefineLevel" aria-label="神兵符文淬炼阶数 (Rune Refine Level)" :min="1" :max="15" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>+1 阶 (初阶启迪)</span>
                 <span>+8 阶 (宗师淬火)</span>
@@ -1421,7 +1425,7 @@
                 <span>词缀共鸣相干度 (Affix Synergy Ratio)</span>
                 <span class="font-mono font-bold text-cyan-400">{{ affixSynergyRatio }}%</span>
               </div>
-              <n-slider v-model:value="affixSynergyRatio" :min="50" :max="200" :step="5" />
+              <n-slider v-model:value="affixSynergyRatio" aria-label="词缀共鸣相干度 (Affix Synergy Ratio)" :min="50" :max="200" :step="5" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>50% (散佚词缀)</span>
                 <span>125% (同契共振)</span>
@@ -1434,7 +1438,7 @@
                 <span>以太淬火纯净度 (Aether Purity Rating)</span>
                 <span class="font-mono font-bold text-emerald-400">{{ aetherPurityRating }}%</span>
               </div>
-              <n-slider v-model:value="aetherPurityRating" :min="10" :max="100" :step="1" />
+              <n-slider v-model:value="aetherPurityRating" aria-label="以太淬火纯净度 (Aether Purity Rating)" :min="10" :max="100" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>10% (杂质微量)</span>
                 <span>85% (高纯秘银以太)</span>
@@ -1447,7 +1451,7 @@
                 <span>多角色谐波同步率 (Resonance Harmonics)</span>
                 <span class="font-mono font-bold text-amber-400">{{ resonanceHarmonics.toFixed(1) }}x</span>
               </div>
-              <n-slider v-model:value="resonanceHarmonics" :min="1.0" :max="4.0" :step="0.1" />
+              <n-slider v-model:value="resonanceHarmonics" aria-label="多角色谐波同步率 (Resonance Harmonics)" :min="1.0" :max="4.0" :step="0.1" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>1.0x (单兵配装)</span>
                 <span>2.2x (光暗双队谐波)</span>
@@ -1465,7 +1469,7 @@
                 </div>
                 <div class="text-[10px] text-gray-400">冲击 +10 以上高阶淬炼失败时，神兵绝不碎裂或掉阶，锻造成功率额外 +15%</div>
               </div>
-              <n-switch v-model:value="antiExplosionWard" />
+              <n-switch v-model:value="antiExplosionWard" aria-label="防爆锻造永固护身符 (Anti-Explosion Ward)" />
             </div>
 
             <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
@@ -1475,7 +1479,7 @@
                 </div>
                 <div class="text-[10px] text-gray-400">洗练时锁定前缀/后缀最顶尖数值（如 50% 暴击伤害），仅重随次级词缀</div>
               </div>
-              <n-switch v-model:value="perfectAffixLock" />
+              <n-switch v-model:value="perfectAffixLock" aria-label="极品神圣词缀完美锁定 (Perfect Affix Lock)" />
             </div>
 
             <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
@@ -1485,7 +1489,7 @@
                 </div>
                 <div class="text-[10px] text-gray-400">突破单武器专属词缀限制，允许主手神兵同时附带第二太古本命特权</div>
               </div>
-              <n-switch v-model:value="transcendenceCapBreaker" />
+              <n-switch v-model:value="transcendenceCapBreaker" aria-label="太古极境双词缀解禁 (Transcendence Cap Breaker)" />
             </div>
           </div>
         </div>

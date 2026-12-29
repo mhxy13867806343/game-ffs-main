@@ -143,11 +143,11 @@
               <span class="text-gray-400">当前累计 AP (测试点 9/10/399/400):</span>
               <span class="font-mono font-bold text-cyan-300">{{ simJobAp }} AP</span>
             </div>
-            <n-slider v-model:value="simJobAp" :min="0" :max="450" :step="1" />
+            <n-slider v-model:value="simJobAp" aria-label="当前累计 AP 滑杆" :min="0" :max="450" :step="1" />
           </div>
           <div class="flex items-center justify-between">
             <span class="text-gray-400">战斗结束时角色是否 K.O.：</span>
-            <n-switch v-model:value="simIsKO" size="small" />
+            <n-switch v-model:value="simIsKO" aria-label="战斗结束时角色是否 K.O." size="small" />
           </div>
           <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1 font-mono">
             <div>当前职业等级: <strong class="text-amber-300">{{ simJobLevelResult.levelLabel }}</strong></div>
@@ -165,7 +165,7 @@
           <div class="p-2.5 rounded-lg bg-slate-900/90 border border-violet-500/30 space-y-1.5">
             <div class="font-bold text-violet-200">§8.2 模仿士 Lv.8 门槛 999 AP（单独滑杆）</div>
             <div class="flex justify-between"><span class="text-gray-400">模仿士累计 AP</span><span class="font-mono text-violet-300" data-mime-ap>{{ mime04Ap }} AP</span></div>
-            <n-slider v-model:value="mime04Ap" :min="0" :max="1200" :step="1" />
+            <n-slider v-model:value="mime04Ap" aria-label="模仿士累计 AP 滑杆" :min="0" :max="1200" :step="1" />
             <div class="flex flex-wrap gap-1.5">
               <button type="button" class="px-2 py-0.5 rounded border border-violet-500/50 bg-violet-900/30 text-violet-100 cursor-pointer" @click="mime04Ap = 400">设为 400 AP</button>
               <button type="button" class="px-2 py-0.5 rounded border border-violet-500/50 bg-violet-900/30 text-violet-100 cursor-pointer" @click="mime04Ap = 998">设为 998 AP</button>
@@ -183,11 +183,12 @@
             <label
               v-for="mJob in vol04MasteryPoolCandidates"
               :key="mJob.id"
+              :for="'jobs-mastered-' + mJob.id"
               class="flex items-center justify-between p-2 rounded bg-slate-900/90 border border-slate-800 cursor-pointer"
             >
               <span class="font-bold text-white">{{ mJob.name }}</span>
               <span class="font-mono text-[11px] text-gray-400">STR+{{ mJob.str }} / MAG+{{ mJob.mag }} / AGI+{{ mJob.agi }}</span>
-              <input v-model="selectedMasteredIds" type="checkbox" :value="mJob.id" class="accent-amber-400" />
+              <input :id="'jobs-mastered-' + mJob.id" name="jobs-mastered-ids" v-model="selectedMasteredIds" type="checkbox" :value="mJob.id" :aria-label="'勾选已精通职业 ' + mJob.name" class="accent-amber-400" />
             </label>
           </div>
           <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 font-mono text-[11px]">
@@ -545,12 +546,12 @@
             <div>
               <span class="text-gray-400 block mb-1">原职业当前/最大 HP:</span>
               <div class="font-mono text-white">{{ simOldCurHp }} / {{ simOldMaxHp }} ({{ Math.round((simOldCurHp / simOldMaxHp) * 100) }}%)</div>
-              <n-slider v-model:value="simOldCurHp" :min="1" :max="simOldMaxHp" :step="10" />
+              <n-slider v-model:value="simOldCurHp" aria-label="原职业当前 HP 滑杆" :min="1" :max="simOldMaxHp" :step="10" />
             </div>
             <div>
               <span class="text-gray-400 block mb-1">新职业最大 HP 上限:</span>
               <div class="font-mono text-cyan-300">{{ simNewMaxHp }} HP</div>
-              <n-slider v-model:value="simNewMaxHp" :min="400" :max="4000" :step="50" />
+              <n-slider v-model:value="simNewMaxHp" aria-label="新职业最大 HP 上限滑杆" :min="400" :max="4000" :step="50" />
             </div>
           </div>
           <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1 text-[11px]">
