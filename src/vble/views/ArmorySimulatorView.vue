@@ -17,8 +17,8 @@
         <n-button size="small" type="info" secondary @click="scrollToRuneReforgeStudio">
           🔮 太古符文锻造工坊
         </n-button>
-        <router-link to="/vble/updates">
-          <n-button size="small" type="warning" secondary>
+        <router-link custom to="/vble/updates" v-slot="{ href, navigate, isExactActive }">
+          <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" type="warning" secondary class="vble-nav-link">
             🔄 查看最新开发日志 (v2.2.290)
           </n-button>
         </router-link>
@@ -80,7 +80,7 @@
             size="tiny"
             :type="heroFilterParty === filter.value ? 'primary' : 'default'"
             secondary
-            @click="heroFilterParty = filter.value"
+            @click="selectHeroParty(filter.value)"
           >
             {{ filter.label }}
           </n-button>
@@ -140,6 +140,7 @@
           </div>
           <n-select
             v-model:value="activeHero.jobId"
+              aria-label="当前角色职业"
             :options="jobOptions"
             size="small"
             @update:value="handleActiveHeroJobChange"
@@ -153,6 +154,8 @@
             <div class="flex items-center gap-1">
               <n-input-number
                 v-model:value="activeHero.level"
+                :input-props="{ 'aria-label': '角色等级 (Lv.1 ~ 255)' }"
+                @blur="restoreClearedHeroLevel"
                 :min="1"
                 :max="255"
                 size="tiny"
@@ -2618,8 +2621,8 @@
           </p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <router-link to="/vble/docs/04_JOB_SYSTEM"><n-button size="small" type="warning" secondary round>📘 VOL.04</n-button></router-link>
-          <router-link to="/vble/docs/15_NINJA_TEACHING"><n-button size="small" type="success" secondary round>📗 VOL.15</n-button></router-link>
+          <router-link custom to="/vble/docs/04_JOB_SYSTEM" v-slot="{ href, navigate, isExactActive }"><n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" type="warning" secondary round class="vble-nav-link">📘 VOL.04</n-button></router-link>
+          <router-link custom to="/vble/docs/15_NINJA_TEACHING" v-slot="{ href, navigate, isExactActive }"><n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" type="success" secondary round class="vble-nav-link">📗 VOL.15</n-button></router-link>
         </div>
       </div>
 
@@ -2890,7 +2893,7 @@
 
 <script setup lang="ts">
 import '@/vble/styles/core-interactions.css'
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, reactive, watch, onMounted } from 'vue'
 import { useMessage } from 'naive-ui'
 import {
   ARMORY_ITEMS,
@@ -3079,6 +3082,31 @@ const filteredHeroes = computed(() => {
 // 切换选定角色
 const selectActiveHero = (heroId: string) => {
   activeHeroId.value = heroId
+}
+
+const selectHeroParty = (party: string) => {
+  heroFilterParty.value = party
+  const list = filteredHeroes.value
+  if (list.length > 0 && !list.some(h => h.id === activeHeroId.value)) {
+    activeHeroId.value = list[0].id
+  }
+}
+
+// 等级输入框清空时，计算沿用最后一次有效等级。
+const lastValidHeroLevels = reactive<Record<string, number>>(
+  Object.fromEntries(heroes.value.map(h => [h.id, h.level]))
+)
+watch(() => heroes.value.map(h => h.level), () => {
+  for (const h of heroes.value) {
+    if (typeof h.level === 'number' && Number.isFinite(h.level)) lastValidHeroLevels[h.id] = h.level
+  }
+}, { flush: 'sync' })
+
+const restoreClearedHeroLevel = () => {
+  const h = activeHero.value
+  if (typeof h.level !== 'number' || !Number.isFinite(h.level)) {
+    h.level = lastValidHeroLevels[h.id] ?? 1
+  }
 }
 
 // 角色 3 份预设方案管理 (对应实机 equipment_presets.gd)
@@ -3353,7 +3381,9 @@ const openItemInspector = (item: ArmoryItem) => {
 
 // ================= 数值演算引擎 (支持多角色真实潜能与动态加成) =================
 const computeHeroStats = (hero: HeroModel) => {
-  const lvl = hero.level
+  const lvl = typeof hero.level === 'number' && Number.isFinite(hero.level)
+    ? hero.level
+    : (lastValidHeroLevels[hero.id] ?? 1)
   const base = hero.baseStats
 
   // 装备加成汇总

@@ -1147,6 +1147,10 @@ html {
 button.n-button {
   background-color: var(--n-color);
 }
+a.n-button:where(.vble-nav-link) {
+  background-color: var(--n-color);
+  text-decoration: none;
+}
 
 /* Light system: pale red / pink / fuchsia / lime / green-300 text and the
    white-opacity hologram slogans (text-white/90, text-white/95) were not in

@@ -95,26 +95,26 @@
             <template #icon><span>⚔️</span></template>
             前往攻坚推演沙盘
           </n-button>
-          <router-link to="/vble/docs/03_BOSS_TACTICS">
-            <n-button size="medium" round secondary type="error" class="shadow-md">
+          <router-link custom to="/vble/docs/03_BOSS_TACTICS" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round secondary type="error" class="shadow-md vble-nav-link">
               <template #icon><span>📖</span></template>
               首领攻坚白皮书 (VOL.03)
             </n-button>
           </router-link>
-          <router-link to="/vble/docs/18_MULTI_PHASE_BOSS_SKILLS">
-            <n-button size="medium" round secondary type="error" class="shadow-md">
+          <router-link custom to="/vble/docs/18_MULTI_PHASE_BOSS_SKILLS" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round secondary type="error" class="shadow-md vble-nav-link">
               <template #icon><span>⚡</span></template>
               多阶段绝技白皮书 (VOL.18)
             </n-button>
           </router-link>
-          <router-link to="/vble/docs/19_SKELETON_REAPER_MYTH">
-            <n-button size="medium" round secondary type="warning" class="shadow-md">
+          <router-link custom to="/vble/docs/19_SKELETON_REAPER_MYTH" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round secondary type="warning" class="shadow-md vble-nav-link">
               <template #icon><span>💀</span></template>
               冥界骨王与死神 (VOL.19)
             </n-button>
           </router-link>
-          <router-link to="/vble/monsters">
-            <n-button size="medium" round tertiary>
+          <router-link custom to="/vble/monsters" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round tertiary class="vble-nav-link">
               查看魔物图鉴
             </n-button>
           </router-link>
@@ -496,11 +496,11 @@
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <router-link to="/vble/docs/18_MULTI_PHASE_BOSS_SKILLS">
-            <n-button size="tiny" type="error" secondary>VOL.18 削减契约附录 →</n-button>
+          <router-link custom to="/vble/docs/18_MULTI_PHASE_BOSS_SKILLS" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" type="error" secondary class="vble-nav-link">VOL.18 削减契约附录 →</n-button>
           </router-link>
-          <router-link to="/vble/docs/19_SKELETON_REAPER_MYTH">
-            <n-button size="tiny" type="warning" secondary>VOL.19 死神公式总表 →</n-button>
+          <router-link custom to="/vble/docs/19_SKELETON_REAPER_MYTH" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" type="warning" secondary class="vble-nav-link">VOL.19 死神公式总表 →</n-button>
           </router-link>
         </div>
       </div>
@@ -3223,13 +3223,14 @@ func get_next_upgrade_cost() -&gt; int:
     </div>
 
     <!-- 难度分层筛选与检索 -->
-    <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
-      <div class="flex flex-wrap items-center gap-2">
+    <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-col xl:flex-row gap-4 items-stretch xl:items-center justify-between">
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="按攻坚难度筛选首领">
         <span class="text-xs text-gray-400 font-semibold mr-1">攻坚难度:</span>
         <button
           v-for="tier in tiers"
           :key="tier.id"
           type="button"
+          :aria-pressed="activeTier === tier.id"
           class="px-3 py-1 rounded-lg text-xs font-medium transition-all"
           :class="activeTier === tier.id ? 'bg-rose-600 text-white shadow-[0_0_10px_rgba(225,29,72,0.5)]' : 'bg-slate-800 text-gray-400 hover:text-gray-200'"
           @click="activeTier = tier.id"
@@ -3241,6 +3242,7 @@ func get_next_upgrade_cost() -&gt; int:
       <div class="flex items-center gap-3">
         <n-input
           v-model:value="searchKeyword"
+          :input-props="{ 'aria-label': '搜索首领' }"
           placeholder="搜索首领、杀招、弱点、秘境..."
           size="small"
           clearable
@@ -3275,7 +3277,7 @@ func get_next_upgrade_cost() -&gt; int:
           </div>
 
           <!-- 战场与生命值概览 -->
-          <div class="flex justify-between items-center text-xs text-gray-400 bg-slate-900/80 p-2.5 rounded-lg border border-slate-800/80">
+          <div class="flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-xs text-gray-400 bg-slate-900/80 p-2.5 rounded-lg border border-slate-800/80 break-words">
             <span>📍 驻留战场: <strong class="text-gray-200">{{ boss.location }}</strong></span>
             <span>❤️ 总生命力: <strong class="text-amber-400 font-mono">{{ boss.hp }}</strong></span>
           </div>
@@ -3312,8 +3314,8 @@ func get_next_upgrade_cost() -&gt; int:
         <div class="pt-4 mt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
           <span class="text-[11px] font-mono text-cyan-300 font-bold">阶段: {{ boss.phases }} 阶转相</span>
           <div class="boss-card-actions flex items-center gap-2">
-            <router-link :to="'/vble/boss-tactics/' + boss.id">
-              <n-button type="error" size="small" round secondary class="shadow-sm">
+            <router-link custom :to="'/vble/boss-tactics/' + boss.id" v-slot="{ href, navigate, isExactActive }">
+              <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="error" size="small" round secondary class="shadow-sm vble-nav-link">
                 <template #icon><span>📑</span></template>
                 查看独立战术详单 →
               </n-button>
@@ -3329,6 +3331,16 @@ func get_next_upgrade_cost() -&gt; int:
           </div>
         </div>
       </div>
+    </div>
+
+    <div v-if="filteredBosses.length === 0" class="text-center py-12 bg-slate-900/90 border border-slate-800 rounded-xl space-y-2" role="status">
+      <p class="text-gray-200 font-bold">暂无匹配的首领资料</p>
+      <p class="text-xs text-gray-400">可尝试重置难度筛选或清除搜索关键词</p>
+      <n-button size="small" type="primary" secondary @click="resetBossSearch">重置筛选</n-button>
+    </div>
+    <div v-else-if="activeTier !== 'all' || searchKeyword.trim()" class="flex flex-wrap items-center justify-between gap-2">
+      <span class="text-xs text-gray-300" role="status">匹配 {{ filteredBosses.length }} / {{ bossList.length }} 位首领</span>
+      <n-button size="small" quaternary @click="resetBossSearch">重置筛选</n-button>
     </div>
 
     <!-- 核心实机推演沙盘：首领攻坚与转阶段机制演练工坊 -->
@@ -5014,6 +5026,7 @@ const filteredBosses = computed(() => {
         b.title.toLowerCase().includes(q) ||
         b.weakness.toLowerCase().includes(q) ||
         b.keyGimmick.toLowerCase().includes(q) ||
+        b.strategy.toLowerCase().includes(q) ||
         b.location.toLowerCase().includes(q)
       if (!match) return false
     }
@@ -5021,6 +5034,11 @@ const filteredBosses = computed(() => {
     return true
   })
 })
+
+const resetBossSearch = () => {
+  activeTier.value = 'all'
+  searchKeyword.value = ''
+}
 
 const getBossIcon = (tier: string): string => {
   if (tier.includes('T4')) return '🐉'

@@ -104,7 +104,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
             <div>
               <label class="text-xs text-gray-400 block mb-1">当前探索场景 / 地下城:</label>
-              <n-select v-model:value="selectedSceneId" :options="sceneOptions" size="small" @update:value="handleSceneChange" />
+              <n-select v-model:value="selectedSceneId" :options="sceneOptions" size="small" @update:value="handleSceneChange" aria-label="关联场景" />
             </div>
             <div class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 flex items-center justify-between">
               <div>
@@ -153,7 +153,7 @@
                   placeholder="例如 500"
                   size="small"
                   @update:value="handleReverseHPInput"
-                >
+                  :input-props="{ 'aria-label': '输入期望血量 (HP)' }">
                   <template #suffix>HP</template>
                 </n-input-number>
               </div>
@@ -168,7 +168,7 @@
                   placeholder="例如 300"
                   size="small"
                   @update:value="handleReverseSTRInput"
-                >
+                  :input-props="{ 'aria-label': '输入期望力量 (STR)' }">
                   <template #suffix>点</template>
                 </n-input-number>
               </div>
@@ -195,13 +195,16 @@
             <div class="flex items-center justify-between">
               <span class="text-xs text-gray-400">逆向解算目标等级:</span>
               <span class="text-3xl font-black text-amber-400 font-mono">
-                Lv. {{ reverseSolvedLevel }}
+                {{ hasReverseTarget ? 'Lv. ' + reverseSolvedLevel : '—' }}
               </span>
             </div>
 
-            <div class="text-xs space-y-1.5 text-gray-300 bg-slate-900/60 p-2.5 rounded border border-slate-800">
+            <div v-if="!hasReverseTarget" class="text-xs text-gray-300 bg-slate-900/60 p-2.5 rounded border border-slate-800" role="status">
+              请输入期望达成的血量或力量
+            </div>
+            <div v-else class="text-xs space-y-1.5 text-gray-300 bg-slate-900/60 p-2.5 rounded border border-slate-800">
               <div class="flex justify-between">
-                <span>达到输入血量实际值:</span>
+                <span>该等级对应血量:</span>
                 <strong class="text-red-400 font-mono">{{ getEstimatedHPForLevel(reverseSolvedLevel) }} HP</strong>
               </div>
               <div class="flex justify-between">
@@ -215,8 +218,8 @@
             </div>
 
             <div class="flex gap-2">
-              <n-button size="small" type="primary" block @click="applyReverseSolvedLevel">
-                应用 Lv.{{ reverseSolvedLevel }} 到全模拟器
+              <n-button size="small" type="primary" block :disabled="!hasReverseTarget" @click="applyReverseSolvedLevel">
+                {{ hasReverseTarget ? '应用 Lv.' + reverseSolvedLevel + ' 到全模拟器' : '应用反推等级到全模拟器' }}
               </n-button>
             </div>
           </div>
@@ -238,16 +241,15 @@
                 <span class="font-bold text-red-400">力量 (STR):</span>
                 <div>
                   <span class="text-[10px] text-gray-400 block">1 级初始</span>
-                  <n-input-number v-model:value="customStatsConfig.str.base" :min="1" size="tiny" />
+                  <n-input-number v-model:value="customStatsConfig.str.base" :min="1" size="tiny"  :input-props="{ 'aria-label': '力量 (STR) 1 级初始' }" @blur="restoreClearedStats" />
                 </div>
                 <div>
                   <span class="text-[10px] text-gray-400 block">2 级数值 (+{{ customStatsConfig.str.growth }}/级)</span>
                   <n-input-number
-                    :value="customStatsConfig.str.base + customStatsConfig.str.growth"
-                    :min="customStatsConfig.str.base"
+                    :value="effectiveStatsConfig.str.base + effectiveStatsConfig.str.growth"
+                    :min="effectiveStatsConfig.str.base"
                     size="tiny"
-                    @update:value="(v: number | null) => handleLevel2Change('str', v)"
-                  />
+                    @update:value="(v: number | null) => handleLevel2Change('str', v)"  :input-props="{ 'aria-label': '力量 (STR) 2 级数值' }" />
                 </div>
               </div>
 
@@ -256,16 +258,15 @@
                 <span class="font-bold text-green-400">敏捷 (AGI):</span>
                 <div>
                   <span class="text-[10px] text-gray-400 block">1 级初始</span>
-                  <n-input-number v-model:value="customStatsConfig.agi.base" :min="1" size="tiny" />
+                  <n-input-number v-model:value="customStatsConfig.agi.base" :min="1" size="tiny"  :input-props="{ 'aria-label': '敏捷 (AGI) 1 级初始' }" @blur="restoreClearedStats" />
                 </div>
                 <div>
                   <span class="text-[10px] text-gray-400 block">2 级数值 (+{{ customStatsConfig.agi.growth }}/级)</span>
                   <n-input-number
-                    :value="customStatsConfig.agi.base + customStatsConfig.agi.growth"
-                    :min="customStatsConfig.agi.base"
+                    :value="effectiveStatsConfig.agi.base + effectiveStatsConfig.agi.growth"
+                    :min="effectiveStatsConfig.agi.base"
                     size="tiny"
-                    @update:value="(v: number | null) => handleLevel2Change('agi', v)"
-                  />
+                    @update:value="(v: number | null) => handleLevel2Change('agi', v)"  :input-props="{ 'aria-label': '敏捷 (AGI) 2 级数值' }" />
                 </div>
               </div>
 
@@ -274,16 +275,15 @@
                 <span class="font-bold text-amber-400">体质 (VIT):</span>
                 <div>
                   <span class="text-[10px] text-gray-400 block">1 级初始</span>
-                  <n-input-number v-model:value="customStatsConfig.vit.base" :min="1" size="tiny" />
+                  <n-input-number v-model:value="customStatsConfig.vit.base" :min="1" size="tiny"  :input-props="{ 'aria-label': '体质 (VIT) 1 级初始' }" @blur="restoreClearedStats" />
                 </div>
                 <div>
                   <span class="text-[10px] text-gray-400 block">2 级数值 (+{{ customStatsConfig.vit.growth }}/级)</span>
                   <n-input-number
-                    :value="customStatsConfig.vit.base + customStatsConfig.vit.growth"
-                    :min="customStatsConfig.vit.base"
+                    :value="effectiveStatsConfig.vit.base + effectiveStatsConfig.vit.growth"
+                    :min="effectiveStatsConfig.vit.base"
                     size="tiny"
-                    @update:value="(v: number | null) => handleLevel2Change('vit', v)"
-                  />
+                    @update:value="(v: number | null) => handleLevel2Change('vit', v)"  :input-props="{ 'aria-label': '体质 (VIT) 2 级数值' }" />
                 </div>
               </div>
 
@@ -292,16 +292,15 @@
                 <span class="font-bold text-cyan-400">魔力 (MAG):</span>
                 <div>
                   <span class="text-[10px] text-gray-400 block">1 级初始</span>
-                  <n-input-number v-model:value="customStatsConfig.mag.base" :min="1" size="tiny" />
+                  <n-input-number v-model:value="customStatsConfig.mag.base" :min="1" size="tiny"  :input-props="{ 'aria-label': '魔力 (MAG) 1 级初始' }" @blur="restoreClearedStats" />
                 </div>
                 <div>
                   <span class="text-[10px] text-gray-400 block">2 级数值 (+{{ customStatsConfig.mag.growth }}/级)</span>
                   <n-input-number
-                    :value="customStatsConfig.mag.base + customStatsConfig.mag.growth"
-                    :min="customStatsConfig.mag.base"
+                    :value="effectiveStatsConfig.mag.base + effectiveStatsConfig.mag.growth"
+                    :min="effectiveStatsConfig.mag.base"
                     size="tiny"
-                    @update:value="(v: number | null) => handleLevel2Change('mag', v)"
-                  />
+                    @update:value="(v: number | null) => handleLevel2Change('mag', v)"  :input-props="{ 'aria-label': '魔力 (MAG) 2 级数值' }" />
                 </div>
               </div>
 
@@ -310,11 +309,11 @@
                 <span class="attr-hp-label font-bold text-red-500">基础生命 (HP):</span>
                 <div>
                   <span class="text-[10px] text-gray-400 block">1 级初始 HP</span>
-                  <n-input-number v-model:value="customStatsConfig.hp.base" :min="50" size="tiny" />
+                  <n-input-number v-model:value="customStatsConfig.hp.base" :min="50" size="tiny"  :input-props="{ 'aria-label': '生命值 (HP) 1 级初始' }" @blur="restoreClearedStats" />
                 </div>
                 <div>
                   <span class="text-[10px] text-gray-400 block">每级成长 HP (+{{ customStatsConfig.hp.growth }})</span>
-                  <n-input-number v-model:value="customStatsConfig.hp.growth" :min="10" size="tiny" />
+                  <n-input-number v-model:value="customStatsConfig.hp.growth" :min="10" size="tiny"  :input-props="{ 'aria-label': '生命值 (HP) 每级成长' }" @blur="restoreClearedStats" />
                 </div>
               </div>
 
@@ -342,8 +341,7 @@
                   :min="1"
                   :max="255"
                   size="tiny"
-                  style="width: 90px;"
-                />
+                  style="width: 90px;"  :input-props="{ 'aria-label': '当前角色等级' }" @blur="restoreClearedLevel" />
                 <span class="text-sm font-bold text-amber-400">级</span>
               </div>
             </div>
@@ -440,7 +438,7 @@
             <div class="flex justify-between items-center text-xs mb-2">
               <span class="text-gray-400">当前等级:</span>
               <div class="flex items-center gap-1">
-                <n-input-number v-model:value="characterLevel" :min="1" :max="255" size="tiny" style="width: 90px;" />
+                <n-input-number v-model:value="characterLevel" :min="1" :max="255" size="tiny" style="width: 90px;"  :input-props="{ 'aria-label': '当前角色等级' }" @blur="restoreClearedLevel" />
                 <span class="text-lg font-black text-amber-400">级</span>
               </div>
             </div>
@@ -458,11 +456,11 @@
             <div class="space-y-3">
               <div>
                 <label class="text-xs text-gray-400 block mb-1">主职业 (决定主属性加成与装备权限):</label>
-                <n-select v-model:value="selectedJobId" :options="jobSelectOptions" size="small" />
+                <n-select v-model:value="selectedJobId" :options="jobSelectOptions" size="small" aria-label="职业" />
               </div>
               <div>
                 <label class="text-xs text-gray-400 block mb-1">副能力被动槽位 (如二刀流/连续魔/乱打):</label>
-                <n-select v-model:value="selectedPassiveId" :options="passiveSelectOptions" size="small" />
+                <n-select v-model:value="selectedPassiveId" :options="passiveSelectOptions" size="small" aria-label="被动技能" />
               </div>
             </div>
           </n-card>
@@ -472,19 +470,19 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="text-xs text-gray-400 block mb-1">主手武器 (Main Weapon):</label>
-                <n-select v-model:value="selectedWeaponId" :options="weaponOptions" size="small" />
+                <n-select v-model:value="selectedWeaponId" :options="weaponOptions" size="small" aria-label="主手武器" />
               </div>
               <div>
                 <label class="text-xs text-gray-400 block mb-1">副手装具 (Off-hand / Shield):</label>
-                <n-select v-model:value="selectedOffhandId" :options="offhandOptions" size="small" />
+                <n-select v-model:value="selectedOffhandId" :options="offhandOptions" size="small" aria-label="副手装具" />
               </div>
               <div>
                 <label class="text-xs text-gray-400 block mb-1">防具铠甲 (Armor):</label>
-                <n-select v-model:value="selectedArmorId" :options="armorOptions" size="small" />
+                <n-select v-model:value="selectedArmorId" :options="armorOptions" size="small" aria-label="防具" />
               </div>
               <div>
                 <label class="text-xs text-gray-400 block mb-1">特殊饰品 (Accessory):</label>
-                <n-select v-model:value="selectedAccessoryId" :options="accessoryOptions" size="small" />
+                <n-select v-model:value="selectedAccessoryId" :options="accessoryOptions" size="small" aria-label="饰品" />
               </div>
             </div>
           </n-card>
@@ -621,7 +619,8 @@
                     size="tiny"
                     :type="selectedRank === r.id ? 'primary' : 'default'"
                     quaternary
-                    @click="selectedRank = r.id"
+                    :aria-pressed="selectedRank === r.id"
+                    @click="selectMonsterRank(r.id)"
                   >
                     {{ r.name }}
                   </n-button>
@@ -630,7 +629,7 @@
 
               <div>
                 <label class="text-xs text-gray-400 block mb-1">选择怪物:</label>
-                <n-select v-model:value="selectedMonsterId" :options="filteredMonsterOptions" size="small" filterable />
+                <n-select v-model:value="selectedMonsterId" :options="filteredMonsterOptions" size="small" filterable aria-label="选择怪物" />
               </div>
             </div>
           </n-card>
@@ -640,7 +639,7 @@
             <div class="space-y-3 text-xs">
               <div>
                 <label class="text-gray-400 block mb-1">环境难度矩阵:</label>
-                <n-select v-model:value="selectedDifficulty" :options="difficultyOptions" size="small" />
+                <n-select v-model:value="selectedDifficulty" :options="difficultyOptions" size="small" aria-label="环境难度矩阵" />
               </div>
               <div class="p-2.5 bg-slate-900/80 rounded border border-slate-800 text-[11px] text-gray-300">
                 {{ currentDifficultyDesc }}
@@ -653,7 +652,7 @@
             <div class="space-y-3 text-xs">
               <div>
                 <label class="text-gray-400 block mb-1">模拟出招指令:</label>
-                <n-select v-model:value="selectedAttackCommand" :options="attackCommandOptions" size="small" />
+                <n-select v-model:value="selectedAttackCommand" :options="attackCommandOptions" size="small" aria-label="模拟出招指令" />
               </div>
 
               <div class="p-3 bg-slate-950/80 rounded border border-amber-500/30 space-y-1">
@@ -1912,8 +1911,8 @@
             严格对齐 <code class="text-amber-300 font-mono">08_SYSTEM_ARCHITECTURE.md</code> §1 跳字系统与 §4.3 下 2026-10-22 实装记录：仅「逐 hit 正 HP 结果」具备徽章资格；<code class="text-rose-300 font-mono">strict critical</code> 放大 150% 并附金轮廓，<code class="text-cyan-300 font-mono">finite element_multiplier &gt; 1</code> 附 WEAK；徽章与根数字共享生命周期；<code class="text-gray-200 font-mono">calculated</code> 显示值不作实伤资格。
           </p>
         </div>
-        <router-link to="/vble/docs/08_SYSTEM_ARCHITECTURE">
-          <n-button size="small" type="warning" secondary round>📖 VOL.08 系统架构白皮书</n-button>
+        <router-link custom to="/vble/docs/08_SYSTEM_ARCHITECTURE" v-slot="{ href, navigate, isExactActive }">
+          <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" type="warning" secondary round class="vble-nav-link">📖 VOL.08 系统架构白皮书</n-button>
         </router-link>
       </div>
 
@@ -2189,9 +2188,39 @@ const customStatsConfig = reactive({
   mp: { base: 50, growth: 25 }
 })
 
+// 清空输入时保留最近一次有效值参与计算，离开输入框后恢复该值。
+type StatsKey = keyof typeof customStatsConfig
+const statsKeys: StatsKey[] = ['str', 'agi', 'vit', 'mag', 'spr', 'luck', 'hp', 'mp']
+const isFiniteNumber = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
+const lastValidStats = Object.fromEntries(statsKeys.map(k => [k, { ...customStatsConfig[k] }])) as Record<StatsKey, { base: number; growth: number }>
+watch(customStatsConfig, () => {
+  for (const k of statsKeys) {
+    for (const field of ['base', 'growth'] as const) {
+      const v = customStatsConfig[k][field]
+      if (isFiniteNumber(v)) lastValidStats[k][field] = v
+    }
+  }
+}, { deep: true, flush: 'sync' })
+const effectiveStatsConfig = computed(() => {
+  return Object.fromEntries(statsKeys.map(k => {
+    const cur = customStatsConfig[k]
+    return [k, {
+      base: isFiniteNumber(cur.base) ? cur.base : lastValidStats[k].base,
+      growth: isFiniteNumber(cur.growth) ? cur.growth : lastValidStats[k].growth
+    }]
+  })) as Record<StatsKey, { base: number; growth: number }>
+})
+const restoreClearedStats = () => {
+  for (const k of statsKeys) {
+    for (const field of ['base', 'growth'] as const) {
+      if (!isFiniteNumber(customStatsConfig[k][field])) customStatsConfig[k][field] = lastValidStats[k][field]
+    }
+  }
+}
+
 const handleLevel2Change = (statKey: 'str' | 'agi' | 'vit' | 'mag' | 'spr' | 'luck', level2Val: number | null) => {
   if (typeof level2Val === 'number') {
-    const baseVal = customStatsConfig[statKey].base
+    const baseVal = effectiveStatsConfig.value[statKey].base
     customStatsConfig[statKey].growth = Math.max(1, level2Val - baseVal)
   }
 }
@@ -2208,29 +2237,30 @@ const resetToDefaultGrowth = () => {
 }
 
 const saveCustomGrowthConfig = () => {
+  restoreClearedStats()
   localStorage.setItem('ff_custom_stats_config', JSON.stringify(customStatsConfig))
 }
 
 // 目标血量反推等级输入与求解
-const targetInputHP = ref<number>(500)
+const targetInputHP = ref<number | null>(500)
 const targetInputSTR = ref<number | null>(null)
-const reverseSolvedLevel = ref(3)
+const reverseMode = ref<'hp' | 'str'>('hp')
 
 // 纯函数：根据等级推算 HP (完全无上限)
 const getEstimatedHPForLevel = (lvl: number) => {
-  const baseHp = customStatsConfig.hp.base
-  const growthHp = customStatsConfig.hp.growth
-  const vit = customStatsConfig.vit.base + (lvl - 1) * customStatsConfig.vit.growth
+  const baseHp = effectiveStatsConfig.value.hp.base
+  const growthHp = effectiveStatsConfig.value.hp.growth
+  const vit = effectiveStatsConfig.value.vit.base + (lvl - 1) * effectiveStatsConfig.value.vit.growth
   return Math.round(baseHp + (lvl - 1) * growthHp + vit * 2.2 * (lvl / 10))
 }
 
 const getEstimatedStatForLevel = (key: 'str' | 'agi' | 'vit' | 'mag' | 'spr' | 'luck', lvl: number) => {
-  return customStatsConfig[key].base + (lvl - 1) * customStatsConfig[key].growth
+  return effectiveStatsConfig.value[key].base + (lvl - 1) * effectiveStatsConfig.value[key].growth
 }
 
 // 反推求解等级：根据输入的 HP 逆推出等级 (1 ~ 255)
 const solveLevelByHP = (hpTarget: number) => {
-  if (hpTarget <= customStatsConfig.hp.base) return 1
+  if (hpTarget <= effectiveStatsConfig.value.hp.base) return 1
   for (let l = 1; l <= 255; l++) {
     if (getEstimatedHPForLevel(l) >= hpTarget) {
       return l
@@ -2239,27 +2269,37 @@ const solveLevelByHP = (hpTarget: number) => {
   return 255
 }
 
+const reverseTarget = computed(() => reverseMode.value === 'hp' ? targetInputHP.value : targetInputSTR.value)
+const hasReverseTarget = computed(() => isFiniteNumber(reverseTarget.value))
+const reverseSolvedLevel = computed(() => {
+  const val = reverseTarget.value
+  if (!isFiniteNumber(val)) return 1
+  if (reverseMode.value === 'hp') return solveLevelByHP(val)
+  const { base, growth } = effectiveStatsConfig.value.str
+  return Math.max(1, Math.min(255, Math.ceil((val - base) / growth) + 1))
+})
+
 const handleReverseHPInput = (val: number | null) => {
   if (typeof val === 'number') {
-    reverseSolvedLevel.value = solveLevelByHP(val)
+    reverseMode.value = 'hp'
+    targetInputSTR.value = null
   }
 }
 
 const quickSetTargetHP = (val: number) => {
   targetInputHP.value = val
-  reverseSolvedLevel.value = solveLevelByHP(val)
+  handleReverseHPInput(val)
 }
 
 const handleReverseSTRInput = (val: number | null) => {
   if (typeof val === 'number') {
-    const baseStr = customStatsConfig.str.base
-    const growthStr = customStatsConfig.str.growth
-    const lvl = Math.max(1, Math.min(255, Math.ceil((val - baseStr) / growthStr) + 1))
-    reverseSolvedLevel.value = lvl
+    reverseMode.value = 'str'
+    targetInputHP.value = null
   }
 }
 
 const applyReverseSolvedLevel = () => {
+  if (!hasReverseTarget.value) return
   characterLevel.value = reverseSolvedLevel.value
 }
 
@@ -2298,6 +2338,16 @@ const milestoneTableData = computed(() => {
 const characters = computed(() => gameStore.db.characters || [])
 const selectedCharId = ref('li_chuan')
 const characterLevel = ref(35) // 支持 1 ~ 255 级
+const lastValidCharacterLevel = ref(35)
+watch(characterLevel, v => {
+  if (isFiniteNumber(v)) lastValidCharacterLevel.value = v
+}, { flush: 'sync' })
+const effectiveCharacterLevel = computed(() =>
+  isFiniteNumber(characterLevel.value) ? characterLevel.value : lastValidCharacterLevel.value
+)
+const restoreClearedLevel = () => {
+  if (!isFiniteNumber(characterLevel.value)) characterLevel.value = lastValidCharacterLevel.value
+}
 const selectedJobId = ref('mystic-knight')
 const selectedPassiveId = ref('dual-wield')
 const selectedWeaponId = ref('excalibur')
@@ -2366,22 +2416,22 @@ const accessoryOptions = [
 
 // 角色核心六维演算 (结合自定义成长配置，无上限)
 const calculatedStats = computed(() => {
-  const lvl = characterLevel.value
+  const lvl = effectiveCharacterLevel.value
   return {
-    str: customStatsConfig.str.base + (lvl - 1) * customStatsConfig.str.growth,
-    agi: customStatsConfig.agi.base + (lvl - 1) * customStatsConfig.agi.growth,
-    vit: customStatsConfig.vit.base + (lvl - 1) * customStatsConfig.vit.growth,
-    mag: customStatsConfig.mag.base + (lvl - 1) * customStatsConfig.mag.growth,
-    spr: customStatsConfig.spr.base + (lvl - 1) * customStatsConfig.spr.growth,
-    luck: customStatsConfig.luck.base + (lvl - 1) * customStatsConfig.luck.growth
+    str: effectiveStatsConfig.value.str.base + (lvl - 1) * effectiveStatsConfig.value.str.growth,
+    agi: effectiveStatsConfig.value.agi.base + (lvl - 1) * effectiveStatsConfig.value.agi.growth,
+    vit: effectiveStatsConfig.value.vit.base + (lvl - 1) * effectiveStatsConfig.value.vit.growth,
+    mag: effectiveStatsConfig.value.mag.base + (lvl - 1) * effectiveStatsConfig.value.mag.growth,
+    spr: effectiveStatsConfig.value.spr.base + (lvl - 1) * effectiveStatsConfig.value.spr.growth,
+    luck: effectiveStatsConfig.value.luck.base + (lvl - 1) * effectiveStatsConfig.value.luck.growth
   }
 })
 
 // 生命值与魔力值演算 (彻底移除 9999 / 999 上限限制)
 const calculatedHP = computed(() => {
   const vit = calculatedStats.value.vit
-  const lvl = characterLevel.value
-  let hp = Math.round(customStatsConfig.hp.base + (lvl - 1) * customStatsConfig.hp.growth + vit * 2.2 * (lvl / 10))
+  const lvl = effectiveCharacterLevel.value
+  let hp = Math.round(effectiveStatsConfig.value.hp.base + (lvl - 1) * effectiveStatsConfig.value.hp.growth + vit * 2.2 * (lvl / 10))
   if (selectedJobId.value === 'monk') hp = Math.round(hp * 1.3)
   return hp
 })
@@ -2389,8 +2439,8 @@ const calculatedHP = computed(() => {
 const calculatedMP = computed(() => {
   const mag = calculatedStats.value.mag
   const spr = calculatedStats.value.spr
-  const lvl = characterLevel.value
-  let mp = Math.round(customStatsConfig.mp.base + (lvl - 1) * customStatsConfig.mp.growth + (mag + spr) * 0.4 * (lvl / 10))
+  const lvl = effectiveCharacterLevel.value
+  let mp = Math.round(effectiveStatsConfig.value.mp.base + (lvl - 1) * effectiveStatsConfig.value.mp.growth + (mag + spr) * 0.4 * (lvl / 10))
   if (selectedJobId.value === 'summoner') mp = Math.round(mp * 1.4)
   return mp
 })
@@ -2468,6 +2518,13 @@ const filteredMonsterOptions = computed(() => {
       value: m.id
     }))
 })
+
+const selectMonsterRank = (rank: string) => {
+  selectedRank.value = rank
+  if (!filteredMonsterOptions.value.some((option: any) => option.value === selectedMonsterId.value)) {
+    selectedMonsterId.value = filteredMonsterOptions.value[0]?.value ?? ''
+  }
+}
 
 const currentMonster = computed(() => {
   return monsters.value.find((m: any) => m.id === selectedMonsterId.value) || monsters.value[0]

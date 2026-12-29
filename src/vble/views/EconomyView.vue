@@ -85,20 +85,20 @@
             <template #icon><span>🧪</span></template>
             前往调合演练沙盘
           </n-button>
-          <router-link to="/vble/docs/05_EQUIPMENT_ECONOMY">
-            <n-button size="medium" round secondary type="warning" class="shadow-md">
+          <router-link custom to="/vble/docs/05_EQUIPMENT_ECONOMY" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round secondary type="warning" class="shadow-md vble-nav-link">
               <template #icon><span>📖</span></template>
               神兵与宏观经济 (VOL.05)
             </n-button>
           </router-link>
-          <router-link to="/vble/docs/16_TAIL_EXCHANGE">
-            <n-button size="medium" round secondary type="warning" class="shadow-md">
+          <router-link custom to="/vble/docs/16_TAIL_EXCHANGE" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round secondary type="warning" class="shadow-md vble-nav-link">
               <template #icon><span>🦊</span></template>
               {{ tailDefinitions.length }} 色尾巴兑换白皮书 (VOL.16)
             </n-button>
           </router-link>
-          <router-link to="/vble/items">
-            <n-button size="medium" round tertiary>
+          <router-link custom to="/vble/items" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="medium" round tertiary class="vble-nav-link">
               查看道具图鉴
             </n-button>
           </router-link>
@@ -123,11 +123,11 @@
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <router-link to="/vble/docs/05_EQUIPMENT_ECONOMY">
-            <n-button size="tiny" type="warning" secondary>VOL.05 经济与掷金击 →</n-button>
+          <router-link custom to="/vble/docs/05_EQUIPMENT_ECONOMY" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" type="warning" secondary class="vble-nav-link">VOL.05 经济与掷金击 →</n-button>
           </router-link>
-          <router-link to="/vble/docs/16_TAIL_EXCHANGE">
-            <n-button size="tiny" type="error" secondary>VOL.16 传奇v1合同 →</n-button>
+          <router-link custom to="/vble/docs/16_TAIL_EXCHANGE" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" type="error" secondary class="vble-nav-link">VOL.16 传奇v1合同 →</n-button>
           </router-link>
         </div>
       </div>
@@ -1385,8 +1385,9 @@
 
           <div class="space-y-3 text-xs">
             <div>
-              <label class="text-gray-400 block mb-1">选择当前拍品标的:</label>
+              <label for="economy-auction-lot" class="text-gray-400 block mb-1">选择当前拍品标的:</label>
               <select
+                id="economy-auction-lot"
                 v-model="selectedAuctionId"
                 class="w-full bg-slate-950 border border-slate-700 text-xs text-gray-200 rounded-lg p-2 focus:border-amber-400 focus:outline-none"
                 @change="resetAuctionLot"
@@ -1416,7 +1417,7 @@
                 <button
                   type="button"
                   class="flex-1 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-all disabled:opacity-50 cursor-pointer"
-                  :disabled="isAuctionWon || playerGil < currentBidPrice + 500"
+                  :disabled="isAuctionWon || isAuctionPending || playerGil < currentBidPrice + 500"
                   @click="bidAuction(500)"
                 >
                   加价 +500G
@@ -1424,7 +1425,7 @@
                 <button
                   type="button"
                   class="flex-1 py-2 rounded-lg bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold text-xs transition-all disabled:opacity-50 cursor-pointer"
-                  :disabled="isAuctionWon || playerGil < currentBidPrice + 2000"
+                  :disabled="isAuctionWon || isAuctionPending || playerGil < currentBidPrice + 2000"
                   @click="bidAuction(2000)"
                 >
                   爆发加价 +2000G
@@ -1466,9 +1467,10 @@
             </div>
 
             <div>
-              <label class="text-gray-400 block mb-1">战场敌方目标数 (Target Count):</label>
+              <label for="economy-zeninage-targets" class="text-gray-400 block mb-1">战场敌方目标数 (Target Count):</label>
               <select
-                v-model="targetCount"
+                id="economy-zeninage-targets"
+                v-model.number="targetCount"
                 class="w-full bg-slate-950 border border-slate-700 text-xs text-gray-200 rounded-lg p-2 focus:border-cyan-400 focus:outline-none"
               >
                 <option :value="1">单体首领 BOSS (全额聚焦重创)</option>
@@ -2807,7 +2809,7 @@ function tail16Exchange(key: string) {
 }
 function tail16NewCycle() { tail16Claimed.value = {}; tail16Msg.value = {} }
 const leg16Current = computed(() => leg16Cases.find(c => c.label === leg16Case.value) ?? leg16Cases[0])
-import { ref, computed } from 'vue'
+import { ref, computed, onUnmounted } from 'vue'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
 import { mixRecipes, type MixRecipe } from '../config/mixRecipes'
@@ -3627,13 +3629,25 @@ const currentLot = computed(() => {
   return auctionLots.find(l => l.id === selectedAuctionId.value) || auctionLots[0]
 })
 
+const isAuctionPending = ref(false)
+let auctionTimer: ReturnType<typeof setTimeout> | null = null
+
+const clearAuctionTimer = () => {
+  if (auctionTimer !== null) clearTimeout(auctionTimer)
+  auctionTimer = null
+  isAuctionPending.value = false
+}
+onUnmounted(clearAuctionTimer)
+
 const resetAuctionLot = () => {
+  clearAuctionTimer()
   currentBidPrice.value = currentLot.value.startPrice
   isAuctionWon.value = false
   auctionNotice.value = ''
 }
 
 const bidAuction = (delta: number) => {
+  if (isAuctionWon.value || isAuctionPending.value) return
   if (playerGil.value < currentBidPrice.value + delta) {
     message.error('随身金币不足，无法继续加价！')
     return
@@ -3643,7 +3657,10 @@ const bidAuction = (delta: number) => {
   auctionNotice.value = `🔨 您出价 ${currentBidPrice.value.toLocaleString()} Gil！拍卖官落槌中...`
 
   // 模拟 NPC 竞标或一锤定音
-  setTimeout(() => {
+  isAuctionPending.value = true
+  auctionTimer = setTimeout(() => {
+    auctionTimer = null
+    isAuctionPending.value = false
     if (Math.random() > 0.45) {
       const npcDelta = 1000
       currentBidPrice.value += npcDelta
