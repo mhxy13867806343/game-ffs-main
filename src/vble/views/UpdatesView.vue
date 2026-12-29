@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-1534-boss-levels-roster',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 15:34：校准首领等级与高阶血量曲线，并完善 34 名角色数据',
+    category: 'equipment',
+    categoryName: '一代游戏开发进度',
+    icon: '⚔️',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 02afb33f8「校准首领等级与高阶血量曲线、完善34角色数据与开发数据工坊源码及音画QoL更新」整理。提交时间 2026-12-29 15:34:30（上海时间），改了 141 个文件，新增 24591 行、删除 577 行。',
+    highlights: [
+      '34 名角色的 character_roster.json 均补上等级 1、职业、基础属性和成长数据。数值上限文件把等级硬上限从 99 改为 255，生命硬上限从 9999 改为 65535，魔力硬上限从 999 改为 9999。',
+      '欧米茄最大生命从 65535 改为 880000000000，并写入等级 680；神龙最大生命从 55000 改为 720000000000，并写入等级 650。亡灵之城守护者生命从 90000 改为 35000000，等级从 200 改为 480，并补上经验 95000、金币 9800、职业点 90。审判数据新增等级 620、生命 350000000000，以及经验 180000、金币 25000、职业点 150。',
+      '动态首领观察数据在原有曲线后补上等级 150 与 200 的倍率。标题页怪物列表增加本地收藏和「仅看收藏」，较大数值改用万、亿显示。',
+      '该提交还纳入此前未提交的音画与 QoL 改动，以及 tools/dev_data_studio/ 源码。相关排期行此前已同步，本次不重复展开工坊实现。排期文件内容校验和仍是 c1d686b111f515226d9aa3a85621ef839257c4a3e026e20a19f1bebc30c2eb22。该提交尚未推送，分支领先远端 105 个提交，远端仍停在 918ebf093。configs/ 与 player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-1431-shadow-isle-knight-crystal',
     version: 'game-2026-12-29',
     date: '2026-12-29',
