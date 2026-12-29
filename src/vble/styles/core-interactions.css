@@ -470,3 +470,63 @@
     -webkit-text-fill-color: #9f1239 !important;
   }
 }
+
+/* 12-29 10:30 补充：下载页与修改器页渐变按钮对比度与键盘焦点可见性（亮暗模式均满足 AA） */
+.download-page button.bg-gradient-to-r.from-cyan-500.to-blue-600,
+.download-page button.bg-gradient-to-r.from-cyan-500.to-blue-600 span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.download-page button.bg-gradient-to-r.from-cyan-500.to-blue-600 {
+  background-image: none !important;
+  background-color: #155e75 !important;
+}
+.download-page button.bg-gradient-to-r.from-cyan-500.to-blue-600:hover:not(:disabled) {
+  background-color: #164e63 !important;
+}
+.download-page button.bg-gradient-to-r.from-emerald-600.to-cyan-600,
+.download-page button.bg-gradient-to-r.from-emerald-600.to-cyan-600 span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.download-page button.bg-gradient-to-r.from-emerald-600.to-cyan-600 {
+  background-image: none !important;
+  background-color: #047857 !important;
+}
+.download-page button.bg-gradient-to-r.from-emerald-600.to-cyan-600:hover:not(:disabled) {
+  background-color: #065f46 !important;
+}
+.modifier-page .n-button.bg-gradient-to-r.from-red-500.to-amber-600,
+.modifier-page .n-button.bg-gradient-to-r.from-red-600.to-amber-600,
+.modifier-page .n-button.bg-gradient-to-r.from-red-500.to-amber-600 .n-button__content,
+.modifier-page .n-button.bg-gradient-to-r.from-red-600.to-amber-600 .n-button__content,
+.modifier-page .n-button.bg-gradient-to-r.from-red-500.to-amber-600 .n-button__icon,
+.modifier-page .n-button.bg-gradient-to-r.from-red-600.to-amber-600 .n-button__icon {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.modifier-page .n-button.bg-gradient-to-r.from-red-500.to-amber-600,
+.modifier-page .n-button.bg-gradient-to-r.from-red-600.to-amber-600 {
+  background-image: none !important;
+  background-color: #991b1b !important;
+  --n-color: #991b1b !important;
+  --n-color-hover: #7f1d1d !important;
+  --n-color-pressed: #7f1d1d !important;
+  --n-color-focus: #991b1b !important;
+}
+.modifier-page .n-button.bg-gradient-to-r.from-red-500.to-amber-600:hover:not(:disabled),
+.modifier-page .n-button.bg-gradient-to-r.from-red-600.to-amber-600:hover:not(:disabled) {
+  background-color: #7f1d1d !important;
+}
+:is(.download-page, .modifier-page) [role="button"]:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+@media (prefers-color-scheme: dark) {
+  :is(.download-page, .modifier-page) .n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary),
+  :is(.download-page, .modifier-page) .n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary) .n-button__content,
+  :is(.download-page, .modifier-page) .n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary) .n-button__icon {
+    color: #fda4af !important;
+    -webkit-text-fill-color: #fda4af !important;
+  }
+}
