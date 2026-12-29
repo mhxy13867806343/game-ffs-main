@@ -4402,9 +4402,9 @@ const void23StageCount = (stage: 'crystals' | 'elements' | 'planets' | 'sol') =>
 
 const void23StageTabs = [
   { key: 'all' as const, label: '全部阶段', count: void23BossesList.length },
-  { key: 'crystals' as const, label: `一阶·已收录水晶 (${void23StageCount('crystals')})`, count: void23StageCount('crystals') },
-  { key: 'elements' as const, label: `二阶·已收录圣所 (${void23StageCount('elements')})`, count: void23StageCount('elements') },
-  { key: 'planets' as const, label: `三阶·已收录行星 (${void23StageCount('planets')})`, count: void23StageCount('planets') },
+  { key: 'crystals' as const, label: '一阶·已收录水晶', count: void23StageCount('crystals') },
+  { key: 'elements' as const, label: '二阶·已收录圣所', count: void23StageCount('elements') },
+  { key: 'planets' as const, label: '三阶·已收录行星', count: void23StageCount('planets') },
   { key: 'sol' as const, label: '四阶·终焉日核', count: void23StageCount('sol') }
 ]
 

@@ -88,6 +88,7 @@
         v-for="tab in tabList"
         :key="tab.key"
         type="button"
+        :aria-pressed="activeTab === tab.key"
         class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all shrink-0 flex items-center gap-2"
         :class="activeTab === tab.key ? 'bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 shadow-[0_0_15px_rgba(6,182,212,0.25)]' : 'bg-slate-900/60 text-gray-400 hover:text-gray-200 border border-slate-800'"
         @click="activeTab = tab.key"
@@ -388,12 +389,17 @@
 
         <!-- 拖拽/选取文件区域 -->
         <div
+          role="button"
+          tabindex="0"
+          aria-label="点击选择或将下载的安装包拖放到此处"
           class="border-2 border-dashed rounded-2xl p-6 sm:p-8 text-center transition-all cursor-pointer relative"
           :class="isDragging ? 'border-cyan-400 bg-cyan-950/20' : 'border-slate-700 hover:border-cyan-500/60 bg-slate-900/60'"
           @dragover.prevent="isDragging = true"
           @dragleave.prevent="isDragging = false"
           @drop.prevent="handleFileDrop"
           @click="triggerFileInput"
+          @keydown.enter.prevent="triggerFileInput"
+          @keydown.space.prevent="triggerFileInput"
         >
           <input
             ref="fileInputRef"
@@ -679,11 +685,16 @@
             <div
               v-for="preset in p2pPresetList"
               :key="preset.id"
+              role="button"
+              tabindex="0"
+              :aria-pressed="selectedP2pPresetId === preset.id"
               class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
               :class="selectedP2pPresetId === preset.id
                 ? 'bg-cyan-950/40 border-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.3)] ring-1 ring-cyan-400'
                 : 'bg-slate-900/70 border-slate-800 hover:border-slate-700'"
               @click="selectP2pPreset(preset.id)"
+              @keydown.enter.prevent="selectP2pPreset(preset.id)"
+              @keydown.space.prevent="selectP2pPreset(preset.id)"
             >
               <div class="flex items-start gap-3">
                 <span class="text-3xl p-2 rounded-xl bg-slate-800/80 shrink-0 border border-slate-700">{{ preset.icon }}</span>
@@ -961,9 +972,14 @@
           <div
             v-for="target in pipelineTargetsList"
             :key="target.id"
+            role="button"
+            tabindex="0"
+            :aria-pressed="selectedPipelineTargetId === target.id"
             class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
             :class="selectedPipelineTargetId === target.id ? `${target.color} ring-2 ring-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.3)]` : 'border-slate-800 bg-slate-950/60 hover:border-slate-700'"
             @click="selectedPipelineTargetId = target.id"
+            @keydown.enter.prevent="selectedPipelineTargetId = target.id"
+            @keydown.space.prevent="selectedPipelineTargetId = target.id"
           >
             <div class="flex items-center justify-between mb-2">
               <span class="text-2xl">{{ target.icon }}</span>
@@ -1147,7 +1163,7 @@
           </div>
 
           <!-- 快捷操作按钮 -->
-          <div class="flex gap-2">
+          <div class="flex flex-wrap gap-2">
             <button
               type="button"
               class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white font-bold text-xs shadow-lg shadow-emerald-600/30 transition-all cursor-pointer flex items-center justify-center gap-1.5"
@@ -1245,9 +1261,14 @@
           <div
             v-for="archetype in distArchetypes"
             :key="archetype.id"
+            role="button"
+            tabindex="0"
+            :aria-pressed="selectedDistArchetype === archetype.id"
             class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
             :class="selectedDistArchetype === archetype.id ? 'bg-cyan-950/40 border-cyan-500 ring-2 ring-cyan-500/30' : 'bg-[#121626]/70 border-slate-800 hover:border-slate-700'"
             @click="selectDistArchetype(archetype.id)"
+            @keydown.enter.prevent="selectDistArchetype(archetype.id)"
+            @keydown.space.prevent="selectDistArchetype(archetype.id)"
           >
             <div class="flex items-start justify-between">
               <div class="text-2xl">{{ archetype.icon }}</div>
@@ -1424,9 +1445,10 @@
               <h3 class="text-sm font-bold text-white min-w-0">多平台微端启动与边玩边下流式引擎源码展台</h3>
             </div>
             <div class="src-tabs-row flex flex-wrap items-center gap-2 max-w-full min-w-0">
-              <div class="src-tabs-strip flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
+              <div class="src-tabs-strip flex flex-wrap bg-slate-900 rounded-lg p-0.5 border border-slate-800">
                 <button
                   type="button"
+                  :aria-pressed="activeDistScriptTab === 'bootloader'"
                   class="px-2.5 py-1 rounded text-xs transition-colors"
                   :class="activeDistScriptTab === 'bootloader' ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'text-gray-400 hover:text-white'"
                   @click="activeDistScriptTab = 'bootloader'"
@@ -1435,6 +1457,7 @@
                 </button>
                 <button
                   type="button"
+                  :aria-pressed="activeDistScriptTab === 'cdn_router'"
                   class="px-2.5 py-1 rounded text-xs transition-colors"
                   :class="activeDistScriptTab === 'cdn_router' ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'text-gray-400 hover:text-white'"
                   @click="activeDistScriptTab = 'cdn_router'"
@@ -1443,6 +1466,7 @@
                 </button>
                 <button
                   type="button"
+                  :aria-pressed="activeDistScriptTab === 'merkle_guard'"
                   class="px-2.5 py-1 rounded text-xs transition-colors"
                   :class="activeDistScriptTab === 'merkle_guard' ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'text-gray-400 hover:text-white'"
                   @click="activeDistScriptTab = 'merkle_guard'"
@@ -1489,6 +1513,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <button
               type="button"
+              :aria-pressed="activeEngineScript === 'bootloader'"
               class="px-3 py-1 rounded-lg text-xs font-semibold transition-all border cursor-pointer"
               :class="activeEngineScript === 'bootloader' ? 'bg-cyan-500 text-slate-950 border-cyan-400 font-bold' : 'bg-slate-800 text-gray-300 border-slate-700 hover:text-white'"
               @click="activeEngineScript = 'bootloader'"
@@ -1497,6 +1522,7 @@
             </button>
             <button
               type="button"
+              :aria-pressed="activeEngineScript === 'verifier'"
               class="px-3 py-1 rounded-lg text-xs font-semibold transition-all border cursor-pointer"
               :class="activeEngineScript === 'verifier' ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold' : 'bg-slate-800 text-gray-300 border-slate-700 hover:text-white'"
               @click="activeEngineScript = 'verifier'"
@@ -1505,6 +1531,7 @@
             </button>
             <button
               type="button"
+              :aria-pressed="activeEngineScript === 'p2p_swarm'"
               class="px-3 py-1 rounded-lg text-xs font-semibold transition-all border cursor-pointer"
               :class="activeEngineScript === 'p2p_swarm' ? 'bg-purple-500 text-slate-950 border-purple-400 font-bold' : 'bg-slate-800 text-gray-300 border-slate-700 hover:text-white'"
               @click="activeEngineScript = 'p2p_swarm'"
@@ -1513,6 +1540,7 @@
             </button>
             <button
               type="button"
+              :aria-pressed="activeEngineScript === 'delta_pipeline'"
               class="px-3 py-1 rounded-lg text-xs font-semibold transition-all border cursor-pointer"
               :class="activeEngineScript === 'delta_pipeline' ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold' : 'bg-slate-800 text-gray-300 border-slate-700 hover:text-white'"
               @click="activeEngineScript = 'delta_pipeline'"

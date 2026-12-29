@@ -69,6 +69,7 @@
         v-for="tab in tabList"
         :key="tab.key"
         type="button"
+        :aria-pressed="activeModeTab === tab.key"
         class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap"
         :class="activeModeTab === tab.key
           ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-bold shadow-[0_0_15px_rgba(245,158,11,0.35)]'
@@ -97,9 +98,14 @@
             <div
               v-for="char in characters"
               :key="char.id"
+              role="button"
+              tabindex="0"
+              :aria-pressed="selectedCharId === char.id"
               class="p-2 rounded-lg border text-center cursor-pointer transition-all"
               :class="selectedCharId === char.id ? 'border-amber-400 bg-amber-500/20 text-amber-300 font-bold shadow-[0_0_10px_rgba(245,158,11,0.3)]' : 'border-slate-800 bg-slate-900/60 text-gray-300 hover:border-slate-700'"
               @click="handleSelectChar(char.id)"
+              @keydown.enter.prevent="handleSelectChar(char.id)"
+              @keydown.space.prevent="handleSelectChar(char.id)"
             >
               <div class="text-xs sm:text-sm">{{ char.name }}</div>
               <div class="text-[10px] text-gray-400 truncate">{{ char.title }}</div>
@@ -631,7 +637,12 @@
         <div
           v-for="archetype in modifierArchetypes"
           :key="archetype.id"
+          role="button"
+          tabindex="0"
+          :aria-pressed="selectedModifierArchetype.id === archetype.id"
           @click="selectModifierArchetype(archetype)"
+          @keydown.enter.prevent="selectModifierArchetype(archetype)"
+          @keydown.space.prevent="selectModifierArchetype(archetype)"
           :class="[
             'p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden',
             selectedModifierArchetype.id === archetype.id
@@ -794,12 +805,13 @@
               提供生产级装备词缀注入器、内存篡改审计守卫与速通场景穿梭控制器实机代码。
             </p>
           </div>
-          <div class="src-tabs-row src-btn-tabs flex items-center gap-2">
+          <div class="src-tabs-row src-btn-tabs flex flex-wrap items-center gap-2">
             <n-button
               v-for="codeTab in modifierCodeTabs"
               :key="codeTab.id"
               size="tiny"
               round
+              :aria-pressed="activeModifierCodeTab === codeTab.id"
               :type="activeModifierCodeTab === codeTab.id ? 'warning' : 'default'"
               :secondary="activeModifierCodeTab !== codeTab.id"
               @click="activeModifierCodeTab = codeTab.id"
@@ -859,11 +871,16 @@
         <div
           v-for="arch in gmModArchetypes"
           :key="arch.id"
+          role="button"
+          tabindex="0"
+          :aria-pressed="selectedGmArchetype === arch.id"
           class="p-4 rounded-xl border transition-all duration-300 cursor-pointer relative overflow-hidden flex flex-col justify-between"
           :class="selectedGmArchetype === arch.id
             ? 'bg-red-950/40 border-red-500 shadow-[0_0_20px_rgba(239,68,68,0.3)] ring-1 ring-red-400'
             : 'bg-slate-900/60 border-slate-800 hover:border-slate-700 hover:bg-slate-900/90'"
           @click="selectedGmArchetype = arch.id"
+          @keydown.enter.prevent="selectedGmArchetype = arch.id"
+          @keydown.space.prevent="selectedGmArchetype = arch.id"
         >
           <div class="space-y-1.5">
             <div class="flex items-center justify-between gm-arch-head">
@@ -1059,12 +1076,13 @@
               提供生产级 GM 内存动态寻址与热补丁注入控制器、属性解限注入管线与影子内存镜像比对审计器。
             </p>
           </div>
-          <div class="src-tabs-row src-btn-tabs flex items-center gap-2">
+          <div class="src-tabs-row src-btn-tabs flex flex-wrap items-center gap-2">
             <n-button
               v-for="codeTab in gmCodeTabs"
               :key="codeTab.id"
               size="tiny"
               round
+              :aria-pressed="activeGmCodeTab === codeTab.id"
               :type="activeGmCodeTab === codeTab.id ? 'error' : 'default'"
               :secondary="activeGmCodeTab !== codeTab.id"
               @click="activeGmCodeTab = codeTab.id"
