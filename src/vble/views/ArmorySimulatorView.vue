@@ -2177,7 +2177,7 @@
       :mask-closable="true"
     >
       <template #header>
-        <div class="flex items-center justify-between pr-4">
+        <div class="armory-inspect-modal flex items-center justify-between pr-4">
           <div class="flex items-center gap-2">
             <span class="text-xl">🗡️</span>
             <span class="font-black text-amber-300 text-base sm:text-lg">神兵全息立绘与超限档案</span>
@@ -2188,7 +2188,7 @@
         </div>
       </template>
 
-      <div v-if="inspectItem" class="space-y-5">
+      <div v-if="inspectItem" class="armory-inspect-modal space-y-5">
         <!-- 核心立绘与基础视界展台 -->
         <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-slate-950/60 p-4 rounded-xl border border-slate-800">
           <!-- 左侧：动态高精度 SVG 立绘卡片 -->
@@ -2398,7 +2398,7 @@
               v-for="hero in heroes"
               :key="hero.id"
               class="p-2.5 rounded-lg border flex items-center justify-between transition-all"
-              :class="isHeroWearingItem(hero, inspectItem) ? 'bg-amber-500/20 border-amber-400 shadow-[0_0_10px_rgba(245,158,11,0.2)]' : isHeroEquippable(hero, inspectItem) ? 'bg-slate-900 border-slate-700 hover:border-slate-500' : 'bg-slate-950/50 border-red-900/30 opacity-60'"
+              :class="isHeroWearingItem(hero, inspectItem) ? 'bg-amber-500/20 border-amber-400 shadow-[0_0_10px_rgba(245,158,11,0.2)]' : isHeroEquippable(hero, inspectItem) ? 'bg-slate-900 border-slate-700 hover:border-slate-500' : 'bg-slate-950/50 border-red-900/30'"
             >
               <div class="flex items-center gap-2 min-w-0">
                 <span class="text-lg">{{ hero.avatar }}</span>

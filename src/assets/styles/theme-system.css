@@ -1892,3 +1892,156 @@ html :is(.home-portal, .armory-page) [role="button"]:focus-visible {
     outline-color: #0369a1;
   }
 }
+
+/* 首页 RELEASE 徽标：停掉脉冲避免透明度拉低对比度，固定深红实底白字 */
+html .home-portal .home-release-badge {
+  background-color: #991b1b !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  animation: none !important;
+}
+
+/* 悬浮音乐播放器：浅色系统下保持深色面板上的浅色图标与文字 */
+@media (prefers-color-scheme: light) {
+  html .global-music-player .ctrl-btn,
+  html .global-music-player .ctrl-btn.text-gray-300 {
+    color: #e5e7eb !important;
+    -webkit-text-fill-color: #e5e7eb !important;
+  }
+  html .global-music-player .ctrl-btn.ctrl-main,
+  html .global-music-player .ctrl-btn.ctrl-main span {
+    color: #a5f3fc !important;
+    -webkit-text-fill-color: #a5f3fc !important;
+  }
+  html .global-music-player .ctrl-btn:hover {
+    color: #67e8f9 !important;
+    -webkit-text-fill-color: #67e8f9 !important;
+  }
+}
+
+/* 军械库神兵详情弹窗（传送到 body，使用标记类定位） */
+@media (prefers-color-scheme: light) {
+  html .n-modal:has(.armory-inspect-modal) {
+    background-color: #121626 !important;
+    color: #e5e7eb !important;
+  }
+  html .n-modal:has(.armory-inspect-modal) .text-white,
+  html .n-modal:has(.armory-inspect-modal) .text-gray-100,
+  html .n-modal:has(.armory-inspect-modal) .text-gray-200 {
+    color: #f1f5f9 !important;
+    -webkit-text-fill-color: #f1f5f9 !important;
+  }
+  html .n-modal:has(.armory-inspect-modal) .text-gray-300,
+  html .n-modal:has(.armory-inspect-modal) .text-gray-400 {
+    color: #cbd5e1 !important;
+    -webkit-text-fill-color: #cbd5e1 !important;
+  }
+  html .n-modal:has(.armory-inspect-modal) .text-amber-300,
+  html .n-modal:has(.armory-inspect-modal) .text-amber-400 {
+    color: #fcd34d !important;
+    -webkit-text-fill-color: #fcd34d !important;
+  }
+  /* 浅色系统会把深色面板底色改浅，弹窗内恢复深色底以配合浅色文字 */
+  html .n-modal:has(.armory-inspect-modal) [class~="bg-slate-950/50"],
+  html .n-modal:has(.armory-inspect-modal) [class~="bg-slate-950/60"],
+  html .n-modal:has(.armory-inspect-modal) [class~="bg-slate-950/70"],
+  html .n-modal:has(.armory-inspect-modal) [class~="bg-slate-950/80"],
+  html .n-modal:has(.armory-inspect-modal) [class~="bg-[#0d1117]"] {
+    background-color: #020617 !important;
+  }
+  html .n-modal:has(.armory-inspect-modal) [class~="bg-slate-900"],
+  html .n-modal:has(.armory-inspect-modal) [class~="bg-slate-900/80"],
+  html .n-modal:has(.armory-inspect-modal) [class~="bg-slate-900/90"] {
+    background-color: #0f172a !important;
+  }
+  html .n-modal:has(.armory-inspect-modal) [class~="bg-slate-800"],
+  html .n-modal:has(.armory-inspect-modal) [class~="bg-slate-800/40"] {
+    background-color: #1e293b !important;
+  }
+  html .n-modal:has(.armory-inspect-modal) [class~="bg-amber-950/30"],
+  html .n-modal:has(.armory-inspect-modal) [class~="bg-amber-950/40"] {
+    background-color: #451a03 !important;
+  }
+  html .n-modal:has(.armory-inspect-modal) [class~="bg-blue-950/30"] { background-color: #172554 !important; }
+  html .n-modal:has(.armory-inspect-modal) [class~="bg-indigo-950/30"] { background-color: #1e1b4b !important; }
+  html .n-modal:has(.armory-inspect-modal) [class~="bg-purple-950/30"] { background-color: #3b0764 !important; }
+  html .n-modal:has(.armory-inspect-modal) [class~="bg-red-950/30"] { background-color: #450a0a !important; }
+  html .n-modal:has(.armory-inspect-modal) [class~="bg-rose-950/40"] { background-color: #4c0519 !important; }
+  html .n-modal:has(.armory-inspect-modal) [class~="bg-amber-500/20"] { background-color: rgba(245, 158, 11, 0.2) !important; }
+  html .n-modal:has(.armory-inspect-modal) [class~="bg-gradient-to-r"],
+  html .n-modal:has(.armory-inspect-modal) [class~="bg-gradient-to-br"] {
+    background-image: none !important;
+    background-color: #0f172a !important;
+  }
+  html .n-modal:has(.armory-inspect-modal) .text-cyan-300, html .n-modal:has(.armory-inspect-modal) .text-cyan-400 { color: #67e8f9 !important; -webkit-text-fill-color: #67e8f9 !important; }
+  html .n-modal:has(.armory-inspect-modal) .text-emerald-400 { color: #34d399 !important; -webkit-text-fill-color: #34d399 !important; }
+  html .n-modal:has(.armory-inspect-modal) .text-blue-400 { color: #60a5fa !important; -webkit-text-fill-color: #60a5fa !important; }
+  html .n-modal:has(.armory-inspect-modal) .text-indigo-400 { color: #a5b4fc !important; -webkit-text-fill-color: #a5b4fc !important; }
+  html .n-modal:has(.armory-inspect-modal) .text-purple-400 { color: #c084fc !important; -webkit-text-fill-color: #c084fc !important; }
+  html .n-modal:has(.armory-inspect-modal) .text-red-400 { color: #f87171 !important; -webkit-text-fill-color: #f87171 !important; }
+  html .n-modal:has(.armory-inspect-modal) .text-rose-300, html .n-modal:has(.armory-inspect-modal) .text-rose-200\/90 { color: #fda4af !important; -webkit-text-fill-color: #fda4af !important; }
+}
+@media (prefers-color-scheme: dark) {
+  html .n-modal:has(.armory-inspect-modal) .text-gray-400 {
+    color: #cbd5e1 !important;
+    -webkit-text-fill-color: #cbd5e1 !important;
+  }
+}
+html .n-modal:has(.armory-inspect-modal) .n-button.n-button--primary-type.n-button--secondary:not(.n-button--disabled),
+html .n-modal:has(.armory-inspect-modal) .n-button.n-button--primary-type.n-button--secondary:not(.n-button--disabled) .n-button__content {
+  color: #dbeafe !important;
+  -webkit-text-fill-color: #dbeafe !important;
+}
+html .n-modal:has(.armory-inspect-modal) .n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled),
+html .n-modal:has(.armory-inspect-modal) .n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled) .n-button__content {
+  color: #fef3c7 !important;
+  -webkit-text-fill-color: #fef3c7 !important;
+}
+
+/* 浅色系统：悬浮播放器面板恢复深色底 */
+@media (prefers-color-scheme: light) {
+  html .global-music-player [class~="bg-[#0d1322]/95"],
+  html .global-music-player [class~="bg-[#0d1322]/97"] {
+    background-color: rgba(13, 19, 34, 0.97) !important;
+  }
+  html .global-music-player .bg-slate-800,
+  html .global-music-player [class~="bg-slate-800/80"] {
+    background-color: rgba(30, 41, 59, 0.9) !important;
+  }
+  html .global-music-player .text-white { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+  html .global-music-player .text-gray-200,
+  html .global-music-player .text-gray-300 { color: #e5e7eb !important; -webkit-text-fill-color: #e5e7eb !important; }
+  html .global-music-player .text-gray-400 { color: #cbd5e1 !important; -webkit-text-fill-color: #cbd5e1 !important; }
+  html .global-music-player .text-cyan-200,
+  html .global-music-player .text-cyan-300 { color: #a5f3fc !important; -webkit-text-fill-color: #a5f3fc !important; }
+  html .global-music-player .text-amber-300 { color: #fcd34d !important; -webkit-text-fill-color: #fcd34d !important; }
+  html .global-music-player .text-emerald-300 { color: #6ee7b7 !important; -webkit-text-fill-color: #6ee7b7 !important; }
+
+  /* 浅色系统：神兵详情弹窗内的次要灰字提亮 */
+  html .n-modal:has(.armory-inspect-modal) .text-gray-500,
+  html .n-modal:has(.armory-inspect-modal) .text-slate-500,
+  html .n-modal:has(.armory-inspect-modal) .text-slate-400 {
+    color: #cbd5e1 !important;
+    -webkit-text-fill-color: #cbd5e1 !important;
+  }
+  html .n-modal:has(.armory-inspect-modal) .n-card-header,
+  html .n-modal:has(.armory-inspect-modal) .n-card-header .text-xl {
+    color: #e5e7eb !important;
+    -webkit-text-fill-color: #e5e7eb !important;
+  }
+}
+@media (prefers-color-scheme: light) {
+  html .n-modal:has(.armory-inspect-modal) .n-button.n-button--info-type:not(.n-button--disabled),
+  html .n-modal:has(.armory-inspect-modal) .n-button.n-button--info-type:not(.n-button--disabled) .n-button__content {
+    color: #bae6fd !important;
+    -webkit-text-fill-color: #bae6fd !important;
+  }
+  html .n-modal:has(.armory-inspect-modal) .n-tag.n-tag--round .n-tag__content {
+    color: #fde68a !important;
+    -webkit-text-fill-color: #fde68a !important;
+  }
+  html .n-modal:has(.armory-inspect-modal) .n-tag.n-tag--round {
+    background-color: rgba(120, 53, 15, 0.55) !important;
+  }
+}
