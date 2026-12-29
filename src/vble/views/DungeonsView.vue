@@ -422,8 +422,8 @@
             <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="trenchLightStep" class="accent-orange-400" @change="trenchReset" /><span>装备「轻步」(Light Step)</span></label>
             <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="trenchFloat" class="accent-orange-400" @change="trenchReset" /><span>浮空 (Float)</span></label>
           </div>
-          <div class="flex justify-between"><span class="text-gray-400">起始 HP（展示用输入）</span><span class="font-mono text-orange-300">{{ trenchStartHp }}</span></div>
-          <input v-model.number="trenchStartHp" type="range" min="100" max="2000" step="50" class="w-full accent-orange-400 cursor-pointer" @input="trenchReset" />
+          <div class="flex justify-between"><label for="dungeons-trench-start-hp" class="text-gray-400">起始 HP（展示用输入）</label><span class="font-mono text-orange-300">{{ trenchStartHp }}</span></div>
+          <input id="dungeons-trench-start-hp" name="dungeons-trench-start-hp" v-model.number="trenchStartHp" type="range" min="100" max="2000" step="50" aria-label="大海沟熔岩地板推演起始 HP" class="w-full accent-orange-400 cursor-pointer" @input="trenchReset" />
           <div class="flex flex-wrap gap-1.5">
             <button type="button" class="px-2 py-0.5 rounded border border-orange-500/50 bg-orange-900/40 text-orange-100 cursor-pointer" @click="trenchWalk(1)">走 1 步</button>
             <button type="button" class="px-2 py-0.5 rounded border border-orange-500/50 bg-orange-900/40 text-orange-100 cursor-pointer" @click="trenchWalk(10)">走 10 步</button>
@@ -597,8 +597,10 @@
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="text-gray-400 block mb-1">当前靠近载具状态:</label>
+              <label for="dungeons-reef-vehicle" class="text-gray-400 block mb-1">当前靠近载具状态:</label>
               <select
+                id="dungeons-reef-vehicle"
+                name="dungeons-reef-vehicle"
                 v-model="reefVehicleMode"
                 class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-white font-mono text-xs"
               >
@@ -793,8 +795,8 @@
                 <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="reefTryBoard">返海后立即靠近登礁点</button>
                 <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="reefResetRearm">重置</button>
               </div>
-              <div class="flex justify-between"><span class="text-gray-400">距登礁触发点距离（像素，展示用滑杆）</span><span class="font-mono text-amber-300">{{ reefDist }} px</span></div>
-              <input v-model.number="reefDist" type="range" min="0" max="160" step="4" class="w-full accent-cyan-400 cursor-pointer" @input="reefMove" />
+              <div class="flex justify-between"><label for="dungeons-reef-dist" class="text-gray-400">距登礁触发点距离（像素，展示用滑杆）</label><span class="font-mono text-amber-300">{{ reefDist }} px</span></div>
+              <input id="dungeons-reef-dist" name="dungeons-reef-dist" v-model.number="reefDist" type="range" min="0" max="160" step="4" aria-label="距登礁触发点距离（像素）" class="w-full accent-cyan-400 cursor-pointer" @input="reefMove" />
               <div class="font-mono" :class="reefArmed ? 'text-emerald-300' : 'text-rose-300'">{{ reefArmed ? '已重新允许触发登礁' : '尚未离开触发圈：不可再次登礁' }}</div>
               <div v-if="reefRearmMsg" class="font-mono text-gray-300">{{ reefRearmMsg }}</div>
               <div class="text-[10px] text-gray-500">A.3：离开返回点 80 像素后才重新允许触发。滑杆范围 0～160 只是展示范围。坐标均为附录建议值。调查不写入奖励、任务或计数字段。RMR-T09 无关字段隔离见下方。展示台不是切图或存档运行时。</div>
@@ -818,8 +820,8 @@
             </div>
             <div class="md:col-span-2 p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
               <div class="font-bold text-amber-200">RMR-T06 低等级合法船档返海：不再做第二次入场等级检查</div>
-              <div class="flex justify-between"><span class="text-gray-400">合法船档队伍等级（展示用滑杆）</span><span class="font-mono text-amber-300">Lv.{{ t06Level }}</span></div>
-              <input v-model.number="t06Level" type="range" min="1" max="30" step="1" class="w-full accent-cyan-400 cursor-pointer" @input="t06Reset" />
+              <div class="flex justify-between"><label for="dungeons-t06-level" class="text-gray-400">合法船档队伍等级（展示用滑杆）</label><span class="font-mono text-amber-300">Lv.{{ t06Level }}</span></div>
+              <input id="dungeons-t06-level" name="dungeons-t06-level" v-model.number="t06Level" type="range" min="1" max="30" step="1" aria-label="合法船档队伍等级" class="w-full accent-cyan-400 cursor-pointer" @input="t06Reset" />
               <div class="flex flex-wrap gap-1.5">
                 <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="t06Board">Lv 合法船档登礁</button>
                 <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="t06Return">返海</button>
@@ -1086,6 +1088,7 @@
         size="small"
         clearable
         class="w-full md:w-60"
+        :input-props="{ id: 'dungeons-search', name: 'dungeons-search', 'aria-label': '搜索地宫名称、Boss或机关' }"
       >
         <template #prefix>🔍</template>
       </n-input>
@@ -2183,8 +2186,10 @@
 
             <!-- 秘境选择器 -->
             <div class="space-y-1.5">
-              <label class="text-[11px] text-gray-400 block">选择探索秘境 (Ancient Sanctuary):</label>
+              <label for="dungeons-sanctuary-select" class="text-[11px] text-gray-400 block">选择探索秘境 (Ancient Sanctuary):</label>
               <select
+                id="dungeons-sanctuary-select"
+                name="dungeons-sanctuary-select"
                 v-model="selectedSanctuaryId"
                 class="w-full bg-slate-950 border border-slate-700 text-xs text-purple-300 font-bold rounded-lg p-2 focus:border-purple-400 focus:outline-none"
                 @change="onSanctuaryChanged"

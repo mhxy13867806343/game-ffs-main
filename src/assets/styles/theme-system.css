@@ -1561,3 +1561,48 @@ header[class~="z-50"] a[href="#/"] [class~="from-blue-500"] > span.tracking-tigh
     -webkit-text-fill-color: #155e75 !important;
   }
 }
+
+/* 全站亮色模式 Naive UI 非实心按钮（secondary / tertiary / quaternary / text）与分页当前页对比度统一兜底，避免列表页、工具页继承暗色主题浅粉文字 */
+@media (prefers-color-scheme: light) {
+  .n-button.n-button--primary-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, .n-button--quaternary, [style*="--n-color: #0000;"]),
+  .n-button.n-button--primary-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, .n-button--quaternary, [style*="--n-color: #0000;"]) .n-button__content,
+  .n-button.n-button--primary-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, .n-button--quaternary, [style*="--n-color: #0000;"]) .n-button__icon,
+  .n-button.n-button--primary-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, .n-button--quaternary, [style*="--n-color: #0000;"]) .n-button__icon span {
+    color: #1e40af !important;
+    -webkit-text-fill-color: #1e40af !important;
+  }
+  .n-button.n-button--info-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, .n-button--quaternary, [style*="--n-color: #0000;"]),
+  .n-button.n-button--info-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, .n-button--quaternary, [style*="--n-color: #0000;"]) .n-button__content,
+  .n-button.n-button--info-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, .n-button--quaternary, [style*="--n-color: #0000;"]) .n-button__icon,
+  .n-button.n-button--info-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, .n-button--quaternary, [style*="--n-color: #0000;"]) .n-button__icon span {
+    color: #075985 !important;
+    -webkit-text-fill-color: #075985 !important;
+  }
+  .n-button.n-button--success-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, .n-button--quaternary, [style*="--n-color: #0000;"]),
+  .n-button.n-button--success-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, .n-button--quaternary, [style*="--n-color: #0000;"]) .n-button__content,
+  .n-button.n-button--success-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, .n-button--quaternary, [style*="--n-color: #0000;"]) .n-button__icon,
+  .n-button.n-button--success-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, .n-button--quaternary, [style*="--n-color: #0000;"]) .n-button__icon span {
+    color: #065f46 !important;
+    -webkit-text-fill-color: #065f46 !important;
+  }
+  .n-button.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, .n-button--quaternary, [style*="--n-color: #0000;"]),
+  .n-button.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, .n-button--quaternary, [style*="--n-color: #0000;"]) .n-button__content,
+  .n-button.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, .n-button--quaternary, [style*="--n-color: #0000;"]) .n-button__icon,
+  .n-button.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, .n-button--quaternary, [style*="--n-color: #0000;"]) .n-button__icon span {
+    color: #92400e !important;
+    -webkit-text-fill-color: #92400e !important;
+  }
+  .n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, .n-button--quaternary, [style*="--n-color: #0000;"]),
+  .n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, .n-button--quaternary, [style*="--n-color: #0000;"]) .n-button__content,
+  .n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, .n-button--quaternary, [style*="--n-color: #0000;"]) .n-button__icon,
+  .n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, .n-button--quaternary, [style*="--n-color: #0000;"]) .n-button__icon span {
+    color: #9f1239 !important;
+    -webkit-text-fill-color: #9f1239 !important;
+  }
+  .n-pagination .n-pagination-item--active,
+  .n-pagination .n-pagination-item--active:hover {
+    color: #1e3a8a !important;
+    -webkit-text-fill-color: #1e3a8a !important;
+    border-color: #1d4ed8 !important;
+  }
+}
