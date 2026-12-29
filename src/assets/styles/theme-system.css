@@ -1351,3 +1351,93 @@ button:not(.n-button):active:not(:disabled) {
     color: #0f172a !important;
   }
 }
+
+/* 详情页导航与关联档案：提升文本型、次级按钮的文字对比度，保留实心按钮样式 */
+@media (prefers-color-scheme: light) {
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--primary-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]),
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--primary-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]) .n-button__content,
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--primary-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]) .n-button__icon,
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--primary-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]) .n-button__icon span {
+    color: #1e40af !important;
+    -webkit-text-fill-color: #1e40af !important;
+  }
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--info-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]),
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--info-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]) .n-button__content,
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--info-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]) .n-button__icon,
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--info-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]) .n-button__icon span {
+    color: #075985 !important;
+    -webkit-text-fill-color: #075985 !important;
+  }
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--success-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]),
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--success-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]) .n-button__content,
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--success-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]) .n-button__icon,
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--success-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]) .n-button__icon span {
+    color: #065f46 !important;
+    -webkit-text-fill-color: #065f46 !important;
+  }
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]),
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]) .n-button__content,
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]) .n-button__icon,
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]) .n-button__icon span {
+    color: #9f1239 !important;
+    -webkit-text-fill-color: #9f1239 !important;
+  }
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]),
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]) .n-button__content,
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]) .n-button__icon,
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]) .n-button__icon span {
+    color: #92400e !important;
+    -webkit-text-fill-color: #92400e !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--primary-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]),
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--primary-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]) .n-button__content,
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--primary-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]) .n-button__icon,
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--primary-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]) .n-button__icon span {
+    color: #93c5fd !important;
+    -webkit-text-fill-color: #93c5fd !important;
+  }
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]),
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]) .n-button__content,
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]) .n-button__icon,
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary, [style*="--n-color: #0000;"]) .n-button__icon span {
+    color: #fda4af !important;
+    -webkit-text-fill-color: #fda4af !important;
+  }
+  .whitepaper-detail-page .n-input .n-input__placeholder {
+    color: rgb(203 213 225) !important;
+    -webkit-text-fill-color: rgb(203 213 225) !important;
+  }
+}
+
+/* 详情页普通链接与可滚动区域的键盘焦点 */
+:is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) a:not(:has(.n-button)):focus-visible,
+.whitepaper-detail-page .wp-table-wrap:focus-visible,
+.boss-detail-page pre:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+@media (prefers-color-scheme: light) {
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) a:not(:has(.n-button)):focus-visible,
+  .whitepaper-detail-page .wp-table-wrap:focus-visible,
+  .boss-detail-page pre:focus-visible {
+    outline-color: #0369a1;
+  }
+}
+
+/* 未找到详情时，亮色模式返回按钮为实心主色按钮，加深背景以保证白色文字可读 */
+@media (prefers-color-scheme: light) {
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--primary-type:not(.n-button--disabled):not(.n-button--secondary, .n-button--tertiary, .n-button--quaternary, .n-button--ghost, [style*="--n-color: #0000;"]) {
+    background-color: #1d4ed8 !important;
+  }
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--primary-type:not(.n-button--disabled):not(.n-button--secondary, .n-button--tertiary, .n-button--quaternary, .n-button--ghost, [style*="--n-color: #0000;"]):hover {
+    background-color: #1e40af !important;
+  }
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--primary-type:not(.n-button--disabled):not(.n-button--secondary, .n-button--tertiary, .n-button--quaternary, .n-button--ghost, [style*="--n-color: #0000;"]),
+  :is(.whitepaper-detail-page, .scene-detail-page, .story-detail-page, .sidequest-detail-page, .dungeon-detail-page, .character-detail-page, .boss-detail-page) .n-button.n-button--primary-type:not(.n-button--disabled):not(.n-button--secondary, .n-button--tertiary, .n-button--quaternary, .n-button--ghost, [style*="--n-color: #0000;"]) .n-button__content {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+}

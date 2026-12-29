@@ -77,11 +77,17 @@
             </div>
             <div class="border-t border-slate-800 pt-2">
               <div class="text-xs text-slate-400">守关决战首领</div>
-              <div class="text-sm font-bold text-rose-400 mt-0.5 flex items-center justify-start md:justify-end gap-1.5">
+              <div class="text-sm font-bold text-rose-400 mt-0.5 flex flex-wrap items-center justify-start lg:justify-end gap-1.5">
                 <span>{{ chapter.boss_name || '未收录' }}</span>
-                <router-link v-if="chapter.boss_id" :to="'/vble/boss-tactics/' + chapter.boss_id">
+                <router-link v-if="chapter.boss_id && hasBossTactic(chapter.boss_id)" class="shrink-0" :to="'/vble/boss-tactics/' + chapter.boss_id">
                   <n-button size="tiny" text type="error">攻坚对策 →</n-button>
                 </router-link>
+                <span v-else-if="chapter.boss_id" class="inline-flex flex-wrap items-center gap-1.5 text-xs font-normal text-slate-400">
+                  未收录该首领的独立攻坚对策
+                  <router-link to="/vble/boss-tactics" class="shrink-0">
+                    <n-button size="tiny" text type="info">首领战术总览 →</n-button>
+                  </router-link>
+                </span>
               </div>
             </div>
             <div class="border-t border-slate-800 pt-2">
@@ -96,7 +102,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- 左侧 2 列: 章节故事节拍与任务脉络 -->
         <div class="lg:col-span-2 p-6 rounded-2xl bg-slate-900/95 border border-slate-700 shadow-md space-y-5">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <h2 class="text-lg font-bold text-white flex items-center gap-2">
               <span>📜</span> 章节剧情节拍与任务演进脉络
             </h2>
@@ -110,7 +116,7 @@
               :key="beat.id"
               class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2"
             >
-              <div class="flex items-center justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                   <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono font-bold text-xs">
                     ACT {{ beat.actNumber }}
@@ -146,7 +152,7 @@
               <div
                 v-for="hero in castHeroes"
                 :key="hero.id"
-                class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between"
+                class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex flex-wrap items-center justify-between gap-2"
               >
                 <div>
                   <div class="text-sm font-bold text-amber-300">{{ hero.name }}</div>
@@ -168,13 +174,13 @@
               <div
                 v-for="ch in allChapters"
                 :key="ch.id"
-                class="p-2 rounded-lg transition-colors flex items-center justify-between"
+                class="p-2 rounded-lg transition-colors flex items-center justify-between gap-2"
                 :class="ch.id === chapter.id ? 'bg-cyan-950/60 text-cyan-300 border border-cyan-500/40' : 'hover:bg-slate-800 text-slate-300'"
               >
-                <router-link :to="'/vble/story/' + ch.id" class="text-xs block truncate max-w-[200px]">
+                <router-link :to="'/vble/story/' + ch.id" class="text-xs block truncate min-w-0 max-w-[200px]" :title="ch.title" :aria-current="ch.id === chapter.id ? 'page' : undefined">
                   {{ ch.title }}
                 </router-link>
-                <span class="text-[10px] text-slate-400 font-mono">{{ ch.recommended_level }}</span>
+                <span class="text-[10px] text-slate-400 font-mono shrink-0">{{ ch.recommended_level }}</span>
               </div>
             </div>
           </div>
@@ -189,6 +195,7 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { GAME_DATABASE } from '../data/gameDatabase'
 import { mainStoryBeatsList } from '../config/mainStoryBeatsConfig'
+import { hasBossTactic } from '../config/bossTactics'
 
 const route = useRoute()
 const chapterId = computed(() => (route.params.id as string) || '')

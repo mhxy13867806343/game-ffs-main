@@ -82,7 +82,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- 左侧 2 列: 分阶段拆解与机制对策 -->
         <div class="lg:col-span-2 p-6 rounded-2xl bg-slate-900/95 border border-slate-700 shadow-md space-y-5">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <h2 class="text-lg font-bold text-white flex items-center gap-2">
               <span>⚔️</span> 首领阶段性破局攻坚法则
             </h2>
@@ -107,7 +107,7 @@
               :key="idx"
               class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2"
             >
-              <div class="flex items-center justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                   <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono font-bold text-xs">
                     PHASE 0{{ idx + 1 }}
@@ -177,11 +177,11 @@
 
           <!-- Godot 4.6 LTS 首领 AI 逻辑脚本一览 -->
           <div class="p-6 rounded-2xl bg-slate-900/95 border border-slate-700 shadow-md space-y-3">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
               <span class="text-xs font-mono font-bold text-rose-300">GODOT 4.6 LTS AI</span>
               <span class="text-[10px] text-slate-400">boss_ai_behavior.gd</span>
             </div>
-            <pre class="bg-slate-950 p-3 rounded-lg border border-slate-800 text-[11px] font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-48">func evaluate_boss_phase() -> void:
+            <pre tabindex="0" role="region" aria-label="boss_ai_behavior.gd" class="bg-slate-950 p-3 rounded-lg border border-slate-800 text-[11px] font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-48">func evaluate_boss_phase() -> void:
     if current_hp <= max_hp * 0.4:
         trigger_enrage_mode()
     elif current_hp <= max_hp * 0.7:

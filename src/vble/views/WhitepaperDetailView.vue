@@ -20,7 +20,7 @@
         </span>
         </span>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="wp-header-actions flex flex-wrap items-center gap-2 min-w-0 max-w-full">
         <router-link v-if="doc?.relatedRoute" :to="doc.relatedRoute.path">
           <n-button size="small" round secondary type="success">
             <template #icon><span>{{ doc.relatedRoute.icon }}</span></template>
@@ -72,7 +72,7 @@
               <span class="px-2.5 py-0.5 rounded bg-slate-800 text-amber-300 text-xs font-bold border border-slate-700">
                 分类: {{ doc.category }}
               </span>
-              <span class="px-2.5 py-0.5 rounded bg-slate-800 text-slate-300 text-xs font-mono border border-slate-700">
+              <span class="px-2.5 py-0.5 rounded bg-slate-800 text-slate-300 text-xs font-mono border border-slate-700 max-w-full break-all">
                 CODE: {{ doc.code }}
               </span>
             </div>
@@ -128,6 +128,8 @@
             v-for="w in whitepapersList"
             :key="w.code"
             :to="'/vble/docs/' + w.code"
+            :title="'VOL.' + String(w.volume).padStart(2, '0') + ' ' + w.title"
+            :aria-current="w.code === doc.code ? 'page' : undefined"
             class="px-2.5 py-1 rounded text-xs transition-all font-mono"
             :class="w.code === doc.code
               ? 'bg-cyan-500 text-slate-950 font-bold shadow-md shadow-cyan-500/20'
@@ -157,6 +159,8 @@
               :class="showOnlyAppendix
                 ? 'bg-amber-500 text-slate-950 font-bold border-amber-400'
                 : 'bg-slate-950 text-amber-300 border-amber-500/40 hover:bg-slate-800'"
+              :aria-pressed="showOnlyAppendix"
+              aria-controls="whitepaper-toc"
               @click="showOnlyAppendix = !showOnlyAppendix"
             >
               {{ showOnlyAppendix ? '⚡ 显示全部章节' : '⚡ 仅看附录/门户对照/验收' }}
@@ -164,6 +168,8 @@
             <button
               type="button"
               class="px-2.5 py-1 rounded text-xs font-mono bg-slate-800 text-slate-300 hover:text-white transition-colors cursor-pointer"
+              :aria-expanded="tocExpanded"
+              aria-controls="whitepaper-toc"
               @click="tocExpanded = !tocExpanded"
             >
               {{ tocExpanded ? '收起目录 ▲' : '展开全部 ▼' }}
@@ -172,6 +178,7 @@
         </div>
 
         <div
+          id="whitepaper-toc"
           class="flex flex-wrap gap-1.5 overflow-y-auto transition-all"
           :class="tocExpanded ? 'max-h-80' : 'max-h-24'"
         >
@@ -189,6 +196,7 @@
                     ? 'bg-slate-950 text-cyan-200 border-slate-700 hover:bg-slate-800 hover:text-white font-semibold'
                     : 'bg-slate-950/60 text-slate-400 border-slate-800 hover:bg-slate-800 hover:text-slate-200 pl-3'
             ]"
+            :aria-current="activeHeadingId === h.id ? 'location' : undefined"
             @click="scrollToHeading(h.id)"
           >
             <span v-if="h.isAppendix" class="text-[10px]">📌</span>
@@ -205,6 +213,7 @@
           <div class="flex flex-wrap items-center gap-2 min-w-0 flex-1">
             <n-input
               v-model:value="searchKeyword"
+              :input-props="{ 'aria-label': '在当前白皮书内检索关键词' }"
               placeholder="在当前白皮书内检索关键词 (如: 弱点、公式、掉落、机制)..."
               size="small"
               clearable
@@ -226,6 +235,7 @@
               type="button"
               class="px-2.5 py-1 rounded transition-colors"
               :class="fontSizeLevel === 'small' ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'bg-slate-800 text-slate-400 hover:text-white'"
+              :aria-pressed="fontSizeLevel === 'small'"
               @click="fontSizeLevel = 'small'"
             >
               紧凑
@@ -234,6 +244,7 @@
               type="button"
               class="px-2.5 py-1 rounded transition-colors"
               :class="fontSizeLevel === 'normal' ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'bg-slate-800 text-slate-400 hover:text-white'"
+              :aria-pressed="fontSizeLevel === 'normal'"
               @click="fontSizeLevel = 'normal'"
             >
               标准
@@ -242,6 +253,7 @@
               type="button"
               class="px-2.5 py-1 rounded transition-colors"
               :class="fontSizeLevel === 'large' ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'bg-slate-800 text-slate-400 hover:text-white'"
+              :aria-pressed="fontSizeLevel === 'large'"
               @click="fontSizeLevel = 'large'"
             >
               放大
@@ -419,9 +431,9 @@ const loadCrossDocIds = async (markdown: string) => {
       // Leave the cross-volume reference unchanged if the target cannot be read.
     }
   }))
-  crossDocIds.value = next
-  crossPortalAfter.value = nextPortal
-  crossAppendixLetter.value = nextApp
+  crossDocIds.value = { ...crossDocIds.value, ...next }
+  crossPortalAfter.value = { ...crossPortalAfter.value, ...nextPortal }
+  crossAppendixLetter.value = { ...crossAppendixLetter.value, ...nextApp }
 }
 
 interface TocHeading {
@@ -551,7 +563,7 @@ const renderedMarkdown = computed(() => {
     const reg = new RegExp('(?![^<]*>)(' + q + ')', 'gi')
     html = html.replace(reg, '<mark class="bg-amber-400 text-slate-950 px-1 py-0.5 rounded font-bold shadow-sm">$1</mark>')
   }
-  html = html.replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi, (m) => '<div class="wp-table-wrap">' + m + '</div>')
+  html = html.replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi, (m) => '<div class="wp-table-wrap" tabindex="0" role="region" aria-label="白皮书表格，可横向滚动">' + m + '</div>')
   return html
 })
 const docEntryLinks = computed(() => {
@@ -624,32 +636,49 @@ const scrollToSectionAnchorFromHash = (attempts = 0) => {
   }
 }
 
+let contentRequestId = 0
+
+// 快速切卷时只采用最新一次请求，避免旧卷内容覆盖当前白皮书。
 const fetchMarkdownContent = async () => {
-  if (!doc.value) return
-  loadingContent.value = true
+  const requestId = ++contentRequestId
+  const currentDoc = doc.value
+  sectionScrollToken++
+  loadingContent.value = false
   docError.value = ''
   rawMarkdownContent.value = ''
+  if (!currentDoc) return
+  loadingContent.value = true
 
   try {
-    let res = await fetch(`./vble-docs/${doc.value.code}.md`)
+    let res = await fetch(`./vble-docs/${currentDoc.code}.md`)
+    if (requestId !== contentRequestId) return
     if (!res.ok) {
       // 尝试去除前缀数字后的文件名作为备用
-      const fallbackName = doc.value.code.replace(/^\d+_/, '')
+      const fallbackName = currentDoc.code.replace(/^\d+_/, '')
       res = await fetch(`./vble-docs/${fallbackName}.md`)
+      if (requestId !== contentRequestId) return
     }
     if (!res.ok) {
       throw new Error(`加载白皮书失败 (HTTP ${res.status})`)
     }
-    rawMarkdownContent.value = await res.text()
-    await loadCrossDocIds(rawMarkdownContent.value)
+    const text = await res.text()
+    if (requestId !== contentRequestId) return
+    rawMarkdownContent.value = text
+    await loadCrossDocIds(text)
+    if (requestId !== contentRequestId) return
     await nextTick()
+    if (requestId !== contentRequestId) return
     scrollToSectionAnchorFromHash()
     const section = extractWhitepaperSectionAnchorFromHash()
     if (section) scrollToStudioAnchor(section)
   } catch (err: any) {
-    docError.value = err?.message || '读取白皮书文件异常，请检查网络或重试。'
+    if (requestId === contentRequestId) {
+      docError.value = err?.message || '读取白皮书文件异常，请检查网络或重试。'
+    }
   } finally {
-    loadingContent.value = false
+    if (requestId === contentRequestId) {
+      loadingContent.value = false
+    }
   }
 }
 
@@ -676,6 +705,11 @@ const downloadMarkdown = () => {
 }
 
 watch(docCode, () => {
+  // 切换卷册时重置当前卷的检索与目录状态，保留用户选择的字号。
+  searchKeyword.value = ''
+  showOnlyAppendix.value = false
+  tocExpanded.value = false
+  activeHeadingId.value = ''
   fetchMarkdownContent()
 })
 
@@ -903,6 +937,32 @@ onMounted(() => {
   :deep(.markdown-body a.wp-doc-link:hover),
   :deep(.markdown-body a.wp-studio-link:hover) {
     color: #0c4a6e;
+  }
+}
+
+/* 窄屏顶部操作按钮允许收缩并换行，避免超出面包屑卡片 */
+.wp-header-actions > a,
+.wp-header-actions :deep(.n-button) {
+  max-width: 100%;
+  min-width: 0;
+}
+@media (max-width: 639px) {
+  .wp-header-actions :deep(.n-button) {
+    height: auto;
+    min-height: 28px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    white-space: normal;
+  }
+  .wp-header-actions :deep(.n-button__icon) {
+    flex-shrink: 0;
+  }
+  .wp-header-actions :deep(.n-button__content) {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+    line-height: 1.35;
   }
 }
 

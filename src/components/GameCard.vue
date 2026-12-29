@@ -1,7 +1,11 @@
 <template>
   <div
-    class="group relative bg-[#121824] rounded-xl overflow-hidden border border-[#1f283c] hover:border-blue-500/70 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-blue-500/10 flex flex-col cursor-pointer"
+    class="group relative bg-[#121824] rounded-xl overflow-hidden border border-[#1f283c] hover:border-blue-500/70 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-blue-500/10 flex flex-col cursor-pointer home-portal-card"
+    :role="game.path ? 'link' : undefined"
+    :tabindex="game.path ? 0 : undefined"
+    :aria-label="game.title"
     @click="goToGame"
+    @keydown.enter.self.prevent="goToGame"
   >
     <!-- 卡片封面图 -->
     <div class="relative w-full aspect-[16/10] overflow-hidden bg-[#0c1017]">
@@ -64,3 +68,15 @@ function goToGame() {
   }
 }
 </script>
+
+<style scoped>
+.home-portal-card:focus-visible {
+  outline: 3px solid #38bdf8;
+  outline-offset: 3px;
+}
+@media (prefers-color-scheme: light) {
+  .home-portal-card:focus-visible {
+    outline-color: #0369a1;
+  }
+}
+</style>

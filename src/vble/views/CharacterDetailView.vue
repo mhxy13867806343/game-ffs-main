@@ -114,8 +114,11 @@
               class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2"
             >
               <div class="text-sm font-bold text-amber-300">{{ job.name }}</div>
-              <router-link :to="'/vble/jobs/' + job.id">
+              <router-link v-if="resolveJobId(job.id)" class="shrink-0" :to="'/vble/jobs/' + resolveJobId(job.id)">
                 <n-button size="tiny" round secondary type="info">职业档案</n-button>
+              </router-link>
+              <router-link v-else class="shrink-0" to="/vble/jobs" title="未收录该职业的独立档案">
+                <n-button size="tiny" round secondary type="info">职业列表</n-button>
               </router-link>
             </div>
           </div>
@@ -144,6 +147,7 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { GAME_DATABASE } from '../data/gameDatabase'
+import { jobsList } from '../config/jobsConfig'
 
 const route = useRoute()
 const charId = computed(() => String(route.params.id || ''))
@@ -151,6 +155,14 @@ const charId = computed(() => String(route.params.id || ''))
 const character = computed(() => {
   return (GAME_DATABASE.characters || []).find((c: any) => c.id === charId.value) || null
 })
+
+// 人物图鉴使用下划线职业 ID，职业档案使用连字符；仅匹配已存在的职业档案。
+const resolveJobId = (id: string): string | null => {
+  const exact = jobsList.find(j => j.id === id)
+  if (exact) return exact.id
+  const normalized = id.replace(/_/g, '-')
+  return jobsList.find(j => j.id.replace(/_/g, '-') === normalized)?.id || null
+}
 
 const STAT_KEYS = ['str', 'agi', 'vit', 'mag', 'spr', 'luck'] as const
 const STAT_LABELS: Record<(typeof STAT_KEYS)[number], string> = {
