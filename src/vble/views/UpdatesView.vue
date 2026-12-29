@@ -223,6 +223,52 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-1355-altar-chapter-relay',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 13:55：记录祭坛修复、22 道章题实走及封印神殿双印接力',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 5974b3811「记录祭坛修复、22 道章题实走及封印神殿双印接力」整理。提交时间 2026-12-29 13:55:31（上海时间），改了 1 个文件，新增 19 行。同批还有 13:54:18 的本地提交 ad8ac9d2c「搜索与图谱按本周目领奖记录补齐封印神殿出处，区分元素增伤与抗性」，改了 2 个文件，新增 58 行、删除 14 行。',
+    highlights: [
+      'ad8ac9d2c：qol_v1_armory_atlas_panel.gd 新增 catalog_sources。注释写明试炼奖励可能另有取得途径，仅在本档本周目已有胜利和领奖回执时公开回廊。没有星标则只返回商人来源。领奖标记须等于当前周目，且试炼已通关、可以进入，才写入回廊奖励出处。has_source 还要求来源键一致，注释写明不能只凭编号挂到其他同名藏品。',
+      '同一提交把元素输出增幅与承伤抗性分开显示。若条目有 element_damage_multipliers，按投影结果把不等于 0 的百分比写成属性伤害增减。注释写明波动炮核心等没有被动编号的装备也有真实词条。',
+      'qol_v1_omni_search_panel.gd 打开索引时改读 catalog_sources。物品来源会保留限定购买或原有来源，并在来源键匹配时追加图谱来源，多项用「 / 」连接。这次提交没有附带实机验证结果。截至该提交，该分支领先远端 96 个提交，远端仍停在 918ebf093。',
+      '5974b3811：docs/GEN1_1231_PROGRESS.md 文末新增「2026-12-29 · 13:55 上海时间 · 章题入口与两门接力」。01 从第 9 槽实进始源神殿，发现洞窟未安装「祭坛四铭」。00 提交 de5786a72，沿用题库规定的 (352,376)，校验洞窟宿主并隔离第四门练习。第 8 槽对峙未完成时提示等待剧情，第四门仍能打开、退出教程。第 9 槽首测两次途中遇敌，改为实战返图后接续，两战后首次答对，回访只读。标题续读自动档，再次回访后解题记录和奖励未变，角色锁释放，菜单可正常打开。',
+      '24 道章题有 22 道实走记录。除修复后的祭坛外，其余从 e5645b582 的不同自然档分段核验。龙纹石板、世界树枯根待续。原地回访与重启分列，未把分支合成单档。',
+      '13 组补给后 113 回合完成魂之牢狱，英雄之药 10 件、缎带 2 件，胜后自动档续读并经菜单保存 a68281a1。12 组接同一档，127 回合击破欧米茄，波动炮核心与动力护甲各一，双印双领奖，北门仅缺神龙，保存 beae7b5f。旧版魂狱多波回放误记首波，胜印与回放分开验收。整合版另测。',
+      '30 组在 c1e507b3d 从 62a7a946 第 19 槽接续，战舰守卫 45 回合击破，实收 45000 币。首访购指环和名刀，501000→51000，十笔回执；工坊内经场景自动档续玩后返图保存，第 20、21 槽分别为 a70338f1、36636ebd。二、三访继续。未推送。',
+      '提交后的 docs/GEN1_1231_PROGRESS.md SHA-256 为 ce5114a0802a3ffe3a5747f6f3e5ff6fdcfbd26d5492a10c9426d2b405a3cafd。该提交尚未推送。截至该提交，该分支领先远端 97 个提交，远端仍停在 918ebf093。docs/PROJECT_SCHEDULE.md 工作区校验和仍是 c1d686b111f515226d9aa3a85621ef839257c4a3e026e20a19f1bebc30c2eb22。configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1352-origin-temple-inscription',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 13:52：在始源神殿接入祭坛四铭，隔离第四门练习与读碑操作',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 de5786a72「在始源神殿接入祭坛四铭，隔离第四门练习与读碑操作」整理。提交时间 2026-12-29 13:52:48（上海时间），改了 2 个文件，新增 26 行、删除 7 行。',
+    highlights: [
+      'gdscripts/scene/map/cave_scene.gd 在 _ready 中、神殿手稿安装之后，接入 chapter_tablet.gd。_unhandled_input 在正在转场、解谜覆盖页有效之外，若 exploration_dialogue_active 为真也直接返回。',
+      'gdscripts/scene/world/chapter_tablet.gd 新增注释：始源神殿有独立的洞窟场景，不能用当前剧情地图号替代石碑的实际宿主。新增 _field_map：宿主是 cave_scene.tscn 时返回 origin_temple，是 story_map.tscn 时返回宿主地图号，否则返回空字符串。安装时地图号为空则直接返回，章题条目改为按实际宿主地图匹配。',
+      '登记表 puzzle_ch04_inscription「祭坛四铭」的 map_id 为 origin_temple。_current 不再要求宿主必须是剧情地图场景，改为比较宿主的实际地图与当前剧情地图。',
+      '可读碑条件增加：宿主是始源神殿洞窟时，解谜覆盖页不能处于有效状态。提示改为 _notice：始源神殿洞窟调用 _show_story_lines，其他场景仍调用 _show_lines。未解锁、已有其他解谜进行中、当前参与者无法行动这三种提示都走这条路径。',
+      '这次提交没有附带实机验证结果，也没有改动 docs/。该提交尚未推送。截至该提交，该分支领先远端 95 个提交，远端仍停在 918ebf093。',
+      'docs/PROJECT_SCHEDULE.md 工作区校验和仍是 c1d686b111f515226d9aa3a85621ef839257c4a3e026e20a19f1bebc30c2eb22，与上次同步相同。docs/GEN1_1231_PROGRESS.md 校验和仍是 a9de965968b40bf6533aa1e1e826b0bee6fa8797349d020350effd77da1ec3e7。configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-1339-cross-build-merchant-gates',
     version: 'game-2026-12-29',
     date: '2026-12-29',
