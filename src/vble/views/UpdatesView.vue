@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-1132-gate-sites',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 11:32：登记城门战败保护及世界站点领奖与评级复查',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 d94bc0900「登记城门战败保护及世界站点领奖与评级复查」整理。提交时间 2026-12-29 11:32:52（上海时间），改了 1 个文件，新增 6 行、删除 1 行。',
+    highlights: [
+      'docs/GEN1_1231_PROGRESS.md 的 32 世界站点改为：32 组阶段回报累计 195 站，141/141 标准面板已有实测和冷读记录，奖励复核中。',
+      '文末新增 11:32「城门战败与站点领奖」：00 首战生鱼片 8→0，三名帝国士兵倒下，指挥官剩 1053，三人生命归零。战斗结束信号为负，败页重试入口可用，战前文件逐字节未变。',
+      '复战走海角镇两次遭遇，购入 6 份生鱼片，627→27 G。第 65 回合临时脚本触及 180 次攻击上限，未取得胜负，标题已不能续接场景自动档。保留原第 25 槽，放宽临时脚本上限后从标题读回练级。',
+      '32 阶段回报，巴勒城温室、枯枝营归鸟在背包满时保留领取资格，腾出空间后实领一次，重启不重复发放。弦月津布墨与障光塔明暗格独立通过升至二级，重启后用提示不降级。',
+      'docs/PROJECT_SCHEDULE.md、configs/ 与 json/static/scene/ui/player_manual.json 相对上次同步没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-1122-desert-tomb',
     version: 'game-2026-12-29',
     date: '2026-12-29',
