@@ -223,6 +223,45 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-1012-crystal-chain-saves',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 10:12：记录职业晶石、连战结算及空铠后自然档',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 b4724376f「一代1231：记录职业晶石、连战结算及空铠后自然档」整理。提交时间 2026-12-29 10:12:52（上海时间），改了 1 个文件，新增 10 行、删除 4 行。',
+    highlights: [
+      'docs/GEN1_1231_PROGRESS.md 更新 12、24、30、32。12 改为七次整备、末波重建、八份暗物质及返图自动档防重通过。24 改为 e5645b582 同版标题读档、实战补给、保留量、数据库和冷读均通过。',
+      '30 改为候选三访购齐、八将、新晶石及空铠通过，9719000 特种币，待自然通关继承。32 改为 33 站完整验收，继续秤心铺等站点。',
+      '新增 10:12 同版主线与连战：00 完成职业晶石首访与重访，并冷读第 11 槽 ch02_crash_deist。12 正式配置八战暗物质 +8，金币 105→2367，返图无二次发放。30 私有候选进入 ch12_vata_path，余额 9719000。尚无真实星标继承，五份补丁继续留候选。',
+      'configs/ 与 json/static/scene/ui/player_manual.json 没有变化。工作区排期仍保留此前已同步的未提交 7 项独立功能记录。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1010-battle-idle-roster',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 10:10：战斗双方加入错峰待机，完整显示多敌名单并支持大字滚动与预览',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 8b259773c「战斗双方加入错峰待机，完整显示多敌名单并支持大字滚动与预览」整理。提交时间 2026-12-29 10:10:37（上海时间），改了 10 个文件，新增 367 行、删除 18 行。',
+    highlights: [
+      '排期新增「一代桌面 · 战斗双方待机与多敌名单」：队员和普通地面敌人错开轻跳，飞行敌人浮动，大型敌人和首领呼吸。保留专属帧动画，出招、受击及不可行动时让出姿势。',
+      '敌方名单超过五行时默认完整显示，可切换大字滚动。切换字号只改行高，保留焦点和实际目标索引。',
+      '新增独立预览 tools/battle_idle_preview.tscn，支持 1–10 只、每种数量三组。排期记录 Godot 隔离验证 30 组共 165 个位置、目标编号、滚动与动作切换，窗口复核 1、8、9、10 只。不改正式遭遇与数值。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-1005-ten-groups',
     version: 'game-2026-12-29',
     date: '2026-12-29',
