@@ -223,6 +223,155 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-1156-save-rename',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 11:56：存档改名后保留有效筛选并定位原槽，提示条避开双页编辑按钮',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 cde8948ef「存档改名后保留有效筛选并定位原槽，提示条避开双页编辑按钮」整理。提交时间 2026-12-29 11:56:43（上海时间），改了 2 个文件，新增 13 行、删除 3 行。',
+    highlights: [
+      '存档改名保存成功后，若存在记录筛选且来源记录非空，则沿用正式保存的定位规则，保留仍匹配的筛选并定位原槽。',
+      '恢复焦点时，清除旧查询后列表可能从一行扩回整页，改为等下一帧容器重算滚动范围再校正当前焦点。',
+      '提示条放在列表下方的预留区，避免保存后短暂遮挡底栏，导致再次点击编辑无效。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1156-roaming-level',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 11:56：巡游首领缺少原等级时按剧情遭遇等级缩放属性与奖励',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 f57ee16f1「巡游首领缺少原等级时按剧情遭遇等级缩放属性与奖励」整理。提交时间 2026-12-29 11:56:33（上海时间），改了 1 个文件，新增 20 行、删除 2 行。',
+    highlights: [
+      '剧情模板常省略等级。用原遭遇的门槛作基准，避免低级地区把后期首领当成一级继续放大。',
+      '若模板带有等级则仍用该等级；否则按敌人编号查找剧情遭遇等级。裂口诸将等共用遭遇编号，图鉴按各自的敌人编号记录，只缓存目录映射，不改写旧档。找不到时回退为 1。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1155-hub-filter',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 11:55：修复公会和研习院分类切换时刷新回调为空',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 380600daf「修复公会和研习院分类切换时刷新回调为空」整理。提交时间 2026-12-29 11:55:20（上海时间），改了 2 个文件，新增 4 行、删除 2 行。',
+    highlights: [
+      '公会和研习院的分类按钮原先调用 refresh_cb.call()。',
+      '注释写明分类按钮在刷新闭包内创建，借大厅已有信号重建列表，避免捕获未赋值的回调。分类切换改为发出 hub_refresh_requested。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1154-panel-exit',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 11:54：据点巡礼和战术卡面板退场时释放列表刷新回调',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 2acc2bb93「据点巡礼和战术卡面板退场时释放列表刷新回调」整理。提交时间 2026-12-29 11:54:31（上海时间），改了 2 个文件，新增 11 行。',
+    highlights: [
+      '战术卡面板注释写明：卡片与刷新闭包互相引用，关闭或随队伍菜单退场时统一释放。面板退场时清空刷新回调；卡片点击后若刷新回调已空则直接返回。',
+      '据点巡礼面板注释写明：篇章和据点按钮通过数组回调刷新，连同队伍菜单退场时也要断开循环引用。面板退场时清空刷新回调；篇章和据点点击后若刷新回调已空则直接返回。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1152-workbench-notice',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 11:52：工坊发现新配方时保留追踪材料的最新缺口',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 41dcd927f「工坊发现新配方时保留追踪材料的最新缺口」整理。提交时间 2026-12-29 11:52:49（上海时间），改了 1 个文件，新增 4 行、删除 1 行。',
+    highlights: [
+      'gdscripts/scene/ui/partyMenu/field_workbench.gd 注释写明：同一趟取材可能解锁其他配方，保留刚按实收材料更新的追踪缺口。',
+      '发现新配方时，若提示文字非空则先换行，再追加发现提示，不再覆盖原提示。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1150-crystal-report',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 11:50：核实骑士晶石追加三职与城门战报，明确回到战前验证范围',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 f775500b4「核实骑士晶石追加三职与城门战报，明确回到战前验证范围」整理。提交时间 2026-12-29 11:50:07（上海时间），改了 1 个文件，新增 8 行、删除 2 行。',
+    highlights: [
+      '32 世界站点改为：32 组累计 226 站，141/141 标准面板已有实测和冷读记录，剩余 20 项详见 11:49 交接。',
+      '11:32 城门战败记录改为：败页「回到战前」可见且启用，本次未点击，后续由标题读档，战前文件逐字节未变。',
+      '文末新增 11:49「职业晶石、战报与站点复核」：25 在第 27 槽副本触碰骑士晶石，原有骑士、青魔道士，战后再获圣骑士、时魔道士和咒术师，28→31 职。符文骑士仅开放试炼，战后提示准确。独立副本第 28 槽重启通过，前 27 槽未变。',
+      '10 核对城门战报，实伤 11814、实疗 2712，累计 49 胜，切换暗队后最近八条与个人统计保留。首败只验证「回到战前」的按钮状态，未实际点击。31 核对战旗碎片与掉落手记均从 0 增至 1，旧档无虚假记录。',
+      '32 隔离台账共 209 行记录，按同图多站分列、排除巡诊渡重复项后计 226 站。主机高负载暂缓，resume32.tsv 有 20 项待验，其中 10 项已备脚本。待负载缓解从牧羊、雷鸣窟穿环与旅人乡采风接续。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1149-shadow-entry',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 11:49：影乡换暗队后按实际入场等级列出未达标队员',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 e12337297「影乡换暗队后按实际入场等级列出未达标队员」整理。提交时间 2026-12-29 11:49:32（上海时间），改了 1 个文件，新增 10 行、删除 1 行。',
+    highlights: [
+      'qol_v1_mainline_compass_panel.gd 注释写明：光队城门战后改由暗队入岛。影乡首访没有首领，入场按每名出战队员的等级判定。',
+      '当节拍为 ch09_shadow_isle 且当前剧情地图还不是该节拍地图时，按目标区域和出战队伍判定入场；若不允许进入，主线提示列出要求等级和还需练级的队员。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1143-gate-shadow',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 11:43：记录城门战首胜、影乡第27槽冷读与站点进展',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 4a973cb3e「记录城门战首胜、影乡第27槽冷读与站点进展」整理。提交时间 2026-12-29 11:43:18（上海时间），改了 1 个文件，新增 6 行、删除 1 行。',
+    highlights: [
+      '32 世界站点改为：32 组阶段回报累计 221 站，141/141 标准面板已有实测和冷读记录，奖励复核中。',
+      '文末新增 11:43「古王遗都至影乡」：00 固定版在织造城两次遇敌，第 26 槽重启光队平均 31.33。海角镇买 6 份生鱼片，797→197 G，城门战用完 14 份，第 94 回合第 267 次攻击获胜。三人均存活，实收帝国战旗碎片 1 件，余额 643 G。第 27 槽重启为 ch09_shadow_isle、已读 60 条。',
+      '影乡入口弹出对话，尚未入岛。25 已接隔离副本核对骑士晶石实际授职与战后提示。32 阶段回报守光六波、满包补领和重启防重均通过。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-1132-gate-sites',
     version: 'game-2026-12-29',
     date: '2026-12-29',
