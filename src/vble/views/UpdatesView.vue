@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-1418-fork-tower-enuo-third-form',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 14:18：记录双叉塔练级、艾诺四球击破及第三形态实战',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 23a7d664d「记录双叉塔练级、艾诺四球击破及第三形态实战」整理。提交时间 2026-12-29 14:18:21（上海时间），改了 1 个文件，新增 7 行。',
+    highlights: [
+      'docs/GEN1_1231_PROGRESS.md 文末新增「12 月 29 日 14:18 · 艾诺四球实战与第三形态」。25 由第 30 槽 89708ded 转三名龙骑士、吟游诗人、舞者，均 4 级，保存 42bfbd49。00 三次独立读档比较跳跃与龙剑，分别于第 9、23、19 回合败退。战斗消耗带回中枢和大陆，正式存档未写入。',
+      '另从 89708ded 在双叉塔大厅自然遇敌 57 场，每人 3704 经验、138 AP，金币 3328→5436，89–91 级。13 返图保存并冷读 b6da6427，25 再经菜单转职保存 f3fa7ffa。',
+      '00 从 f3fa7ffa 挑战艾诺，第 32 回合击破本体，第 67 回合四球各剩 27 HP 时一击全灭，进入 40000 HP 的第三形态。第 68 回合全灭，敌余 37803 HP。三印保留，无终门首奖，南门返回大陆 (1560,608)。无头日志证明换波，合体画面未做前台验收。下一步处理大十字后的异常与恢复。',
+      '30 的第 24、25 槽 a156ec23、d2317412 已落盘，余额 196000，光队均级 27.33；18 核对三段夜谈在两次重启及下一槽均各保留一次。仅本地记录。',
+      '提交后的 docs/GEN1_1231_PROGRESS.md SHA-256 为 961274bc76fd2a14adadfbb3835fc2aa681d2d3781736137148640285fc20b44。该提交尚未推送。截至该提交，该分支领先远端 101 个提交，远端仍停在 918ebf093。docs/PROJECT_SCHEDULE.md 工作区校验和仍是 c1d686b111f515226d9aa3a85621ef839257c4a3e026e20a19f1bebc30c2eb22，与上次同步相同。configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-1408-three-seal-gear-retry',
     version: 'game-2026-12-29',
     date: '2026-12-29',
