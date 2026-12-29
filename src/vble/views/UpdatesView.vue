@@ -223,6 +223,29 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-1339-cross-build-merchant-gates',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 13:39：记录跨版商人冷读、通关支线与封印神殿北门验收',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 888586136「记录跨版商人冷读、通关支线与封印神殿北门验收」整理。提交时间 2026-12-29 13:39:09（上海时间），改了 1 个文件，新增 8 行、删除 1 行。',
+    highlights: [
+      'docs/GEN1_1231_PROGRESS.md 表格「32 世界站点」结果列从「32 组累计 252 站，141/141 标准面板已有实测和冷读记录，专项与自然分支分开统计」改为「32 组累计 253 站，141/141 标准面板已有实测和冷读记录，专项与自然分支分开统计」。',
+      '文末新增「2026-12-29 · 13:38 上海时间 · 跨版存读与通关支线」。00 在 b76c72d1d 隔离工程从标题读取 e5645b582 星标 d804f0b0、普通二周目 5133e986，章节、周目、姓名、金币与星标一致。初测帧数上限不足未返图，延长后两档均通过，源文件不变。旧星标未补发特种币，首访商人在场时菜单保存 2d2e1276，前 29 槽不变。重启保留首访及 (1488,782)，商品提示差 150000 枚，点击禁用购买未扣款、未成交，离开正常撤柜。见 /tmp/cross00.TrAGvvF0/ 下 star-long.log、ng-long.log、legacy_save2nd.log、legacy_cold2nd.log。',
+      '32 星标独立分支实走谐律难民营琴师，三页谱面冷读通过，累计 253 站。02 复核返图档 f4fcbd5c，万灵药入图鉴，名产卷检索与详情通过，库存仍一件。见 /tmp/iron32.BqhEtwOH/camp-proof-final.txt 和 /tmp/g1-02-elixir.LcEKdr0Q/evidence.txt。17 手记第 46 段与纪念册核对通过，26 复核原版 89 条已读。23 半面与瓦达共享一次祝福，伤害模型专项验证两场言昭战 100→80，八将和随机战仍为 100。',
+      '13 魂之牢狱自然实战，第 73 回合击败双头龙，107 回合败于灾厄巨兽。返中枢后全队满血满魔，回到原大陆坐标，未误发奖励或开终门，见 /tmp/g13souls.KHZtI8Lo/proof.txt。三门胜局另验，独立分支不合档。30 同版新档已过火将第 17 槽 23c74edd，继续推进。未推送。',
+      '00 从同版星标走快捷传送到封印神殿中枢，零印时实点北门，缺少三项的提示完整，未进终门。南门返大陆 (1680,788)，金币、物品、首领记录及正式档均未变化，见 /tmp/enuo00.e5uO4XjY/gate.log。',
+      '提交后的 docs/GEN1_1231_PROGRESS.md SHA-256 为 a9de965968b40bf6533aa1e1e826b0bee6fa8797349d020350effd77da1ec3e7。该提交尚未推送。截至该提交，该分支领先远端 94 个提交，远端仍停在 918ebf093。',
+      'docs/PROJECT_SCHEDULE.md 工作区校验和仍是 c1d686b111f515226d9aa3a85621ef839257c4a3e026e20a19f1bebc30c2eb22，与上次同步相同。configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-1329-same-build-clear-star',
     version: 'game-2026-12-29',
     date: '2026-12-29',
