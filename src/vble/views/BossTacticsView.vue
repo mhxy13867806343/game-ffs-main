@@ -269,14 +269,14 @@
                 <span class="text-gray-400">全队存活 HP% 最大差值 (ΔHP):</span>
                 <span class="font-mono font-bold text-rose-300">{{ simDeltaHpPct }}%</span>
               </div>
-              <n-slider v-model:value="simDeltaHpPct" :min="0" :max="95" :step="5" />
+              <n-slider aria-label="全队存活 HP% 最大差值 (ΔHP) 滑杆" v-model:value="simDeltaHpPct" :min="0" :max="95" :step="5" />
             </div>
             <div>
               <div class="flex justify-between mb-1">
                 <span class="text-gray-400">全队存活 MP% 最大差值 (ΔMP):</span>
                 <span class="font-mono font-bold text-cyan-300">{{ simDeltaMpPct }}%</span>
               </div>
-              <n-slider v-model:value="simDeltaMpPct" :min="0" :max="95" :step="5" />
+              <n-slider aria-label="全队存活 MP% 最大差值 (ΔMP) 滑杆" v-model:value="simDeltaMpPct" :min="0" :max="95" :step="5" />
             </div>
           </div>
           <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1 text-[11px] text-gray-300">
@@ -285,7 +285,7 @@
             <div class="mt-2 pt-2 border-t border-slate-800 space-y-2">
               <div class="font-bold text-rose-200">§8.1 回合计数 × 天平裁决推演</div>
               <div class="flex justify-between"><span class="text-gray-400">当前回合 turn</span><span class="font-mono text-amber-300">{{ bosTurn }}</span></div>
-              <input v-model.number="bosTurn" type="range" min="1" max="20" step="1" class="w-full accent-rose-400 cursor-pointer" />
+              <input id="boss-tactics-bos-turn" name="boss-tactics-bos-turn" aria-label="当前回合 turn" v-model.number="bosTurn" type="range" min="1" max="20" step="1" class="w-full accent-rose-400 cursor-pointer" />
               <div class="font-mono" :class="bosTurn % 5 === 0 ? (simReaperJudgeTriggered ? 'text-rose-300' : 'text-emerald-300') : 'text-gray-400'">
                 {{ bosTurn % 5 === 0 ? ('turn % 5 == 0：回合初比对，' + (simReaperJudgeTriggered ? 'max(ΔHP, ΔMP) > 30% → 立即对差值最大者施放【灵魂断头台】' : 'max(ΔHP, ΔMP) ≤ 30% → 不施放')) : ('turn % 5 = ' + (bosTurn % 5) + '：非每满 5 回合，不进行天平裁决') }}
               </div>
@@ -293,8 +293,8 @@
                 <div class="font-bold text-rose-200">§8.1 差值最大者（出战位）</div>
                 <div v-for="m in guillotineMembers" :key="m.id" class="grid grid-cols-[72px_1fr_1fr] gap-2 items-center">
                   <span class="font-mono text-gray-300">出战位 {{ m.id }}</span>
-                  <label class="flex items-center gap-1">ΔHP% <input v-model.number="m.dhp" type="range" min="0" max="95" step="5" class="flex-1 accent-rose-400 cursor-pointer" /></label>
-                  <label class="flex items-center gap-1">ΔMP% <input v-model.number="m.dmp" type="range" min="0" max="95" step="5" class="flex-1 accent-cyan-400 cursor-pointer" /></label>
+                  <label :for="'boss-tactics-dhp-' + m.id" class="flex items-center gap-1">ΔHP% <input :id="'boss-tactics-dhp-' + m.id" name="boss-tactics-dhp" :aria-label="'出战位 ' + m.id + ' ΔHP%'" v-model.number="m.dhp" type="range" min="0" max="95" step="5" class="flex-1 accent-rose-400 cursor-pointer" /></label>
+                  <label :for="'boss-tactics-dmp-' + m.id" class="flex items-center gap-1">ΔMP% <input :id="'boss-tactics-dmp-' + m.id" name="boss-tactics-dmp" :aria-label="'出战位 ' + m.id + ' ΔMP%'" v-model.number="m.dmp" type="range" min="0" max="95" step="5" class="flex-1 accent-cyan-400 cursor-pointer" /></label>
                 </div>
                 <div class="font-mono text-[11px] text-gray-300" data-guillotine-scores>{{ guillotineScores }}</div>
                 <div class="font-mono" data-guillotine-pick>{{ guillotinePickMsg }}</div>
@@ -390,10 +390,10 @@
 
         <div class="p-4 rounded-xl bg-slate-950/85 border border-blue-500/25 space-y-2">
           <div class="font-bold text-blue-200 text-sm">🌊 BOS-AC-05 神龙：开局必定先制施放「大海啸」</div>
-          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="bosAcShAgi" class="accent-blue-400" /><span>我方角色敏捷 9999</span></label>
-          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="bosAcShMasamune" class="accent-blue-400" /><span>该角色持有正宗（先攻特权）</span></label>
+          <label for="boss-tactics-bos-ac-sh-agi" class="flex items-center gap-1.5 cursor-pointer"><input id="boss-tactics-bos-ac-sh-agi" name="boss-tactics-bos-ac-sh-agi" aria-label="我方角色敏捷 9999" type="checkbox" v-model="bosAcShAgi" class="accent-blue-400" /><span>我方角色敏捷 9999</span></label>
+          <label for="boss-tactics-bos-ac-sh-masamune" class="flex items-center gap-1.5 cursor-pointer"><input id="boss-tactics-bos-ac-sh-masamune" name="boss-tactics-bos-ac-sh-masamune" aria-label="该角色持有正宗（先攻特权）" type="checkbox" v-model="bosAcShMasamune" class="accent-blue-400" /><span>该角色持有正宗（先攻特权）</span></label>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <label v-for="(m, i) in bosAcShParty" :key="i" class="flex items-center gap-1.5 cursor-pointer p-1.5 rounded bg-slate-900 border border-slate-800"><input type="checkbox" v-model="m.coral" class="accent-cyan-400" /><span>队员 {{ i + 1 }} 佩戴珊瑚之戒</span></label>
+            <label :for="'boss-tactics-coral-' + i" v-for="(m, i) in bosAcShParty" :key="i" class="flex items-center gap-1.5 cursor-pointer p-1.5 rounded bg-slate-900 border border-slate-800"><input :id="'boss-tactics-coral-' + i" name="boss-tactics-coral" :aria-label="'队员 ' + (i + 1) + ' 佩戴珊瑚之戒'" type="checkbox" v-model="m.coral" class="accent-cyan-400" /><span>队员 {{ i + 1 }} 佩戴珊瑚之戒</span></label>
           </div>
           <div class="flex flex-wrap gap-1.5">
             <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="bosAcShStart">入场 · 开局</button>
@@ -408,9 +408,9 @@
           <div class="p-4 rounded-xl bg-slate-950/85 border border-emerald-500/25 space-y-2">
             <div class="font-bold text-emerald-200 text-sm">📉 §8.1 第 1 条 生命阈值 70% / 40% 阶段切换推演</div>
             <div class="flex justify-between"><span class="text-gray-400">首领当前 HP（展示用输入）</span><span class="font-mono text-emerald-300">{{ phsHp }}%</span></div>
-            <input v-model.number="phsHp" type="range" min="0" max="100" step="1" class="w-full accent-emerald-400 cursor-pointer" />
+            <input id="boss-tactics-phs-hp" name="boss-tactics-phs-hp" aria-label="首领当前 HP（展示用输入）" v-model.number="phsHp" type="range" min="0" max="100" step="1" class="w-full accent-emerald-400 cursor-pointer" />
             <div class="flex flex-wrap gap-2">
-              <label v-for="s in phsStatusNames" :key="s" class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="phsStatus[s]" class="accent-emerald-400" /><span>{{ s }}</span></label>
+              <label :for="'boss-tactics-status-' + s" v-for="s in phsStatusNames" :key="s" class="flex items-center gap-1.5 cursor-pointer"><input :id="'boss-tactics-status-' + s" name="boss-tactics-status" :aria-label="s" type="checkbox" v-model="phsStatus[s]" class="accent-emerald-400" /><span>{{ s }}</span></label>
             </div>
             <div class="flex flex-wrap gap-1.5">
               <button type="button" class="px-2 py-0.5 rounded border border-emerald-500/50 bg-emerald-900/40 text-emerald-100 cursor-pointer" @click="phsAct">执行一次行动并完全结算</button>
@@ -425,7 +425,7 @@
           <div class="p-4 rounded-xl bg-slate-950/85 border border-lime-500/25 space-y-2">
             <div class="font-bold text-lime-200 text-sm">🐉 §8.1 第 2 条 古代始祖龙 Form 5 锁血切池推演</div>
             <div class="flex justify-between"><span class="text-gray-400">本次行动伤害（展示用输入）</span><span class="font-mono text-lime-300">{{ adDmg.toLocaleString() }}</span></div>
-            <input v-model.number="adDmg" type="range" min="100" max="3000" step="100" class="w-full accent-lime-400 cursor-pointer" />
+            <input id="boss-tactics-ad-dmg" name="boss-tactics-ad-dmg" aria-label="本次行动伤害（展示用输入）" v-model.number="adDmg" type="range" min="100" max="3000" step="100" class="w-full accent-lime-400 cursor-pointer" />
             <div class="flex flex-wrap gap-1.5">
               <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/40 text-lime-100 cursor-pointer" @click="adHit">对当前形态造成伤害</button>
               <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="adReset">重置</button>
@@ -517,8 +517,8 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
-              <label class="text-gray-400 block mb-1">技能等级 (Lv.1 ~ Lv.3):</label>
-              <div class="flex gap-1.5">
+              <span id="boss-drain-level-label" class="text-gray-400 block mb-1">技能等级 (Lv.1 ~ Lv.3):</span>
+              <div role="group" aria-labelledby="boss-drain-level-label" class="flex gap-1.5">
                 <button
                   v-for="lv in ([1, 2, 3] as const)"
                   :key="lv"
@@ -533,8 +533,8 @@
               </div>
             </div>
             <div>
-              <label class="text-gray-400 block mb-1">施放目标类型:</label>
-              <div class="flex gap-1.5">
+              <span id="boss-drain-target-label" class="text-gray-400 block mb-1">施放目标类型:</span>
+              <div role="group" aria-labelledby="boss-drain-target-label" class="flex gap-1.5">
                 <button
                   type="button"
                   :aria-pressed="drainTargetType === 'boss'"
@@ -560,14 +560,14 @@
                 <span class="text-gray-400">目标当前属性值 (V_cur):</span>
                 <span class="font-mono font-bold text-cyan-300">{{ drainInitialValue.toLocaleString() }}</span>
               </div>
-              <n-slider v-model:value="drainInitialValue" :min="1" :max="120000" :step="100" />
+              <n-slider aria-label="目标当前属性值 (V_cur) 滑杆" v-model:value="drainInitialValue" :min="1" :max="120000" :step="100" />
             </div>
             <div>
               <div class="flex justify-between mb-1">
                 <span class="text-gray-400">连续施放次数 (Cast Count):</span>
                 <span class="font-mono font-bold text-rose-300">{{ drainCastCount }} 次</span>
               </div>
-              <n-slider v-model:value="drainCastCount" :min="1" :max="10" :step="1" />
+              <n-slider aria-label="连续施放次数 (Cast Count) 滑杆" v-model:value="drainCastCount" :min="1" :max="10" :step="1" />
             </div>
           </div>
 
@@ -594,7 +594,7 @@
             <div class="pt-2 border-t border-slate-800 space-y-2 text-[11px]">
               <div class="font-bold text-amber-200">§8.1 StatusPage 削减养成说明四档（Lv.0 ~ Lv.3）</div>
               <div class="flex flex-wrap gap-1.5">
-                <button v-for="lv in ([0, 1, 2, 3] as const)" :key="'sp' + lv" type="button" class="px-2 py-0.5 rounded border cursor-pointer font-mono" :class="statusDrainLevel === lv ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="statusDrainLevel = lv">Lv.{{ lv }}{{ lv === 0 ? '（未取得）' : '' }}</button>
+                <button :aria-pressed="statusDrainLevel === lv" v-for="lv in ([0, 1, 2, 3] as const)" :key="'sp' + lv" type="button" class="px-2 py-0.5 rounded border cursor-pointer font-mono" :class="statusDrainLevel === lv ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="statusDrainLevel = lv">Lv.{{ lv }}{{ lv === 0 ? '（未取得）' : '' }}</button>
               </div>
               <div class="p-2 rounded bg-slate-950 border border-slate-700 space-y-0.5 font-mono text-gray-200">
                 <div class="text-[10px] text-gray-500">StatusPage · ATTR_DRAIN 节点</div>
@@ -604,7 +604,7 @@
             </div>
               <div class="font-bold text-rose-200">§8.1 / MPB-AC-02 指定削减属性 · Lv.3 HP 破甲持续推演</div>
               <div class="flex flex-wrap gap-1.5">
-                <button v-for="at in drainAttrOptions" :key="at" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="drainAttr === at ? 'bg-rose-500 text-white border-rose-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="drainAttr = at; drainArmorReset()">{{ at }}</button>
+                <button :aria-pressed="drainAttr === at" v-for="at in drainAttrOptions" :key="at" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="drainAttr === at ? 'bg-rose-500 text-white border-rose-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="drainAttr = at; drainArmorReset()">{{ at }}</button>
               </div>
               <div class="flex flex-wrap gap-1.5">
                 <button type="button" class="px-2 py-0.5 rounded border border-rose-500/50 bg-rose-900/40 text-rose-100 cursor-pointer" @click="drainCastArmor">施放【削减】（Lv.{{ drainSkillLevel }} · {{ drainAttr }}）</button>
@@ -634,19 +634,19 @@
                 <span class="text-gray-400">我方英雄最大生命 (Hero.MaxHP):</span>
                 <span class="font-mono font-bold text-emerald-300">{{ reaperHeroMaxHp }}</span>
               </div>
-              <n-slider v-model:value="reaperHeroMaxHp" :min="1500" :max="9999" :step="100" />
+              <n-slider aria-label="我方英雄最大生命 (Hero.MaxHP) 滑杆" v-model:value="reaperHeroMaxHp" :min="1500" :max="9999" :step="100" />
             </div>
             <div>
               <div class="flex justify-between mb-1">
                 <span class="text-gray-400">死神魔攻面板 (Boss.MATK):</span>
                 <span class="font-mono font-bold text-purple-300">{{ reaperBossMatk }}</span>
               </div>
-              <n-slider v-model:value="reaperBossMatk" :min="400" :max="3500" :step="50" />
+              <n-slider aria-label="死神魔攻面板 (Boss.MATK) 滑杆" v-model:value="reaperBossMatk" :min="400" :max="3500" :step="50" />
             </div>
             <div>
-              <label class="text-gray-400 block mb-1">HP&lt;20% 战中三向抉择分支:</label>
-              <div class="boss-reaper-choices flex gap-1.5">
-                <button
+              <span id="boss-reaper-choice-label" class="text-gray-400 block mb-1">HP&lt;20% 战中三向抉择分支:</span>
+              <div role="group" aria-labelledby="boss-reaper-choice-label" class="boss-reaper-choices flex gap-1.5">
+                <button :aria-pressed="reaperChoice === opt.key"
                   v-for="opt in reaperChoiceOptions"
                   :key="opt.key"
                   type="button"
@@ -660,7 +660,7 @@
             </div>
             <div class="flex items-center justify-between bg-slate-900/70 px-3 py-2 rounded-lg border border-slate-800">
               <span class="text-gray-300">挂载护盾 (Protect / Shell ×0.6):</span>
-              <n-switch v-model:value="reaperHasShield" size="small" />
+              <n-switch aria-label="挂载护盾 (Protect / Shell ×0.6)" v-model:value="reaperHasShield" size="small" />
             </div>
           </div>
 
@@ -685,9 +685,9 @@
             <div class="font-bold text-rose-200">§8.1 / SKR-AC-04 殉爆波及全员与 party_wiped_out 结算推演</div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <div v-for="(m, i) in wipeParty" :key="i" class="p-2 rounded bg-slate-950 border border-slate-800 space-y-1">
-                <div class="flex justify-between"><span class="text-gray-300">队员 {{ i + 1 }}</span><span class="font-mono text-emerald-300">HP {{ m.hp.toLocaleString() }} / {{ reaperHeroMaxHp.toLocaleString() }}</span></div>
-                <input v-model.number="m.hp" type="range" min="0" max="9999" step="50" class="w-full accent-emerald-400 cursor-pointer" @input="m.hp = Math.min(m.hp, reaperHeroMaxHp)" />
-                <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="m.shield" class="accent-rose-400" /><span>protect / shell</span></label>
+                <div class="flex justify-between"><label :for="'boss-tactics-wipe-hp-' + i" class="text-gray-300">队员 {{ i + 1 }}</label><span class="font-mono text-emerald-300">HP {{ m.hp.toLocaleString() }} / {{ reaperHeroMaxHp.toLocaleString() }}</span></div>
+                <input :id="'boss-tactics-wipe-hp-' + i" name="boss-tactics-wipe-hp" :aria-label="'队员 ' + (i + 1) + ' HP'" v-model.number="m.hp" type="range" min="0" max="9999" step="50" class="w-full accent-emerald-400 cursor-pointer" @input="m.hp = Math.min(m.hp, reaperHeroMaxHp)" />
+                <label :for="'boss-tactics-wipe-shield-' + i" class="flex items-center gap-1.5 cursor-pointer"><input :id="'boss-tactics-wipe-shield-' + i" name="boss-tactics-wipe-shield" :aria-label="'队员 ' + (i + 1) + ' protect / shell'" type="checkbox" v-model="m.shield" class="accent-rose-400" /><span>protect / shell</span></label>
               </div>
             </div>
             <div class="flex flex-wrap gap-1.5">
@@ -1949,7 +1949,7 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
           <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
             <div class="font-bold text-amber-200">§3.2 / §3.3 六形态弱点加价</div>
             <div class="flex flex-wrap gap-1.5">
-              <button v-for="f in skrForms" :key="f.n" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="skrForm === f.n ? 'bg-purple-500 text-white border-purple-400 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="skrForm = f.n">{{ f.n }}. {{ f.name }}</button>
+              <button :aria-pressed="skrForm === f.n" v-for="f in skrForms" :key="f.n" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="skrForm === f.n ? 'bg-purple-500 text-white border-purple-400 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="skrForm = f.n">{{ f.n }}. {{ f.name }}</button>
               <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="skrRandomForm">随机变相</button>
             </div>
             <div class="font-mono text-gray-200">{{ skrCurrent.n }}. {{ skrCurrent.name }}：增益 {{ skrCurrent.buff }}（{{ skrCurrent.boost }}）</div>
@@ -1958,7 +1958,7 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
           <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
             <div class="font-bold text-amber-200">§6.2 HP &lt; 20% 绝境超载</div>
             <div class="flex justify-between"><span class="text-gray-400">Boss 当前 HP</span><span class="font-mono text-amber-300">{{ skrHpPct }}%</span></div>
-            <input v-model.number="skrHpPct" type="range" min="1" max="100" step="1" class="w-full accent-purple-400 cursor-pointer" />
+            <input id="boss-tactics-skr-hp-pct" name="boss-tactics-skr-hp-pct" aria-label="Boss 当前 HP" v-model.number="skrHpPct" type="range" min="1" max="100" step="1" class="w-full accent-purple-400 cursor-pointer" />
             <div class="font-mono" :class="skrHpPct < 20 ? 'text-rose-300' : 'text-gray-300'">{{ skrHpPct < 20 ? 'HP < 20%：阶段 3 终末绝境超载，所有属性提升 5 倍（500%）；体型限制分身大阵激活，战斗抉择弹窗开启' : (skrHpPct < 50 ? 'HP 50% ~ 20%：阶段 2 狂骨/死印觉醒' : 'HP 100% ~ 50%：阶段 1 常态交锋，自由随机流转 6 大形态') }}</div>
           </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs lg:col-span-2" data-vol19-clones>
@@ -2252,7 +2252,7 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
           <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
             <div class="font-bold text-amber-200">§7.1 / §7.2 体型分身上限与伤害隔离</div>
             <div class="flex flex-wrap gap-1.5">
-              <button v-for="b in skrSizes" :key="b.size" type="button" class="px-2 py-0.5 rounded border cursor-pointer font-mono" :class="skrSize === b.size ? 'bg-purple-500 text-white border-purple-400 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="skrSize = b.size; skrCloneMsg = ''">{{ b.size }}</button>
+              <button :aria-pressed="skrSize === b.size" v-for="b in skrSizes" :key="b.size" type="button" class="px-2 py-0.5 rounded border cursor-pointer font-mono" :class="skrSize === b.size ? 'bg-purple-500 text-white border-purple-400 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="skrSize = b.size; skrCloneMsg = ''">{{ b.size }}</button>
             </div>
             <div class="font-mono text-gray-200">{{ skrCurrentSize.who }}（{{ skrSize }}）：战场最大容纳 {{ skrCurrentSize.total }}，最多可制造 {{ skrCurrentSize.clones }} 个分身</div>
             <div class="flex flex-wrap gap-1.5">
@@ -2268,7 +2268,7 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
               <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/40 text-cyan-100 cursor-pointer" @click="skrShuffleKeys">掉落生成 / 重新洗牌</button>
             </div>
             <div class="flex flex-wrap gap-1.5">
-              <button v-for="k in 5" :key="k" type="button" class="px-2 py-0.5 rounded border cursor-pointer font-mono" :disabled="skrTrueKey < 0" :class="skrKeyPicked === k - 1 ? (skrTrueKey === k - 1 ? 'border-emerald-400 bg-emerald-500/30 text-emerald-100' : 'border-rose-400 bg-rose-500/30 text-rose-100') : 'border-slate-700 bg-slate-950 text-gray-300'" @click="skrKeyPicked = k - 1">Slot {{ k - 1 }}</button>
+              <button :aria-pressed="skrKeyPicked === k - 1" v-for="k in 5" :key="k" type="button" class="px-2 py-0.5 rounded border cursor-pointer font-mono" :disabled="skrTrueKey < 0" :class="skrKeyPicked === k - 1 ? (skrTrueKey === k - 1 ? 'border-emerald-400 bg-emerald-500/30 text-emerald-100' : 'border-rose-400 bg-rose-500/30 text-rose-100') : 'border-slate-700 bg-slate-950 text-gray-300'" @click="skrKeyPicked = k - 1">Slot {{ k - 1 }}</button>
             </div>
             <div class="font-mono text-gray-200">{{ skrTrueKey < 0 ? '尚未生成' : (skrKeyPicked < 0 ? '已洗牌：真钥匙槽位 true_index 已随机，点击一把钥匙查看' : (skrKeyPicked === skrTrueKey ? 'Slot ' + skrKeyPicked + '：真钥匙 · 触感冰凉彻骨，正面刻有双蛇衔尾骨纹' : 'Slot ' + skrKeyPicked + '：假钥匙（陷阱）')) }}</div>
             <div class="text-[10px] text-gray-500">每次洗牌 true_index 重新随机（读档或重战也会重新随机）。假钥匙的外观特征文档只列类别，不在此分配。展示台不是战斗或掉落运行时。</div>
@@ -2873,13 +2873,13 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
         <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2" data-vol18-lockhp>
           <div class="font-bold text-amber-200 text-sm">MPB-AC-04 阶段锁血与伤害溢出隔离（按 §8.3 验收例）</div>
           <div class="flex flex-wrap gap-3 items-end">
-            <label class="space-y-1">
+            <label for="boss-tactics-vol18-lock-dmg" class="space-y-1">
               <span class="text-[10px] text-gray-400 block">单次攻击伤害</span>
-              <input type="number" v-model.number="vol18LockDmg" min="1" class="w-28 px-2 py-1 rounded bg-slate-950 border border-slate-700 text-gray-100 font-mono" />
+              <input id="boss-tactics-vol18-lock-dmg" name="boss-tactics-vol18-lock-dmg" aria-label="单次攻击伤害" type="number" v-model.number="vol18LockDmg" min="1" class="w-28 px-2 py-1 rounded bg-slate-950 border border-slate-700 text-gray-100 font-mono" />
             </label>
-            <label class="space-y-1">
+            <label for="boss-tactics-vol18-lock-remain" class="space-y-1">
               <span class="text-[10px] text-gray-400 block">当前阶段剩余 HP</span>
-              <input type="number" v-model.number="vol18LockRemain" min="1" class="w-28 px-2 py-1 rounded bg-slate-950 border border-slate-700 text-gray-100 font-mono" />
+              <input id="boss-tactics-vol18-lock-remain" name="boss-tactics-vol18-lock-remain" aria-label="当前阶段剩余 HP" type="number" v-model.number="vol18LockRemain" min="1" class="w-28 px-2 py-1 rounded bg-slate-950 border border-slate-700 text-gray-100 font-mono" />
             </label>
             <button type="button" class="px-3 py-1.5 rounded-lg bg-cyan-700 hover:bg-cyan-600 text-white text-xs font-semibold" @click="resolveVol18LockHp">结算锁血隔离</button>
             <button type="button" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-gray-100 text-xs" @click="vol18LockDmg = 9999; vol18LockRemain = 500; vol18LockNote = ''">复位 §8.3 例（9999 / 500）</button>
@@ -2891,14 +2891,14 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
           <div class="text-gray-300">当且仅当 total_phases &gt; 5 时开启 3 队 15 人编制；任一阶段击破后弹出【战区整顿面板】允许调换 Team A/B/C 出战顺序；当前出战小队团灭时自动切入下一支存活小队并保留 Boss 当前阶段剩余 HP。</div>
           <div class="flex flex-wrap gap-2 items-center">
             <span class="text-[10px] text-gray-400">total_phases：</span>
-            <button v-for="p in [2, 4, 6, 7]" :key="'ph'+p" type="button" class="px-2.5 py-1 rounded text-xs font-mono" :class="vol18Ac05Phases === p ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-gray-300'" @click="setVol18Ac05Phases(p)">{{ p }}</button>
+            <button :aria-pressed="vol18Ac05Phases === p" v-for="p in [2, 4, 6, 7]" :key="'ph'+p" type="button" class="px-2.5 py-1 rounded text-xs font-mono" :class="vol18Ac05Phases === p ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-gray-300'" @click="setVol18Ac05Phases(p)">{{ p }}</button>
             <span class="font-mono text-amber-200 text-xs">{{ vol18Ac05Phases > 5 ? 'enable_multi_party_relay = true（3 队 15 人）' : '单队 4/5 人；队伍全灭直接 DEFEAT' }}</span>
           </div>
           <div v-if="vol18Ac05Phases > 5" class="space-y-2">
             <div class="flex flex-wrap gap-2 items-end">
-              <label class="space-y-1">
+              <label for="boss-tactics-vol18-ac05-boss-hp" class="space-y-1">
                 <span class="text-[10px] text-gray-400 block">Boss 当前阶段剩余 HP</span>
-                <input type="number" v-model.number="vol18Ac05BossHp" min="1" class="w-28 px-2 py-1 rounded bg-slate-950 border border-slate-700 text-gray-100 font-mono" />
+                <input id="boss-tactics-vol18-ac05-boss-hp" name="boss-tactics-vol18-ac05-boss-hp" aria-label="Boss 当前阶段剩余 HP" type="number" v-model.number="vol18Ac05BossHp" min="1" class="w-28 px-2 py-1 rounded bg-slate-950 border border-slate-700 text-gray-100 font-mono" />
               </label>
               <button type="button" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold" @click="vol18Ac05ClearPhase">击破当前阶段 · 打开战区整顿</button>
               <button type="button" class="px-3 py-1.5 rounded-lg bg-rose-800 hover:bg-rose-700 text-white text-xs font-semibold" @click="vol18Ac05WipeTeam">当前出战小队团灭</button>
@@ -3320,7 +3320,7 @@ func get_next_upgrade_cost() -&gt; int:
                 查看独立战术详单 →
               </n-button>
             </router-link>
-            <button
+            <button :aria-pressed="selectedBossId === boss.id"
               type="button"
               class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1"
               :class="selectedBossId === boss.id ? 'bg-rose-500 text-white font-bold shadow-md' : 'bg-slate-800 text-rose-300 hover:bg-slate-700 border border-slate-700'"
@@ -3380,8 +3380,8 @@ func get_next_upgrade_cost() -&gt; int:
 
           <div class="space-y-3 text-xs">
             <div>
-              <label class="text-gray-400 block mb-1">选定攻坚首领 (Target Boss)</label>
-              <n-select
+              <span id="boss-tactics-selected-boss-id-label" class="text-gray-400 block mb-1">选定攻坚首领 (Target Boss)</span>
+              <n-select aria-label="选定攻坚首领 (Target Boss)" aria-labelledby="boss-tactics-selected-boss-id-label"
                 v-model:value="selectedBossId"
                 :options="bossSelectOptions"
                 size="small"
@@ -3393,7 +3393,7 @@ func get_next_upgrade_cost() -&gt; int:
                 <span>首领当前生命值百分比 (HP %):</span>
                 <span class="font-mono text-rose-400 font-bold text-sm">{{ bossHpPercent }}%</span>
               </div>
-              <n-slider v-model:value="bossHpPercent" :min="1" :max="100" :step="1" />
+              <n-slider aria-label="首领当前生命值百分比 (HP %) 滑杆" v-model:value="bossHpPercent" :min="1" :max="100" :step="1" />
             </div>
 
             <div>
@@ -3401,17 +3401,17 @@ func get_next_upgrade_cost() -&gt; int:
                 <span>奥丁斩铁倒计时 (若适用):</span>
                 <span class="font-mono text-amber-400 font-bold">{{ odinCountdown }} 秒 / 60 秒</span>
               </div>
-              <n-slider v-model:value="odinCountdown" :min="0" :max="60" :step="5" />
+              <n-slider aria-label="奥丁斩铁倒计时 (若适用) 滑杆" v-model:value="odinCountdown" :min="0" :max="60" :step="5" />
             </div>
 
             <div class="pt-2 border-t border-slate-800 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">首领进入【狂暴/蓄力状态】:</span>
-                <n-switch v-model:value="isBossEnraged" size="small" />
+                <n-switch aria-label="首领进入【狂暴/蓄力状态】" v-model:value="isBossEnraged" size="small" />
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">翼手龙处于【双翼敛合】闭翼反击:</span>
-                <n-switch v-model:value="isWingRaptorClosed" size="small" />
+                <n-switch aria-label="翼手龙处于【双翼敛合】闭翼反击" v-model:value="isWingRaptorClosed" size="small" />
               </div>
             </div>
           </div>
@@ -3425,8 +3425,8 @@ func get_next_upgrade_cost() -&gt; int:
 
           <div class="space-y-3 text-xs">
             <div>
-              <label class="text-gray-400 block mb-1">主力核心输出战术 (Primary DPS Strategy)</label>
-              <n-select
+              <span id="boss-tactics-active-dps-strategy-label" class="text-gray-400 block mb-1">主力核心输出战术 (Primary DPS Strategy)</span>
+              <n-select aria-label="主力核心输出战术 (Primary DPS Strategy)" aria-labelledby="boss-tactics-active-dps-strategy-label"
                 v-model:value="activeDpsStrategy"
                 :options="dpsStrategyOptions"
                 size="small"
@@ -3436,19 +3436,19 @@ func get_next_upgrade_cost() -&gt; int:
             <div class="pt-2 border-t border-slate-800 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">全员装备【珊瑚戒指】(防水灭世海啸):</span>
-                <n-switch v-model:value="hasCoralRings" size="small" />
+                <n-switch aria-label="全员装备【珊瑚戒指】(防水灭世海啸)" v-model:value="hasCoralRings" size="small" />
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">全员装备【缎带】(免死/免混乱/免石化):</span>
-                <n-switch v-model:value="hasRibbons" size="small" />
+                <n-switch aria-label="全员装备【缎带】(免死/免混乱/免石化)" v-model:value="hasRibbons" size="small" />
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">常驻【卡邦库尔魔法反射壁】:</span>
-                <n-switch v-model:value="hasReflectActive" size="small" />
+                <n-switch aria-label="常驻【卡邦库尔魔法反射壁】" v-model:value="hasReflectActive" size="small" />
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">时魔道士开启【极速全体加速 (Hastega)】:</span>
-                <n-switch v-model:value="hasHastegaBuff" size="small" />
+                <n-switch aria-label="时魔道士开启【极速全体加速 (Hastega)】" v-model:value="hasHastegaBuff" size="small" />
               </div>
             </div>
           </div>
@@ -3564,8 +3564,8 @@ func get_next_upgrade_cost() -&gt; int:
 
           <div class="space-y-3 text-xs">
             <div>
-              <label class="text-gray-400 block mb-1">选择攻坚战役时间轴:</label>
-              <select
+              <label for="boss-tactics-selected-timeline-boss" class="text-gray-400 block mb-1">选择攻坚战役时间轴:</label>
+              <select id="boss-tactics-selected-timeline-boss" name="boss-tactics-selected-timeline-boss" aria-label="选择攻坚战役时间轴"
                 v-model="selectedTimelineBoss"
                 class="w-full bg-slate-950 border border-slate-700 text-xs text-gray-200 rounded-lg p-2 focus:border-rose-400 focus:outline-none"
                 @change="resetTimelinePlayback"
@@ -3582,11 +3582,11 @@ func get_next_upgrade_cost() -&gt; int:
                 <span class="text-gray-400">战斗流逝时间 (Timeline Elapsed):</span>
                 <span class="font-mono text-rose-400 font-bold text-sm">{{ currentTimelineSec.toFixed(1) }}s / 80.0s</span>
               </div>
-              <n-slider v-model:value="currentTimelineSec" :min="0" :max="80" :step="0.5" />
+              <n-slider aria-label="战斗流逝时间 (Timeline Elapsed) 滑杆" v-model:value="currentTimelineSec" :min="0" :max="80" :step="0.5" />
             </div>
 
             <div class="flex gap-2 pt-2">
-              <button
+              <button :aria-pressed="isTimelinePlaying"
                 type="button"
                 class="w-full py-2.5 rounded-lg bg-gradient-to-r from-rose-500 to-amber-500 hover:brightness-110 active:scale-98 text-slate-950 font-black text-xs transition-all shadow-md cursor-pointer flex items-center justify-center gap-1.5"
                 @click="toggleTimelinePlay"
@@ -3639,7 +3639,7 @@ func get_next_upgrade_cost() -&gt; int:
           <div class="space-y-2">
             <span class="text-xs font-bold text-gray-300 block">战役关键杀招时序表 (Key Event Nodes):</span>
             <div class="space-y-1.5 max-h-48 overflow-y-auto pr-1">
-              <div
+              <div role="button" tabindex="0" :aria-pressed="currentTimelineSec >= node.timeSec && currentTimelineSec < node.timeSec + 8" @keydown.enter.self.prevent="currentTimelineSec = node.timeSec" @keydown.space.self.prevent @keyup.space.self.prevent="currentTimelineSec = node.timeSec"
                 v-for="node in currentTimelineNodes"
                 :key="node.name + node.timeSec"
                 class="p-2 rounded text-xs transition-all border flex items-center justify-between cursor-pointer"
@@ -3691,7 +3691,7 @@ func get_next_upgrade_cost() -&gt; int:
       <!-- 快速战术预设套用 -->
       <div class="flex items-center gap-2 flex-wrap">
         <span class="text-xs font-bold text-gray-400">⚔️ 官方经典极限绝境战术套用:</span>
-        <button
+        <button :aria-pressed="selectedStaggerPresetId === preset.id"
           v-for="preset in staggerPresets"
           :key="preset.id"
           type="button"
@@ -3710,11 +3710,11 @@ func get_next_upgrade_cost() -&gt; int:
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-xl bg-slate-900/80 border border-slate-800">
         <!-- 靶标首领切换 -->
         <div class="space-y-1.5">
-          <label class="text-xs font-bold text-gray-300 flex items-center justify-between">
+          <label for="boss-tactics-selected-stagger-boss-id" class="text-xs font-bold text-gray-300 flex items-center justify-between">
             <span>👹 破盾靶标首领:</span>
             <span class="text-[10px] text-amber-400 font-mono">{{ currentStaggerBoss.weakness }}</span>
           </label>
-          <select
+          <select id="boss-tactics-selected-stagger-boss-id" name="boss-tactics-selected-stagger-boss-id" aria-label="破盾靶标首领"
             v-model="selectedStaggerBossId"
             class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-xs text-white focus:outline-none focus:border-rose-400"
           >
@@ -3730,7 +3730,7 @@ func get_next_upgrade_cost() -&gt; int:
             <span class="font-bold text-rose-400">灭团读条倒计时 (Cast Time):</span>
             <span class="font-mono font-bold text-amber-300">{{ staggerCastTimeSec }} 秒</span>
           </div>
-          <input
+          <input id="boss-tactics-stagger-cast-time-sec" name="boss-tactics-stagger-cast-time-sec" aria-label="灭团读条倒计时 (Cast Time)"
             type="range"
             min="6"
             max="25"
@@ -3783,7 +3783,7 @@ func get_next_upgrade_cost() -&gt; int:
                   <div class="text-[10px] text-gray-400">双持诸神之黄昏 + 正宗</div>
                 </div>
               </div>
-              <select
+              <select id="boss-tactics-hero1-action" name="boss-tactics-hero1-action" aria-label="巴兹 (Bartz) · 自由人主攻"
                 v-model="hero1Action"
                 class="bg-slate-900 border border-slate-700 rounded p-1.5 text-xs text-cyan-300 focus:outline-none"
               >
@@ -3803,7 +3803,7 @@ func get_next_upgrade_cost() -&gt; int:
                   <div class="text-[10px] text-gray-400">贤者之杖 + 连续魔咏唱</div>
                 </div>
               </div>
-              <select
+              <select id="boss-tactics-hero2-action" name="boss-tactics-hero2-action" aria-label="蕾娜 (Lenna) · 时魔/白魔支援"
                 v-model="hero2Action"
                 class="bg-slate-900 border border-slate-700 rounded p-1.5 text-xs text-amber-300 focus:outline-none"
               >
@@ -3823,7 +3823,7 @@ func get_next_upgrade_cost() -&gt; int:
                   <div class="text-[10px] text-gray-400">佐助之刀 + 极速身法</div>
                 </div>
               </div>
-              <select
+              <select id="boss-tactics-hero3-action" name="boss-tactics-hero3-action" aria-label="法利斯 (Faris) · 忍者机动暗杀"
                 v-model="hero3Action"
                 class="bg-slate-900 border border-slate-700 rounded p-1.5 text-xs text-emerald-300 focus:outline-none"
               >
@@ -3843,7 +3843,7 @@ func get_next_upgrade_cost() -&gt; int:
                   <div class="text-[10px] text-gray-400">龙之髭 + 始源神印共鸣</div>
                 </div>
               </div>
-              <select
+              <select id="boss-tactics-hero4-action" name="boss-tactics-hero4-action" aria-label="可露儿 (Krile) · 召唤/药剂师奇策"
                 v-model="hero4Action"
                 class="bg-slate-900 border border-slate-700 rounded p-1.5 text-xs text-purple-300 focus:outline-none"
               >
@@ -3961,8 +3961,8 @@ func get_next_upgrade_cost() -&gt; int:
 
             <!-- 协同态势切换 -->
             <div class="space-y-1.5">
-              <label class="text-[11px] text-gray-400 block">选择双核协同态势 (Synergy Stance):</label>
-              <select
+              <label for="boss-tactics-selected-dual-stance-id" class="text-[11px] text-gray-400 block">选择双核协同态势 (Synergy Stance):</label>
+              <select id="boss-tactics-selected-dual-stance-id" name="boss-tactics-selected-dual-stance-id" aria-label="选择双核协同态势 (Synergy Stance)"
                 v-model="selectedDualStanceId"
                 class="w-full bg-slate-950 border border-slate-700 text-xs text-rose-300 font-bold rounded-lg p-2 focus:border-rose-400 focus:outline-none"
               >
@@ -4208,7 +4208,7 @@ func get_next_upgrade_cost() -&gt; int:
 
       <!-- 深渊首领破限处决战姿 ({{ voidExecutionStances.length }}) -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 relative z-10">
-        <div
+        <div role="button" tabindex="0" :aria-pressed="selectedExecutionStanceId === stance.id" @keydown.enter.self.prevent="selectedExecutionStanceId = stance.id" @keydown.space.self.prevent @keyup.space.self.prevent="selectedExecutionStanceId = stance.id"
           v-for="stance in voidExecutionStances"
           :key="stance.id"
           class="p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between"
@@ -4352,7 +4352,7 @@ func get_next_upgrade_cost() -&gt; int:
               <span>首领绝对护盾值 (Boss Shield HP):</span>
               <span class="font-mono text-rose-400 font-bold">{{ (bossShieldHp / 1000).toFixed(0) }}k HP</span>
             </div>
-            <n-slider v-model:value="bossShieldHp" :min="50000" :max="500000" :step="10000" />
+            <n-slider aria-label="首领绝对护盾值 (Boss Shield HP) 滑杆" v-model:value="bossShieldHp" :min="50000" :max="500000" :step="10000" />
             <div class="flex justify-between text-[9px] text-gray-500">
               <span>50k 弱质护盾</span>
               <span>200k 史诗屏障</span>
@@ -4366,7 +4366,7 @@ func get_next_upgrade_cost() -&gt; int:
               <span>狂暴灭团倒计时 (Enrage Timer):</span>
               <span class="font-mono text-amber-400 font-bold">{{ enrageCountdown }} 秒</span>
             </div>
-            <n-slider v-model:value="enrageCountdown" :min="10" :max="120" :step="1" />
+            <n-slider aria-label="狂暴灭团倒计时 (Enrage Timer) 滑杆" v-model:value="enrageCountdown" :min="10" :max="120" :step="1" />
           </div>
 
           <!-- 弱点暴露击破易伤率 -->
@@ -4375,7 +4375,7 @@ func get_next_upgrade_cost() -&gt; int:
               <span>弱点暴露击破易伤 (Stagger Vulnerability):</span>
               <span class="font-mono text-cyan-400 font-bold">{{ staggerVulnerability }} %</span>
             </div>
-            <n-slider v-model:value="staggerVulnerability" :min="100" :max="400" :step="10" />
+            <n-slider aria-label="弱点暴露击破易伤 (Stagger Vulnerability) 滑杆" v-model:value="staggerVulnerability" :min="100" :max="400" :step="10" />
           </div>
 
           <!-- 处决共鸣能量池 -->
@@ -4384,7 +4384,7 @@ func get_next_upgrade_cost() -&gt; int:
               <span>处决共鸣能量池 (Execution Energy):</span>
               <span class="font-mono text-purple-400 font-bold">{{ executionEnergy }} EP</span>
             </div>
-            <n-slider v-model:value="executionEnergy" :min="100" :max="999" :step="1" />
+            <n-slider aria-label="处决共鸣能量池 (Execution Energy) 滑杆" v-model:value="executionEnergy" :min="100" :max="999" :step="1" />
           </div>
 
           <!-- 3 项处决开关 -->
@@ -4393,19 +4393,19 @@ func get_next_upgrade_cost() -&gt; int:
               <span class="text-gray-300 flex items-center gap-1.5">
                 <span>💥</span> 绝对破限伤害处决解禁 (单击 500,000 上限)
               </span>
-              <n-switch v-model:value="damageCapBreakerPermit" size="small" />
+              <n-switch aria-label="绝对破限伤害处决解禁 (单击 500,000 上限)" v-model:value="damageCapBreakerPermit" size="small" />
             </div>
             <div class="flex items-center justify-between text-xs">
               <span class="text-gray-300 flex items-center gap-1.5">
                 <span>🛡️</span> 虚空反击死斗规避光环 (免疫首领濒死反噬)
               </span>
-              <n-switch v-model:value="counterImmunityAura" size="small" />
+              <n-switch aria-label="虚空反击死斗规避光环 (免疫首领濒死反噬)" v-model:value="counterImmunityAura" size="small" />
             </div>
             <div class="flex items-center justify-between text-xs">
               <span class="text-gray-300 flex items-center gap-1.5">
                 <span>💎</span> 全队双倍战利品掠夺 (双倍绝品神兵材料)
               </span>
-              <n-switch v-model:value="doubleLootPlunder" size="small" />
+              <n-switch aria-label="全队双倍战利品掠夺 (双倍绝品神兵材料)" v-model:value="doubleLootPlunder" size="small" />
             </div>
           </div>
         </div>
@@ -4531,7 +4531,7 @@ func get_next_upgrade_cost() -&gt; int:
 
       <!-- 世界首领代表原型 ({{ worldBossArchetypes.length }}) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10">
-        <div
+        <div role="button" tabindex="0" :aria-pressed="selectedWorldBossArchetypeId === archetype.id" @keydown.enter.self.prevent="selectedWorldBossArchetypeId = archetype.id" @keydown.space.self.prevent @keyup.space.self.prevent="selectedWorldBossArchetypeId = archetype.id"
           v-for="archetype in worldBossArchetypes"
           :key="archetype.id"
           class="p-4 rounded-xl cursor-pointer transition-all duration-300 border text-left"
@@ -4571,7 +4571,7 @@ func get_next_upgrade_cost() -&gt; int:
                 <span class="text-gray-300 font-medium">阶段转相血线阈值 (Phase Transition HP):</span>
                 <span class="font-mono text-red-400 font-bold">{{ phaseTransitionHp }}%</span>
               </div>
-              <n-slider v-model:value="phaseTransitionHp" :min="10" :max="50" :step="5" />
+              <n-slider aria-label="阶段转相血线阈值 (Phase Transition HP) 滑杆" v-model:value="phaseTransitionHp" :min="10" :max="50" :step="5" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>濒死强袭 (10%)</span>
                 <span>标准转相 (25%)</span>
@@ -4584,7 +4584,7 @@ func get_next_upgrade_cost() -&gt; int:
                 <span class="text-gray-300 font-medium">狂暴超时倒计时 (Rage Timer Limit):</span>
                 <span class="font-mono text-amber-400 font-bold">{{ rageTimerLimitSec }} 秒</span>
               </div>
-              <n-slider v-model:value="rageTimerLimitSec" :min="60" :max="300" :step="15" />
+              <n-slider aria-label="狂暴超时倒计时 (Rage Timer Limit) 滑杆" v-model:value="rageTimerLimitSec" :min="60" :max="300" :step="15" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>极限竞速 (60s)</span>
                 <span>标准攻坚 (180s)</span>
@@ -4597,7 +4597,7 @@ func get_next_upgrade_cost() -&gt; int:
                 <span class="text-gray-300 font-medium">绝境破防易伤乘数 (Despair Stagger Multiplier):</span>
                 <span class="font-mono text-cyan-400 font-bold">{{ despairStaggerMultiplier.toFixed(1) }}x</span>
               </div>
-              <n-slider v-model:value="despairStaggerMultiplier" :min="1.5" :max="4.5" :step="0.1" />
+              <n-slider aria-label="绝境破防易伤乘数 (Despair Stagger Multiplier) 滑杆" v-model:value="despairStaggerMultiplier" :min="1.5" :max="4.5" :step="0.1" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>常规破防 (1.5x)</span>
                 <span>绝境易伤 (3.0x)</span>
@@ -4610,7 +4610,7 @@ func get_next_upgrade_cost() -&gt; int:
                 <span class="text-gray-300 font-medium">全屏歼灭技蓄力前摇 (Annihilation Cast Window):</span>
                 <span class="font-mono text-purple-400 font-bold">{{ annihilationCastWindowMs }} ms</span>
               </div>
-              <n-slider v-model:value="annihilationCastWindowMs" :min="800" :max="4000" :step="200" />
+              <n-slider aria-label="全屏歼灭技蓄力前摇 (Annihilation Cast Window) 滑杆" v-model:value="annihilationCastWindowMs" :min="800" :max="4000" :step="200" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>瞬时致命 (800ms)</span>
                 <span>标准读条 (2200ms)</span>
@@ -4626,7 +4626,7 @@ func get_next_upgrade_cost() -&gt; int:
                 <div class="text-xs font-bold text-gray-200">阶段转相无敌膜穿透符印 (Phase Piercing Rune)</div>
                 <div class="text-[11px] text-gray-400">突破首领多阶段转相时的绝对无敌免伤盾，真伤穿透 100%，无视免疫</div>
               </div>
-              <n-switch v-model:value="invinciblePhasePiercingRune" size="small" />
+              <n-switch aria-label="阶段转相无敌膜穿透符印 (Phase Piercing Rune)" v-model:value="invinciblePhasePiercingRune" size="small" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-950/60 border border-slate-800">
@@ -4634,7 +4634,7 @@ func get_next_upgrade_cost() -&gt; int:
                 <div class="text-xs font-bold text-gray-200">狂暴灭团绝境防猝死断路器 (Rage Wipe Circuit Breaker)</div>
                 <div class="text-[11px] text-gray-400">首领狂暴大招判定命中时强制保留我方 1 HP 锁血并赠送 3 秒绝境反击无敌</div>
               </div>
-              <n-switch v-model:value="rageWipeCircuitBreaker" size="small" />
+              <n-switch aria-label="狂暴灭团绝境防猝死断路器 (Rage Wipe Circuit Breaker)" v-model:value="rageWipeCircuitBreaker" size="small" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-950/60 border border-slate-800">
@@ -4642,7 +4642,7 @@ func get_next_upgrade_cost() -&gt; int:
                 <div class="text-xs font-bold text-gray-200">999999 破限爆发处决裁决锁 (Damage Cap Execution Governor)</div>
                 <div class="text-[11px] text-gray-400">解除斩击 999999 伤害天花板，单次处决最高直击 9,999,999 极限真伤</div>
               </div>
-              <n-switch v-model:value="damageCapExecutionGovernor" size="small" />
+              <n-switch aria-label="999999 破限爆发处决裁决锁 (Damage Cap Execution Governor)" v-model:value="damageCapExecutionGovernor" size="small" />
             </div>
           </div>
         </div>
@@ -4800,7 +4800,7 @@ func get_next_upgrade_cost() -&gt; int:
 
       <!-- 首领攻坚流派原型 ({{ dawnStaggerArchetypes.length }}) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div
+        <div role="button" tabindex="0" :aria-pressed="selectedDawnArchetypeId === arch.id" @keydown.enter.self.prevent="selectDawnArchetype(arch.id)" @keydown.space.self.prevent @keyup.space.self.prevent="selectDawnArchetype(arch.id)"
           v-for="arch in dawnStaggerArchetypes"
           :key="arch.id"
           class="p-4 rounded-xl border transition-all cursor-pointer relative"
@@ -4836,7 +4836,7 @@ func get_next_upgrade_cost() -&gt; int:
               <span class="text-gray-300">破晓极意破防虚弱窗口 (秒)</span>
               <span class="text-rose-400 font-mono font-bold">{{ dawnStaggerVulnerabilityWindow.toFixed(1) }} s</span>
             </div>
-            <n-slider v-model:value="dawnStaggerVulnerabilityWindow" :min="3.0" :max="15.0" :step="0.5" />
+            <n-slider aria-label="破晓极意破防虚弱窗口 (秒) 滑杆" v-model:value="dawnStaggerVulnerabilityWindow" :min="3.0" :max="15.0" :step="0.5" />
           </div>
 
           <div>
@@ -4844,7 +4844,7 @@ func get_next_upgrade_cost() -&gt; int:
               <span class="text-gray-300">首领狂暴倒计时阈值预警 (秒)</span>
               <span class="text-amber-400 font-mono font-bold">{{ dawnEnrageCountdownWarningSec }} s</span>
             </div>
-            <n-slider v-model:value="dawnEnrageCountdownWarningSec" :min="10" :max="120" :step="5" />
+            <n-slider aria-label="首领狂暴倒计时阈值预警 (秒) 滑杆" v-model:value="dawnEnrageCountdownWarningSec" :min="10" :max="120" :step="5" />
           </div>
 
           <div>
@@ -4852,7 +4852,7 @@ func get_next_upgrade_cost() -&gt; int:
               <span class="text-gray-300">多段连携破甲穿透率 (%)</span>
               <span class="text-cyan-400 font-mono font-bold">{{ dawnMultiHitArmorBreakRatio }} %</span>
             </div>
-            <n-slider v-model:value="dawnMultiHitArmorBreakRatio" :min="30" :max="95" :step="1" />
+            <n-slider aria-label="多段连携破甲穿透率 (%) 滑杆" v-model:value="dawnMultiHitArmorBreakRatio" :min="30" :max="95" :step="1" />
           </div>
 
           <div>
@@ -4860,7 +4860,7 @@ func get_next_upgrade_cost() -&gt; int:
               <span class="text-gray-300">全队爆发聚能增幅 (%)</span>
               <span class="text-emerald-400 font-mono font-bold">{{ dawnPartyStaggerFocusBurstPct }} %</span>
             </div>
-            <n-slider v-model:value="dawnPartyStaggerFocusBurstPct" :min="100" :max="500" :step="10" />
+            <n-slider aria-label="全队爆发聚能增幅 (%) 滑杆" v-model:value="dawnPartyStaggerFocusBurstPct" :min="100" :max="500" :step="10" />
           </div>
         </div>
 
@@ -4876,7 +4876,7 @@ func get_next_upgrade_cost() -&gt; int:
                 <div class="text-white font-medium">首领绝招微秒级打断仲裁</div>
                 <div class="text-gray-400 text-[11px]">狂暴咏唱时精准施加击晕打断</div>
               </div>
-              <n-switch v-model:value="dawnBossCastBarInterruptible" />
+              <n-switch aria-label="首领绝招微秒级打断仲裁" v-model:value="dawnBossCastBarInterruptible" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded bg-slate-900/80 border border-slate-800">
@@ -4884,7 +4884,7 @@ func get_next_upgrade_cost() -&gt; int:
                 <div class="text-white font-medium">团队名刀死斗免疫符文</div>
                 <div class="text-gray-400 text-[11px]">受到致死毁灭打击时保全 1 点 HP</div>
               </div>
-              <n-switch v-model:value="dawnPartyDeathImmunityRune" />
+              <n-switch aria-label="团队名刀死斗免疫符文" v-model:value="dawnPartyDeathImmunityRune" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded bg-slate-900/80 border border-slate-800">
@@ -4892,7 +4892,7 @@ func get_next_upgrade_cost() -&gt; int:
                 <div class="text-white font-medium">破防虚弱真伤解限破千倍</div>
                 <div class="text-gray-400 text-[11px]">解除 999% 虚弱易伤倍率硬编码上限</div>
               </div>
-              <n-switch v-model:value="dawnStaggerDamageMultiplierUncap" />
+              <n-switch aria-label="破防虚弱真伤解限破千倍" v-model:value="dawnStaggerDamageMultiplierUncap" />
             </div>
           </div>
 
@@ -4937,7 +4937,7 @@ func get_next_upgrade_cost() -&gt; int:
             <n-tag size="small" type="error" round>res://scripts/combat/boss/</n-tag>
           </div>
           <div class="src-tabs-row flex items-center gap-2">
-            <n-radio-group class="src-tabs-strip" v-model:value="activeDawnScriptTab" size="small">
+            <n-radio-group aria-label="韧性破防源码页签" class="src-tabs-strip" v-model:value="activeDawnScriptTab" size="small">
               <n-radio-button value="stagger_gauge">韧性破防器</n-radio-button>
               <n-radio-button value="countdown_timer">机制倒计时</n-radio-button>
               <n-radio-button value="burst_coordinator">团队爆发协同</n-radio-button>

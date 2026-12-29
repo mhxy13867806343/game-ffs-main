@@ -1810,3 +1810,49 @@ html .armory-page span.animate-pulse[class~="text-purple-400"] {
     -webkit-text-fill-color: #d8b4fe !important;
   }
 }
+
+/* 文档、画廊、首领攻坚与音乐播放器：文字、按钮及键盘焦点对比度修复 */
+html .boss-tactics-page [data-vol18-ac05] div[class~="opacity-60"] {
+  opacity: 1 !important;
+}
+html .boss-tactics-page button[class~="bg-amber-700"][class~="text-white"] {
+  background-color: #92400e !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html .boss-tactics-page button[class~="bg-amber-700"][class~="text-white"]:hover {
+  background-color: #78350f !important;
+}
+html :is(.docs-page, .gallery-page, .boss-tactics-page, .music-panel) [role="button"]:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+@media (prefers-color-scheme: light) {
+  html :is(.docs-page, .gallery-page, .boss-tactics-page, .music-panel) [role="button"]:focus-visible {
+    outline-color: #0369a1;
+  }
+  html .docs-page a[class~="text-amber-400"][class~="opacity-70"] {
+    opacity: 1 !important;
+    color: #92400e !important;
+    -webkit-text-fill-color: #92400e !important;
+  }
+  html .gallery-page [class~="from-stone-800"] [class~="text-stone-400"],
+  html .gallery-page [class~="from-stone-800"] span[class~="text-stone-400"] * {
+    color: #44403c !important;
+    -webkit-text-fill-color: #44403c !important;
+  }
+  html .gallery-page span[class~="text-cyan-500"][class~="select-none"] {
+    color: #155e75 !important;
+    -webkit-text-fill-color: #155e75 !important;
+  }
+  html .gallery-page [class~="bg-amber-950/40"] > div[class~="opacity-80"] {
+    opacity: 1 !important;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  html .music-panel input[class~="placeholder-gray-500"]::placeholder {
+    color: #94a3b8 !important;
+    -webkit-text-fill-color: #94a3b8 !important;
+    opacity: 1 !important;
+  }
+}
