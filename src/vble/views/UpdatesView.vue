@@ -223,6 +223,67 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-1225-party-size-entry',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 12:25：按当前分队人数显示入场等级要求，保留前五位判定',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 443e66898「按当前分队人数显示入场等级要求，保留前五位判定」整理。提交时间 2026-12-29 12:25:12（上海时间），改了 1 个文件，新增 4 行、删除 1 行。',
+    highlights: [
+      'scene_entry_policy.gd 开头注释仍写明只检查当前队列前五位，后备不阻挡入场。判定仍遍历前五位范围内的出战角色，这次没有改判定范围。',
+      '无法进入时的提示原先固定写「前 5 位出战角色均需达到」相应等级。现在队伍非空且不足 5 人时，改为「当前 N 位出战角色均需达到」相应等级。',
+      '队伍为空，或出战人数达到 5 人及以上时，提示仍写「前 5 位出战角色」。',
+      '这次提交没有附带实机验证结果。该提交尚未推送。configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1223-hub-return-focus',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 12:23：修复保留搜索或图谱换档后返回体验中心的焦点',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 ebceedd7f「修复保留搜索或图谱换档后返回体验中心的焦点，跳过待删除入口」整理。提交时间 2026-12-29 12:23:44（上海时间），改了 1 个文件，新增 32 行、删除 2 行。',
+    highlights: [
+      'qol_v1_armory_atlas_panel.gd 新增焦点检查。注释写明排队删除的入口和整行在帧末前仍然可见，不能让键盘焦点短暂落在它们身上。控件须仍在树中、可见、自身和父节点都未排队删除，才会交还焦点。',
+      '退场回调只保留原焦点的实例编号，避免捕获换档时已释放的节点。若原焦点是体验中心内的按钮，则记下体验中心实例编号和按钮的实际译名，避免依赖旧行号或默认文案。',
+      '原控件仍存在时，只在它可以接收焦点时交还。原控件已不存在时，按记下的译名在当前体验中心寻找同名按钮。新档未置顶该功能时不改筛选，焦点留在体验中心的工具搜索框。',
+      '这次提交没有附带实机验证结果。该提交尚未推送。configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1222-shadow-mysidia-pins',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 12:22：记录影乡胜局、秘法都实走及换档保护验证',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 62496d4d5「记录影乡胜局、秘法都实走及换档保护验证」整理。提交时间 2026-12-29 12:22:51（上海时间），改了 1 个文件，新增 6 行。',
+    highlights: [
+      'GEN1_1231_PROGRESS.md 文末新增「2026-12-29 · 12:23 上海时间 · 影乡胜局、秘法都与换档保护」。固定版 e5645b582 同档无头实走：影乡第 73 回合击败寄体和两个碎片，生鱼片 15→6，23→262 G，影之晶核 ×1，忍者、盗贼和六项传承冷读保留。',
+      '古王遗都混编胜一场，晴川甲 Lv.29→35，均级 33.67→35.67，1004 G。已实进秘法都，学生两次追问、观星和抄写室手稿通过。首轮攻城两人带石化，已拆两座炮台，主舰仍待胜利落盘。',
+      '记录写明本地合入 a1f2fdbed 后，原版复现，修复版两槽与重启对照通过；保留窗口换档属于专项。6c62ec580 备战导航同时显示入城个人等级和攻城均级差。',
+      '隔离专项通过：11 强力斩 R 键预览与取消 4/4，26 影乡三句零输入播放，17 告别回看排除下一站提示，03 补给与津贴跨进程不重领，22 沙洲虫潮合计 +130 G。32 组新增 19 站，累计 245 站。记录写明使用预设队伍和部分战斗辅助，单列为站点验证。未推送。',
+      'docs/PROJECT_SCHEDULE.md 工作区内容与上次同步相同。configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-1217-mysidia-compass',
     version: 'game-2026-12-29',
     date: '2026-12-29',
