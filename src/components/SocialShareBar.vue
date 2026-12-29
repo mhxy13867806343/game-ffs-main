@@ -795,4 +795,26 @@ watch(
     display: none;
   }
 }
+
+/* 悬浮「一键分享」按钮：亮色模式下全局 .text-white 重映射会把文字改成深色，叠在青蓝渐变上对比度不足；
+   暗色模式下渐变起点的青色与白字对比度也低于 4.5。统一改为深蓝实底 + 白字，计数徽标改用深色半透明底。 */
+.share-fab .share-fab-trigger {
+  background-image: none !important;
+  background-color: #1e3a8a !important;
+  border-color: rgba(147, 197, 253, 0.45) !important;
+  color: #ffffff !important;
+}
+.share-fab .share-fab-trigger:hover {
+  background-color: #1e40af !important;
+}
+.share-fab .share-fab-trigger,
+.share-fab .share-fab-trigger .share-fab-label,
+.share-fab .share-fab-trigger .share-fab-count,
+.share-fab .share-fab-trigger span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.share-fab .share-fab-trigger .share-fab-count {
+  background-color: rgba(15, 23, 42, 0.45) !important;
+}
 </style>
