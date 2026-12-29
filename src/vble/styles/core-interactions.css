@@ -530,3 +530,37 @@
     -webkit-text-fill-color: #fda4af !important;
   }
 }
+
+/* 12-29 10:30 线上复测补充：下载链接、推荐角标、状态文字与生命值标签 */
+.download-page :is(a, div).bg-gradient-to-r.from-cyan-500.to-blue-600.text-slate-950,
+.download-page :is(a, div).bg-gradient-to-l.from-cyan-500.to-blue-600.text-slate-950 {
+  background-image: none !important;
+  background-color: #155e75 !important;
+  filter: none !important;
+}
+.download-page :is(a, div).bg-gradient-to-r.from-cyan-500.to-blue-600.text-slate-950,
+.download-page :is(a, div).bg-gradient-to-l.from-cyan-500.to-blue-600.text-slate-950,
+.download-page :is(a, div).bg-gradient-to-r.from-cyan-500.to-blue-600.text-slate-950 span,
+.download-page :is(a, div).bg-gradient-to-l.from-cyan-500.to-blue-600.text-slate-950 span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.download-page a.bg-gradient-to-r.from-cyan-500.to-blue-600.text-slate-950:hover {
+  background-color: #164e63 !important;
+}
+:is(.download-page, .modifier-page) span.animate-pulse {
+  animation: none !important;
+  opacity: 1 !important;
+}
+@media (prefers-color-scheme: light) {
+  .modifier-page div.font-bold.text-red-500 {
+    color: #b91c1c !important;
+    -webkit-text-fill-color: #b91c1c !important;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .download-page span.animate-pulse.text-emerald-400 {
+    color: #6ee7b7 !important;
+    -webkit-text-fill-color: #6ee7b7 !important;
+  }
+}
