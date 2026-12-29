@@ -223,6 +223,84 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec28-2329-title-commit',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 23:29：提交品牌统一、标题动效、热更新模拟与全怪物图鉴',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 918ebf093「feat(title,ui): 统一品牌名与HD-2D动效、新增热更新模拟及8433全怪物图鉴与发版自检」整理。提交时间 2026-12-28 23:29:29（上海时间），改了 29 个文件，新增 5611 行、删除 18 行。远端同名分支已指向该提交。',
+    highlights: [
+      'docs/PROJECT_SCHEDULE.md 在这次提交中新增 9 行，写入此前未提交的标题页与怪物列表排期，以及定时批量开发至 Batch 12 的状态。排期校验和为 986911eeca822c2a956c3b9c7a0756b94f04a129324a14aa86794fe3df61a2a9。',
+      '提交纳入 title_monster_list_panel.gd（2482 行）、title_update_overlay.gd、title_update_simulator.gd、主菜单大气与按钮动效，以及 hd2d_panel_motion.gd。',
+      '存档对照 save_record_compare_ui.gd、存档详情 save_record_details_ui.gd 和备份导出 save_backup_export_ui.gd 也在这次提交中。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2325-batch12',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 23:25：排期记下 Batch 12，三处存档界面接入弹窗入场动效',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 的 docs/PROJECT_SCHEDULE.md 整理。修改时间 2026-12-28 23:25:55（上海时间），校验和为 986911eeca822c2a956c3b9c7a0756b94f04a129324a14aa86794fe3df61a2a9。随后本地提交 918ebf093（2026-12-28 23:29:29，上海时间）写入该排期，并已推送到远端。',
+    highlights: [
+      '排期中定时批量开发一行的状态，由 23:16 的 Batch 11 记录，改为「Batch 1–11 全部完成并通过全绿无头校验；Batch 12（存档对照 save_record_compare_ui.gd、存档详情 save_record_details_ui.gd、备份导出选择器/重试窗 save_backup_export_ui.gd 接入 Hd2dPanelMotion）已完成」。',
+      'save_record_compare_ui.gd、save_record_details_ui.gd 和 save_backup_export_ui.gd 的修改时间都是 2026-12-28 23:25:55（上海时间），三份脚本都预载了 hd2d_panel_motion.gd。',
+      '怪物列表 title_monster_list_panel.gd 仍是 23:16:46 的版本，校验和 efb2d67cb4dffb79aa505b3f4e88f655769b692bae4d7c46fea08972b23c4414。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2325-shop-commit',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 23:25：提交深渊游商与外置数组类型修复，核验战后补给及四十层返场',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 040e7139f「一代1231：修复深渊游商与八项外置数组类型错误，核验战后补给及四十层返场」整理。提交时间 2026-12-28 23:25:56（上海时间）。提交后的台账校验和为 bc7de5e480e53b4b0cbc3ee40f224ddb894d3004c6b4d79b158ad42a0eac9590。远端分支随后到达 918ebf093，已包含这次提交。',
+    highlights: [
+      '分组表「24 用药与补给」改为：背包推荐、战中用药与战后补给在隔离版实走通过，待整合复测。「31 静态数据」改为：修复深渊游商等 11 处数组类型错误，待整合版动态结算。',
+      '新增小节「2026-12-28 23:18 上海时间 · 31 外置数据、16 / 24 游商与补给、30 深渊筹款」。c30d40c 战中再用 5 次不死鸟之尾，未能击倒暴虐远古龙，第 27 轮最后出手前余 1397 HP。c30train45 原地走动实战五胜，余额 1539000→2839000。',
+      'c24shop 首点游商时 abyss_trade_panel.gd 把 JSON 普通数组直接写入 Array[Dictionary]，无法交易，改为深复制后按原类型装入。compat-fixed 八项通过且无引擎报错。',
+      'c24shopd 实走游商→药店→原层，24 瓶恢复药 7803→6603 G，特种币不变。c24careb 冷读中断后遭遇魔导战车，结算回执 21 瓶共 +1050 HP，库存 24→3，余额 3099000。',
+      '提交时台账又追加：c24keep、c30budget 合计三场后余额 3879000，首次自然筹足余下五件所需 3700000。c30stock45 购入 90 恢复药、6 特级恢复药、3 不死鸟之尾、4 以太，共 9400 G。c30dragond 核准首领胜利后战果箱避让落点，实得弑龙神枪 2070 一件，39 层中断。筹足预算不等于完成购买。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec28-2316-batch11',
+    version: 'game-2026-12-28',
+    date: '2026-12-28',
+    title: '一代 12-28 23:16：排期记下 Batch 11，怪物列表新增随机抽看与跳至最底',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 桌面工作区尚未提交的 docs/PROJECT_SCHEDULE.md 和 title_monster_list_panel.gd 整理。两处修改时间都是 2026-12-28 23:16:46（上海时间）。排期校验和为 4ebfcf81f323c7fce431addd2921c439fd088b4adeace5cfe99208caf20f4445，怪物列表校验和为 efb2d67cb4dffb79aa505b3f4e88f655769b692bae4d7c46fea08972b23c4414。23:16 时尚未提交；随后本地提交 918ebf093（2026-12-28 23:29:29，上海时间）写入这些文件，并已推送到远端。',
+    highlights: [
+      '排期中定时批量开发一行的状态，改为「Batch 1–10 全部完成并通过全绿无头校验；Batch 11（全怪物图鉴新增「随机抽看」与「跳至最底」快捷导航按钮并紧凑化提示条）已完成」。',
+      'title_monster_list_panel.gd 由 23:05 的 2456 行增至 2482 行。等级行在「重置筛选」之后新增「随机抽看」按钮 RandomMonsterButton 和「跳至最底」按钮 ScrollBottomButton。',
+      '「随机抽看」在当前筛选结果非空时滚到随机一张卡片；「跳至最底」滚到列表底部。同一行右侧提示为「↑↓ / PgUp / PgDn / Home / End」。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec28-2305-batch10',
     version: 'game-2026-12-28',
     date: '2026-12-28',
