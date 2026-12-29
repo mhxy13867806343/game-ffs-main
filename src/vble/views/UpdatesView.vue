@@ -223,6 +223,67 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-1431-shadow-isle-knight-crystal',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 14:31：戈闻复职后在影乡导航中列出遗都骑士晶石尚可学习的职业和独立试炼',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 76a91b9e0「戈闻复职后在影乡导航中列出遗都骑士晶石尚可学习的职业和独立试炼」整理。提交时间 2026-12-29 14:31:14（上海时间），改了 1 个文件，新增 25 行、删除 2 行。',
+    highlights: [
+      'qol_v1_mainline_compass_panel.gd 新增 _knight_crystal_hint。注释写明：复职战后，直接授职和主动试炼分别按本档已学职业收起，不作为影乡门槛。',
+      '当前剧情地图不在空、world、old_kingdom 时不提示。骑士晶石课程已完成时，列出本档尚未学会的课程职业；独立试炼已完成且尚未学会试炼职业时，追加可另行挑战该职业试炼。没有待办时不追加。',
+      '当前目标为 ch09_shadow_isle 时，把这段提示接到任务详情后面；若同时需要分队接力，换队提示仍保留这段详情。',
+      '该提交尚未推送。截至该提交，该分支领先远端 104 个提交，远端仍停在 918ebf093。docs/PROJECT_SCHEDULE.md 工作区校验和仍是 c1d686b111f515226d9aa3a85621ef839257c4a3e026e20a19f1bebc30c2eb22，与上次同步相同。configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1430-stardust-replay-slot27',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 14:30：记录星尘兑换回归、艾诺败局回放与第27槽核账',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 03cb544b9「记录星尘兑换回归、艾诺败局回放与第27槽核账」整理。提交时间 2026-12-29 14:30:26（上海时间），改了 1 个文件，新增 7 行。',
+    highlights: [
+      'docs/GEN1_1231_PROGRESS.md 文末新增「12 月 29 日 14:30 · 星尘军需刷新与终门整合验证」。16 从 f3fa7ffa 经发条演武擂台 9 胜、18 次钱袋兑换，金币 5436→15236。飞空艇买入 30 份不死鸟之尾，库存 45、余额 236，保存 3509be62 并冷读。旧版兑换完成后报空回调 18 次，已核实每次实际入账。',
+      '00 在 1f25ecf91 把递归闭包改为面板刷新函数，拦截待移除卡片的回调。新界面 8 张卡初始价格与可用态通过。16 另从 30 星尘分支连续换两袋，星尘 30→15→0，金币 15236→15536→15836，可用按钮 6→3→0；禁用后点击无多扣、无发奖，重开累计 20 次，零报错。验证分支未计入采购档。',
+      '固定版 e5645b582 第三波败局误记首波胜利。00 在含 c1e507b3d 的 de5786a72 重走三波，第 73 回合败退。10 核实六敌总伤 155331，仅新增一条战败回放，前七条保留，当前连胜 138→0、最高 138。另由 3509be62 实走，第 60 回合五人满血进入第三形态，第 69 回合全灭，敌余 22107。终门首胜仍待验。',
+      '30 戈闻复职战 39 回合，佩戴指环首胜实收 90000，特种币 196000→286000。第 26、27 槽 87e96f95、fb888d6a，一访两单、14 条回执。下一步为暗队解石、推进影乡。以上均为本地记录，未推送。',
+      '提交后的 docs/GEN1_1231_PROGRESS.md SHA-256 为 ef79d67f132e587a3b59bc43ba74570941d82fa2192bd4a3b3895cbff3b18100。截至该提交，该分支领先远端 103 个提交，远端仍停在 918ebf093。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1427-stardust-shop-refresh',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 14:27：修复星尘军需兑换后刷新失败及旧卡片重复响应',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 1f25ecf91「修复星尘军需兑换后刷新失败及旧卡片重复响应」整理。提交时间 2026-12-29 14:27:05（上海时间），改了 1 个文件，新增 73 行、删除 70 行。',
+    highlights: [
+      'guild_stardust_shop_panel.gd 把原先在 open 里赋值的递归闭包 refresh 改成静态刷新函数 _refresh。注释写明：兑换后的按钮回调需重新读取余额，避免闭包捕获赋值前的空 Callable。',
+      '刷新时若面板已失效或正在排队删除则直接返回。购买回调在面板或卡片正在排队删除时直接返回，避免旧卡片重复响应。',
+      '星尘不足时提示「星尘不足，无法兑换。」；兑换成功后提示兑换成功并带上剩余星尘和金币，再刷新余额与按钮可用态。',
+      '该提交尚未推送。截至该提交，该分支领先远端 102 个提交，远端仍停在 918ebf093。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-1418-fork-tower-enuo-third-form',
     version: 'game-2026-12-29',
     date: '2026-12-29',
