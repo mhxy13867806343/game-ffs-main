@@ -223,6 +223,415 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-1005-ten-groups',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 10:05：同步十组实走进度及王命、预言者存档',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 c64e9e520「一代1231：同步十组实走进度及王命、预言者存档」整理。提交时间 2026-12-29 10:05:47（上海时间），改了 1 个文件，新增 12 行、删除 10 行。',
+    highlights: [
+      'docs/GEN1_1231_PROGRESS.md 更新多组状态。12 改为七次整备、末波重建和 210 AP 通过，待正式配置八战暗物质实收与返图防重。21 记为 94f78129b 地区零收益提示，自然取材合成小屋与第 27 槽冷读、满包保护通过。',
+      '27 记为自然退散与剧情战保留连胜通过，c922e2c78 修复始源神殿普通明怪漏计。30 记为候选三访购齐、八将及新晶石通过，9629000 特种币，待空铠、自然通关与继承。32 记为 26 站返程冷读通过。',
+      '新增 10:05 续测：00 王命第二槽标题冷读后，改走村南街进宫，王命、旅行预言者两段完成并逐段重启，已保存第 4 槽 ch00_arrive_temple。30 候选交付暗物质 8 份进入 ch11_empty_armor，尚未解锁 018。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1003-hunt-chain-cave',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 10:03：让始源神殿普通明怪的当前波次参与连续讨伐，排除解谜与剧情战',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 c922e2c78「让始源神殿普通明怪的当前波次参与连续讨伐，排除解谜与剧情战」整理。提交时间 2026-12-29 10:03:17（上海时间），改了 1 个文件，新增 14 行、删除 2 行。',
+    highlights: [
+      '连续讨伐原先只接受 world_random 或 scene_visible 来源。始源神殿明怪由现场波次组队，没有普通来源标签。',
+      '新增判断只认返回场景为始源神殿、且来源就是本场当前波的遭遇：当前波没有来源标签，波次编号对得上，已交战编号非空并与来源一致。',
+      '首领、带战斗类型、带剧情波次或带遭遇编号的战斗仍不参与。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1003-progress-notes',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 10:03：记录归乡、图鉴隔离与商人候选八连战进展',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 1afd5b33f「一代1231：记录归乡、图鉴隔离与商人候选八连战进展」整理。提交时间 2026-12-29 10:03:15（上海时间），改了 1 个文件，新增 6 行。',
+    highlights: [
+      'docs/GEN1_1231_PROGRESS.md 新增 10:03「00 合入与自然流程」。记录 f6d19a553 合入 22 图鉴换档隔离、32 沃水镇雨珠链待领提示，相关专项通过。',
+      '00 在 e5645b582 隔离版新建五人队，跳过序章、首槽写入、重启读档、归乡与村长对话、王命第二槽写入通过，原槽不变。19 三个钓点实走完成，23 三城旧闻 26 句通过。',
+      '30 私有候选沿同一存档打完八将。正式槽仍为一周目，未合入商人候选。下一步推进新晶石、自然通关与继承。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1002-bestiary-rain-beads',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 10:02：隔离跨档图鉴引用，提示沃水镇雨珠链待领谢礼',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 f6d19a553「隔离跨档图鉴引用，提示沃水镇雨珠链待领谢礼」整理。提交时间 2026-12-29 10:02:17（上海时间），改了 2 个文件，新增 5 行、删除 3 行。',
+    highlights: [
+      '读档恢复图鉴时，不再清空原图鉴容器，而是换成新的字典。注释写明换档时同步更换图鉴容器，旧界面持有的引用不能写入新档，并保留原输入以支持自恢复。',
+      '旅途记录里的沃水镇雨珠链：已领取谢礼时仍显示「谢礼已领」；雨珠链完成 6 段且尚未领取时，显示「回珠盒领取圣灵药 ×2」。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1000-schedule-seven-items',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 10:00：排期补记 7 项独立功能与视听、性能打磨',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 工作区中尚未提交的 docs/PROJECT_SCHEDULE.md 整理。文件修改时间 2026-12-29 10:00:13（上海时间）。核对时该分支本地提交已到 590dabce8，领先远端 37 个提交，远端同名分支仍停在 918ebf093。',
+    highlights: [
+      '排期新增「一代桌面 · 7 项独立功能与视听/性能打磨（避开 Codex 00–32）」，负责人为 Antigravity，状态为「待跑全量自动化校验并记录结果」。',
+      '该行记录的事项包括：补齐近期地图的探索音频与主题映射，并为场景环境音增加 0.45 秒淡入；为备份检查、存档改名和音乐盒面板补入场动效；研习院与公会完整模式分批填充卡片。',
+      '同一行还记录标题页怪物收藏筛选、只读「万象资料馆」、战斗手感反馈，以及 5 套氛围预设。第 7 项写明本机 DevDataStudio 的音频检查与经济分析严格仅留本机不入库，因此没有把这些本机工具内容当作已发布功能。',
+      'configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0959-random-loot-check',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:59：实战核对普通怪随机掉落、胜利页返图入包和跨进程冷读',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 590dabce8「一代1231 31：实战核对普通怪随机掉落、胜利页返图入包和跨进程冷读」整理。提交时间 2026-12-29 09:59:29（上海时间），新增 1 个文件，共 105 行。',
+    highlights: [
+      '新增 tools/check_gen1_static_random_loot.gd。脚本说明写明在空白临时 HOME 下，分别以无头、固定 30 帧的脚本启动 write 和 read 两个进程。',
+      '读取进程会解析核对文件，并要求恢复中断档后回到大地图且内容匹配。写入进程要求没有中断档，也还没有该核对文件。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0955-group-acceptance',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:55：同步分组实走、共享修复与商人候选验收记录',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 e5645b582「一代1231：同步分组实走、共享修复与商人候选验收记录」整理。提交时间 2026-12-29 09:55:39（上海时间），改了 1 个文件，新增 12 行、删除 7 行。截至本次核对，该分支领先远端 36 个提交，尚未推送，远端同名分支仍停在 918ebf093。',
+    highlights: [
+      'docs/GEN1_1231_PROGRESS.md 更新分组状态：02 记为预置剧情研习实战学会吸血，返图核对速查、雷达与名录 1/32 通过；07 记为预置影战后第五只碗、星标冷读和纪念卡导出通过，待自然撤离；16 记为自然航路登船、买卖找回、船位与靠岸通过。',
+      '新增 09:55「00 共享修复与整合核验」：45041d10d 修复首次观星、制标本和两院庆祝动画名；第 30 槽自然档副本初次操作 105→335 G，体检 2/14，重复操作不重复登记。两院 8 个动画片段播放专项通过，未验可见窗口。',
+      '同一节记录 30 以 881f90699 已提交脚本增量整合私有候选，标题读回七件及五把神兵、余额 9539000，预设资格下周目清货清账通过。正式仓库仍未接入，待真实通关继承。',
+      'configs/ 与 json/static/scene/ui/player_manual.json 没有变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0955-field-workbench-yield',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:55：野外工坊按队长地区收益筛选取材点，提示零掉落原因',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 94f78129b「野外工坊按队长地区收益筛选取材点，提示零掉落原因」整理。提交时间 2026-12-29 09:55:29（上海时间），改了 2 个文件，新增 35 行、删除 6 行。',
+    highlights: [
+      '野外工坊指南按战斗队首的等级，结合地区收益判断取材点。注释写明当前配方只使用普通材料，地区收益归零时即使遇到目标怪也不会掉料。',
+      '同池的两张地图等级区间可能不同，零收益地图不能遮住可取材的入口。未配置等级的区域与战斗结算一样，保留正常收益。',
+      '若已查到的地点对当前队长收益为零，提示改为「当前队长在已查到的地点收益为零，换合适等级的队长后再查。」',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0955-postal-milestones',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:55：旧邮路按首次跨档位返回印花奖励，八环去重并防止重领终奖',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 13c2741cc「旧邮路按首次跨档位返回印花奖励，八环去重并防止重领终奖」整理。提交时间 2026-12-29 09:55:27（上海时间），改了 2 个文件，新增 25 行、删除 13 行。',
+    highlights: [
+      '旧邮路交付时，若当前任务已在完成列表中，会清掉进行中的任务编号，并返回 already_completed，不再再次盖章或发放物品。',
+      '里程碑奖励沿用旧档已有印花，仅本次跨过门槛时返回新奖励：跨过 3 枚返回 wpn_mog_bell，跨过 6 枚返回 relic_thief_bracer，跨过 10 枚返回 title_speedy_green_postman。达到 10 枚时仍会打开速度加成。',
+      '八环邮递把旧档里的环号统一成整数，只认 1 到所需环数内的不同编号。终奖 item_postman_ribbon 只在本次首次取得该环且八环已齐时返回。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0955-rest-circle-reload',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:55：大陆休息圈内读档和切队免弹窗，保留步行点按及重新进入',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 3319789cc「大陆休息圈内读档和切队免弹窗，保留步行点按及重新进入」整理。提交时间 2026-12-29 09:55:05（上海时间），改了 2 个文件，新增 7 行、删除 1 行。',
+    highlights: [
+      '回到林地建立玩家后，大陆休整点会忽略初始重叠。注释写明读档及换队回到林地时先交还地图输入，原地点击或重新走入仍可休整。',
+      '点按休整点时，大陆休整点只允许步行交互，与寻路占位规则一致。章节休整点仍按原来的可见地标处理。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0955-gear-slot-focus',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:55：调拨及撤销后恢复原装备部位键盘焦点',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 0fd2060c4「调拨及撤销后恢复原装备部位键盘焦点」整理。提交时间 2026-12-29 09:55:04（上海时间），改了 1 个文件，新增 12 行、删除 2 行。',
+    highlights: [
+      '调拨或撤销后部位按钮会重建。刷新后若当前没有焦点，会把键盘焦点放回原来的装备部位，便于继续选装。',
+      '撤销和调拨成功后的刷新都改走这一步。若刷新后已有焦点，则不改动。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0954-static-battle-settlement',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:54：核验调合扣料、融合授技与战后掉落的跨进程读档和去重',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 3914c003e「一代1231 31：核验调合扣料、融合授技与战后掉落的跨进程读档和去重」整理。提交时间 2026-12-29 09:54:33（上海时间），新增 1 个文件，共 95 行。',
+    highlights: [
+      '新增 tools/check_gen1_static_battle_settlement.gd。脚本说明写明：临时项目用同一独立 HOME 分两次运行，分别执行 write 和 read。',
+      '冷读路径会恢复中断档；写入路径要求空白临时 HOME，并重置运行态后准备调合材料。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0953-academy-first-actions',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:53：修复研习院首次观星与制标本，兼容两院庆祝特效的原始动画名',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 45041d10d「修复研习院首次观星与制标本，兼容两院庆祝特效的原始动画名」整理。提交时间 2026-12-29 09:53:10（上海时间），改了 4 个文件，新增 14 行、删除 6 行。',
+    highlights: [
+      '观星状态读取 charted、标本状态读取 collected 时，原先把缺省空数组写进类型判断，首次没有该字段时判断不成立。现改为检查已保存的值本身是不是数组，不是数组时再补空数组。',
+      '研习院与公会的像素特效若没有 default 动画，会改用导入时的「编号_cast」动画名；两种动画都没有时不播放。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0952-mainline-compass',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:52：主线导航仪显示当前目标与首领等级差，分队接力时先提示换队',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 15ec66aaa「主线导航仪显示当前目标与首领等级差，分队接力时先提示换队」整理。提交时间 2026-12-29 09:52:06（上海时间），改了 1 个文件，新增 31 行、删除 4 行。',
+    highlights: [
+      '主线导航仪新增当前主线目标。注释写明手动翻看其他篇章时仍保留当前目标，等级提示与地图追踪共用出战队伍和首领门槛。已通关或剧情完成时不显示这段目标。',
+      '分队接力且当前篇章队伍等于待切换队伍时，先显示换队提示，避免拿上一队的均级判定下一场战斗。归乡且尚未接取首个任务时，显示对应的主线步骤。',
+      '实时检测改为显示第几章、在队人数、持有金币和是否已通关。原「终局备战核对清单」标题改为「终局备战建议（可勾选，不影响主线推进）」。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0951-academy-registry',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:51：研习院授勋筛选与领奖后即时刷新，按竞速结算名次选择庆祝效果',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 901bd2bb2「研习院授勋筛选与领奖后即时刷新，按竞速结算名次选择庆祝效果」整理。提交时间 2026-12-29 09:51:20（上海时间），改了 2 个文件，新增 6 行、删除 3 行。',
+    highlights: [
+      '授勋面板的按钮闭包会捕获创建时的刷新回调。现先给面板加上 academy_refresh 信号，再让筛选和领奖通过该信号刷新，避免调用空回调。',
+      '竞速结束时的庆祝效果改为读取 player_rank。名次为 1 时播放 fx_confetti_celebrate，否则播放 ui_level_up。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0950-static-settlement',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:50：核验锻造与鉴宝外置表、面板奖励到账和重复领取',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 881f90699「一代1231 31：核验锻造与鉴宝外置表、面板奖励到账和重复领取」整理。提交时间 2026-12-29 09:50:39（上海时间），新增 1 个文件，共 126 行。',
+    highlights: [
+      '新增 tools/check_gen1_static_settlement.gd。脚本说明写明在独立 HOME 的临时项目内以无头脚本运行，只操作进程内旗标和余额。',
+      '脚本会查找面板按钮并触发按下；重复点击检查会模拟排队的第二次点击，用来检验回调自身的去重。用户数据目录不在临时 HOME 下时退出。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0950-ng-plus-slot',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:50：新周目预览绑定原通关槽，换位或替换后拦截旧确认并刷新列表',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 f269df3ab「新周目预览绑定原通关槽，换位或替换后拦截旧确认并刷新列表」整理。提交时间 2026-12-29 09:50:33（上海时间），改了 1 个文件，新增 17 行、删除 2 行。',
+    highlights: [
+      '打开新周目预览时记下原通关槽的位置和记录引用。注释写明预览快照只核对内容，原槽和引用还要防止换位或被同内容副本替换。',
+      '确认时若原位置已越界、该位置不再是原来的记录，或记录内容已不等于预览快照，会取消确认、刷新列表并回到第一条，提示「通关存档已变化，请重新选择」。关闭确认窗时清掉记下的槽位。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0950-search-focus',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:50：修复全域搜索与装备图谱开窗、选行及返回时的键盘焦点',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 1854479a5「修复全域搜索与装备图谱开窗、选行及返回时的键盘焦点」整理。提交时间 2026-12-29 09:50:27（上海时间），改了 2 个文件，新增 39 行、删除 4 行。',
+    highlights: [
+      '装备图谱和全域搜索开窗后把焦点放到搜索框。提交搜索词后，焦点移到第一条仍有效的结果。关窗时，若焦点仍在该层内，则交还原入口。',
+      '重建结果行时，若焦点原本在这些行里，会保留滚动位置并把焦点放回当前选中行；否则滚动回到顶部。注释写明点选行时保留原滚动位置，避免键盘焦点落到底层。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0950-mognet-letter',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:50：旧八环邮递拒绝空地点与未知编号盖章，补回第七封代币数量',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 accbae8f6「旧八环邮递拒绝空地点与未知编号盖章，补回第七封代币数量」整理。提交时间 2026-12-29 09:50:01（上海时间），改了 1 个文件，新增 10 行、删除 8 行。',
+    highlights: [
+      '信件配置为空时返回 letter_not_found。注释写明旧档可能混有其他邮路的编号，空地点不能与缺失的配置相匹配并盖章。',
+      '当前地点为空，或不等于原地点、也不等于世界合并后的备用地点时，返回 wrong_delivery_location。',
+      '信件配置含 token_amount 时，成功结果会带回该代币数量。注释写明第七封以代币数量描述奖励，没有物品编号。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0949-defeat-return',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:49：战败返回只接受进页队伍与遭遇，阻止换档后重复切图',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 8ec995cf5「一代1231 · 战败返回只接受进页队伍与遭遇，阻止换档后重复切图」整理。提交时间 2026-12-29 09:49:51（上海时间），改了 1 个文件，新增 12 行、删除 11 行。',
+    highlights: [
+      '返回确认改为核对接页时记下的队伍、周目和遭遇，不再用按下当时重新读取的队伍和周目。注释写明延迟到达的返回键只能操作进页时的队伍与遭遇，不能借用刚读入的新档。',
+      '回到标题的模式通知之后，若当前模式已不是标题，或已不是进页时的队伍与遭遇，旧败页不再安排一次切图。注释写明模式通知可同步读档或换页。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0948-group-windows',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:48：按用户确认补齐 00–32 窗口，记录自然返图和分组验收',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 5defe049c「一代1231：按用户确认补齐 00–32 窗口，记录自然返图和分组验收」整理。提交时间 2026-12-29 09:48:08（上海时间），改了 2 个文件，新增 8 行。',
+    highlights: [
+      'docs/PROJECT_SCHEDULE.md 新增「一代桌面 · 一代1231 补齐 00–32 分组窗口」：用户确认 00 主窗口统筹，01–32 每组独立对话。原有 4 个窗口按实际任务归入 12、18、30、32，补开其余 28 个窗口。09:46 起覆盖 32 组，沿用两分钟接续、十分钟汇报和 12 月 31 日截止。',
+      'docs/GEN1_1231_PROGRESS.md 新增 09:47 分组窗口记录：32 个分组首次全员运行已核实。07 隔离预置结局页导出两份 1280×800 PNG。30 私有候选已自然返图，正式接入仍待真实通关继承，未直接启用。',
+      '这次没有改分组表的状态行。分组表状态在稍后的 e5645b582 更新。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-0947-wave-gear',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 09:47：八将波间整备加入队员换装与卸装，下一波重算穿戴属性',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 e1f9315af「八将波间整备加入队员换装与卸装，下一波重算穿戴属性」整理。提交时间 2026-12-29 09:47:02（上海时间），改了 1 个文件，新增 107 行、删除 3 行。',
+    highlights: [
+      '换装入口只在八将连战的前七次整备开放。注释写明普通连战、同首领换形和末波均不创建换装入口。',
+      '选项只列出本人符合穿戴资格的装备，并保存原装备，避免确认时替换另一件。确认换装只提交库存交换，不重建当前演员，也不恢复生命或魔力。提示写明下一波重新计算属性。',
+      '若确认时穿戴已变化，提示「穿戴已变化，请重新选择。」并刷新选项。换装失败时提示检查库存、背包容量和穿戴条件。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-0943-wave-intermission',
     version: 'game-2026-12-29',
     date: '2026-12-29',
