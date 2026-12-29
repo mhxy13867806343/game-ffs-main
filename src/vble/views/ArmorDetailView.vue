@@ -80,6 +80,8 @@
             v-for="entry in allArmors"
             :key="entry.id"
             :to="'/vble/armors/' + entry.id"
+            :title="entry.name"
+            :aria-current="entry.id === armor.id ? 'page' : undefined"
             class="p-3 rounded-xl border text-left transition-colors"
             :class="entry.id === armor.id
               ? 'bg-amber-950/50 border-amber-500/40'

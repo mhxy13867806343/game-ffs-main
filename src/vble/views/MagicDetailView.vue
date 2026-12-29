@@ -75,6 +75,8 @@
             v-for="entry in allMagics"
             :key="entry.id"
             :to="'/vble/magic/' + entry.id"
+            :title="entry.name"
+            :aria-current="entry.id === magic.id ? 'page' : undefined"
             class="p-3 rounded-xl border text-left transition-colors"
             :class="entry.id === magic.id
               ? 'bg-purple-950/50 border-purple-500/40'

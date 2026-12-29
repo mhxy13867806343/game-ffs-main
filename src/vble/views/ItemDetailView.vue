@@ -75,6 +75,8 @@
             v-for="entry in allItems"
             :key="entry.id"
             :to="'/vble/items/' + entry.id"
+            :title="entry.name"
+            :aria-current="entry.id === item.id ? 'page' : undefined"
             class="p-3 rounded-xl border text-left transition-colors"
             :class="entry.id === item.id
               ? 'bg-emerald-950/50 border-emerald-500/40'

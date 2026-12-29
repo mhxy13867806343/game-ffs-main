@@ -192,6 +192,8 @@
             v-for="item in siblingScenes"
             :key="item.id"
             :to="'/vble/scenes/' + item.id"
+            :title="item.name"
+            :aria-current="item.id === scene.id ? 'page' : undefined"
             class="p-3 rounded-xl border text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80"
             :class="item.id === scene.id
               ? 'bg-cyan-950/50 border-cyan-500/40'

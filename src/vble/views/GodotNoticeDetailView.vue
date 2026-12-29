@@ -74,6 +74,8 @@
             v-for="item in siblingNotices"
             :key="item.id"
             :to="'/vble/godot-notices/' + item.id"
+            :title="item.title"
+            :aria-current="item.id === notice.id ? 'page' : undefined"
             class="godot-notice-link p-3 rounded-xl border text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400/80"
             :class="item.id === notice.id
               ? 'bg-teal-950/50 border-teal-500/40'

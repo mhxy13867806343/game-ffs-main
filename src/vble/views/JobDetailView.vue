@@ -95,12 +95,14 @@
               v-for="j in jobsList"
               :key="j.id"
               :to="'/vble/jobs/' + j.id"
-              class="p-2 rounded-lg transition-colors flex items-center justify-between text-xs"
+              :title="j.name"
+              :aria-current="j.id === job.id ? 'page' : undefined"
+              class="p-2 rounded-lg transition-colors flex items-center justify-between gap-2 text-xs"
               :class="j.id === job.id
                 ? 'bg-amber-950/60 text-amber-300 border border-amber-500/40'
                 : 'hover:bg-slate-800 text-slate-300 border border-transparent'"
             >
-              <span class="truncate max-w-[180px]">{{ j.name }}</span>
+              <span class="truncate min-w-0 max-w-[180px]">{{ j.name }}</span>
               <span class="text-[10px] text-slate-400 shrink-0">{{ j.crystalName }}</span>
             </router-link>
           </div>
