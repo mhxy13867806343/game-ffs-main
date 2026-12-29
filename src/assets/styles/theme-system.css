@@ -1606,3 +1606,49 @@ header[class~="z-50"] a[href="#/"] [class~="from-blue-500"] > span.tracking-tigh
     border-color: #1d4ed8 !important;
   }
 }
+
+/* 资讯页与职业页：发布前点检发现的按钮及文字对比度修复 */
+.news-page button[class~="from-cyan-500"][class~="to-blue-600"]:not(:disabled),
+.news-page .n-button.n-button--success-type[class~="from-amber-400"][class~="to-emerald-400"]:not(.n-button--secondary):not(.n-button--disabled),
+.news-page .n-button.n-button--info-type[class~="from-emerald-400"][class~="to-cyan-500"]:not(.n-button--secondary):not(.n-button--disabled),
+.jobs-page button[class~="from-purple-600"][class~="via-indigo-600"][class~="to-purple-600"]:not(:disabled) {
+  background-image: none !important;
+  background-color: #1e3a8a !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.news-page button[class~="from-cyan-500"][class~="to-blue-600"]:not(:disabled) span,
+.news-page .n-button.n-button--success-type[class~="from-amber-400"][class~="to-emerald-400"]:not(.n-button--secondary):not(.n-button--disabled) .n-button__content,
+.news-page .n-button.n-button--success-type[class~="from-amber-400"][class~="to-emerald-400"]:not(.n-button--secondary):not(.n-button--disabled) .n-button__icon,
+.news-page .n-button.n-button--success-type[class~="from-amber-400"][class~="to-emerald-400"]:not(.n-button--secondary):not(.n-button--disabled) .n-button__icon span,
+.news-page .n-button.n-button--info-type[class~="from-emerald-400"][class~="to-cyan-500"]:not(.n-button--secondary):not(.n-button--disabled) .n-button__content,
+.news-page .n-button.n-button--info-type[class~="from-emerald-400"][class~="to-cyan-500"]:not(.n-button--secondary):not(.n-button--disabled) .n-button__icon,
+.news-page .n-button.n-button--info-type[class~="from-emerald-400"][class~="to-cyan-500"]:not(.n-button--secondary):not(.n-button--disabled) .n-button__icon span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+@media (prefers-color-scheme: light) {
+  .news-page h1 .n-tag .n-tag__content {
+    color: #1e3a8a !important;
+    -webkit-text-fill-color: #1e3a8a !important;
+  }
+  .news-page .n-button.n-button--warning-type.n-button--block:not(.n-button--secondary):not(.n-button--tertiary):not(.n-button--quaternary):not(.n-button--disabled) {
+    background-color: #fef3c7 !important;
+    color: #78350f !important;
+    -webkit-text-fill-color: #78350f !important;
+  }
+  .news-page .n-button.n-button--warning-type.n-button--block:not(.n-button--secondary):not(.n-button--tertiary):not(.n-button--quaternary):not(.n-button--disabled) .n-button__content {
+    color: #78350f !important;
+    -webkit-text-fill-color: #78350f !important;
+  }
+  .jobs-page .cursor-pointer[class~="bg-slate-950/70"][class~="opacity-75"] {
+    opacity: 1 !important;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .news-page .news-card span[class~="hidden"][class~="sm:inline"][class~="text-slate-700"] {
+    color: #cbd5e1 !important;
+    -webkit-text-fill-color: #cbd5e1 !important;
+  }
+}

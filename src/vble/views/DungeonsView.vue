@@ -3832,6 +3832,9 @@ const getLogClass = (type: string) => {
 }
 
 const handleKeydown = (e: KeyboardEvent) => {
+  const target = e.target
+  if (target instanceof Element && target.closest('input, select, textarea, [contenteditable="true"], [role="combobox"], [role="slider"]')) return
+  if (e.ctrlKey || e.metaKey || e.altKey) return
   if (['ArrowUp', 'KeyW'].includes(e.code)) {
     e.preventDefault()
     movePlayer(-1, 0)
