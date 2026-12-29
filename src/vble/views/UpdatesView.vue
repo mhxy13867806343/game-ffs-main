@@ -223,6 +223,44 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-1203-shadow-retry',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 12:03：登记影乡回到战前实测与两院、存读档整合修复',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 2ceaac5f3「登记影乡回到战前实测与两院、存读档整合修复」整理。提交时间 2026-12-29 12:03:31（上海时间），改了 1 个文件，新增 7 行。',
+    highlights: [
+      '文末新增 12:03「影乡与两院刷新」：00 固定版 e5645b582 继续同档。暗队各 28 级入场，第 28 槽两人黑暗，船舱医务员免费恢复至 387 HP、80 MP，第 29 槽重启后走完影乡两段证言。第 30 槽出战平均 28，挑战需 30。两场实战升至 30，173→508 G，剧毒囊 +2。',
+      '先放弃再学习刃无传承，六项标记和复访禁用通过。寄体战耗尽五份生鱼片后败北。实际点击「回到战前」，返回影乡原节拍，遭遇清空，两人 HP/MP 分别恢复至 386/80、387/80，金币、特种币、背包与正式档摘要均一致。QA 10 BACK VERIFIED 为恢复通过，末尾 FAIL 表示主线战未胜。继续练级备战。',
+      '整合版 380600daf 恢复公会和研习院分类，136→86、160→1；60c8f4fdf 修复补给、津贴和收藏空回调。00 隔离验证补给 +80 G、15 星尘，津贴 +150 G，重复领取被拒，收藏与取消均刷新，子页返回刷新一次，同帧退出不刷新。',
+      'cde8948ef 合入 09 存读档双页改名定位、保留仍有效筛选和提示条避让，两页可立即再次编辑。另有 41dcd927f 工坊追踪缺料、2acc2bb93 面板退场释放回调、f57ee16f1 巡游首领缺省等级缩放。32 报考布牧村已通过，累计 227 站。均未推送。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1201-hub-refresh',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 12:01：修复公会补给、研习院津贴与收藏操作后列表不刷新的问题',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 60c8f4fdf「修复公会补给、研习院津贴与收藏操作后列表不刷新的问题」整理。提交时间 2026-12-29 12:01:49（上海时间），改了 2 个文件，新增 3 行、删除 3 行。',
+    highlights: [
+      '公会大厅的补给操作原先调用 refresh_cb.call()，改为发出 hub_refresh_requested。',
+      '研习院大厅的津贴操作和收藏切换同样由 refresh_cb.call() 改为发出 hub_refresh_requested。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-1156-save-rename',
     version: 'game-2026-12-29',
     date: '2026-12-29',
