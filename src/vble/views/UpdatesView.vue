@@ -223,6 +223,81 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec29-1034-ending-toolbar',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 10:34：固定尾声操作栏，避免片尾结束后继续探索被正文滚动区裁掉',
+    category: 'ui',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 010f1e8dd「固定尾声操作栏，避免片尾结束后继续探索被正文滚动区裁掉」整理。提交时间 2026-12-29 10:34:23（上海时间），改了 1 个文件，新增 7 行、删除 3 行。',
+    highlights: [
+      'ending_page.gd 把尾声正文滚动区和操作按钮放进同一个纵向布局，按钮移出正文滚动区。',
+      '注释写明片尾退场后正文才完成换行，焦点跟随可能把按钮留在裁剪区外，因此底栏独立于正文滚动。',
+      '正文滚动不再跟随焦点，滚动区纵向撑满，横向滚动仍关闭。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1032-merchant-clear-mail',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 10:32：登记商人合入、自然通关继承与二十封邮递验收',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 747b7e33f「一代1231：登记商人合入、自然通关继承与二十封邮递验收」整理。提交时间 2026-12-29 10:32:58（上海时间），改了 1 个文件，新增 16 行、删除 9 行。',
+    highlights: [
+      'docs/GEN1_1231_PROGRESS.md 更新 01、07、09、11、17、25、29、30、32。29 改为 001–020 自然档分段验收通过，共 465 点，未验证单档连续集齐。30 改为 3ce4d528b 已接通三访、七件商品、特种币、装备效果与继承清账，自然三访、七件、首次通关、普通继承及重启冷读通过，余额 10009000 保留。',
+      '新增 10:31 首次通关及继承：第 30 槽星标、通关数 1、继承资格齐全。普通继承仅在测试副本进行，原星标移至第 29 槽，新增第 30 槽二周目。',
+      '3ce4d528b 本地合入 30 全部五份补丁，未纳入本机热更新。29 的 020 在真实星标下领取、交付，实收 1 枚印花、100 点，两端回访不重领。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1031-merchant-seven-offers',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 10:31：接通一代三访商人七件商品、特种币来源、装备效果与新周目清账',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 3ce4d528b「接通一代三访商人七件商品、特种币来源、装备效果与新周目清账」整理。提交时间 2026-12-29 10:31:39（上海时间），改了 18 个文件，新增 866 行、删除 60 行。',
+    highlights: [
+      '正式商品共 7 件：星界代币增幅指环、名刀·正宗真打、地狱断章·极意卷轴、神圣埃癸斯之盾、贤者圣灵之泉、真·彩虹缎带、始源水晶之心。',
+      '固定顺序每次只出售下一件，错过一次来访仍从原来的位次继续。离开提示改为「依次购买，每件限一。离开即收摊。剧情和深渊竞技场可获取特种金币。」',
+      '结果页只读取本场已入账的商人特种币与圣泉。新周目只回收当周目商人系列，不反向修改所选通关档。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-dec29-1027-enemy-list-bottom-padding',
+    version: 'game-2026-12-29',
+    date: '2026-12-29',
+    title: '一代 12-29 10:27：战斗名单按指令层实际底部偏移留白，五行末敌可完整点选',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '✨',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 9eda49031「战斗名单按指令层实际底部偏移留白，五行末敌可完整点选」整理。提交时间 2026-12-29 10:27:06（上海时间），改了 1 个文件，新增 4 行、删除 2 行。',
+    highlights: [
+      'battle_command_view.gd 的底部留白改为取原安全边距与指令根节点实际底部偏移中的较大值。',
+      '注释写明指令根节点贴底时仍有场景偏移，避免末行的鼠标区域越过视口。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-1025-epilogue-south-bridge',
     version: 'game-2026-12-29',
     date: '2026-12-29',
