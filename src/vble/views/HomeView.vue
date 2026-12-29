@@ -3,7 +3,7 @@
     <!-- 顶部单机发布广播条 -->
     <div class="portal-marquee flex items-center justify-between gap-3 px-3 md:px-4 py-2 bg-gradient-to-r from-amber-950/40 via-purple-950/50 to-cyan-950/40 border-y border-amber-500/20 text-xs">
       <div class="flex items-center gap-2 min-w-0 overflow-hidden">
-        <span class="px-2 py-0.5 rounded bg-red-600 text-white font-bold text-[10px] md:text-[11px] animate-pulse flex-shrink-0">RELEASE</span>
+        <span class="home-release-badge px-2 py-0.5 rounded bg-red-600 text-white font-bold text-[10px] md:text-[11px] flex-shrink-0">RELEASE</span>
         <span class="text-amber-300 font-semibold flex-shrink-0">【v2.2.372 全域{{ whitepapersList.length }}卷契约总成版】</span>
         <span class="text-gray-300 truncate text-[11px] md:text-xs">
           【{{ whitepapersList.length }}卷权威白皮书 (VOL.01~VOL.27) × 交互契约沙盘工坊全量打通！五层架构 DAG (L0~L4) 一键双向直达】
