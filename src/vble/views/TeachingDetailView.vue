@@ -95,7 +95,7 @@
             class="p-3 rounded-xl border transition-all"
             :class="t.id === teaching.id ? 'bg-cyan-950/60 border-cyan-500/40 text-cyan-300' : 'bg-slate-950 border-slate-800 hover:border-slate-700'"
           >
-            <router-link :to="'/vble/teachings/' + t.id" class="text-xs font-bold block truncate text-amber-300 mb-1">
+            <router-link :to="'/vble/teachings/' + t.id" :title="t.name" :aria-current="t.id === teaching.id ? 'page' : undefined" class="text-xs font-bold block truncate text-amber-300 mb-1">
               {{ t.name }}
             </router-link>
             <div class="flex justify-between text-[10px] text-slate-400">

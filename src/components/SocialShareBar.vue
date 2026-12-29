@@ -435,7 +435,7 @@ function updateFloatingShare() {
   }
   panelShift.value = shift
 
-  if (!isVbleRoute.value || isManualRoute.value) {
+  if (isManualRoute.value) {
     yielding.value = false
     lift.value = 0
     return
@@ -447,7 +447,7 @@ function updateFloatingShare() {
   const t = trigger.getBoundingClientRect()
   const base = { left: t.left, right: t.right, top: t.top + lift.value, bottom: t.bottom + lift.value }
 
-  const footer = document.querySelector<HTMLElement>('.vble-layout > footer')
+  const footer = document.querySelector<HTMLElement>(isVbleRoute.value ? '.vble-layout > footer' : 'footer')
   if (footer) {
     const f = footer.getBoundingClientRect()
     if (f.height && f.top < base.bottom + 8) {
@@ -458,9 +458,12 @@ function updateFloatingShare() {
   }
 
   const obstacles: ShareBox[] = []
-  const root = document.querySelector('.vble-layout')
+  const root = isVbleRoute.value
+    ? document.querySelector('.vble-layout')
+    : document.querySelector('main') || document.body
   if (root) {
-    for (const el of root.querySelectorAll<HTMLElement>('a, button, input, select, textarea, summary, [role="button"], [role="tab"], .social-share')) {
+    for (const el of root.querySelectorAll<HTMLElement>('a, button, input, select, textarea, summary, [role="button"], [role="link"], [role="tab"], .social-share')) {
+      if (floating.contains(el)) continue
       const r = el.getBoundingClientRect()
       if (!r.width || !r.height || r.bottom < 0 || r.top > window.innerHeight) continue
       if (r.right < base.left - 4 || r.left > base.right + 4) continue
@@ -480,7 +483,7 @@ function updateFloatingShare() {
     }
   }
 
-  const header = document.querySelector<HTMLElement>('.vble-layout > header')
+  const header = document.querySelector<HTMLElement>(isVbleRoute.value ? '.vble-layout > header' : 'header')
   const minTop = (header?.getBoundingClientRect().bottom ?? 0) + 8
   const dockRect = dock?.getBoundingClientRect()
   let chosen: number | null = null

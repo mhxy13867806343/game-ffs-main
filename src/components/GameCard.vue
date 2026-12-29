@@ -19,7 +19,7 @@
       <div class="absolute inset-0 bg-gradient-to-t from-[#121824] via-transparent to-transparent opacity-80"></div>
 
       <!-- 分类标签 -->
-      <div class="absolute top-2.5 right-2.5 bg-black/60 backdrop-blur-md px-2.5 py-0.5 rounded text-xs font-medium text-blue-300 border border-blue-500/20">
+      <div class="home-portal-card-badge absolute top-2.5 right-2.5 bg-black/60 backdrop-blur-md px-2.5 py-0.5 rounded text-xs font-medium text-blue-300 border border-blue-500/20">
         {{ game.category }}
       </div>
     </div>
@@ -77,6 +77,11 @@ function goToGame() {
 @media (prefers-color-scheme: light) {
   .home-portal-card:focus-visible {
     outline-color: #0369a1;
+  }
+  .home-portal-card-badge {
+    background-color: rgba(15, 23, 42, 0.86) !important;
+    color: #f8fafc !important;
+    border-color: rgba(255, 255, 255, 0.24) !important;
   }
 }
 </style>

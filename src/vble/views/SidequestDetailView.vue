@@ -102,12 +102,14 @@
               v-for="q in allSidequests"
               :key="q.id"
               :to="'/vble/sidequests/' + q.id"
-              class="p-2 rounded-lg transition-colors flex items-center justify-between text-xs"
+              :title="q.title"
+              :aria-current="q.id === quest.id ? 'page' : undefined"
+              class="p-2 rounded-lg transition-colors flex items-center justify-between gap-2 text-xs"
               :class="q.id === quest.id
                 ? 'bg-amber-950/60 text-amber-300 border border-amber-500/40'
                 : 'hover:bg-slate-800 text-slate-300 border border-transparent'"
             >
-              <span class="truncate max-w-[180px]">{{ q.title }}</span>
+              <span class="truncate min-w-0 max-w-[180px]">{{ q.title }}</span>
               <span class="text-[10px] text-cyan-300 font-mono shrink-0">{{ q.type }}</span>
             </router-link>
           </div>

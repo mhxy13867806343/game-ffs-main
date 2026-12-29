@@ -517,16 +517,8 @@ const onArticleClick = (event: MouseEvent) => {
 }
 
 
-const matchCount = computed(() => {
-  if (!searchKeyword.value.trim() || !rawMarkdownContent.value) return 0
-  const q = searchKeyword.value.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  const reg = new RegExp(q, 'gi')
-  const matches = rawMarkdownContent.value.match(reg)
-  return matches ? matches.length : 0
-})
-
-const renderedMarkdown = computed(() => {
-  if (!rawMarkdownContent.value) return ''
+const renderedMarkdownResult = computed(() => {
+  if (!rawMarkdownContent.value) return { html: '', count: 0 }
   const anchors = collectHeadingAnchors(rawMarkdownContent.value)
   let html = marked.parse(rawMarkdownContent.value) as string
   let headingIdx = 0
@@ -558,14 +550,21 @@ const renderedMarkdown = computed(() => {
       return crossPortalAfter.value[c]?.[key] ?? null
     }
   })
+  let count = 0
   if (searchKeyword.value.trim()) {
     const q = searchKeyword.value.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
     const reg = new RegExp('(?![^<]*>)(' + q + ')', 'gi')
-    html = html.replace(reg, '<mark class="bg-amber-400 text-slate-950 px-1 py-0.5 rounded font-bold shadow-sm">$1</mark>')
+    html = html.replace(reg, (_m, matched) => {
+      count++
+      return '<mark class="bg-amber-400 text-slate-950 px-1 py-0.5 rounded font-bold shadow-sm">' + matched + '</mark>'
+    })
   }
   html = html.replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi, (m) => '<div class="wp-table-wrap" tabindex="0" role="region" aria-label="白皮书表格，可横向滚动">' + m + '</div>')
-  return html
+  return { html, count }
 })
+
+const matchCount = computed(() => renderedMarkdownResult.value.count)
+const renderedMarkdown = computed(() => renderedMarkdownResult.value.html)
 const docEntryLinks = computed(() => {
   const md = rawMarkdownContent.value
   if (!md) return [] as { href: string; studio: string; shortLabel: string }[]

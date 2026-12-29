@@ -76,6 +76,8 @@
             v-for="item in allVehicles"
             :key="item.id"
             :to="'/vble/vehicles/' + item.id"
+            :title="item.name"
+            :aria-current="item.id === vehicle.id ? 'page' : undefined"
             class="p-3 rounded-xl border text-left transition-colors"
             :class="item.id === vehicle.id
               ? 'bg-cyan-950/50 border-cyan-500/40'
