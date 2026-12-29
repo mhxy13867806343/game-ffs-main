@@ -71,6 +71,7 @@
         <div class="flex flex-wrap items-center gap-2">
           <n-input
             v-model:value="bestiaryChapterFilter"
+            :input-props="{ id: 'monsters-bestiary-chapter-filter', name: 'monsters-bestiary-chapter-filter', 'aria-label': '筛选怪物图鉴编号、名称或卷次' }"
             placeholder="输入 B0029 / 刑天 / 亚马逊 / VOL.22..."
             size="small"
             clearable
