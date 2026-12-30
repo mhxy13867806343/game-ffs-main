@@ -1,7 +1,7 @@
 <template>
   <div class="relative w-full rounded-2xl overflow-hidden border border-[#2a344a] bg-[#070a10] shadow-[0_12px_40px_rgba(0,0,0,0.8)] select-none">
     <!-- Top HUD Bar -->
-    <div class="flex items-center justify-between px-4 py-2 bg-[#0e1422] border-b border-[#1f293d] text-xs font-mono">
+    <div class="flex flex-wrap items-center justify-between gap-y-2 gap-x-4 px-4 py-2 bg-[#0e1422] border-b border-[#1f293d] text-xs font-mono">
       <div class="flex items-center gap-4">
         <div class="flex items-center gap-1.5">
           <span class="text-amber-400 font-bold">机体:</span>
@@ -53,8 +53,11 @@
           <span class="text-white font-bold text-sm">{{ score.toLocaleString() }}</span>
         </div>
         <button
+          type="button"
+          :aria-pressed="soundEnabled"
+          :aria-label="soundEnabled ? '关闭游戏音效' : '开启游戏音效'"
           @click="toggleSound"
-          class="px-2 py-1 rounded bg-[#1e293b] hover:bg-[#2b3a55] text-gray-300 text-[11px] transition-colors"
+          class="px-2 py-1 rounded bg-[#1e293b] hover:bg-[#2b3a55] text-gray-300 text-[11px] transition-colors cursor-pointer"
         >
           {{ soundEnabled ? '🔊 声音 开' : '🔇 声音 关' }}
         </button>
@@ -90,8 +93,13 @@
           <div
             v-for="hero in HERO_CLASSES"
             :key="hero.id"
+            role="button"
+            tabindex="0"
+            :aria-pressed="selectedHeroId === hero.id"
             @click="selectedHeroId = hero.id"
-            class="p-3 rounded-xl border text-left cursor-pointer transition-all duration-200"
+            @keydown.enter.prevent="selectedHeroId = hero.id"
+            @keydown.space.prevent="selectedHeroId = hero.id"
+            class="p-3 rounded-xl border text-left cursor-pointer transition-all duration-200 focus-visible:outline-2 focus-visible:outline-amber-400"
             :class="selectedHeroId === hero.id
               ? 'bg-[#1a253c] border-amber-400 shadow-[0_0_16px_rgba(245,158,11,0.3)] scale-[1.02]'
               : 'bg-[#101726] border-[#222f46] hover:border-gray-500 opacity-80 hover:opacity-100'"
@@ -106,8 +114,9 @@
         </div>
 
         <button
+          type="button"
           @click="startGame"
-          class="px-8 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-gray-950 font-extrabold text-base shadow-[0_4px_20px_rgba(245,158,11,0.4)] transition-all transform hover:scale-105 active:scale-95"
+          class="px-8 py-3 cursor-pointer rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-gray-950 font-extrabold text-base shadow-[0_4px_20px_rgba(245,158,11,0.4)] transition-all transform hover:scale-105 active:scale-95"
         >
           🚀 立即出击起飞
         </button>
@@ -133,8 +142,9 @@
           <div><span class="text-gray-400">擦弹次数:</span> <span class="text-pink-400 font-bold ml-1">{{ grazeCount }}</span></div>
         </div>
         <button
+          type="button"
           @click="restartGame"
-          class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 text-white font-bold shadow-lg hover:scale-105 transition-transform"
+          class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-red-600 cursor-pointer to-amber-600 text-white font-bold shadow-lg hover:scale-105 transition-transform"
         >
           🔄 重新出击
         </button>
@@ -165,13 +175,14 @@
 
         <div class="flex gap-4">
           <button
+            type="button"
             @click="restartGame"
-            class="px-6 py-2.5 rounded-xl bg-[#1e293b] text-gray-200 hover:bg-[#2c3c56] font-semibold text-sm transition-colors"
+            class="px-6 py-2.5 rounded-xl bg-[#1e293b] cursor-pointer text-gray-200 hover:bg-[#2c3c56] font-semibold text-sm transition-colors"
           >
             🔄 再次挑战
           </button>
           <router-link
-            to="/stages"
+            to="/feather/stages"
             class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-gray-950 hover:from-emerald-400 hover:to-teal-400 font-bold text-sm shadow-lg transition-transform hover:scale-105"
           >
             🗺️ 查看后续 7 章节关卡
@@ -193,40 +204,60 @@
       <div class="flex items-center gap-2">
         <span class="text-gray-400 font-medium">战机操作面板:</span>
         <button
+          type="button"
+          aria-label="向左移动"
+          title="向左移动"
           @mousedown="keys.ArrowLeft = true"
           @mouseup="keys.ArrowLeft = false"
+          @mouseleave="keys.ArrowLeft = false"
           @touchstart.prevent="keys.ArrowLeft = true"
           @touchend.prevent="keys.ArrowLeft = false"
-          class="w-8 h-8 rounded bg-[#182338] hover:bg-[#253554] active:bg-amber-600 text-white flex items-center justify-center font-bold border border-[#2a3854]"
+          @touchcancel.prevent="keys.ArrowLeft = false"
+          class="w-8 h-8 rounded bg-[#182338] hover:bg-[#253554] active:bg-amber-600 text-white flex items-center justify-center font-bold border border-[#2a3854] cursor-pointer"
         >
           ←
         </button>
         <div class="flex flex-col gap-1">
           <button
+            type="button"
+            aria-label="向上移动"
+            title="向上移动"
             @mousedown="keys.ArrowUp = true"
             @mouseup="keys.ArrowUp = false"
+            @mouseleave="keys.ArrowUp = false"
             @touchstart.prevent="keys.ArrowUp = true"
             @touchend.prevent="keys.ArrowUp = false"
-            class="w-8 h-8 rounded bg-[#182338] hover:bg-[#253554] active:bg-amber-600 text-white flex items-center justify-center font-bold border border-[#2a3854]"
+            @touchcancel.prevent="keys.ArrowUp = false"
+            class="w-8 h-8 rounded bg-[#182338] hover:bg-[#253554] active:bg-amber-600 text-white flex items-center justify-center font-bold border border-[#2a3854] cursor-pointer"
           >
             ↑
           </button>
           <button
+            type="button"
+            aria-label="向下移动"
+            title="向下移动"
             @mousedown="keys.ArrowDown = true"
             @mouseup="keys.ArrowDown = false"
+            @mouseleave="keys.ArrowDown = false"
             @touchstart.prevent="keys.ArrowDown = true"
             @touchend.prevent="keys.ArrowDown = false"
-            class="w-8 h-8 rounded bg-[#182338] hover:bg-[#253554] active:bg-amber-600 text-white flex items-center justify-center font-bold border border-[#2a3854]"
+            @touchcancel.prevent="keys.ArrowDown = false"
+            class="w-8 h-8 rounded bg-[#182338] hover:bg-[#253554] active:bg-amber-600 text-white flex items-center justify-center font-bold border border-[#2a3854] cursor-pointer"
           >
             ↓
           </button>
         </div>
         <button
+          type="button"
+          aria-label="向右移动"
+          title="向右移动"
           @mousedown="keys.ArrowRight = true"
           @mouseup="keys.ArrowRight = false"
+          @mouseleave="keys.ArrowRight = false"
           @touchstart.prevent="keys.ArrowRight = true"
           @touchend.prevent="keys.ArrowRight = false"
-          class="w-8 h-8 rounded bg-[#182338] hover:bg-[#253554] active:bg-amber-600 text-white flex items-center justify-center font-bold border border-[#2a3854]"
+          @touchcancel.prevent="keys.ArrowRight = false"
+          class="w-8 h-8 rounded bg-[#182338] hover:bg-[#253554] active:bg-amber-600 text-white flex items-center justify-center font-bold border border-[#2a3854] cursor-pointer"
         >
           →
         </button>
@@ -234,15 +265,20 @@
 
       <div class="flex items-center gap-2">
         <button
+          type="button"
+          aria-label="持续开火射击"
           @mousedown="keys.KeyZ = true"
           @mouseup="keys.KeyZ = false"
+          @mouseleave="keys.KeyZ = false"
           @touchstart.prevent="keys.KeyZ = true"
           @touchend.prevent="keys.KeyZ = false"
-          class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-bold shadow transition-colors flex items-center gap-1"
+          @touchcancel.prevent="keys.KeyZ = false"
+          class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-bold shadow transition-colors flex items-center gap-1 cursor-pointer"
         >
           🔫 开火 (Fire)
         </button>
         <button
+          type="button"
           @click="triggerOverload"
           :disabled="overloadGauge < 100"
           class="px-4 py-2 rounded-lg font-bold shadow transition-all flex items-center gap-1"
@@ -253,8 +289,10 @@
           ⚡ 超载爆发 (Overload)
         </button>
         <button
+          type="button"
+          :aria-pressed="focusMode"
           @click="toggleFocusMode"
-          class="px-3 py-2 rounded-lg border text-gray-300 text-xs transition-colors"
+          class="px-3 py-2 rounded-lg border text-gray-300 text-xs transition-colors cursor-pointer"
           :class="focusMode ? 'bg-cyan-900 border-cyan-400 text-cyan-200' : 'bg-[#182235] border-[#293754]'"
         >
           🎯 精准模式: {{ focusMode ? 'ON' : 'OFF' }}

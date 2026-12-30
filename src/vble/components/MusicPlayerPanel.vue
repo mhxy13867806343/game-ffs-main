@@ -282,7 +282,7 @@
             <span class="w-6 text-center text-[11px] font-mono" :class="i === player.currentIndex ? 'text-cyan-300' : 'text-gray-500'">
               {{ i === player.currentIndex && player.isPlaying ? '🔊' : i + 1 }}
             </span>
-            <div class="min-w-0 flex-1" role="button" tabindex="0"
+            <div class="min-w-0 flex-1 focus-visible:outline-2 focus-visible:outline-cyan-400 focus-visible:rounded" role="button" tabindex="0"
                 @keydown.enter.self.prevent="player.playIndex(i)"
                 @keydown.space.self.prevent
                 @keyup.space.self.prevent="player.playIndex(i)">

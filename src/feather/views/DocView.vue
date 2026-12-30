@@ -18,8 +18,10 @@
         <!-- Search filter with match count -->
         <div class="relative">
           <input
+            id="feather-doc-search"
             v-model="searchQuery"
             type="text"
+            aria-label="检索裂空之羽策划文档关键词"
             placeholder="检索文档关键词 (如: 擦弹, 赤鳍巨鲸, 掉落)..."
             class="bg-[#101726] border border-[#22314a] focus:border-amber-400 text-white placeholder-gray-500 text-xs px-3.5 py-2 pr-20 rounded-xl outline-none w-64 transition-colors"
           />
@@ -33,10 +35,12 @@
         </div>
 
         <!-- 字号排版切换 -->
-        <div class="flex items-center bg-[#101726] border border-[#22314a] rounded-xl p-1 gap-1 text-xs">
+        <div class="flex items-center bg-[#101726] border border-[#22314a] rounded-xl p-1 gap-1 text-xs" role="group" aria-label="文档字号排版切换">
           <button
             type="button"
-            class="px-2 py-1 rounded-lg text-xs transition-colors"
+            :aria-pressed="fontSizeLevel === 'small'"
+            aria-label="紧凑排版"
+            class="px-2 py-1 rounded-lg text-xs transition-colors cursor-pointer"
             :class="fontSizeLevel === 'small' ? 'bg-amber-400 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
             @click="fontSizeLevel = 'small'"
             title="紧凑排版"
@@ -45,7 +49,9 @@
           </button>
           <button
             type="button"
-            class="px-2 py-1 rounded-lg text-xs transition-colors"
+            :aria-pressed="fontSizeLevel === 'normal'"
+            aria-label="标准排版"
+            class="px-2 py-1 rounded-lg text-xs transition-colors cursor-pointer"
             :class="fontSizeLevel === 'normal' ? 'bg-amber-400 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
             @click="fontSizeLevel = 'normal'"
             title="标准排版"
@@ -54,7 +60,9 @@
           </button>
           <button
             type="button"
-            class="px-2 py-1 rounded-lg text-xs transition-colors"
+            :aria-pressed="fontSizeLevel === 'large'"
+            aria-label="放大排版"
+            class="px-2 py-1 rounded-lg text-xs transition-colors cursor-pointer"
             :class="fontSizeLevel === 'large' ? 'bg-amber-400 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
             @click="fontSizeLevel = 'large'"
             title="放大排版"
@@ -97,6 +105,7 @@
         </div>
         <button
           type="button"
+          :aria-expanded="mobileTocOpen"
           class="px-2.5 py-1 rounded bg-[#141e30] text-amber-300 border border-[#263753] font-mono cursor-pointer"
           @click="mobileTocOpen = !mobileTocOpen"
         >
@@ -105,8 +114,10 @@
       </div>
       <div v-if="mobileTocOpen" class="space-y-2 pt-2 border-t border-[#1b273e]">
         <input
+          id="feather-doc-mobile-toc-filter"
           v-model="tocFilterQuery"
           type="text"
+          aria-label="过滤移动端文档目录章节"
           placeholder="过滤章节标题..."
           class="w-full bg-[#101726] border border-[#22314a] focus:border-amber-400 text-white placeholder-gray-500 text-xs px-3 py-1.5 rounded-lg outline-none"
         />
@@ -115,6 +126,7 @@
             v-for="item in filteredTocList"
             :key="item.id"
             type="button"
+            :aria-current="activeTocId === item.id ? 'location' : undefined"
             class="w-full text-left block py-1 px-2 rounded hover:bg-white/5 transition-colors truncate cursor-pointer"
             :class="[
               activeTocId === item.id ? 'bg-amber-500/20 text-amber-300 font-bold' : '',
@@ -140,8 +152,10 @@
           <span class="text-[10px] font-mono text-gray-400">{{ filteredTocList.length }} 节</span>
         </div>
         <input
+          id="feather-doc-sidebar-toc-filter"
           v-model="tocFilterQuery"
           type="text"
+          aria-label="检索侧边栏文档目录章节"
           placeholder="检索目录章节..."
           class="w-full bg-[#101726] border border-[#22314a] focus:border-amber-400 text-white placeholder-gray-500 text-xs px-2.5 py-1.5 rounded-lg outline-none transition-colors"
         />
@@ -150,6 +164,7 @@
             v-for="item in filteredTocList"
             :key="item.id"
             type="button"
+            :aria-current="activeTocId === item.id ? 'location' : undefined"
             class="w-full text-left block py-1 px-2 rounded hover:bg-white/5 transition-colors truncate cursor-pointer"
             :class="[
               activeTocId === item.id ? 'bg-amber-500/20 text-amber-300 font-bold border-l-2 border-amber-400' : '',

@@ -17,8 +17,13 @@
       <div
         v-for="hero in HERO_CLASSES"
         :key="hero.id"
+        role="button"
+        tabindex="0"
+        :aria-pressed="activeHeroId === hero.id"
         @click="activeHeroId = hero.id"
-        class="p-5 rounded-2xl border cursor-pointer transition-all duration-200"
+        @keydown.enter.prevent="activeHeroId = hero.id"
+        @keydown.space.prevent="activeHeroId = hero.id"
+        class="p-5 rounded-2xl border cursor-pointer transition-all duration-200 focus-visible:outline-2 focus-visible:outline-amber-400"
         :class="activeHeroId === hero.id
           ? 'bg-[#152035] border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.25)] scale-[1.02]'
           : 'bg-[#0e1625] border-[#1e2a42] hover:border-gray-600 opacity-80 hover:opacity-100'"

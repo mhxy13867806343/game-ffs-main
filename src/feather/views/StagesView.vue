@@ -12,19 +12,34 @@
 
       <!-- Filters & Search -->
       <div class="flex flex-wrap items-center gap-3">
-        <input
-          v-model="searchKey"
-          type="text"
-          placeholder="搜索关卡名称、Boss 或掉落..."
-          class="bg-[#101726] border border-[#22314a] focus:border-amber-400 text-white placeholder-gray-500 text-xs px-3.5 py-2 rounded-xl outline-none w-64 transition-colors"
-        />
+        <div class="relative">
+          <input
+            id="feather-stage-search"
+            v-model="searchKey"
+            type="text"
+            aria-label="搜索关卡名称、Boss 或掉落"
+            placeholder="搜索关卡名称、Boss 或掉落..."
+            class="bg-[#101726] border border-[#22314a] focus:border-amber-400 text-white placeholder-gray-500 text-xs px-3.5 py-2 pr-8 rounded-xl outline-none w-64 transition-colors"
+          />
+          <button
+            v-if="searchKey"
+            type="button"
+            aria-label="清空关卡搜索关键词"
+            @click="searchKey = ''"
+            class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white text-xs px-1 cursor-pointer bg-transparent border-0"
+          >
+            ✕
+          </button>
+        </div>
 
-        <div class="flex bg-[#101726] border border-[#22314a] p-1 rounded-xl text-xs">
+        <div class="flex bg-[#101726] border border-[#22314a] p-1 rounded-xl text-xs" role="group" aria-label="关卡类型筛选">
           <button
             v-for="type in filterTypes"
             :key="type.value"
+            type="button"
+            :aria-pressed="selectedType === type.value"
             @click="selectedType = type.value"
-            class="px-3 py-1 rounded-lg transition-colors"
+            class="px-3 py-1 rounded-lg transition-colors cursor-pointer"
             :class="selectedType === type.value ? 'bg-amber-500 text-gray-950 font-bold' : 'text-gray-400 hover:text-white'"
           >
             {{ type.label }}
@@ -34,12 +49,14 @@
     </div>
 
     <!-- Chapter Selector Tabs -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 mb-8">
+    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 mb-8" role="group" aria-label="主线章节切换">
       <button
         v-for="ch in CHAPTERS_DATA"
         :key="ch.id"
+        type="button"
+        :aria-pressed="activeChapterId === ch.id"
         @click="activeChapterId = ch.id"
-        class="p-3 rounded-xl border text-left transition-all flex flex-col justify-between"
+        class="p-3 rounded-xl border text-left transition-all flex flex-col justify-between cursor-pointer"
         :class="activeChapterId === ch.id
           ? 'bg-[#152035] border-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.25)] scale-[1.02]'
           : 'bg-[#0e1524] border-[#1f2a40] hover:border-gray-600 opacity-80 hover:opacity-100'"
