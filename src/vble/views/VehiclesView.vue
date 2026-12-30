@@ -132,7 +132,7 @@
           </h2>
         </div>
         <div class="flex flex-wrap gap-1.5">
-          <button
+          <button :aria-pressed="vol06StudioTab === 'matrix'"
             type="button"
             class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
             :class="vol06StudioTab === 'matrix' ? 'bg-amber-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
@@ -140,7 +140,7 @@
           >
             🗺️ {{ vol06VehicleSheet.length }} 项载具参数与 9×7 地形矩阵 (§5)
           </button>
-          <button
+          <button :aria-pressed="vol06StudioTab === 'landing'"
             type="button"
             class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
             :class="vol06StudioTab === 'landing' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
@@ -202,7 +202,7 @@
             <tbody>
               <tr v-for="row in vol06TerrainMatrix" :key="row.terrain" class="border-b border-slate-900/80">
                 <td class="py-1.5 text-left font-sans font-bold text-gray-200">{{ row.terrain }}</td>
-                <td v-for="(cell, idx) in row.cells" :key="idx" :class="cell.startsWith('●') ? 'text-emerald-400 font-bold' : cell.startsWith('○') ? 'text-amber-300' : 'text-rose-400/70'">
+                <td v-for="(cell, idx) in row.cells" :key="idx" :class="cell.startsWith('●') ? 'text-emerald-400 font-bold' : cell.startsWith('○') ? 'text-amber-300' : 'text-rose-300'">
                   {{ cell }}
                 </td>
               </tr>
@@ -294,7 +294,7 @@
             <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1.5">
               <div class="font-bold text-lime-200">VH-01 骑乘期间 0 次随机遇敌</div>
               <div class="flex flex-wrap gap-1">
-                <button v-for="v in vh01Vehicles" :key="v.name" type="button" class="px-1.5 py-0.5 rounded border cursor-pointer" :class="vh01Pick === v.name ? 'bg-lime-500 text-slate-950 border-lime-400 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="vh01Select(v.name)">{{ v.name }}</button>
+                <button :aria-pressed="vh01Pick === v.name" v-for="v in vh01Vehicles" :key="v.name" type="button" class="px-1.5 py-0.5 rounded border cursor-pointer" :class="vh01Pick === v.name ? 'bg-lime-500 text-slate-950 border-lime-400 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="vh01Select(v.name)">{{ v.name }}</button>
               </div>
               <div class="flex flex-wrap gap-1.5">
                 <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/30 text-lime-100 cursor-pointer" @click="vh01Move(1)">移动 1 步</button>
@@ -397,7 +397,7 @@
         <div class="p-3 rounded-lg bg-slate-950/85 border border-emerald-500/30 space-y-2 text-xs" data-vol06-dungeon-completion-calc>
           <div class="font-bold text-emerald-300 text-sm">🧭 §3.2 地宫完成度公式推演（展示台）</div>
           <div class="font-mono text-cyan-200 text-[11px]">Dungeon Completion = (Opened Chests + Discovered Secret Rooms) / (Total Chests + Total Secret Rooms) × 100%</div>
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+          <div class="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-4 gap-2">
             <label for="vehicles-dc06-opened" class="space-y-0.5"><span class="text-gray-400">Opened Chests</span><input id="vehicles-dc06-opened" name="vehicles-dc06-opened" v-model.number="dc06Opened" type="number" min="0" aria-label="Opened Chests" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200" /></label>
             <label for="vehicles-dc06-secret" class="space-y-0.5"><span class="text-gray-400">Discovered Secret Rooms</span><input id="vehicles-dc06-secret" name="vehicles-dc06-secret" v-model.number="dc06Secret" type="number" min="0" aria-label="Discovered Secret Rooms" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200" /></label>
             <label for="vehicles-dc06-total-chests" class="space-y-0.5"><span class="text-gray-400">Total Chests</span><input id="vehicles-dc06-total-chests" name="vehicles-dc06-total-chests" v-model.number="dc06TotalChests" type="number" min="0" aria-label="Total Chests" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200" /></label>
@@ -597,13 +597,13 @@
       >
         <div class="space-y-3.5">
           <!-- 卡片头部 -->
-          <div class="flex items-start justify-between gap-2">
-            <div>
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="min-w-0 flex-1">
               <div class="flex items-center gap-2">
-                <span class="text-2xl">{{ getVehicleIcon(veh.id) }}</span>
-                <h3 class="font-bold text-base text-cyan-300">{{ veh.name }}</h3>
+                <span class="text-2xl shrink-0">{{ getVehicleIcon(veh.id) }}</span>
+                <h3 class="font-bold text-base text-cyan-300 min-w-0 break-words">{{ veh.name }}</h3>
               </div>
-              <div class="flex items-center gap-2 mt-1">
+              <div class="flex flex-wrap items-center gap-2 mt-1">
                 <n-tag size="tiny" :type="getTypeTag(veh.type)">{{ veh.type }}</n-tag>
                 <span class="text-[11px] text-gray-400 font-mono">ID: {{ veh.id }}</span>
               </div>
@@ -625,7 +625,7 @@
           <p class="text-xs text-gray-400 leading-relaxed">{{ veh.desc }}</p>
 
           <!-- 背景典故 -->
-          <div v-if="veh.lore" class="text-[11px] text-purple-300/80 italic border-l-2 border-purple-500/40 pl-2.5">
+          <div v-if="veh.lore" class="text-[11px] text-purple-300 italic border-l-2 border-purple-500/40 pl-2.5">
             "{{ veh.lore }}"
           </div>
         </div>
@@ -633,17 +633,17 @@
         <!-- 底部快捷载入按钮 -->
         <div class="pt-4 mt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 flex-wrap">
           <span class="text-[11px] text-gray-500">分类: {{ veh.category }}</span>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <router-link custom :to="'/vble/vehicles/' + veh.id" v-slot="{ href, navigate, isExactActive }">
-              <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" round secondary type="info" class="vble-nav-link">
+              <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" round secondary type="info" class="vble-nav-link" :aria-label="'打开载具档案：' + veh.name">
                 独立档案 →
               </n-button>
             </router-link>
-            <button
+            <button :aria-pressed="selectedVehicleId === veh.id"
               type="button"
               class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1"
               :class="selectedVehicleId === veh.id ? 'bg-amber-400 text-slate-950 font-bold shadow-md' : 'bg-slate-800 text-amber-300 hover:bg-slate-750 border border-slate-700'"
-              @click="selectForSimulation(veh.id)"
+              :aria-label="'将 ' + veh.name + ' 载入巡航沙盘'" @click="selectForSimulation(veh.id)"
             >
               <span>{{ selectedVehicleId === veh.id ? '✓ 正在推演' : '🚀 载入巡航沙盘' }}</span>
             </button>
@@ -652,11 +652,17 @@
       </div>
     </div>
 
+    <div v-if="filteredVehicles.length === 0" role="status" class="col-span-full p-6 text-center rounded-xl border border-slate-700 bg-slate-900/80">
+      <p class="text-sm text-gray-200">当前分类下暂无载具，可返回全部分类继续浏览。</p>
+      <div class="mt-3 flex flex-wrap justify-center gap-2">
+        <button type="button" class="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-sm text-gray-200 hover:border-cyan-400 cursor-pointer" @click="activeCategory = 'all'">查看全部载具</button>
+      </div>
+    </div>
     <!-- 核心推演工坊：全地形大世界航行与动力推演沙盘 -->
     <div id="vehicle-studio" class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#0f1320] via-[#14192a] to-[#0d101a] border border-amber-500/40 shadow-[0_0_30px_rgba(245,158,11,0.15)] space-y-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
         <div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
               CRUISING SIMULATION STUDIO
             </span>
@@ -669,7 +675,7 @@
           </p>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <n-button size="small" secondary type="warning" @click="resetStudioParams">
             重置参数
           </n-button>
@@ -690,7 +696,7 @@
           <div class="space-y-3 text-xs">
             <div>
               <label class="text-gray-400 block mb-1">选定当前载具 (Current Vehicle)</label>
-              <n-select
+              <n-select id="vehicles-selected-vehicle-id" name="vehicles-selected-vehicle-id" v-control-id v-control-label="'选定当前载具 (Current Vehicle)'"
                 v-model:value="selectedVehicleId"
                 :options="vehicleSelectOptions"
                 size="small"
@@ -702,7 +708,7 @@
                 <span>巡航推进输出 (Throttle Output):</span>
                 <span class="font-mono text-amber-400 font-bold text-sm">{{ throttlePercent }}%</span>
               </div>
-              <n-slider v-model:value="throttlePercent" :min="20" :max="150" :step="5" />
+              <n-slider id="vehicles-throttle-percent" name="vehicles-throttle-percent" v-control-id v-control-label="'巡航推进输出 (Throttle Output)'" v-model:value="throttlePercent" :min="20" :max="150" :step="5" />
             </div>
 
             <div>
@@ -710,17 +716,17 @@
                 <span>魔导以太 / 饲料燃料储备:</span>
                 <span class="font-mono text-cyan-400 font-bold">{{ fuelReserve }}%</span>
               </div>
-              <n-slider v-model:value="fuelReserve" :min="0" :max="100" :step="5" />
+              <n-slider id="vehicles-fuel-reserve" name="vehicles-fuel-reserve" v-control-id v-control-label="'魔导以太 / 饲料燃料储备'" v-model:value="fuelReserve" :min="0" :max="100" :step="5" />
             </div>
 
             <div class="pt-2 border-t border-slate-800 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">携带【基萨尔野菜】(唤醒胖陆行鸟):</span>
-                <n-switch v-model:value="hasGhisahlGreens" size="small" />
+                <n-switch id="vehicles-has-ghisahl-greens" name="vehicles-has-ghisahl-greens" aria-label="携带【基萨尔野菜】(唤醒胖陆行鸟)" v-model:value="hasGhisahlGreens" size="small" />
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">装备【飞空艇反引力共振仪】:</span>
-                <n-switch v-model:value="hasAntigravityModule" size="small" />
+                <n-switch id="vehicles-has-antigravity-module" name="vehicles-has-antigravity-module" aria-label="装备【飞空艇反引力共振仪】" v-model:value="hasAntigravityModule" size="small" />
               </div>
             </div>
           </div>
@@ -735,7 +741,7 @@
           <div class="space-y-3 text-xs">
             <div>
               <label class="text-gray-400 block mb-1">出发航行海陆空区域 (Origin Sector)</label>
-              <n-select
+              <n-select id="vehicles-origin-sector" name="vehicles-origin-sector" v-control-id v-control-label="'出发航行海陆空区域 (Origin Sector)'"
                 v-model:value="originSector"
                 :options="sectorOptions"
                 size="small"
@@ -744,7 +750,7 @@
 
             <div>
               <label class="text-gray-400 block mb-1">目标着陆地貌 (Destination Terrain)</label>
-              <n-select
+              <n-select id="vehicles-target-terrain" name="vehicles-target-terrain" v-control-id v-control-label="'目标着陆地貌 (Destination Terrain)'"
                 v-model:value="targetTerrain"
                 :options="terrainOptions"
                 size="small"
@@ -753,7 +759,7 @@
 
             <div>
               <label class="text-gray-400 block mb-1">恶劣天候与洋流障碍 (Hazard)</label>
-              <n-select
+              <n-select id="vehicles-weather-hazard" name="vehicles-weather-hazard" v-control-id v-control-label="'恶劣天候与洋流障碍 (Hazard)'"
                 v-model:value="weatherHazard"
                 :options="hazardOptions"
                 size="small"
@@ -763,11 +769,11 @@
             <div class="pt-2 border-t border-slate-800 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">目标存在沉没海沟 (深渊潜水艇专属):</span>
-                <n-switch v-model:value="isSubmarineTrench" size="small" />
+                <n-switch id="vehicles-is-submarine-trench" name="vehicles-is-submarine-trench" aria-label="目标存在沉没海沟 (深渊潜水艇专属)" v-model:value="isSubmarineTrench" size="small" />
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">处于双月引力圈 (红月/青之月):</span>
-                <n-switch v-model:value="isLunarOrbit" size="small" />
+                <n-switch id="vehicles-is-lunar-orbit" name="vehicles-is-lunar-orbit" aria-label="处于双月引力圈 (红月/青之月)" v-model:value="isLunarOrbit" size="small" />
               </div>
             </div>
           </div>
@@ -869,7 +875,7 @@
     <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#1a1506] via-[#14120a] to-[#0c0e18] border border-amber-500/40 shadow-[0_0_35px_rgba(245,158,11,0.2)] space-y-6">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-amber-950 pb-5">
         <div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
               CHOCOBO BREEDING MATRIX
             </span>
@@ -1275,10 +1281,10 @@
           <span class="text-xs text-gray-400 font-mono">已选: {{ currentWarpDest.name }}</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div
+          <div role="button" tabindex="0" @keydown.enter.self.prevent="selectedWarpDestId = dest.id" @keydown.space.self.prevent="selectedWarpDestId = dest.id" :aria-pressed="selectedWarpDestId === dest.id"
             v-for="dest in warpDestinations"
             :key="dest.id"
-            class="p-4 rounded-xl border transition-all cursor-pointer bg-slate-900/80 hover:scale-[1.01]"
+            class="keyboard-select-card p-4 rounded-xl border transition-all cursor-pointer bg-slate-900/80 hover:scale-[1.01]"
             :class="selectedWarpDestId === dest.id ? 'border-indigo-400 bg-indigo-950/40 shadow-[0_0_15px_rgba(99,102,241,0.3)] ring-1 ring-indigo-400/50' : 'border-slate-800 hover:border-slate-700'"
             @click="selectedWarpDestId = dest.id"
           >
@@ -1388,10 +1394,10 @@
           </span>
 
           <div class="space-y-2.5">
-            <div
+            <div role="button" tabindex="0" @keydown.enter.self.prevent="selectedNavigatorId = nav.id" @keydown.space.self.prevent="selectedNavigatorId = nav.id" :aria-pressed="selectedNavigatorId === nav.id"
               v-for="nav in warpNavigators"
               :key="nav.id"
-              class="p-2.5 rounded-lg border transition-all cursor-pointer flex items-start gap-2.5"
+              class="keyboard-select-card p-2.5 rounded-lg border transition-all cursor-pointer flex items-start gap-2.5"
               :class="selectedNavigatorId === nav.id ? 'border-cyan-400 bg-cyan-950/30 ring-1 ring-cyan-400/40' : 'border-slate-800 bg-slate-950 hover:border-slate-700'"
               @click="selectedNavigatorId = nav.id"
             >
@@ -1542,10 +1548,10 @@
           <span class="text-xs font-mono text-gray-400">当前工况：{{ currentOverdriveMode.name }} ({{ currentOverdriveMode.subtitle }})</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div
+          <div role="button" tabindex="0" @keydown.enter.self.prevent="selectOverdriveMode(mode.id)" @keydown.space.self.prevent="selectOverdriveMode(mode.id)" :aria-pressed="selectedOverdriveModeId === mode.id"
             v-for="mode in overdriveModesList"
             :key="mode.id"
-            class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
+            class="keyboard-select-card p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
             :class="selectedOverdriveModeId === mode.id
               ? 'bg-amber-950/40 border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.3)] ring-1 ring-amber-400'
               : 'bg-slate-900/70 border-slate-800 hover:border-slate-700'"
@@ -1691,7 +1697,7 @@
             <span>热失控风险 {{ Math.max(0, 100 - engineCoreStabilityPercent).toFixed(0) }}%</span>
           </div>
         </div>
-        <div class="flex items-center gap-3 shrink-0">
+        <div class="flex flex-wrap items-center gap-3 min-w-0 max-w-full lg:shrink-0">
           <label class="flex items-center gap-2 cursor-pointer text-xs text-gray-300 select-none">
             <input id="vehicles-cryo-coolant" name="vehicles-cryo-coolant" v-model="enableCryoCoolantInjection" type="checkbox" class="accent-amber-400 rounded cursor-pointer" />
             <span>开启以太深冷液氮注入 (Cryo Injection, 热稳态 +25%)</span>
@@ -1834,10 +1840,10 @@
           <span class="text-xs text-gray-400">选择天体引力捕获与轨道突防策略</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div
+          <div role="button" tabindex="0" @keydown.enter.self.prevent="selectedManeuverId = m.id" @keydown.space.self.prevent="selectedManeuverId = m.id" :aria-pressed="selectedManeuverId === m.id"
             v-for="m in orbitalManeuversList"
             :key="m.id"
-            class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
+            class="keyboard-select-card p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
             :class="selectedManeuverId === m.id ? `${m.color} ring-2 ring-purple-400 shadow-[0_0_20px_rgba(168,85,247,0.3)]` : 'border-slate-800 bg-slate-950/60 hover:border-slate-700'"
             @click="selectedManeuverId = m.id"
           >
@@ -1871,7 +1877,7 @@
                 <span>近拱点轨道高度 (Periapsis Altitude)</span>
                 <span class="font-mono font-bold text-purple-400">{{ orbitalAltitudeKm.toLocaleString() }} km</span>
               </div>
-              <n-slider v-model:value="orbitalAltitudeKm" :min="200" :max="50000" :step="200" />
+              <n-slider id="vehicles-orbital-altitude-km" name="vehicles-orbital-altitude-km" v-control-id v-control-label="'近拱点轨道高度 (Periapsis Altitude)'" v-model:value="orbitalAltitudeKm" :min="200" :max="50000" :step="200" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>200 km (低轨掠日)</span>
                 <span>3,800 km (标准弹弓)</span>
@@ -1884,7 +1890,7 @@
                 <span>天体引力井常数 (Gravity Well Intensity)</span>
                 <span class="font-mono font-bold text-amber-400">{{ gravityWellIntensity.toFixed(1) }} G</span>
               </div>
-              <n-slider v-model:value="gravityWellIntensity" :min="0.5" :max="10.0" :step="0.1" />
+              <n-slider id="vehicles-gravity-well-intensity" name="vehicles-gravity-well-intensity" v-control-id v-control-label="'天体引力井常数 (Gravity Well Intensity)'" v-model:value="gravityWellIntensity" :min="0.5" :max="10.0" :step="0.1" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>0.5 G (微小行星)</span>
                 <span>2.8 G (红月气态巨星)</span>
@@ -1897,7 +1903,7 @@
                 <span>重力弹弓加速乘数 (Slingshot Boost Factor)</span>
                 <span class="font-mono font-bold text-cyan-400">{{ slingshotBoostFactor.toFixed(1) }}x</span>
               </div>
-              <n-slider v-model:value="slingshotBoostFactor" :min="1.0" :max="5.0" :step="0.1" />
+              <n-slider id="vehicles-slingshot-boost-factor" name="vehicles-slingshot-boost-factor" v-control-id v-control-label="'重力弹弓加速乘数 (Slingshot Boost Factor)'" v-model:value="slingshotBoostFactor" :min="1.0" :max="5.0" :step="0.1" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>1.0x (无辅助滑行)</span>
                 <span>2.4x (双曲进动加速)</span>
@@ -1910,7 +1916,7 @@
                 <span>相对论进动角偏移 (Relativistic Precession)</span>
                 <span class="font-mono font-bold text-emerald-400">{{ relativisticDilationAngle }}°</span>
               </div>
-              <n-slider v-model:value="relativisticDilationAngle" :min="0" :max="90" :step="1" />
+              <n-slider id="vehicles-relativistic-dilation-angle" name="vehicles-relativistic-dilation-angle" v-control-id v-control-label="'相对论进动角偏移 (Relativistic Precession)'" v-model:value="relativisticDilationAngle" :min="0" :max="90" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>0° (牛顿平直轨道)</span>
                 <span>28° (时空曲率偏折)</span>
@@ -1928,7 +1934,7 @@
                 </div>
                 <div class="text-[10px] text-gray-400">抵御强引力井中对月之巨鲸与飞空艇龙骨的潮汐撕裂应力 (-35% 结构应变)</div>
               </div>
-              <n-switch v-model:value="tidalForceDamperActive" />
+              <n-switch id="vehicles-tidal-force-damper-active" name="vehicles-tidal-force-damper-active" aria-label="潮汐力结构撕裂阻尼器 (Tidal Force Damper)" v-model:value="tidalForceDamperActive" />
             </div>
 
             <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
@@ -1938,7 +1944,7 @@
                 </div>
                 <div class="text-[10px] text-gray-400">吸收黑洞强引力红移能量，杜绝坠入引力奇点，轨迹安全性显著提高</div>
               </div>
-              <n-switch v-model:value="eventHorizonEscapeAegis" />
+              <n-switch id="vehicles-event-horizon-escape-aegis" name="vehicles-event-horizon-escape-aegis" aria-label="视界逃逸奇点护盾 (Event Horizon Escape Aegis)" v-model:value="eventHorizonEscapeAegis" />
             </div>
 
             <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
@@ -1948,7 +1954,7 @@
                 </div>
                 <div class="text-[10px] text-gray-400">在近拱点点火注入高维暗物质，出射轨道逃逸速度额外暴增 +40%</div>
               </div>
-              <n-switch v-model:value="darkMatterThrusterBoost" />
+              <n-switch id="vehicles-dark-matter-thruster-boost" name="vehicles-dark-matter-thruster-boost" aria-label="暗物质微扰推进注入 (Dark Matter Boost)" v-model:value="darkMatterThrusterBoost" />
             </div>
           </div>
         </div>
@@ -2089,7 +2095,7 @@
             <span class="font-mono text-sm font-bold text-amber-300">Godot 4.6 LTS 核心实机算法引擎</span>
           </div>
           <div class="src-tabs-strip flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800">
-            <button
+            <button :aria-pressed="activeCodeTab === 'nav'"
               type="button"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
               :class="activeCodeTab === 'nav' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -2097,7 +2103,7 @@
             >
               vehicle_navigation_system.gd
             </button>
-            <button
+            <button :aria-pressed="activeCodeTab === 'breeding'"
               type="button"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
               :class="activeCodeTab === 'breeding' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -2105,7 +2111,7 @@
             >
               chocobo_breeding_system.gd
             </button>
-            <button
+            <button :aria-pressed="activeCodeTab === 'warp'"
               type="button"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
               :class="activeCodeTab === 'warp' ? 'bg-purple-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -2113,7 +2119,7 @@
             >
               starship_warp_navigator.gd
             </button>
-            <button
+            <button :aria-pressed="activeCodeTab === 'overdrive'"
               type="button"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
               :class="activeCodeTab === 'overdrive' ? 'bg-rose-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -2121,7 +2127,7 @@
             >
               vehicle_hyper_overdrive_engine.gd
             </button>
-            <button
+            <button :aria-pressed="activeCodeTab === 'orbital'"
               type="button"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
               :class="activeCodeTab === 'orbital' ? 'bg-purple-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -2200,10 +2206,10 @@
 
       <!-- 神话载具原型 ({{ mythicVehicleArchetypes.length }}) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10">
-        <div
+        <div role="button" tabindex="0" @keydown.enter.self.prevent="selectedMythicVehicleArchetypeId = archetype.id" @keydown.space.self.prevent="selectedMythicVehicleArchetypeId = archetype.id" :aria-pressed="selectedMythicVehicleArchetypeId === archetype.id"
           v-for="archetype in mythicVehicleArchetypes"
           :key="archetype.id"
-          class="p-4 rounded-xl cursor-pointer transition-all duration-300 border text-left"
+          class="keyboard-select-card p-4 rounded-xl cursor-pointer transition-all duration-300 border text-left"
           :class="selectedMythicVehicleArchetypeId === archetype.id
             ? 'bg-amber-950/50 border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.3)]'
             : 'bg-slate-900/60 border-slate-800 hover:border-amber-600/50'"
@@ -2240,7 +2246,7 @@
                 <span class="text-gray-300 font-medium">推进器磁场约束度 (Magnetic Constraint Ratio):</span>
                 <span class="font-mono text-amber-400 font-bold">{{ magneticConstraintRatio }}%</span>
               </div>
-              <n-slider v-model:value="magneticConstraintRatio" :min="10" :max="100" :step="5" />
+              <n-slider id="vehicles-magnetic-constraint-ratio" name="vehicles-magnetic-constraint-ratio" v-control-id v-control-label="'推进器磁场约束度 (Magnetic Constraint Ratio)'" v-model:value="magneticConstraintRatio" :min="10" :max="100" :step="5" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>微弱导流 (10%)</span>
                 <span>标准磁控 (50%)</span>
@@ -2253,7 +2259,7 @@
                 <span class="text-gray-300 font-medium">亚光速曲率泡膨胀比 (Warp Bubble Expansion):</span>
                 <span class="font-mono text-cyan-400 font-bold">{{ warpBubbleExpansion.toFixed(1) }}x</span>
               </div>
-              <n-slider v-model:value="warpBubbleExpansion" :min="1.0" :max="8.0" :step="0.2" />
+              <n-slider id="vehicles-warp-bubble-expansion" name="vehicles-warp-bubble-expansion" v-control-id v-control-label="'亚光速曲率泡膨胀比 (Warp Bubble Expansion)'" v-model:value="warpBubbleExpansion" :min="1.0" :max="8.0" :step="0.2" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>平坦空间 (1.0x)</span>
                 <span>曲率折叠 (4.2x)</span>
@@ -2266,7 +2272,7 @@
                 <span class="text-gray-300 font-medium">全地形重力阻尼系数 (Gravity Damping Factor):</span>
                 <span class="font-mono text-emerald-400 font-bold">{{ gravityDampingFactor.toFixed(1) }} G</span>
               </div>
-              <n-slider v-model:value="gravityDampingFactor" :min="0.1" :max="2.0" :step="0.1" />
+              <n-slider id="vehicles-gravity-damping-factor" name="vehicles-gravity-damping-factor" v-control-id v-control-label="'全地形重力阻尼系数 (Gravity Damping Factor)'" v-model:value="gravityDampingFactor" :min="0.1" :max="2.0" :step="0.1" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>微重力漂浮 (0.1G)</span>
                 <span>标准地球 (1.0G)</span>
@@ -2279,7 +2285,7 @@
                 <span class="text-gray-300 font-medium">舰载护盾能量回充速率 (Shield Recharge Velocity):</span>
                 <span class="font-mono text-purple-400 font-bold">{{ shieldRechargeRate }} kW</span>
               </div>
-              <n-slider v-model:value="shieldRechargeRate" :min="100" :max="5000" :step="100" />
+              <n-slider id="vehicles-shield-recharge-rate" name="vehicles-shield-recharge-rate" v-control-id v-control-label="'舰载护盾能量回充速率 (Shield Recharge Velocity)'" v-model:value="shieldRechargeRate" :min="100" :max="5000" :step="100" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>应急维护 (100kW)</span>
                 <span>标准回充 (2400kW)</span>
@@ -2295,7 +2301,7 @@
                 <div class="text-xs font-bold text-gray-200">虚空引力透镜反重力巡航锁 (Anti-Gravity Lens Lock)</div>
                 <div class="text-[11px] text-gray-400">抵消行星引力场与大气层摩擦阻力，实现地表至轨道无缝平稳过渡</div>
               </div>
-              <n-switch v-model:value="antiGravityLensCruiseLock" size="small" />
+              <n-switch id="vehicles-anti-gravity-lens-cruise-lock" name="vehicles-anti-gravity-lens-cruise-lock" aria-label="虚空引力透镜反重力巡航锁 (Anti-Gravity Lens Lock)" v-model:value="antiGravityLensCruiseLock" size="small" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-950/60 border border-slate-800">
@@ -2303,7 +2309,7 @@
                 <div class="text-xs font-bold text-gray-200">暗物质暗流自适应护盾发生器 (Dark Matter Adaptive Shield)</div>
                 <div class="text-[11px] text-gray-400">全域吸收外层空间高能辐射与深渊万米水压，撞击吸收率达 100%</div>
               </div>
-              <n-switch v-model:value="darkMatterAdaptiveShield" size="small" />
+              <n-switch id="vehicles-dark-matter-adaptive-shield" name="vehicles-dark-matter-adaptive-shield" aria-label="暗物质暗流自适应护盾发生器 (Dark Matter Adaptive Shield)" v-model:value="darkMatterAdaptiveShield" size="small" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-950/60 border border-slate-800">
@@ -2311,7 +2317,7 @@
                 <div class="text-xs font-bold text-gray-200">999999 马赫时空折跃超光速突破器 (Tachyon Velocity Breaker)</div>
                 <div class="text-[11px] text-gray-400">解除常规速度物理极限，单次折跃最高瞬达 9,999,999 km/h 超光速极境</div>
               </div>
-              <n-switch v-model:value="tachyonVelocityCapBreaker" size="small" />
+              <n-switch id="vehicles-tachyon-velocity-cap-breaker" name="vehicles-tachyon-velocity-cap-breaker" aria-label="999999 马赫时空折跃超光速突破器 (Tachyon Velocity Breaker)" v-model:value="tachyonVelocityCapBreaker" size="small" />
             </div>
           </div>
         </div>
@@ -2330,25 +2336,25 @@
               <div class="p-3 rounded-lg bg-amber-950/30 border border-amber-700/40">
                 <div class="text-[11px] text-gray-400">实际巡航峰值时速</div>
                 <div class="text-lg font-black text-amber-300 font-mono mt-0.5">{{ calculatedCruiseTopSpeed.toLocaleString() }} km/h</div>
-                <div class="text-[10px] text-amber-400/80 mt-0.5">曲率泡膨胀放大速</div>
+                <div class="text-[10px] text-amber-300 mt-0.5">曲率泡膨胀放大速</div>
               </div>
 
               <div class="p-3 rounded-lg bg-cyan-950/30 border border-cyan-700/40">
                 <div class="text-[11px] text-gray-400">行星间穿梭耗时</div>
                 <div class="text-lg font-black text-cyan-300 font-mono mt-0.5">{{ calculatedInterplanetaryTransitHours }} 小时</div>
-                <div class="text-[10px] text-cyan-400/80 mt-0.5">地月/红月极速直达</div>
+                <div class="text-[10px] text-cyan-300 mt-0.5">地月/红月极速直达</div>
               </div>
 
               <div class="p-3 rounded-lg bg-emerald-950/30 border border-emerald-700/40">
                 <div class="text-[11px] text-gray-400">舰体结构抗压硬度</div>
                 <div class="text-lg font-black text-emerald-300 font-mono mt-0.5">{{ calculatedHullStructureHardness }}%</div>
-                <div class="text-[10px] text-emerald-400/80 mt-0.5">暗物质护盾偏折率</div>
+                <div class="text-[10px] text-emerald-300 mt-0.5">暗物质护盾偏折率</div>
               </div>
 
               <div class="p-3 rounded-lg bg-purple-950/30 border border-purple-700/40">
                 <div class="text-[11px] text-gray-400">载具工程认证位阶</div>
                 <div class="text-sm font-black text-purple-300 font-mono mt-1">{{ calculatedVehicleRankTier }}</div>
-                <div class="text-[10px] text-purple-400/80 mt-0.5">太古星舰造船厂认证</div>
+                <div class="text-[10px] text-purple-300 mt-0.5">太古星舰造船厂认证</div>
               </div>
             </div>
           </div>
@@ -2382,7 +2388,7 @@
           </div>
           <div class="studio-src-tabs src-tabs-row flex items-center gap-2">
             <div class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
-              <button
+              <button :aria-pressed="activeMythicCodeTab === 'propulsion'"
                 type="button"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activeMythicCodeTab === 'propulsion' ? 'bg-amber-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
@@ -2390,7 +2396,7 @@
               >
                 mythic_propulsion.gd
               </button>
-              <button
+              <button :aria-pressed="activeMythicCodeTab === 'topology'"
                 type="button"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activeMythicCodeTab === 'topology' ? 'bg-amber-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
@@ -2398,7 +2404,7 @@
               >
                 planetary_topology.gd
               </button>
-              <button
+              <button :aria-pressed="activeMythicCodeTab === 'breaker'"
                 type="button"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activeMythicCodeTab === 'breaker' ? 'bg-amber-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
@@ -2456,10 +2462,10 @@
 
       <!-- 海陆空折跃载具原型 -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div
+        <div role="button" tabindex="0" @keydown.enter.self.prevent="selectWarpDriveArchetype(archetype.id)" @keydown.space.self.prevent="selectWarpDriveArchetype(archetype.id)" :aria-pressed="selectedWarpDriveArchetype === archetype.id"
           v-for="archetype in warpDriveArchetypes"
           :key="archetype.id"
-          class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
+          class="keyboard-select-card p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
           :class="selectedWarpDriveArchetype === archetype.id ? 'bg-cyan-950/40 border-cyan-500 ring-2 ring-cyan-500/30' : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'"
           @click="selectWarpDriveArchetype(archetype.id)"
         >
@@ -2496,7 +2502,7 @@
               <span class="text-gray-300">曲率引擎折跃巡航速度 (Mach):</span>
               <span class="text-cyan-400 font-mono font-bold">{{ warpSpeedFactorMach.toFixed(1) }} 马赫 (极速破音障)</span>
             </div>
-            <n-slider v-model:value="warpSpeedFactorMach" :min="1.0" :max="50.0" :step="0.5" />
+            <n-slider id="vehicles-warp-speed-factor-mach" name="vehicles-warp-speed-factor-mach" v-control-id v-control-label="'曲率引擎折跃巡航速度 (Mach)'" v-model:value="warpSpeedFactorMach" :min="1.0" :max="50.0" :step="0.5" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>1.0 马赫 亚音速</span>
               <span>18.5 马赫 典型星舰</span>
@@ -2509,7 +2515,7 @@
               <span class="text-gray-300">以太燃料增压充能比 (%):</span>
               <span class="text-amber-400 font-mono font-bold">{{ aetherSuperchargeRatio }}% (高能等离子)</span>
             </div>
-            <n-slider v-model:value="aetherSuperchargeRatio" :min="50" :max="100" :step="1" />
+            <n-slider id="vehicles-aether-supercharge-ratio" name="vehicles-aether-supercharge-ratio" v-control-id v-control-label="'以太燃料增压充能比 (%)'" v-model:value="aetherSuperchargeRatio" :min="50" :max="100" :step="1" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>50% 经济续航</span>
               <span>88% 战术满充</span>
@@ -2522,7 +2528,7 @@
               <span class="text-gray-300">惯性阻尼力场缓冲系数:</span>
               <span class="text-purple-400 font-mono font-bold">{{ inertialDampingRatio.toFixed(2) }} (重力泡阻尼)</span>
             </div>
-            <n-slider v-model:value="inertialDampingRatio" :min="0.50" :max="0.99" :step="0.01" />
+            <n-slider id="vehicles-inertial-damping-ratio" name="vehicles-inertial-damping-ratio" v-control-id v-control-label="'惯性阻尼力场缓冲系数'" v-model:value="inertialDampingRatio" :min="0.50" :max="0.99" :step="0.01" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>0.50 剧烈过载</span>
               <span>0.95 稳固滤震</span>
@@ -2535,7 +2541,7 @@
               <span class="text-gray-300">全息自动寻路避障频段 (Hz):</span>
               <span class="text-emerald-400 font-mono font-bold">{{ autoNavObstacleAvoidHz }} Hz (激光雷达)</span>
             </div>
-            <n-slider v-model:value="autoNavObstacleAvoidHz" :min="50" :max="500" :step="10" />
+            <n-slider id="vehicles-auto-nav-obstacle-avoid-hz" name="vehicles-auto-nav-obstacle-avoid-hz" v-control-id v-control-label="'全息自动寻路避障频段 (Hz)'" v-model:value="autoNavObstacleAvoidHz" :min="50" :max="500" :step="10" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>50 Hz 低频</span>
               <span>240 Hz 毫秒响应</span>
@@ -2552,7 +2558,7 @@
             <div class="text-xs font-bold text-white">虚空穿梭绝对避开遇敌隐形</div>
             <div class="text-[10px] text-gray-400 mt-0.5">航行过程 0 野怪拦截与暗能量匿踪</div>
           </div>
-          <n-switch v-model:value="enableZeroEncounterStealthMode" size="small" />
+          <n-switch id="vehicles-enable-zero-encounter-stealth-mode" name="vehicles-enable-zero-encounter-stealth-mode" aria-label="虚空穿梭绝对避开遇敌隐形" v-model:value="enableZeroEncounterStealthMode" size="small" />
         </div>
 
         <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between">
@@ -2560,7 +2566,7 @@
             <div class="text-xs font-bold text-white">跨地形任意锚点安全着陆</div>
             <div class="text-[10px] text-gray-400 mt-0.5">山巅、洋面、深雪与熔岩随心停泊</div>
           </div>
-          <n-switch v-model:value="enableOmniTerrainSafeLanding" size="small" />
+          <n-switch id="vehicles-enable-omni-terrain-safe-landing" name="vehicles-enable-omni-terrain-safe-landing" aria-label="跨地形任意锚点安全着陆" v-model:value="enableOmniTerrainSafeLanding" size="small" />
         </div>
 
         <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between">
@@ -2568,7 +2574,7 @@
             <div class="text-xs font-bold text-white">超音速音爆减震舒适光环</div>
             <div class="text-[10px] text-gray-400 mt-0.5">全员免受冲击波噪音与眩晕疲劳</div>
           </div>
-          <n-switch v-model:value="enableSupersonicDampenerAura" size="small" />
+          <n-switch id="vehicles-enable-supersonic-dampener-aura" name="vehicles-enable-supersonic-dampener-aura" aria-label="超音速音爆减震舒适光环" v-model:value="enableSupersonicDampenerAura" size="small" />
         </div>
       </div>
 
@@ -2639,7 +2645,7 @@
           </div>
           <div class="flex items-center gap-2">
             <div class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
-              <button
+              <button :aria-pressed="activeWarpDriveScriptTab === 'drive_core'"
                 type="button"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeWarpDriveScriptTab === 'drive_core' ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'text-gray-400 hover:text-white'"
@@ -2647,7 +2653,7 @@
               >
                 曲率驱动核心
               </button>
-              <button
+              <button :aria-pressed="activeWarpDriveScriptTab === 'damping'"
                 type="button"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeWarpDriveScriptTab === 'damping' ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'text-gray-400 hover:text-white'"
@@ -2655,7 +2661,7 @@
               >
                 惯性阻尼力场
               </button>
-              <button
+              <button :aria-pressed="activeWarpDriveScriptTab === 'stealth_nav'"
                 type="button"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeWarpDriveScriptTab === 'stealth_nav' ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'text-gray-400 hover:text-white'"
@@ -2678,6 +2684,8 @@
 </template>
 
 <script setup lang="ts">
+import { vControlLabel } from '@/vble/utils/controlLabel'
+import { vControlId } from '@/vble/utils/controlId'
 import '@/vble/styles/core-interactions.css'
 
 // VOL.06 §3.2 地宫完成度公式推演（展示台；输入为展示用）
@@ -2762,7 +2770,7 @@ const filteredVehicles = computed(() => {
   return vehiclesList.value.filter((v: { id: string; type?: string; name?: string }) => {
     const t = ((v.type || '') + (v.name || '')).toLowerCase()
     if (activeCategory.value === 'land') return t.includes('陆行') || t.includes('步') || t.includes('feet') || t.includes('chocobo')
-    if (activeCategory.value === 'sea') return t.includes('船') || t.includes('潜水') || t.includes('ship') || t.includes('sub')
+    if (activeCategory.value === 'sea') return t.includes('船') || t.includes('潜水') || t.replace(/airship/g, '').includes('ship') || t.includes('sub')
     if (activeCategory.value === 'sky') return t.includes('飞空') || t.includes('月之') || t.includes('airship') || t.includes('lunar')
     return true
   })
@@ -2784,7 +2792,8 @@ const getVehicleIcon = (id: string): string => {
   return map[id] || '🚗'
 }
 
-const getTypeTag = (type: string): 'default' | 'info' | 'warning' | 'error' | 'success' => {
+const getTypeTag = (type?: string): 'default' | 'info' | 'warning' | 'error' | 'success' => {
+  if (!type) return 'default'
   if (type.includes('神兽') || type.includes('圣光')) return 'success'
   if (type.includes('飞行') || type.includes('宇宙') || type.includes('星舰')) return 'warning'
   if (type.includes('海') || type.includes('潜') || type.includes('船')) return 'info'
@@ -3208,10 +3217,13 @@ const exportChocoboPedigree = () => {
   const report = lines.join('\n')
 
   try {
-    navigator.clipboard.writeText(report)
-    message.success('已复制《陆行鸟血统基因谱系契约书》至剪贴板！')
+    navigator.clipboard.writeText(report).then(() => {
+      message.success('已复制《陆行鸟血统基因谱系契约书》至剪贴板！')
+    }).catch(() => {
+      message?.error('复制失败，请手动选取复制')
+    })
   } catch {
-    // ignore
+    message?.error('复制失败，请手动选取复制')
   }
 
   const blob = new Blob([report], { type: 'text/plain;charset=utf-8' })
@@ -4840,8 +4852,15 @@ const currentWarpDriveScriptCode = computed(() => {
 })
 
 const copyWarpDriveScript = () => {
-  navigator.clipboard.writeText(currentWarpDriveScriptCode.value)
-  message.success('已复制 Godot 4.6 LTS 载具折跃驱动源码到剪贴板！')
+  try {
+    navigator.clipboard.writeText(currentWarpDriveScriptCode.value).then(() => {
+      message.success('已复制 Godot 4.6 LTS 载具折跃驱动源码到剪贴板！')
+    }).catch(() => {
+      message?.error('复制失败，请手动选取复制')
+    })
+  } catch {
+    message?.error('复制失败，请手动选取复制')
+  }
 }
 
 // VOL.06 §5-§7 载具参数总表、9×7 地形通行矩阵与乘降状态机工坊 (v2.2.366)
@@ -5161,6 +5180,40 @@ const vol06AcceptanceList = [
     flex-wrap: wrap;
     max-width: 100%;
     min-width: 0;
+  }
+}
+
+.keyboard-select-card:focus-visible,
+a[href]:focus-visible,
+:deep(a.n-button:focus-visible),
+select:focus-visible,
+input:focus-visible,
+:deep(.n-switch[role="switch"]:focus-visible),
+:deep(.n-slider-handle:focus-visible),
+:deep(.n-base-selection-label:focus-visible),
+.n-switch:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+h1, h2, h3 {
+  overflow-wrap: anywhere;
+}
+button:not(.n-button) {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-color-scheme: light) {
+  .keyboard-select-card:focus-visible,
+  a[href]:focus-visible,
+  :deep(a.n-button:focus-visible),
+  select:focus-visible,
+  input:focus-visible,
+  :deep(.n-switch[role="switch"]:focus-visible),
+  :deep(.n-slider-handle:focus-visible),
+  :deep(.n-base-selection-label:focus-visible),
+  .n-switch:focus-visible {
+    outline-color: #1d4ed8;
   }
 }
 </style>
