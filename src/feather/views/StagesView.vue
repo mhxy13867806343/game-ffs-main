@@ -77,8 +77,8 @@
       :style="{ borderColor: `${currentChapter.color}50`, backgroundColor: `${currentChapter.color}0a` }"
     >
       <div class="space-y-1">
-        <div class="flex items-center gap-2">
-          <span class="feather-chapter-color px-2 py-0.5 rounded text-xs font-bold text-white" :style="{ backgroundColor: currentChapter.color }">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="feather-chapter-color inline-flex shrink-0 whitespace-nowrap px-2 py-0.5 rounded text-xs font-bold text-white" :style="{ backgroundColor: currentChapter.color }">
             {{ currentChapter.colorName }}
           </span>
           <span class="text-xs text-gray-400 font-mono">关卡范围: {{ currentChapter.levelRange }} · 推荐等级: {{ currentChapter.recommendLevel }}</span>
