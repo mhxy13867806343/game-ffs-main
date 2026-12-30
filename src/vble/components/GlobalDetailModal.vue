@@ -1,12 +1,16 @@
 <template>
   <n-modal
     v-model:show="gameStore.isDetailModalOpen"
+    class="global-detail-modal"
+    aria-labelledby="global-detail-modal-title"
     preset="card"
-    :title="modalTitle"
     style="width: 90%; max-width: 720px;"
     :bordered="true"
     size="medium"
   >
+    <template #header>
+      <span id="global-detail-modal-title">{{ modalTitle }}</span>
+    </template>
     <div v-if="item" class="leading-relaxed">
       <div class="mb-3 flex items-center gap-2 flex-wrap">
         <n-tag v-if="item.tier" type="info" size="small">{{ item.tier }}</n-tag>
@@ -52,8 +56,8 @@
     </div>
     <template #footer>
       <div class="flex justify-end gap-2">
-        <n-button size="small" @click="gameStore.closeDetail">关闭</n-button>
-        <n-button size="small" type="primary" @click="navigateToSearch">
+        <n-button size="small" class="global-detail-close" @click="gameStore.closeDetail">关闭</n-button>
+        <n-button size="small" type="primary" class="global-detail-search" @click="navigateToSearch">
           在全能资料库检索相似项
         </n-button>
       </div>
@@ -79,3 +83,24 @@ const navigateToSearch = () => {
   router.push({ path: '/vble/search', query: { q: query } })
 }
 </script>
+
+<style scoped>
+@media (prefers-color-scheme: light) {
+  .global-detail-close,
+  .global-detail-close :deep(.n-button__content) {
+    color: #1e40af !important;
+    -webkit-text-fill-color: #1e40af !important;
+  }
+
+  .global-detail-search {
+    background-color: #1d4ed8 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+
+  .global-detail-search :deep(.n-button__content) {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+}
+</style>

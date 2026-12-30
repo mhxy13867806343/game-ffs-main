@@ -128,6 +128,7 @@
       <div class="flex items-center gap-3">
         <n-input
           v-model:value="searchKeyword"
+          :input-props="{ id: 'summons-search', name: 'summons-search', 'aria-label': '搜索召唤兽' }"
           placeholder="搜索召唤兽名、必杀技、地牢..."
           size="small"
           clearable
@@ -200,7 +201,7 @@
                 查看契约档案 →
               </n-button>
             </router-link>
-            <button
+            <button :aria-pressed="selectedSummonId === s.id"
               type="button"
               class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1"
               :class="selectedSummonId === s.id ? 'bg-cyan-500 text-slate-950 font-bold shadow-md' : 'bg-slate-800 text-cyan-400 hover:bg-slate-700 border border-slate-700'"
@@ -271,7 +272,7 @@
           <div class="space-y-3 text-xs">
             <div>
               <label class="text-gray-400 block mb-1">施术角色 (Caster)</label>
-              <n-select
+              <n-select v-control-label="'施术角色 (Caster)'"
                 v-model:value="selectedCaster"
                 :options="casterOptions"
                 size="small"
@@ -283,7 +284,7 @@
                 <span>召唤师魔力 (Magic Power):</span>
                 <span class="font-mono text-cyan-400 font-bold text-sm">{{ casterMagicPower }}</span>
               </div>
-              <n-slider v-model:value="casterMagicPower" :min="10" :max="120" :step="1" />
+              <n-slider v-control-label="'召唤师魔力 (Magic Power)'" v-model:value="casterMagicPower" :min="10" :max="120" :step="1" />
             </div>
 
             <div>
@@ -291,17 +292,17 @@
                 <span>角色当前 MP:</span>
                 <span class="font-mono text-amber-400 font-bold">{{ currentMP }} / {{ maxMP }}</span>
               </div>
-              <n-slider v-model:value="currentMP" :min="0" :max="maxMP" :step="5" />
+              <n-slider v-control-label="'角色当前 MP'" v-model:value="currentMP" :min="0" :max="maxMP" :step="5" />
             </div>
 
             <div class="pt-2 border-t border-slate-800 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">持有【召唤师纹章】(+15% 伤害):</span>
-                <n-switch v-model:value="hasSummonerBadge" size="small" />
+                <n-switch aria-label="持有【召唤师纹章】(+15% 伤害)" v-model:value="hasSummonerBadge" size="small" />
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">白魔道士同行 (MP 减免 20%):</span>
-                <n-switch v-model:value="hasWhiteMageSynergy" size="small" />
+                <n-switch aria-label="白魔道士同行 (MP 减免 20%)" v-model:value="hasWhiteMageSynergy" size="small" />
               </div>
             </div>
           </div>
@@ -316,7 +317,7 @@
           <div class="space-y-3 text-xs">
             <div>
               <label class="text-gray-400 block mb-1">选择召唤神兽 (Active Summon)</label>
-              <n-select
+              <n-select v-control-label="'选择召唤神兽 (Active Summon)'"
                 v-model:value="selectedSummonId"
                 :options="summonSelectOptions"
                 size="small"
@@ -325,7 +326,7 @@
 
             <div>
               <label class="text-gray-400 block mb-1">目标类型 (Target Type)</label>
-              <n-select
+              <n-select v-control-label="'目标类型 (Target Type)'"
                 v-model:value="targetType"
                 :options="targetTypeOptions"
                 size="small"
@@ -334,7 +335,7 @@
 
             <div>
               <label class="text-gray-400 block mb-1">目标元素耐性 (Elemental Resistance)</label>
-              <n-select
+              <n-select v-control-label="'目标元素耐性 (Elemental Resistance)'"
                 v-model:value="targetElementalResist"
                 :options="resistanceOptions"
                 size="small"
@@ -344,11 +345,11 @@
             <div class="pt-2 border-t border-slate-800 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">目标正在蓄力咏唱 (打断判定):</span>
-                <n-switch v-model:value="isTargetCasting" size="small" />
+                <n-switch aria-label="目标正在蓄力咏唱 (打断判定)" v-model:value="isTargetCasting" size="small" />
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">目标属于不死系 (不死鸟特效):</span>
-                <n-switch v-model:value="isUndeadTarget" size="small" />
+                <n-switch aria-label="目标属于不死系 (不死鸟特效)" v-model:value="isUndeadTarget" size="small" />
               </div>
             </div>
           </div>
@@ -469,7 +470,7 @@
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
-            <button
+            <button :aria-pressed="isSignetSelected(sig.id)"
               v-for="sig in signetCatalog"
               :key="sig.id"
               type="button"
@@ -497,7 +498,7 @@
               <span class="font-bold text-amber-300">太古觉醒阶位 (Awakening Rank):</span>
               <span class="font-mono text-cyan-400 font-bold">阶位 {{ awakeningRank }} / 4 · {{ getAwakeningTitle(awakeningRank) }}</span>
             </div>
-            <n-slider v-model:value="awakeningRank" :min="1" :max="4" :step="1" />
+            <n-slider v-control-label="'太古觉醒阶位 (Awakening Rank)'" v-model:value="awakeningRank" :min="1" :max="4" :step="1" />
           </div>
         </div>
 
@@ -738,10 +739,10 @@
           <span class="text-xs text-gray-400 font-mono">已选主契约: {{ currentPrimarySummon.name }}</span>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-          <div
+          <div role="button" tabindex="0" @keydown.enter.self.prevent="selectedPrimarySummonId = sum.id" @keydown.space.self.prevent="selectedPrimarySummonId = sum.id" :aria-pressed="selectedPrimarySummonId === sum.id"
             v-for="sum in celestialEntities"
             :key="sum.id"
-            class="p-2.5 rounded-xl border transition-all cursor-pointer bg-slate-900/80 hover:scale-[1.02]"
+            class="keyboard-select-card p-2.5 rounded-xl border transition-all cursor-pointer bg-slate-900/80 hover:scale-[1.02]"
             :class="selectedPrimarySummonId === sum.id ? 'border-purple-400 bg-purple-950/40 shadow-[0_0_15px_rgba(168,85,247,0.3)] ring-1 ring-purple-400/50' : 'border-slate-800 hover:border-slate-700'"
             @click="selectedPrimarySummonId = sum.id"
           >
@@ -770,8 +771,8 @@
 
           <div class="space-y-3.5 text-xs">
             <div>
-              <label class="text-gray-400 block mb-1">召唤统御使者 (Caster Leader):</label>
-              <select
+              <label for="summons-selectedDescentCaster" class="text-gray-400 block mb-1">召唤统御使者 (Caster Leader):</label>
+              <select aria-label="召唤统御使者 (Caster Leader)" id="summons-selectedDescentCaster" name="summons-selectedDescentCaster"
                 v-model="selectedDescentCaster"
                 class="w-full bg-slate-950 border border-slate-700 text-xs text-gray-200 rounded-lg p-2 focus:border-cyan-400 focus:outline-none"
               >
@@ -787,7 +788,7 @@
                   <span>⚡</span>
                   <span>连续魔双神明连携 (Dual Summon)</span>
                 </span>
-                <input
+                <input aria-label="连续魔双神明连携 (Dual Summon)" id="summons-isDualSummon" name="summons-isDualSummon"
                   v-model="isDualSummon"
                   type="checkbox"
                   class="rounded accent-purple-500 w-4 h-4 cursor-pointer"
@@ -798,8 +799,8 @@
               </p>
 
               <div v-if="isDualSummon" class="pt-1">
-                <label class="text-gray-400 block mb-1">连携副神兽 (Secondary Summon):</label>
-                <select
+                <label for="summons-selectedSecondarySummonId" class="text-gray-400 block mb-1">连携副神兽 (Secondary Summon):</label>
+                <select aria-label="连携副神兽 (Secondary Summon)" id="summons-selectedSecondarySummonId" name="summons-selectedSecondarySummonId"
                   v-model="selectedSecondarySummonId"
                   class="w-full bg-slate-900 border border-slate-700 text-xs text-gray-200 rounded-lg p-1.5 focus:border-purple-400 focus:outline-none"
                 >
@@ -816,8 +817,8 @@
             </div>
 
             <div>
-              <label class="text-gray-400 block mb-1">镶嵌圣物与神印法杖 (Aether Relic):</label>
-              <select
+              <label for="summons-selectedRelicId" class="text-gray-400 block mb-1">镶嵌圣物与神印法杖 (Aether Relic):</label>
+              <select aria-label="镶嵌圣物与神印法杖 (Aether Relic)" id="summons-selectedRelicId" name="summons-selectedRelicId"
                 v-model="selectedRelicId"
                 class="w-full bg-slate-950 border border-slate-700 text-xs text-gray-200 rounded-lg p-2 focus:border-purple-400 focus:outline-none"
               >
@@ -838,8 +839,8 @@
 
           <div class="space-y-3 text-xs">
             <div>
-              <label class="text-gray-400 block mb-1">推演试炼首领 (Encounter Target):</label>
-              <select
+              <label for="summons-selectedTargetProfile" class="text-gray-400 block mb-1">推演试炼首领 (Encounter Target):</label>
+              <select aria-label="推演试炼首领 (Encounter Target)" id="summons-selectedTargetProfile" name="summons-selectedTargetProfile"
                 v-model="selectedTargetProfile"
                 class="w-full bg-slate-950 border border-slate-700 text-xs text-gray-200 rounded-lg p-2 focus:border-amber-400 focus:outline-none"
               >
@@ -870,7 +871,7 @@
                 <span class="text-gray-400">以太阵法充能纯度:</span>
                 <span class="font-mono font-bold text-cyan-300">{{ aetherPurity }}%</span>
               </div>
-              <input
+              <input aria-label="以太阵法充能纯度" id="summons-aetherPurity" name="summons-aetherPurity"
                 v-model.number="aetherPurity"
                 type="range"
                 min="50"
@@ -1016,10 +1017,10 @@
 
       <!-- 天体共鸣阵列 Stances ({{ transcendenceArrays.length }}) -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div
+        <div role="button" tabindex="0" @keydown.enter.self.prevent="applyTranscendenceArray(arr.id)" @keydown.space.self.prevent="applyTranscendenceArray(arr.id)" :aria-pressed="selectedTranscendenceArrayId === arr.id"
           v-for="arr in transcendenceArrays"
           :key="arr.id"
-          class="p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between"
+          class="keyboard-select-card p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between"
           :class="selectedTranscendenceArrayId === arr.id
             ? 'bg-purple-950/40 border-purple-400 shadow-[0_0_15px_rgba(168,85,247,0.25)]'
             : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'"
@@ -1158,7 +1159,7 @@
               <span>以太结界共鸣频度 (Resonance Frequency):</span>
               <span class="font-mono text-purple-400 font-bold">{{ resonanceFrequency }} Hz</span>
             </div>
-            <n-slider v-model:value="resonanceFrequency" :min="100" :max="999" :step="5" />
+            <n-slider v-control-label="'以太结界共鸣频度 (Resonance Frequency)'" v-model:value="resonanceFrequency" :min="100" :max="999" :step="5" />
             <div class="flex justify-between text-[9px] text-gray-500">
               <span>100Hz 泛灵波动</span>
               <span>528Hz 黄金奇迹</span>
@@ -1172,7 +1173,7 @@
               <span>超绝召唤过载倍率 (Overdrive Multiplier):</span>
               <span class="font-mono text-rose-400 font-bold">{{ overdriveMultiplier.toFixed(1) }}x</span>
             </div>
-            <n-slider v-model:value="overdriveMultiplier" :min="1.0" :max="4.0" :step="0.1" />
+            <n-slider v-control-label="'超绝召唤过载倍率 (Overdrive Multiplier)'" v-model:value="overdriveMultiplier" :min="1.0" :max="4.0" :step="0.1" />
           </div>
 
           <!-- 召唤师精神统合度 -->
@@ -1181,7 +1182,7 @@
               <span>召唤师精神统合度 (Caster Integration):</span>
               <span class="font-mono text-cyan-400 font-bold">{{ casterIntegration }}%</span>
             </div>
-            <n-slider v-model:value="casterIntegration" :min="50" :max="100" :step="1" />
+            <n-slider v-control-label="'召唤师精神统合度 (Caster Integration)'" v-model:value="casterIntegration" :min="50" :max="100" :step="1" />
           </div>
 
           <!-- 虚空引力透镜偏转角 -->
@@ -1190,22 +1191,22 @@
               <span>虚空引力透镜偏转角 (Lens Deflection Angle):</span>
               <span class="font-mono text-amber-400 font-bold">{{ voidLensDeflection.toFixed(1) }}°</span>
             </div>
-            <n-slider v-model:value="voidLensDeflection" :min="0.0" :max="45.0" :step="0.5" />
+            <n-slider v-control-label="'虚空引力透镜偏转角 (Lens Deflection Angle)'" v-model:value="voidLensDeflection" :min="0.0" :max="45.0" :step="0.5" />
           </div>
 
           <!-- 特性开关组 -->
           <div class="pt-2 border-t border-slate-800 space-y-2 text-xs">
             <div class="flex items-center justify-between">
               <span class="text-gray-300">开启【太古神格上限解限 (Break 99999 Limit)】:</span>
-              <n-switch v-model:value="enablePrimalLimitBreak" size="small" />
+              <n-switch aria-label="开启【太古神格上限解限 (Break 99999 Limit)】" v-model:value="enablePrimalLimitBreak" size="small" />
             </div>
             <div class="flex items-center justify-between">
               <span class="text-gray-300">开启【双连续魔咏唱时钟自锁 (Clock Phase Lock)】:</span>
-              <n-switch v-model:value="enableDualcastSync" size="small" />
+              <n-switch aria-label="开启【双连续魔咏唱时钟自锁 (Clock Phase Lock)】" v-model:value="enableDualcastSync" size="small" />
             </div>
             <div class="flex items-center justify-between">
               <span class="text-gray-300">开启【以太反向噬魂护盾 (Soul Drain Ward)】:</span>
-              <n-switch v-model:value="enableAetherDrainShield" size="small" />
+              <n-switch aria-label="开启【以太反向噬魂护盾 (Soul Drain Ward)】" v-model:value="enableAetherDrainShield" size="small" />
             </div>
           </div>
 
@@ -1225,7 +1226,7 @@
             <span class="font-mono text-sm font-bold text-cyan-300">Godot 4.6 LTS 核心实机算法引擎展台</span>
           </div>
           <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800 flex-wrap max-w-full min-w-0">
-            <button
+            <button :aria-pressed="activeCodeTab === 'transcendence'"
               type="button"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer max-w-full break-all text-left"
               :class="activeCodeTab === 'transcendence' ? 'bg-purple-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -1233,7 +1234,7 @@
             >
               celestial_transcendence_evocation_engine.gd
             </button>
-            <button
+            <button :aria-pressed="activeCodeTab === 'descent'"
               type="button"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer max-w-full break-all text-left"
               :class="activeCodeTab === 'descent' ? 'bg-indigo-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -1241,7 +1242,7 @@
             >
               celestial_descent_engine.gd
             </button>
-            <button
+            <button :aria-pressed="activeCodeTab === 'odin'"
               type="button"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer max-w-full break-all text-left"
               :class="activeCodeTab === 'odin' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -1249,7 +1250,7 @@
             >
               odin_trial_engine.gd
             </button>
-            <button
+            <button :aria-pressed="activeCodeTab === 'summon'"
               type="button"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer max-w-full break-all text-left"
               :class="activeCodeTab === 'summon' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -1328,10 +1329,10 @@
 
       <!-- 高维召唤原型 ({{ highDimensionalArchetypes.length }}) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10">
-        <div
+        <div role="button" tabindex="0" @keydown.enter.self.prevent="selectedHighDimensionalArchetypeId = archetype.id" @keydown.space.self.prevent="selectedHighDimensionalArchetypeId = archetype.id" :aria-pressed="selectedHighDimensionalArchetypeId === archetype.id"
           v-for="archetype in highDimensionalArchetypes"
           :key="archetype.id"
-          class="p-4 rounded-xl cursor-pointer transition-all duration-300 border text-left"
+          class="keyboard-select-card p-4 rounded-xl cursor-pointer transition-all duration-300 border text-left"
           :class="selectedHighDimensionalArchetypeId === archetype.id
             ? 'bg-blue-950/50 border-blue-400 shadow-[0_0_20px_rgba(59,130,246,0.3)]'
             : 'bg-slate-900/60 border-slate-800 hover:border-blue-600/50'"
@@ -1368,7 +1369,7 @@
                 <span class="text-gray-300 font-medium">以太逆流注能深度 (Aether Backflow Depth):</span>
                 <span class="font-mono text-blue-400 font-bold">{{ aetherBackflowDepth }}%</span>
               </div>
-              <n-slider v-model:value="aetherBackflowDepth" :min="10" :max="100" :step="5" />
+              <n-slider v-control-label="'以太逆流注能深度 (Aether Backflow Depth)'" v-model:value="aetherBackflowDepth" :min="10" :max="100" :step="5" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>微光流注 (10%)</span>
                 <span>环境充能 (50%)</span>
@@ -1381,7 +1382,7 @@
                 <span class="text-gray-300 font-medium">祈愿神威共鸣赫兹 (Prayer Resonance Frequency):</span>
                 <span class="font-mono text-amber-400 font-bold">{{ prayerResonanceHz }} Hz</span>
               </div>
-              <n-slider v-model:value="prayerResonanceHz" :min="100" :max="999" :step="10" />
+              <n-slider v-control-label="'祈愿神威共鸣赫兹 (Prayer Resonance Frequency)'" v-model:value="prayerResonanceHz" :min="100" :max="999" :step="10" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>低频泛音 (100Hz)</span>
                 <span>528Hz 奇迹频率</span>
@@ -1394,7 +1395,7 @@
                 <span class="text-gray-300 font-medium">召唤师魂印调和度 (Summoner Soul Harmony):</span>
                 <span class="font-mono text-emerald-400 font-bold">{{ summonerSoulHarmony }}%</span>
               </div>
-              <n-slider v-model:value="summonerSoulHarmony" :min="50" :max="200" :step="5" />
+              <n-slider v-control-label="'召唤师魂印调和度 (Summoner Soul Harmony)'" v-model:value="summonerSoulHarmony" :min="50" :max="200" :step="5" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>基底同调 (50%)</span>
                 <span>超灵契合 (140%)</span>
@@ -1407,7 +1408,7 @@
                 <span class="text-gray-300 font-medium">幻兽界域时空穿梭曲率 (Realm Curvature Scale):</span>
                 <span class="font-mono text-purple-400 font-bold">{{ realmCurvature.toFixed(1) }} G</span>
               </div>
-              <n-slider v-model:value="realmCurvature" :min="1.0" :max="5.0" :step="0.1" />
+              <n-slider v-control-label="'幻兽界域时空穿梭曲率 (Realm Curvature Scale)'" v-model:value="realmCurvature" :min="1.0" :max="5.0" :step="0.1" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>平坦空间 (1.0G)</span>
                 <span>高维折叠 (3.2G)</span>
@@ -1423,7 +1424,7 @@
                 <div class="text-xs font-bold text-gray-200">0 MP 极意以太逆流祈愿锁 (Zero MP Backflow Prayer)</div>
                 <div class="text-[11px] text-gray-400">神兽召来无需消耗自身 MP，直接抽取环境高能游离以太完成施法</div>
               </div>
-              <n-switch v-model:value="zeroMpAetherPrayerLock" size="small" />
+              <n-switch aria-label="0 MP 极意以太逆流祈愿锁 (Zero MP Backflow Prayer)" v-model:value="zeroMpAetherPrayerLock" size="small" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-950/60 border border-slate-800">
@@ -1431,7 +1432,7 @@
                 <div class="text-xs font-bold text-gray-200">双重幻兽同契协同共振 (Dual Celestial Harmonic Sync)</div>
                 <div class="text-[11px] text-gray-400">允许两柱太古神明同时显圣降临，合力激发复合元素毁天灭地合体技</div>
               </div>
-              <n-switch v-model:value="dualSummonHarmonicSync" size="small" />
+              <n-switch aria-label="双重幻兽同契协同共振" v-model:value="dualSummonHarmonicSync" size="small" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-950/60 border border-slate-800">
@@ -1439,7 +1440,7 @@
                 <div class="text-xs font-bold text-gray-200">999999 破限爆发神格解放符印 (Godhood Limit Break Seal)</div>
                 <div class="text-[11px] text-gray-400">解除神威 999999 伤害天花板限制，巴哈姆特百万核爆直接轰破 9,999,999</div>
               </div>
-              <n-switch v-model:value="godhoodLimitBreakSeal" size="small" />
+              <n-switch aria-label="999999 破限爆发神格解放符印 (Godhood Limit Break Seal)" v-model:value="godhoodLimitBreakSeal" size="small" />
             </div>
           </div>
         </div>
@@ -1510,7 +1511,7 @@
           </div>
           <div class="studio-src-tabs src-tabs-row flex items-center gap-2">
             <div class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
-              <button
+              <button :aria-pressed="activeHighDimCodeTab === 'contract'"
                 type="button"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activeHighDimCodeTab === 'contract' ? 'bg-blue-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
@@ -1518,7 +1519,7 @@
               >
                 high_dim_summon.gd
               </button>
-              <button
+              <button :aria-pressed="activeHighDimCodeTab === 'prayer'"
                 type="button"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activeHighDimCodeTab === 'prayer' ? 'bg-blue-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
@@ -1526,7 +1527,7 @@
               >
                 aether_prayer_engine.gd
               </button>
-              <button
+              <button :aria-pressed="activeHighDimCodeTab === 'synergy'"
                 type="button"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activeHighDimCodeTab === 'synergy' ? 'bg-blue-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
@@ -1594,10 +1595,10 @@
 
       <!-- 高阶幻兽觉醒原型 ({{ ancientPactArchetypes.length }}) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div
+        <div role="button" tabindex="0" @keydown.enter.self.prevent="selectPactArchetype(arch.id)" @keydown.space.self.prevent="selectPactArchetype(arch.id)" :aria-pressed="selectedPactArchetypeId === arch.id"
           v-for="arch in ancientPactArchetypes"
           :key="arch.id"
-          class="p-4 rounded-xl border transition-all cursor-pointer relative"
+          class="keyboard-select-card p-4 rounded-xl border transition-all cursor-pointer relative"
           :class="selectedPactArchetypeId === arch.id ? 'bg-indigo-950/40 border-indigo-400 shadow-[0_0_20px_rgba(99,102,241,0.3)]' : 'bg-slate-800/40 border-slate-700/60 hover:border-indigo-500/40'"
           @click="selectPactArchetype(arch.id)"
         >
@@ -1630,7 +1631,7 @@
               <span class="text-gray-300">幻兽灵魂同调共振率 (%)</span>
               <span class="text-indigo-400 font-mono font-bold">{{ pactHarmonicResonanceRatio }} %</span>
             </div>
-            <n-slider v-model:value="pactHarmonicResonanceRatio" :min="50" :max="100" :step="1" />
+            <n-slider v-control-label="'幻兽灵魂同调共振率 (%)'" v-model:value="pactHarmonicResonanceRatio" :min="50" :max="100" :step="1" />
           </div>
 
           <div>
@@ -1638,7 +1639,7 @@
               <span class="text-gray-300">以太逆流汲取宽容度 (%)</span>
               <span class="text-amber-400 font-mono font-bold">{{ aethericDrainTolerancePct }} %</span>
             </div>
-            <n-slider v-model:value="aethericDrainTolerancePct" :min="10" :max="80" :step="2" />
+            <n-slider v-control-label="'以太逆流汲取宽容度 (%)'" v-model:value="aethericDrainTolerancePct" :min="10" :max="80" :step="2" />
           </div>
 
           <div>
@@ -1646,7 +1647,7 @@
               <span class="text-gray-300">神威降临庇护光环持续时长 (秒)</span>
               <span class="text-cyan-400 font-mono font-bold">{{ divineAuraDurationSec.toFixed(1) }} s</span>
             </div>
-            <n-slider v-model:value="divineAuraDurationSec" :min="5.0" :max="30.0" :step="0.5" />
+            <n-slider v-control-label="'神威降临庇护光环持续时长 (秒)'" v-model:value="divineAuraDurationSec" :min="5.0" :max="30.0" :step="0.5" />
           </div>
 
           <div>
@@ -1654,7 +1655,7 @@
               <span class="text-gray-300">觉醒奥义神威真伤倍率 (倍)</span>
               <span class="text-emerald-400 font-mono font-bold">{{ eidolonAwakeningBurstMultiplier.toFixed(1) }} x</span>
             </div>
-            <n-slider v-model:value="eidolonAwakeningBurstMultiplier" :min="2.0" :max="12.0" :step="0.2" />
+            <n-slider v-control-label="'觉醒奥义神威真伤倍率 (倍)'" v-model:value="eidolonAwakeningBurstMultiplier" :min="2.0" :max="12.0" :step="0.2" />
           </div>
         </div>
 
@@ -1670,7 +1671,7 @@
                 <div class="text-white font-medium">太古契约豁免全额召唤 MP 消耗</div>
                 <div class="text-gray-400 text-[11px]">直接调动天地自然以太，召唤能耗为 0</div>
               </div>
-              <n-switch v-model:value="unlimitedMpSummonPact" />
+              <n-switch aria-label="太古契约豁免全额召唤 MP 消耗" v-model:value="unlimitedMpSummonPact" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded bg-slate-900/80 border border-slate-800">
@@ -1678,7 +1679,7 @@
                 <div class="text-white font-medium">神明降临免蓄力瞬间破空现世</div>
                 <div class="text-gray-400 text-[11px]">抹除咏唱蓄力硬直，立即轰出全额神威</div>
               </div>
-              <n-switch v-model:value="instantCastNoChargeBar" />
+              <n-switch aria-label="神明降临免蓄力瞬间破空现世" v-model:value="instantCastNoChargeBar" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded bg-slate-900/80 border border-slate-800">
@@ -1686,7 +1687,7 @@
                 <div class="text-white font-medium">跨位面双幻兽极意奥义连击</div>
                 <div class="text-gray-400 text-[11px]">同时召引两尊太古幻兽交织连携真伤</div>
               </div>
-              <n-switch v-model:value="celestialCrossSynergyChain" />
+              <n-switch aria-label="跨位面双幻兽极意奥义连击" v-model:value="celestialCrossSynergyChain" />
             </div>
           </div>
 
@@ -1775,7 +1776,7 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-        <button
+        <button :aria-pressed="selectedFusionId === f.id"
           v-for="f in vol04FusionAbilities"
           :key="f.id"
           type="button"
@@ -1811,7 +1812,7 @@
               <span class="text-gray-400">施放者当前 MP</span>
               <span class="font-mono text-sky-300">{{ fusionCurrentMp }} / 需 {{ currentFusion.mpCost }}</span>
             </div>
-            <input v-model.number="fusionCurrentMp" type="range" min="0" max="120" step="1" class="w-full accent-sky-400 cursor-pointer" />
+            <input aria-label="施放者当前 MP" id="summons-fusionCurrentMp" name="summons-fusionCurrentMp" v-model.number="fusionCurrentMp" type="range" min="0" max="120" step="1" class="w-full accent-sky-400 cursor-pointer" />
           </div>
           <label v-else class="flex items-center gap-2 p-2.5 rounded bg-slate-900 border border-slate-800 cursor-pointer text-xs">
             <input v-model="fusionHasItems" type="checkbox" class="accent-amber-400" />
@@ -1833,7 +1834,7 @@
                 <span class="text-gray-400">基准单次伤害（1.0x）</span>
                 <span class="font-mono text-white">{{ fusionBaseDamage.toLocaleString() }}</span>
               </div>
-              <input v-model.number="fusionBaseDamage" type="range" min="100" max="9999" step="100" class="w-full accent-sky-400 cursor-pointer" />
+              <input aria-label="基准单次伤害（1.0x）" id="summons-fusionBaseDamage" name="summons-fusionBaseDamage" v-model.number="fusionBaseDamage" type="range" min="100" max="9999" step="100" class="w-full accent-sky-400 cursor-pointer" />
             </div>
             <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 text-center">
               <div class="text-[11px] text-gray-400">{{ currentFusion.name }} · {{ currentFusion.multiplier }}x</div>
@@ -1960,6 +1961,7 @@
 </template>
 
 <script setup lang="ts">
+import { vControlLabel } from '@/vble/utils/controlLabel'
 import { ref, computed, onUnmounted } from 'vue'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
@@ -4033,5 +4035,17 @@ const sq01Sheet = [
     color: #bfdbfe !important;
   }
 }
+
+.keyboard-select-card:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: light) {
+  .keyboard-select-card:focus-visible {
+    outline-color: #1d4ed8;
+  }
+}
+
 </style>
 

@@ -117,7 +117,7 @@
           </h2>
         </div>
         <div class="flex flex-wrap gap-1.5">
-          <button
+          <button :aria-pressed="vol07StudioTab === 'quests'"
             type="button"
             class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
             :class="vol07StudioTab === 'quests' ? 'bg-amber-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
@@ -125,7 +125,7 @@
           >
             📜 SQ-01~SQ-10 支线总表与 SQ-04 截止校验 (§5)
           </button>
-          <button
+          <button :aria-pressed="vol07StudioTab === 'casino'"
             type="button"
             class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
             :class="vol07StudioTab === 'casino' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
@@ -145,7 +145,7 @@
               <span class="text-gray-400">测试主线章节进度 (验证 SQ-AC-02 第18章截止):</span>
               <span class="font-mono font-bold text-cyan-300">第 {{ simCurrentChapter }} 章</span>
               <div class="w-32">
-                <n-slider v-model:value="simCurrentChapter" :min="1" :max="25" :step="1" />
+                <n-slider v-control-label="'测试主线章节进度'" v-model:value="simCurrentChapter" :min="1" :max="25" :step="1" />
               </div>
             </div>
           </div>
@@ -228,7 +228,7 @@
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs">
         <div class="font-bold text-violet-300 text-sm">🔁 §5.1 支线状态机推演：Locked → Available → Active → ReadyToTurnIn → Completed / Expired</div>
         <div class="flex flex-wrap gap-1.5">
-          <button v-for="q in vol07QuestSheet" :key="q.id" type="button" class="px-2 py-0.5 rounded border cursor-pointer font-mono" :class="sm07Id === q.id ? 'bg-violet-500 text-slate-950 border-violet-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="sm07Select(q.id)">{{ q.id }}</button>
+          <button :aria-pressed="sm07Id === q.id" v-for="q in vol07QuestSheet" :key="q.id" type="button" class="px-2 py-0.5 rounded border cursor-pointer font-mono" :class="sm07Id === q.id ? 'bg-violet-500 text-slate-950 border-violet-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="sm07Select(q.id)">{{ q.id }}</button>
         </div>
         <div class="font-mono text-gray-200">{{ sm07Quest.id }} {{ sm07Quest.name }} · 开放条件：{{ sm07Quest.unlock }} · total_steps {{ sm07Total }} · 主奖励：{{ sm07Quest.reward }} · {{ sm07Quest.missable ? '仅可错过支线（截止第 18 章前）' : '不可错过' }}</div>
         <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="sm07UnlockOk" class="accent-violet-400" @change="sm07Reset" /><span>开放条件全部满足</span></label>
@@ -290,7 +290,7 @@
               <div class="font-bold text-rose-200">SQ-AC-05 禁注 / 越级警告推演</div>
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-gray-400">下注道具稀有度</span>
-                <select v-model="sqBetRarity" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 cursor-pointer">
+                <select aria-label="下注道具稀有度" id="sidequests-sqBetRarity" name="sidequests-sqBetRarity" v-model="sqBetRarity" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 cursor-pointer">
                   <option :value="3">★3 普通</option>
                   <option :value="4">★4 稀有</option>
                   <option :value="5">★5 唯一</option>
@@ -301,7 +301,7 @@
                 {{ sqBetRarity >= 5 ? '拒收：★5 唯一道具柜台直接拒绝下注' : '受理：该稀有度可进入置换池（仍非真实下注）' }}
               </div>
               <div class="flex justify-between"><span class="text-gray-400">出战等级相对对手差距（负=低于对手）</span><span class="font-mono" :class="sqLevelDelta <= -15 ? 'text-rose-300' : 'text-gray-300'">{{ sqLevelDelta }}</span></div>
-              <input v-model.number="sqLevelDelta" type="range" min="-30" max="10" step="1" class="w-full accent-rose-400 cursor-pointer" />
+              <input aria-label="出战等级相对对手差距（负=低于对手）" id="sidequests-sqLevelDelta" name="sidequests-sqLevelDelta" v-model.number="sqLevelDelta" type="range" min="-30" max="10" step="1" class="w-full accent-rose-400 cursor-pointer" />
               <div v-if="sqLevelDelta <= -15" class="p-2 rounded bg-rose-950/50 border border-rose-500/50 text-rose-200 font-bold">红色警告：出战角色低于对手 15 级以上</div>
               <div v-else class="text-gray-500">未触发低 15 级红色警告</div>
               <div v-if="sqBetConfirmOpen" class="p-2.5 rounded-lg bg-amber-950/40 border border-amber-500/40 space-y-1.5">                <div class="font-bold text-amber-200">下注二次确认框</div>                <div class="text-amber-100">失败将永久失去该道具。是否确认下注？</div>                <div class="flex flex-wrap gap-1.5">                  <button type="button" class="px-2 py-1 rounded border border-amber-500/50 bg-amber-900/40 text-amber-100 cursor-pointer" @click="sqBetConfirmYes">确认下注</button>                  <button type="button" class="px-2 py-1 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="sqBetCancel">取消</button>                </div>              </div>              <div v-if="sqBetMsg" class="font-mono text-gray-200">{{ sqBetMsg }}</div>
@@ -337,21 +337,21 @@
                 <span class="text-gray-400">1号鸟速度 S:</span>
                 <span class="font-mono text-white">{{ simChocoboSpeed }}</span>
               </div>
-              <n-slider v-model:value="simChocoboSpeed" :min="40" :max="120" :step="5" />
+              <n-slider v-control-label="'1号鸟速度 S'" v-model:value="simChocoboSpeed" :min="40" :max="120" :step="5" />
             </div>
             <div>
               <div class="flex justify-between mb-1">
                 <span class="text-gray-400">1号鸟耐力 E:</span>
                 <span class="font-mono text-white">{{ simChocoboStamina }}</span>
               </div>
-              <n-slider v-model:value="simChocoboStamina" :min="40" :max="120" :step="5" />
+              <n-slider v-control-label="'1号鸟耐力 E'" v-model:value="simChocoboStamina" :min="40" :max="120" :step="5" />
             </div>
             <div>
               <div class="flex justify-between mb-1">
                 <span class="text-gray-400">状态系数 C:</span>
                 <span class="font-mono text-cyan-300">{{ simChocoboCondition.toFixed(2) }}</span>
               </div>
-              <n-slider v-model:value="simChocoboCondition" :min="0.8" :max="1.2" :step="0.05" />
+              <n-slider v-control-label="'状态系数 C'" v-model:value="simChocoboCondition" :min="0.8" :max="1.2" :step="0.05" />
             </div>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -837,7 +837,7 @@
             </span>
             <span class="text-gray-400 text-[11px]">滑动模拟骑乘穿圈</span>
           </div>
-          <n-slider v-model:value="currentChocoboStep" :min="1" :max="16" :step="1" />
+          <n-slider v-control-label="'当前巡礼进度'" v-model:value="currentChocoboStep" :min="1" :max="16" :step="1" />
         </div>
 
         <!-- 当前检查点详情卡 -->
@@ -868,10 +868,10 @@
 
         <!-- 环微缩雷达点阵 -->
         <div class="grid grid-cols-4 sm:grid-cols-8 gap-1.5 pt-1">
-          <div
+          <div role="button" tabindex="0" @keydown.enter.self.prevent="currentChocoboStep = cp.index" @keydown.space.self.prevent="currentChocoboStep = cp.index" :aria-current="currentChocoboStep === cp.index ? 'step' : undefined"
             v-for="cp in chocoboCheckpoints"
             :key="cp.index"
-            class="p-1.5 rounded text-center cursor-pointer transition-all border text-[10px]"
+            class="keyboard-select-card p-1.5 rounded text-center cursor-pointer transition-all border text-[10px]"
             :class="currentChocoboStep >= cp.index ? 'bg-amber-950/60 border-amber-500/60 text-amber-300' : 'bg-slate-900/40 border-slate-800 text-gray-500'"
             @click="currentChocoboStep = cp.index"
           >
@@ -1160,7 +1160,7 @@
             <span class="text-amber-400 font-mono">已解封: {{ unsealedWeaponsList.length }} / {{ sealedAltarWeaponIds.length }} 件</span>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <n-select
+            <n-select v-control-label="'选择要解封的武器'"
               v-model:value="selectedWeaponToUnseal"
               size="small"
               class="w-full sm:w-64"
@@ -1497,7 +1497,7 @@
             <div class="space-y-1.5">
               <label class="text-[11px] text-gray-400 block font-bold">1. 选定目标裂隙探险层级:</label>
               <div class="grid grid-cols-2 gap-2">
-                <button
+                <button :aria-pressed="selectedRiftDestId === dest.id"
                   v-for="dest in riftDestinations"
                   :key="dest.id"
                   type="button"
@@ -1522,7 +1522,7 @@
             <div class="grid grid-cols-2 gap-3 text-xs">
               <div>
                 <label class="text-[11px] text-gray-400 block mb-1">2. 指派派遣队长职能:</label>
-                <n-select
+                <n-select v-control-label="'指派派遣队长职能'"
                   v-model:value="expeditionLeader"
                   :options="leaderOptions"
                   size="small"
@@ -1531,7 +1531,7 @@
               </div>
               <div>
                 <label class="text-[11px] text-gray-400 block mb-1">3. 配备核心探索物资:</label>
-                <n-select
+                <n-select v-control-label="'配备核心探索物资'"
                   v-model:value="expeditionSupply"
                   :options="supplyOptions"
                   size="small"
@@ -1612,7 +1612,7 @@
                   {{ ancientTabletsFound }} / {{ Object.keys(tabletObtained).length }} 块 (总额度: {{ totalSealQuota }} 件)
                 </span>
               </div>
-              <n-slider v-model:value="ancientTabletsFound" :min="0" :max="Object.keys(tabletObtained).length" :step="1" />
+              <n-slider v-control-label="'已获得远古石板数量 (每块解禁 3 件)'" v-model:value="ancientTabletsFound" :min="0" :max="Object.keys(tabletObtained).length" :step="1" />
               <div class="flex items-center justify-between text-[11px] pt-0.5">
                 <span class="text-gray-400">当前可用解禁点数:</span>
                 <span
@@ -1626,10 +1626,10 @@
 
             <!-- 圣兵卡片列表 (紧凑 3 列) -->
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-              <div
+              <div role="button" tabindex="0" @keydown.enter.self.prevent="toggleWeaponUnlock(weapon)" @keydown.space.self.prevent="toggleWeaponUnlock(weapon)" :aria-pressed="weapon.unlocked"
                 v-for="weapon in legendaryWeapons"
                 :key="weapon.id"
-                class="p-2 rounded-lg border text-xs flex flex-col justify-between select-none cursor-pointer transition-all"
+                class="keyboard-select-card p-2 rounded-lg border text-xs flex flex-col justify-between select-none cursor-pointer transition-all"
                 :class="weapon.unlocked
                   ? 'bg-amber-950/30 border-amber-500/60 text-amber-200 shadow-sm shadow-amber-900/20'
                   : 'bg-slate-900/60 border-slate-800/80 text-gray-500 hover:border-slate-700'"
@@ -1746,7 +1746,7 @@
             <div class="space-y-1.5">
               <label class="text-[11px] text-gray-400 block font-bold">1. 选定目标隐秘藏宝地表:</label>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <button
+                <button :aria-pressed="selectedSiteId === site.id"
                   v-for="site in treasureSites"
                   :key="site.id"
                   type="button"
@@ -1771,7 +1771,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
               <div>
                 <label class="text-[11px] text-gray-400 block mb-1 font-semibold">2. 领衔探宝专家职能:</label>
-                <n-select
+                <n-select v-control-label="'领衔探宝专家职能'"
                   v-model:value="selectedSeekerId"
                   :options="seekerRoleOptions"
                   size="small"
@@ -1780,7 +1780,7 @@
               </div>
               <div>
                 <label class="text-[11px] text-gray-400 block mb-1 font-semibold">3. 配备勘探圣器工具:</label>
-                <n-select
+                <n-select v-control-label="'配备勘探圣器工具'"
                   v-model:value="selectedToolId"
                   :options="loadoutToolOptions"
                   size="small"
@@ -1795,7 +1795,7 @@
                 <span class="text-gray-300 font-semibold">4. 密境纵深发掘层级:</span>
                 <span class="font-mono font-bold text-amber-300">地下第 {{ excavationDepth }} 层 / 5 层</span>
               </div>
-              <n-slider v-model:value="excavationDepth" :min="1" :max="5" :step="1" :disabled="excavationState === 'excavating'" />
+              <n-slider v-control-label="'密境纵深发掘层级'" v-model:value="excavationDepth" :min="1" :max="5" :step="1" :disabled="excavationState === 'excavating'" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono">
                 <span>1层 (外廊)</span>
                 <span>3层 (主墓室)</span>
@@ -1807,7 +1807,7 @@
             <div class="space-y-1">
               <label class="text-[11px] text-gray-400 block font-semibold">5. 守护魔兽/暗刺陷阱应对策:</label>
               <div class="grid grid-cols-2 gap-2 text-xs">
-                <button
+                <button :aria-pressed="guardTactic === 'stealth'"
                   type="button"
                   class="p-2 rounded-lg border text-left transition-all"
                   :class="guardTactic === 'stealth'
@@ -1819,7 +1819,7 @@
                   <div>🥷 潜行隐蔽绕行</div>
                   <div class="text-[10px] text-gray-500 mt-0.5">零战损悄然开箱</div>
                 </button>
-                <button
+                <button :aria-pressed="guardTactic === 'combat'"
                   type="button"
                   class="p-2 rounded-lg border text-left transition-all"
                   :class="guardTactic === 'combat'
@@ -1831,7 +1831,7 @@
                   <div>⚔️ 正面强攻破盾</div>
                   <div class="text-[10px] text-gray-500 mt-0.5">夺取守护兽额外战利品</div>
                 </button>
-                <button
+                <button :aria-pressed="guardTactic === 'charm'"
                   type="button"
                   class="p-2 rounded-lg border text-left transition-all"
                   :class="guardTactic === 'charm'
@@ -1843,7 +1843,7 @@
                   <div>🎵 诗篇安抚催眠</div>
                   <div class="text-[10px] text-gray-500 mt-0.5">古龙安睡无声退场</div>
                 </button>
-                <button
+                <button :aria-pressed="guardTactic === 'bribe'"
                   type="button"
                   class="p-2 rounded-lg border text-left transition-all"
                   :class="guardTactic === 'bribe'
@@ -1929,7 +1929,7 @@
                 :class="excavationProgress >= (pIdx + 1) * 20
                   ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-800/40 font-bold'
                   : (excavationProgress >= pIdx * 20
-                    ? 'bg-amber-950/60 text-amber-300 border border-amber-800/40 animate-pulse font-bold'
+                    ? 'bg-amber-950/60 text-amber-300 border border-amber-800/40 font-bold'
                     : 'bg-slate-900/60 text-gray-500 border border-slate-800/60')"
               >
                 {{ pIdx + 1 }}. {{ pName }}
@@ -1997,7 +1997,7 @@
       <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2">
           <div class="flex flex-wrap items-center gap-2">
-            <button
+            <button :aria-pressed="activeTreasureGdTab === 'excavator'"
               type="button"
               class="px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all"
               :class="activeTreasureGdTab === 'excavator'
@@ -2007,7 +2007,7 @@
             >
               treasure_hunt_excavator.gd
             </button>
-            <button
+            <button :aria-pressed="activeTreasureGdTab === 'dispatcher'"
               type="button"
               class="px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all"
               :class="activeTreasureGdTab === 'dispatcher'
@@ -2059,10 +2059,10 @@
 
       <!-- 委托公会流派选择卡 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div
+        <div role="button" tabindex="0" @keydown.enter.self.prevent="selectedBountyId = bounty.id" @keydown.space.self.prevent="selectedBountyId = bounty.id" :aria-pressed="selectedBountyId === bounty.id"
           v-for="bounty in bountyArchetypes"
           :key="bounty.id"
-          class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
+          class="keyboard-select-card p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
           :class="selectedBountyId === bounty.id
             ? 'bg-amber-950/40 border-amber-400 shadow-[0_0_18px_rgba(245,158,11,0.25)] ring-1 ring-amber-400/50'
             : 'bg-slate-900/80 border-slate-800 hover:border-slate-700 hover:bg-slate-850'"
@@ -2109,7 +2109,7 @@
               </span>
               <span class="font-mono text-amber-400 font-bold">{{ bountyDifficulty }} 星 ({{ getDifficultyRank(bountyDifficulty) }})</span>
             </div>
-            <n-slider
+            <n-slider v-control-label="'委托难度星级 (Difficulty Stars)'"
               v-model:value="bountyDifficulty"
               :min="1"
               :max="10"
@@ -2131,7 +2131,7 @@
               </span>
               <span class="font-mono text-cyan-400 font-bold">{{ guildReputation }} Pt</span>
             </div>
-            <n-slider
+            <n-slider v-control-label="'公会信赖声望 (Guild Reputation)'"
               v-model:value="guildReputation"
               :min="100"
               :max="5000"
@@ -2153,7 +2153,7 @@
               </span>
               <span class="font-mono text-emerald-400 font-bold">{{ partyResonance }}%</span>
             </div>
-            <n-slider
+            <n-slider v-control-label="'队伍羁绊共鸣度 (Party Resonance)'"
               v-model:value="partyResonance"
               :min="50"
               :max="200"
@@ -2175,7 +2175,7 @@
               </span>
               <span class="font-mono text-rose-400 font-bold">{{ rewardPremium.toFixed(1) }}x</span>
             </div>
-            <n-slider
+            <n-slider v-control-label="'探险报酬溢价系数 (Reward Premium)'"
               v-model:value="rewardPremium"
               :min="1.0"
               :max="4.0"
@@ -2205,7 +2205,7 @@
                 </div>
                 <div class="text-[11px] text-gray-400">任务失败保全全部物资，并补偿 60% 基础抚恤金</div>
               </div>
-              <n-switch v-model:value="bountyInsuranceContract" size="small" />
+              <n-switch aria-label="悬赏全额履约保险契约" v-model:value="bountyInsuranceContract" size="small" />
             </div>
 
             <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-3">
@@ -2215,7 +2215,7 @@
                 </div>
                 <div class="text-[11px] text-gray-400">锁定稀有掉落率，必定触发隐藏箱与神兵碎片</div>
               </div>
-              <n-switch v-model:value="doubleDropPurityLock" size="small" />
+              <n-switch aria-label="极品报酬双倍锁相环" v-model:value="doubleDropPurityLock" size="small" />
             </div>
 
             <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-3">
@@ -2225,7 +2225,7 @@
                 </div>
                 <div class="text-[11px] text-gray-400">战局濒危瞬移脱离险境，确保队伍零伤亡保全</div>
               </div>
-              <n-switch v-model:value="emergencyDistressBeacon" size="small" />
+              <n-switch aria-label="超时空紧急呼叫救援信标" v-model:value="emergencyDistressBeacon" size="small" />
             </div>
           </div>
 
@@ -2340,7 +2340,7 @@
             <n-tag type="info" size="tiny" round>RefCounted 核心架构</n-tag>
           </div>
           <div class="portal-src-tabs flex gap-2">
-            <button
+            <button :aria-pressed="activeBountyScriptTab === st.key"
               v-for="st in bountyScriptTabs"
               :key="st.key"
               type="button"
@@ -2504,10 +2504,10 @@
 
       <!-- 跨纪元支线原型 ({{ epochQuestArchetypes.length }}) -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div
+        <div role="button" tabindex="0" @keydown.enter.self.prevent="selectEpochQuestArchetype(archetype.id)" @keydown.space.self.prevent="selectEpochQuestArchetype(archetype.id)" :aria-pressed="selectedEpochQuestArchetype === archetype.id"
           v-for="archetype in epochQuestArchetypes"
           :key="archetype.id"
-          class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
+          class="keyboard-select-card p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
           :class="selectedEpochQuestArchetype === archetype.id ? 'bg-amber-950/40 border-amber-500 ring-2 ring-amber-500/30' : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'"
           @click="selectEpochQuestArchetype(archetype.id)"
         >
@@ -2544,7 +2544,7 @@
               <span class="text-gray-300">跨纪元剧情任务链深度 (阶段):</span>
               <span class="text-amber-400 font-mono font-bold">第 {{ epochChainDepthStages }} 阶段 (宿命演进)</span>
             </div>
-            <n-slider v-model:value="epochChainDepthStages" :min="1" :max="7" :step="1" />
+            <n-slider v-control-label="'跨纪元剧情任务链深度 (阶段)'" v-model:value="epochChainDepthStages" :min="1" :max="7" :step="1" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>1 阶段 初识</span>
               <span>4 阶段 宿命转折</span>
@@ -2557,7 +2557,7 @@
               <span class="text-gray-300">NPC 羁绊交互默契度 (点数):</span>
               <span class="text-cyan-400 font-mono font-bold">{{ epochNpcAffinityPoints }} 点 (深情共鸣)</span>
             </div>
-            <n-slider v-model:value="epochNpcAffinityPoints" :min="100" :max="1000" :step="50" />
+            <n-slider v-control-label="'NPC 羁绊交互默契度 (点数)'" v-model:value="epochNpcAffinityPoints" :min="100" :max="1000" :step="50" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>100 点 泛泛之交</span>
               <span>500 点 患难与共</span>
@@ -2570,7 +2570,7 @@
               <span class="text-gray-300">遗迹密室宝箱品质因数 (x):</span>
               <span class="text-purple-400 font-mono font-bold">{{ epochVaultQualityFactor.toFixed(1) }}x (太古秘宝)</span>
             </div>
-            <n-slider v-model:value="epochVaultQualityFactor" :min="1.0" :max="5.0" :step="0.2" />
+            <n-slider v-control-label="'遗迹密室宝箱品质因数 (x)'" v-model:value="epochVaultQualityFactor" :min="1.0" :max="5.0" :step="0.2" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>1.0x 普品</span>
               <span>3.0x 圣堂宝藏</span>
@@ -2583,7 +2583,7 @@
               <span class="text-gray-300">跨时代分支抉择纠缠度 (%):</span>
               <span class="text-emerald-400 font-mono font-bold">{{ epochBranchEntanglementPct }}% (蝴蝶效应)</span>
             </div>
-            <n-slider v-model:value="epochBranchEntanglementPct" :min="10" :max="100" :step="5" />
+            <n-slider v-control-label="'跨时代分支抉择纠缠度 (%)'" v-model:value="epochBranchEntanglementPct" :min="10" :max="100" :step="5" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>10% 轻微扰动</span>
               <span>50% 显著改变</span>
@@ -2600,7 +2600,7 @@
             <div class="text-xs font-bold text-white">跨时空因果律分支无悔重选</div>
             <div class="text-[10px] text-gray-400 mt-0.5">随时重构关键决策且保留全成就</div>
           </div>
-          <n-switch v-model:value="enableCausalityBranchFreeRewind" size="small" />
+          <n-switch aria-label="跨时空因果律分支无悔重选" v-model:value="enableCausalityBranchFreeRewind" size="small" />
         </div>
 
         <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between">
@@ -2608,7 +2608,7 @@
             <div class="text-xs font-bold text-white">NPC 满羁绊驻留飞空艇工坊</div>
             <div class="text-[10px] text-gray-400 mt-0.5">提供专属随舰强化与额外日常福利</div>
           </div>
-          <n-switch v-model:value="enableNpcAboardAirshipPact" size="small" />
+          <n-switch aria-label="NPC 满羁绊驻留飞空艇工坊" v-model:value="enableNpcAboardAirshipPact" size="small" />
         </div>
 
         <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between">
@@ -2616,7 +2616,7 @@
             <div class="text-xs font-bold text-white">遗迹宝箱 100% 防空箱与双倍掉落</div>
             <div class="text-[10px] text-gray-400 mt-0.5">杜绝空箱陷阱，保底稀有装备</div>
           </div>
-          <n-switch v-model:value="enableGuaranteedRelicDoubleLoot" size="small" />
+          <n-switch aria-label="遗迹宝箱 100% 防空箱与双倍掉落" v-model:value="enableGuaranteedRelicDoubleLoot" size="small" />
         </div>
       </div>
 
@@ -2687,7 +2687,7 @@
           </div>
           <div class="flex items-center gap-2">
             <div class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
-              <button
+              <button :aria-pressed="activeEpochQuestScriptTab === 'director'"
                 type="button"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeEpochQuestScriptTab === 'director' ? 'bg-amber-500/20 text-amber-300 font-bold' : 'text-gray-400 hover:text-white'"
@@ -2695,7 +2695,7 @@
               >
                 任务链编排器
               </button>
-              <button
+              <button :aria-pressed="activeEpochQuestScriptTab === 'dialogue'"
                 type="button"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeEpochQuestScriptTab === 'dialogue' ? 'bg-amber-500/20 text-amber-300 font-bold' : 'text-gray-400 hover:text-white'"
@@ -2703,7 +2703,7 @@
               >
                 羁绊决策对白树
               </button>
-              <button
+              <button :aria-pressed="activeEpochQuestScriptTab === 'loot_matrix'"
                 type="button"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeEpochQuestScriptTab === 'loot_matrix' ? 'bg-amber-500/20 text-amber-300 font-bold' : 'text-gray-400 hover:text-white'"
@@ -2726,6 +2726,7 @@
 </template>
 
 <script setup lang="ts">
+import { vControlLabel } from '@/vble/utils/controlLabel'
 import '@/vble/styles/core-interactions.css'
 import { ref, computed, onUnmounted } from 'vue'
 import { useMessage } from 'naive-ui'
@@ -4524,4 +4525,16 @@ const simChocoboRaceOdds = computed(() => {
     white-space: nowrap;
   }
 }
+
+.keyboard-select-card:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: light) {
+  .keyboard-select-card:focus-visible {
+    outline-color: #1d4ed8;
+  }
+}
+
 </style>
