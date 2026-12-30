@@ -1,5 +1,5 @@
 <template>
-  <div class="content-container py-8">
+  <div class="content-container feather-characters py-8">
     <!-- Header -->
     <div class="mb-8">
       <div class="inline-flex items-center gap-2 text-xs font-bold text-amber-400 uppercase tracking-wider mb-1">
@@ -31,7 +31,7 @@
         <div class="text-3xl mb-2">{{ hero.avatar }}</div>
         <div class="flex items-center justify-between mb-1">
           <h3 class="text-lg font-bold text-white">{{ hero.name }}</h3>
-          <span class="text-xs px-2 py-0.5 rounded" :style="{ backgroundColor: `${hero.color}25`, color: hero.color }">
+          <span class="feather-hero-role text-xs px-2 py-0.5 rounded" :style="{ backgroundColor: `${hero.color}25`, color: hero.color }">
             {{ hero.role.split('/')[0] }}
           </span>
         </div>
@@ -194,3 +194,14 @@ import { HERO_CLASSES } from '../data/gameData'
 const activeHeroId = ref('windrunner')
 const currentHero = computed(() => HERO_CLASSES.find(h => h.id === activeHeroId.value) || HERO_CLASSES[0])
 </script>
+
+<style>
+html .feather-layout .feather-characters div[role="button"][aria-pressed] {
+  opacity: 1 !important;
+}
+html .feather-layout .feather-characters .feather-hero-role {
+  background-color: #1e293b !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+</style>
