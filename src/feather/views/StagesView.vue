@@ -1,5 +1,5 @@
 <template>
-  <div class="content-container py-8">
+  <div class="content-container feather-stages py-8">
     <!-- Header -->
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
       <div>
@@ -78,7 +78,7 @@
     >
       <div class="space-y-1">
         <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 rounded text-xs font-bold text-white" :style="{ backgroundColor: currentChapter.color }">
+          <span class="feather-chapter-color px-2 py-0.5 rounded text-xs font-bold text-white" :style="{ backgroundColor: currentChapter.color }">
             {{ currentChapter.colorName }}
           </span>
           <span class="text-xs text-gray-400 font-mono">关卡范围: {{ currentChapter.levelRange }} · 推荐等级: {{ currentChapter.recommendLevel }}</span>
@@ -183,3 +183,15 @@ const filteredLevels = computed(() => {
   })
 })
 </script>
+
+<style>
+html .feather-layout .feather-stages [aria-label="主线章节切换"] > button {
+  opacity: 1 !important;
+}
+html .feather-layout .feather-stages .feather-chapter-color {
+  background-color: #1e293b !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+</style>

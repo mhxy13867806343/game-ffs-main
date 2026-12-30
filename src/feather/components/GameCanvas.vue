@@ -1,8 +1,8 @@
 <template>
-  <div class="relative w-full rounded-2xl overflow-hidden border border-[#2a344a] bg-[#070a10] shadow-[0_12px_40px_rgba(0,0,0,0.8)] select-none">
+  <div class="feather-game relative w-full rounded-2xl overflow-hidden border border-[#2a344a] bg-[#070a10] shadow-[0_12px_40px_rgba(0,0,0,0.8)] select-none">
     <!-- Top HUD Bar -->
     <div class="flex flex-wrap items-center justify-between gap-y-2 gap-x-4 px-4 py-2 bg-[#0e1422] border-b border-[#1f293d] text-xs font-mono">
-      <div class="flex items-center gap-4">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 min-w-0 max-w-full">
         <div class="flex items-center gap-1.5">
           <span class="text-amber-400 font-bold">机体:</span>
           <span class="text-white bg-[#1a2338] px-2 py-0.5 rounded border border-[#2a3754] font-semibold">
@@ -32,7 +32,7 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-5">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 min-w-0 max-w-full">
         <div class="flex items-center gap-1.5">
           <span class="text-pink-400 font-bold">擦弹(Graze):</span>
           <span class="text-pink-300 font-bold text-sm">{{ grazeCount }}</span>
@@ -1037,3 +1037,25 @@ onUnmounted(() => {
   }
 })
 </script>
+
+<style>
+html .feather-layout .feather-game div[role="button"][aria-pressed] {
+  opacity: 1 !important;
+}
+html .feather-layout .feather-game button[aria-label="持续开火射击"] {
+  background-color: #065f46 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html .feather-layout .feather-game button[aria-label="持续开火射击"]:hover,
+html .feather-layout .feather-game button[aria-label="持续开火射击"]:active {
+  background-color: #064e3b !important;
+}
+html .feather-layout .feather-game button.from-red-600.to-amber-600 {
+  background-color: #991b1b !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+</style>
