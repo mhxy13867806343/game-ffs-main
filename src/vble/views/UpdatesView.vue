@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec30-1624-waves-1-25-and-gen1-1231',
+    version: 'game-2026-12-30',
+    date: '2026-12-30',
+    title: '一代 12-30：Waves 1–25 整合打磨、面板回归修复、终战收口与全天无损压图 90.66 MB',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🛠️',
+    tagType: 'success',
+    description: '依据 antigravity/starlight-academy-20261215 本地提交 63057f124..58b679889（3c035c71a 至 58b679889，共 118 个提交；作者时间 2026-12-30 09:27:53 至 16:24:43 +0800，最新提交 58b679889 提交者时间 2026-12-30 19:51:06 +0800）以及 docs/PROJECT_SCHEDULE.md（+19 行）、docs/GEN1_1231_PROGRESS.md（+243 行）与新增交接台账 docs/ANTIGRAVITY_TO_CODEX_HANDOFF_2026-12-30.md（297 行）整理。',
+    highlights: [
+      '12-30 整合 Waves 1–16（3c035c71a..f32128cf4）：修复开发期 quick_assist 齿轮在探索右上角与菜单/帮助按钮重叠；F9（随身听）/F12（快捷截图）接入 InputRebindingSystem 与动态键位提示；资料馆/全怪物图鉴/体验中心/随身听/监视浮标与多批参考及配装面板统一接入 UiSkinThemeSystem 动态皮肤与三语 UI.t()（localization/ui_systems.{zh,en,ja}.po 对齐至 374 键）；DialogueBlipSystem 将 34 名一代角色映射至 15 套声线；世界地图、亡灵之城、特效及追踪器补齐 _exit_tree() 信号与补间清理；离线 HTML 百科同步 650 条跨世界图鉴。',
+      '一代 1231 面板回归修复与主线导航收口（00dd14379..8c5df13bc）：集中修复 12 个公会面板、46 个研习院面板、首领攻略、成就厅、体验中心、鉴定所、图鉴、战斗模拟器、连招剧场、混音台与奇遇重开等交互刷新问题；补全装备图谱与全域搜索 41 种中文效果说明；同步裂口分布图/符文进度与帝都御座指引，修复飞越休息点误弹营地、手记翻页跳页与禁魔忍术；终战相关提交区分太阳之影被击碎战报、保留告别逃离所选外观，并按单人撤离与通关探索更新备战清单；docs/GEN1_1231_PROGRESS.md 同步补记至 13:32。',
+      '下午段 Waves 17–25（AF1–AF10，f855f6a08..58b679889，11 个提交与 antigravity/afternoon-20261230 尖端 086b93fc8 补丁等价）：深化 audit_qol_and_save_gates.py 并新增 7 项 unittest 套件 test_qol_and_asset_tools.py；为 5 个 QoL 面板、天象台与演武场补齐皮肤/reduce_flash/信号卸载守卫并扩展 audit_1230_integration_smoke.gd；无损 RGBA 重压 ui/monsters/maps 共 858 张 PNG，下午段减 62,103,085 字节（约 62.10 MB），全天累计减 90,660,866 字节（约 90.66 MB，Pillow RGBA 逐像素零差异）；5 项自动化门禁（unittest 7/7、音频覆盖、QoL/存档门禁、发行门禁 7/7 与 12-30 集成冒烟 leaks=0）全部通过。',
+      '文档与分支核对：docs/PROJECT_SCHEDULE.md 校验和更新为 4c90284d770e06a7a1ae2e3f10030738bda1768aa78d9b17736a8db0d2321dbb，docs/GEN1_1231_PROGRESS.md 校验和更新为 55e6c5aa0ed4e3e73011fe7ccbe8bf7f86221eef966d1c3453f0965c5db3f419。configs/（树校验和 c8734524bee5e2ecb03d711315a06232ef43d985692ffd17915171ec83eaece9）与 player_manual.json（576e4debf4764cb6976e4530be77bf5dcbbf47ae69c8dd83cc79746e26cb93dd）无变化；该分支当前领先远端 118 个提交，codex/world-20261215（857b766b6）与二代分支 codex/hold-sequel-20261223（4e31664db）无新增提交。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec29-1735-dev-data-studio',
     version: 'game-2026-12-29',
     date: '2026-12-29',
