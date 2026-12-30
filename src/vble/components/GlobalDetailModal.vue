@@ -2,13 +2,15 @@
   <n-modal
     v-model:show="gameStore.isDetailModalOpen"
     class="global-detail-modal"
-    :aria-label="modalTitle"
+    aria-labelledby="global-detail-modal-title"
     preset="card"
-    :title="modalTitle"
     style="width: 90%; max-width: 720px;"
     :bordered="true"
     size="medium"
   >
+    <template #header>
+      <span id="global-detail-modal-title">{{ modalTitle }}</span>
+    </template>
     <div v-if="item" class="leading-relaxed">
       <div class="mb-3 flex items-center gap-2 flex-wrap">
         <n-tag v-if="item.tier" type="info" size="small">{{ item.tier }}</n-tag>

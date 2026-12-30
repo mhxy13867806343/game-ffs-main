@@ -1929,7 +1929,7 @@
                 :class="excavationProgress >= (pIdx + 1) * 20
                   ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-800/40 font-bold'
                   : (excavationProgress >= pIdx * 20
-                    ? 'bg-amber-950/60 text-amber-300 border border-amber-800/40 animate-pulse font-bold'
+                    ? 'bg-amber-950/60 text-amber-300 border border-amber-800/40 font-bold'
                     : 'bg-slate-900/60 text-gray-500 border border-slate-800/60')"
               >
                 {{ pIdx + 1 }}. {{ pName }}
