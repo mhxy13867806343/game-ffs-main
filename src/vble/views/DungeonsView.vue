@@ -129,7 +129,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button
+          <button :aria-pressed="vol02Vol23Tab === 'vol02'"
             type="button"
             class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border"
             :class="vol02Vol23Tab === 'vol02'
@@ -139,7 +139,7 @@
           >
             🏛️ VOL.02 {{ vol02SpecialDungeonRules.length }} 大地宫特例状态机与验收
           </button>
-          <button
+          <button :aria-pressed="vol02Vol23Tab === 'vol23'"
             type="button"
             class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border"
             :class="vol02Vol23Tab === 'vol23'
@@ -419,8 +419,8 @@
         <div class="p-4 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2">
           <div class="font-bold text-orange-300 text-sm">🌋 DNG-AC-05 大海沟熔岩地板步损推演（每步 50 HP）</div>
           <div class="flex flex-wrap gap-3">
-            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="trenchLightStep" class="accent-orange-400" @change="trenchReset" /><span>装备「轻步」(Light Step)</span></label>
-            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="trenchFloat" class="accent-orange-400" @change="trenchReset" /><span>浮空 (Float)</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="dungeons-trench-light-step" name="dungeons-trench-light-step" type="checkbox" v-model="trenchLightStep" class="accent-orange-400" @change="trenchReset" /><span>装备「轻步」(Light Step)</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="dungeons-trench-float" name="dungeons-trench-float" type="checkbox" v-model="trenchFloat" class="accent-orange-400" @change="trenchReset" /><span>浮空 (Float)</span></label>
           </div>
           <div class="flex justify-between"><label for="dungeons-trench-start-hp" class="text-gray-400">起始 HP（展示用输入）</label><span class="font-mono text-orange-300">{{ trenchStartHp }}</span></div>
           <input id="dungeons-trench-start-hp" name="dungeons-trench-start-hp" v-model.number="trenchStartHp" type="range" min="100" max="2000" step="50" aria-label="大海沟熔岩地板推演起始 HP" class="w-full accent-orange-400 cursor-pointer" @input="trenchReset" />
@@ -614,7 +614,7 @@
                 <span class="text-gray-400">当前队伍等级:</span>
                 <span class="font-mono font-bold text-amber-300">Lv.{{ reefPartyLevel }}</span>
               </div>
-              <n-slider v-model:value="reefPartyLevel" :min="1" :max="60" :step="1" />
+              <n-slider id="dungeons-reef-party-level" name="dungeons-reef-party-level" v-control-id v-control-label="'当前队伍等级'" v-model:value="reefPartyLevel" :min="1" :max="60" :step="1" />
             </div>
           </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1 text-slate-300">
@@ -1065,14 +1065,14 @@
     </n-card>
 
     <!-- 过滤器与搜索 -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
-      <div ref="tierFilters" class="flex flex-wrap gap-2">
+    <div class="dungeon-filter-bar flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div ref="tierFilters" class="dungeon-tier-filters flex flex-wrap gap-2 min-w-0" role="group" aria-label="地宫层级筛选">
         <button
           v-for="t in tiers"
           :key="t.id"
           type="button"
           :aria-pressed="selectedTier === t.id"
-          class="px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold transition-all duration-200 border cursor-pointer select-none"
+          class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold transition-all duration-200 border cursor-pointer select-none"
           :class="selectedTier === t.id
             ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-md shadow-cyan-500/30 font-black'
             : 'bg-slate-800 text-gray-200 border-slate-700 hover:bg-slate-700 hover:text-white'"
@@ -1087,7 +1087,7 @@
         placeholder="搜索地宫名称、Boss或机关..."
         size="small"
         clearable
-        class="w-full md:w-60"
+        class="dungeon-search w-full md:w-60 shrink-0"
         :input-props="{ id: 'dungeons-search', name: 'dungeons-search', 'aria-label': '搜索地宫名称、Boss或机关' }"
       >
         <template #prefix>🔍</template>
@@ -1108,18 +1108,19 @@
       <div class="flex flex-wrap justify-center gap-3 mt-4">
         <n-button size="small" @click="focusTierFilter">返回层级选择</n-button>
         <n-button size="small" @click="searchInput?.focus()">修改关键词</n-button>
+        <n-button size="small" type="primary" secondary @click="resetDungeonFilters">重置筛选</n-button>
       </div>
     </div>
 
     <!-- 地宫卡片列表 -->
-    <n-grid cols="1 s:2 m:3" :x-gap="16" :y-gap="16" class="mb-5">
+    <n-grid cols="1 s:2 m:3" responsive="screen" :x-gap="16" :y-gap="16" class="dungeon-card-grid mb-5">
       <n-grid-item v-for="d in paginatedList" :key="d.id">
         <n-card hoverable class="relative h-full cursor-pointer bg-slate-900/85 border-slate-800/80 transition-all hover:border-cyan-500/50">
           <div class="flex justify-between items-center mb-2">
             <n-tag :type="getTierTagType(d.tier || '')" size="small">{{ d.tier || '地表与秘境' }}</n-tag>
             <span class="text-xs text-gray-400">{{ d.type }}</span>
           </div>
-          <h4 class="text-base font-bold text-amber-400 mb-2">🏰 {{ d.name }}</h4>
+          <h4 class="text-base font-bold text-amber-400 mb-2 break-words">🏰 {{ d.name }}</h4>
           <p class="text-xs text-gray-400 mb-3 line-clamp-2 leading-relaxed">{{ d.desc }}</p>
 
           <div class="mb-2 p-2 rounded bg-cyan-950/30 border-l-3 border-cyan-400">
@@ -1132,17 +1133,17 @@
             <div class="text-xs text-gray-200 mt-0.5">{{ d.mechanics }}</div>
           </div>
 
-          <div class="flex justify-between items-center pt-2 border-t border-slate-800 relative z-10">
-            <span class="text-xs text-rose-400 truncate max-w-[150px]">👹 {{ d.monsters }}</span>
+          <div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-slate-800 relative z-10">
+            <span class="text-xs text-rose-400 truncate max-w-[150px]" :title="typeof d.monsters === 'string' ? d.monsters : undefined">👹 {{ d.monsters }}</span>
             <router-link custom :to="'/vble/dungeons/' + d.id" v-slot="{ href, navigate, isExactActive }">
-              <n-button tag="a" :href="href" @click.stop="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" type="info" round secondary class="shadow-sm vble-nav-link">
+              <n-button tag="a" :href="href" @click.stop="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" type="info" round secondary class="shadow-sm vble-nav-link" :aria-label="'打开地宫档案：' + d.name">
                 查看独立档案 →
               </n-button>
             </router-link>
           </div>
           <button
             type="button"
-            class="absolute inset-0 w-full h-full border-0 bg-transparent rounded-inherit cursor-pointer focus-visible:(outline outline-2 outline-cyan-400 outline-offset--2)"
+            class="dungeon-detail-trigger absolute inset-0 w-full h-full border-0 bg-transparent rounded-inherit cursor-pointer"
             :aria-label="`查看地宫详情：${d.name}`"
             @click="gameStore.openDetail(d)"
           ></button>
@@ -1151,8 +1152,8 @@
     </n-grid>
 
     <!-- 分页导航 -->
-    <div v-if="filteredDungeons.length > 0" class="flex justify-center items-center py-4 mb-6">
-      <n-pagination
+    <div v-if="filteredDungeons.length > 0" role="navigation" aria-label="地宫列表分页" class="flex justify-center items-center py-4 mb-6">
+      <n-pagination id="dungeons-pagination" name="dungeons-pagination" v-control-id
         v-model:page="currentPage"
         v-model:page-size="pageSize"
         :item-count="total"
@@ -1219,7 +1220,7 @@
 
         <!-- 4大特色地宫预设切换 -->
         <div class="flex flex-wrap items-center gap-2">
-          <button
+          <button :aria-pressed="selectedDungeonPreset.id === d.id"
             v-for="d in dungeonPresets"
             :key="d.id"
             type="button"
@@ -1239,7 +1240,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <!-- 左侧：6x6 动态迷宫地块画布与方向舵 -->
           <div class="lg:col-span-7 flex flex-col items-center p-4 rounded-2xl bg-slate-950/80 border border-purple-900/50 shadow-inner">
-            <div class="flex items-center justify-between w-full mb-3 text-xs text-gray-400 px-2">
+            <div class="flex flex-wrap gap-2 items-center justify-between w-full mb-3 text-xs text-gray-400 px-2">
               <span class="text-purple-300 font-bold flex items-center gap-1">
                 <span>📍</span> 现处区域：{{ selectedDungeonPreset.name }}
               </span>
@@ -1247,12 +1248,12 @@
             </div>
 
             <!-- 6x6 迷宫网格 -->
-            <div class="grid grid-cols-6 gap-1.5 p-3 rounded-xl bg-slate-900/90 border border-slate-800 shadow-2xl">
+            <div class="dungeon-map-grid grid grid-cols-6 gap-1.5 p-3 rounded-xl bg-slate-900/90 border border-slate-800 shadow-2xl" role="group" aria-label="迷宫地图">
               <template v-for="(row, r) in dungeonGrid" :key="`r-${r}`">
-                <div
+                <div role="button" :tabindex="Math.abs(playerPos.r - r) + Math.abs(playerPos.c - c) <= 1 ? 0 : -1" :aria-label="getTileTooltip(tile, r, c)" @keydown.enter.self.prevent="tryMoveTo(r, c)" @keydown.space.self.prevent="tryMoveTo(r, c)"
                   v-for="(tile, c) in row"
                   :key="`c-${r}-${c}`"
-                  class="w-11 h-11 sm:w-13 sm:h-13 rounded-lg flex flex-col items-center justify-center font-bold text-xs sm:text-sm select-none transition-all duration-200 relative border"
+                  class="keyboard-select-card dungeon-tile w-11 h-11 sm:w-13 sm:h-13 rounded-lg flex flex-col items-center justify-center font-bold text-xs sm:text-sm select-none transition-all duration-200 relative border"
                   :class="getTileClass(tile, r, c)"
                   :title="getTileTooltip(tile, r, c)"
                   @click="tryMoveTo(r, c)"
@@ -1455,7 +1456,7 @@
         <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-3">
           <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-800 pb-2">
             <div class="src-tabs-strip flex items-center gap-2">
-              <button
+              <button :aria-pressed="activeDungeonGdTab === 'generator'"
                 type="button"
                 class="px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all"
                 :class="activeDungeonGdTab === 'generator'
@@ -1465,7 +1466,7 @@
               >
                 dungeon_maze_generator.gd
               </button>
-              <button
+              <button :aria-pressed="activeDungeonGdTab === 'resolver'"
                 type="button"
                 class="px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all"
                 :class="activeDungeonGdTab === 'resolver'
@@ -1475,7 +1476,7 @@
               >
                 procedural_labyrinth_resolver.gd
               </button>
-              <button
+              <button :aria-pressed="activeDungeonGdTab === 'puzzle'"
                 type="button"
                 class="px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all"
                 :class="activeDungeonGdTab === 'puzzle'
@@ -2149,7 +2150,7 @@
           <n-button size="small" secondary type="warning" @click="resetSecretPuzzleStudio">
             🔄 重置机关推演
           </n-button>
-          <n-button
+          <n-button :aria-pressed="isSecretEyeActive"
             size="small"
             :type="isSecretEyeActive ? 'success' : 'default'"
             secondary
@@ -2157,7 +2158,7 @@
           >
             👁️ 盗贼秘宝之眼: {{ isSecretEyeActive ? '已开启' : '已关闭' }}
           </n-button>
-          <n-button
+          <n-button :aria-pressed="isLightStepActive"
             size="small"
             :type="isLightStepActive ? 'info' : 'default'"
             secondary
@@ -2263,7 +2264,7 @@
           <div class="space-y-2">
             <span class="text-[11px] text-gray-400 block">四联动机关拉杆交互控制 (目标序列: [上, 下, 上, 上]):</span>
             <div class="grid grid-cols-4 gap-2">
-              <button
+              <button :aria-pressed="lever"
                 v-for="(lever, idx) in levers"
                 :key="idx"
                 type="button"
@@ -2435,10 +2436,10 @@
 
       <!-- 四相高维裂隙拓扑形态 (4 Topologies) -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 relative z-10">
-        <div
+        <div role="button" tabindex="0" @keydown.enter.self.prevent="selectedTopologyId = topo.id" @keydown.space.self.prevent="selectedTopologyId = topo.id" :aria-pressed="selectedTopologyId === topo.id"
           v-for="topo in dimensionTopologies"
           :key="topo.id"
-          class="p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between"
+          class="keyboard-select-card p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between"
           :class="selectedTopologyId === topo.id
             ? 'bg-indigo-950/40 border-indigo-400 shadow-[0_0_15px_rgba(99,102,241,0.25)]'
             : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'"
@@ -2580,7 +2581,7 @@
               <span>裂隙探索深度 (Rift Depth):</span>
               <span class="font-mono text-indigo-400 font-bold">{{ riftDepth }} 层</span>
             </div>
-            <n-slider v-model:value="riftDepth" :min="1" :max="100" :step="1" />
+            <n-slider id="dungeons-rift-depth" name="dungeons-rift-depth" v-control-id v-control-label="'裂隙探索深度 (Rift Depth)'" v-model:value="riftDepth" :min="1" :max="100" :step="1" />
             <div class="flex justify-between text-[9px] text-gray-500">
               <span>1F 浅层裂隙</span>
               <span>50F 虚空过渡带</span>
@@ -2594,7 +2595,7 @@
               <span>重力异常梯度 (Gravity Gradient):</span>
               <span class="font-mono text-amber-400 font-bold">{{ gravityGradient }} G</span>
             </div>
-            <n-slider v-model:value="gravityGradient" :min="0.1" :max="5.0" :step="0.1" />
+            <n-slider id="dungeons-gravity-gradient" name="dungeons-gravity-gradient" v-control-id v-control-label="'重力异常梯度 (Gravity Gradient)'" v-model:value="gravityGradient" :min="0.1" :max="5.0" :step="0.1" />
           </div>
 
           <!-- 空间剪切曲率 -->
@@ -2603,7 +2604,7 @@
               <span>空间剪切曲率 (Shear Curvature):</span>
               <span class="font-mono text-cyan-400 font-bold">{{ shearCurvature }} %</span>
             </div>
-            <n-slider v-model:value="shearCurvature" :min="10" :max="100" :step="1" />
+            <n-slider id="dungeons-shear-curvature" name="dungeons-shear-curvature" v-control-id v-control-label="'空间剪切曲率 (Shear Curvature)'" v-model:value="shearCurvature" :min="10" :max="100" :step="1" />
           </div>
 
           <!-- 逃生路径熵值 -->
@@ -2612,7 +2613,7 @@
               <span>逃生路径熵值 (Escape Entropy):</span>
               <span class="font-mono text-purple-400 font-bold">{{ escapeEntropy }}</span>
             </div>
-            <n-slider v-model:value="escapeEntropy" :min="1.0" :max="10.0" :step="0.1" />
+            <n-slider id="dungeons-escape-entropy" name="dungeons-escape-entropy" v-control-id v-control-label="'逃生路径熵值 (Escape Entropy)'" v-model:value="escapeEntropy" :min="1.0" :max="10.0" :step="0.1" />
           </div>
 
           <!-- 3 项量子防壁与时空回溯开关 -->
@@ -2621,19 +2622,19 @@
               <span class="text-gray-300 flex items-center gap-1.5">
                 <span>🚪</span> 量子叠加回响门 (Superposition Door)
               </span>
-              <n-switch v-model:value="quantumSuperposition" size="small" />
+              <n-switch id="dungeons-quantum-superposition" name="dungeons-quantum-superposition" aria-label="量子叠加回响门 (Superposition Door)" v-model:value="quantumSuperposition" size="small" />
             </div>
             <div class="flex items-center justify-between text-xs">
               <span class="text-gray-300 flex items-center gap-1.5">
                 <span>🛡️</span> 负能量坍缩偏转盾 (-50% 潮汐伤害)
               </span>
-              <n-switch v-model:value="negativeEnergyShield" size="small" />
+              <n-switch id="dungeons-negative-energy-shield" name="dungeons-negative-energy-shield" aria-label="负能量坍缩偏转盾 (-50% 潮汐伤害)" v-model:value="negativeEnergyShield" size="small" />
             </div>
             <div class="flex items-center justify-between text-xs">
               <span class="text-gray-300 flex items-center gap-1.5">
                 <span>⏳</span> 局域时空回溯回路 (+45s 生存时限)
               </span>
-              <n-switch v-model:value="chronoRewindLoop" size="small" />
+              <n-switch id="dungeons-chrono-rewind-loop" name="dungeons-chrono-rewind-loop" aria-label="局域时空回溯回路 (+45s 生存时限)" v-model:value="chronoRewindLoop" size="small" />
             </div>
           </div>
         </div>
@@ -2652,7 +2653,7 @@
 
           <div class="studio-src-tabs src-tabs-row flex items-center gap-2">
             <div class="src-tabs-strip flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs font-mono">
-              <button
+              <button :aria-pressed="activeDimensionCodeTab === 'resolver'"
                 type="button"
                 class="px-2.5 py-1 rounded transition cursor-pointer"
                 :class="activeDimensionCodeTab === 'resolver' ? 'bg-indigo-600 text-white font-bold' : 'text-gray-400 hover:text-gray-200'"
@@ -2660,7 +2661,7 @@
               >
                 topology_resolver.gd
               </button>
-              <button
+              <button :aria-pressed="activeDimensionCodeTab === 'engine'"
                 type="button"
                 class="px-2.5 py-1 rounded transition cursor-pointer"
                 :class="activeDimensionCodeTab === 'engine' ? 'bg-indigo-600 text-white font-bold' : 'text-gray-400 hover:text-gray-200'"
@@ -2668,7 +2669,7 @@
               >
                 spatial_collapse_engine.gd
               </button>
-              <button
+              <button :aria-pressed="activeDimensionCodeTab === 'shader'"
                 type="button"
                 class="px-2.5 py-1 rounded transition cursor-pointer"
                 :class="activeDimensionCodeTab === 'shader' ? 'bg-indigo-600 text-white font-bold' : 'text-gray-400 hover:text-gray-200'"
@@ -2732,10 +2733,10 @@
 
       <!-- 地宫守门领主选择卡 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div
+        <div role="button" tabindex="0" @keydown.enter.self.prevent="selectedGuardianId = g.id" @keydown.space.self.prevent="selectedGuardianId = g.id" :aria-pressed="selectedGuardianId === g.id"
           v-for="g in guardianArchetypes"
           :key="g.id"
-          class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
+          class="keyboard-select-card p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
           :class="selectedGuardianId === g.id
             ? 'bg-rose-950/50 border-rose-400 shadow-[0_0_18px_rgba(244,63,94,0.3)] ring-1 ring-rose-400/50'
             : 'bg-slate-900/80 border-slate-800 hover:border-slate-700 hover:bg-slate-850'"
@@ -2782,7 +2783,7 @@
               </span>
               <span class="font-mono text-rose-400 font-bold">{{ overdriveIntensity }}%</span>
             </div>
-            <n-slider
+            <n-slider id="dungeons-overdrive-intensity" name="dungeons-overdrive-intensity" v-control-id v-control-label="'领主狂暴烈度 (Overdrive Intensity)'"
               v-model:value="overdriveIntensity"
               :min="100"
               :max="500"
@@ -2804,7 +2805,7 @@
               </span>
               <span class="font-mono text-amber-400 font-bold">{{ trapDensity }} 个/层</span>
             </div>
-            <n-slider
+            <n-slider id="dungeons-trap-density" name="dungeons-trap-density" v-control-id v-control-label="'机关陷阱密度 (Trap Density)'"
               v-model:value="trapDensity"
               :min="10"
               :max="100"
@@ -2826,7 +2827,7 @@
               </span>
               <span class="font-mono text-cyan-400 font-bold">{{ coreAetherOverload.toFixed(1) }} GW</span>
             </div>
-            <n-slider
+            <n-slider id="dungeons-core-aether-overload" name="dungeons-core-aether-overload" v-control-id v-control-label="'晶核以太过载 (Core Overload)'"
               v-model:value="coreAetherOverload"
               :min="1.0"
               :max="10.0"
@@ -2848,7 +2849,7 @@
               </span>
               <span class="font-mono text-emerald-400 font-bold">{{ breakStaggerEfficiency }}%</span>
             </div>
-            <n-slider
+            <n-slider id="dungeons-break-stagger-efficiency" name="dungeons-break-stagger-efficiency" v-control-id v-control-label="'全员破韧削能效率 (Stagger Efficiency)'"
               v-model:value="breakStaggerEfficiency"
               :min="50"
               :max="250"
@@ -2878,7 +2879,7 @@
                 </div>
                 <div class="text-[11px] text-gray-400">踩中秒杀机关瞬间时间倒流 3 秒，免于团灭</div>
               </div>
-              <n-switch v-model:value="temporalRewindChronometer" size="small" />
+              <n-switch id="dungeons-temporal-rewind-chronometer" name="dungeons-temporal-rewind-chronometer" aria-label="致死机关时空回溯钟" v-model:value="temporalRewindChronometer" size="small" />
             </div>
 
             <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-3">
@@ -2888,7 +2889,7 @@
                 </div>
                 <div class="text-[11px] text-gray-400">领主狂暴超频时触发柔性泄流，伤害削减 35%</div>
               </div>
-              <n-switch v-model:value="overdriveReleaseValve" size="small" />
+              <n-switch id="dungeons-overdrive-release-valve" name="dungeons-overdrive-release-valve" aria-label="狂暴过载安全泄压阀" v-model:value="overdriveReleaseValve" size="small" />
             </div>
 
             <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-3">
@@ -2898,7 +2899,7 @@
                 </div>
                 <div class="text-[11px] text-gray-400">突破 99999 伤害天花板，单次暴击达 999,999</div>
               </div>
-              <n-switch v-model:value="damageCapBreakerTalisman" size="small" />
+              <n-switch id="dungeons-damage-cap-breaker-talisman" name="dungeons-damage-cap-breaker-talisman" aria-label="全队伤害上限解禁符" v-model:value="damageCapBreakerTalisman" size="small" />
             </div>
           </div>
 
@@ -2999,7 +3000,7 @@
             <span class="text-rose-400 select-none">›</span>
             <span :class="log.color || 'text-gray-300'">{{ log.text }}</span>
           </div>
-          <div v-if="guardianLogs.length === 0" class="text-gray-600 italic">
+          <div v-if="guardianLogs.length === 0" class="text-gray-500 italic">
             等待启动推演... 点击上方【启动全流程地宫攻坚推演】按键开始推演。
           </div>
         </div>
@@ -3013,7 +3014,7 @@
             <n-tag type="info" size="tiny" round>RefCounted 核心架构</n-tag>
           </div>
           <div class="portal-src-tabs flex gap-2">
-            <button
+            <button :aria-pressed="activeGuardianScriptTab === st.key"
               v-for="st in guardianScriptTabs"
               :key="st.key"
               type="button"
@@ -3078,10 +3079,10 @@
 
       <!-- 地宫拓扑机关原型 -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div
+        <div role="button" tabindex="0" @keydown.enter.self.prevent="selectSecretChainArchetype(archetype.id)" @keydown.space.self.prevent="selectSecretChainArchetype(archetype.id)" :aria-pressed="selectedSecretChainArchetype === archetype.id"
           v-for="archetype in secretChainArchetypes"
           :key="archetype.id"
-          class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
+          class="keyboard-select-card p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
           :class="selectedSecretChainArchetype === archetype.id ? 'bg-purple-950/40 border-purple-500 ring-2 ring-purple-500/30' : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'"
           @click="selectSecretChainArchetype(archetype.id)"
         >
@@ -3118,7 +3119,7 @@
               <span class="text-gray-300">迷宫拓扑深度层级 (层):</span>
               <span class="text-purple-400 font-mono font-bold">{{ secretChainDepthLayers }} 层 (纵深迷宫)</span>
             </div>
-            <n-slider v-model:value="secretChainDepthLayers" :min="3" :max="18" :step="1" />
+            <n-slider id="dungeons-secret-chain-depth-layers" name="dungeons-secret-chain-depth-layers" v-control-id v-control-label="'迷宫拓扑深度层级 (层)'" v-model:value="secretChainDepthLayers" :min="3" :max="18" :step="1" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>3 层 入门洞窟</span>
               <span>9 层 经典圣殿</span>
@@ -3131,7 +3132,7 @@
               <span class="text-gray-300">密室机关解密容错时间 (秒):</span>
               <span class="text-cyan-400 font-mono font-bold">{{ secretPuzzleToleranceSec }} 秒 (窗口期)</span>
             </div>
-            <n-slider v-model:value="secretPuzzleToleranceSec" :min="5" :max="60" :step="5" />
+            <n-slider id="dungeons-secret-puzzle-tolerance-sec" name="dungeons-secret-puzzle-tolerance-sec" v-control-id v-control-label="'密室机关解密容错时间 (秒)'" v-model:value="secretPuzzleToleranceSec" :min="5" :max="60" :step="5" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>5s 极速竞速</span>
               <span>25s 沉着破解</span>
@@ -3144,7 +3145,7 @@
               <span class="text-gray-300">陷阱致死率对冲阻尼系数:</span>
               <span class="text-amber-400 font-mono font-bold">{{ secretTrapMitigationFactor.toFixed(2) }} (伤害缓冲)</span>
             </div>
-            <n-slider v-model:value="secretTrapMitigationFactor" :min="0.20" :max="0.95" :step="0.05" />
+            <n-slider id="dungeons-secret-trap-mitigation-factor" name="dungeons-secret-trap-mitigation-factor" v-control-id v-control-label="'陷阱致死率对冲阻尼系数'" v-model:value="secretTrapMitigationFactor" :min="0.20" :max="0.95" :step="0.05" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>0.20 严苛伤害</span>
               <span>0.75 圣盾吸收</span>
@@ -3157,7 +3158,7 @@
               <span class="text-gray-300">空间隐秘密道侦测灵敏度 (%):</span>
               <span class="text-emerald-400 font-mono font-bold">{{ secretDetectSensitivity }}% (盗贼感知)</span>
             </div>
-            <n-slider v-model:value="secretDetectSensitivity" :min="50" :max="100" :step="5" />
+            <n-slider id="dungeons-secret-detect-sensitivity" name="dungeons-secret-detect-sensitivity" v-control-id v-control-label="'空间隐秘密道侦测灵敏度 (%)'" v-model:value="secretDetectSensitivity" :min="50" :max="100" :step="5" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>50% 基础直觉</span>
               <span>88% 探宝高手</span>
@@ -3174,7 +3175,7 @@
             <div class="text-xs font-bold text-white">盗贼全队陷阱感知与拆除</div>
             <div class="text-[10px] text-gray-400 mt-0.5">全域尖刺与落穴陷阱直接解除</div>
           </div>
-          <n-switch v-model:value="enableThiefTrapDisarm" size="small" />
+          <n-switch id="dungeons-enable-thief-trap-disarm" name="dungeons-enable-thief-trap-disarm" aria-label="盗贼全队陷阱感知与拆除" v-model:value="enableThiefTrapDisarm" size="small" />
         </div>
 
         <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between">
@@ -3182,7 +3183,7 @@
             <div class="text-xs font-bold text-white">密室机关时空回溯保护</div>
             <div class="text-[10px] text-gray-400 mt-0.5">机关触发错误自动倒流 3 秒</div>
           </div>
-          <n-switch v-model:value="enableTemporalRewindProtection" size="small" />
+          <n-switch id="dungeons-enable-temporal-rewind-protection" name="dungeons-enable-temporal-rewind-protection" aria-label="密室机关时空回溯保护" v-model:value="enableTemporalRewindProtection" size="small" />
         </div>
 
         <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between">
@@ -3190,7 +3191,7 @@
             <div class="text-xs font-bold text-white">全息迷宫拓扑无盲区罗盘</div>
             <div class="text-[10px] text-gray-400 mt-0.5">透视全层密道与太古宝箱位置</div>
           </div>
-          <n-switch v-model:value="enableOmniTopologyCompass" size="small" />
+          <n-switch id="dungeons-enable-omni-topology-compass" name="dungeons-enable-omni-topology-compass" aria-label="全息迷宫拓扑无盲区罗盘" v-model:value="enableOmniTopologyCompass" size="small" />
         </div>
       </div>
 
@@ -3261,7 +3262,7 @@
           </div>
           <div class="flex items-center gap-2">
             <div class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
-              <button
+              <button :aria-pressed="activeSecretChainScriptTab === 'solver'"
                 type="button"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeSecretChainScriptTab === 'solver' ? 'bg-purple-500/20 text-purple-300 font-bold' : 'text-gray-400 hover:text-white'"
@@ -3269,7 +3270,7 @@
               >
                 拓扑锁链解析器
               </button>
-              <button
+              <button :aria-pressed="activeSecretChainScriptTab === 'puzzle'"
                 type="button"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeSecretChainScriptTab === 'puzzle' ? 'bg-purple-500/20 text-purple-300 font-bold' : 'text-gray-400 hover:text-white'"
@@ -3277,7 +3278,7 @@
               >
                 符文重力石板
               </button>
-              <button
+              <button :aria-pressed="activeSecretChainScriptTab === 'rewind'"
                 type="button"
                 class="px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeSecretChainScriptTab === 'rewind' ? 'bg-purple-500/20 text-purple-300 font-bold' : 'text-gray-400 hover:text-white'"
@@ -3299,7 +3300,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { vControlLabel } from '@/vble/utils/controlLabel'
+import { vControlId } from '@/vble/utils/controlId'
+import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import { extractStudioAnchorFromHash, STUDIO_TAB_EVENT } from '../utils/studioAnchor'
 import { useMessage, type InputInst } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
@@ -3405,6 +3408,14 @@ const {
 watch([selectedTier, searchQuery], () => {
   resetPage()
 })
+
+const resetDungeonFilters = async () => {
+  selectedTier.value = 'all'
+  searchQuery.value = ''
+  resetPage()
+  await nextTick()
+  searchInput.value?.focus()
+}
 
 const getTierTagType = (tier: string) => {
   if (!tier) return 'default'
@@ -3833,8 +3844,18 @@ const getLogClass = (type: string) => {
 
 const handleKeydown = (e: KeyboardEvent) => {
   const target = e.target
-  if (target instanceof Element && target.closest('input, select, textarea, [contenteditable="true"], [role="combobox"], [role="slider"]')) return
-  if (e.ctrlKey || e.metaKey || e.altKey) return
+  if (gameStore.isDetailModalOpen) return
+  if (target instanceof Element && target.closest('input, select, textarea, [contenteditable="true"], [role="combobox"], [role="slider"], [role="listbox"], [role="dialog"], [role="radiogroup"], .n-base-selection')) return
+  if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return
+  const fromMap = target instanceof Element && !!target.closest('.dungeon-tile')
+  if (fromMap && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code)) {
+    void nextTick(() => {
+      const map = (target as Element).closest('.dungeon-map-grid')
+      const tiles = map?.querySelectorAll<HTMLElement>('.dungeon-tile')
+      const columns = dungeonGrid.value[0]?.length || 0
+      tiles?.[playerPos.value.r * columns + playerPos.value.c]?.focus({ preventScroll: true })
+    })
+  }
   if (['ArrowUp', 'KeyW'].includes(e.code)) {
     e.preventDefault()
     movePlayer(-1, 0)
@@ -4868,8 +4889,15 @@ const currentGuardianScriptCode = computed(() => {
 })
 
 const copyGuardianScript = () => {
-  navigator.clipboard.writeText(currentGuardianScriptCode.value)
-  message?.success('已复制 Godot 4.6 LTS 脚本源码到剪贴板！')
+  try {
+    navigator.clipboard.writeText(currentGuardianScriptCode.value).then(() => {
+      message?.success('已复制 Godot 4.6 LTS 脚本源码到剪贴板！')
+    }).catch(() => {
+      message?.error('复制失败，请手动选取复制')
+    })
+  } catch {
+    message?.error('复制失败，请手动选取复制')
+  }
 }
 
 
@@ -5110,8 +5138,15 @@ const currentSecretChainScriptCode = computed(() => {
 })
 
 const copySecretChainScript = () => {
-  navigator.clipboard.writeText(currentSecretChainScriptCode.value)
-  message?.success('已复制 Godot 4.6 LTS 地宫拓扑源码到剪贴板！')
+  try {
+    navigator.clipboard.writeText(currentSecretChainScriptCode.value).then(() => {
+      message?.success('已复制 Godot 4.6 LTS 地宫拓扑源码到剪贴板！')
+    }).catch(() => {
+      message?.error('复制失败，请手动选取复制')
+    })
+  } catch {
+    message?.error('复制失败，请手动选取复制')
+  }
 }
 
 // VOL.02 Special Dungeon State-Machines & VOL.23 Ruin Meteor Reef Studio (v2.2.364)
@@ -5753,4 +5788,115 @@ const reefTestCases = [
     color: #075985 !important;
   }
 }
+
+.keyboard-select-card:focus-visible,
+a[href]:focus-visible,
+:deep(a.n-button:focus-visible),
+select:focus-visible,
+input:focus-visible,
+:deep(.n-switch[role="switch"]:focus-visible),
+:deep(.n-slider-handle:focus-visible),
+:deep(.n-base-selection-label:focus-visible),
+.n-switch:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+h1, h2, h3 {
+  overflow-wrap: anywhere;
+}
+button:not(.n-button) {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+:deep(.n-pagination),
+.n-pagination {
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 6px;
+  max-width: 100%;
+}
+
+@media (prefers-color-scheme: light) {
+  .keyboard-select-card:focus-visible,
+  a[href]:focus-visible,
+  :deep(a.n-button:focus-visible),
+  select:focus-visible,
+  input:focus-visible,
+  :deep(.n-switch[role="switch"]:focus-visible),
+  :deep(.n-slider-handle:focus-visible),
+  :deep(.n-base-selection-label:focus-visible),
+  .n-switch:focus-visible {
+    outline-color: #1d4ed8;
+  }
+}
+
+/* 迷宫固定尺寸地块在窄屏和中屏下会超出容器，改为等比例收缩 */
+.dungeon-map-grid {
+  width: 100%;
+  max-width: 23rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  box-sizing: border-box;
+}
+.dungeon-map-grid .dungeon-tile {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  min-width: 0;
+}
+@media (max-width: 420px) {
+  .dungeon-map-grid {
+    padding: 0.5rem;
+    gap: 0.25rem;
+  }
+}
+.dungeon-detail-trigger:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: -3px;
+  border-radius: 0.5rem;
+}
+@media (prefers-color-scheme: light) {
+  .dungeon-detail-trigger:focus-visible {
+    outline-color: #1d4ed8;
+  }
+}
+
+/* 地宫层级筛选与搜索：覆盖 Naive UI 输入框默认的整行宽度，空间不足时整组换行。 */
+.dungeon-filter-bar {
+  width: 100%;
+  min-width: 0;
+}
+.dungeon-tier-filters {
+  flex: 1 1 36rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.dungeon-tier-filters > button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+  writing-mode: horizontal-tb;
+}
+.dungeon-filter-bar :deep(.n-input.dungeon-search) {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+@media (min-width: 768px) {
+  .dungeon-filter-bar :deep(.n-input.dungeon-search) {
+    width: 15rem;
+    margin-left: auto;
+  }
+}
+@media (max-width: 767px) {
+  .dungeon-tier-filters {
+    flex: 1 1 100%;
+  }
+}
+.dungeon-card-grid > div {
+  min-width: 0;
+}
+
 </style>
