@@ -89,7 +89,7 @@
             <span class="text-[10px] text-gray-400">背包持有量</span>
           </div>
           <div class="space-y-1.5">
-            <button
+            <button :aria-pressed="selectedSimItem.id === item.id"
               v-for="item in inventorySimList"
               :key="item.id"
               type="button"
@@ -113,10 +113,10 @@
             <span class="text-[10px] text-cyan-400">支持单体/全队</span>
           </div>
           <div class="space-y-2">
-            <div
+            <div role="button" tabindex="0" @keydown.enter.self.prevent="selectedTargetMember = char" @keydown.space.self.prevent="selectedTargetMember = char" :aria-pressed="selectedTargetMember.id === char.id"
               v-for="char in partyMembers"
               :key="char.id"
-              class="p-2.5 rounded-lg border text-xs transition-all cursor-pointer"
+              class="keyboard-select-card p-2.5 rounded-lg border text-xs transition-all cursor-pointer"
               :class="selectedTargetMember.id === char.id ? 'bg-indigo-950/70 border-indigo-400 text-white ring-1 ring-indigo-500' : 'bg-slate-950/60 border-slate-800 text-gray-300 hover:border-slate-700'"
               @click="selectedTargetMember = char"
             >
@@ -602,10 +602,10 @@
 
       <!-- 重铸流派选择卡 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div
+        <div role="button" tabindex="0" @keydown.enter.self.prevent="selectedArchetypeId = arch.id" @keydown.space.self.prevent="selectedArchetypeId = arch.id" :aria-pressed="selectedArchetypeId === arch.id"
           v-for="arch in reforgeArchetypes"
           :key="arch.id"
-          class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
+          class="keyboard-select-card p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
           :class="selectedArchetypeId === arch.id
             ? 'bg-amber-950/40 border-amber-400/80 shadow-[0_0_15px_rgba(245,158,11,0.25)] ring-1 ring-amber-400/50'
             : 'bg-slate-900/80 border-slate-800 hover:border-slate-700 hover:bg-slate-800/60'"
@@ -652,7 +652,7 @@
               </span>
               <span class="font-mono text-amber-400 font-bold">{{ shardCount }} 片</span>
             </div>
-            <n-slider
+            <n-slider v-control-label="'神兵碎片投入量 (Shard Quota)'"
               v-model:value="shardCount"
               :min="1"
               :max="50"
@@ -674,7 +674,7 @@
               </span>
               <span class="font-mono text-cyan-400 font-bold">{{ aetherFluxPurity }}%</span>
             </div>
-            <n-slider
+            <n-slider v-control-label="'遗迹以太通量纯度 (Aether Purity)'"
               v-model:value="aetherFluxPurity"
               :min="10"
               :max="100"
@@ -696,7 +696,7 @@
               </span>
               <span class="font-mono text-rose-400 font-bold">{{ catalystTemp }} ℃</span>
             </div>
-            <n-slider
+            <n-slider v-control-label="'远古高炉淬火温度 (Quenching Temp)'"
               v-model:value="catalystTemp"
               :min="800"
               :max="3600"
@@ -718,7 +718,7 @@
               </span>
               <span class="font-mono text-emerald-400 font-bold">{{ blackMarketRate.toFixed(2) }}x</span>
             </div>
-            <n-slider
+            <n-slider v-control-label="'黑市以太折现汇率 (Black Market Rate)'"
               v-model:value="blackMarketRate"
               :min="1.0"
               :max="5.0"
@@ -748,7 +748,7 @@
                 </div>
                 <div class="text-[11px] text-gray-400">重铸失败返还 85% 核心以太残渣，防碎裂破产</div>
               </div>
-              <n-switch v-model:value="aetherResidueRecovery" size="small" />
+              <n-switch aria-label="以太残渣无损回收阀" v-model:value="aetherResidueRecovery" size="small" />
             </div>
 
             <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-3">
@@ -758,7 +758,7 @@
                 </div>
                 <div class="text-[11px] text-gray-400">锁定属性随机波动下限，保底 90% 极品属性</div>
               </div>
-              <n-switch v-model:value="transmutationPurityLock" size="small" />
+              <n-switch aria-label="极品炼金纯度锁相环" v-model:value="transmutationPurityLock" size="small" />
             </div>
 
             <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-3">
@@ -768,7 +768,7 @@
                 </div>
                 <div class="text-[11px] text-gray-400">跨维度关税免除 100%，暴击套利几率 +25%</div>
               </div>
-              <n-switch v-model:value="voidStealthVeil" size="small" />
+              <n-switch aria-label="虚空黑市隐匿披风" v-model:value="voidStealthVeil" size="small" />
             </div>
           </div>
 
@@ -987,7 +987,7 @@
 
       <!-- 炼金流派原型卡 ({{ brewingArchetypes.length }}) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div
+        <div role="button" tabindex="0" @keydown.enter.self.prevent="selectBrewingArchetype(archetype)" @keydown.space.self.prevent="selectBrewingArchetype(archetype)" :aria-pressed="selectedBrewingArchetype.id === archetype.id" class="keyboard-select-card"
           v-for="archetype in brewingArchetypes"
           :key="archetype.id"
           @click="selectBrewingArchetype(archetype)"
@@ -1024,28 +1024,28 @@
                 <span>炼金炉温控以太烈度 (Cauldron Heat)</span>
                 <span class="font-mono text-emerald-400 font-bold">{{ cauldronHeat }} °C</span>
               </div>
-              <n-slider v-model:value="cauldronHeat" :min="500" :max="3000" :step="50" />
+              <n-slider v-control-label="'炼金炉温控以太烈度 (Cauldron Heat)'" v-model:value="cauldronHeat" :min="500" :max="3000" :step="50" />
             </div>
             <div>
               <div class="flex justify-between text-gray-300 mb-1">
                 <span>药剂催化反应时间 (Reaction Time)</span>
                 <span class="font-mono text-cyan-400 font-bold">{{ reactionTime }} 秒</span>
               </div>
-              <n-slider v-model:value="reactionTime" :min="5" :max="60" :step="1" />
+              <n-slider v-control-label="'药剂催化反应时间 (Reaction Time)'" v-model:value="reactionTime" :min="5" :max="60" :step="1" />
             </div>
             <div>
               <div class="flex justify-between text-gray-300 mb-1">
                 <span>药草素材配比纯度 (Reagent Purity)</span>
                 <span class="font-mono text-amber-400 font-bold">{{ reagentPurity }} %</span>
               </div>
-              <n-slider v-model:value="reagentPurity" :min="50" :max="99" :step="1" />
+              <n-slider v-control-label="'药草素材配比纯度 (Reagent Purity)'" v-model:value="reagentPurity" :min="50" :max="99" :step="1" />
             </div>
             <div>
               <div class="flex justify-between text-gray-300 mb-1">
                 <span>圣水调和稀释倍率 (Dilution Factor)</span>
                 <span class="font-mono text-purple-400 font-bold">{{ dilutionFactor.toFixed(1) }} x</span>
               </div>
-              <n-slider v-model:value="dilutionFactor" :min="1.0" :max="5.0" :step="0.1" />
+              <n-slider v-control-label="'圣水调和稀释倍率 (Dilution Factor)'" v-model:value="dilutionFactor" :min="1.0" :max="5.0" :step="0.1" />
             </div>
           </div>
         </div>
@@ -1061,21 +1061,21 @@
                 <div class="text-gray-200 font-semibold">炼金失败自动安全泄压与素材防碎保底</div>
                 <div class="text-[10px] text-gray-400">发生过热炸炉时自动开启旁路冷却阀，100% 返还核心稀有主材</div>
               </div>
-              <n-switch v-model:value="enableMaterialSalvage" />
+              <n-switch aria-label="炼金失败自动安全泄压与素材防碎保底" v-model:value="enableMaterialSalvage" />
             </div>
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
               <div>
                 <div class="text-gray-200 font-semibold">药效全队范围以太扩散光环</div>
                 <div class="text-[10px] text-gray-400">单体圣药使用时，队伍中其他三位英雄享受 75% 满额治愈效果</div>
               </div>
-              <n-switch v-model:value="enableTeamDiffusionAura" />
+              <n-switch aria-label="药效全队范围以太扩散光环" v-model:value="enableTeamDiffusionAura" />
             </div>
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
               <div>
                 <div class="text-gray-200 font-semibold">突破 9999 HP/MP 药物回复天花板</div>
                 <div class="text-[10px] text-gray-400">解禁传统单局 9,999 治愈限制，支持直达 99,999 极限血蓝双满</div>
               </div>
-              <n-switch v-model:value="enableBreakRestorationCap" />
+              <n-switch aria-label="突破 9999 HP/MP 药物回复天花板" v-model:value="enableBreakRestorationCap" />
             </div>
           </div>
 
@@ -1216,10 +1216,10 @@
 
       <!-- 4 维背包流与炼金预设卡片 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div
+        <div role="button" tabindex="0" @keydown.enter.self.prevent="selectedInventoryArchetype = arch.id" @keydown.space.self.prevent="selectedInventoryArchetype = arch.id" :aria-pressed="selectedInventoryArchetype === arch.id"
           v-for="arch in inventoryArchetypes"
           :key="arch.id"
-          class="p-4 rounded-xl border transition-all duration-300 cursor-pointer relative overflow-hidden flex flex-col justify-between"
+          class="keyboard-select-card p-4 rounded-xl border transition-all duration-300 cursor-pointer relative overflow-hidden flex flex-col justify-between"
           :class="selectedInventoryArchetype === arch.id
             ? 'bg-teal-950/40 border-teal-500 shadow-[0_0_20px_rgba(20,184,166,0.3)] ring-1 ring-teal-400'
             : 'bg-slate-900/60 border-slate-800 hover:border-slate-700 hover:bg-slate-900/90'"
@@ -1258,7 +1258,7 @@
               <span class="text-gray-300">背包栏位解限容量 (Inventory Capacity):</span>
               <span class="font-mono text-teal-400 font-bold">{{ inventoryCapacityUncap }} 格槽位</span>
             </div>
-            <n-slider v-model:value="inventoryCapacityUncap" :min="64" :max="512" :step="16" />
+            <n-slider v-control-label="'背包栏位解限容量 (Inventory Capacity)'" v-model:value="inventoryCapacityUncap" :min="64" :max="512" :step="16" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>64 格 (标准单机)</span>
               <span>256 格 (扩容稳态)</span>
@@ -1271,7 +1271,7 @@
               <span class="text-gray-300">同类道具堆叠上限 (Item Stack Limit):</span>
               <span class="font-mono text-teal-400 font-bold">{{ itemStackLimitUncap }} 个/格</span>
             </div>
-            <n-slider v-model:value="itemStackLimitUncap" :min="99" :max="9999" :step="100" />
+            <n-slider v-control-label="'同类道具堆叠上限 (Item Stack Limit)'" v-model:value="itemStackLimitUncap" :min="99" :max="9999" :step="100" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>99 个 (复古限制)</span>
               <span>999 个 (现代标准)</span>
@@ -1284,7 +1284,7 @@
               <span class="text-gray-300">启发式排序解算节拍 (Sort Latency Target):</span>
               <span class="font-mono text-teal-400 font-bold">{{ sortingAlgorithmLatency.toFixed(2) }} ms</span>
             </div>
-            <n-slider v-model:value="sortingAlgorithmLatency" :min="0.1" :max="2.0" :step="0.05" />
+            <n-slider v-control-label="'启发式排序解算节拍 (Sort Latency Target)'" v-model:value="sortingAlgorithmLatency" :min="0.1" :max="2.0" :step="0.05" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>0.10 ms (微秒级零卡顿)</span>
               <span>0.35 ms (多线程平衡)</span>
@@ -1297,7 +1297,7 @@
               <span class="text-gray-300">自动无损分解粗糙品阶阈值 (Deconstruct Tier):</span>
               <span class="font-mono text-teal-400 font-bold">Tier-{{ autoDeconstructThreshold }} ({{ autoDeconstructThreshold === 0 ? '不分解' : '分解劣质白装' }})</span>
             </div>
-            <n-slider v-model:value="autoDeconstructThreshold" :min="0" :max="5" :step="1" />
+            <n-slider v-control-label="'自动无损分解粗糙品阶阈值 (Deconstruct Tier)'" v-model:value="autoDeconstructThreshold" :min="0" :max="5" :step="1" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>Tier-0 保留全部</span>
               <span>Tier-2 自动融炼灰白</span>
@@ -1317,7 +1317,7 @@
                 <div class="text-xs font-bold text-gray-200">拾取掉落物时自动整理</div>
                 <div class="text-[10px] text-gray-500">后台零感知合并零碎堆叠与同类插槽</div>
               </div>
-              <n-switch v-model:value="autoSortOnLoot" size="small" />
+              <n-switch aria-label="拾取掉落物时自动整理" v-model:value="autoSortOnLoot" size="small" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-slate-800">
@@ -1325,7 +1325,7 @@
                 <div class="text-xs font-bold text-gray-200">关键剧情信物绝对锁定</div>
                 <div class="text-[10px] text-gray-500">防止误售或丢弃主线水晶残简</div>
               </div>
-              <n-switch v-model:value="preventKeyItemDrop" size="small" />
+              <n-switch aria-label="关键剧情信物绝对锁定" v-model:value="preventKeyItemDrop" size="small" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-slate-800">
@@ -1333,7 +1333,7 @@
                 <div class="text-xs font-bold text-gray-200">炼金配方批量一键自循环合成</div>
                 <div class="text-[10px] text-gray-500">自动消耗低级素材批量制备特级圣药</div>
               </div>
-              <n-switch v-model:value="batchBrewOneClick" size="small" />
+              <n-switch aria-label="炼金配方批量一键自循环合成" v-model:value="batchBrewOneClick" size="small" />
             </div>
           </div>
 
@@ -1420,7 +1420,7 @@
             </p>
           </div>
           <div class="studio-src-tabs src-tabs-row src-btn-tabs flex items-center gap-2">
-            <n-button
+            <n-button :aria-pressed="activeInventoryCodeTab === codeTab.id"
               v-for="codeTab in inventoryCodeTabs"
               :key="codeTab.id"
               size="tiny"
@@ -1487,7 +1487,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-          <button
+          <button :aria-pressed="selectedForbiddenMixId === mix.id"
             v-for="mix in vol05ForbiddenMixes"
             :key="mix.id"
             type="button"
@@ -1531,12 +1531,12 @@
               <span class="text-gray-400">受调合目标基础等级 (Lv)</span>
               <span class="font-mono font-bold text-amber-300">Lv.{{ mixSimBaseLv }}</span>
             </div>
-            <input v-model.number="mixSimBaseLv" type="range" min="1" max="99" step="1" class="w-full accent-emerald-400 cursor-pointer" />
+            <input aria-label="受调合目标基础等级 (Lv)" id="items-mixSimBaseLv" name="items-mixSimBaseLv" v-model.number="mixSimBaseLv" type="range" min="1" max="99" step="1" class="w-full accent-emerald-400 cursor-pointer" />
             <div class="flex items-center justify-between text-xs">
               <span class="text-gray-400">基础最大 HP / MP</span>
               <span class="font-mono text-cyan-300">{{ mixSimBaseHp }} HP / {{ mixSimBaseMp }} MP</span>
             </div>
-            <input v-model.number="mixSimBaseHp" type="range" min="1000" max="9999" step="250" class="w-full accent-cyan-400 cursor-pointer" />
+            <input aria-label="基础最大 HP / MP" id="items-mixSimBaseHp" name="items-mixSimBaseHp" v-model.number="mixSimBaseHp" type="range" min="1000" max="9999" step="250" class="w-full accent-cyan-400 cursor-pointer" />
           </div>
 
           <div class="lg:col-span-2 p-3.5 rounded-xl bg-slate-950/90 border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1598,7 +1598,7 @@
         </div>
         <div v-else-if="currentForbiddenMix.id === 'MIX-F04'" class="space-y-2">
           <div class="flex justify-between"><span class="text-gray-400">示例法术 MP 消耗（展示用输入）</span><span class="font-mono text-cyan-300">{{ mixFxSpellMp }}</span></div>
-          <input v-model.number="mixFxSpellMp" type="range" min="2" max="99" step="1" class="w-full accent-cyan-400 cursor-pointer" />
+          <input aria-label="示例法术 MP 消耗（展示用输入）" id="items-mixFxSpellMp" name="items-mixFxSpellMp" v-model.number="mixFxSpellMp" type="range" min="2" max="99" step="1" class="w-full accent-cyan-400 cursor-pointer" />
           <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/40 text-lime-100 cursor-pointer" @click="mixFxUse">使用法力超频</button>
           <div class="font-mono text-gray-200">MP 上限：{{ mixFxMpOn ? '基础最大 MP ' + mixSimBaseMp + ' 的 2 倍 = ' + (mixSimBaseMp * 2) : mixSimBaseMp }} · 法术 MP 消耗：{{ mixFxMpOn ? mixFxSpellMp + ' 减半 = ' + (mixFxSpellMp / 2) + (mixFxSpellMp % 2 ? '（减半取整方式文档未给出）' : '') : mixFxSpellMp }} · 持续：{{ mixFxMpOn ? '整场' : '未使用' }}</div>
         </div>
@@ -1608,7 +1608,7 @@
         </div>
         <div v-else-if="currentForbiddenMix.id === 'MIX-F01'" class="space-y-2">
           <div class="flex justify-between"><span class="text-gray-400">当前 HP（展示用输入，不超过基础最大 HP）</span><span class="font-mono text-cyan-300">{{ mixFxCurHp }}</span></div>
-          <input v-model.number="mixFxCurHp" type="range" min="1" :max="mixSimBaseHp" step="1" class="w-full accent-cyan-400 cursor-pointer" />
+          <input aria-label="当前 HP（展示用输入，不超过基础最大 HP）" id="items-mixFxCurHp" name="items-mixFxCurHp" v-model.number="mixFxCurHp" type="range" min="1" :max="mixSimBaseHp" step="1" class="w-full accent-cyan-400 cursor-pointer" />
           <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/40 text-lime-100 cursor-pointer" @click="mixFxUse">使用生体龙之灵药</button>
           <div class="font-mono text-gray-200" data-mix-f01>{{ mixFxF01 ? '单体 HP 上限提升 100%：' + mixSimBaseHp + ' × 2 = ' + (mixSimBaseHp * 2) + '；瞬时补满全部 HP：当前 HP ' + mixFxCurHp + ' → ' + (mixSimBaseHp * 2) : '尚未使用。当前 HP ' + mixFxCurHp + ' / 基础最大 HP ' + mixSimBaseHp }}</div>
         </div>
@@ -1643,7 +1643,7 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button
+            <button :aria-pressed="selectedBlueSpellId === spell.id"
               v-for="spell in blueMagicCoreSpells"
               :key="spell.id"
               type="button"
@@ -1717,13 +1717,13 @@
               <span class="text-gray-300">敌方 Boss / 精英怪初始等级 (Initial Lv)</span>
               <span class="font-mono font-bold text-purple-300">Lv.{{ blueComboEnemyLv }}</span>
             </div>
-            <input v-model.number="blueComboEnemyLv" type="range" min="10" max="99" step="1" class="w-full accent-purple-400 cursor-pointer" />
+            <input aria-label="敌方 Boss / 精英怪初始等级 (Initial Lv)" id="items-blueComboEnemyLv" name="items-blueComboEnemyLv" v-model.number="blueComboEnemyLv" type="range" min="10" max="99" step="1" class="w-full accent-purple-400 cursor-pointer" />
 
             <div class="grid grid-cols-2 gap-2">
               <div class="p-2.5 rounded-lg bg-slate-950 border border-slate-800">
                 <div class="text-[11px] text-gray-400 mb-1">【黑之冲击】减半次数 (0~3次)</div>
                 <div class="flex items-center gap-1.5">
-                  <button
+                  <button :aria-pressed="blueComboBlackShockCount === cnt"
                     v-for="cnt in [0, 1, 2, 3]"
                     :key="cnt"
                     type="button"
@@ -1740,7 +1740,7 @@
               <div class="p-2.5 rounded-lg bg-slate-950 border border-slate-800">
                 <div class="text-[11px] text-gray-400 mb-1">药师【龙之力】(+20 Lv/次)</div>
                 <div class="flex items-center gap-1.5">
-                  <button
+                  <button :aria-pressed="blueComboDragonPowerCount === cnt"
                     v-for="cnt in [0, 1, 2]"
                     :key="cnt"
                     type="button"
@@ -1842,6 +1842,7 @@
 </template>
 
 <script setup lang="ts">
+import { vControlLabel } from '@/vble/utils/controlLabel'
 import type { Directive } from 'vue'
 import { useGameStore } from '../stores/gameStore'
 import { usePagination } from '@/composables/usePagination'
@@ -3731,5 +3732,17 @@ const blueComboResult = computed(() => {
     color: #075985 !important;
   }
 }
+
+.keyboard-select-card:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: light) {
+  .keyboard-select-card:focus-visible {
+    outline-color: #1d4ed8;
+  }
+}
+
 </style>
 

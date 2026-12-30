@@ -66,7 +66,7 @@
       <div class="max-w-3xl mx-auto space-y-3">
         <n-input
           v-model:value="keyword"
-          :input-props="{ 'aria-label': '全域数据库搜索' }"
+          :input-props="{ id: 'vble-global-search', name: 'q', 'aria-label': '全域数据库搜索' }"
           placeholder="输入任意怪物名、技能名、地宫名、职业名、装备或机制关键词 (如: 奥丁、欧米茄、粉色尾巴、巨人之药)..."
           size="large"
           round
@@ -128,8 +128,8 @@
         tabindex="0"
         class="p-5 rounded-xl bg-[#0f1422]/90 border border-slate-800 transition-all duration-300 hover:border-cyan-400/50 hover:shadow-[0_0_20px_rgba(6,182,212,0.15)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 flex flex-col justify-between cursor-pointer group"
         @click="openItem(res)"
-        @keydown.enter.prevent="openItem(res)"
-        @keydown.space.prevent="openItem(res)"
+        @keydown.enter.self.prevent="openItem(res)"
+        @keydown.space.self.prevent="openItem(res)"
       >
         <div class="space-y-3">
           <div class="flex items-start justify-between gap-2">
@@ -172,7 +172,7 @@
       </div>
       </div>
 
-      <div v-if="filteredResults.length > pageSize" class="flex justify-center pt-2">
+      <div v-if="filteredResults.length > pageSize" v-search-pagination role="navigation" aria-label="搜索结果分页" class="search-pagination flex justify-center pt-2">
         <n-pagination
           v-model:page="currentPage"
           :item-count="filteredResults.length"
@@ -244,7 +244,7 @@
           <div class="space-y-3 text-xs">
             <div>
               <label class="text-gray-400 block mb-1">选定焦点分析条目</label>
-              <n-select
+              <n-select v-control-label="'选定焦点分析条目'"
                 v-model:value="selectedFocalWord"
                 :options="focalWordOptions"
                 size="small"
@@ -256,17 +256,17 @@
                 <span>拓扑遍历关联深度 (Graph Depth):</span>
                 <span class="font-mono text-cyan-400 font-bold text-sm">{{ graphDepth }} 级跃迁</span>
               </div>
-              <n-slider v-model:value="graphDepth" :min="1" :max="3" :step="1" />
+              <n-slider v-control-label="'拓扑遍历关联深度 (Graph Depth)'" v-model:value="graphDepth" :min="1" :max="3" :step="1" />
             </div>
 
             <div class="pt-2 border-t border-slate-800 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">开启【隐藏剧情与掉落反向追踪】:</span>
-                <n-switch v-model:value="enableReverseTrace" size="small" />
+                <n-switch aria-label="开启【隐藏剧情与掉落反向追踪】" v-model:value="enableReverseTrace" size="small" />
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">开启【跨职业神装穿戴羁绊校验】:</span>
-                <n-switch v-model:value="enableJobSynergyCheck" size="small" />
+                <n-switch aria-label="开启【跨职业神装穿戴羁绊校验】" v-model:value="enableJobSynergyCheck" size="small" />
               </div>
             </div>
           </div>
@@ -382,7 +382,7 @@
 
       <!-- 搜索引擎流派原型卡 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div
+        <div role="button" tabindex="0" @keydown.enter.self.prevent="selectSearchArchetype(archetype)" @keydown.space.self.prevent="selectSearchArchetype(archetype)" :aria-pressed="selectedSearchArchetype.id === archetype.id" class="keyboard-select-card"
           v-for="archetype in searchArchetypes"
           :key="archetype.id"
           @click="selectSearchArchetype(archetype)"
@@ -419,28 +419,28 @@
                 <span>倒排索引滑动窗口分词步长 (N-Gram Depth)</span>
                 <span class="font-mono text-cyan-400 font-bold">{{ ngramDepth }} Grams</span>
               </div>
-              <n-slider v-model:value="ngramDepth" :min="2" :max="6" :step="1" />
+              <n-slider v-control-label="'倒排索引滑动窗口分词步长 (N-Gram Depth)'" v-model:value="ngramDepth" :min="2" :max="6" :step="1" />
             </div>
             <div>
               <div class="flex justify-between text-gray-300 mb-1">
                 <span>模糊拼写编辑距离阈值 (Levenshtein Distance)</span>
                 <span class="font-mono text-amber-400 font-bold">{{ levenshteinDistance }} 字符</span>
               </div>
-              <n-slider v-model:value="levenshteinDistance" :min="0" :max="4" :step="1" />
+              <n-slider v-control-label="'模糊拼写编辑距离阈值 (Levenshtein Distance)'" v-model:value="levenshteinDistance" :min="0" :max="4" :step="1" />
             </div>
             <div>
               <div class="flex justify-between text-gray-300 mb-1">
                 <span>高维语义向量压缩维度 (Vector Embedding Dim)</span>
                 <span class="font-mono text-emerald-400 font-bold">{{ vectorEmbeddingDim }} 维</span>
               </div>
-              <n-slider v-model:value="vectorEmbeddingDim" :min="64" :max="512" :step="32" />
+              <n-slider v-control-label="'高维语义向量压缩维度 (Vector Embedding Dim)'" v-model:value="vectorEmbeddingDim" :min="64" :max="512" :step="32" />
             </div>
             <div>
               <div class="flex justify-between text-gray-300 mb-1">
                 <span>知识图谱广度优先遍历深度 (Max Graph Hops)</span>
                 <span class="font-mono text-purple-400 font-bold">{{ maxGraphHops }} 跳 (Hops)</span>
               </div>
-              <n-slider v-model:value="maxGraphHops" :min="1" :max="4" :step="1" />
+              <n-slider v-control-label="'知识图谱广度优先遍历深度 (Max Graph Hops)'" v-model:value="maxGraphHops" :min="1" :max="4" :step="1" />
             </div>
           </div>
         </div>
@@ -456,21 +456,21 @@
                 <div class="text-gray-200 font-semibold">跨维度全库瞬时内存预热加载</div>
                 <div class="text-[10px] text-gray-400">将魔物/装备/职业全字典预编译至内存哈希桶，消除 IO 阻塞</div>
               </div>
-              <n-switch v-model:value="enableMemoryPrewarm" />
+              <n-switch aria-label="跨维度全库瞬时内存预热加载" v-model:value="enableMemoryPrewarm" />
             </div>
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
               <div>
                 <div class="text-gray-200 font-semibold">热词动态权重点积自适应学习</div>
                 <div class="text-[10px] text-gray-400">根据冒险者历史搜索点击反馈实时优化 BM25 综合排序得分</div>
               </div>
-              <n-switch v-model:value="enableAdaptiveRerank" />
+              <n-switch aria-label="热词动态权重点积自适应学习" v-model:value="enableAdaptiveRerank" />
             </div>
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
               <div>
                 <div class="text-gray-200 font-semibold">拼写错误自愈与智能纠错建议</div>
                 <div class="text-[10px] text-gray-400">输入拼写偏差时自动提供【您是不是想找】并秒级修正召回</div>
               </div>
-              <n-switch v-model:value="enableAutoCorrection" />
+              <n-switch aria-label="拼写错误自愈与智能纠错建议" v-model:value="enableAutoCorrection" />
             </div>
           </div>
 
@@ -549,7 +549,7 @@
             </p>
           </div>
           <div class="src-tabs-row src-btn-tabs flex items-center gap-2">
-            <n-button
+            <n-button :aria-pressed="activeSearchCodeTab === codeTab.id"
               v-for="codeTab in searchCodeTabs"
               :key="codeTab.id"
               size="tiny"
@@ -598,7 +598,7 @@
             size="small"
             round
             type="primary"
-            class="bg-gradient-to-r from-teal-500 to-cyan-500 font-bold text-white shadow-lg shadow-teal-500/20"
+            class="search-warp-action bg-gradient-to-r from-teal-500 to-cyan-500 font-bold text-white shadow-lg shadow-teal-500/20"
             :loading="simulatingWarpSearch"
             @click="runSimulatedWarpSearch"
           >
@@ -610,10 +610,10 @@
 
       <!-- 4 维高维语义检索预设卡片 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div
+        <div role="button" tabindex="0" @keydown.enter.self.prevent="selectedSemanticWarpArchetype = arch.id" @keydown.space.self.prevent="selectedSemanticWarpArchetype = arch.id" :aria-pressed="selectedSemanticWarpArchetype === arch.id"
           v-for="arch in semanticWarpArchetypes"
           :key="arch.id"
-          class="p-4 rounded-xl border transition-all duration-300 cursor-pointer relative overflow-hidden flex flex-col justify-between"
+          class="keyboard-select-card p-4 rounded-xl border transition-all duration-300 cursor-pointer relative overflow-hidden flex flex-col justify-between"
           :class="selectedSemanticWarpArchetype === arch.id
             ? 'bg-teal-950/40 border-teal-500 shadow-[0_0_20px_rgba(20,184,166,0.3)] ring-1 ring-teal-400'
             : 'bg-slate-900/60 border-slate-800 hover:border-slate-700 hover:bg-slate-900/90'"
@@ -652,7 +652,7 @@
               <span class="text-gray-300">模糊容错匹配容限 (Fuzzy Tolerance):</span>
               <span class="font-mono text-teal-400 font-bold">{{ fuzzyToleranceRate }}%</span>
             </div>
-            <n-slider v-model:value="fuzzyToleranceRate" :min="50" :max="100" :step="1" />
+            <n-slider v-control-label="'模糊容错匹配容限 (Fuzzy Tolerance)'" v-model:value="fuzzyToleranceRate" :min="50" :max="100" :step="1" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>50% 泛化宽容</span>
               <span>85% 语义平衡</span>
@@ -665,7 +665,7 @@
               <span class="text-gray-300">N-Gram 切词采样粒度 (Token Depth):</span>
               <span class="font-mono text-teal-400 font-bold">{{ ngramTokenLength }} 字符片段</span>
             </div>
-            <n-slider v-model:value="ngramTokenLength" :min="2" :max="6" :step="1" />
+            <n-slider v-control-label="'N-Gram 切词采样粒度 (Token Depth)'" v-model:value="ngramTokenLength" :min="2" :max="6" :step="1" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>2-Gram (极高召回率)</span>
               <span>3-Gram (生产基准)</span>
@@ -678,7 +678,7 @@
               <span class="text-gray-300">BM25 与向量重排权重平衡 (Hybrid Alpha):</span>
               <span class="font-mono text-teal-400 font-bold">{{ hybridAlphaWeight.toFixed(2) }} (BM25: {{ ((1 - hybridAlphaWeight) * 100).toFixed(0) }}% / 向量: {{ (hybridAlphaWeight * 100).toFixed(0) }}%)</span>
             </div>
-            <n-slider v-model:value="hybridAlphaWeight" :min="0" :max="1" :step="0.05" />
+            <n-slider v-control-label="'BM25 与向量重排权重平衡 (Hybrid Alpha)'" v-model:value="hybridAlphaWeight" :min="0" :max="1" :step="0.05" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>0.00 (纯字面 BM25)</span>
               <span>0.65 (黄金混合比例)</span>
@@ -691,7 +691,7 @@
               <span class="text-gray-300">全局候选召回上限 (Top-K Limit):</span>
               <span class="font-mono text-teal-400 font-bold">{{ recallTopKLimit }} 条候选结果</span>
             </div>
-            <n-slider v-model:value="recallTopKLimit" :min="10" :max="200" :step="10" />
+            <n-slider v-control-label="'全局候选召回上限 (Top-K Limit)'" v-model:value="recallTopKLimit" :min="10" :max="200" :step="10" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>10 条轻量过滤</span>
               <span>50 条深度召回</span>
@@ -711,7 +711,7 @@
                 <div class="text-xs font-bold text-gray-200">跨模块知识图谱关联多跳展开</div>
                 <div class="text-[10px] text-gray-500">BFS 自动联动魔物首领-地宫-掉落因果链</div>
               </div>
-              <n-switch v-model:value="enableKnowledgeGraphLink" size="small" />
+              <n-switch aria-label="跨模块知识图谱关联多跳展开" v-model:value="enableKnowledgeGraphLink" size="small" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-slate-800">
@@ -719,7 +719,7 @@
                 <div class="text-xs font-bold text-gray-200">启用拼音首字母与全拼模糊重排</div>
                 <div class="text-[10px] text-gray-500">支持输入 'ff' / 'bswb' 瞬间锁定实体</div>
               </div>
-              <n-switch v-model:value="enablePinyinFuzzyMatch" size="small" />
+              <n-switch aria-label="启用拼音首字母与全拼模糊重排" v-model:value="enablePinyinFuzzyMatch" size="small" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-slate-800">
@@ -727,7 +727,7 @@
                 <div class="text-xs font-bold text-gray-200">开启零拷贝只读内存哈希索引</div>
                 <div class="text-[10px] text-gray-500">预编译哈希桶寻址，微秒级极速响应</div>
               </div>
-              <n-switch v-model:value="enforceZeroCopyRecall" size="small" />
+              <n-switch aria-label="开启零拷贝只读内存哈希索引" v-model:value="enforceZeroCopyRecall" size="small" />
             </div>
           </div>
 
@@ -814,7 +814,7 @@
             </p>
           </div>
           <div class="studio-src-tabs src-tabs-row src-btn-tabs flex items-center gap-2">
-            <n-button
+            <n-button :aria-pressed="activeSemanticCodeTab === codeTab.id"
               v-for="codeTab in semanticCodeTabs"
               :key="codeTab.id"
               size="tiny"
@@ -838,7 +838,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { vControlLabel } from '@/vble/utils/controlLabel'
+import { ref, computed, watch, nextTick, type Directive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
@@ -1308,6 +1309,59 @@ const filteredResults = computed(() => {
   if (selectedCategory.value === 'all') return allIndexedResults.value
   return allIndexedResults.value.filter(r => r.category === selectedCategory.value)
 })
+
+const labelSearchPagination = (container: HTMLElement) => {
+  container.querySelectorAll<HTMLElement>('.n-pagination-item').forEach(item => {
+    const disabled = item.classList.contains('n-pagination-item--disabled')
+    const clickable = item.classList.contains('n-pagination-item--clickable')
+    const button = item.classList.contains('n-pagination-item--button')
+    if (!button && !clickable && !disabled) return
+    item.setAttribute('role', 'button')
+    item.setAttribute('tabindex', disabled ? '-1' : '0')
+    if (disabled) item.setAttribute('aria-disabled', 'true')
+    else item.removeAttribute('aria-disabled')
+    if (button) {
+      const buttons = [...container.querySelectorAll('.n-pagination-item--button')]
+      item.setAttribute('aria-label', item === buttons[0] ? '上一页搜索结果' : '下一页搜索结果')
+    } else {
+      item.setAttribute('aria-label', '搜索结果第 ' + (item.textContent || '').trim() + ' 页')
+      if (item.classList.contains('n-pagination-item--active')) item.setAttribute('aria-current', 'page')
+      else item.removeAttribute('aria-current')
+    }
+  })
+}
+
+const searchPaginationHandlers = new WeakMap<HTMLElement, (event: KeyboardEvent) => void>()
+const vSearchPagination: Directive<HTMLElement> = {
+  mounted(container) {
+    labelSearchPagination(container)
+    const handler = (event: KeyboardEvent) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return
+      const target = event.target
+      if (!(target instanceof HTMLElement) || !target.matches('.n-pagination-item[role="button"]')) return
+      event.preventDefault()
+      if (target.getAttribute('aria-disabled') === 'true') return
+      target.click()
+      void nextTick(() => {
+        if (!container.isConnected) return
+        labelSearchPagination(container)
+        if (target.getAttribute('aria-disabled') === 'true' || document.activeElement === document.body) {
+          container.querySelector<HTMLElement>('.n-pagination-item--active')?.focus({ preventScroll: true })
+        }
+      })
+    }
+    searchPaginationHandlers.set(container, handler)
+    container.addEventListener('keydown', handler)
+  },
+  updated(container) {
+    labelSearchPagination(container)
+  },
+  unmounted(container) {
+    const handler = searchPaginationHandlers.get(container)
+    if (handler) container.removeEventListener('keydown', handler)
+    searchPaginationHandlers.delete(container)
+  }
+}
 
 const pageSize = 18
 const currentPage = ref(1)
@@ -2272,4 +2326,36 @@ const copyActiveSemanticCode = () => {
     min-width: 0;
   }
 }
+
+.keyboard-select-card:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: light) {
+  .keyboard-select-card:focus-visible {
+    outline-color: #1d4ed8;
+  }
+}
+
+
+.search-pagination :deep(.n-pagination-item:focus-visible) {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: light) {
+  .search-pagination :deep(.n-pagination-item:focus-visible) {
+    outline-color: #1d4ed8;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .search-page .search-warp-action,
+  .search-page .search-warp-action :deep(.n-button__content) {
+    color: #020617 !important;
+    -webkit-text-fill-color: #020617 !important;
+  }
+}
+
 </style>
