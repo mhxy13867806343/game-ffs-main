@@ -64,12 +64,16 @@
     </div>
 
     <!-- 模式切换标签页 -->
-    <div class="flex items-center gap-2 border-b border-slate-800 pb-2 overflow-x-auto scrollbar-none">
+    <div class="modifier-mode-tabs flex items-center gap-2 border-b border-slate-800 pb-2 overflow-x-auto scrollbar-none" role="tablist" aria-label="修改器工作模式切换" @keydown="onModifierTabKeydown">
       <button
         v-for="tab in tabList"
         :key="tab.key"
         type="button"
-        :aria-pressed="activeModeTab === tab.key"
+        role="tab"
+        :id="'modifier-mode-tab-' + tab.key"
+        :aria-controls="'modifier-mode-panel-' + tab.key"
+        :aria-selected="activeModeTab === tab.key"
+        :tabindex="activeModeTab === tab.key ? 0 : -1"
         class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap"
         :class="activeModeTab === tab.key
           ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-bold shadow-[0_0_15px_rgba(245,158,11,0.35)]'
@@ -88,7 +92,7 @@
     </div>
 
     <!-- 模式 1: 属性直接修改与逆向求导 -->
-    <div v-if="activeModeTab === 'stat_editor'" class="space-y-8">
+    <div v-if="activeModeTab === 'stat_editor'" id="modifier-mode-panel-stat_editor" role="tabpanel" aria-labelledby="modifier-mode-tab-stat_editor" tabindex="0" class="space-y-8">
       <!-- 顶层快捷操作条：角色切换 + 场景快速联动 -->
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-[#121626]/90 border border-slate-700/60 p-4 rounded-2xl shadow-xl">
         <!-- 选择要修改的目标角色 -->
@@ -122,7 +126,7 @@
               :options="sceneOptions"
               size="small"
               style="flex: 1;"
-              @update:value="handleSceneChange" aria-label="关联场景地下城" />
+              @update:value="handleSceneChange" aria-label="关联场景地下城" id="modifier-scene-select" name="modifier-scene-select" v-control-id v-control-label="'关联场景地下城'" />
             <n-button size="small" type="warning" secondary @click="applySceneLevel">
               应用场景等级
             </n-button>
@@ -161,7 +165,7 @@
                   placeholder="例如输入 500"
                   size="small"
                   @update:value="handleReverseHPInput"
-                  :input-props="{ 'aria-label': '输入期望生命值 (HP)' }">
+                  :input-props="{ id: 'modifier-target-hp', name: 'modifier-target-hp', 'aria-label': '输入期望生命值 (HP)' }">
                   <template #suffix>HP</template>
                 </n-input-number>
               </div>
@@ -176,7 +180,7 @@
                   placeholder="例如输入 300"
                   size="small"
                   @update:value="handleReverseSTRInput"
-                  :input-props="{ 'aria-label': '输入期望力量值 (STR)' }">
+                  :input-props="{ id: 'modifier-target-str', name: 'modifier-target-str', 'aria-label': '输入期望力量值 (STR)' }">
                   <template #suffix>点</template>
                 </n-input-number>
               </div>
@@ -232,11 +236,11 @@
                       :min="1"
                       :max="255"
                       size="small"
-                      style="width: 100px;"  :input-props="{ 'aria-label': '当前角色等级 (Level)' }" />
+                      style="width: 100px;"  :input-props="{ id: 'modifier-current-level', name: 'modifier-current-level', 'aria-label': '当前角色等级 (Level)' }" />
                     <span class="text-sm font-bold text-amber-400">级</span>
                   </div>
                 </div>
-                <n-slider v-model:value="currentLevel" :min="1" :max="255" :step="1" />
+                <n-slider id="modifier-level-slider" name="modifier-level-slider" v-control-id v-control-label="'当前角色等级 (Level)'" v-model:value="currentLevel" :min="1" :max="255" :step="1" />
                 <div class="flex justify-between text-[10px] text-gray-500">
                   <span>Lv.1 序章</span>
                   <span>Lv.70 融合</span>
@@ -257,11 +261,11 @@
                   <div class="col-span-2 sm:col-span-3 font-bold text-red-400">力量 (STR):</div>
                   <div class="col-span-1 sm:col-span-4">
                     <span class="text-[10px] text-gray-400 block">1 级初始点数</span>
-                    <n-input-number v-model:value="editStats.strBase" :min="1" size="tiny" :input-props="{ 'aria-label': '力量 (STR) 1 级初始点数' }" @blur="restoreClearedEditStats" />
+                    <n-input-number v-model:value="editStats.strBase" :min="1" size="tiny" :input-props="{ id: 'modifier-edit-str-base', name: 'modifier-edit-str-base', 'aria-label': '力量 (STR) 1 级初始点数' }" @blur="restoreClearedEditStats" />
                   </div>
                   <div class="col-span-1 sm:col-span-5">
                     <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ safeNum(editStats.strGrowth, 1, 1) }}/级)</span>
-                    <n-input-number v-model:value="editStats.strGrowth" :min="1" size="tiny" :input-props="{ 'aria-label': '力量 (STR) 每级成长点数' }" @blur="restoreClearedEditStats" />
+                    <n-input-number v-model:value="editStats.strGrowth" :min="1" size="tiny" :input-props="{ id: 'modifier-edit-str-growth', name: 'modifier-edit-str-growth', 'aria-label': '力量 (STR) 每级成长点数' }" @blur="restoreClearedEditStats" />
                   </div>
                 </div>
 
@@ -270,11 +274,11 @@
                   <div class="col-span-2 sm:col-span-3 font-bold text-green-400">敏捷 (AGI):</div>
                   <div class="col-span-1 sm:col-span-4">
                     <span class="text-[10px] text-gray-400 block">1 级初始点数</span>
-                    <n-input-number v-model:value="editStats.agiBase" :min="1" size="tiny" :input-props="{ 'aria-label': '敏捷 (AGI) 1 级初始点数' }" @blur="restoreClearedEditStats" />
+                    <n-input-number v-model:value="editStats.agiBase" :min="1" size="tiny" :input-props="{ id: 'modifier-edit-agi-base', name: 'modifier-edit-agi-base', 'aria-label': '敏捷 (AGI) 1 级初始点数' }" @blur="restoreClearedEditStats" />
                   </div>
                   <div class="col-span-1 sm:col-span-5">
                     <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ safeNum(editStats.agiGrowth, 1, 1) }}/级)</span>
-                    <n-input-number v-model:value="editStats.agiGrowth" :min="1" size="tiny" :input-props="{ 'aria-label': '敏捷 (AGI) 每级成长点数' }" @blur="restoreClearedEditStats" />
+                    <n-input-number v-model:value="editStats.agiGrowth" :min="1" size="tiny" :input-props="{ id: 'modifier-edit-agi-growth', name: 'modifier-edit-agi-growth', 'aria-label': '敏捷 (AGI) 每级成长点数' }" @blur="restoreClearedEditStats" />
                   </div>
                 </div>
 
@@ -283,11 +287,11 @@
                   <div class="col-span-2 sm:col-span-3 font-bold text-amber-400">体质 (VIT):</div>
                   <div class="col-span-1 sm:col-span-4">
                     <span class="text-[10px] text-gray-400 block">1 级初始点数</span>
-                    <n-input-number v-model:value="editStats.vitBase" :min="1" size="tiny" :input-props="{ 'aria-label': '体质 (VIT) 1 级初始点数' }" @blur="restoreClearedEditStats" />
+                    <n-input-number v-model:value="editStats.vitBase" :min="1" size="tiny" :input-props="{ id: 'modifier-edit-vit-base', name: 'modifier-edit-vit-base', 'aria-label': '体质 (VIT) 1 级初始点数' }" @blur="restoreClearedEditStats" />
                   </div>
                   <div class="col-span-1 sm:col-span-5">
                     <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ safeNum(editStats.vitGrowth, 1, 1) }}/级)</span>
-                    <n-input-number v-model:value="editStats.vitGrowth" :min="1" size="tiny" :input-props="{ 'aria-label': '体质 (VIT) 每级成长点数' }" @blur="restoreClearedEditStats" />
+                    <n-input-number v-model:value="editStats.vitGrowth" :min="1" size="tiny" :input-props="{ id: 'modifier-edit-vit-growth', name: 'modifier-edit-vit-growth', 'aria-label': '体质 (VIT) 每级成长点数' }" @blur="restoreClearedEditStats" />
                   </div>
                 </div>
 
@@ -296,11 +300,11 @@
                   <div class="col-span-2 sm:col-span-3 font-bold text-cyan-400">魔力 (MAG):</div>
                   <div class="col-span-1 sm:col-span-4">
                     <span class="text-[10px] text-gray-400 block">1 级初始点数</span>
-                    <n-input-number v-model:value="editStats.magBase" :min="1" size="tiny" :input-props="{ 'aria-label': '魔力 (MAG) 1 级初始点数' }" @blur="restoreClearedEditStats" />
+                    <n-input-number v-model:value="editStats.magBase" :min="1" size="tiny" :input-props="{ id: 'modifier-edit-mag-base', name: 'modifier-edit-mag-base', 'aria-label': '魔力 (MAG) 1 级初始点数' }" @blur="restoreClearedEditStats" />
                   </div>
                   <div class="col-span-1 sm:col-span-5">
                     <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ safeNum(editStats.magGrowth, 1, 1) }}/级)</span>
-                    <n-input-number v-model:value="editStats.magGrowth" :min="1" size="tiny" :input-props="{ 'aria-label': '魔力 (MAG) 每级成长点数' }" @blur="restoreClearedEditStats" />
+                    <n-input-number v-model:value="editStats.magGrowth" :min="1" size="tiny" :input-props="{ id: 'modifier-edit-mag-growth', name: 'modifier-edit-mag-growth', 'aria-label': '魔力 (MAG) 每级成长点数' }" @blur="restoreClearedEditStats" />
                   </div>
                 </div>
 
@@ -309,11 +313,11 @@
                   <div class="col-span-2 sm:col-span-3 font-bold text-blue-400">精神 (SPR):</div>
                   <div class="col-span-1 sm:col-span-4">
                     <span class="text-[10px] text-gray-400 block">1 级初始点数</span>
-                    <n-input-number v-model:value="editStats.sprBase" :min="1" size="tiny" :input-props="{ 'aria-label': '精神 (SPR) 1 级初始点数' }" @blur="restoreClearedEditStats" />
+                    <n-input-number v-model:value="editStats.sprBase" :min="1" size="tiny" :input-props="{ id: 'modifier-edit-spr-base', name: 'modifier-edit-spr-base', 'aria-label': '精神 (SPR) 1 级初始点数' }" @blur="restoreClearedEditStats" />
                   </div>
                   <div class="col-span-1 sm:col-span-5">
                     <span class="text-[10px] text-gray-400 block">每级成长点数 (+{{ safeNum(editStats.sprGrowth, 1, 1) }}/级)</span>
-                    <n-input-number v-model:value="editStats.sprGrowth" :min="1" size="tiny" :input-props="{ 'aria-label': '精神 (SPR) 每级成长点数' }" @blur="restoreClearedEditStats" />
+                    <n-input-number v-model:value="editStats.sprGrowth" :min="1" size="tiny" :input-props="{ id: 'modifier-edit-spr-growth', name: 'modifier-edit-spr-growth', 'aria-label': '精神 (SPR) 每级成长点数' }" @blur="restoreClearedEditStats" />
                   </div>
                 </div>
 
@@ -322,11 +326,11 @@
                   <div class="col-span-2 sm:col-span-3 font-bold text-red-500">生命值 (HP):</div>
                   <div class="col-span-1 sm:col-span-4">
                     <span class="text-[10px] text-gray-400 block">1 级初始 HP</span>
-                    <n-input-number v-model:value="editStats.hpBase" :min="50" size="tiny" :input-props="{ 'aria-label': '生命值 (HP) 1 级初始 HP' }" @blur="restoreClearedEditStats" />
+                    <n-input-number v-model:value="editStats.hpBase" :min="50" size="tiny" :input-props="{ id: 'modifier-edit-hp-base', name: 'modifier-edit-hp-base', 'aria-label': '生命值 (HP) 1 级初始 HP' }" @blur="restoreClearedEditStats" />
                   </div>
                   <div class="col-span-1 sm:col-span-5">
                     <span class="text-[10px] text-gray-400 block">每级成长 HP (+{{ safeNum(editStats.hpGrowth, 10, 10) }})</span>
-                    <n-input-number v-model:value="editStats.hpGrowth" :min="10" size="tiny" :input-props="{ 'aria-label': '生命值 (HP) 每级成长 HP' }" @blur="restoreClearedEditStats" />
+                    <n-input-number v-model:value="editStats.hpGrowth" :min="10" size="tiny" :input-props="{ id: 'modifier-edit-hp-growth', name: 'modifier-edit-hp-growth', 'aria-label': '生命值 (HP) 每级成长 HP' }" @blur="restoreClearedEditStats" />
                   </div>
                 </div>
               </div>
@@ -470,7 +474,7 @@
     </div>
 
     <!-- 模式 2: GM 内存补丁与无敌沙盘 -->
-    <div v-if="activeModeTab === 'memory_patch'" class="space-y-6">
+    <div v-if="activeModeTab === 'memory_patch'" id="modifier-mode-panel-memory_patch" role="tabpanel" aria-labelledby="modifier-mode-tab-memory_patch" tabindex="0" class="space-y-6">
       <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
@@ -501,7 +505,7 @@
                 <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-900 text-cyan-300 border border-slate-800">
                   {{ patch.address }}
                 </span>
-                <n-switch v-model:value="patch.active" size="small" @update:value="onPatchToggle(patch)" />
+                <n-switch :id="'modifier-memory-patch-' + patch.id" :name="'modifier-memory-patch-' + patch.id" v-control-id :aria-label="'启用内存补丁：' + patch.title" v-model:value="patch.active" size="small" @update:value="onPatchToggle(patch)" />
               </div>
               <h4 class="text-sm font-bold text-white flex items-center gap-1.5">
                 <span>{{ patch.icon }}</span>
@@ -530,7 +534,7 @@
     </div>
 
     <!-- 模式 3: 金手指代码与作弊指令生成器 -->
-    <div v-if="activeModeTab === 'cheat_codes'" class="space-y-6">
+    <div v-if="activeModeTab === 'cheat_codes'" id="modifier-mode-panel-cheat_codes" role="tabpanel" aria-labelledby="modifier-mode-tab-cheat_codes" tabindex="0" class="space-y-6">
       <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
@@ -577,7 +581,7 @@
     </div>
 
     <!-- 模式 4: Godot 4.x GM 调试控制台源码 -->
-    <div v-if="activeModeTab === 'engine_code'" class="space-y-4">
+    <div v-if="activeModeTab === 'engine_code'" id="modifier-mode-panel-engine_code" role="tabpanel" aria-labelledby="modifier-mode-tab-engine_code" tabindex="0" class="space-y-4">
       <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
@@ -676,28 +680,28 @@
                 <span>装备附加词缀槽位深度 (Affix Slot Depth)</span>
                 <span class="font-mono text-amber-400 font-bold">{{ affixSlotDepth }} 槽位</span>
               </div>
-              <n-slider v-model:value="affixSlotDepth" :min="1" :max="8" :step="1" />
+              <n-slider id="modifier-affix-slot-depth" name="modifier-affix-slot-depth" v-control-id v-control-label="'装备附加词缀槽位深度 (Affix Slot Depth)'" v-model:value="affixSlotDepth" :min="1" :max="8" :step="1" />
             </div>
             <div>
               <div class="flex justify-between text-gray-300 mb-1">
                 <span>内存篡改安全防御阈值 (Anti-Tamper Sensitivity)</span>
                 <span class="font-mono text-cyan-400 font-bold">{{ antiTamperSensitivity }} %</span>
               </div>
-              <n-slider v-model:value="antiTamperSensitivity" :min="50" :max="99" :step="1" />
+              <n-slider id="modifier-anti-tamper-sensitivity" name="modifier-anti-tamper-sensitivity" v-control-id v-control-label="'内存篡改安全防御阈值 (Anti-Tamper Sensitivity)'" v-model:value="antiTamperSensitivity" :min="50" :max="99" :step="1" />
             </div>
             <div>
               <div class="flex justify-between text-gray-300 mb-1">
                 <span>数值膨胀平抑抑制系数 (Dampening Factor)</span>
                 <span class="font-mono text-emerald-400 font-bold">{{ dampeningFactor.toFixed(1) }} x</span>
               </div>
-              <n-slider v-model:value="dampeningFactor" :min="0.5" :max="3.0" :step="0.1" />
+              <n-slider id="modifier-dampening-factor" name="modifier-dampening-factor" v-control-id v-control-label="'数值膨胀平抑抑制系数 (Dampening Factor)'" v-model:value="dampeningFactor" :min="0.5" :max="3.0" :step="0.1" />
             </div>
             <div>
               <div class="flex justify-between text-gray-300 mb-1">
                 <span>GM 调试控制台时钟频率 (Clock Frequency)</span>
                 <span class="font-mono text-purple-400 font-bold">{{ consoleClockFreq }} Hz</span>
               </div>
-              <n-slider v-model:value="consoleClockFreq" :min="30" :max="240" :step="10" />
+              <n-slider id="modifier-console-clock-freq" name="modifier-console-clock-freq" v-control-id v-control-label="'GM 调试控制台时钟频率 (Clock Frequency)'" v-model:value="consoleClockFreq" :min="30" :max="240" :step="10" />
             </div>
           </div>
         </div>
@@ -713,21 +717,21 @@
                 <div class="text-gray-200 font-semibold">内存双向镜像热补丁差分校验</div>
                 <div class="text-[10px] text-gray-400">维持主副本双镜像，非法第三方内存挂钩直接丢弃并自愈</div>
               </div>
-              <n-switch v-model:value="enableDualMirrorChecksum" />
+              <n-switch id="modifier-enable-dual-mirror-checksum" name="modifier-enable-dual-mirror-checksum" v-control-id aria-label="内存双向镜像热补丁差分校验" v-model:value="enableDualMirrorChecksum" />
             </div>
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
               <div>
                 <div class="text-gray-200 font-semibold">词条突破装备品质上限天花板</div>
                 <div class="text-[10px] text-gray-400">允许普通白装注入太古神级词条，解禁 99999 攻击上限</div>
               </div>
-              <n-switch v-model:value="enableBreakAffixCap" />
+              <n-switch id="modifier-enable-break-affix-cap" name="modifier-enable-break-affix-cap" v-control-id aria-label="词条突破装备品质上限天花板" v-model:value="enableBreakAffixCap" />
             </div>
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
               <div>
                 <div class="text-gray-200 font-semibold">异常数值溢出自动毫秒级规整保护</div>
                 <div class="text-[10px] text-gray-400">浮点数越界 (NaN/Inf) 时立即自动钳制在合法工程区间内</div>
               </div>
-              <n-switch v-model:value="enableAutoClampOverflow" />
+              <n-switch id="modifier-enable-auto-clamp-overflow" name="modifier-enable-auto-clamp-overflow" v-control-id aria-label="异常数值溢出自动毫秒级规整保护" v-model:value="enableAutoClampOverflow" />
             </div>
           </div>
 
@@ -915,7 +919,7 @@
               <span class="text-gray-300">内存热补丁注入深度 (Injection Depth):</span>
               <span class="font-mono text-red-400 font-bold">{{ memoryInjectionLevel }} 级 (虚表寻址)</span>
             </div>
-            <n-slider v-model:value="memoryInjectionLevel" :min="1" :max="10" :step="1" />
+            <n-slider id="modifier-memory-injection-level" name="modifier-memory-injection-level" v-control-id v-control-label="'内存热补丁注入深度 (Injection Depth)'" v-model:value="memoryInjectionLevel" :min="1" :max="10" :step="1" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>1 级 (堆浅层属性)</span>
               <span>5 级 (虚函数表拦截)</span>
@@ -928,7 +932,7 @@
               <span class="text-gray-300">ATB 频率超频倍率 (Overclock Rate):</span>
               <span class="font-mono text-red-400 font-bold">{{ atbSpeedOverclock }}%</span>
             </div>
-            <n-slider v-model:value="atbSpeedOverclock" :min="100" :max="5000" :step="100" />
+            <n-slider id="modifier-atb-speed-overclock" name="modifier-atb-speed-overclock" v-control-id v-control-label="'ATB 频率超频倍率 (Overclock Rate)'" v-model:value="atbSpeedOverclock" :min="100" :max="5000" :step="100" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>100% 标准基线</span>
               <span>1500% 极速轮转</span>
@@ -941,7 +945,7 @@
               <span class="text-gray-300">全局属性倍率扩张 (Stat Multiplier):</span>
               <span class="font-mono text-red-400 font-bold">{{ statMultiplier }}x 阶梯倍率</span>
             </div>
-            <n-slider v-model:value="statMultiplier" :min="1" :max="100" :step="1" />
+            <n-slider id="modifier-stat-multiplier" name="modifier-stat-multiplier" v-control-id v-control-label="'全局属性倍率扩张 (Stat Multiplier)'" v-model:value="statMultiplier" :min="1" :max="100" :step="1" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>1x 原版数值</span>
               <span>25x 副本碾压</span>
@@ -954,7 +958,7 @@
               <span class="text-gray-300">调试环境反作弊旁路容限 (Bypass Tolerance):</span>
               <span class="font-mono text-red-400 font-bold">{{ antiCheatTolerance }}%</span>
             </div>
-            <n-slider v-model:value="antiCheatTolerance" :min="50" :max="100" :step="1" />
+            <n-slider id="modifier-anti-cheat-tolerance" name="modifier-anti-cheat-tolerance" v-control-id v-control-label="'调试环境反作弊旁路容限 (Bypass Tolerance)'" v-model:value="antiCheatTolerance" :min="50" :max="100" :step="1" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>50% 敏感阻断</span>
               <span>80% 开发白名单</span>
@@ -974,7 +978,7 @@
                 <div class="text-xs font-bold text-gray-200">锁死全队 HP/MP 绝对极值</div>
                 <div class="text-[10px] text-gray-500">血量与魔力动态冻结为 99,999,999</div>
               </div>
-              <n-switch v-model:value="lockHeroHpMp" size="small" />
+              <n-switch id="modifier-lock-hero-hp-mp" name="modifier-lock-hero-hp-mp" v-control-id aria-label="锁死全队 HP/MP 绝对极值" v-model:value="lockHeroHpMp" size="small" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-slate-800">
@@ -982,7 +986,7 @@
                 <div class="text-xs font-bold text-gray-200">旁路全技能冷却与咏唱耗时</div>
                 <div class="text-[10px] text-gray-500">GCD 强制置 0，所有奥义全时段瞬发</div>
               </div>
-              <n-switch v-model:value="bypassCooldowns" size="small" />
+              <n-switch id="modifier-bypass-cooldowns" name="modifier-bypass-cooldowns" v-control-id aria-label="旁路全技能冷却与咏唱耗时" v-model:value="bypassCooldowns" size="small" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-slate-800">
@@ -990,7 +994,7 @@
                 <div class="text-xs font-bold text-gray-200">开启影子内存差分审计</div>
                 <div class="text-[10px] text-gray-500">双副本镜像隔离校验，杜绝 NaN 崩溃</div>
               </div>
-              <n-switch v-model:value="enableShadowAudit" size="small" />
+              <n-switch id="modifier-enable-shadow-audit" name="modifier-enable-shadow-audit" v-control-id aria-label="开启影子内存差分审计" v-model:value="enableShadowAudit" size="small" />
             </div>
           </div>
 
@@ -1102,7 +1106,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, reactive, watch } from 'vue'
+import { ref, computed, reactive, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
+import { vControlId } from '@/vble/utils/controlId'
+import { vControlLabel } from '@/vble/utils/controlLabel'
 import { useRoute } from 'vue-router'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
@@ -1116,6 +1122,51 @@ const message = useMessage()
 // 模式切换
 type ModeTab = 'stat_editor' | 'memory_patch' | 'cheat_codes' | 'engine_code'
 const activeModeTab = ref<ModeTab>('stat_editor')
+
+function onModifierTabKeydown(event: KeyboardEvent) {
+  const target = event.target as HTMLElement
+  if (target.getAttribute('role') !== 'tab') return
+  const list = event.currentTarget as HTMLElement
+  const tabs = Array.from(list.querySelectorAll<HTMLElement>('[role="tab"]'))
+  const index = tabs.indexOf(target)
+  if (index < 0) return
+  let next: number
+  switch (event.key) {
+    case 'ArrowRight': next = (index + 1) % tabs.length; break
+    case 'ArrowLeft': next = (index - 1 + tabs.length) % tabs.length; break
+    case 'Home': next = 0; break
+    case 'End': next = tabs.length - 1; break
+    default: return
+  }
+  event.preventDefault()
+  tabs[next].click()
+  tabs[next].focus()
+  void nextTick(() => tabs[next]?.focus())
+}
+
+// 推演定时器：重置或离开页面时统一取消，避免重置后仍被后续阶段覆盖
+const modifierSimTimers: ReturnType<typeof setTimeout>[] = []
+const gmPatchTimers: ReturnType<typeof setTimeout>[] = []
+const clearTimers = (timers: ReturnType<typeof setTimeout>[]) => {
+  timers.forEach(id => clearTimeout(id))
+  timers.length = 0
+}
+// n-input-number 的加减按钮只有图标，补上可读名称
+const labelNumberSteppers = () => {
+  document.querySelectorAll<HTMLElement>('.modifier-page .n-input-number').forEach(box => {
+    const base = (box.querySelector('input')?.getAttribute('aria-label') || '数值').trim()
+    const buttons = Array.from(box.querySelectorAll<HTMLButtonElement>('.n-input__suffix > button'))
+    if (buttons[0] && !buttons[0].getAttribute('aria-label')) buttons[0].setAttribute('aria-label', '减少' + base)
+    if (buttons[1] && !buttons[1].getAttribute('aria-label')) buttons[1].setAttribute('aria-label', '增加' + base)
+  })
+}
+onMounted(() => { void nextTick(labelNumberSteppers) })
+watch(activeModeTab, () => { void nextTick(labelNumberSteppers) })
+
+onBeforeUnmount(() => {
+  clearTimers(modifierSimTimers)
+  clearTimers(gmPatchTimers)
+})
 const tabList: { key: ModeTab; label: string; icon: string; badge?: string }[] = [
   { key: 'stat_editor', label: '属性修改与求解', icon: '🛠️' },
   { key: 'memory_patch', label: '内存补丁沙盘', icon: '💾', badge: 'HOT' },
@@ -1650,6 +1701,15 @@ const selectModifierArchetype = (arch: ModifierArchetype) => {
 }
 
 const resetAffixAlchemyDefaults = () => {
+  clearTimers(modifierSimTimers)
+  isModifierSimulating.value = false
+  modifierSimStage.value = 1
+  modifierSimStageName.value = '就绪等待'
+  modifierSimProgress.value = 0
+  modifierCertHash.value = 'A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D'
+  modifierLogs.value = [
+    { time: '13:00:00', text: '[ModifierInit] 词缀炼金与内存调试引擎就绪，等待注入数值配方...', color: 'text-gray-400' }
+  ]
   selectModifierArchetype(modifierArchetypes[1])
   enableDualMirrorChecksum.value = true
   enableBreakAffixCap.value = true
@@ -1701,6 +1761,7 @@ const modifierLogs = ref<ModifierLogEntry[]>([
 
 const runAffixAlchemySimulation = () => {
   if (isModifierSimulating.value) return
+  clearTimers(modifierSimTimers)
   isModifierSimulating.value = true
   modifierSimStage.value = 1
   modifierSimProgress.value = 15
@@ -1709,7 +1770,7 @@ const runAffixAlchemySimulation = () => {
     { time: new Date().toLocaleTimeString(), text: '[MirrorMemory] 建立角色结构体双副本校验，防篡改防御阈值 ' + antiTamperSensitivity.value + '%', color: 'text-amber-400' }
   ]
 
-  setTimeout(() => {
+  modifierSimTimers.push(setTimeout(() => {
     modifierSimStage.value = 2
     modifierSimProgress.value = 40
     modifierSimStageName.value = '多重词缀槽位炼金注入与天花板解限'
@@ -1718,9 +1779,9 @@ const runAffixAlchemySimulation = () => {
       text: `[AffixInject] 开启 ${affixSlotDepth.value} 个词缀槽位，注入太古词条，天花板破除状态: ${enableBreakAffixCap.value}`,
       color: 'text-cyan-400'
     })
-  }, 400)
+  }, 400))
 
-  setTimeout(() => {
+  modifierSimTimers.push(setTimeout(() => {
     modifierSimStage.value = 3
     modifierSimProgress.value = 65
     modifierSimStageName.value = '数值膨胀平抑抑制与溢出毫秒级规整'
@@ -1729,9 +1790,9 @@ const runAffixAlchemySimulation = () => {
       text: `[Dampening] 平抑系数 ${dampeningFactor.value.toFixed(1)}x 生效，理论峰值伤害锁定 ${calculatedPeakDmg.value}`,
       color: 'text-emerald-400'
     })
-  }, 800)
+  }, 800))
 
-  setTimeout(() => {
+  modifierSimTimers.push(setTimeout(() => {
     modifierSimStage.value = 4
     modifierSimProgress.value = 85
     modifierSimStageName.value = 'GM 控制台时钟拓扑与指令调度封板'
@@ -1740,9 +1801,9 @@ const runAffixAlchemySimulation = () => {
       text: `[ConsoleClock] 调试时钟锁定 ${consoleClockFreq.value} Hz，炼金纯度 ${calculatedAlchemyPurity.value}%`,
       color: 'text-purple-400'
     })
-  }, 1200)
+  }, 1200))
 
-  setTimeout(() => {
+  modifierSimTimers.push(setTimeout(() => {
     modifierSimStage.value = 5
     modifierSimProgress.value = 100
     modifierSimStageName.value = '推演闭环完成，防伪证书已签名'
@@ -1755,7 +1816,7 @@ const runAffixAlchemySimulation = () => {
     })
     isModifierSimulating.value = false
     message.success('词缀炼金与内存调试推演完成！')
-  }, 1600)
+  }, 1600))
 }
 
 const exportModifierCert = () => {
@@ -2004,6 +2065,9 @@ const scrollToGmMemoryPatchStudio = () => {
 }
 
 const resetGmPatchStudio = () => {
+  clearTimers(gmPatchTimers)
+  simulatingGmPatch.value = false
+  gmPatchStep.value = 0
   selectedGmArchetype.value = 'quantum_invincible'
   memoryInjectionLevel.value = 8
   atbSpeedOverclock.value = 1500
@@ -2022,6 +2086,7 @@ const resetGmPatchStudio = () => {
 
 const runSimulatedGmPatch = () => {
   if (simulatingGmPatch.value) return
+  clearTimers(gmPatchTimers)
   simulatingGmPatch.value = true
   gmPatchStep.value = 1
   gmPatchLogs.value.unshift({
@@ -2030,34 +2095,34 @@ const runSimulatedGmPatch = () => {
     color: 'text-red-300'
   })
 
-  setTimeout(() => {
+  gmPatchTimers.push(setTimeout(() => {
     gmPatchStep.value = 2
     gmPatchLogs.value.unshift({
       time: new Date().toLocaleTimeString(),
       text: `[Stage 2/5] 建立只读备份影子内存，计算 CRC32 与 SHA-256 (Audit: ${enableShadowAudit.value ? '已激活' : '旁路'})...`,
       color: 'text-amber-300'
     })
-  }, 400)
+  }, 400))
 
-  setTimeout(() => {
+  gmPatchTimers.push(setTimeout(() => {
     gmPatchStep.value = 3
     gmPatchLogs.value.unshift({
       time: new Date().toLocaleTimeString(),
       text: `[Stage 3/5] 动态注入字节码 Patch (属性扩张 ${statMultiplier.value}x, ATB超频 ${atbSpeedOverclock.value}%)...`,
       color: 'text-orange-400'
     })
-  }, 800)
+  }, 800))
 
-  setTimeout(() => {
+  gmPatchTimers.push(setTimeout(() => {
     gmPatchStep.value = 4
     gmPatchLogs.value.unshift({
       time: new Date().toLocaleTimeString(),
       text: `[Stage 4/5] 验证阶梯溢出边界 (瞬时战力峰值 ${peakCombatPower.value} Pt, 抑制崩溃与 NaN)...`,
       color: 'text-red-400'
     })
-  }, 1200)
+  }, 1200))
 
-  setTimeout(() => {
+  gmPatchTimers.push(setTimeout(() => {
     gmPatchStep.value = 5
     const hash = 'GM-SHA256-' + Math.random().toString(16).substring(2, 10).toUpperCase() + Math.random().toString(16).substring(2, 6).toUpperCase()
     gmCertHash.value = hash
@@ -2068,7 +2133,7 @@ const runSimulatedGmPatch = () => {
     })
     simulatingGmPatch.value = false
     message.success(`GM 内存热补丁注入成功！凭证: ${hash}`)
-  }, 1600)
+  }, 1600))
 }
 
 const exportGmCert = () => {
@@ -2238,6 +2303,21 @@ const copyActiveGmCode = () => {
 </script>
 
 <style scoped>
+/* 窄屏：顶部模式页签换行成两列，避免「金手指指令库」「GM控制台源码」被横向滚动隐藏 */
+@media (max-width: 640px) {
+  .modifier-mode-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+  .modifier-mode-tabs > button {
+    flex: 1 1 calc(50% - 0.25rem);
+    justify-content: center;
+    min-width: 0;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}
+
 /* 4 列布局（≥1024px）下 GM 预设卡片较窄：徽标「GM OMNIPOTENCE」等与右侧挂钩函数名同一行放不下，
    徽标文字换行后与函数名互相重叠、函数名被卡片 overflow-hidden 裁掉；允许该行换行，放不下时函数名整体落到下一行 */
 .gm-arch-head {

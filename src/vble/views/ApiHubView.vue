@@ -63,6 +63,8 @@
               v-model="citySelect"
               class="px-2 py-1 rounded-lg bg-slate-900/80 border border-slate-700 text-xs text-white outline-none"
               aria-label="选择城市"
+              id="api-hub-city-select"
+              name="api-hub-city-select"
               data-city-select
               @change="onCitySelect"
             >
@@ -74,6 +76,8 @@
               type="text"
               placeholder="输入国内城市，如 苏州"
               aria-label="输入国内城市名称"
+              id="api-hub-city-input"
+              name="api-hub-city-input"
               class="w-full sm:w-36 min-w-0 flex-1 sm:flex-none px-2 py-1 rounded-lg bg-slate-900/80 border border-slate-700 text-xs text-white placeholder-gray-400 outline-none focus:border-cyan-400"
               data-city-input
             />
