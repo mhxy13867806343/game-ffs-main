@@ -1225,8 +1225,8 @@
               </div>
               <n-slider id="teachings-mage-level" name="teachings-mage-level" v-control-id v-control-label="'角色当前等级 (Level)'" v-model:value="mageLevel" :min="1" :max="99" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono flex-wrap gap-2">
-                <button type="button" class="cursor-pointer text-cyan-400 audit-inline-button" @click="mageLevel = 25">快速设为 Lv.25</button>
-                <button type="button" class="cursor-pointer text-cyan-400 audit-inline-button" @click="mageLevel = 28">设为 Lv.28 (避开5倍数)</button>
+                <button type="button" :aria-pressed="mageLevel === 25" class="cursor-pointer text-cyan-400 audit-inline-button" @click="mageLevel = 25">快速设为 Lv.25</button>
+                <button type="button" :aria-pressed="mageLevel === 28" class="cursor-pointer text-cyan-400 audit-inline-button" @click="mageLevel = 28">设为 Lv.28 (避开5倍数)</button>
               </div>
             </div>
 
