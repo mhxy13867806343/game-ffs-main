@@ -145,14 +145,14 @@
             </span>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div role="group" aria-label="四大远古石板" class="grid grid-cols-2 sm:grid-cols-4 gap-2 audit-tab-bar">
             <button
               v-for="tab in tabletConfigs"
               :key="tab.key"
               type="button"
               :aria-pressed="!!activeTablets[tab.key]"
               class="p-2 rounded-lg border text-left transition-all cursor-pointer font-mono"
-              :class="activeTablets[tab.key] ? 'bg-amber-500/20 border-amber-400 text-amber-200' : 'bg-slate-900 border-slate-800 text-gray-500'"
+              :class="activeTablets[tab.key] ? 'bg-amber-500/20 border-amber-400 text-amber-200' : 'bg-slate-900 border-slate-800 text-gray-400'"
               @click="activeTablets[tab.key] = !activeTablets[tab.key]"
             >
               <div class="text-[11px] font-bold">{{ tab.name }}</div>
@@ -165,7 +165,7 @@
               <span class="text-gray-400">当前存档 unsealed 已领神兵数 ({{ sealedAltarCategory.range }} 共{{ sealedAltarCategory.count }}件):</span>
               <span class="font-mono font-bold text-cyan-300">{{ unsealedClaimedCount }} 件</span>
             </div>
-            <n-slider v-model:value="unsealedClaimedCount" :min="0" :max="sealedAltarCategory.count" :step="1" />
+            <n-slider id="economy-unsealed-claimed-count" name="economy-unsealed-claimed-count" v-control-id v-control-label="'当前存档 unsealed 已领神兵数'" v-model:value="unsealedClaimedCount" :min="0" :max="sealedAltarCategory.count" :step="1" />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
@@ -185,12 +185,12 @@
 
           <div class="mt-2 p-2.5 rounded-lg bg-slate-900/90 border border-amber-500/30 space-y-2 text-[11px]">
             <div class="font-bold text-amber-200">§7 完整 v1 组件严格 bool 校验推演</div>
-            <div class="flex flex-wrap gap-1.5">
+            <div role="group" aria-label="传奇 v1 校验案例" class="flex flex-wrap gap-1.5 audit-tab-bar">
               <button :aria-pressed="leg16Case === c.label" v-for="c in leg16Cases" :key="c.label" type="button" class="px-2 py-0.5 rounded border cursor-pointer font-mono" :class="leg16Case === c.label ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="leg16Case = c.label">{{ c.label }}</button>
             </div>
-            <pre class="p-2 rounded bg-slate-950 border border-slate-800 font-mono text-[10px] text-gray-300 whitespace-pre-wrap">{{ leg16Current.sample }}</pre>
+            <pre tabindex="0" role="region" aria-label="传奇 v1 校验示例" class="p-2 rounded bg-slate-950 border border-slate-800 font-mono text-[10px] text-gray-300 whitespace-pre-wrap">{{ leg16Current.sample }}</pre>
             <div class="font-mono" :class="leg16Current.ok ? 'text-emerald-300' : 'text-rose-300'">{{ leg16Current.verdict }}</div>
-            <div class="text-[10px] text-gray-500">§7：present v1 要求集合完整且键精确匹配，每值都为 bool；不接受 1 / "true" / null / 数组、未知身份或瞬时票 / owner / 锁 / actor 字段。present 坏整段在钱包、SQL、Story 写入前整份拒。只有整个组件缺失的旧档才补完整 false 默认表。样例只展示被检查的字段，其余字段视为完整合法 bool。展示台不是存档读取运行时。</div>
+            <div class="text-[10px] text-gray-400">§7：present v1 要求集合完整且键精确匹配，每值都为 bool；不接受 1 / "true" / null / 数组、未知身份或瞬时票 / owner / 锁 / actor 字段。present 坏整段在钱包、SQL、Story 写入前整份拒。只有整个组件缺失的旧档才补完整 false 默认表。样例只展示被检查的字段，其余字段视为完整合法 bool。展示台不是存档读取运行时。</div>
           </div>
           <div class="mt-2 p-2.5 rounded-lg bg-slate-900/90 border border-pink-500/30 space-y-2 text-[11px]">
             <div class="font-bold text-pink-200">§4 七色尾巴兑换推演（1 尾 → 1 件，当前周目各换 1 次）</div>
@@ -201,28 +201,28 @@
                   <button type="button" class="px-1.5 py-0.5 rounded border border-pink-500/50 bg-pink-900/30 text-pink-100 cursor-pointer" @click="tail16Exchange(c.key)">兑换</button>
                 </div>
                 <div class="font-mono text-amber-200">固定奖励 {{ c.reward }}</div>
-                <div class="font-mono text-[10px]" :class="tail16Claimed[c.key] ? 'text-emerald-300' : 'text-gray-500'">{{ tail16Msg[c.key] || (tail16Claimed[c.key] ? '本周目已兑换' : '本周目未兑换') }}</div>
+                <div class="font-mono text-[10px]" :class="tail16Claimed[c.key] ? 'text-emerald-300' : 'text-gray-400'">{{ tail16Msg[c.key] || (tail16Claimed[c.key] ? '本周目已兑换' : '本周目未兑换') }}</div>
               </div>
             </div>
             <div class="flex items-center gap-2">
               <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="tail16NewCycle">新周目（清空本周目兑换记录）</button>
               <span class="font-mono text-gray-400">本周目已换 {{ tail16Count }} / 7</span>
             </div>
-            <div class="text-[10px] text-gray-500">银尾仅显示村正鬼宫 5F 只读线索，不建币不发 2086，故不设兑换按钮。原稿魔物／区域只是线索，未绑定 ID。展示台不是兑换运行时。</div>
+            <div class="text-[10px] text-gray-400">银尾仅显示村正鬼宫 5F 只读线索，不建币不发 2086，故不设兑换按钮。原稿魔物／区域只是线索，未绑定 ID。展示台不是兑换运行时。</div>
           </div>
           <div class="mt-2 p-2.5 rounded-lg bg-slate-900/90 border border-emerald-500/30 space-y-2 text-[11px]">
             <div class="font-bold text-emerald-200">§3 四石板收据提交推演（首次提交加额度，重复提交不增）</div>
-            <label class="flex items-center gap-2 cursor-pointer"><input id="economy-tab16-bound" name="economy-tab16-bound" type="checkbox" v-model="tab16Bound" class="accent-emerald-400" /><span>来源 provider 已绑定（文档写明四石板真实 provider 仍未绑定，默认不勾选）</span></label>
+            <label for="economy-tab16-bound" class="flex items-center gap-2 cursor-pointer"><input id="economy-tab16-bound" name="economy-tab16-bound" type="checkbox" v-model="tab16Bound" class="accent-emerald-400" /><span>来源 provider 已绑定（文档写明四石板真实 provider 仍未绑定，默认不勾选）</span></label>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
               <div v-for="tab in tabletConfigs" :key="tab.key" class="flex items-center justify-between gap-1 p-1.5 rounded bg-slate-950 border border-slate-800">
-                <span class="text-gray-200">{{ tab.name }} <span class="font-mono text-amber-300">+{{ tab.credit }}</span> · <span class="font-mono" :class="tab16Receipt[tab.key] ? 'text-emerald-300' : 'text-gray-500'">{{ tab16Receipt[tab.key] ? '收据 true' : '收据 false' }}</span></span>
+                <span class="text-gray-200">{{ tab.name }} <span class="font-mono text-amber-300">+{{ tab.credit }}</span> · <span class="font-mono" :class="tab16Receipt[tab.key] ? 'text-emerald-300' : 'text-gray-400'">{{ tab16Receipt[tab.key] ? '收据 true' : '收据 false' }}</span></span>
                 <button type="button" class="px-1.5 py-0.5 rounded border border-emerald-500/50 bg-emerald-900/30 text-emerald-100 cursor-pointer" @click="tab16Submit(tab.key)">提交收据</button>
               </div>
             </div>
             <div class="font-mono text-gray-200" data-tab16-credit>已获额度 earned_credits：{{ tab16Earned }}</div>
             <div v-if="tab16Msg" class="font-mono text-emerald-100" data-tab16-msg>{{ tab16Msg }}</div>
             <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="tab16Reset">重置收据</button>
-            <div class="text-[10px] text-gray-500">§3：任意唯一石板首次提交增加对应 3/3/3/2 额度，重复提交不增；未绑定 provider 只能显示未开放，不授凭据。勾选只是展示用假设，不表示 provider 已绑定。展示台不是领取运行时。</div>
+            <div class="text-[10px] text-gray-400">§3：任意唯一石板首次提交增加对应 3/3/3/2 额度，重复提交不增；未绑定 provider 只能显示未开放，不授凭据。勾选只是展示用假设，不表示 provider 已绑定。展示台不是领取运行时。</div>
           </div>
         </div>
 
@@ -239,21 +239,21 @@
                 <span class="text-gray-400">施术者等级 (Lv):</span>
                 <span class="font-mono font-bold text-amber-300">Lv.{{ gilTossLevel }}</span>
               </div>
-              <n-slider v-model:value="gilTossLevel" :min="1" :max="99" :step="1" />
+              <n-slider id="economy-gil-toss-level" name="economy-gil-toss-level" v-control-id v-control-label="'施术者等级 (Lv)'" v-model:value="gilTossLevel" :min="1" :max="99" :step="1" />
             </div>
             <div>
               <div class="flex justify-between mb-1">
                 <span class="text-gray-400">敌方目标数 (N):</span>
                 <span class="font-mono font-bold text-cyan-300">{{ gilTossTargets }} 体</span>
               </div>
-              <n-slider v-model:value="gilTossTargets" :min="1" :max="6" :step="1" />
+              <n-slider id="economy-gil-toss-targets" name="economy-gil-toss-targets" v-control-id v-control-label="'敌方目标数 (N)'" v-model:value="gilTossTargets" :min="1" :max="6" :step="1" />
             </div>
             <div>
               <div class="flex justify-between mb-1">
                 <span class="text-gray-400">当前持有金币:</span>
                 <span class="font-mono font-bold text-emerald-300">{{ gilTossWallet.toLocaleString() }} G</span>
               </div>
-              <n-slider v-model:value="gilTossWallet" :min="0" :max="10000" :step="250" />
+              <n-slider id="economy-gil-toss-wallet" name="economy-gil-toss-wallet" v-control-id v-control-label="'当前持有金币'" v-model:value="gilTossWallet" :min="0" :max="10000" :step="250" />
             </div>
           </div>
 
@@ -279,7 +279,7 @@
               <span class="text-gray-300 font-bold">🏪 商店 50% 向下取整回购铁律 (ECO-AC-01):</span>
               <span class="font-mono text-amber-300">购入价 {{ shopSamplePrice.toLocaleString() }} G → 回购价 {{ Math.floor(shopSamplePrice * 0.5).toLocaleString() }} G</span>
             </div>
-            <n-slider v-model:value="shopSamplePrice" :min="15" :max="60000" :step="15" />
+            <n-slider id="economy-shop-sample-price" name="economy-shop-sample-price" v-control-id v-control-label="'商店购入价'" v-model:value="shopSamplePrice" :min="15" :max="60000" :step="15" />
             <div class="text-[11px] text-gray-400">
               • <strong>ECO-AC-02 禁售保护</strong>：关键道具、封印神兵 (2100..2110)、主角专属神兵 (2120..2124) 严禁出现在出售列表中；★4 以上稀有道具出售需二次弹窗确认。
             </div>
@@ -290,21 +290,25 @@
                 <select id="economy-sell-sample" name="economy-sell-sample" v-model="ecoSellSample" aria-label="尝试出售的示例道具" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono cursor-pointer">
                   <option v-for="opt in ecoSellSamples" :key="opt.key" :value="opt.key">{{ opt.label }}</option>
                 </select>
-                <button type="button" class="px-2 py-1 rounded border text-[11px] cursor-pointer bg-slate-900 text-gray-200 border-slate-700" @click="ecoSellConfirmOpen = ecoSellVerdict.needsConfirm">模拟点出售</button>
+                <button type="button" class="px-2 py-1 rounded border text-[11px] cursor-pointer bg-slate-900 text-gray-200 border-slate-700" aria-haspopup="dialog" :aria-expanded="ecoSellConfirmOpen" @click="openEcoSellConfirm">模拟点出售</button>
               </div>
               <div class="font-mono" :class="ecoSellVerdict.ok ? 'text-emerald-300' : 'text-rose-300'">{{ ecoSellVerdict.msg }}</div>
-              <div v-if="ecoSellConfirmOpen" class="p-2 rounded bg-amber-950/40 border border-amber-500/40 space-y-1">
-                <div class="text-amber-200 font-bold">★4+ 二次确认弹窗（演示）</div>
-                <div class="text-gray-300">确认出售该稀有度道具？回购将按 floor(购入价 × 0.5)。</div>
-                <div class="flex flex-wrap gap-2">
-                  <button type="button" class="px-2 py-1 rounded bg-emerald-600 text-slate-950 text-[11px] font-bold cursor-pointer" @click="ecoSellConfirmOpen = false">确认出售</button>
-                  <button type="button" class="px-2 py-1 rounded bg-slate-800 text-gray-300 text-[11px] cursor-pointer" @click="ecoSellConfirmOpen = false">取消</button>
+              <Teleport to="body">
+                <div v-if="ecoSellConfirmOpen" class="eco-sell-overlay" @click.self="closeEcoSellConfirm">
+                  <div class="eco-sell-dialog p-4 sm:p-5 rounded-xl bg-slate-900 border border-amber-500/60 space-y-3 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="economy-sell-dialog-title" aria-describedby="economy-sell-dialog-description" @keydown="handleEcoSellKeydown">
+                    <div id="economy-sell-dialog-title" class="text-sm text-amber-200 font-bold">★4+ 二次确认弹窗（演示）</div>
+                    <div id="economy-sell-dialog-description" class="text-xs text-gray-300">确认出售该稀有度道具？回购将按 floor(购入价 × 0.5)。</div>
+                    <div class="flex flex-wrap justify-center gap-2">
+                      <button type="button" class="px-3 py-1.5 rounded bg-emerald-600 text-slate-950 text-xs font-bold cursor-pointer" @click="closeEcoSellConfirm">确认出售</button>
+                      <button id="economy-sell-cancel" type="button" class="px-3 py-1.5 rounded bg-slate-800 text-gray-300 text-xs cursor-pointer" @click="closeEcoSellConfirm">取消</button>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              </Teleport>
               <div class="pt-1 border-t border-slate-800 space-y-1">
                 <div class="flex justify-between"><label for="economy-unpriced-avg" class="text-gray-400">非卖品：同阶同类武器均价</label><span class="font-mono text-amber-300">{{ ecoUnpricedAvg.toLocaleString() }} G</span></div>
                 <input id="economy-unpriced-avg" name="economy-unpriced-avg" v-model.number="ecoUnpricedAvg" type="range" min="100" max="60000" step="100" aria-label="非卖品同阶同类武器均价" class="w-full accent-amber-400 cursor-pointer" />
-                <div class="font-mono text-cyan-300">非卖品回购 = floor(均价 × 0.5) = {{ Math.floor(ecoUnpricedAvg * 0.5).toLocaleString() }} G（§5.3）</div>
+                <div tabindex="0" role="region" aria-label="非卖品回购计算公式" class="font-mono text-cyan-300 audit-formula">非卖品回购 = floor(均价 × 0.5) = {{ Math.floor(ecoUnpricedAvg * 0.5).toLocaleString() }} G（§5.3）</div>
               </div>
             </div>
           </div>
@@ -315,19 +319,19 @@
         <div class="font-bold text-amber-300 text-sm">VOL.16 文首范围说明（原文照录）</div>
           <div class="text-gray-300 leading-relaxed">2026-10-18，基线fb615df337fb49f00ef84fe7f6a33da727499541。真人选择“传奇装备取得／彩尾兑换清单与合同（只规划，推荐）”，并明确后续选择默认推荐、没有推荐由ROOT判断，不再逐项询问。本合同已按该偏好确定下列设计取舍，<strong class="text-gray-100">没有实施授权或运行资格</strong>。只写文档/机器表；不改生产、数据库、存档、地图、NPC、掉落、战斗或资产。本次未打开SQL或运行引擎。</div>
           <div class="text-gray-300 leading-relaxed">配套legend-acquisition-v1/proposal.json、29项identity-source-inventory.csv、六份独立原件和587依赖SHA。以下区分静态确证、原稿建议与本轮适配，不把来源文案当实际消费者；全部active_runtime_entries=[]。未知生产绑定保持null，不分配占位SQL数字或虚构已落地图。</div>
-        <div class="text-[10px] text-gray-500">按 VOL.16 文首两段原文照录；本卷仍是只规划合同，没有实施授权或运行资格。</div>
+        <div class="text-[10px] text-gray-400">按 VOL.16 文首两段原文照录；本卷仍是只规划合同，没有实施授权或运行资格。</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol16-identity-defaults>
         <div class="font-bold text-amber-300 text-sm">🗿 VOL.16 §1 当前 29 项身份与取得证据 &amp; §2 默认选择决议与优先级（原文展示）</div>
         <div class="text-gray-300">111条装备目录中，原稿29项为：十二封印12、彩尾8、四遗物4、主角专属5。28项有实际身份，英雄护身符尚无身份且伤害上限方案继续暂缓。只有下列 3身份／4种取得渠道 在本轮所审生产文本中确认；25项未找到取得消费者。这不是对未读动态DB或所有自然路线“绝无来源”的证明。</div>
-        <div class="overflow-x-auto">
+        <div tabindex="0" role="region" aria-label="数据表格：身份 / 当前实际取得消费者 / 门禁／领取状态 / 本合同决定" class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-[11px]">
             <thead>
               <tr class="text-amber-200 border-b border-slate-700">
-                <th class="py-1 pr-2">身份</th>
-                <th class="py-1 pr-2">当前实际取得消费者</th>
-                <th class="py-1 pr-2">门禁／领取状态</th>
-                <th class="py-1 pr-2">本合同决定</th>
+                <th scope="col" class="py-1 pr-2">身份</th>
+                <th scope="col" class="py-1 pr-2">当前实际取得消费者</th>
+                <th scope="col" class="py-1 pr-2">门禁／领取状态</th>
+                <th scope="col" class="py-1 pr-2">本合同决定</th>
               </tr>
             </thead>
             <tbody>
@@ -363,7 +367,7 @@
           <li>4. 首版按 当前周目一次 管理新领取与每色兑换；不擅加账号／跨周目唯一池。不新增刷取概率、八场吉尔伽美什、月球重复神兵、强制新资产或新菜单。</li>
           <li>5. 当前选择仍是只规划。完整交易/三档/周目协议先固定；物理来源、数值币ID、地图/NPC/遭遇绑定未获证实的部分作为实施前缺项，不能用合同直接生成生产掉落或奖励。</li>
         </ol>
-        <div class="text-[10px] text-gray-500">按 VOL.16 §1 / §2 原文展示；本卷仍是只规划合同，展示不代表已授予实施。</div>
+        <div class="text-[10px] text-gray-400">按 VOL.16 §1 / §2 原文展示；本卷仍是只规划合同，展示不代表已授予实施。</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-fuchsia-500/30 space-y-2 text-xs" data-vol16-relics-ngplus>
         <div class="font-bold text-fuchsia-300 text-sm">🎀 VOL.16 §5 两遗物、五专属与未绑定来源 &amp; §8 NG+ 与唯一性（原文展示）</div>
@@ -373,7 +377,7 @@
         <div class="font-bold text-fuchsia-200 text-[11px]">§8 NG+ 与唯一性</div>
         <div class="text-gray-300">采用当前周目一次，不加全账号池。沿现NG+保留真实背包/已装备传奇（封存仍是实体）；将来已注册的未消费彩尾按普通非关键物品保留，不自动生成。四石板/解封点和新领取组件在新周目清零，设置新cycle；这允许完成新周目条件后再次合法领取，不把“曾持有”当领取、不跨周目给免费奖。原槽不改，旧琴圣／宝箱随现Story reset规则，不为2079两来源加全球互斥。</div>
         <div class="text-gray-300">普通读档A→B不是NG+，必须精确恢复B的币/实体/收据，不重领也不扣第二次。数量与背包9999容量照旧；未来如要跨周目唯一属于独立经济改动，本版不包含。</div>
-        <div class="text-[10px] text-gray-500">按 VOL.16 §5 / §8 原文展示；本卷仍是只规划合同，未绑定的来源不补写。</div>
+        <div class="text-[10px] text-gray-400">按 VOL.16 §5 / §8 原文展示；本卷仍是只规划合同，未绑定的来源不补写。</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-pink-500/30 space-y-2 text-xs" data-vol16-seals-tails-components>
         <div class="font-bold text-pink-300 text-sm">🔑 VOL.16 §3 封印11件与石板额度、§4 七色兑换与银色例外、§6 事务与回滚、§7 新组件与旧档、§9 实施前缺项、附录 A 速查（原文展示）</div>
@@ -383,14 +387,14 @@
         <div class="text-gray-300">available = earned_credits - count(unsealed_true)，始终0..11；无权威独立可改点数字段。所有新11奖励各当前周目一次，任意顺序；选择已领取、取消、没有额度、身份不符或该奖励背包9999均不扣点、不写收据。成功交付1实体与标记一条unsealed必须在同一事务提交；不需要能当下装备，职业封存不妨碍真实持有。</div>
         <div class="text-gray-300">解封11/11与原琴圣实际领取是独立事实；若未来展示“12神兵全收集”，需两者都成立。本轮不增加成就/召唤兽/魔法/隐藏入口等奖励，也不新增原稿金光VFX。</div>
         <div class="font-bold text-pink-200 text-[11px]">§4 七色兑换完整配方与银色例外</div>
-        <div class="overflow-x-auto">
+        <div tabindex="0" role="region" aria-label="数据表格：颜色／逻辑币键 / 固定奖励 / 花费／产出 / 原稿魔物／区域（仅线索，未绑定ID）" class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-[11px]">
             <thead>
               <tr class="text-pink-200 border-b border-slate-700">
-                <th class="py-1 pr-2">颜色／逻辑币键</th>
-                <th class="py-1 pr-2">固定奖励</th>
-                <th class="py-1 pr-2">花费／产出</th>
-                <th class="py-1 pr-2">原稿魔物／区域（仅线索，未绑定ID）</th>
+                <th scope="col" class="py-1 pr-2">颜色／逻辑币键</th>
+                <th scope="col" class="py-1 pr-2">固定奖励</th>
+                <th scope="col" class="py-1 pr-2">花费／产出</th>
+                <th scope="col" class="py-1 pr-2">原稿魔物／区域（仅线索，未绑定ID）</th>
               </tr>
             </thead>
             <tbody>
@@ -457,15 +461,15 @@
         <div class="text-gray-300">13组未来验收合同见qa-contract.json，均runtime_executed=false：取消/不足/满包/注入失败/信号重入/旧票、7精确配方与假币、重复/点数/旧三来源、四源不同提交顺序、封存/同值B/坏组件前置拒、NG+、actual三档及闭producer→4原件SHA→新PID consumer不重授，并完整恢复私DB/SQL8/GS变量meta/Story/9bytes/auto/场景/ownedPID-profile-project。不得用离线模拟当自然经济、真实UI或Ready。</div>
         <div class="font-bold text-pink-200 text-[11px]">附录 A.1 29 项传奇装备分类与状态总表</div>
         <div class="text-gray-400 italic">本附录仅对正文已确定的只规划合同（无实施授权、无运行资格）做结构化速查整理；所有未绑定的生产字段保持 null，不分配占位 SQL 数字或虚构地图。</div>
-        <div class="overflow-x-auto">
+        <div tabindex="0" role="region" aria-label="数据表格：分类 / 装备 ID 区间 / 数量 / 当前状态与合同规定" class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-[11px]">
             <thead>
               <tr class="text-pink-200 border-b border-slate-700">
-                <th class="py-1 pr-2">分类</th>
-                <th class="py-1 pr-2">装备 ID 区间</th>
-                <th class="py-1 pr-2">数量</th>
-                <th class="py-1 pr-2">当前状态与合同规定</th>
-                <th class="py-1 pr-2">生产来源绑定</th>
+                <th scope="col" class="py-1 pr-2">分类</th>
+                <th scope="col" class="py-1 pr-2">装备 ID 区间</th>
+                <th scope="col" class="py-1 pr-2">数量</th>
+                <th scope="col" class="py-1 pr-2">当前状态与合同规定</th>
+                <th scope="col" class="py-1 pr-2">生产来源绑定</th>
               </tr>
             </thead>
             <tbody>
@@ -523,7 +527,7 @@
         </div>
         <div class="text-gray-400 italic">官网经济页对四石板额度与 29 件分类卡的对照见本卷 §11。那是额度滑杆演示，不是领取或兑换运行时，也不能把未绑定来源写成已经落地。</div>
         <div class="font-bold text-pink-200 text-[11px]">附录 A.2 legendary_acquisition_progress v1 组件结构草案</div>
-        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">{
+        <pre tabindex="0" role="region" aria-label="传奇 v1 进度 Schema JSON" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">{
   "format_version": 1,
   "cycle_index": 1,
   "tablets": {
@@ -554,7 +558,7 @@
           <li>旧档缺省补齐：仅在整个 legendary_acquisition_progress 组件缺失的旧档上补全 false 默认表（cycle_index 取该档自身有效周目），不凭库存或旧击杀自动迁移领取状态。</li>
           <li>原子交换与重入锁：单次兑换在重入锁内校验「币精确 -1、奖励精确 +1、收据 false -&gt; true」，任一步失败则完整恢复快照，不在信号回调中发放半份奖励。</li>
         </ul>
-        <div class="text-[10px] text-gray-500">按 VOL.16 §3 / §4 / §6 / §7 / §9 与附录 A.1～A.3 原文展示；本卷仍是只规划合同，未绑定的来源保持 null，不补写。</div>
+        <div class="text-[10px] text-gray-400">按 VOL.16 §3 / §4 / §6 / §7 / §9 与附录 A.1～A.3 原文展示；本卷仍是只规划合同，未绑定的来源保持 null，不补写。</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-emerald-500/30 space-y-3 text-xs" data-vol05-macro-shops>
         <div class="font-bold text-emerald-300 text-sm">🏪 VOL.05 §3 宏观经济与城镇商店进阶货架（原文展示）</div>
@@ -574,7 +578,7 @@
         <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
           <li>战役掉落收益曲线：</li>
         </ul>
-        <div class="font-mono text-amber-100">Gold Drop = BaseGold × (1 + BattleDangerLevel / 10) × Multiplier</div>
+        <div tabindex="0" role="region" aria-label="Gold Drop 计算公式" class="font-mono text-amber-100 audit-formula">Gold Drop = BaseGold × (1 + BattleDangerLevel / 10) × Multiplier</div>
         <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
         <div class="text-gray-300">普通战斗平均单场金币产出：前中期 20~200 Gil，后期 500~2000 Gil，虚无与 EX 迷宫可达 5000~10000 Gil。</div>
         </ul>
@@ -597,7 +601,7 @@
         <div class="text-gray-300">空间特征：表面上是一座被时钟齿轮冻结、居民全是羊与猪的死寂废墟。</div>
         <div class="text-gray-300">暗门：酒馆吧台后方隐形穿透墙面可开启禁忌魔导黑市；民宅烟囱滑入地下室可进入盗贼隐秘黑市（小偷手套与烟雾弹）。</div>
         <div class="text-gray-300">环球长跑：地下与神秘学者对话，骑黄色陆行鸟绕世界一周返回，获「长跑大师之证」与「赫尔墨斯之靴（Hermes Sandals - 常驻加速）」。</div>
-        <div class="text-[10px] text-gray-500">按 VOL.05 §4.1 原文展示；不是可进入的黑市运行时。</div>
+        <div class="text-[10px] text-gray-400">按 VOL.05 §4.1 原文展示；不是可进入的黑市运行时。</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-fuchsia-500/30 space-y-2 text-xs" data-vol05-mirage-village-original>
         <div class="font-bold text-fuchsia-300 text-sm">VOL.05 §4.1 幻影之村（Mirage Village）的时空异化暗门（原文照录）</div>
@@ -606,20 +610,20 @@
           <li>暗门探索：从酒馆吧台后方的隐形穿透墙面绕到酒馆老板身后，可开启禁忌魔导黑市；从民宅烟囱滑入地下室，可进入盗贼隐秘黑市（售卖小偷手套与烟雾弹）。</li>
           <li>环球长跑挑战：在村庄地下与神秘学者对话，骑乘黄色陆行鸟完成绕世界一周长跑后返回，可获得“长跑大师之证”与顶级饰品“赫尔墨斯之靴（Hermes Sandals - 常驻加速）”。</li>
         </ul>
-        <div class="text-[10px] text-gray-500">按 VOL.05 §4.1 原文照录；上方卡片为摘录。不是可进入的黑市运行时。</div>
+        <div class="text-[10px] text-gray-400">按 VOL.05 §4.1 原文照录；上方卡片为摘录。不是可进入的黑市运行时。</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol05-price-bands>
         <div class="font-bold text-teal-300 text-sm">🏷 VOL.05 §5.1 五阶商店价格带（原文展示）</div>
-        <div class="overflow-x-auto max-h-64 overflow-y-auto">
+        <div tabindex="0" role="region" aria-label="数据表格：商店阶 / 代表城镇 / 武器价格带 / 防具价格带" class="overflow-x-auto max-h-64 overflow-y-auto">
           <table class="w-full text-left border-collapse text-[11px]">
             <thead>
               <tr class="text-teal-200 border-b border-slate-700 sticky top-0 bg-slate-950">
-                <th class="py-1 pr-2">商店阶</th>
-                <th class="py-1 pr-2">代表城镇</th>
-                <th class="py-1 pr-2">武器价格带</th>
-                <th class="py-1 pr-2">防具价格带</th>
-                <th class="py-1 pr-2">魔法价格带</th>
-                <th class="py-1">常备消耗品</th>
+                <th scope="col" class="py-1 pr-2">商店阶</th>
+                <th scope="col" class="py-1 pr-2">代表城镇</th>
+                <th scope="col" class="py-1 pr-2">武器价格带</th>
+                <th scope="col" class="py-1 pr-2">防具价格带</th>
+                <th scope="col" class="py-1 pr-2">魔法价格带</th>
+                <th scope="col" class="py-1">常备消耗品</th>
               </tr>
             </thead>
             <tbody>
@@ -632,7 +636,7 @@
           </table>
         </div>
         <div class="text-[10px] text-amber-200/90">与 §3.2 冲突提示：§3.2 第 4 条把「万灵药」列入 T4 货架，而 VOL.07 §6.3 定为赌场兑换品。本表暂按「T4 不出售」处理；ECO-C04 仍待裁定。</div>
-        <div class="text-[10px] text-gray-500">按 VOL.05 §5.1 原文展示。</div>
+        <div class="text-[10px] text-gray-400">按 VOL.05 §5.1 原文展示。</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol05-buyback>
         <div class="font-bold text-orange-300 text-sm">💱 §5.3 回购规则补充（原文展示）</div>
@@ -642,12 +646,12 @@
           <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300">禁止出售：关键道具、十二封印神兵、五大主角专属神兵</div>
           <div class="p-2 rounded bg-slate-900/90 border border-slate-800 text-gray-300">二次确认：售出稀有度 ★4 以上道具时弹框确认</div>
         </div>
-        <div class="text-[10px] text-gray-500">按 VOL.05 §5.3 原文展示；不关闭 ECO-C01～C04。下方 BaseGold 推演仍非掉落运行时。</div>
+        <div class="text-[10px] text-gray-400">按 VOL.05 §5.3 原文展示；不关闭 ECO-C01～C04。下方 BaseGold 推演仍非掉落运行时。</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol05-price-conflict-note-original>
         <div class="font-bold text-orange-300 text-sm">VOL.05 §5.1 表后「与 §3.2 冲突提示」（原文照录）</div>
         <div class="text-gray-400 italic">与 §3.2 冲突提示：§3.2 第 4 条把「万灵药」列入 T4 货架，而 07 卷 §6.3 把万灵药定为赌场兑换品（500 代币）。本表暂按「T4 不出售」处理，待策划裁定。</div>
-        <div class="text-[10px] text-gray-500">原文照录 VOL.05 §5.1 表后第一条说明。上方价格带下方的冲突提示是缩写；ECO-C04 仍待策划裁定，照录不关闭该冲突。</div>
+        <div class="text-[10px] text-gray-400">原文照录 VOL.05 §5.1 表后第一条说明。上方价格带下方的冲突提示是缩写；ECO-C04 仍待策划裁定，照录不关闭该冲突。</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol05-price-buyback-notes-original>
         <div class="font-bold text-orange-300 text-sm">VOL.05 §5.1 / §5.2 / §5.3 表后官网对照说明（原文照录）</div>
@@ -657,18 +661,18 @@
         <div class="text-gray-400 italic">官网经济页工坊（#vol05-vol16-contract-studio）已展示本表 BaseGold 五档与招财猫倍率不叠加滑杆；掷金击与 50% 回购对照见本卷 §11。那是展示台，ECO-AC-03 / 04 不能据此写成引擎已通过。</div>
         <div class="font-bold text-cyan-100 text-[11px]">§5.3 表后说明</div>
         <div class="text-gray-400 italic">官网 50% 向下取整回购测算对照见本卷 §11。非卖品均价回购、禁售列表与 ★4 弹窗在台上只有条文或未实现，不能写成 ECO-AC-01 / 02 已在引擎通过。</div>
-        <div class="text-[10px] text-gray-500">按 VOL.05 §5.1 / §5.2 / §5.3 表后说明原文照录；ECO-C04 仍待裁定。</div>
+        <div class="text-[10px] text-gray-400">按 VOL.05 §5.1 / §5.2 / §5.3 表后说明原文照录；ECO-C04 仍待裁定。</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol05-gil-toss-original>
         <div class="font-bold text-orange-300 text-sm">VOL.05 §6 掷金击消耗公式（原文照录）</div>
-        <div class="font-mono text-amber-100">Damage_per_target = GilSpent / N_targets,&nbsp;&nbsp;GilSpent = CasterLevel × 50</div>
+        <div tabindex="0" role="region" aria-label="掷金击消耗公式" class="font-mono text-amber-100 audit-formula">Damage_per_target = GilSpent / N_targets,&nbsp;&nbsp;GilSpent = CasterLevel × 50</div>
         <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
           <li>伤害无视防御与属性，不可暴击；上限 9999 / 目标（与 04 卷超限成长无关，本技能单独限幅）。</li>
           <li>金币不足 GilSpent 时指令置灰，不允许按剩余金币打折释放。</li>
           <li>示例：Lv 80 武士对 3 个敌人掷金 → 消耗 4,000 Gil，每个目标约 1,333 伤害。</li>
         </ul>
         <div class="text-gray-400 italic">官网掷金击计算器对照见本卷 §11。那是滑杆演示，不是战斗指令运行时，也不能写成 ECO-AC-05 已在引擎通过。</div>
-        <div class="text-[10px] text-gray-500">按 VOL.05 §6 原文照录；公式改写为单行可读形式。此处只展示原文，不改动掷金击计算器。</div>
+        <div class="text-[10px] text-gray-400">按 VOL.05 §6 原文照录；公式改写为单行可读形式。此处只展示原文，不改动掷金击计算器。</div>
       </div>
 
       <!-- VOL.05 §5.2 BaseGold 档位与招财猫倍率（非引擎） -->
@@ -677,14 +681,14 @@
           <div class="font-bold text-amber-300 text-sm">📊 VOL.05 §5.2 BaseGold 区域档位与招财猫倍率（ECO-AC-03 / 04 展示）</div>
           <div class="text-[11px] text-gray-400">期望单场 = BaseGold × Danger 相关公式预览 · Multiplier 默认 1.0</div>
         </div>
-        <div class="overflow-x-auto">
+        <div tabindex="0" role="region" aria-label="数据表格：区域档 / BattleDangerLevel / BaseGold / 期望单场（Multiplier = 1）" class="overflow-x-auto">
           <table class="w-full text-left text-[11px] border-collapse">
             <thead>
               <tr class="border-b border-slate-800 text-gray-400">
-                <th class="py-1.5 pr-2">区域档</th>
-                <th class="py-1.5 px-2 font-mono">BattleDangerLevel</th>
-                <th class="py-1.5 px-2 font-mono">BaseGold</th>
-                <th class="py-1.5 px-2">期望单场（Multiplier = 1）</th>
+                <th scope="col" class="py-1.5 pr-2">区域档</th>
+                <th scope="col" class="py-1.5 px-2 font-mono">BattleDangerLevel</th>
+                <th scope="col" class="py-1.5 px-2 font-mono">BaseGold</th>
+                <th scope="col" class="py-1.5 px-2">期望单场（Multiplier = 1）</th>
               </tr>
             </thead>
             <tbody>
@@ -702,18 +706,18 @@
             <div class="text-gray-400">招财猫饰品件数（演示）</div>
             <div class="flex items-center justify-between">
               <span class="font-mono font-bold text-amber-300">{{ manekiCount }} 件</span>
-              <n-slider v-model:value="manekiCount" :min="0" :max="3" :step="1" class="w-28" />
+              <n-slider id="economy-maneki-count" name="economy-maneki-count" v-control-id v-control-label="'招财猫饰品件数（演示）'" v-model:value="manekiCount" :min="0" :max="3" :step="1" class="w-28" />
             </div>
           </div>
           <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800">
             <div class="text-gray-400">生效 Multiplier</div>
             <div class="font-mono font-black text-cyan-300 text-lg mt-0.5">{{ manekiMultiplier.toFixed(1) }}</div>
-            <div class="text-[10px] text-gray-500">有 ≥1 件则为 2.0，否则 1.0</div>
+            <div class="text-[10px] text-gray-400">有 ≥1 件则为 2.0，否则 1.0</div>
           </div>
           <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800">
             <div class="text-gray-400">叠加规则（§5.2）</div>
             <div class="text-emerald-300 font-semibold mt-0.5">{{ manekiStackNote }}</div>
-            <div class="text-[10px] text-gray-500">同一战斗多件同类饰品不叠加</div>
+            <div class="text-[10px] text-gray-400">同一战斗多件同类饰品不叠加</div>
           </div>
         </div>
       </div>
@@ -722,7 +726,7 @@
           <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
             <li>Multiplier 默认 1.0；装备「招财猫」类饰品为 2.0；同一战斗多件同类饰品不叠加。</li>
           </ul>
-          <div class="text-[10px] text-gray-500">上方档位表与招财猫滑杆是展示台，说明文字为概括。此处按 public/vble-docs/05_EQUIPMENT_ECONOMY.md §5.2 表格下方原文照录。照录不表示掉落倍率已在引擎实现。</div>
+          <div class="text-[10px] text-gray-400">上方档位表与招财猫滑杆是展示台，说明文字为概括。此处按 public/vble-docs/05_EQUIPMENT_ECONOMY.md §5.2 表格下方原文照录。照录不表示掉落倍率已在引擎实现。</div>
         </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol16-delivery-next-original>
       <div class="font-bold text-amber-300 text-sm">📦 VOL.16 §10 本轮交付和续点（原文照录）</div>
@@ -731,7 +735,7 @@
       <div class="text-gray-300 leading-relaxed">只交付合同、29行清单、已决定的设计机器表、三独立审计六原件、587依赖SHA与静态校验；无生产/测试代码改动，无引擎/SQL/profile/存档/战斗/资产操作。源表原ID小数<code>2086.0</code>曾使独立离线构建KeyError，写文件前失败后已按<code>str(int(id))</code>修脚本、JSON/SHA通过；不是游戏业务红或运行证明。</div>
       <div class="text-gray-300 leading-relaxed">下一步限本规划范围的静态复核和文档归档。后续若恢复实施，先补上述真实来源绑定，不能把推荐默认当作解除主线、16场、新资产或只规划边界。无需再请真人逐项选本合同已决定的参数。</div>
       </div>
-      <div class="text-[10px] text-gray-500">按 VOL.16 §10「本轮交付和续点」原文照录；本卷仍是只规划合同，没有实施授权或运行资格。</div>
+      <div class="text-[10px] text-gray-400">按 VOL.16 §10「本轮交付和续点」原文照录；本卷仍是只规划合同，没有实施授权或运行资格。</div>
     </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol16-portal-section11-original>
         <div class="font-bold text-cyan-100 text-[11px]">11. 门户站点对照：29 件分类卡与四石板额度演示（非引擎运行时）</div>
@@ -741,8 +745,8 @@
           <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/EconomyView.vue（tabletConfigs / earnedTabletCredits / isUnsealSchemaValid / legendary29Categories）</li>
         </ul>
         <div class="font-bold text-cyan-100 text-[11px]">11.1 已实现（官网展示）</div>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+        <div tabindex="0" role="region" aria-label="数据表格：合同 / 官网行为 / 说明" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">合同</th><th scope="col" class="py-1 pr-2">官网行为</th><th scope="col" class="py-1 pr-2">说明</th></tr></thead>
           <tbody>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">四石板逻辑键与 3/3/3/2 额度</td><td class="py-1 pr-2">按钮键为 pyramid / island_shrine / great_trench / istory_falls，额度 3 / 3 / 3 / 2</td><td class="py-1 pr-2">显示名写作「金字塔石板」「孤岛神殿石板」「大海沟石板」「伊斯托利石板」。§3 文案候选是「伊斯托里瀑布」；只照录用字，不改逻辑键</td></tr>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">解封数不超过已获额度</td><td class="py-1 pr-2">默认三块石板开启、瀑布关闭（额度 9），已领滑杆默认 6，显示「校验通过 (6/9 额度)」；已领 &gt; 额度时显示「整份拒绝」</td><td class="py-1 pr-2">默认开哪些石板、默认已领 6 只是台上初值，不是附录 A.2 的全 false 示例，也不是真实收据。重复提交不加额度、未绑定 provider 不授凭据等规则<strong class="text-gray-100">没有</strong>做成交互。现于七色兑换推演下方加四石板收据提交推演：四块石板各有「提交收据」；provider 未绑定时显示未开放且不授凭据；勾选「provider 已绑定」（仅展示用假设）后，首次提交按 3/3/3/2 增加已获额度，同一石板重复提交额度不增</td></tr>
@@ -750,8 +754,8 @@
           </tbody>
         </table></div>
         <div class="font-bold text-cyan-100 text-[11px]">11.2 未纳入或不得误读</div>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+        <div tabindex="0" role="region" aria-label="数据表格：对象 / 出处 / 当前状态" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">对象</th><th scope="col" class="py-1 pr-2">出处</th><th scope="col" class="py-1 pr-2">当前状态</th></tr></thead>
           <tbody>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">完整 v1 组件（format_version、cycle_index、11 个 unsealed bool、7 色 tail_claims、遗物/专属领取、严格 bool 类型）</td><td class="py-1 pr-2">§7、附录 A.2 / A.3</td><td class="py-1 pr-2">台上没有 JSON、没有 1 / "true" / null 拒件演示。现于分类卡下方加严格 bool 校验推演：样例按钮「全部 bool」「值为 1」「值为 "true"」「值为 null」「值为数组」「未知身份」「瞬时字段 owner」「整个组件缺失（旧档）」，坏值显示整份拒绝，旧档缺失显示补完整 false 默认表。样例只列被检查字段。所谓「原子校验器」只检查件数</td></tr>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">生产地图、敌组、币 ID 绑定</td><td class="py-1 pr-2">§3、附录 A.1</td><td class="py-1 pr-2">仍为 null。开关石板不等于已授凭据。现于左右两栏之后按 §1 / §2 原文加 3 身份／4 渠道取得证据表、其余 25 项说明与五条默认选择决议；并在其后按 §5 / §8 原文加两遗物、五专属与未绑定来源说明及 NG+ 与唯一性规则；并在其后按 §3 / §4 / §6 / §7 / §9 与附录 A.1～A.3 原文加封印11件与石板额度协议、七色兑换完整配方与银色例外、事务核源与回滚、新组件三档与旧档、实施前缺项与未来 QA、29 项分类总表、v1 组件结构草案与严格校验铁律展示</td></tr>
@@ -759,14 +763,14 @@
           </tbody>
         </table></div>
         <div class="font-bold text-cyan-100 text-[11px]">11.3 门户展示验收对照</div>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网经济工坊左栏，不是引擎，亦不授予实施）</th></tr></thead>
+        <div tabindex="0" role="region" aria-label="数据表格：编号 / 验收项 / 判定方式（针对官网经济工坊左栏，不是引擎，亦不授予实施）" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">编号</th><th scope="col" class="py-1 pr-2">验收项</th><th scope="col" class="py-1 pr-2">判定方式（针对官网经济工坊左栏，不是引擎，亦不授予实施）</th></tr></thead>
           <tbody>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">LEG-PORTAL-01</td><td class="py-1 pr-2">四键额度与 29 件分类可对上附录 A.1</td><td class="py-1 pr-2">可见 3/3/3/2 与逻辑键；四卡件数之和为 29，护身符仍标暂缓</td></tr>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">LEG-PORTAL-02</td><td class="py-1 pr-2">仅演示「解封数 &gt; 额度则拒绝」</td><td class="py-1 pr-2">默认前三石板已持、瀑布未持（额度 9）、已领 6，显示通过（6/9）；把已领调到 10 显示整份拒绝。不得据此声称 A.3 全套校验已落地</td></tr>
           </tbody>
         </table></div>
-      <div class="text-[10px] text-gray-500">按 VOL.16 §11～§11.3 原文照录；门户对照说明，展示不代表验收已通过。本卷正文仍是只规划合同。</div>
+      <div class="text-[10px] text-gray-400">按 VOL.16 §11～§11.3 原文照录；门户对照说明，展示不代表验收已通过。本卷正文仍是只规划合同。</div>
     </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol05-portal-section11-original>
           <div class="font-bold text-cyan-100 text-[11px]">11. 门户站点对照：掷金击与 50% 回购测算（非引擎运行时）</div>
@@ -776,8 +780,8 @@
             <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/EconomyView.vue（gilTossSpent / gilTossDamagePerTarget / gilTossCanCast / shopSamplePrice）</li>
           </ul>
           <div class="font-bold text-cyan-100 text-[11px]">11.1 已实现（官网展示）</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+          <div tabindex="0" role="region" aria-label="数据表格：合同 / 官网行为 / 说明" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">合同</th><th scope="col" class="py-1 pr-2">官网行为</th><th scope="col" class="py-1 pr-2">说明</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§6 消耗与分摊</td><td class="py-1 pr-2">默认 Lv.80、目标 3，消耗 80×50=4,000，单目标 floor(4000/3)=1,333</td><td class="py-1 pr-2">与本节示例一致。伤害在可释放时才计算，并 min(9999, floor(GilSpent / N))</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§6 金币不足置灰</td><td class="py-1 pr-2">钱包 &lt; Lv×50 时显示「金币不足置灰」，伤害栏为 0</td><td class="py-1 pr-2">这是台上标签，不是引擎指令置灰。伤害为 0 只表示未释放，<strong class="text-gray-100">不是</strong>按剩余金币打折</td></tr>
@@ -787,8 +791,8 @@
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">11.2 未纳入或不得误读</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+          <div tabindex="0" role="region" aria-label="数据表格：对象 / 出处 / 当前状态" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">对象</th><th scope="col" class="py-1 pr-2">出处</th><th scope="col" class="py-1 pr-2">当前状态</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">BaseGold 档位、招财猫倍率不叠加</td><td class="py-1 pr-2">§5.2、ECO-AC-03 / 04</td><td class="py-1 pr-2">工坊底部已列出五档表；招财猫件数 0～3 时 Multiplier 仅在 1.0 / 2.0 间切换（多件不叠加）。仍非掉落运行时。现于五档表上方按 §3.1 / §3.2 / §4.1 原文加通胀公式摘要、五阶货架商品清单与幻影之村暗门/长跑展示；不关闭 ECO-C01～C04。现于幻影之村卡下方按 §5.1 / §5.3 原文加五阶价格带表与回购规则；</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">非卖品按同阶同类均价 ×50% 回购</td><td class="py-1 pr-2">§5.3</td><td class="py-1 pr-2">右栏增加均价滑杆，显示 floor(均价 × 0.5)；有标价回购滑杆仍保留</td></tr>
@@ -796,15 +800,15 @@
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">11.3 门户展示验收对照</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网经济工坊右栏，不是引擎，亦不关闭 ECO 清单）</th></tr></thead>
+          <div tabindex="0" role="region" aria-label="数据表格：编号 / 验收项 / 判定方式（针对官网经济工坊右栏，不是引擎，亦不关闭 ECO 清单）" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">编号</th><th scope="col" class="py-1 pr-2">验收项</th><th scope="col" class="py-1 pr-2">判定方式（针对官网经济工坊右栏，不是引擎，亦不关闭 ECO 清单）</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-PORTAL-10</td><td class="py-1 pr-2">默认示例与 §6 一致</td><td class="py-1 pr-2">Lv.80、3 目标时消耗 4,000、单目标伤害 1,333</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-PORTAL-11</td><td class="py-1 pr-2">金币不足时不可按余额释放</td><td class="py-1 pr-2">默认钱包 5,000 ≥ 消耗 4,000，可释放。把钱包调到 3,750（步进 250）显示置灰、伤害栏为 0；调到刚好等于消耗 4,000 仍可释放（钱包 &gt;= Lv×50）。不得按剩余金币打折</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-PORTAL-12</td><td class="py-1 pr-2">回购为购入价 50% 向下取整</td><td class="py-1 pr-2">可见 floor(价 × 0.5)；45,000 显示 22,500</td></tr>
             </tbody>
           </table></div>
-        <div class="text-[10px] text-gray-500">按 VOL.05 §11 原文照录；门户对照说明，展示不代表验收已通过。单目标 9999 上限不作为新规则实现。</div>
+        <div class="text-[10px] text-gray-400">按 VOL.05 §11 原文照录；门户对照说明，展示不代表验收已通过。单目标 9999 上限不作为新规则实现。</div>
       </div>
     </div>
 
@@ -813,22 +817,22 @@
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">极罕尾巴神装</div>
         <div class="text-2xl font-black text-amber-400 font-mono mt-1">{{ tailWeaponsList.length }} 具</div>
-        <div class="text-[10px] text-gray-500 mt-0.5">隐士洞窟专属传承</div>
+        <div class="text-[10px] text-gray-400 mt-0.5">隐士洞窟专属传承</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">药剂调合质变式</div>
         <div class="text-2xl font-black text-cyan-400 font-mono mt-1">{{ mixRecipesList.length }} 种神效</div>
-        <div class="text-[10px] text-gray-500 mt-0.5">两两融合突破限界</div>
+        <div class="text-[10px] text-gray-400 mt-0.5">两两融合突破限界</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">生命翻倍上限</div>
         <div class="text-2xl font-black text-emerald-400 font-mono mt-1">200% HP</div>
-        <div class="text-[10px] text-gray-500 mt-0.5">巨人之药质变效果</div>
+        <div class="text-[10px] text-gray-400 mt-0.5">巨人之药质变效果</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">调合运算核心</div>
         <div class="text-2xl font-black text-purple-400 font-mono mt-1">Godot 4.x</div>
-        <div class="text-[10px] text-gray-500 mt-0.5">alchemist_mix_system.gd</div>
+        <div class="text-[10px] text-gray-400 mt-0.5">alchemist_mix_system.gd</div>
       </div>
     </div>
 
@@ -877,7 +881,7 @@
             </p>
           </div>
 
-          <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-gray-500">
+          <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-gray-400">
             <span>稀有度: {{ weapon.rarity }}</span>
             <span class="flex items-center gap-2">
               <span class="text-amber-400">禁止副手</span>
@@ -927,7 +931,7 @@
 
       <!-- 尾巴素材随身背包仓储 -->
       <div class="space-y-3">
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between audit-wrap-row">
           <span class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
             <span>🎒</span>
             <span>随身尾巴仓储与击杀掉落模拟 ({{ tailDefinitions.length }} 种极罕尾巴 · 点击卡片选定 / 调整数量 / 掷骰掉落)</span>
@@ -938,7 +942,7 @@
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
-          <div
+          <div role="group" :aria-label="tail.shortName"
             v-for="tail in tailDefinitions"
             :key="tail.id"
             class="p-2.5 rounded-xl border transition-all cursor-pointer relative overflow-hidden flex flex-col justify-between"
@@ -947,27 +951,27 @@
               : 'bg-slate-900/80 border-slate-800 hover:border-slate-700'"
             @click="selectedTailId = tail.id"
           >
-            <div class="space-y-1">
+            <button type="button" class="eco-tail-select space-y-1" :aria-pressed="selectedTailId === tail.id" @click.stop="selectedTailId = tail.id">
               <div class="flex items-center justify-between">
                 <span class="text-base">{{ tail.icon }}</span>
                 <span
                   class="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded-full"
-                  :class="tail.inventoryCount > 0 ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40' : 'bg-slate-800 text-gray-500'"
+                  :class="tail.inventoryCount > 0 ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40' : 'bg-slate-800 text-gray-400'"
                 >
                   ×{{ tail.inventoryCount }}
                 </span>
               </div>
-              <div class="font-bold text-xs truncate" :class="selectedTailId === tail.id ? 'text-amber-300' : 'text-gray-200'">
+              <div class="font-bold text-xs" :class="selectedTailId === tail.id ? 'text-amber-300' : 'text-gray-200'">
                 {{ tail.shortName }}
               </div>
-              <div class="text-[10px] text-gray-400 truncate">{{ tail.dropRateText }}</div>
-            </div>
+              <div class="text-[10px] text-gray-400">{{ tail.dropRateText }}</div>
+            </button>
 
             <div class="pt-2 mt-1 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-1">
               <button
                 type="button"
                 class="w-5 h-5 rounded bg-slate-800 hover:bg-slate-700 text-gray-200 text-xs font-bold flex items-center justify-center cursor-pointer transition-colors"
-                title="扣减素材"
+                title="扣减素材" :aria-label="'扣减素材：' + tail.shortName"
                 @click.stop="adjustTailCount(tail.id, -1)"
               >
                 -
@@ -975,7 +979,7 @@
               <button
                 type="button"
                 class="flex-1 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-[10px] font-bold border border-amber-500/30 flex items-center justify-center cursor-pointer transition-colors"
-                title="模拟击杀首领判定掉落"
+                title="模拟击杀首领判定掉落" :aria-label="'模拟击杀首领判定掉落：' + tail.shortName"
                 @click.stop="rollDropSimulation(tail.id)"
               >
                 🎲 探
@@ -983,7 +987,7 @@
               <button
                 type="button"
                 class="w-5 h-5 rounded bg-slate-800 hover:bg-slate-700 text-gray-200 text-xs font-bold flex items-center justify-center cursor-pointer transition-colors"
-                title="增加素材"
+                title="增加素材" :aria-label="'增加素材：' + tail.shortName"
                 @click.stop="adjustTailCount(tail.id, 1)"
               >
                 +
@@ -1047,7 +1051,7 @@
                   连战 ×10 连刷
                 </button>
               </div>
-              <div v-if="lootRollNotice" class="text-[11px] text-center font-bold font-mono pt-1" :class="lootRollSuccess ? 'text-emerald-400 animate-pulse' : 'text-gray-400'">
+              <div v-if="lootRollNotice" role="status" aria-live="polite" class="text-[11px] text-center font-bold font-mono pt-1" :class="lootRollSuccess ? 'text-emerald-400' : 'text-gray-400'">
                 {{ lootRollNotice }}
               </div>
             </div>
@@ -1065,7 +1069,7 @@
           </div>
 
           <div class="space-y-3">
-            <div class="grid grid-cols-3 gap-2">
+            <div role="group" aria-label="尾巴觉醒位阶" class="grid grid-cols-3 gap-2 audit-tab-bar">
               <button
                 v-for="tier in currentTailDef.tiers"
                 :key="tier.tier"
@@ -1077,7 +1081,7 @@
                   : 'bg-slate-950 border-slate-800 text-gray-400 hover:border-slate-700'"
                 @click="selectedAwakenTier = tier.tier"
               >
-                <div class="text-[10px] font-mono text-gray-500">Tier {{ tier.tier }}</div>
+                <div class="text-[10px] font-mono text-gray-400">Tier {{ tier.tier }}</div>
                 <div class="eco-full-name text-xs font-bold truncate mt-0.5">{{ tier.tierName }}</div>
                 <div class="text-[10px] text-amber-400 font-mono mt-1">需尾巴 ×{{ tier.reqTails }}</div>
               </button>
@@ -1153,7 +1157,7 @@
               </div>
               <div class="flex justify-between p-2 rounded bg-slate-900/60 border border-slate-800">
                 <span class="text-gray-400">契约凭证状态:</span>
-                <span class="font-mono font-bold" :class="claimedTailsRelics[currentTailDef.id] ? 'text-cyan-400' : 'text-gray-500'">
+                <span class="font-mono font-bold" :class="claimedTailsRelics[currentTailDef.id] ? 'text-cyan-400' : 'text-gray-400'">
                   {{ claimedTailsRelics[currentTailDef.id] ? '已录入隐士圣堂' : '等待契约印记' }}
                 </span>
               </div>
@@ -1204,8 +1208,8 @@
 
           <div class="space-y-3 text-xs">
             <div>
-              <label class="text-gray-400 block mb-1">主原料 (Material A)</label>
-              <n-select
+              <label for="economy-selected-item-a" class="text-gray-400 block mb-1">主原料 (Material A)</label>
+              <n-select id="economy-selected-item-a" name="economy-selected-item-a" v-control-id v-control-label="'主原料 (Material A)'"
                 v-model:value="selectedItemA"
                 :options="itemOptionsA"
                 size="small"
@@ -1213,8 +1217,8 @@
             </div>
 
             <div>
-              <label class="text-gray-400 block mb-1">副原料 (Material B)</label>
-              <n-select
+              <label for="economy-selected-item-b" class="text-gray-400 block mb-1">副原料 (Material B)</label>
+              <n-select id="economy-selected-item-b" name="economy-selected-item-b" v-control-id v-control-label="'副原料 (Material B)'"
                 v-model:value="selectedItemB"
                 :options="itemOptionsB"
                 size="small"
@@ -1226,17 +1230,17 @@
                 <span>药剂师调合专精等级:</span>
                 <span class="font-mono text-cyan-400 font-bold text-sm">Lv.{{ mixProficiency }}</span>
               </div>
-              <n-slider v-model:value="mixProficiency" :min="1" :max="5" :step="1" />
+              <n-slider id="economy-mix-proficiency" name="economy-mix-proficiency" v-control-id v-control-label="'药剂师调合专精等级'" v-model:value="mixProficiency" :min="1" :max="5" :step="1" />
             </div>
 
             <div class="pt-2 border-t border-slate-800 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">激活【药效加倍 (Pharmacology)】(+100% 效能):</span>
-                <n-switch v-model:value="hasPharmacology" size="small" />
+                <n-switch id="economy-has-pharmacology" name="economy-has-pharmacology" v-control-id aria-label="激活【药效加倍 (Pharmacology)】(+100% 效能)" v-model:value="hasPharmacology" size="small" />
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">目标属于不死系怪群 (圣水 9999 斩杀):</span>
-                <n-switch v-model:value="isTargetUndead" size="small" />
+                <n-switch id="economy-is-target-undead" name="economy-is-target-undead" v-control-id aria-label="目标属于不死系怪群 (圣水 9999 斩杀)" v-model:value="isTargetUndead" size="small" />
               </div>
             </div>
           </div>
@@ -1250,10 +1254,10 @@
           </div>
 
           <div class="space-y-2 text-xs overflow-y-auto max-h-56 pr-1">
-            <div
+            <div role="button" tabindex="0" :aria-pressed="selectedItemA === r.itemA && selectedItemB === r.itemB" @keydown.enter.self.prevent="applyRecipePreset(r)" @keydown.space.self.prevent="applyRecipePreset(r)"
               v-for="r in mixRecipesList"
               :key="r.name"
-              class="p-2.5 rounded bg-slate-950/70 border border-slate-800 hover:border-cyan-500/50 cursor-pointer transition-all"
+              class="p-2.5 rounded bg-slate-950/70 border border-slate-800 hover:border-cyan-500/50 cursor-pointer transition-all keyboard-select-card"
               @click="applyRecipePreset(r)"
             >
               <div class="flex items-center justify-between">
@@ -1319,7 +1323,7 @@
             </div>
           </div>
 
-          <div class="pt-2 text-[10px] text-gray-500 border-t border-slate-800 flex items-center justify-between">
+          <div class="pt-2 text-[10px] text-gray-400 border-t border-slate-800 flex items-center justify-between">
             <span>引擎算法: alchemist_mix_system.gd</span>
             <span class="text-amber-400">VBLE Alchemy & Economy Matrix v2.2.245</span>
           </div>
@@ -1433,7 +1437,7 @@
                 </button>
               </div>
 
-              <div v-if="auctionNotice" class="text-[11px] text-center font-bold" :class="isAuctionWon ? 'text-emerald-400 animate-pulse' : 'text-amber-300'">
+              <div v-if="auctionNotice" role="status" aria-live="polite" class="text-[11px] text-center font-bold" :class="isAuctionWon ? 'text-emerald-400' : 'text-amber-300'">
                 {{ auctionNotice }}
               </div>
             </div>
@@ -1456,7 +1460,7 @@
                 <span>出阵武士等级 (Samurai Level):</span>
                 <span class="font-mono text-cyan-400 font-bold">Lv. {{ samuraiLevel }}</span>
               </div>
-              <n-slider v-model:value="samuraiLevel" :min="10" :max="99" :step="1" />
+              <n-slider id="economy-samurai-level" name="economy-samurai-level" v-control-id v-control-label="'出阵武士等级 (Samurai Level)'" v-model:value="samuraiLevel" :min="10" :max="99" :step="1" />
             </div>
 
             <div>
@@ -1464,7 +1468,7 @@
                 <span>单次投掷金币额度 (Gil Amount):</span>
                 <span class="font-mono text-amber-400 font-bold">{{ zeninageGil.toLocaleString() }} Gil</span>
               </div>
-              <n-slider v-model:value="zeninageGil" :min="1000" :max="30000" :step="1000" />
+              <n-slider id="economy-zeninage-gil" name="economy-zeninage-gil" v-control-id v-control-label="'单次投掷金币额度 (Gil Amount)'" v-model:value="zeninageGil" :min="1000" :max="30000" :step="1000" />
             </div>
 
             <div>
@@ -1505,7 +1509,7 @@
               <div class="text-3xl font-black font-mono mt-1 text-rose-400">
                 {{ calculatedZeninageDamage.toLocaleString() }}
               </div>
-              <div class="text-[10px] text-gray-500 mt-1">
+              <div class="text-[10px] text-gray-400 mt-1">
                 无视欧米茄防御 · 必定命中绝不落空
               </div>
             </div>
@@ -1574,7 +1578,7 @@
             </div>
 
             <!-- 拍品切换 -->
-            <div class="grid grid-cols-2 gap-2">
+            <div role="group" aria-label="跨次元拍品标的" class="grid grid-cols-2 gap-2 audit-tab-bar">
               <button
                 v-for="lot in marketLotsList"
                 :key="lot.id"
@@ -1681,7 +1685,7 @@
             </div>
 
             <!-- 竞标事件流动实时记录 -->
-            <div class="p-2 rounded bg-slate-950/80 border border-slate-800 text-[10px] space-y-1 max-h-24 overflow-y-auto">
+            <div tabindex="0" role="region" aria-label="拍卖行竞价日志" class="p-2 rounded bg-slate-950/80 border border-slate-800 text-[10px] space-y-1 max-h-24 overflow-y-auto">
               <div v-for="(log, idx) in auctionLogs" :key="idx" class="text-gray-300 flex items-start gap-1">
                 <span class="text-amber-400 shrink-0">•</span>
                 <span>{{ log }}</span>
@@ -1706,7 +1710,7 @@
                 <span>次元裂隙通胀波动指数 (Inflation Multiplier):</span>
                 <span class="font-mono text-amber-400 font-bold text-sm">{{ inflationFactor.toFixed(2) }}x</span>
               </div>
-              <n-slider v-model:value="inflationFactor" :min="0.5" :max="3.0" :step="0.05" />
+              <n-slider id="economy-inflation-factor" name="economy-inflation-factor" v-control-id v-control-label="'次元裂隙通胀波动指数 (Inflation Multiplier)'" v-model:value="inflationFactor" :min="0.5" :max="3.0" :step="0.05" />
             </div>
 
             <!-- 汇率一览表 -->
@@ -1739,7 +1743,7 @@
             <div class="p-3 bg-slate-950/80 rounded-lg border border-slate-800 space-y-2.5">
               <div class="font-bold text-gray-300 flex items-center justify-between">
                 <span>💱 跨维度外汇速兑机 (Guild FX Swap)</span>
-                <span class="text-[10px] text-gray-500 font-mono">商会手续费 2%</span>
+                <span class="text-[10px] text-gray-400 font-mono">商会手续费 2%</span>
               </div>
 
               <div class="grid grid-cols-2 gap-2">
@@ -1852,10 +1856,10 @@
                 <span>🏆 已拍得跨次元秘宝</span>
                 <span class="font-mono text-cyan-400">{{ wonLotsList.length }} / {{ marketLotsList.length }} 件</span>
               </div>
-              <div v-if="wonLotsList.length === 0" class="text-[11px] text-gray-500 text-center py-2">
+              <div v-if="wonLotsList.length === 0" class="text-[11px] text-gray-400 text-center py-2">
                 暂未竞得拍品，点击左侧加价并落槌成交！
               </div>
-              <div v-else class="space-y-1.5 max-h-28 overflow-y-auto pr-1">
+              <div tabindex="0" role="region" aria-label="已竞得拍品" v-else class="space-y-1.5 max-h-28 overflow-y-auto pr-1">
                 <div
                   v-for="item in wonLotsList"
                   :key="item.id"
@@ -1916,10 +1920,10 @@
           <span class="text-[11px] text-gray-400">选择当前运作的宏观金融工具</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div
+          <div role="button" tabindex="0" :aria-pressed="selectedInstrumentId === inst.id" @keydown.enter.self.prevent="selectedInstrumentId = inst.id" @keydown.space.self.prevent="selectedInstrumentId = inst.id"
             v-for="inst in financialInstrumentsList"
             :key="inst.id"
-            class="p-3.5 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
+            class="p-3.5 rounded-xl border transition-all cursor-pointer relative overflow-hidden keyboard-select-card"
             :class="selectedInstrumentId === inst.id ? `${inst.color} ring-2 ring-rose-400 shadow-[0_0_15px_rgba(244,63,94,0.3)]` : 'border-slate-800 bg-slate-950/60 hover:border-slate-700'"
             @click="selectedInstrumentId = inst.id"
           >
@@ -1953,8 +1957,8 @@
                 <span>以太金/基准金币基础汇率 (Aether Baseline Rate)</span>
                 <span class="font-mono font-bold text-rose-400">{{ aetherExchangeRate.toLocaleString() }} Gil/Ether</span>
               </div>
-              <n-slider v-model:value="aetherExchangeRate" :min="100" :max="5000" :step="50" />
-              <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
+              <n-slider id="economy-aether-exchange-rate" name="economy-aether-exchange-rate" v-control-id v-control-label="'以太金/基准金币基础汇率 (Aether Baseline Rate)'" v-model:value="aetherExchangeRate" :min="100" :max="5000" :step="50" />
+              <div class="flex justify-between text-[10px] text-gray-400 mt-0.5">
                 <span>100 Gil (初级以太)</span>
                 <span>1,250 Gil (标准锚定)</span>
                 <span>5,000 Gil (奇点通胀)</span>
@@ -1966,8 +1970,8 @@
                 <span>全域宏观物价通胀指数 (Inflation Factor)</span>
                 <span class="font-mono font-bold text-amber-400">{{ inflationIndex.toFixed(2) }}x</span>
               </div>
-              <n-slider v-model:value="inflationIndex" :min="0.5" :max="4.0" :step="0.05" />
-              <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
+              <n-slider id="economy-inflation-index" name="economy-inflation-index" v-control-id v-control-label="'全域宏观物价通胀指数 (Inflation Factor)'" v-model:value="inflationIndex" :min="0.5" :max="4.0" :step="0.05" />
+              <div class="flex justify-between text-[10px] text-gray-400 mt-0.5">
                 <span>0.50x (通货紧缩)</span>
                 <span>1.35x (温和增长)</span>
                 <span>4.00x (恶性超级通胀)</span>
@@ -1979,8 +1983,8 @@
                 <span>跨界期货多空杠杆倍数 (Futures Leverage)</span>
                 <span class="font-mono font-bold text-cyan-400">{{ leverageMultiplier.toFixed(1) }}x</span>
               </div>
-              <n-slider v-model:value="leverageMultiplier" :min="1.0" :max="10.0" :step="0.5" />
-              <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
+              <n-slider id="economy-leverage-multiplier" name="economy-leverage-multiplier" v-control-id v-control-label="'跨界期货多空杠杆倍数 (Futures Leverage)'" v-model:value="leverageMultiplier" :min="1.0" :max="10.0" :step="0.5" />
+              <div class="flex justify-between text-[10px] text-gray-400 mt-0.5">
                 <span>1.0x (现货对冲)</span>
                 <span>3.5x (标准机构)</span>
                 <span>10.0x (穿仓极限)</span>
@@ -1992,8 +1996,8 @@
                 <span>以太做市流动性池总深度 (Liquidity Pool Depth)</span>
                 <span class="font-mono font-bold text-purple-400">{{ (liquidityPoolDepth / 1000).toFixed(0) }}k Gil</span>
               </div>
-              <n-slider v-model:value="liquidityPoolDepth" :min="100000" :max="5000000" :step="50000" />
-              <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
+              <n-slider id="economy-liquidity-pool-depth" name="economy-liquidity-pool-depth" v-control-id v-control-label="'以太做市流动性池总深度 (Liquidity Pool Depth)'" v-model:value="liquidityPoolDepth" :min="100000" :max="5000000" :step="50000" />
+              <div class="flex justify-between text-[10px] text-gray-400 mt-0.5">
                 <span>100k Gil (浅水池)</span>
                 <span>1,200k Gil (标准深度)</span>
                 <span>5,000k Gil (超深巨鲸池)</span>
@@ -2010,7 +2014,7 @@
                 </div>
                 <div class="text-[10px] text-gray-400">单日汇率波动超 20% 时强制平抑价差并冻结高杠杆穿仓清算</div>
               </div>
-              <n-switch v-model:value="circuitBreakerActive" />
+              <n-switch id="economy-circuit-breaker-active" name="economy-circuit-breaker-active" v-control-id aria-label="波动率单日熔断保护阀 (Market Circuit Breaker)" v-model:value="circuitBreakerActive" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-950/70 border border-slate-800">
@@ -2020,7 +2024,7 @@
                 </div>
                 <div class="text-[10px] text-gray-400">杜绝滞胀环境下以太储蓄本金缩水，提供保底 +2.5% 年化收益支持</div>
               </div>
-              <n-switch v-model:value="negativeInterestWard" />
+              <n-switch id="economy-negative-interest-ward" name="economy-negative-interest-ward" v-control-id aria-label="负利率储蓄抗性结界 (Negative Interest Ward)" v-model:value="negativeInterestWard" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-950/70 border border-slate-800">
@@ -2030,7 +2034,7 @@
                 </div>
                 <div class="text-[10px] text-gray-400">为跨次元做市商返还 70% 交易摩擦税，期货预期年化收益增幅 +25%</div>
               </div>
-              <n-switch v-model:value="arbitrageTaxRebate" />
+              <n-switch id="economy-arbitrage-tax-rebate" name="economy-arbitrage-tax-rebate" v-control-id aria-label="跨界套利关税全额返还 (Arbitrage Tax Rebate)" v-model:value="arbitrageTaxRebate" />
             </div>
           </div>
         </div>
@@ -2042,7 +2046,7 @@
               <span class="text-xs font-bold text-rose-300 uppercase tracking-widest flex items-center gap-1.5">
                 <span>📊</span> 实时金融精算遥测 (Actuarial Telemetry)
               </span>
-              <span class="text-[10px] font-mono text-emerald-400 animate-pulse">● 金融信道连通</span>
+              <span class="text-[10px] font-mono text-emerald-400">● 金融信道连通</span>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
@@ -2091,13 +2095,13 @@
               </div>
               <div class="flex items-center justify-between text-gray-400">
                 <span>熔断机制:</span>
-                <span class="font-mono" :class="circuitBreakerActive ? 'text-emerald-400' : 'text-gray-500'">
+                <span class="font-mono" :class="circuitBreakerActive ? 'text-emerald-400' : 'text-gray-400'">
                   {{ circuitBreakerActive ? '有效部署 (阈值 20%)' : '未启用' }}
                 </span>
               </div>
               <div class="flex items-center justify-between text-gray-400">
                 <span>对冲结界:</span>
-                <span class="font-mono" :class="negativeInterestWard ? 'text-cyan-400' : 'text-gray-500'">
+                <span class="font-mono" :class="negativeInterestWard ? 'text-cyan-400' : 'text-gray-400'">
                   {{ negativeInterestWard ? '保底 +2.5% 年化' : '已旁路' }}
                 </span>
               </div>
@@ -2134,7 +2138,7 @@
             <h3 class="text-xs font-bold text-white font-mono uppercase">以太金融结算控制台 (Aether Futures Settlement Console)</h3>
           </div>
           <div class="flex items-center gap-2">
-            <span v-if="isFinanceSimulating" class="text-xs text-rose-400 animate-pulse font-mono">
+            <span v-if="isFinanceSimulating" class="text-xs text-rose-400 font-mono">
               STAGE {{ financeSimStage }}/5 推演中
             </span>
             <span v-else-if="financeSimFinished" class="text-xs text-emerald-400 font-mono">
@@ -2150,12 +2154,12 @@
           </div>
         </div>
 
-        <div class="h-40 p-3 rounded-lg bg-black/90 border border-slate-900 font-mono text-xs overflow-y-auto space-y-1 text-gray-300">
-          <div v-if="financeTerminalLogs.length === 0" class="text-gray-600 italic">
+        <div tabindex="0" role="region" aria-label="金融推演终端日志" class="h-40 p-3 rounded-lg bg-black/90 border border-slate-900 font-mono text-xs overflow-y-auto space-y-1 text-gray-300">
+          <div v-if="financeTerminalLogs.length === 0" class="text-gray-400 italic">
             [终端待命中] 点击“启动五阶段以太金融对冲推演”以解算汇率套利、期货穿仓边界与反通胀对冲效率...
           </div>
           <div v-for="(log, idx) in financeTerminalLogs" :key="idx" class="leading-relaxed">
-            <span class="text-gray-500">[{{ log.time }}]</span>
+            <span class="text-gray-400">[{{ log.time }}]</span>
             <span :class="log.color"> {{ log.message }}</span>
           </div>
         </div>
@@ -2165,13 +2169,13 @@
 
     <!-- Godot 4.x 核心实机代码展台 -->
     <div class="p-6 rounded-2xl bg-[#090d16] border border-slate-800 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-3">
-        <div class="flex flex-wrap items-center gap-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-3 audit-wrap-row">
+        <div class="flex flex-wrap items-center gap-3 audit-wrap-row">
           <div class="flex items-center gap-1.5">
             <span class="text-base">📜</span>
             <span class="font-mono text-sm font-bold text-amber-300">Godot 4.6 LTS 核心实机算法引擎</span>
           </div>
-          <div class="src-tabs-strip flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800">
+          <div role="group" aria-label="核心实机算法源码" class="src-tabs-strip flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800 audit-tab-bar">
             <button
               type="button"
               :aria-pressed="activeCodeTab === 'alchemy'"
@@ -2229,11 +2233,11 @@
           </div>
         </div>
         <n-button size="tiny" secondary type="warning" @click="copyGodotCode">
-          {{ copiedCode ? '✓ 已复制代码' : '复制代码' }}
+          {{ copiedActions.godot ? '✓ 已复制代码' : '复制代码' }}
         </n-button>
       </div>
 
-      <pre class="p-4 rounded-xl bg-slate-950 text-xs font-mono text-gray-300 overflow-x-auto leading-relaxed border border-slate-900 max-h-96">{{ currentGodotCodeText }}</pre>
+      <pre tabindex="0" role="region" aria-label="Godot 4.x 核心实机算法引擎源码" class="p-4 rounded-xl bg-slate-950 text-xs font-mono text-gray-300 overflow-x-auto leading-relaxed border border-slate-900 max-h-96">{{ currentGodotCodeText }}</pre>
     </div>
 
     <!-- ⚗️ 工坊 4: 跨界时空黑市汇率平抑、吉尔金币熔断与太古拍卖行工坊 (Cross-Realm Exchange, Gil Circuit Breaker & Primal Auction Studio v2.2.308) -->
@@ -2297,10 +2301,10 @@
 
       <!-- 跨界经济流派原型 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10">
-        <div
+        <div role="button" tabindex="0" :aria-pressed="selectedPrimalEconomyArchetypeId === archetype.id" @keydown.enter.self.prevent="selectedPrimalEconomyArchetypeId = archetype.id" @keydown.space.self.prevent="selectedPrimalEconomyArchetypeId = archetype.id"
           v-for="archetype in primalEconomyArchetypes"
           :key="archetype.id"
-          class="p-4 rounded-xl cursor-pointer transition-all duration-300 border text-left"
+          class="p-4 rounded-xl cursor-pointer transition-all duration-300 border text-left keyboard-select-card"
           :class="selectedPrimalEconomyArchetypeId === archetype.id
             ? 'bg-amber-950/50 border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.3)]'
             : 'bg-slate-900/60 border-slate-800 hover:border-amber-600/50'"
@@ -2337,8 +2341,8 @@
                 <span class="text-gray-300 font-medium">跨界时空汇率对冲比率 (Exchange Hedging Ratio):</span>
                 <span class="font-mono text-amber-400 font-bold">{{ exchangeHedgingRatio.toFixed(1) }}x</span>
               </div>
-              <n-slider v-model:value="exchangeHedgingRatio" :min="1.0" :max="5.0" :step="0.1" />
-              <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
+              <n-slider id="economy-exchange-hedging-ratio" name="economy-exchange-hedging-ratio" v-control-id v-control-label="'跨界时空汇率对冲比率 (Exchange Hedging Ratio)'" v-model:value="exchangeHedgingRatio" :min="1.0" :max="5.0" :step="0.1" />
+              <div class="flex justify-between text-[10px] text-gray-400 font-mono mt-0.5">
                 <span>标准平价 (1.0x)</span>
                 <span>深度对冲 (2.8x)</span>
                 <span>太古极差套利 (5.0x)</span>
@@ -2350,8 +2354,8 @@
                 <span class="text-gray-300 font-medium">吉尔金币熔断触发波动率 (Circuit Breaker Volatility):</span>
                 <span class="font-mono text-red-400 font-bold">±{{ gilCircuitBreakerVolatility }}%</span>
               </div>
-              <n-slider v-model:value="gilCircuitBreakerVolatility" :min="5" :max="50" :step="5" />
-              <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
+              <n-slider id="economy-gil-circuit-breaker-volatility" name="economy-gil-circuit-breaker-volatility" v-control-id v-control-label="'吉尔金币熔断触发波动率 (Circuit Breaker Volatility)'" v-model:value="gilCircuitBreakerVolatility" :min="5" :max="50" :step="5" />
+              <div class="flex justify-between text-[10px] text-gray-400 font-mono mt-0.5">
                 <span>超敏预警 (5%)</span>
                 <span>标准熔断 (20%)</span>
                 <span>高宽容度 (50%)</span>
@@ -2363,8 +2367,8 @@
                 <span class="text-gray-300 font-medium">太古暗标竞拍加价杠杆 (Auction Bid Leverage):</span>
                 <span class="font-mono text-yellow-400 font-bold">{{ auctionBidLeverage.toFixed(1) }}x</span>
               </div>
-              <n-slider v-model:value="auctionBidLeverage" :min="1.0" :max="10.0" :step="0.5" />
-              <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
+              <n-slider id="economy-auction-bid-leverage" name="economy-auction-bid-leverage" v-control-id v-control-label="'太古暗标竞拍加价杠杆 (Auction Bid Leverage)'" v-model:value="auctionBidLeverage" :min="1.0" :max="10.0" :step="0.5" />
+              <div class="flex justify-between text-[10px] text-gray-400 font-mono mt-0.5">
                 <span>平价起拍 (1.0x)</span>
                 <span>激烈角逐 (4.0x)</span>
                 <span>天价志在必得 (10.0x)</span>
@@ -2376,8 +2380,8 @@
                 <span class="text-gray-300 font-medium">黑市税收与手续费返还率 (Market Fee Rebate Rate):</span>
                 <span class="font-mono text-cyan-400 font-bold">{{ marketFeeRebateRate }}%</span>
               </div>
-              <n-slider v-model:value="marketFeeRebateRate" :min="10" :max="100" :step="5" />
-              <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
+              <n-slider id="economy-market-fee-rebate-rate" name="economy-market-fee-rebate-rate" v-control-id v-control-label="'黑市税收与手续费返还率 (Market Fee Rebate Rate)'" v-model:value="marketFeeRebateRate" :min="10" :max="100" :step="5" />
+              <div class="flex justify-between text-[10px] text-gray-400 font-mono mt-0.5">
                 <span>基础退税 (10%)</span>
                 <span>商会特权 (50%)</span>
                 <span>零摩擦全返 (100%)</span>
@@ -2392,7 +2396,7 @@
                 <div class="text-xs font-bold text-gray-200">时空恶性通胀自动熔断断路器 (Inflation Circuit Breaker)</div>
                 <div class="text-[11px] text-gray-400">物价单日波动突破阈值时全域交易强制冻结，杜绝黑市炒作崩盘</div>
               </div>
-              <n-switch v-model:value="hyperInflationCircuitBreaker" size="small" />
+              <n-switch id="economy-hyper-inflation-circuit-breaker" name="economy-hyper-inflation-circuit-breaker" v-control-id aria-label="时空恶性通胀自动熔断断路器 (Inflation Circuit Breaker)" v-model:value="hyperInflationCircuitBreaker" size="small" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-950/60 border border-slate-800">
@@ -2400,7 +2404,7 @@
                 <div class="text-xs font-bold text-gray-200">跨次元黑市零滑点恒定乘积池 (Zero Slippage AMM Pool)</div>
                 <div class="text-[11px] text-gray-400">依托太古储备金库保障，大额以太与吉尔金币兑换实现 0 摩擦无损成交</div>
               </div>
-              <n-switch v-model:value="zeroSlippageAmmPool" size="small" />
+              <n-switch id="economy-zero-slippage-amm-pool" name="economy-zero-slippage-amm-pool" v-control-id aria-label="跨次元黑市零滑点恒定乘积池 (Zero Slippage AMM Pool)" v-model:value="zeroSlippageAmmPool" size="small" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-950/60 border border-slate-800">
@@ -2408,7 +2412,7 @@
                 <div class="text-xs font-bold text-gray-200">999999999 太古金币财富天花板解除 (Infinite Wealth Cap Governor)</div>
                 <div class="text-[11px] text-gray-400">突破传统 99,999,999 吉尔上限限制，支持储存最高达 9,999,999,999 太古圣金</div>
               </div>
-              <n-switch v-model:value="infiniteWealthCapGovernor" size="small" />
+              <n-switch id="economy-infinite-wealth-cap-governor" name="economy-infinite-wealth-cap-governor" v-control-id aria-label="999999999 太古金币财富天花板解除 (Infinite Wealth Cap Governor)" v-model:value="infiniteWealthCapGovernor" size="small" />
             </div>
           </div>
         </div>
@@ -2478,7 +2482,7 @@
             <n-tag size="tiny" type="warning" round>RefCounted 零开销架构</n-tag>
           </div>
           <div class="src-tabs-row flex items-center gap-2">
-            <div class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
+            <div role="group" aria-label="太古拍卖源码" class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800 audit-tab-bar">
               <button
                 type="button"
                 :aria-pressed="activePrimalCodeTab === 'broker'"
@@ -2508,12 +2512,12 @@
               </button>
             </div>
             <n-button size="small" type="primary" secondary round @click="copyPrimalAuctionCode">
-              复制源码
+              {{ copiedActions.primal ? '✓ 已复制源码' : '复制源码' }}
             </n-button>
           </div>
         </div>
 
-        <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
+        <div tabindex="0" role="region" aria-label="太古拍卖与金币熔断 Godot 源码" class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
           <pre><code>{{ currentPrimalAuctionCode }}</code></pre>
         </div>
       </div>
@@ -2556,10 +2560,10 @@
 
       <!-- 经济平抑原型 -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div
+        <div role="button" tabindex="0" :aria-pressed="selectedEquilibriumArchetype === archetype.id" @keydown.enter.self.prevent="selectEquilibriumArchetype(archetype.id)" @keydown.space.self.prevent="selectEquilibriumArchetype(archetype.id)"
           v-for="archetype in equilibriumArchetypes"
           :key="archetype.id"
-          class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
+          class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden keyboard-select-card"
           :class="selectedEquilibriumArchetype === archetype.id ? 'bg-amber-950/40 border-amber-500 ring-2 ring-amber-500/30' : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'"
           @click="selectEquilibriumArchetype(archetype.id)"
         >
@@ -2596,8 +2600,8 @@
               <span class="text-gray-300">全境通胀率调控基准 (%):</span>
               <span class="text-amber-400 font-mono font-bold">{{ inflationRateBasisPct.toFixed(1) }}% (CPI 均衡锚)</span>
             </div>
-            <n-slider v-model:value="inflationRateBasisPct" :min="-5" :max="25" :step="0.5" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <n-slider id="economy-inflation-rate-basis-pct" name="economy-inflation-rate-basis-pct" v-control-id v-control-label="'全境通胀率调控基准 (%)'" v-model:value="inflationRateBasisPct" :min="-5" :max="25" :step="0.5" />
+            <div class="flex justify-between text-[10px] text-gray-400">
               <span>-5% 通缩紧缩</span>
               <span>3.2% 温和繁荣</span>
               <span>25% 恶性恶化</span>
@@ -2609,8 +2613,8 @@
               <span class="text-gray-300">跨界商会大宗物流周转天数 (Day):</span>
               <span class="text-cyan-400 font-mono font-bold">{{ tradeTurnoverDays }} 天 (高频货运)</span>
             </div>
-            <n-slider v-model:value="tradeTurnoverDays" :min="1" :max="30" :step="1" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <n-slider id="economy-trade-turnover-days" name="economy-trade-turnover-days" v-control-id v-control-label="'跨界商会大宗物流周转天数 (Day)'" v-model:value="tradeTurnoverDays" :min="1" :max="30" :step="1" />
+            <div class="flex justify-between text-[10px] text-gray-400">
               <span>1 天 极速空运</span>
               <span>7 天 经典海运</span>
               <span>30 天 跨界陆路</span>
@@ -2622,8 +2626,8 @@
               <span class="text-gray-300">央行平准基金干预资金规模 (百万Gil):</span>
               <span class="text-emerald-400 font-mono font-bold">{{ stabilizationFundMlnGil }} M Gil (托底储备)</span>
             </div>
-            <n-slider v-model:value="stabilizationFundMlnGil" :min="10" :max="500" :step="10" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <n-slider id="economy-stabilization-fund-mln-gil" name="economy-stabilization-fund-mln-gil" v-control-id v-control-label="'央行平准基金干预资金规模 (百万Gil)'" v-model:value="stabilizationFundMlnGil" :min="10" :max="500" :step="10" />
+            <div class="flex justify-between text-[10px] text-gray-400">
               <span>10M 微型调剂</span>
               <span>150M 标配托底</span>
               <span>500M 救市巨资</span>
@@ -2635,8 +2639,8 @@
               <span class="text-gray-300">期货合约套期保值覆盖率 (%):</span>
               <span class="text-purple-400 font-mono font-bold">{{ futuresHedgeCoveragePct }}% (险情免疫)</span>
             </div>
-            <n-slider v-model:value="futuresHedgeCoveragePct" :min="20" :max="100" :step="5" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <n-slider id="economy-futures-hedge-coverage-pct" name="economy-futures-hedge-coverage-pct" v-control-id v-control-label="'期货合约套期保值覆盖率 (%)'" v-model:value="futuresHedgeCoveragePct" :min="20" :max="100" :step="5" />
+            <div class="flex justify-between text-[10px] text-gray-400">
               <span>20% 敞口较大</span>
               <span>85% 安全对冲</span>
               <span>100% 绝对套保</span>
@@ -2652,7 +2656,7 @@
             <div class="text-xs font-bold text-white">商业城邦跨区域贸易关税全免</div>
             <div class="text-[10px] text-gray-400 mt-0.5">物流跨界 0 损耗与物价无缝拉平</div>
           </div>
-          <n-switch v-model:value="enableZeroTariffPact" size="small" />
+          <n-switch id="economy-enable-zero-tariff-pact" name="economy-enable-zero-tariff-pact" v-control-id aria-label="商业城邦跨区域贸易关税全免" v-model:value="enableZeroTariffPact" size="small" />
         </div>
 
         <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between">
@@ -2660,7 +2664,7 @@
             <div class="text-xs font-bold text-white">恶性通胀单日波幅 ±10% 熔断冷冻</div>
             <div class="text-[10px] text-gray-400 mt-0.5">平准基金毫秒级自动介入平抑崩盘</div>
           </div>
-          <n-switch v-model:value="enableExtremeVolatilityCircuitBreaker" size="small" />
+          <n-switch id="economy-enable-extreme-volatility-circuit-breaker" name="economy-enable-extreme-volatility-circuit-breaker" v-control-id aria-label="恶性通胀单日波幅 ±10% 熔断冷冻" v-model:value="enableExtremeVolatilityCircuitBreaker" size="small" />
         </div>
 
         <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between">
@@ -2668,7 +2672,7 @@
             <div class="text-xs font-bold text-white">隐士洞窟 {{ tailDefinitions.length }} 色尾巴自由汇兑绿通</div>
             <div class="text-[10px] text-gray-400 mt-0.5">神器兑换与高维资源实时秒结算</div>
           </div>
-          <n-switch v-model:value="enableTailExchangeGreenChannel" size="small" />
+          <n-switch id="economy-enable-tail-exchange-green-channel" name="economy-enable-tail-exchange-green-channel" v-control-id aria-label="隐士洞窟尾巴自由汇兑绿通" v-model:value="enableTailExchangeGreenChannel" size="small" />
         </div>
       </div>
 
@@ -2679,7 +2683,7 @@
           <div class="text-xl sm:text-2xl font-black text-amber-400 font-mono mt-1">
             {{ cpiStabilityIndexPct }}%
           </div>
-          <div class="text-[10px] text-gray-500 mt-0.5">CPI 抗震波动率</div>
+          <div class="text-[10px] text-gray-400 mt-0.5">CPI 抗震波动率</div>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
@@ -2687,7 +2691,7 @@
           <div class="text-xl sm:text-2xl font-black text-cyan-400 font-mono mt-1">
             {{ dailyTradeThroughputGil.toLocaleString() }} G
           </div>
-          <div class="text-[10px] text-gray-500 mt-0.5">城邦集市总流速</div>
+          <div class="text-[10px] text-gray-400 mt-0.5">城邦集市总流速</div>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
@@ -2695,7 +2699,7 @@
           <div class="text-xl sm:text-2xl font-black text-emerald-400 font-mono mt-1">
             {{ marketLiquidityHealthPct }}%
           </div>
-          <div class="text-[10px] text-gray-500 mt-0.5">平准基金充沛度</div>
+          <div class="text-[10px] text-gray-400 mt-0.5">平准基金充沛度</div>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
@@ -2703,7 +2707,7 @@
           <div class="eco-full-name text-sm sm:text-base font-black text-purple-400 font-mono mt-1 truncate">
             {{ equilibriumTierBadge }}
           </div>
-          <div class="text-[10px] text-gray-500 mt-0.5">太古宏观金融规范</div>
+          <div class="text-[10px] text-gray-400 mt-0.5">太古宏观金融规范</div>
         </div>
       </div>
 
@@ -2722,7 +2726,7 @@
           processing
           status="warning"
         />
-        <div class="max-h-36 overflow-y-auto space-y-1 font-mono text-[11px] text-gray-400 pt-2 border-t border-slate-900">
+        <div tabindex="0" role="region" aria-label="全域经济平抑推演日志" class="max-h-36 overflow-y-auto space-y-1 font-mono text-[11px] text-gray-400 pt-2 border-t border-slate-900">
           <div v-for="(log, idx) in equilibriumLogs" :key="idx" class="flex items-start gap-2">
             <span class="text-amber-500">›</span>
             <span :class="idx === equilibriumLogs.length - 1 ? 'text-amber-300 font-bold' : 'text-gray-400'">{{ log }}</span>
@@ -2738,7 +2742,7 @@
             <h3 class="text-sm font-bold text-white">太古宏观金融风控与物价均衡引擎源码展台</h3>
           </div>
           <div class="flex items-center gap-2">
-            <div class="flex flex-wrap bg-slate-900 rounded-lg p-0.5 border border-slate-800">
+            <div role="group" aria-label="全域经济平抑源码" class="flex flex-wrap bg-slate-900 rounded-lg p-0.5 border border-slate-800 audit-tab-bar">
               <button
                 type="button"
                 :aria-pressed="activeEquilibriumScriptTab === 'market'"
@@ -2769,11 +2773,11 @@
             </div>
             <n-button size="small" round secondary type="warning" @click="copyEquilibriumScript">
               <template #icon><span>📋</span></template>
-              复制代码
+              {{ copiedActions.equilibrium ? '✓ 已复制代码' : '复制代码' }}
             </n-button>
           </div>
         </div>
-        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-amber-300 overflow-x-auto leading-relaxed max-h-[460px]">{{ currentEquilibriumScriptCode }}</pre>
+        <pre tabindex="0" role="region" aria-label="全域经济平抑 Godot 源码" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-amber-300 overflow-x-auto leading-relaxed max-h-[460px]">{{ currentEquilibriumScriptCode }}</pre>
       </div>
     </div>
 
@@ -2781,6 +2785,8 @@
 </template>
 
 <script setup lang="ts">
+import { vControlId } from '@/vble/utils/controlId'
+import { vControlLabel } from '@/vble/utils/controlLabel'
 import '@/vble/styles/core-interactions.css'
 
 const leg16Cases = [
@@ -2818,12 +2824,84 @@ function tail16Exchange(key: string) {
 }
 function tail16NewCycle() { tail16Claimed.value = {}; tail16Msg.value = {} }
 const leg16Current = computed(() => leg16Cases.find(c => c.label === leg16Case.value) ?? leg16Cases[0])
-import { ref, computed, onUnmounted } from 'vue'
+import { ref, computed, reactive, watch, nextTick, onBeforeUnmount, onUnmounted } from 'vue'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
 import { mixRecipes, type MixRecipe } from '../config/mixRecipes'
 
 const message = useMessage()
+
+// 统一管理页面定时器：重置、切换页签及卸载时停止，避免回调继续修改状态。
+const pageTimers = new Map<string, Set<() => void>>()
+let pageDisposed = false
+
+const trackTimer = (group: string, cancel: () => void) => {
+  if (!pageTimers.has(group)) pageTimers.set(group, new Set())
+  pageTimers.get(group)!.add(cancel)
+  return () => {
+    const timers = pageTimers.get(group)
+    timers?.delete(cancel)
+    if (timers && timers.size === 0) pageTimers.delete(group)
+  }
+}
+
+const cancelPageTimers = (group: string) => {
+  const timers = pageTimers.get(group)
+  if (!timers) return
+  pageTimers.delete(group)
+  timers.forEach(cancel => cancel())
+}
+
+const pageTimeout = (group: string, callback: () => void, delay: number) => {
+  if (pageDisposed) return
+  let untrack: () => void
+  const cancel = () => {
+    clearTimeout(id)
+    untrack()
+  }
+  const id = setTimeout(() => {
+    untrack()
+    callback()
+  }, delay)
+  untrack = trackTimer(group, cancel)
+}
+
+const pageInterval = (group: string, callback: (stop: () => void) => void, delay: number) => {
+  if (pageDisposed) return
+  const stop = () => {
+    clearInterval(id)
+    untrack()
+  }
+  const id = setInterval(() => callback(stop), delay)
+  const untrack = trackTimer(group, stop)
+}
+
+const copiedActions = reactive<Record<string, boolean>>({})
+
+const markCopyFeedback = (key: string, visible: boolean) => {
+  cancelPageTimers('copy-' + key)
+  copiedActions[key] = visible
+  if (visible && !pageDisposed) pageTimeout('copy-' + key, () => { copiedActions[key] = false }, 3000)
+}
+
+const copyWithFeedback = async (key: string, content: string, success: string, stillCurrent: () => boolean = () => true) => {
+  try {
+    await navigator.clipboard.writeText(content)
+    if (pageDisposed) return
+    message.success(success)
+    if (stillCurrent()) markCopyFeedback(key, true)
+  } catch {
+    if (pageDisposed) return
+    markCopyFeedback(key, false)
+    message.error('复制失败，请手动选取复制')
+  }
+}
+
+const clearAllPageTimers = () => {
+  pageDisposed = true
+  for (const group of [...pageTimers.keys()]) cancelPageTimers(group)
+}
+onBeforeUnmount(clearAllPageTimers)
 const gameStore = useGameStore()
 
 const selectedItemA = ref('巨人之血')
@@ -2831,7 +2909,6 @@ const selectedItemB = ref('圣水')
 const mixProficiency = ref(4)
 const hasPharmacology = ref(true)
 const isTargetUndead = ref(false)
-const copiedCode = ref(false)
 
 const tailWeaponsList = computed(() => gameStore.db.tail_weapons || [])
 const mixRecipesList = computed(() => mixRecipes)
@@ -3455,7 +3532,7 @@ const executeTailAwakening = () => {
   message.success(`🦊 隐士契约达成！【${tail.relicName}】成功觉醒至 Tier ${tier.tier} (${tier.tierName})！`)
 }
 
-const exportTailReceipt = () => {
+const exportTailReceipt = async () => {
   const lines: string[] = [
     '========================================================================',
     '       《光之战士：时空裂隙》隐士洞窟太古尾巴契约兑换与觉醒凭证 (VBLE Cert)',
@@ -3490,13 +3567,6 @@ const exportTailReceipt = () => {
 
   const report = lines.join('\n')
 
-  try {
-    navigator.clipboard.writeText(report)
-    message.success('已复制《隐士洞窟太古尾巴契约兑换凭证》至剪贴板！')
-  } catch {
-    // ignore
-  }
-
   const blob = new Blob([report], { type: 'text/plain;charset=utf-8' })
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
@@ -3504,6 +3574,12 @@ const exportTailReceipt = () => {
   a.download = `hermit_tail_contract_v2.2.245_${Date.now()}.txt`
   a.click()
   URL.revokeObjectURL(url)
+  try {
+    await navigator.clipboard.writeText(report)
+    if (!pageDisposed) message.success('已复制《隐士洞窟太古尾巴契约兑换凭证》至剪贴板！')
+  } catch {
+    if (!pageDisposed) message.warning('凭证文件已导出，但复制到剪贴板失败')
+  }
 }
 
 // Godot 核心代码
@@ -3589,26 +3665,17 @@ const godotTailCodeText = [
 ].join('\n')
 
 const copyGodotCode = async () => {
-  try {
-    const code = currentGodotCodeText.value
-    await navigator.clipboard.writeText(code)
-    copiedCode.value = true
-    const filenameMap: Record<string, string> = {
-      alchemy: 'alchemist_mix_system.gd',
-      tail: 'tail_exchange_system.gd',
-      auction: 'black_market_auction_engine.gd',
-      finance: 'aether_macro_finance_engine.gd',
-      futures: 'spacetime_futures_settlement.gd',
-      amm: 'anti_inflation_liquidity_amm.gd'
-    }
-    const filename = filenameMap[activeCodeTab.value] || 'engine.gd'
-    message.success(`已复制 ${filename} 核心实机代码！`)
-    setTimeout(() => {
-      copiedCode.value = false
-    }, 3000)
-  } catch {
-    message.error('复制失败，请手动选取复制')
+  const tab = activeCodeTab.value
+  const filenameMap: Record<string, string> = {
+    alchemy: 'alchemist_mix_system.gd',
+    tail: 'tail_exchange_system.gd',
+    auction: 'black_market_auction_engine.gd',
+    finance: 'aether_macro_finance_engine.gd',
+    futures: 'spacetime_futures_settlement.gd',
+    amm: 'anti_inflation_liquidity_amm.gd'
   }
+  const filename = filenameMap[activeCodeTab.value] || 'engine.gd'
+  await copyWithFeedback('godot', currentGodotCodeText.value, '已复制 ' + filename + ' 核心实机代码！', () => tab === activeCodeTab.value)
 }
 
 // ================= 专区 4: 蜃楼黑市秘密拍卖行与金币投掷系统 =================
@@ -3829,9 +3896,9 @@ const gavelPhaseBadgeClass = computed(() => {
     case 0:
       return 'bg-blue-500/20 text-blue-300 border border-blue-500/30'
     case 1:
-      return 'bg-yellow-500/20 text-yellow-300 border border-yellow-500/30 animate-pulse'
+      return 'bg-yellow-500/20 text-yellow-300 border border-yellow-500/30'
     case 2:
-      return 'bg-amber-500/20 text-amber-300 border border-amber-500/30 animate-pulse'
+      return 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
     case 3:
       return 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
   }
@@ -3943,6 +4010,7 @@ const npcBidders: NpcBidderDef[] = [
 ]
 
 const selectMarketLot = (lotId: string) => {
+  cancelPageTimers('market')
   selectedMarketLotId.value = lotId
   const lot = marketLotsList.find(l => l.id === lotId) || marketLotsList[0]
   marketHighestBid.value = lot.startPrice
@@ -3977,7 +4045,7 @@ const placePlayerBid = (delta: number) => {
 
   // 40% 几率 NPC 立即反击加价
   if (Math.random() < 0.45) {
-    setTimeout(() => {
+    pageTimeout('market', () => {
       triggerNpcRandomBid()
     }, 900)
   }
@@ -4315,6 +4383,7 @@ function scrollToAetherFinanceStudio() {
 }
 
 function resetAetherFinanceParams() {
+  stopFinanceSimulation()
   aetherExchangeRate.value = 1250
   inflationIndex.value = 1.35
   leverageMultiplier.value = 3.5
@@ -4361,25 +4430,25 @@ function runAetherFinanceSimulation() {
   financeSimStage.value = 1
   appendFinanceLog('▶ 启动五阶段以太金融与期货对冲推演...', 'text-rose-400 font-bold')
 
-  setTimeout(() => {
+  pageTimeout('finance', () => {
     financeSimStage.value = 2
     appendFinanceLog(`[阶段 1/5] 校验基准汇率 ${aetherExchangeRate.value} Gil/Ether 与 AMM 做市池深度 ${(liquidityPoolDepth.value / 1000).toFixed(0)}k Gil`, 'text-cyan-300')
 
-    setTimeout(() => {
+    pageTimeout('finance', () => {
       financeSimStage.value = 3
       appendFinanceLog(`[阶段 2/5] 注入物价通胀指数 ${inflationIndex.value.toFixed(2)}x，公允净值解算为: ${calculatedAetherNetValue.value.toLocaleString()} Gil`, 'text-amber-300')
 
-      setTimeout(() => {
+      pageTimeout('finance', () => {
         financeSimStage.value = 4
         const cbStatus = circuitBreakerActive.value ? '已启动(阈值 20%)' : '旁路关闭'
         const wardStatus = negativeInterestWard.value ? '保底 +2.5%' : '常规利率'
         appendFinanceLog(`[阶段 3/5] 熔断机制[${cbStatus}]，负利率对冲结界[${wardStatus}]`, 'text-purple-300')
 
-        setTimeout(() => {
+        pageTimeout('finance', () => {
           financeSimStage.value = 5
           appendFinanceLog(`[阶段 4/5] 期货杠杆 ${leverageMultiplier.value.toFixed(1)}x 结算，预期收益: ${calculatedFuturesExpectedYield.value.toLocaleString()} Gil，避险效率: ${calculatedHedgeEfficiency.value}`, 'text-emerald-300')
 
-          setTimeout(() => {
+          pageTimeout('finance', () => {
             isFinanceSimulating.value = false
             financeSimFinished.value = true
             appendFinanceLog(`✓ [阶段 5/5] 金融推演完成！风险利差: ${calculatedRiskSpread.value}，生成离线结算证书凭据`, 'text-emerald-400 font-bold')
@@ -4622,6 +4691,7 @@ const scrollToPrimalAuctionStudio = () => {
 }
 
 const resetPrimalAuctionParameters = () => {
+  stopPrimalSimulation()
   selectedPrimalEconomyArchetypeId.value = 'primal_relic_auction_house'
   exchangeHedgingRatio.value = 2.8
   gilCircuitBreakerVolatility.value = 20
@@ -4639,22 +4709,22 @@ const runPrimalAuctionSimulation = () => {
   primalSimStep.value = 1
   primalSimCurrentLog.value = `阶段 1/5: 扫描 ${marketIndexList.length} 大商业城邦物价指数，捕获跨界以太汇率基差...`
 
-  setTimeout(() => {
+  pageTimeout('primal', () => {
     primalSimStep.value = 2
     primalSimCurrentLog.value = '阶段 2/5: 注入以太对冲流动性，校准 20% 吉尔金币异常波动熔断线...'
   }, 400)
 
-  setTimeout(() => {
+  pageTimeout('primal', () => {
     primalSimStep.value = 3
     primalSimCurrentLog.value = '阶段 3/5: 加载太古暗标竞拍撮合协议，挂载 0 滑点恒定乘积资金池...'
   }, 800)
 
-  setTimeout(() => {
+  pageTimeout('primal', () => {
     primalSimStep.value = 4
     primalSimCurrentLog.value = '阶段 4/5: 激活全量财力天花板解除器，对齐 Godot 4.6 LTS 经济调度机...'
   }, 1200)
 
-  setTimeout(() => {
+  pageTimeout('primal', () => {
     primalSimStep.value = 5
     primalSimCurrentLog.value = '阶段 5/5: 生成宏观金融方案证书，锁定实机运行时交易与拍卖汇率！'
     isSimulatingPrimalAuction.value = false
@@ -4784,13 +4854,8 @@ const currentPrimalAuctionCode = computed(() => {
 })
 
 const copyPrimalAuctionCode = () => {
-  if (navigator && navigator.clipboard) {
-    navigator.clipboard.writeText(currentPrimalAuctionCode.value).then(() => {
-      message.success('Godot 4.6 LTS 经济金融源码已复制至剪贴板！')
-    }).catch(() => {
-      message.error('复制失败，请手动选取复制')
-    })
-  }
+  const tab = activePrimalCodeTab.value
+  return copyWithFeedback('primal', currentPrimalAuctionCode.value, 'Godot 4.6 LTS 经济金融源码已复制至剪贴板！', () => tab === activePrimalCodeTab.value)
 }
 
 // ==========================================
@@ -4891,6 +4956,7 @@ const selectEquilibriumArchetype = (id: string) => {
 }
 
 const resetEquilibriumDefaults = () => {
+  stopEquilibriumSimulation()
   inflationRateBasisPct.value = 3.2
   tradeTurnoverDays.value = 7
   stabilizationFundMlnGil.value = 150
@@ -4916,14 +4982,14 @@ const runGlobalEquilibriumSimulation = () => {
   ]
 
   let idx = 0
-  const interval = setInterval(() => {
+  pageInterval('equilibrium', stop => {
     if (idx < steps.length) {
       equilibriumSimProgress.value = steps[idx].p
       equilibriumSimStep.value = steps[idx].step
       equilibriumLogs.value.push(steps[idx].log)
       idx++
     } else {
-      clearInterval(interval)
+      stop()
       isEquilibriumSimulating.value = false
       message.success('太古全域经济平抑沙盘推演圆满完成！')
     }
@@ -5021,8 +5087,8 @@ const currentEquilibriumScriptCode = computed(() => {
 })
 
 const copyEquilibriumScript = () => {
-  navigator.clipboard.writeText(currentEquilibriumScriptCode.value)
-  message.success('已复制 Godot 4.6 LTS 宏观金融源码到剪贴板！')
+  const tab = activeEquilibriumScriptTab.value
+  return copyWithFeedback('equilibrium', currentEquilibriumScriptCode.value, '已复制 Godot 4.6 LTS 宏观金融源码到剪贴板！', () => tab === activeEquilibriumScriptTab.value)
 }
 
 const scrollToVol05Vol16Studio = () => {
@@ -5148,6 +5214,60 @@ const manekiStackNote = computed(() =>
     : `${manekiCount.value} 件仍为 ×2.0（不叠加）`
 )
 
+
+const stopFinanceSimulation = () => {
+  cancelPageTimers('finance')
+  isFinanceSimulating.value = false
+}
+const stopPrimalSimulation = () => {
+  cancelPageTimers('primal')
+  isSimulatingPrimalAuction.value = false
+}
+const stopEquilibriumSimulation = () => {
+  cancelPageTimers('equilibrium')
+  isEquilibriumSimulating.value = false
+}
+watch(activeCodeTab, () => markCopyFeedback('godot', false), { flush: 'sync' })
+watch(activePrimalCodeTab, () => markCopyFeedback('primal', false), { flush: 'sync' })
+watch(activeEquilibriumScriptTab, () => markCopyFeedback('equilibrium', false), { flush: 'sync' })
+
+let ecoSellTrigger: HTMLElement | null = null
+const openEcoSellConfirm = async (event: MouseEvent) => {
+  ecoSellConfirmOpen.value = ecoSellVerdict.value.needsConfirm
+  if (!ecoSellConfirmOpen.value) return
+  ecoSellTrigger = event.currentTarget as HTMLElement
+  await nextTick()
+  document.getElementById('economy-sell-cancel')?.focus()
+}
+const closeEcoSellConfirm = async () => {
+  if (!ecoSellConfirmOpen.value) return
+  ecoSellConfirmOpen.value = false
+  await nextTick()
+  if (ecoSellTrigger?.isConnected) ecoSellTrigger.focus({ preventScroll: true })
+  ecoSellTrigger = null
+}
+const handleEcoSellKeydown = (event: KeyboardEvent) => {
+  if (event.key === 'Escape') {
+    event.preventDefault()
+    event.stopPropagation()
+    void closeEcoSellConfirm()
+    return
+  }
+  if (event.key !== 'Tab') return
+  const dialog = event.currentTarget as HTMLElement
+  const buttons = [...dialog.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')]
+  if (!buttons.length) return
+  const first = buttons[0]
+  const last = buttons[buttons.length - 1]
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault()
+    last.focus()
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault()
+    first.focus()
+  }
+}
+watch(ecoSellSample, () => { ecoSellConfirmOpen.value = false })
 </script>
 
 <style scoped>
@@ -5330,5 +5450,244 @@ const manekiStackNote = computed(() =>
 @media (prefers-color-scheme: dark) {
   .economy-page .eco-telemetry-purple { color: #d8b4fe !important; -webkit-text-fill-color: #d8b4fe !important; }
   .economy-page .eco-telemetry-rose { color: #fda4af !important; -webkit-text-fill-color: #fda4af !important; }
+}
+
+/* 页面与栅格限制在主内容栏内，页签和筛选栏空间不足时自动换行 */
+.economy-page {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+}
+.economy-page > *,
+.economy-page .grid,
+.economy-page .grid > * {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.economy-page h1,
+.economy-page h2,
+.economy-page h3 {
+  overflow-wrap: anywhere;
+}
+.economy-page .audit-wrap-row {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+  gap: 0.5rem;
+}
+.economy-page .audit-tab-bar {
+  flex-wrap: wrap;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 3px;
+}
+.economy-page .audit-tab-bar > button {
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.economy-page code,
+.economy-page .n-tag {
+  overflow-wrap: anywhere;
+}
+.economy-page :deep(.n-tag) {
+  max-width: 100%;
+  height: auto;
+  min-height: 22px;
+}
+.economy-page :deep(.n-tag__content) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.economy-page pre,
+.economy-page [role="region"][tabindex="0"] {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: normal;
+}
+.economy-page .overflow-x-auto,
+.economy-page .audit-formula {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.economy-page .audit-formula > div,
+.economy-page div.audit-formula {
+  white-space: pre;
+}
+.economy-page table {
+  min-width: max(100%, 480px);
+}
+.economy-page select,
+.economy-page input {
+  max-width: 100%;
+}
+.economy-page svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 输入控件边界：亮暗模式下保持可辨识 */
+.economy-page select,
+.economy-page input:not([type="checkbox"]):not([type="range"]) {
+  border-color: #94a3b8;
+}
+@media (prefers-color-scheme: light) {
+  .economy-page select,
+  .economy-page input:not([type="checkbox"]):not([type="range"]) {
+    border-color: #64748b;
+  }
+}
+
+@media (max-width: 639px) {
+  .economy-page .header-card {
+    padding: 1rem;
+  }
+  .economy-page :deep(.n-button) {
+    max-width: 100%;
+    height: auto;
+    min-height: 24px;
+    white-space: normal;
+  }
+  .economy-page :deep(.n-button__content) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .economy-page .audit-wrap-row {
+    flex-shrink: 1;
+    width: 100%;
+  }
+}
+
+/* 键盘焦点：亮色与暗色模式均保持清晰轮廓 */
+.economy-page a[href]:focus-visible,
+.economy-page button:focus-visible,
+.economy-page select:focus-visible,
+.economy-page input:focus-visible,
+.economy-page textarea:focus-visible,
+.economy-page summary:focus-visible,
+.economy-page [tabindex="0"]:focus-visible,
+.economy-page :deep(.n-button:focus-visible),
+.economy-page :deep(.n-switch[role="switch"]:focus-visible),
+.economy-page :deep(.n-slider-handle:focus-visible),
+.economy-page :deep(.n-base-selection-label:focus-visible),
+.eco-sell-dialog button:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+@media (prefers-color-scheme: light) {
+  .economy-page a[href]:focus-visible,
+  .economy-page button:focus-visible,
+  .economy-page select:focus-visible,
+  .economy-page input:focus-visible,
+  .economy-page textarea:focus-visible,
+  .economy-page summary:focus-visible,
+  .economy-page [tabindex="0"]:focus-visible,
+  .economy-page :deep(.n-button:focus-visible),
+  .economy-page :deep(.n-switch[role="switch"]:focus-visible),
+  .economy-page :deep(.n-slider-handle:focus-visible),
+  .economy-page :deep(.n-base-selection-label:focus-visible),
+  .eco-sell-dialog button:focus-visible {
+  outline-color: #1d4ed8;
+}
+}
+.economy-page [role="region"][tabindex="0"]:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .economy-page,
+  .economy-page *,
+  .economy-page :deep(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* 尾巴卡片：选择按钮与素材操作按钮分离，保留原有卡片外观 */
+.economy-page .eco-tail-select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 639px) {
+  .economy-page .eco-lot-name {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+  }
+}
+.economy-page .eco-lot-name > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 出售二次确认：传送到 body，居中并限制在视口内 */
+.eco-sell-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  background: rgba(2, 6, 23, 0.72);
+}
+.eco-sell-dialog {
+  position: relative;
+  z-index: 10001;
+  width: min(100%, 420px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  overflow-y: auto;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+@media (prefers-color-scheme: light) {
+  .eco-sell-dialog {
+    background-color: #ffffff;
+    color: #1e293b;
+  }
+  .eco-sell-dialog #economy-sell-dialog-title {
+    color: #92400e;
+    -webkit-text-fill-color: #92400e;
+  }
+  .eco-sell-dialog #economy-sell-dialog-description {
+    color: #334155;
+    -webkit-text-fill-color: #334155;
+  }
+  .eco-sell-dialog #economy-sell-cancel {
+    background-color: #e2e8f0;
+    color: #1e293b;
+    -webkit-text-fill-color: #1e293b;
+  }
+}
+
+/* 标题与徽标并排时允许自然换行，避免标题和徽标被挤窄 */
+.economy-page .flex:has(> h1):has(> :nth-child(2)),
+.economy-page .flex:has(> h2):has(> :nth-child(2)),
+.economy-page .flex:has(> h3):has(> :nth-child(2)) {
+  flex-wrap: wrap;
 }
 </style>
