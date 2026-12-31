@@ -3230,7 +3230,7 @@
             <n-tag size="small" type="info" round>res://scripts/core/systems/</n-tag>
           </div>
           <div class="src-tabs-row flex items-center gap-2">
-            <n-radio-group class="src-tabs-strip" aria-label="主循环与内存沙盒源码切换" v-model:value="activeMicroLoopScriptTab" size="small">
+            <n-radio-group class="src-tabs-strip" id="systems-microloop-script-tab" name="systems-microloop-script-tab" v-control-id aria-label="主循环与内存沙盒源码切换" v-model:value="activeMicroLoopScriptTab" size="small">
               <n-radio-button value="fiber_scheduler">纤程调度器</n-radio-button>
               <n-radio-button value="slab_allocator">SLAB 内存池</n-radio-button>
               <n-radio-button value="crash_guard">段错误隔离器</n-radio-button>
@@ -4987,7 +4987,7 @@ const vol25ConsistencyLedger = [
     border-color: #cbd5e1 !important;
   }
   .systems-page .systems-contract-tab--cyan {
-    background-color: #0284c7 !important;
+    background-color: #0369a1 !important;
     color: #ffffff !important;
     border-color: #0369a1 !important;
   }
@@ -5000,7 +5000,7 @@ const vol25ConsistencyLedger = [
     color: #334155 !important;
   }
   .systems-page .systems-code-tab--active {
-    background-color: #0284c7 !important;
+    background-color: #0369a1 !important;
     color: #ffffff !important;
   }
   .systems-page .systems-terminal {
