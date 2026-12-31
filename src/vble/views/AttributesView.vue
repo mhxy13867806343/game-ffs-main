@@ -4405,5 +4405,13 @@ const badgeContractEvidence = [
   }
 }
 
+
+/* 保持属性页状态文字在整个周期内清晰可读 */
+.attributes-page .animate-pulse,
+.attributes-page :deep(.animate-pulse) {
+  animation: none !important;
+  opacity: 1 !important;
+}
+
 </style>
 

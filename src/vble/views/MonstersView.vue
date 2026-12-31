@@ -4088,6 +4088,7 @@ const labelSimplePageInput = (container: HTMLElement) => {
   })
   container.querySelectorAll<HTMLElement>('.n-pagination .n-select .n-base-selection-label').forEach((selection) => {
     selection.id = 'monsters-pagination-page-size'
+    selection.setAttribute('name', 'monsters-pagination-page-size')
     selection.setAttribute('aria-label', '魔物图鉴每页条数')
     selection.setAttribute('role', 'button')
     selection.setAttribute('aria-haspopup', 'listbox')
