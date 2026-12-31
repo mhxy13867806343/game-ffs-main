@@ -100,11 +100,16 @@
     </div>
 
     <!-- 顶部工作模式切换标签 (当不在文章详情页时展示) -->
-    <div v-if="!currentArticle && !missingArticleId" class="flex items-center gap-2 border-b border-slate-800 pb-2 overflow-x-auto scrollbar-none">
+    <div v-if="!currentArticle && !missingArticleId" class="flex items-center gap-2 border-b border-slate-800 pb-2 overflow-x-auto scrollbar-none" role="tablist" aria-label="资讯中心工作模式切换" @keydown="onNewsTabKeydown">
       <button
         v-for="mode in viewModes"
         :key="mode.key"
         type="button"
+        role="tab"
+        :id="'news-mode-tab-' + mode.key"
+        :aria-controls="'news-mode-panel-' + mode.key"
+        :aria-selected="activeMode === mode.key"
+        :tabindex="activeMode === mode.key ? 0 : -1"
         class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap"
         :class="activeMode === mode.key
           ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold shadow-[0_0_15px_rgba(6,182,212,0.35)]'
@@ -115,7 +120,7 @@
         <span>{{ mode.label }}</span>
         <span
           v-if="mode.badge"
-          class="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-amber-500 text-slate-950 font-bold"
+          class="news-mode-badge px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-amber-500 text-slate-950 font-bold"
         >
           {{ mode.badge }}
         </span>
@@ -270,7 +275,7 @@
     </article>
 
     <!-- 模式 B1：全量资讯列表与分类筛选 -->
-    <div v-else-if="activeMode === 'articles'" ref="newsList" tabindex="-1" class="news-list-container space-y-6">
+    <div id="news-mode-panel-articles" role="tabpanel" aria-labelledby="news-mode-tab-articles" v-else-if="activeMode === 'articles'" ref="newsList" tabindex="-1" class="news-list-container space-y-6">
       <!-- 顶部过滤控制器：高对比度分类标签栏 + 搜索框 -->
       <div class="bg-[#121626]/90 border border-slate-700/60 rounded-2xl p-3 sm:p-4 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-3">
         <!-- 分类切换标签栏 -->
@@ -397,6 +402,10 @@
         <!-- Naive UI 精美分页器 -->
         <div v-if="filteredArticleList.length > pageSize" class="flex justify-center items-center py-5 border-t border-slate-800/80" @click.capture="captureSimplePaginationActivation" @click="preserveSimplePaginationFocus">
           <n-pagination
+            id="news-pagination"
+            name="news-pagination"
+            v-control-id
+            v-pagination-label
             v-model:page="currentPage"
             v-model:page-size="pageSize"
             :item-count="filteredArticleList.length"
@@ -447,7 +456,7 @@
     </div>
 
     <!-- 模式 B2：运营事件与大版本雷达沙盘 -->
-    <div v-else-if="activeMode === 'event_radar'" class="space-y-6">
+    <div id="news-mode-panel-event_radar" role="tabpanel" aria-labelledby="news-mode-tab-event_radar" v-else-if="activeMode === 'event_radar'" class="space-y-6">
       <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
@@ -500,7 +509,7 @@
     </div>
 
     <!-- 模式 B3：官方开发问答与玩家留言板 -->
-    <div v-else-if="activeMode === 'community_qa'" class="space-y-6">
+    <div id="news-mode-panel-community_qa" role="tabpanel" aria-labelledby="news-mode-tab-community_qa" v-else-if="activeMode === 'community_qa'" class="space-y-6">
       <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
@@ -626,7 +635,7 @@
     </div>
 
     <!-- 模式 B5：版本热更补丁清单与单机存档无损迁徙沙盘 -->
-    <div v-else-if="activeMode === 'patch_manifest'" class="space-y-6">
+    <div id="news-mode-panel-patch_manifest" role="tabpanel" aria-labelledby="news-mode-tab-patch_manifest" v-else-if="activeMode === 'patch_manifest'" class="space-y-6">
       <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-[#12162a] via-[#101426] to-[#0c1020] border border-cyan-500/40 shadow-2xl space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
           <div>
@@ -638,7 +647,7 @@
               追踪从 v1.0.0 到 v2.2.248 全生命周期架构二进制增量补丁包，模拟单机存档向前兼容结构升级、字段自动补全与 SHA-256 完整性验签。
             </p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="news-patch-actions flex flex-wrap items-center gap-2 min-w-0 max-w-full">
             <n-button size="small" type="primary" secondary round @click="runSaveMigrationCheck">
               ⚡ 模拟全量迁徙校验
             </n-button>
@@ -807,7 +816,7 @@
     </div>
 
     <!-- 模式 B5：全域编年史与世界线演化沙盘 (World Chronicle & Timeline Evolution Studio) -->
-    <div v-if="activeMode === 'chronicle_evolution'" class="space-y-6">
+    <div id="news-mode-panel-chronicle_evolution" role="tabpanel" aria-labelledby="news-mode-tab-chronicle_evolution" v-if="activeMode === 'chronicle_evolution'" class="space-y-6">
       <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#1c1208] via-[#121626] to-[#0a0f1d] border border-amber-500/40 shadow-[0_0_35px_rgba(245,158,11,0.22)] space-y-6">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-amber-950 pb-5">
           <div>
@@ -909,7 +918,7 @@
                   <span>虚无奇点侵蚀度 (Void Singularity):</span>
                   <span class="font-mono text-rose-400 font-bold text-sm">{{ voidSingularityIndex }}%</span>
                 </div>
-                <n-slider v-model:value="voidSingularityIndex" :min="0" :max="100" :step="1" />
+                <n-slider id="news-chronicle-void-singularity" name="news-chronicle-void-singularity" v-control-id v-control-label="'虚无奇点侵蚀度 (Void Singularity)'" v-model:value="voidSingularityIndex" :min="0" :max="100" :step="1" />
               </div>
 
               <div>
@@ -917,7 +926,7 @@
                   <span>地脉以太稳定度 (Aether Stability):</span>
                   <span class="font-mono text-cyan-400 font-bold text-sm">{{ aetherStability }}%</span>
                 </div>
-                <n-slider v-model:value="aetherStability" :min="10" :max="100" :step="1" />
+                <n-slider id="news-chronicle-aether-stability" name="news-chronicle-aether-stability" v-control-id v-control-label="'地脉以太稳定度 (Aether Stability)'" v-model:value="aetherStability" :min="10" :max="100" :step="1" />
               </div>
 
               <div>
@@ -925,7 +934,7 @@
                   <span>跨界时空纪元锚点 (Epoch Year):</span>
                   <span class="font-mono text-amber-400 font-bold">{{ currentEpochYear }} 年</span>
                 </div>
-                <n-slider v-model:value="currentEpochYear" :min="-1000" :max="1000" :step="50" />
+                <n-slider id="news-chronicle-epoch-year" name="news-chronicle-epoch-year" v-control-id v-control-label="'跨界时空纪元锚点 (Epoch Year)'" v-model:value="currentEpochYear" :min="-1000" :max="1000" :step="50" />
               </div>
 
               <!-- 演化指标卡 -->
@@ -992,7 +1001,7 @@
     </div>
 
     <!-- 模式 B5：全域时空战报广播与去中心化公告签名工坊 -->
-    <div v-if="activeMode === 'broadcast_studio'" class="space-y-6">
+    <div id="news-mode-panel-broadcast_studio" role="tabpanel" aria-labelledby="news-mode-tab-broadcast_studio" v-if="activeMode === 'broadcast_studio'" class="space-y-6">
       <div class="p-6 sm:p-8 rounded-2xl bg-[#0b1020]/95 border border-cyan-500/30 space-y-6 shadow-[0_0_35px_rgba(6,182,212,0.18)] relative overflow-hidden">
         <div class="absolute -right-20 -top-20 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -1155,7 +1164,7 @@
               </div>
               <div class="space-y-1 text-[11px] text-gray-300 max-h-28 overflow-y-auto custom-scrollbar">
                 <div v-for="(log, idx) in broadcastSimulationLogs" :key="idx" class="flex items-start gap-1.5">
-                  <span class="text-cyan-500 select-none">&gt;</span>
+                  <span class="news-log-prefix text-cyan-500 select-none" aria-hidden="true">&gt;</span>
                   <span :class="log.includes('完成') || log.includes('成功') ? 'text-emerald-400' : 'text-gray-300'">{{ log }}</span>
                 </div>
               </div>
@@ -1183,7 +1192,7 @@
                 <span>广播发射功率 (Transmitter Power):</span>
                 <span class="font-mono text-cyan-400 font-bold">{{ transmitterPower }} MW</span>
               </div>
-              <n-slider v-model:value="transmitterPower" :min="50" :max="500" :step="10" />
+              <n-slider id="news-broadcast-transmitter-power" name="news-broadcast-transmitter-power" v-control-id v-control-label="'广播发射功率 (Transmitter Power)'" v-model:value="transmitterPower" :min="50" :max="500" :step="10" />
               <div class="flex justify-between text-[9px] text-gray-500">
                 <span>50MW 局域驻守</span>
                 <span>280MW 全陆行省</span>
@@ -1197,7 +1206,7 @@
                 <span>中继节点密度 (Relay Peer Density):</span>
                 <span class="font-mono text-amber-400 font-bold">{{ relayPeerDensity }} Peers</span>
               </div>
-              <n-slider v-model:value="relayPeerDensity" :min="16" :max="256" :step="8" />
+              <n-slider id="news-broadcast-relay-peer-density" name="news-broadcast-relay-peer-density" v-control-id v-control-label="'中继节点密度 (Relay Peer Density)'" v-model:value="relayPeerDensity" :min="16" :max="256" :step="8" />
             </div>
 
             <!-- 信号信噪比阈值 -->
@@ -1206,7 +1215,7 @@
                 <span>信号信噪比阈值 (SNR Threshold):</span>
                 <span class="font-mono text-emerald-400 font-bold">{{ snrThreshold }} dB</span>
               </div>
-              <n-slider v-model:value="snrThreshold" :min="12" :max="48" :step="1" />
+              <n-slider id="news-broadcast-snr-threshold" name="news-broadcast-snr-threshold" v-control-id v-control-label="'信号信噪比阈值 (SNR Threshold)'" v-model:value="snrThreshold" :min="12" :max="48" :step="1" />
             </div>
 
             <!-- 签名多重验签轮次 -->
@@ -1215,22 +1224,22 @@
                 <span>签名多重验签轮次 (Multi-Sig Rounds):</span>
                 <span class="font-mono text-purple-400 font-bold">{{ multiSigRounds }} 轮</span>
               </div>
-              <n-slider v-model:value="multiSigRounds" :min="3" :max="15" :step="1" />
+              <n-slider id="news-broadcast-multisig-rounds" name="news-broadcast-multisig-rounds" v-control-id v-control-label="'签名多重验签轮次 (Multi-Sig Rounds)'" v-model:value="multiSigRounds" :min="3" :max="15" :step="1" />
             </div>
 
             <!-- 特性开关组 -->
             <div class="pt-2 border-t border-slate-800 space-y-2 text-xs">
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">开启【Merkle 树根哈希分块验签】:</span>
-                <n-switch v-model:value="enableMerkleValidation" size="small" />
+                <n-switch id="news-broadcast-merkle-validation" name="news-broadcast-merkle-validation" v-control-id aria-label="开启【Merkle 树根哈希分块验签】" v-model:value="enableMerkleValidation" size="small" />
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">开启【跨世界线零时延重投影】:</span>
-                <n-switch v-model:value="enableSpatiotemporalReprojection" size="small" />
+                <n-switch id="news-broadcast-reprojection" name="news-broadcast-reprojection" v-control-id aria-label="开启【跨世界线零时延重投影】" v-model:value="enableSpatiotemporalReprojection" size="small" />
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">开启【断网自组网 Mesh 漫游传播】:</span>
-                <n-switch v-model:value="enableAdHocRoaming" size="small" />
+                <n-switch id="news-broadcast-adhoc-roaming" name="news-broadcast-adhoc-roaming" v-control-id aria-label="开启【断网自组网 Mesh 漫游传播】" v-model:value="enableAdHocRoaming" size="small" />
               </div>
             </div>
 
@@ -1243,7 +1252,7 @@
     </div>
 
     <!-- 模式 B6：Godot 4.x 引擎广播分发系统源码 -->
-    <div v-if="activeMode === 'engine_code'" class="space-y-4">
+    <div id="news-mode-panel-engine_code" role="tabpanel" aria-labelledby="news-mode-tab-engine_code" v-if="activeMode === 'engine_code'" class="space-y-4">
       <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div class="flex flex-wrap items-center gap-3">
@@ -1368,28 +1377,28 @@
                 <span>广播发射功率指数 (Transmitter Power)</span>
                 <span class="font-mono text-emerald-400 font-bold">{{ epochTransmitterPower }} MW</span>
               </div>
-              <n-slider v-model:value="epochTransmitterPower" :min="100" :max="1000" :step="20" />
+              <n-slider id="news-epoch-transmitter-power" name="news-epoch-transmitter-power" v-control-id v-control-label="'广播发射功率指数 (Transmitter Power)'" v-model:value="epochTransmitterPower" :min="100" :max="1000" :step="20" />
             </div>
             <div>
               <div class="flex justify-between text-gray-300 mb-1">
                 <span>时空重叠中继节点密度 (Relay Node Density)</span>
                 <span class="font-mono text-cyan-400 font-bold">{{ epochRelayNodeDensity }} 个节点</span>
               </div>
-              <n-slider v-model:value="epochRelayNodeDensity" :min="20" :max="200" :step="5" />
+              <n-slider id="news-epoch-relay-node-density" name="news-epoch-relay-node-density" v-control-id v-control-label="'时空重叠中继节点密度 (Relay Node Density)'" v-model:value="epochRelayNodeDensity" :min="20" :max="200" :step="5" />
             </div>
             <div>
               <div class="flex justify-between text-gray-300 mb-1">
                 <span>全息信噪比阈值 (SNR Threshold)</span>
                 <span class="font-mono text-amber-400 font-bold">{{ epochSnrThreshold }} dB</span>
               </div>
-              <n-slider v-model:value="epochSnrThreshold" :min="10" :max="60" :step="1" />
+              <n-slider id="news-epoch-snr-threshold" name="news-epoch-snr-threshold" v-control-id v-control-label="'全息信噪比阈值 (SNR Threshold)'" v-model:value="epochSnrThreshold" :min="10" :max="60" :step="1" />
             </div>
             <div>
               <div class="flex justify-between text-gray-300 mb-1">
                 <span>多方共识背书签名轮数 (Multi-Sig Rounds)</span>
                 <span class="font-mono text-purple-400 font-bold">{{ epochMultiSigRounds }} 轮</span>
               </div>
-              <n-slider v-model:value="epochMultiSigRounds" :min="3" :max="15" :step="1" />
+              <n-slider id="news-epoch-multisig-rounds" name="news-epoch-multisig-rounds" v-control-id v-control-label="'多方共识背书签名轮数 (Multi-Sig Rounds)'" v-model:value="epochMultiSigRounds" :min="3" :max="15" :step="1" />
             </div>
           </div>
         </div>
@@ -1405,21 +1414,21 @@
                 <div class="text-gray-200 font-semibold">跨维度广播自动漫游中继</div>
                 <div class="text-[10px] text-gray-400">穿越泰空/巴尔/第三融合世界时自动接入最近以太灯塔</div>
               </div>
-              <n-switch v-model:value="enableAutoRoamingRelay" />
+              <n-switch id="news-epoch-auto-roaming-relay" name="news-epoch-auto-roaming-relay" v-control-id aria-label="跨维度广播自动漫游中继" v-model:value="enableAutoRoamingRelay" />
             </div>
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
               <div>
                 <div class="text-gray-200 font-semibold">零信任 Merkle Root 树状防伪签名</div>
                 <div class="text-[10px] text-gray-400">每条官方公告均包含 SHA-256 默克尔树路径，防止虚空篡改</div>
               </div>
-              <n-switch v-model:value="enableZeroTrustMerkle" />
+              <n-switch id="news-epoch-zero-trust-merkle" name="news-epoch-zero-trust-merkle" v-control-id aria-label="零信任 Merkle Root 树状防伪签名" v-model:value="enableZeroTrustMerkle" />
             </div>
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
               <div>
                 <div class="text-gray-200 font-semibold">客户端离线缓存断线自动重放同步</div>
                 <div class="text-[10px] text-gray-400">弱网或断线重新上线时自动拉取丢失的纪元大事件日志</div>
               </div>
-              <n-switch v-model:value="enableOfflineCacheResync" />
+              <n-switch id="news-epoch-offline-cache-resync" name="news-epoch-offline-cache-resync" v-control-id aria-label="客户端离线缓存断线自动重放同步" v-model:value="enableOfflineCacheResync" />
             </div>
           </div>
 
@@ -1602,7 +1611,7 @@
               <span class="text-gray-300">限时福利兑换倍率增幅 (倍)</span>
               <span class="text-emerald-400 font-mono font-bold">{{ welfareRedemptionMultiplier.toFixed(1) }} x</span>
             </div>
-            <n-slider v-model:value="welfareRedemptionMultiplier" :min="1.0" :max="10.0" :step="0.5" />
+            <n-slider id="news-ops-welfare-multiplier" name="news-ops-welfare-multiplier" v-control-id v-control-label="'限时福利兑换倍率增幅 (倍)'" v-model:value="welfareRedemptionMultiplier" :min="1.0" :max="10.0" :step="0.5" />
           </div>
 
           <div>
@@ -1610,7 +1619,7 @@
               <span class="text-gray-300">全服活动历法提前预警时限 (小时)</span>
               <span class="text-amber-400 font-mono font-bold">{{ eventCalendarNoticeLeadHours }} h</span>
             </div>
-            <n-slider v-model:value="eventCalendarNoticeLeadHours" :min="6" :max="72" :step="6" />
+            <n-slider id="news-ops-calendar-lead-hours" name="news-ops-calendar-lead-hours" v-control-id v-control-label="'全服活动历法提前预警时限 (小时)'" v-model:value="eventCalendarNoticeLeadHours" :min="6" :max="72" :step="6" />
           </div>
 
           <div>
@@ -1618,7 +1627,7 @@
               <span class="text-gray-300">跨服快讯同步微秒容错延迟 (ms)</span>
               <span class="text-cyan-400 font-mono font-bold">{{ crossServerNetworkLatencyMaxMs }} ms</span>
             </div>
-            <n-slider v-model:value="crossServerNetworkLatencyMaxMs" :min="10" :max="150" :step="5" />
+            <n-slider id="news-ops-cross-server-latency" name="news-ops-cross-server-latency" v-control-id v-control-label="'跨服快讯同步微秒容错延迟 (ms)'" v-model:value="crossServerNetworkLatencyMaxMs" :min="10" :max="150" :step="5" />
           </div>
 
           <div>
@@ -1626,7 +1635,7 @@
               <span class="text-purple-400">庆典保底代币返还比率 (%)</span>
               <span class="text-purple-400 font-mono font-bold">{{ pityGuaranteeTokenAccumulation }} %</span>
             </div>
-            <n-slider v-model:value="pityGuaranteeTokenAccumulation" :min="10" :max="50" :step="5" />
+            <n-slider id="news-ops-pity-token" name="news-ops-pity-token" v-control-id v-control-label="'庆典保底代币返还比率 (%)'" v-model:value="pityGuaranteeTokenAccumulation" :min="10" :max="50" :step="5" />
           </div>
         </div>
 
@@ -1642,7 +1651,7 @@
                 <div class="text-white font-medium">离线回归玩家一键无损补领全部未领福利</div>
                 <div class="text-gray-400 text-[11px]">按时间线性补发 missed 登录活动物资</div>
               </div>
-              <n-switch v-model:value="instantOfflineWelfareCatchup" />
+              <n-switch id="news-ops-offline-welfare-catchup" name="news-ops-offline-welfare-catchup" v-control-id aria-label="离线回归玩家一键无损补领全部未领福利" v-model:value="instantOfflineWelfareCatchup" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded bg-slate-900/80 border border-slate-800">
@@ -1650,7 +1659,7 @@
                 <div class="text-white font-medium">全区全服通用兑换码动态生成校验</div>
                 <div class="text-gray-400 text-[11px]">结合 SHA-256 与时效防刷签名机制</div>
               </div>
-              <n-switch v-model:value="universalRedemptionCodeGenerator" />
+              <n-switch id="news-ops-redemption-code" name="news-ops-redemption-code" v-control-id aria-label="全区全服通用兑换码动态生成校验" v-model:value="universalRedemptionCodeGenerator" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded bg-slate-900/80 border border-slate-800">
@@ -1658,7 +1667,7 @@
                 <div class="text-white font-medium">全息女巫攻击防脚本作弊拦截守卫</div>
                 <div class="text-gray-400 text-[11px]">拦截同 IP 泛洪与批量领奖机器人</div>
               </div>
-              <n-switch v-model:value="antiBotSybilAttackAuditGuard" />
+              <n-switch id="news-ops-antibot-sybil-guard" name="news-ops-antibot-sybil-guard" v-control-id aria-label="全息女巫攻击防脚本作弊拦截守卫" v-model:value="antiBotSybilAttackAuditGuard" />
             </div>
           </div>
 
@@ -1703,7 +1712,7 @@
             <n-tag size="small" type="success" round>res://scripts/network/operations/</n-tag>
           </div>
           <div class="src-tabs-row flex items-center gap-2">
-            <n-radio-group class="src-tabs-strip" v-model:value="activeOperationsScriptTab" size="small">
+            <n-radio-group class="src-tabs-strip" v-model:value="activeOperationsScriptTab" size="small" id="news-operations-script-tab" name="news-operations-script-tab" v-control-id aria-label="运营引擎源码页签">
               <n-radio-button value="calendar_manager">活动历法调度器</n-radio-button>
               <n-radio-button value="welfare_validator">福利兑换校验器</n-radio-button>
               <n-radio-button value="anti_sybil">女巫防刷守卫</n-radio-button>
@@ -1724,7 +1733,9 @@
 
 <script setup lang="ts">
 import '@/vble/styles/core-interactions.css'
-import { ref, computed, reactive, watch, nextTick } from 'vue'
+import { ref, computed, reactive, watch, nextTick, onBeforeUnmount, type Directive } from 'vue'
+import { vControlId } from '@/vble/utils/controlId'
+import { vControlLabel } from '@/vble/utils/controlLabel'
 import { useRoute, useRouter } from 'vue-router'
 import { useMessage } from 'naive-ui'
 import { useWindowSize } from '@vueuse/core'
@@ -2237,6 +2248,69 @@ const activeCodeTab = ref<'bulletin' | 'patch' | 'chronicle' | 'broadcast'>('bro
 const copiedCode = ref(false)
 let migrationTimer: ReturnType<typeof setInterval> | null = null
 
+// 离开页面时统一清理本页启动的定时器，避免卸载后继续改写状态或弹出提示
+const newsTimers = new Set<ReturnType<typeof setTimeout>>()
+let newsDisposed = false
+function newsTimeout(callback: () => void, delay: number) {
+  const id = setTimeout(() => {
+    newsTimers.delete(id)
+    if (!newsDisposed) callback()
+  }, delay)
+  newsTimers.add(id)
+  return id
+}
+let operationsSimInterval: ReturnType<typeof setInterval> | null = null
+
+// 分页器的快速跳页输入与每页数量下拉由 Naive UI 内部渲染，挂载与更新后补齐可读名称
+const labelNewsPagination = (el: HTMLElement) => {
+  el.querySelectorAll<HTMLInputElement>('.n-pagination-quick-jumper input, .n-pagination--simple input').forEach((input) => {
+    input.setAttribute('aria-label', '跳转资讯页码')
+  })
+  el.querySelectorAll<HTMLElement>('.n-select .n-base-selection-label').forEach((selection) => {
+    const selected = selection.querySelector('.n-base-selection-input__content')?.textContent?.trim()
+    selection.setAttribute('aria-label', selected ? '资讯每页显示数量：' + selected : '资讯每页显示数量')
+  })
+}
+const vPaginationLabel: Directive<HTMLElement> = {
+  mounted: labelNewsPagination,
+  updated: labelNewsPagination
+}
+
+function onNewsTabKeydown(event: KeyboardEvent) {
+  const target = event.target as HTMLElement
+  if (target.getAttribute('role') !== 'tab') return
+  const list = event.currentTarget as HTMLElement
+  const tabs = Array.from(list.querySelectorAll<HTMLElement>('[role="tab"]'))
+  const index = tabs.indexOf(target)
+  if (index < 0) return
+  let next: number
+  switch (event.key) {
+    case 'ArrowRight': next = (index + 1) % tabs.length; break
+    case 'ArrowLeft': next = (index - 1 + tabs.length) % tabs.length; break
+    case 'Home': next = 0; break
+    case 'End': next = tabs.length - 1; break
+    default: return
+  }
+  event.preventDefault()
+  tabs[next].click()
+  tabs[next].focus()
+  void nextTick(() => tabs[next]?.focus())
+}
+
+onBeforeUnmount(() => {
+  newsDisposed = true
+  newsTimers.forEach((id) => clearTimeout(id))
+  newsTimers.clear()
+  if (migrationTimer) {
+    clearInterval(migrationTimer)
+    migrationTimer = null
+  }
+  if (operationsSimInterval) {
+    clearInterval(operationsSimInterval)
+    operationsSimInterval = null
+  }
+})
+
 const selectedLegacyInfo = computed(() => {
   return saveLegacyOptions.find(o => o.id === sourceSaveVersion.value) || saveLegacyOptions[0]
 })
@@ -2466,7 +2540,7 @@ const copyGdScript = () => {
   navigator.clipboard.writeText(code).then(() => {
     copiedCode.value = true
     message.success(`${filename} 源码已复制到剪贴板！`)
-    setTimeout(() => {
+    newsTimeout(() => {
       copiedCode.value = false
     }, 3000)
   })
@@ -2868,7 +2942,7 @@ const simulateBroadcastDispatch = () => {
     `[${ts}] ✨ 战报全网广播完成！传播吞吐 ${broadcastMetrics.value.throughputKbps} kbps，共识信任度 ${broadcastMetrics.value.consensusTrust}%！`
   ]
 
-  setTimeout(() => {
+  newsTimeout(() => {
     isSimulatingBroadcast.value = false
     message.success(`⚡ 战报广播分发完成！共识信任度 ${broadcastMetrics.value.consensusTrust}%`)
   }, 600)
@@ -3122,7 +3196,7 @@ const runEpochNewsSimulation = () => {
     { time: new Date().toLocaleTimeString(), text: `[Transmitter] 射频功率注入 ${epochTransmitterPower.value} MW，信噪比 ${epochSnrThreshold.value} dB 稳态`, color: 'text-emerald-400' }
   ]
 
-  setTimeout(() => {
+  newsTimeout(() => {
     newsSimStage.value = 2
     newsSimProgress.value = 40
     newsSimStageName.value = '全域中继节点漫游握手与拓扑组网'
@@ -3133,7 +3207,7 @@ const runEpochNewsSimulation = () => {
     })
   }, 400)
 
-  setTimeout(() => {
+  newsTimeout(() => {
     newsSimStage.value = 3
     newsSimProgress.value = 65
     newsSimStageName.value = 'Merkle Root 树状签名与多签背书撮合'
@@ -3144,7 +3218,7 @@ const runEpochNewsSimulation = () => {
     })
   }, 800)
 
-  setTimeout(() => {
+  newsTimeout(() => {
     newsSimStage.value = 4
     newsSimProgress.value = 85
     newsSimStageName.value = '断线重放离线缓存队列校验封板'
@@ -3155,7 +3229,7 @@ const runEpochNewsSimulation = () => {
     })
   }, 1200)
 
-  setTimeout(() => {
+  newsTimeout(() => {
     newsSimStage.value = 5
     newsSimProgress.value = 100
     newsSimStageName.value = '推演闭环完成，联播证书已签发'
@@ -3413,11 +3487,16 @@ const runOperationsSimulation = () => {
   isSimulatingOperations.value = true
   currentOperationsSimStage.value = 0
 
-  const interval = setInterval(() => {
+  if (operationsSimInterval) clearInterval(operationsSimInterval)
+  operationsSimInterval = setInterval(() => {
+    if (newsDisposed) {
+      if (operationsSimInterval) clearInterval(operationsSimInterval)
+      return
+    }
     if (currentOperationsSimStage.value < operationsStages.length - 1) {
       currentOperationsSimStage.value++
     } else {
-      clearInterval(interval)
+      clearInterval(operationsSimInterval!)
       isSimulatingOperations.value = false
       if (message) {
         message.success(`【运营沙盘】推演成功！全服福利总估值：${calculatedOperationsMetrics.value.estimatedServerWelfareValuation}`)
@@ -3519,6 +3598,34 @@ const copyOperationsScript = () => {
 </script>
 
 <style scoped>
+/* 工作模式页签选中态为青蓝渐变，内部徽标（HOT / v2.2.264 / v2.2.278）文字会被继承为白色，压在琥珀底上对比度仅约 2.1；徽标固定为深色文字 */
+/* 全局 theme-system.css 会把选中态渐变按钮内的 span 强制为白字，这里用更高优先级覆盖 */
+.news-page button[role="tab"] span.news-mode-badge,
+button[role="tab"] span.news-mode-badge {
+  color: #020617 !important;
+  -webkit-text-fill-color: #020617 !important;
+}
+/* 375px 窄屏：「模拟全量迁徙校验」「导出存档迁徙审计证书」按钮组不换行，后者右缘超出视口约 15px */
+.news-patch-actions > :deep(.n-button) {
+  max-width: 100%;
+}
+@media (max-width: 420px) {
+  .news-patch-actions > :deep(.n-button .n-button__content) {
+    white-space: normal;
+  }
+}
+.news-page [role="tab"]:focus-visible,
+[role="tab"]:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+/* 亮色模式广播日志行首「>」为 cyan-500，压在浅底上对比度约 2.0 */
+@media (prefers-color-scheme: light) {
+  .news-log-prefix {
+    color: #0e7490 !important;
+    -webkit-text-fill-color: #0e7490 !important;
+  }
+}
 .news-action {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }

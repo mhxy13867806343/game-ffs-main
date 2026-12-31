@@ -83,12 +83,17 @@
     </div>
 
     <!-- 导航切换 Tabs -->
-    <div class="flex items-center gap-2 border-b border-slate-800 pb-3 overflow-x-auto">
+    <div class="flex items-center gap-2 border-b border-slate-800 pb-3 overflow-x-auto" role="tablist" aria-label="下载中心功能分区切换" @keydown="onDownloadTabKeydown">
       <button
         v-for="tab in tabList"
         :key="tab.key"
         type="button"
+        role="tab"
+        :id="'download-tab-' + tab.key"
+        :aria-controls="downloadPanelIds[tab.key]"
+        :aria-selected="activeTab === tab.key"
         :aria-pressed="activeTab === tab.key"
+        :tabindex="activeTab === tab.key ? 0 : -1"
         class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all shrink-0 flex items-center gap-2"
         :class="activeTab === tab.key ? 'bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 shadow-[0_0_15px_rgba(6,182,212,0.25)]' : 'bg-slate-900/60 text-gray-400 hover:text-gray-200 border border-slate-800'"
         @click="activeTab = tab.key"
@@ -100,7 +105,7 @@
     </div>
 
     <!-- TAB 1: 官方网盘渠道与多平台安装包 -->
-    <div v-show="activeTab === 'downloads'" class="space-y-8">
+    <div v-show="activeTab === 'downloads'" id="download-panel-downloads" role="tabpanel" aria-labelledby="download-tab-downloads" class="space-y-8">
       <!-- 核心概览横幅：规格参数卡片 -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
         <div class="p-3.5 sm:p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
@@ -349,7 +354,7 @@
             <div class="space-y-1 text-xs text-gray-400">
               <div class="flex justify-between">
                 <span>标准文件名:</span>
-                <span class="font-mono text-cyan-300">{{ pkg.filename }}</span>
+                <span class="download-pkg-filename font-mono text-cyan-300 min-w-0 break-all text-right">{{ pkg.filename }}</span>
               </div>
               <div class="flex justify-between">
                 <span>包体体积:</span>
@@ -369,7 +374,7 @@
     </div>
 
     <!-- TAB 2: 在线文件哈希完整性校验工坊 (SHA-256 Web Crypto 引擎) -->
-    <div v-show="activeTab === 'verifier'" class="space-y-6">
+    <div v-show="activeTab === 'verifier'" id="download-panel-verifier" role="tabpanel" aria-labelledby="download-tab-verifier" class="space-y-6">
       <div class="p-6 rounded-2xl bg-[#121626]/90 border border-cyan-500/30 space-y-5 shadow-2xl">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
@@ -403,6 +408,10 @@
         >
           <input
             ref="fileInputRef"
+            id="download-verifier-file"
+            name="download-verifier-file"
+            aria-label="选择待校验的安装包文件"
+            tabindex="-1"
             type="file"
             class="hidden"
             @change="handleFileSelected"
@@ -440,8 +449,11 @@
             </div>
 
             <div class="space-y-2">
-              <label class="text-[11px] text-gray-400">选择官方预设包体标准指纹：</label>
+              <label for="download-verifier-manifest" class="text-[11px] text-gray-400">选择官方预设包体标准指纹：</label>
               <select
+                id="download-verifier-manifest"
+                name="download-verifier-manifest"
+                aria-label="选择官方预设包体标准指纹"
                 v-model="selectedManifestIndex"
                 class="w-full bg-slate-950 border border-slate-700 text-xs text-gray-200 rounded-lg p-2 focus:border-cyan-400 focus:outline-none"
                 @change="syncOfficialHash"
@@ -538,7 +550,7 @@
     </div>
 
     <!-- TAB 3: 运行环境自动检测与兼容性评估 (Hardware Diagnostic) -->
-    <div v-show="activeTab === 'diagnostic'" class="space-y-6">
+    <div v-show="activeTab === 'diagnostic'" id="download-panel-diagnostic" role="tabpanel" aria-labelledby="download-tab-diagnostic" class="space-y-6">
       <div class="p-6 rounded-2xl bg-[#121626]/90 border border-slate-800 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
@@ -639,7 +651,7 @@
     </div>
 
     <!-- TAB 5: 去中心化 P2P 分发与多源断点续传工坊 (p2p_swarm) -->
-    <div v-show="activeTab === 'p2p_swarm'" id="p2p-swarm-studio" class="space-y-6">
+    <div v-show="activeTab === 'p2p_swarm'" id="p2p-swarm-studio" role="tabpanel" aria-labelledby="download-tab-p2p_swarm" class="space-y-6">
       <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#0b1329] via-[#0d1d3a] to-[#161233] border border-cyan-500/40 shadow-[0_0_40px_rgba(6,182,212,0.2)] space-y-6">
         <!-- 头部导言 -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-cyan-500/30 pb-5">
@@ -726,6 +738,9 @@
               <span class="font-mono text-cyan-300 font-bold">{{ swarmPeerCount }} 个</span>
             </div>
             <input
+              id="download-p2p-peer-count"
+              name="download-p2p-peer-count"
+              aria-label="并发蜂窝节点数"
               v-model.number="swarmPeerCount"
               type="range"
               min="8"
@@ -748,6 +763,9 @@
               <span class="font-mono text-amber-300 font-bold">{{ chunkSizeKb }} KB</span>
             </div>
             <input
+              id="download-p2p-chunk-size"
+              name="download-p2p-chunk-size"
+              aria-label="分块哈希规格"
               v-model.number="chunkSizeKb"
               type="range"
               min="64"
@@ -770,6 +788,9 @@
               <span class="font-mono text-emerald-300 font-bold">{{ uploadThrottleRatio }}%</span>
             </div>
             <input
+              id="download-p2p-upload-throttle"
+              name="download-p2p-upload-throttle"
+              aria-label="本地共享上传配额"
               v-model.number="uploadThrottleRatio"
               type="range"
               min="10"
@@ -792,6 +813,9 @@
               <span class="font-mono text-purple-300 font-bold">{{ parityRecoveryMargin }}%</span>
             </div>
             <input
+              id="download-p2p-parity-margin"
+              name="download-p2p-parity-margin"
+              aria-label="前向纠错恢复容限"
               v-model.number="parityRecoveryMargin"
               type="range"
               min="5"
@@ -826,7 +850,7 @@
           </div>
           <div class="flex items-center gap-3 shrink-0">
             <label class="flex items-center gap-2 cursor-pointer text-xs text-gray-300 select-none">
-              <input v-model="enableMerkleRootValidation" type="checkbox" class="accent-cyan-400 rounded cursor-pointer" />
+              <input id="download-p2p-merkle-validation" name="download-p2p-merkle-validation" v-model="enableMerkleRootValidation" type="checkbox" class="accent-cyan-400 rounded cursor-pointer" />
               <span>装配 Merkle 树全维根哈希实时防篡改核验 (100% 完整性)</span>
             </label>
             <button
@@ -929,7 +953,7 @@
     </div>
 
     <!-- TAB: 多端引擎构建流水线、离线离散增量补丁分发与跨平台迁移工坊 (v2.2.287) -->
-    <div v-show="activeTab === 'delta_pipeline'" id="delta-pipeline-studio" class="space-y-6">
+    <div v-show="activeTab === 'delta_pipeline'" id="delta-pipeline-studio" role="tabpanel" aria-labelledby="download-tab-delta_pipeline" class="space-y-6">
       <!-- 顶部功能横幅 -->
       <div class="p-6 rounded-2xl bg-gradient-to-r from-emerald-950/70 via-slate-900/90 to-cyan-950/70 border border-emerald-500/40 shadow-[0_0_35px_rgba(16,185,129,0.18)] relative overflow-hidden">
         <div class="absolute -right-16 -top-16 w-56 h-56 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -1011,7 +1035,7 @@
                 <span>差量块切片尺寸 (Delta Block Slice Size)</span>
                 <span class="font-mono font-bold text-emerald-400">{{ deltaBlockSize }} KB</span>
               </div>
-              <n-slider v-model:value="deltaBlockSize" :min="64" :max="4096" :step="64" />
+              <n-slider id="download-delta-block-size" name="download-delta-block-size" v-control-id v-control-label="'差量块切片尺寸 (Delta Block Slice Size)'" v-model:value="deltaBlockSize" :min="64" :max="4096" :step="64" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>64 KB (高精细差量)</span>
                 <span>512 KB (标准平衡)</span>
@@ -1024,7 +1048,7 @@
                 <span>Zstandard 极限压缩等级 (Zstd Compression Level)</span>
                 <span class="font-mono font-bold text-cyan-400">Lv. {{ zstdCompressionLevel }}</span>
               </div>
-              <n-slider v-model:value="zstdCompressionLevel" :min="1" :max="22" :step="1" />
+              <n-slider id="download-delta-zstd-level" name="download-delta-zstd-level" v-control-id v-control-label="'Zstandard 极限压缩等级 (Zstd Compression Level)'" v-model:value="zstdCompressionLevel" :min="1" :max="22" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>Lv. 1 (最速流式)</span>
                 <span>Lv. 16 (极限优化)</span>
@@ -1037,7 +1061,7 @@
                 <span>离散补丁分发带宽限速 (Patch Bandwidth Throttle)</span>
                 <span class="font-mono font-bold text-amber-400">{{ bandwidthThrottle }} MB/s</span>
               </div>
-              <n-slider v-model:value="bandwidthThrottle" :min="10" :max="200" :step="5" />
+              <n-slider id="download-delta-bandwidth-throttle" name="download-delta-bandwidth-throttle" v-control-id v-control-label="'离散补丁分发带宽限速 (Patch Bandwidth Throttle)'" v-model:value="bandwidthThrottle" :min="10" :max="200" :step="5" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>10 MB/s (低配信道)</span>
                 <span>80 MB/s (千兆内网)</span>
@@ -1050,7 +1074,7 @@
                 <span>Merkle 树哈希校验深度 (Merkle Tree Depth)</span>
                 <span class="font-mono font-bold text-purple-400">{{ patchVerificationDepth }} 层</span>
               </div>
-              <n-slider v-model:value="patchVerificationDepth" :min="2" :max="8" :step="1" />
+              <n-slider id="download-delta-verification-depth" name="download-delta-verification-depth" v-control-id v-control-label="'Merkle 树哈希校验深度 (Merkle Tree Depth)'" v-model:value="patchVerificationDepth" :min="2" :max="8" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>2 层 (基础校验)</span>
                 <span>5 层 (标准安全)</span>
@@ -1068,7 +1092,7 @@
                 </div>
                 <div class="text-[10px] text-gray-400">无需重启游戏客户端，内存中动态置换 PCK 与 GLSL 着色器字节码</div>
               </div>
-              <n-switch v-model:value="zeroDowntimeHotSwap" />
+              <n-switch id="download-delta-zero-downtime" name="download-delta-zero-downtime" v-control-id aria-label="零停机着色器与资源内存热覆写 (Zero-Downtime Hot Swap)" v-model:value="zeroDowntimeHotSwap" />
             </div>
 
             <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
@@ -1078,7 +1102,7 @@
                 </div>
                 <div class="text-[10px] text-gray-400">自动在 Little-Endian 与 Big-Endian 之间转换跨平台存档，消除跨端乱码</div>
               </div>
-              <n-switch v-model:value="crossSaveMigrationSync" />
+              <n-switch id="download-delta-cross-save" name="download-delta-cross-save" v-control-id aria-label="跨平台云存档二进制无损对齐 (Cross-Save Byte Alignment)" v-model:value="crossSaveMigrationSync" />
             </div>
 
             <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
@@ -1088,7 +1112,7 @@
                 </div>
                 <div class="text-[10px] text-gray-400">同一局域网设备间点对点共享已下差量切片，公网下载流量节省 85%</div>
               </div>
-              <n-switch v-model:value="p2pDeltaSeedingPermit" />
+              <n-switch id="download-delta-p2p-seeding" name="download-delta-p2p-seeding" v-control-id aria-label="局域网/P2P 差量做种共享 (P2P Delta Seeding)" v-model:value="p2pDeltaSeedingPermit" />
             </div>
           </div>
         </div>
@@ -1221,7 +1245,7 @@
     </div>
 
     <!-- TAB 3.5: 多平台客户端安装分发、校验哈希与补丁下载工坊 (v2.2.321 重磅实装) -->
-    <div v-show="activeTab === 'multiplatform_distribution'" id="multiplatform-distribution-studio" class="space-y-6">
+    <div v-show="activeTab === 'multiplatform_distribution'" id="multiplatform-distribution-studio" role="tabpanel" aria-labelledby="download-tab-multiplatform_distribution" class="space-y-6">
       <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-[#0f1424]/95 via-blue-950/20 to-[#0f1424]/95 border border-cyan-500/40 shadow-[0_0_40px_rgba(6,182,212,0.15)] space-y-6">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-cyan-500/30 pb-4">
           <div>
@@ -1303,7 +1327,7 @@
                 <span class="text-gray-300">微端核心包体积压缩率 (%):</span>
                 <span class="text-cyan-400 font-mono font-bold">{{ microClientCompressionPct }}% (Zstd 极高压)</span>
               </div>
-              <n-slider v-model:value="microClientCompressionPct" :min="60" :max="95" :step="1" />
+              <n-slider id="download-dist-compression-pct" name="download-dist-compression-pct" v-control-id v-control-label="'微端核心包体积压缩率 (%)'" v-model:value="microClientCompressionPct" :min="60" :max="95" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500">
                 <span>60% 标准</span>
                 <span>82% 官方推荐</span>
@@ -1316,7 +1340,7 @@
                 <span class="text-gray-300">流式边玩边下缓冲切片大小 (KB):</span>
                 <span class="text-amber-400 font-mono font-bold">{{ streamChunkSizeKb }} KB (动态队列)</span>
               </div>
-              <n-slider v-model:value="streamChunkSizeKb" :min="256" :max="4096" :step="256" />
+              <n-slider id="download-dist-stream-chunk" name="download-dist-stream-chunk" v-control-id v-control-label="'流式边玩边下缓冲切片大小 (KB)'" v-model:value="streamChunkSizeKb" :min="256" :max="4096" :step="256" />
               <div class="flex justify-between text-[10px] text-gray-500">
                 <span>256 KB 细粒度</span>
                 <span>1024 KB 平衡</span>
@@ -1329,7 +1353,7 @@
                 <span class="text-gray-300">补丁下载并发线程数:</span>
                 <span class="text-purple-400 font-mono font-bold">{{ patchConcurrentThreads }} 线程 (多路复用)</span>
               </div>
-              <n-slider v-model:value="patchConcurrentThreads" :min="2" :max="16" :step="2" />
+              <n-slider id="download-dist-concurrent-threads" name="download-dist-concurrent-threads" v-control-id v-control-label="'补丁下载并发线程数'" v-model:value="patchConcurrentThreads" :min="2" :max="16" :step="2" />
               <div class="flex justify-between text-[10px] text-gray-500">
                 <span>2 线程 节能</span>
                 <span>8 线程 推荐</span>
@@ -1342,7 +1366,7 @@
                 <span class="text-gray-300">增量热更新差量包阈值 (MB):</span>
                 <span class="text-emerald-400 font-mono font-bold">{{ deltaPatchThresholdMb }} MB (二进制差分)</span>
               </div>
-              <n-slider v-model:value="deltaPatchThresholdMb" :min="5" :max="50" :step="5" />
+              <n-slider id="download-dist-delta-threshold" name="download-dist-delta-threshold" v-control-id v-control-label="'增量热更新差量包阈值 (MB)'" v-model:value="deltaPatchThresholdMb" :min="5" :max="50" :step="5" />
               <div class="flex justify-between text-[10px] text-gray-500">
                 <span>5 MB 极微热更</span>
                 <span>15 MB 典型版本</span>
@@ -1359,7 +1383,7 @@
               <div class="text-xs font-bold text-white">零停机内存热覆写无缝更新</div>
               <div class="text-[10px] text-gray-400 mt-0.5">PCK 内存重载无需重启客户端</div>
             </div>
-            <n-switch v-model:value="enableZeroDowntimeHotSwap" size="small" />
+            <n-switch id="download-dist-zero-downtime" name="download-dist-zero-downtime" v-control-id aria-label="零停机内存热覆写无缝更新" v-model:value="enableZeroDowntimeHotSwap" size="small" />
           </div>
 
           <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between">
@@ -1367,7 +1391,7 @@
               <div class="text-xs font-bold text-white">全球多 CDN 智能最优分流</div>
               <div class="text-[10px] text-gray-400 mt-0.5">毫秒级探测优选节点防丢包</div>
             </div>
-            <n-switch v-model:value="enableMultiCdnAutoRoute" size="small" />
+            <n-switch id="download-dist-multi-cdn" name="download-dist-multi-cdn" v-control-id aria-label="全球多 CDN 智能最优分流" v-model:value="enableMultiCdnAutoRoute" size="small" />
           </div>
 
           <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between">
@@ -1375,7 +1399,7 @@
               <div class="text-xs font-bold text-white">客户端 Merkle 树静默验签</div>
               <div class="text-[10px] text-gray-400 mt-0.5">防篡改、防文件损坏秒级修复</div>
             </div>
-            <n-switch v-model:value="enableSilentMerkleAudit" size="small" />
+            <n-switch id="download-dist-silent-merkle" name="download-dist-silent-merkle" v-control-id aria-label="客户端 Merkle 树静默验签" v-model:value="enableSilentMerkleAudit" size="small" />
           </div>
         </div>
 
@@ -1486,7 +1510,7 @@
     </div>
 
     <!-- TAB 4: 引擎启动器架构与控制台源码 (client_bootloader.gd & sha256_verifier_utility.gd & p2p_chunk_swarm_engine.gd) -->
-    <div v-show="activeTab === 'engine_code'" class="space-y-4">
+    <div v-show="activeTab === 'engine_code'" id="download-panel-engine_code" role="tabpanel" aria-labelledby="download-tab-engine_code" class="space-y-4">
       <div class="p-5 rounded-2xl bg-[#121626]/90 border border-slate-800 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
@@ -1668,7 +1692,7 @@
         </p>
         <n-input
           :value="shareModalContent"
-          :input-props="{ 'aria-label': shareModalTitle }"
+          :input-props="{ id: 'download-share-modal-text', name: 'download-share-modal-text', 'aria-label': shareModalTitle }"
           type="textarea"
           :rows="12"
           readonly
@@ -1686,7 +1710,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { vControlId } from '@/vble/utils/controlId'
+import { vControlLabel } from '@/vble/utils/controlLabel'
 import { useMessage, useNotification } from 'naive-ui'
 import '@/vble/styles/core-interactions.css'
 import {
@@ -1773,7 +1799,7 @@ const runMirrorBenchmark = () => {
   isBenchmarking.value = true
   message.loading(`正在并发探测 ${channels.length} 大网盘 CDN 节点直连延迟与下行带宽...`, { duration: 1200 })
 
-  setTimeout(() => {
+  downloadTimeout(() => {
     const p123 = Math.floor(15 + Math.random() * 8)
     const pAli = Math.floor(22 + Math.random() * 10)
     const pQuark = Math.floor(28 + Math.random() * 12)
@@ -1835,6 +1861,16 @@ const runMirrorBenchmark = () => {
 type TabKey = 'downloads' | 'verifier' | 'diagnostic' | 'p2p_swarm' | 'delta_pipeline' | 'multiplatform_distribution' | 'engine_code'
 const activeTab = ref<TabKey>('downloads')
 const activeEngineScript = ref<'bootloader' | 'verifier' | 'p2p_swarm' | 'delta_pipeline'>('p2p_swarm')
+
+const downloadPanelIds: Record<TabKey, string> = {
+  downloads: 'download-panel-downloads',
+  multiplatform_distribution: 'multiplatform-distribution-studio',
+  delta_pipeline: 'delta-pipeline-studio',
+  p2p_swarm: 'p2p-swarm-studio',
+  verifier: 'download-panel-verifier',
+  diagnostic: 'download-panel-diagnostic',
+  engine_code: 'download-panel-engine_code'
+}
 
 const tabList = [
   { key: 'downloads' as TabKey, label: '网盘分流与平台包', icon: '📥', badge: 'v2.2.273' },
@@ -2071,6 +2107,51 @@ const refreshDiagnostics = () => {
 onMounted(() => {
   refreshDiagnostics()
 })
+
+// 离开页面时统一清理本页启动的定时器，避免卸载后继续改写状态或弹出提示
+const downloadTimers = new Set<ReturnType<typeof setTimeout>>()
+let downloadDisposed = false
+let downloadDistInterval: ReturnType<typeof setInterval> | null = null
+function downloadTimeout(callback: () => void, delay: number) {
+  const id = setTimeout(() => {
+    downloadTimers.delete(id)
+    if (!downloadDisposed) callback()
+  }, delay)
+  downloadTimers.add(id)
+  return id
+}
+
+function onDownloadTabKeydown(event: KeyboardEvent) {
+  const target = event.target as HTMLElement
+  if (target.getAttribute('role') !== 'tab') return
+  const list = event.currentTarget as HTMLElement
+  const tabs = Array.from(list.querySelectorAll<HTMLElement>('[role="tab"]'))
+  const index = tabs.indexOf(target)
+  if (index < 0) return
+  let next: number
+  switch (event.key) {
+    case 'ArrowRight': next = (index + 1) % tabs.length; break
+    case 'ArrowLeft': next = (index - 1 + tabs.length) % tabs.length; break
+    case 'Home': next = 0; break
+    case 'End': next = tabs.length - 1; break
+    default: return
+  }
+  event.preventDefault()
+  tabs[next].click()
+  tabs[next].focus()
+  void nextTick(() => tabs[next]?.focus())
+}
+
+onBeforeUnmount(() => {
+  downloadDisposed = true
+  downloadTimers.forEach((id) => clearTimeout(id))
+  downloadTimers.clear()
+  if (downloadDistInterval) {
+    clearInterval(downloadDistInterval)
+    downloadDistInterval = null
+  }
+})
+
 
 // Godot 启动脚本展示
 const bootloaderScriptCode = `class_name ClientBootloader
@@ -2410,7 +2491,7 @@ const resetP2pSwarmTopology = () => {
 const triggerP2pSwarmSimulation = () => {
   message.success(`🚀 P2P 分发演练启动！并发 ${swarmPeerCount.value} 个 Peer，预计 ${estimatedDownloadTimeSec.value} 秒完成！`)
   p2pSwarmLogs.value.unshift(`⚡ 开始并发拉取：5,243 个分块正在并行回传，Merkle 树即时校验吞吐：${hashValidationThroughput.value} MB/s。`)
-  setTimeout(() => {
+  downloadTimeout(() => {
     p2pSwarmLogs.value.unshift('🎉 Merkle 根哈希核验 100% 通过！本地 1.28GB 包体完整性校验完毕，零损坏，就绪！')
   }, 1000)
 }
@@ -2557,7 +2638,7 @@ const copyAllShareText = async () => {
       content: `已复制 ${channels.length} 大网盘分享文案，可直接粘贴至群聊发送给玩家！`,
       duration: 4000
     })
-    setTimeout(() => {
+    downloadTimeout(() => {
       copyAllStatusText.value = '复制完整分享文案'
     }, 3500)
   } catch {
@@ -2694,25 +2775,25 @@ function runDeltaPatchSimulation() {
   deltaSimStage.value = 1
   appendDeltaLog('▶ 启动五阶段离散差量合成流水线...', 'text-emerald-400 font-bold')
 
-  setTimeout(() => {
+  downloadTimeout(() => {
     deltaSimStage.value = 2
     appendDeltaLog(`[阶段 1/5] 载入目标架构【${currentPipelineTargetObj.value.name}】，切片尺寸: ${deltaBlockSize.value} KB`, 'text-cyan-300')
 
-    setTimeout(() => {
+    downloadTimeout(() => {
       deltaSimStage.value = 3
       appendDeltaLog(`[阶段 2/5] 启动 bsdiff 字节级离散分析，Zstandard Lv.${zstdCompressionLevel.value} 流式压缩`, 'text-amber-300')
 
-      setTimeout(() => {
+      downloadTimeout(() => {
         deltaSimStage.value = 4
         const hotSwapText = zeroDowntimeHotSwap.value ? '已启用 (内存零停机热换)' : '离线替换'
         const syncText = crossSaveMigrationSync.value ? '已对齐无损字节序' : '常规存储'
         appendDeltaLog(`[阶段 3/5] 热覆写状态[${hotSwapText}]，云存档机制[${syncText}]`, 'text-purple-300')
 
-        setTimeout(() => {
+        downloadTimeout(() => {
           deltaSimStage.value = 5
           appendDeltaLog(`[阶段 4/5] 生成差量包: ${calculatedDeltaPatchSize.value} (体积节约: ${calculatedCompressionRatio.value})，应用耗时: ${calculatedPatchApplyTime.value}`, 'text-emerald-300')
 
-          setTimeout(() => {
+          downloadTimeout(() => {
             isDeltaSimulating.value = false
             deltaSimFinished.value = true
             appendDeltaLog(`✓ [阶段 5/5] 流水线执行成功！Merkle 防篡改可信度: ${calculatedIntegrityConfidence.value}，生成发布哈希凭证`, 'text-emerald-400 font-bold')
@@ -2909,14 +2990,15 @@ const runDistributionSimulation = () => {
   ]
 
   let idx = 0
-  const interval = setInterval(() => {
+  downloadDistInterval = setInterval(() => {
     if (idx < steps.length) {
       distSimProgress.value = steps[idx].p
       distSimStep.value = steps[idx].step
       distLog.value.push(steps[idx].log)
       idx++
     } else {
-      clearInterval(interval)
+      if (downloadDistInterval) clearInterval(downloadDistInterval)
+      downloadDistInterval = null
       isDistSimulating.value = false
       message.success('多平台微端分发沙盘推演圆满成功！')
     }
