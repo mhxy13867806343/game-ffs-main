@@ -139,33 +139,30 @@
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <button
+        <div role="tablist" aria-label="秘传传授合同切换" @keydown="onViewTabKeydown" class="flex flex-wrap items-center gap-2">
+          <button role="tab" id="teachings-contract-tab-vol15" aria-controls="teachings-contract-panel-vol15" :aria-selected="teachingContractTab === 'vol15'" :tabindex="teachingContractTab === 'vol15' ? 0 : -1"
             type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border audit-choice"
             :class="teachingContractTab === 'vol15'
-              ? 'bg-teal-500 text-slate-950 border-teal-400 shadow-sm'
-              : 'bg-slate-900 text-gray-300 border-slate-700 hover:text-white'"
+              ? 'bg-teal-500 text-slate-950 border-teal-400 shadow-sm audit-choice--active' : 'bg-slate-900 text-gray-300 border-slate-700 hover:text-white'"
             @click="teachingContractTab = 'vol15'"
           >
             🥷 VOL.15 忍者真双持与五遁
           </button>
-          <button
+          <button role="tab" id="teachings-contract-tab-vol14" aria-controls="teachings-contract-panel-vol14" :aria-selected="teachingContractTab === 'vol14'" :tabindex="teachingContractTab === 'vol14' ? 0 : -1"
             type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border audit-choice"
             :class="teachingContractTab === 'vol14'
-              ? 'bg-purple-500 text-white border-purple-400 shadow-sm'
-              : 'bg-slate-900 text-gray-300 border-slate-700 hover:text-white'"
+              ? 'bg-purple-500 text-white border-purple-400 shadow-sm audit-choice--active' : 'bg-slate-900 text-gray-300 border-slate-700 hover:text-white'"
             @click="teachingContractTab = 'vol14'"
           >
             🔮 VOL.14 米西迪亚首版四课
           </button>
-          <button
+          <button role="tab" id="teachings-contract-tab-vol13" aria-controls="teachings-contract-panel-vol13" :aria-selected="teachingContractTab === 'vol13'" :tabindex="teachingContractTab === 'vol13' ? 0 : -1"
             type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border audit-choice"
             :class="teachingContractTab === 'vol13'
-              ? 'bg-amber-500 text-slate-950 border-amber-400 shadow-sm'
-              : 'bg-slate-900 text-gray-300 border-slate-700 hover:text-white'"
+              ? 'bg-amber-500 text-slate-950 border-amber-400 shadow-sm audit-choice--active' : 'bg-slate-900 text-gray-300 border-slate-700 hover:text-white'"
             @click="teachingContractTab = 'vol13'"
           >
             🛡️ VOL.13 勇者圣所双技合同
@@ -174,16 +171,16 @@
       </div>
 
       <!-- Tab 1: VOL.15 忍者真双持四武器白名单与五门永久忍术 -->
-      <div v-if="teachingContractTab === 'vol15'" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+      <div id="teachings-contract-panel-vol15" role="tabpanel" aria-labelledby="teachings-contract-tab-vol15" tabindex="0" v-if="teachingContractTab === 'vol15'" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-3">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between flex-wrap gap-x-3 gap-y-1">
             <span class="font-bold text-teal-300 text-sm">🗡️ 真双持首版 {{ ninjaAllowedDaggers.length }} 匕首白名单逐手独立结算模拟器</span>
             <span class="font-mono text-[11px] text-amber-300">与盾槽严格互斥 · 绝不两手相加打两次</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div>
-              <label class="text-gray-400 block mb-1">共同裸基础+非武攻击:</label>
-              <n-slider v-model:value="ninjaBaseNonWeaponAtk" :min="20" :max="200" :step="5" />
+              <span id="ninja-base-label" class="text-gray-400 block mb-1">共同裸基础+非武攻击:</span>
+              <n-slider id="teachings-ninja-base-non-weapon-atk" name="teachings-ninja-base-non-weapon-atk" v-control-id v-control-label="'共同裸基础+非武攻击'" v-model:value="ninjaBaseNonWeaponAtk" :min="20" :max="200" :step="5" />
               <div class="font-mono text-cyan-300 mt-0.5">{{ ninjaBaseNonWeaponAtk }} ATK</div>
             </div>
             <div>
@@ -241,7 +238,7 @@
         </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol15-dual-wield>
           <div class="font-bold text-teal-300 text-sm">🗡️ VOL.15 A.2 真双持首版四武器白名单与结算（原文展示）</div>
-          <div class="overflow-x-auto">
+          <div role="region" tabindex="0" aria-label="VOL.15 A.2 真双持首版四武器白名单与结算（原文展示）：武器 ID / 武器名称 / 攻击力 表格" class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-[11px]">
               <thead>
                 <tr class="text-teal-200 border-b border-slate-700">
@@ -298,7 +295,7 @@
         <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol15-five-arts-original>
           <div class="font-bold text-amber-300 text-sm">VOL.15 附录 A.3 五门永久忍术参数表（原文照录）</div>
           <div class="font-bold text-cyan-100 text-[11px]">A.3 五门永久忍术参数表</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div role="region" tabindex="0" aria-label="A.3 五门永久忍术参数表：技能 ID / 名称 / 元素 表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">技能 ID</th><th class="py-1 pr-2">名称</th><th class="py-1 pr-2">元素</th><th class="py-1 pr-2">目标范围</th><th class="py-1 pr-2">结算路由</th><th class="py-1 pr-2">威力</th><th class="py-1 pr-2">MP 消耗</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">tech_ninja_fire_art</td><td class="py-1 pr-2">火遁术</td><td class="py-1 pr-2">fire</td><td class="py-1 pr-2">单个存活敌方</td><td class="py-1 pr-2">专用 canonical 元素魔法</td><td class="py-1 pr-2">90</td><td class="py-1 pr-2">18</td></tr>
@@ -322,7 +319,7 @@
     <li><strong class="text-gray-100">入口</strong>：/vble/armory#vol04-vol15-dualwield-jobswitch-studio</li>
     <li><strong class="text-gray-100">对照细则、示例数据与未覆盖条款</strong>以《04_JOB_SYSTEM.md》<strong class="text-gray-100">§11</strong> 为官网文档的权威台账，避免在本卷重复维护两份清单。</li>
   </ul>
-  <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+  <div role="region" tabindex="0" aria-label="VOL.15 附录 A.4 门户站点推演台对照（原文照录）：本卷合同 / 官网推演台（v2.2.378） / 引擎隔离实现（文首 / A.1–A.3） 表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
     <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">本卷合同</th><th class="py-1 pr-2">官网推演台（v2.2.378）</th><th class="py-1 pr-2">引擎隔离实现（文首 / A.1–A.3）</th></tr></thead>
     <tbody>
       <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§3 / A.2 四武器白名单（2003 秘银匕首 10、2004 波刃匕首 24、2005 空气匕首 26、2053 短剑 7）</td><td class="py-1 pr-2"><strong class="text-gray-100">已对照</strong>：名称与攻击力一致；名单外单手武器与 2010（two_hand=true）作为拒绝样例</td><td class="py-1 pr-2">已作为首版政策实现</td></tr>
@@ -372,7 +369,7 @@
       <div class="text-gray-300 leading-relaxed pl-3">• 六个独立严格bool旗：ninja_teaching_v1_dual_wield、ninja_teaching_v1_fire/water/wind/earth/thunder。只有bool true已学，缺失/false/数字/文字/null/字典/数组均未学，不能用总flag开放任意技能。真实成功教学fresh export后一次合并六旗，其他raw字段保持；重复幂等，部分已学可在合法来源补齐。</div>
       <div class="text-gray-300 leading-relaxed pl-3">• <strong class="text-gray-100">本轮无战后补授。</strong> 已告别旧档没有六旗就保持未学，不据忍者解锁、胜利、族长证言、烟雾弹/晶核或卷轴倒推，不复活/留住老师。已学档照常保留；新周目按Story重置，无账号永久池。若需战后补授，要另定来源，不能藏进实现。</div>
       <div class="font-bold text-emerald-300 text-sm">3. 真双持首版：明确四武器名单（候选）</div>
-      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+      <div role="region" tabindex="0" aria-label="3. 真双持首版：明确四武器名单（候选）：ID / 武器 / 现攻击 表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
         <thead><tr class="text-emerald-200 border-b border-slate-700"><th class="py-1 pr-2">ID</th><th class="py-1 pr-2">武器</th><th class="py-1 pr-2">现攻击</th><th class="py-1 pr-2">该手命中属性／现有被动</th></tr></thead>
         <tbody>
           <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">2003</td><td class="py-1 pr-2">秘银匕首</td><td class="py-1 pr-2">10</td><td class="py-1 pr-2">无属性</td></tr>
@@ -393,7 +390,7 @@
       <div class="text-gray-300 leading-relaxed pl-3">• 固定同一原目标；主手MISS且双方仍有效可出副手。目标首击已死，或施术者反弹/死亡被动倒地、不能行动、资格或装备计划失效时，停副手，不换另一敌人、不伪造0伤hit凑两击。胜负/死亡回调先正常处理。</div>
       <div class="text-gray-300 leading-relaxed pl-3">• 非普攻命令（含英灵技/双刃/忍术）、反击、混乱攻击不自动双击；仅沿原主手主动效果，副手不提供第二套技能攻击或元素。后续扩展需独立合同。</div>
       <div class="font-bold text-emerald-300 text-sm">4. 五门永久术完整参数（候选）</div>
-      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+      <div role="region" tabindex="0" aria-label="4. 五门永久术完整参数（候选）：新ID / 名称 / 元素 表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
         <thead><tr class="text-emerald-200 border-b border-slate-700"><th class="py-1 pr-2">新ID</th><th class="py-1 pr-2">名称</th><th class="py-1 pr-2">元素</th><th class="py-1 pr-2">目标</th><th class="py-1 pr-2">结算</th><th class="py-1 pr-2">威力</th><th class="py-1 pr-2">每次MP</th></tr></thead>
         <tbody>
           <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">tech_ninja_fire_art</td><td class="py-1 pr-2">火遁术</td><td class="py-1 pr-2">fire</td><td class="py-1 pr-2">单个存活敌方</td><td class="py-1 pr-2">元素魔法</td><td class="py-1 pr-2">90</td><td class="py-1 pr-2">18</td></tr>
@@ -430,7 +427,7 @@
         </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol15-teaching-entry-original>
           <div class="font-bold text-teal-300 text-sm">VOL.15 附录 A.1 授课入口、窗口与六个严格布尔旗（原文照录）</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div role="region" tabindex="0" aria-label="VOL.15 附录 A.1 授课入口、窗口与六个严格布尔旗（原文照录）：项目 / 合同规定 表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">项目</th><th class="py-1 pr-2">合同规定</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">真实导师与坐标</td><td class="py-1 pr-2">shadow_isle / 节点 RenWu / npc_i_gekkoh (640, 400)</td></tr>
@@ -455,8 +452,8 @@
             <button type="button" class="px-2 py-0.5 rounded border cursor-pointer border-slate-600 bg-slate-900 text-gray-200" @click="teach15Msg = '离开：取消，直接返回，不触发原剧情推进'">离开</button>
           </div>
           <div class="font-mono text-teal-100" data-teach15-msg>{{ teach15Msg }}</div>
-          <div class="flex flex-wrap gap-1.5">
-            <button v-for="v in teach15Vals" :key="v.label" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="teach15Val === v.label ? 'bg-teal-300 text-slate-950 border-teal-200 font-bold' : 'bg-slate-900 text-gray-200 border-slate-600'" @click="teach15Val = v.label">旗值 {{ v.label }}</button>
+          <div role="group" aria-label="旗值选择" class="flex flex-wrap gap-1.5">
+            <button :aria-pressed="teach15Val === v.label" v-for="v in teach15Vals" :key="v.label" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="teach15Val === v.label ? 'bg-teal-300 text-slate-950 border-teal-200 font-bold' : 'bg-slate-900 text-gray-200 border-slate-600'" @click="teach15Val = v.label">旗值 {{ v.label }}</button>
           </div>
           <div class="font-mono text-white" data-teach15-flag>{{ teach15FlagText }}</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 font-mono text-[11px] text-gray-300" data-teach15-flags>
@@ -467,7 +464,7 @@
 </div>
 
       <!-- Tab 2: VOL.14 米西迪亚首版四课合同 -->
-      <div v-else-if="teachingContractTab === 'vol14'" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs" data-vol14-four-courses>
+      <div id="teachings-contract-panel-vol14" role="tabpanel" aria-labelledby="teachings-contract-tab-vol14" tabindex="0" v-else-if="teachingContractTab === 'vol14'" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs" data-vol14-four-courses>
         <div class="md:col-span-3 p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol14-header-status-original>
             <div class="font-bold text-cyan-100 text-[11px]">2026-10-18 九课当前状态</div>
             <div class="text-gray-300 leading-relaxed">剩余五课整包已获实际批准并实现及必要隔离验证；当前为九课，不再只四课。见MYSIDIA_REMAINING_FIVE_CONTRACT_2026-10-18.md顶部闭合与docs/verification/mysidia-five；下文四课参数/渠道与旧证据保持历史，新五未改旧四定义。</div>
@@ -483,7 +480,7 @@
         <div class="md:col-span-3 p-3 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2" data-vol14-a1-table>
           <div class="font-bold text-violet-300 text-sm">📜 VOL.14 A.1 首版四课与三位导师绑定总表（原文展示）</div>
           <div class="text-gray-400 italic">本附录仅对正文已批准并实现的合同条款做结构化速查整理，不修改任何既有法术 ID、价格、MP、分档或保存代际。</div>
-          <div class="overflow-x-auto">
+          <div role="region" tabindex="0" aria-label="导师 NPC ID / 地图 / 新增教材 表格" class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-[11px]">
               <thead>
                 <tr class="text-violet-200 border-b border-slate-700">
@@ -507,7 +504,7 @@
         </div>
         <div class="md:col-span-3 p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol14-a1-original>
             <div class="font-bold text-cyan-100 text-[11px]">A.1 首版已接通四课与三位导师绑定总表</div>
-            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <div role="region" tabindex="0" aria-label="A.1 首版已接通四课与三位导师绑定总表：导师 NPC ID / 所在地图 / 新增可购教材 (magic_id) 表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
               <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">导师 NPC ID</th><th class="py-1 pr-2">所在地图</th><th class="py-1 pr-2">新增可购教材 (magic_id)</th><th class="py-1 pr-2">既有基础货架 / 功能（保留）</th><th class="py-1 pr-2">正式价格 / MP / 阶位</th><th class="py-1 pr-2">实际使用体系 (magic_type)</th><th class="py-1 pr-2">原渠道保留</th></tr></thead>
               <tbody>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">npc_my_white（白眉）</td><td class="py-1 pr-2">mysidia</td><td class="py-1 pr-2">curaga（大回复）<br>mirage_holy（神圣）</td><td class="py-1 pr-2">cure、esuna</td><td class="py-1 pr-2">300 G / 20 MP / 3 阶<br>45,000 G / 45 MP / 5 阶</td><td class="py-1 pr-2">白魔法</td><td class="py-1 pr-2">精灵之里白店 / 幻影后店白系</td></tr>
@@ -571,7 +568,7 @@
         </div>
         <div class="md:col-span-3 p-4 rounded-xl bg-slate-950/85 border border-violet-500/25 space-y-2" data-vol14-purchase-flow>
           <div class="font-bold text-violet-200 text-sm">🔀 A.2 教材购买与共享资格事务流程图（原文照录）</div>
-          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+          <pre role="region" tabindex="0" aria-label="VOL.14 A.2 教材购买与共享资格事务流程图" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
     A["玩家在真实地图与导师 NPC 实际交互"] --&gt; B{"真实地图 + 真实 NPC + 有效访问上下文?"}
     B -- 否 --&gt; X1["拒绝打开或拒绝购买 (不写学习记录)"]
     B -- 是 --&gt; C["打开对应单系商店货架"]
@@ -584,7 +581,7 @@
     G -- 否 --&gt; X4["回滚 SAVEPOINT + 钱包补偿"]
     G -- 是 --&gt; H["提交事务; 其余 active=1 同伴写入 character_magic 缓存 (允许读取目录时补齐)"]</pre>
           <div class="font-bold text-violet-200 text-sm pt-1">📋 A.3 合同边界与禁止项速查（原文展示）</div>
-          <div class="overflow-x-auto">
+          <div role="region" tabindex="0" aria-label="A.3 合同边界与禁止项速查（原文展示）：维度 / 合同规定 表格" class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-[11px]">
               <thead>
                 <tr class="text-violet-200 border-b border-slate-700">
@@ -654,7 +651,7 @@
       <div class="text-gray-300 leading-relaxed">现行 <code>game/world/NPC_GUIDE.md:315–317</code> 与旧规范 <code>news-world/olds-world/NPC_GUIDE.md:290–292</code> 都列白、黑、时空共9门课程。实施前白眉只售cure/esuna，黑袍导师只售fire/hail；星术师只记录观测。现已按下表接通4课，原审计记录保留为实施前快照。三位NPC已经存在，不需新画人物或新建城市。</div>
       <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">真人已选择首版4门已有正式身份，保持现价/效果/共享教材与使用规则，本次已明确批准新增密西迪亚真实来源；其余5门保持未开课。</strong> 这不是9门课程已经实现。未开5门如将来恢复，应先补逐项效果与数值方案，不以近似术替换。以下价/MP都是现有源值，没有新拟数值，也未查询任何玩家的已购状态。</div>
       <div class="font-bold text-emerald-300 text-sm">2. 九门术逐项清单</div>
-      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+      <div role="region" tabindex="0" aria-label="2. 九门术逐项清单：规范课程 / 当前正式身份 / 已有价格/MP/分档 表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
         <thead><tr class="text-emerald-200 border-b border-slate-700"><th class="py-1 pr-2">规范课程</th><th class="py-1 pr-2">当前正式身份</th><th class="py-1 pr-2">已有价格/MP/分档</th><th class="py-1 pr-2">现有来源与首版边界</th></tr></thead>
         <tbody>
           <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">大回复 Curaga</td><td class="py-1 pr-2"><code>curaga</code></td><td class="py-1 pr-2">300G / 20MP / <strong class="text-gray-100">3阶</strong></td><td class="py-1 pr-2">精灵之里白店已有。保其原身份，不因规范写5–6阶就升级数值。</td></tr>
@@ -670,7 +667,7 @@
       </table></div>
       <div class="text-gray-300 leading-relaxed">4门正式定义和9项来源详见mysidia-courses/catalog.json，原件逐字段已对照正式JSON。没有把法术分档、角色等级与JLV混为一谈；job_magic.learn_level虽有初始化记录，现无实际学习门槛消费者。当前49职业不是旧规范48职完成率。</div>
       <div class="font-bold text-emerald-300 text-sm">3. 已选课程分配（已实现并隔离验证）</div>
-      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+      <div role="region" tabindex="0" aria-label="3. 已选课程分配（已实现并隔离验证）：NPC/地图 / 首版4门建议 / 保留现有内容 表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
         <thead><tr class="text-emerald-200 border-b border-slate-700"><th class="py-1 pr-2">NPC/地图</th><th class="py-1 pr-2">首版4门建议</th><th class="py-1 pr-2">保留现有内容</th></tr></thead>
         <tbody>
           <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">白眉 <code>npc_my_white</code> / mysidia</td><td class="py-1 pr-2">大回复、神圣</td><td class="py-1 pr-2">cure/esuna基础货架</td></tr>
@@ -701,7 +698,7 @@
             <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/TeachingsView.vue（mysidiaFourCourses）</li>
           </ul>
           <div class="font-bold text-cyan-100 text-[11px]">9.1 已实现（官网展示）</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div role="region" tabindex="0" aria-label="9.1 已实现（官网展示）：合同 / 官网行为 / 说明 表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">A.1 三位导师与四课</td><td class="py-1 pr-2">三张卡：npc_my_white / mysidia 新增 curaga（大回复）、mirage_holy（神圣），标价 300G·20MP·3 阶 / 45,000G·45MP·5 阶，保留 cure / esuna；npc_my_black / mysidia 新增 mirage_flare（核爆），45,000G·45MP·5 阶，保留 fire / hail；npc_my_time / mysidia_observatory 新增 mirage_meteor（陨石），60,000G·60MP·5 阶，沿现黑系（magic_type=1），保留观测线索与原对白</td><td class="py-1 pr-2">现于 VOL.14 页签上方按 A.1 原文加三位导师四课总表；ID、地图、价 / MP / 阶与使用体系可对上 A.1</td></tr>
@@ -709,7 +706,7 @@
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">9.2 未纳入或不得误读</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div role="region" tabindex="0" aria-label="9.2 未纳入或不得误读：对象 / 出处 / 当前状态 表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">完整购买事务、价格只读正式 SQL、service.prices 不得另立学费</td><td class="py-1 pr-2">§4、A.2、A.3</td><td class="py-1 pr-2">页签下方有钱包滑杆、来源 / 失败勾选与购买按钮的事务展示台，价格取 A.1 正式价格；仍非商店或钱包运行时；现于 VOL.14 页签末尾按 A.2 mermaid 源码原文照录教材购买与共享资格事务流程图，并按 A.3 原文加合同边界与禁止项速查表</td></tr>
@@ -719,7 +716,7 @@
           </table></div>
           <div class="text-gray-300 leading-relaxed">正文与 docs 索引对「密西迪亚 / 米西迪亚」用字并不完全一致，此处只记录，不统一译名。</div>
           <div class="font-bold text-cyan-100 text-[11px]">9.3 门户展示验收对照</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div role="region" tabindex="0" aria-label="9.3 门户展示验收对照：编号 / 验收项 / 判定方式（针对官网四课页签，不是引擎，亦不覆盖其余五课） 表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网四课页签，不是引擎，亦不覆盖其余五课）</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">MYS-PORTAL-01</td><td class="py-1 pr-2">三导师、四 magic_id 与价 / MP / 阶可对上 A.1</td><td class="py-1 pr-2">可见三张卡及上列字段，不以卡片改写总表</td></tr>
@@ -731,7 +728,7 @@
       </div>
 
       <!-- Tab 3: VOL.13 勇者圣所双技合同 -->
-      <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs" data-vol13-skills>
+      <div id="teachings-contract-panel-vol13" role="tabpanel" aria-labelledby="teachings-contract-tab-vol13" tabindex="0" v-else class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs" data-vol13-skills>
         <div class="md:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol13-header-status-original>
           <div class="font-bold text-violet-300 text-sm">📜 VOL.13 文首状态（原文照录）</div>
           <div class="text-gray-300 leading-relaxed">状态：真人已明确批准<strong class="text-gray-100">当前档全队共享、跨职业仅两术＋第4节完整方案并进入实现</strong>，本轮已完成。清单核源起点2c34093d，实施起点ddcf5e1c；下方实施前事实保留为设计依据。必要隔离验证已运行，无自然剧情/遭遇/Boss或真人存档操作，主线暂停和累计16场边界不变。</div>
@@ -801,13 +798,13 @@
         </div>
         <div class="md:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-emerald-500/25 space-y-2 text-xs">
           <div class="font-bold text-emerald-200 text-sm">🛡️ 舍身掩护 (Cover) 战斗拦截推演</div>
-          <div class="flex flex-wrap gap-1.5 items-center">
+          <div role="group" aria-label="掩护目标" class="flex flex-wrap gap-1.5 items-center">
             <span class="text-gray-400">掩护目标：</span>
-            <button v-for="t in covTargets" :key="t" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="covTarget === t ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="covTarget = t">{{ t }}</button>
+            <button :aria-pressed="covTarget === t" v-for="t in covTargets" :key="t" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="covTarget === t ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="covTarget = t">{{ t }}</button>
           </div>
-          <div class="flex flex-wrap gap-1.5 items-center">
+          <div role="group" aria-label="施术者状态" class="flex flex-wrap gap-1.5 items-center">
             <span class="text-gray-400">施术者状态：</span>
-            <button v-for="t in covCasterStates" :key="t" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="covCaster === t ? 'bg-cyan-500 text-slate-950 border-cyan-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="covCaster = t">{{ t }}</button>
+            <button :aria-pressed="covCaster === t" v-for="t in covCasterStates" :key="t" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="covCaster === t ? 'bg-cyan-500 text-slate-950 border-cyan-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="covCaster = t">{{ t }}</button>
           </div>
           <div class="flex flex-wrap gap-1.5">
             <button type="button" class="px-2 py-0.5 rounded border border-emerald-500/50 bg-emerald-900/40 text-emerald-100 cursor-pointer" @click="covCast">施放舍身掩护（0 MP，正常一次行动）</button>
@@ -825,7 +822,7 @@
         </div>
         <div class="md:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-amber-500/25 space-y-2" data-vol13-teaching-flow-graph>
           <div class="font-bold text-amber-200 text-sm">🔀 A.2 授课资格判定流程图（原文照录）</div>
-          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+          <pre role="region" tabindex="0" aria-label="VOL.13 A.2 授课资格判定流程图" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
     A["玩家与 npc_o_ghost_hero 交互"] --&gt; B{"真实 NPC + old_kingdom_tomb + 近距?"}
     B -- 否 --&gt; X1["拒绝: 不授课"]
     B -- 是 --&gt; C{"ch08_knight_returns 已 COMPLETED?"}
@@ -843,7 +840,7 @@
           <div class="font-bold text-amber-200 text-sm">VOL.13 附录 A.3 学习记录取值真值表 与 A.4 存档与周目边界（原文照录）</div>
           <div class="text-gray-400 italic">本附录只把上文第 4–6 节已批准并实现的规则整理成可快速查阅的形式，不新增产品规则、不改动任何参数。</div>
           <div class="font-bold text-cyan-100 text-[11px]">A.3 学习记录取值真值表</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div role="region" tabindex="0" aria-label="A.3 学习记录取值真值表：旗存储值 / 是否视为已掌握 表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">旗存储值</th><th class="py-1 pr-2">是否视为已掌握</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">true（bool）</td><td class="py-1 pr-2">✔</td></tr>
@@ -855,7 +852,7 @@
             </tbody></table></div>
           <div class="text-gray-300">整份 Story.flags 不是字典时：视为空表（全部未学），不继承上一档权限。</div>
           <div class="font-bold text-cyan-100 text-[11px]">A.4 存档与周目边界</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div role="region" tabindex="0" aria-label="A.4 存档与周目边界：场景 / 结果 表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">场景</th><th class="py-1 pr-2">结果</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">同一存档内后加入 / 重返队伍的角色</td><td class="py-1 pr-2">读取同一资格，可用</td></tr>
@@ -868,7 +865,7 @@
         </div>
         <div class="md:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-amber-500/25 space-y-2" data-vol13-skill-params-original>
           <div class="font-bold text-amber-300 text-sm">VOL.13 附录 A.1 两项战技参数与 A.5 明确不在范围内（原文照录）</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div role="region" tabindex="0" aria-label="VOL.13 附录 A.1 两项战技参数与 A.5 明确不在范围内（原文照录）：项目 / 舍身掩护 (Cover) / 圣光斩 表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">项目</th><th class="py-1 pr-2">舍身掩护 (Cover)</th><th class="py-1 pr-2">圣光斩</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">技能 ID</td><td class="py-1 pr-2">tech_knight_cover_ally（复用，不新建）</td><td class="py-1 pr-2">tech_hero_holy_slash（新增）</td></tr>
@@ -919,7 +916,7 @@
       <div class="text-gray-300 leading-relaxed"><code>game/world/NPC_GUIDE.md:291</code>写远古英雄英灵传授“舍身掩护(Cover)与圣光斩”。真实NPC为<code>npc_o_ghost_hero</code>，节点AncientSpirit，在old_kingdom_tomb、局部位置(352,592)，复用现有纹理，没有独立“英灵圣所”地图。现有大陆遗都入口(920,480)，ToTomb入陵要ch08_ruined_kingdom完成；皇家藏室是另一扇门，不能误加藏室开启前置。现service.kind=royal_spirit，dispatcher只调用<code>OldKingdomResidents.claim_crest()</code>后显示反馈。</div>
       <div class="text-gray-300 leading-relaxed">现有实现是<strong class="text-gray-100">旧徽章赠礼</strong>：原节拍<code>ch08_knight_returns</code>必须COMPLETED，item_id=2045、amount=1、领取旗<code>npc_o_knight_crest_received</code>；容量不足保留补领机会。这个旗、徽章持有、胜利或旧目标完成均不是两术的学习记录。不得为验证教学重新自然战胜占领军或推进节拍。</div>
       <div class="font-bold text-emerald-300 text-sm">2. 两术逐项源审现状（实施前）</div>
-      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+      <div role="region" tabindex="0" aria-label="2. 两术逐项源审现状（实施前）：规格名称 / 源身份与获得方式 / 实际消费者与缺口 表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
         <thead><tr class="text-emerald-200 border-b border-slate-700"><th class="py-1 pr-2">规格名称</th><th class="py-1 pr-2">源身份与获得方式</th><th class="py-1 pr-2">实际消费者与缺口</th></tr></thead>
         <tbody>
           <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">Cover／舍身掩护</td><td class="py-1 pr-2">最近正式技能<code>tech_knight_cover_ally</code>，显示“守护换位”，knight/JLV1，defense/basic</td><td class="py-1 pr-2">当前选存活友方，写covering_index；可行动且在地面的施术者替目标承受下一次可拦截单体攻击，触发后清索引。没有低HP门槛；现目标解析也接受自身但不会实际拦截自己。不是NPC已传授。</td></tr>
@@ -954,7 +951,7 @@
             <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/TeachingsView.vue（VOL.13 页签为静态文案，无独立数据表）</li>
           </ul>
           <div class="font-bold text-cyan-100 text-[11px]">8.1 已实现（官网展示）</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div role="region" tabindex="0" aria-label="8.1 已实现（官网展示）：合同 / 官网行为 / 说明 表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">A.1 舍身掩护</td><td class="py-1 pr-2">卡片写：指定一名其他存活同伴，0 MP，正常一次行动，无低 HP 门槛；替目标承受下一次可拦截单体攻击后清除；无额外减伤；战斗中 covering_index 为临时状态，不写存档</td><td class="py-1 pr-2">与 A.1 / A.4 方向一致。卡题把学习旗 hero_teaching_v1_cover 写在名称旁，<strong class="text-gray-100">技能 ID 仍是</strong> tech_knight_cover_ally（复用，不新建），不得把旗名当成技能 ID</td></tr>
@@ -963,7 +960,7 @@
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">8.2 未纳入或不得误读</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div role="region" tabindex="0" aria-label="8.2 未纳入或不得误读：对象 / 出处 / 当前状态 表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">授课资格、徽章赠礼独立、全队共享与周目重置</td><td class="py-1 pr-2">§4、A.2、A.4</td><td class="py-1 pr-2">页签底部有条件勾选与交互 / 存档按钮的展示台；仍非授课或存档运行时。不可用 caller 字典、道具 2045 或旧领取旗替代授课的规则仍以正文为准；现于 VOL.13 页签末尾按 A.2 mermaid 源码原文照录授课资格判定流程图；A.2 流程图之后按附录 A.3 / A.4 原文照录学习记录取值真值表与存档与周目边界表</td></tr>
@@ -972,7 +969,7 @@
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">8.3 门户展示验收对照</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div role="region" tabindex="0" aria-label="8.3 门户展示验收对照：编号 / 验收项 / 判定方式（针对官网双技页签，不是引擎，亦不关闭 WLD-C02） 表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网双技页签，不是引擎，亦不关闭 WLD-C02）</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">HRO-PORTAL-01</td><td class="py-1 pr-2">两术目标、0 MP、1.45x 与不叠算圣属性可对上 A.1</td><td class="py-1 pr-2">可见两张说明卡；学习旗与技能 ID 按上表区分</td></tr>
@@ -985,15 +982,14 @@
     </div>
 
     <!-- 交互式研习台切换 Tabs -->
-    <div class="flex items-center gap-2 border-b border-slate-800 pb-2 overflow-x-auto scrollbar-none">
-      <button
+    <div role="tablist" aria-label="秘传绝技研习台切换" @keydown="onViewTabKeydown" class="flex items-center gap-2 border-b border-slate-800 pb-2 overflow-x-auto scrollbar-none audit-main-tabs">
+      <button role="tab" :id="'teachings-main-tab-' + tab.key" :aria-controls="tab.key === 'mysidia_fusion' ? 'mysidia-fusion-studio' : tab.key === 'mentor_trial' ? 'mentor-trial-studio' : 'teachings-main-panel-' + tab.key" :aria-selected="activeViewTab === tab.key" :tabindex="activeViewTab === tab.key ? 0 : -1"
         v-for="tab in tabList"
         :key="tab.key"
         type="button"
-        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap"
+        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap audit-choice"
         :class="activeViewTab === tab.key
-          ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold shadow-[0_0_15px_rgba(6,182,212,0.35)]'
-          : 'bg-slate-900 text-gray-300 hover:bg-slate-800 hover:text-white border border-slate-800'"
+          ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold shadow-[0_0_15px_rgba(6,182,212,0.35)] audit-choice--active' : 'bg-slate-900 text-gray-300 hover:bg-slate-800 hover:text-white border border-slate-800'"
         @click="activeViewTab = tab.key"
       >
         <span>{{ tab.icon }}</span>
@@ -1008,9 +1004,9 @@
     </div>
 
     <!-- 视图 1: 秘传绝技卡片全典 -->
-    <div v-if="activeViewTab === 'catalog'" class="space-y-6">
+    <div id="teachings-main-panel-catalog" role="tabpanel" aria-labelledby="teachings-main-tab-catalog" tabindex="0" v-if="activeViewTab === 'catalog'" class="space-y-6">
       <!-- 分类筛选器 -->
-      <div class="flex flex-wrap gap-2 justify-center" role="group" aria-label="秘传绝技分类">
+      <div ref="categoryFilterRef" class="flex flex-wrap gap-2 justify-center" role="group" aria-label="秘传绝技分类">
         <n-button
           v-for="cat in categories"
           :key="cat.id"
@@ -1034,7 +1030,7 @@
           class="border border-slate-700/60 bg-[#121626]/90 rounded-xl transition-all duration-300 hover:border-cyan-500/50"
         >
           <template #header>
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between flex-wrap gap-2">
               <span class="text-base font-bold text-cyan-300">{{ tech.name }}</span>
               <n-tag size="small" :type="getTagType(tech.category)">
                 {{ tech.categoryName }}
@@ -1081,7 +1077,7 @@
             </div>
 
             <!-- 研习模拟入口与独立详单跳转 -->
-            <div class="pt-2 flex items-center justify-between">
+            <div class="pt-2 flex items-center justify-between flex-wrap gap-2">
               <router-link custom :to="'/vble/teachings/' + tech.id" v-slot="{ href, navigate, isExactActive }">
                 <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" type="warning" round secondary class="shadow-sm vble-nav-link">
                   <template #icon><span>📖</span></template>
@@ -1095,10 +1091,14 @@
           </div>
         </n-card>
       </div>
+      <div v-if="!filteredTeachings.length" class="audit-empty p-6 text-center rounded-xl border border-slate-700 text-sm space-y-3" role="status">
+        <p>该分类下暂无秘传绝技</p>
+        <button type="button" class="audit-reset px-3 py-1.5 rounded-lg border cursor-pointer" @click="resetTeachingCategory">显示全部秘传绝技</button>
+      </div>
     </div>
 
     <!-- 视图 2: 青魔法魔物捕获与拟态图鉴沙盘 -->
-    <div v-if="activeViewTab === 'bluemagic_matrix'" class="space-y-6">
+    <div id="teachings-main-panel-bluemagic_matrix" role="tabpanel" aria-labelledby="teachings-main-tab-bluemagic_matrix" tabindex="0" v-if="activeViewTab === 'bluemagic_matrix'" class="space-y-6">
       <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
@@ -1151,7 +1151,7 @@
     </div>
 
     <!-- 🎯 视图 3: 青魔法实战受击领悟与魔兽使操纵推演工坊 (Interactive Learning & Beast Control Studio) -->
-    <div v-if="activeViewTab === 'learning_lab'" class="space-y-6">
+    <div id="teachings-main-panel-learning_lab" role="tabpanel" aria-labelledby="teachings-main-tab-learning_lab" tabindex="0" v-if="activeViewTab === 'learning_lab'" class="space-y-6">
       <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-slate-950 via-teal-950/30 to-slate-950 border border-teal-500/50 shadow-2xl space-y-6 relative overflow-hidden">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-teal-900/40 pb-3">
           <div>
@@ -1183,8 +1183,8 @@
             <div class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
               <span>1️⃣</span> 遭遇野外魔物与拟态目标 (Target Monster)
             </div>
-            <div class="space-y-2">
-              <button
+            <div role="group" aria-label="遭遇野外魔物与拟态目标" class="space-y-2">
+              <button :aria-pressed="selectedLearnTargetId === target.id"
                 v-for="target in learningTargets"
                 :key="target.id"
                 type="button"
@@ -1223,10 +1223,10 @@
                   Lv.{{ mageLevel }} {{ mageLevel % 5 === 0 ? '(5的倍数)' : '' }}
                 </span>
               </div>
-              <n-slider v-model:value="mageLevel" :min="1" :max="99" :step="1" />
-              <div class="flex justify-between text-[10px] text-gray-500 font-mono">
-                <span class="cursor-pointer text-cyan-400" @click="mageLevel = 25">快速设为 Lv.25</span>
-                <span class="cursor-pointer text-cyan-400" @click="mageLevel = 28">设为 Lv.28 (避开5倍数)</span>
+              <n-slider id="teachings-mage-level" name="teachings-mage-level" v-control-id v-control-label="'角色当前等级 (Level)'" v-model:value="mageLevel" :min="1" :max="99" :step="1" />
+              <div class="flex justify-between text-[10px] text-gray-500 font-mono flex-wrap gap-2">
+                <button type="button" class="cursor-pointer text-cyan-400 audit-inline-button" @click="mageLevel = 25">快速设为 Lv.25</button>
+                <button type="button" class="cursor-pointer text-cyan-400 audit-inline-button" @click="mageLevel = 28">设为 Lv.28 (避开5倍数)</button>
               </div>
             </div>
 
@@ -1238,18 +1238,18 @@
                   {{ mageHp }} / {{ mageMaxHp }}
                 </span>
               </div>
-              <n-slider v-model:value="mageHp" :min="100" :max="mageMaxHp" :step="100" />
+              <n-slider id="teachings-mage-hp" name="teachings-mage-hp" v-control-id v-control-label="'当前生命值 (HP / Max HP)'" v-model:value="mageHp" :min="100" :max="mageMaxHp" :step="100" />
             </div>
 
             <!-- 关键前置开关 -->
             <div class="pt-2 border-t border-slate-800 space-y-2 text-xs">
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">已配备【学习 (Learning)】被动:</span>
-                <n-switch v-model:value="hasLearningPassive" size="small" />
+                <n-switch id="teachings-has-learning-passive" name="teachings-has-learning-passive" v-control-id aria-label="已配备【学习 (Learning)】被动" v-model:value="hasLearningPassive" size="small" />
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">魔兽使已成功【操纵 (Control)】魔物:</span>
-                <n-switch v-model:value="beastControlSuccess" size="small" />
+                <n-switch id="teachings-beast-control-success" name="teachings-beast-control-success" v-control-id aria-label="魔兽使已成功【操纵 (Control)】魔物" v-model:value="beastControlSuccess" size="small" />
               </div>
             </div>
 
@@ -1281,7 +1281,7 @@
             </div>
 
             <!-- 即时演算日志流 -->
-            <div class="space-y-1.5 flex-1 min-h-[140px] max-h-[180px] overflow-y-auto custom-scrollbar p-2 bg-slate-900/90 rounded border border-slate-800 text-[11px] font-mono">
+            <div role="region" tabindex="0" aria-label="青魔法领悟日志" class="space-y-1.5 flex-1 min-h-[140px] max-h-[180px] overflow-y-auto custom-scrollbar p-2 bg-slate-900/90 rounded border border-slate-800 text-[11px] font-mono">
               <div v-for="(log, idx) in learningLogs" :key="idx" class="p-1 rounded leading-relaxed border-l-2" :class="getLearnLogClass(log)">
                 {{ log }}
               </div>
@@ -1300,7 +1300,7 @@
     </div>
 
     <!-- 视图 3: 绝技伤害与实战演练台 -->
-    <div v-if="activeViewTab === 'simulator'" class="space-y-6">
+    <div id="teachings-main-panel-simulator" role="tabpanel" aria-labelledby="teachings-main-tab-simulator" tabindex="0" v-if="activeViewTab === 'simulator'" class="space-y-6">
       <div class="p-5 bg-[#121626]/90 border border-slate-700/60 rounded-xl space-y-6">
         <div class="border-b border-slate-800 pb-3 flex items-center justify-between">
           <div>
@@ -1510,7 +1510,7 @@
     </div>
 
     <!-- 视图 5: 米西迪亚太古白黑双魔禁术极化融合与导师传承工坊 -->
-    <div v-if="activeViewTab === 'mysidia_fusion'" id="mysidia-fusion-studio" class="space-y-6">
+    <div role="tabpanel" aria-labelledby="teachings-main-tab-mysidia_fusion" tabindex="0" v-if="activeViewTab === 'mysidia_fusion'" id="mysidia-fusion-studio" class="space-y-6">
       <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#0c1024] via-[#101935] to-[#1a1236] border border-cyan-500/40 shadow-[0_0_40px_rgba(6,182,212,0.18)] space-y-6">
         <!-- 头部导言 -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-cyan-500/30 pb-5">
@@ -1546,17 +1546,17 @@
 
         <!-- 导师位格选择台 -->
         <div class="space-y-3">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between flex-wrap gap-1">
             <span class="text-xs font-bold text-cyan-300 flex items-center gap-1.5 uppercase tracking-wider">
               <span>🧙‍♂️</span> 传承导师位格选择 (Choose Mysidia Archmagus)
             </span>
             <span class="text-xs font-mono text-gray-400">当前导师：{{ currentMentor.name }} ({{ currentMentor.title }})</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div
+          <div role="group" aria-label="传承导师位格选择" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <button type="button" :aria-pressed="selectedMentorId === mentor.id"
               v-for="mentor in mentorList"
               :key="mentor.id"
-              class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
+              class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden audit-card-button w-full text-left block"
               :class="selectedMentorId === mentor.id
                 ? 'bg-cyan-950/40 border-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.3)] ring-1 ring-cyan-400'
                 : 'bg-slate-900/70 border-slate-800 hover:border-slate-700'"
@@ -1577,7 +1577,7 @@
                   </div>
                 </div>
               </div>
-            </div>
+            </button>
           </div>
         </div>
 
@@ -1792,7 +1792,7 @@
               </span>
               <span class="text-gray-500 text-[11px]">最新 {{ fusionLogs.length }} 条记录</span>
             </div>
-            <div class="flex-1 bg-slate-900/90 p-3 rounded-lg border border-slate-800/80 font-mono text-[11px] space-y-1.5 max-h-48 overflow-y-auto">
+            <div role="region" tabindex="0" aria-label="禁术极化推演日志" class="flex-1 bg-slate-900/90 p-3 rounded-lg border border-slate-800/80 font-mono text-[11px] space-y-1.5 max-h-48 overflow-y-auto">
               <div
                 v-for="(log, idx) in fusionLogs"
                 :key="idx"
@@ -1808,7 +1808,7 @@
     </div>
 
     <!-- 视图：太古导师试炼、青魔法基因烙印与技能导师传授工坊 (v2.2.286) -->
-    <div v-if="activeViewTab === 'mentor_trial'" id="mentor-trial-studio" class="space-y-6">
+    <div role="tabpanel" aria-labelledby="teachings-main-tab-mentor_trial" tabindex="0" v-if="activeViewTab === 'mentor_trial'" id="mentor-trial-studio" class="space-y-6">
       <!-- 顶部功能横幅 -->
       <div class="p-6 rounded-2xl bg-gradient-to-r from-cyan-950/70 via-slate-900/90 to-purple-950/70 border border-cyan-500/40 shadow-[0_0_35px_rgba(6,182,212,0.18)] relative overflow-hidden">
         <div class="absolute -right-16 -top-16 w-56 h-56 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -1847,11 +1847,11 @@
           </div>
           <span class="text-xs text-gray-400">选择当前指导修行的导师门派以继承专属宗师秘传</span>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div
+        <div role="group" aria-label="太古导师试炼导师选择" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <button type="button" :aria-pressed="selectedTrialMentorId === m.id"
             v-for="m in mentorArchetypesList"
             :key="m.id"
-            class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
+            class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden audit-card-button w-full text-left block"
             :class="selectedTrialMentorId === m.id ? `${m.color} ring-2 ring-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.3)]` : 'border-slate-800 bg-slate-950/60 hover:border-slate-700'"
             @click="selectedTrialMentorId = m.id"
           >
@@ -1863,7 +1863,7 @@
             </div>
             <div class="font-bold text-sm text-white mb-1">{{ m.name }}</div>
             <p class="text-xs text-gray-400 leading-snug">{{ m.desc }}</p>
-          </div>
+          </button>
         </div>
       </div>
 
@@ -1885,7 +1885,7 @@
                 <span>导师心境契合度 (Mentor Affinity)</span>
                 <span class="font-mono font-bold text-cyan-400">{{ mentorAffinity }}%</span>
               </div>
-              <n-slider v-model:value="mentorAffinity" :min="10" :max="100" :step="1" />
+              <n-slider id="teachings-mentor-affinity" name="teachings-mentor-affinity" v-control-id v-control-label="'导师心境契合度 (Mentor Affinity)'" v-model:value="mentorAffinity" :min="10" :max="100" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>10% (初识疏离)</span>
                 <span>75% (融会贯通)</span>
@@ -1898,7 +1898,7 @@
                 <span>试炼秘境位阶难度 (Trial Difficulty)</span>
                 <span class="font-mono font-bold text-amber-400">{{ trialDifficultyRank }} 阶</span>
               </div>
-              <n-slider v-model:value="trialDifficultyRank" :min="1" :max="10" :step="1" />
+              <n-slider id="teachings-trial-difficulty-rank" name="teachings-trial-difficulty-rank" v-control-id v-control-label="'试炼秘境位阶难度 (Trial Difficulty)'" v-model:value="trialDifficultyRank" :min="1" :max="10" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>1 阶 (基础考较)</span>
                 <span>6 阶 (宗师严考)</span>
@@ -1911,7 +1911,7 @@
                 <span>基因烙印传承槽位 (Inherited Slots)</span>
                 <span class="font-mono font-bold text-purple-400">{{ inheritedSpellsCount }} 槽</span>
               </div>
-              <n-slider v-model:value="inheritedSpellsCount" :min="1" :max="8" :step="1" />
+              <n-slider id="teachings-inherited-spells-count" name="teachings-inherited-spells-count" v-control-id v-control-label="'基因烙印传承槽位 (Inherited Slots)'" v-model:value="inheritedSpellsCount" :min="1" :max="8" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>1 槽 (单奥义)</span>
                 <span>4 槽 (标准心法)</span>
@@ -1924,7 +1924,7 @@
                 <span>太古觉醒共鸣率 (Transcendence Resonance)</span>
                 <span class="font-mono font-bold text-emerald-400">{{ transcendenceResonance }}%</span>
               </div>
-              <n-slider v-model:value="transcendenceResonance" :min="50" :max="200" :step="5" />
+              <n-slider id="teachings-transcendence-resonance" name="teachings-transcendence-resonance" v-control-id v-control-label="'太古觉醒共鸣率 (Transcendence Resonance)'" v-model:value="transcendenceResonance" :min="50" :max="200" :step="5" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>50% (微弱共鸣)</span>
                 <span>120% (标准共振)</span>
@@ -1942,7 +1942,7 @@
                 </div>
                 <div class="text-[10px] text-gray-400">免去实战肉身挨打领悟门槛，通过导师以太直接将高阶魔物基因刻入灵魂 (+25% 伤害)</div>
               </div>
-              <n-switch v-model:value="geneImprintingPermit" />
+              <n-switch id="teachings-gene-imprinting-permit" name="teachings-gene-imprinting-permit" v-control-id aria-label="青魔法免受击强制基因烙印 (Gene Imprinting)" v-model:value="geneImprintingPermit" />
             </div>
 
             <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
@@ -1952,7 +1952,7 @@
                 </div>
                 <div class="text-[10px] text-gray-400">试炼秘境内全额免疫致死反噬重创，试炼通关通过概率大幅提升 (+25%)</div>
               </div>
-              <n-switch v-model:value="limitBreakAura" />
+              <n-switch id="teachings-limit-break-aura" name="teachings-limit-break-aura" v-control-id aria-label="导师极限突破庇护光环 (Mentor Aegis Aura)" v-model:value="limitBreakAura" />
             </div>
 
             <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
@@ -1962,7 +1962,7 @@
                 </div>
                 <div class="text-[10px] text-gray-400">破除全职业秘传装备限制，传授心法战力全额解禁跃迁 (+30% 综合战力)</div>
               </div>
-              <n-switch v-model:value="secretMasteryPact" />
+              <n-switch id="teachings-secret-mastery-pact" name="teachings-secret-mastery-pact" v-control-id aria-label="奥义心法血契 (Secret Mastery Pact)" v-model:value="secretMasteryPact" />
             </div>
           </div>
         </div>
@@ -1974,7 +1974,7 @@
               <h3 class="text-xs font-bold text-cyan-300 uppercase tracking-widest flex items-center gap-1.5">
                 <span>📊</span> 导师试炼遥测看板 (Trial Telemetry)
               </h3>
-              <span class="text-[10px] font-mono text-emerald-400 animate-pulse">● 导师精神场域就绪</span>
+              <span class="text-[10px] font-mono text-emerald-400">● 导师精神场域就绪</span>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
@@ -2066,7 +2066,7 @@
             <h3 class="text-sm font-bold text-white font-mono uppercase break-words min-w-0">导师试炼推演控制台 (Mentor Trial Terminal)</h3>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0 ml-auto">
-            <span v-if="isTrialSimulating" class="text-xs text-cyan-400 animate-pulse font-mono">
+            <span v-if="isTrialSimulating" class="text-xs text-cyan-400 font-mono">
               STAGE {{ trialSimStage }}/5 试炼中
             </span>
             <span v-else-if="trialSimFinished" class="text-xs text-emerald-400 font-mono">
@@ -2082,7 +2082,7 @@
           </div>
         </div>
 
-        <div class="h-44 p-3 rounded-xl bg-black/90 border border-slate-900 font-mono text-xs overflow-y-auto space-y-1 text-gray-300">
+        <div role="region" tabindex="0" aria-label="导师试炼推演日志" class="h-44 p-3 rounded-xl bg-black/90 border border-slate-900 font-mono text-xs overflow-y-auto space-y-1 text-gray-300">
           <div v-if="trialTerminalLogs.length === 0" class="text-gray-400 italic">
             [终端待命中] 点击“启动五阶段太古导师试炼”以解算心相共鸣、魔物基因烙印与宗师秘传结业...
           </div>
@@ -2095,46 +2095,46 @@
     </div>
 
     <!-- 视图 4: Godot 4.x 引擎底层实机源码展台 -->
-    <div v-if="activeViewTab === 'engine_code'" class="space-y-4">
+    <div id="teachings-main-panel-engine_code" role="tabpanel" aria-labelledby="teachings-main-tab-engine_code" tabindex="0" v-if="activeViewTab === 'engine_code'" class="space-y-4">
       <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
               <span class="text-xs font-mono bg-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded border border-cyan-500/30">
                 GODOT 4.6 LTS COMBAT & TEACHING KERNEL
               </span>
-              <h3 class="text-base font-bold text-white">
-                {{ activeTeachingGodotTab === 'mysidia_fusion' ? 'mysidia_dualcast_fusion_engine.gd' : 'blue_magic_learning_system.gd' }}
+              <h3 class="text-base font-bold text-white min-w-0 max-w-full [overflow-wrap:anywhere]">
+                {{ activeTeachingGodotTab === 'mysidia_fusion' ? 'mysidia_dualcast_fusion_engine.gd' : activeTeachingGodotTab === 'mentor_trial' ? 'mentor_trial_inheritance_system.gd' : 'blue_magic_learning_system.gd'  }}
               </h3>
             </div>
             <p class="text-xs text-gray-400 mt-1">
               {{ activeTeachingGodotTab === 'mysidia_fusion'
                 ? '纯逻辑 RefCounted 类：米西迪亚太古两极极化解算、导师共鸣放大、反噬豁免判定与双重施法奥义派生。'
-                : '受击判定、施法者存活状态校验、青魔道士被动捕获监听器与全队青魔法库同步器。' }}
+                : activeTeachingGodotTab === 'mentor_trial' ? '管理导师心境契合度、青魔法免挨打基因烙印与心法奥义派生。' : '受击判定、施法者存活状态校验、青魔道士被动捕获监听器与全队青魔法库同步器。' }}
             </p>
           </div>
           <div class="src-tabs-row flex items-center gap-2">
-            <div class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
-              <button
+            <div role="tablist" aria-label="秘传底层实机源码切换" @keydown="onViewTabKeydown" class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
+              <button role="tab" id="teachings-engine-tab-mysidia_fusion" aria-controls="teachings-engine-panel" :aria-selected="activeTeachingGodotTab === 'mysidia_fusion'" :tabindex="activeTeachingGodotTab === 'mysidia_fusion' ? 0 : -1"
                 type="button"
-                class="px-2.5 py-1 text-xs rounded font-mono transition-all"
-                :class="activeTeachingGodotTab === 'mysidia_fusion' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
+                class="px-2.5 py-1 text-xs rounded font-mono transition-all audit-choice"
+                :class="activeTeachingGodotTab === 'mysidia_fusion' ? 'bg-cyan-500 text-slate-950 font-bold audit-choice--active' : 'text-gray-400 hover:text-white'"
                 @click="activeTeachingGodotTab = 'mysidia_fusion'"
               >
                 mysidia_dualcast_fusion_engine.gd
               </button>
-              <button
+              <button role="tab" id="teachings-engine-tab-blue_magic" aria-controls="teachings-engine-panel" :aria-selected="activeTeachingGodotTab === 'blue_magic'" :tabindex="activeTeachingGodotTab === 'blue_magic' ? 0 : -1"
                 type="button"
-                class="px-2.5 py-1 text-xs rounded font-mono transition-all"
-                :class="activeTeachingGodotTab === 'blue_magic' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
+                class="px-2.5 py-1 text-xs rounded font-mono transition-all audit-choice"
+                :class="activeTeachingGodotTab === 'blue_magic' ? 'bg-cyan-500 text-slate-950 font-bold audit-choice--active' : 'text-gray-400 hover:text-white'"
                 @click="activeTeachingGodotTab = 'blue_magic'"
               >
                 blue_magic_learning_system.gd
               </button>
-              <button
+              <button role="tab" id="teachings-engine-tab-mentor_trial" aria-controls="teachings-engine-panel" :aria-selected="activeTeachingGodotTab === 'mentor_trial'" :tabindex="activeTeachingGodotTab === 'mentor_trial' ? 0 : -1"
                 type="button"
-                class="px-2.5 py-1 text-xs rounded font-mono transition-all"
-                :class="activeTeachingGodotTab === 'mentor_trial' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
+                class="px-2.5 py-1 text-xs rounded font-mono transition-all audit-choice"
+                :class="activeTeachingGodotTab === 'mentor_trial' ? 'bg-cyan-500 text-slate-950 font-bold audit-choice--active' : 'text-gray-400 hover:text-white'"
                 @click="activeTeachingGodotTab = 'mentor_trial'"
               >
                 mentor_trial_inheritance_system.gd
@@ -2147,7 +2147,7 @@
           </div>
         </div>
 
-        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-[550px]">{{ currentActiveGdScriptCode }}</pre>
+        <pre id="teachings-engine-panel" role="tabpanel" :aria-labelledby="'teachings-engine-tab-' + activeTeachingGodotTab" tabindex="0" aria-label="秘传底层实机源码" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-[550px]">{{ currentActiveGdScriptCode }}</pre>
       </div>
     </div>
 
@@ -2183,8 +2183,8 @@
       </div>
 
       <!-- 导师流派原型卡 -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div
+      <div role="group" aria-label="初心导引导师类型选择" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <button type="button" :aria-pressed="selectedMentorshipArchetype.id === archetype.id" class="audit-card-button w-full text-left block"
           v-for="archetype in mentorshipArchetypes"
           :key="archetype.id"
           @click="selectMentorshipArchetype(archetype)"
@@ -2205,7 +2205,7 @@
             <span>战力加成: {{ archetype.power }}</span>
             <span>通过率: {{ archetype.passRate }}</span>
           </div>
-        </div>
+        </button>
       </div>
 
       <!-- 核心微调滑块与调控开关 -->
@@ -2221,28 +2221,28 @@
                 <span>导师授业契合度指数 (Affinity Index)</span>
                 <span class="font-mono text-rose-400 font-bold">{{ noviceMentorAffinity }} 点</span>
               </div>
-              <n-slider v-model:value="noviceMentorAffinity" :min="20" :max="100" :step="2" />
+              <n-slider id="teachings-novice-mentor-affinity" name="teachings-novice-mentor-affinity" v-control-id v-control-label="'导师授业契合度指数 (Affinity Index)'" v-model:value="noviceMentorAffinity" :min="20" :max="100" :step="2" />
             </div>
             <div>
               <div class="flex justify-between text-gray-300 mb-1">
                 <span>实战打断判定帧窗口 (Interrupt Window)</span>
                 <span class="font-mono text-amber-400 font-bold">{{ interruptFrames }} 帧</span>
               </div>
-              <n-slider v-model:value="interruptFrames" :min="3" :max="30" :step="1" />
+              <n-slider id="teachings-interrupt-frames" name="teachings-interrupt-frames" v-control-id v-control-label="'实战打断判定帧窗口 (Interrupt Window)'" v-model:value="interruptFrames" :min="3" :max="30" :step="1" />
             </div>
             <div>
               <div class="flex justify-between text-gray-300 mb-1">
                 <span>青魔法魔物基因烙印率 (Gene Imprint Rate)</span>
                 <span class="font-mono text-cyan-400 font-bold">{{ geneImprintRate }} %</span>
               </div>
-              <n-slider v-model:value="geneImprintRate" :min="10" :max="100" :step="2" />
+              <n-slider id="teachings-gene-imprint-rate" name="teachings-gene-imprint-rate" v-control-id v-control-label="'青魔法魔物基因烙印率 (Gene Imprint Rate)'" v-model:value="geneImprintRate" :min="10" :max="100" :step="2" />
             </div>
             <div>
               <div class="flex justify-between text-gray-300 mb-1">
                 <span>弟子奥义觉醒突破倍率 (Awakening Multiplier)</span>
                 <span class="font-mono text-purple-400 font-bold">{{ awakeningMultiplier.toFixed(1) }} x</span>
               </div>
-              <n-slider v-model:value="awakeningMultiplier" :min="1.0" :max="5.0" :step="0.1" />
+              <n-slider id="teachings-awakening-multiplier" name="teachings-awakening-multiplier" v-control-id v-control-label="'弟子奥义觉醒突破倍率 (Awakening Multiplier)'" v-model:value="awakeningMultiplier" :min="1.0" :max="5.0" :step="0.1" />
             </div>
           </div>
         </div>
@@ -2258,21 +2258,21 @@
                 <div class="text-gray-200 font-semibold">新手保护期致命伤锁血圣盾</div>
                 <div class="text-[10px] text-gray-400">受到致死攻击时强行保留 1 点 HP 并瞬间触发 3 秒无敌回血契约</div>
               </div>
-              <n-switch v-model:value="enableNoviceShield" />
+              <n-switch id="teachings-enable-novice-shield" name="teachings-enable-novice-shield" v-control-id aria-label="新手保护期致命伤锁血圣盾" v-model:value="enableNoviceShield" />
             </div>
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
               <div>
                 <div class="text-gray-200 font-semibold">导师全被动失真无损传授契约</div>
                 <div class="text-[10px] text-gray-400">拜师完成后 100% 无损习得门派所有隐藏精通被动与属性抗性</div>
               </div>
-              <n-switch v-model:value="enableLosslessPassiveInherit" />
+              <n-switch id="teachings-enable-lossless-passive-inherit" name="teachings-enable-lossless-passive-inherit" v-control-id aria-label="导师全被动失真无损传授契约" v-model:value="enableLosslessPassiveInherit" />
             </div>
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
               <div>
                 <div class="text-gray-200 font-semibold">首领大招前摇红光全局子弹时间</div>
                 <div class="text-[10px] text-gray-400">首领狂暴蓄力时战斗时间流速放缓至 25%，从容完成打断走位</div>
               </div>
-              <n-switch v-model:value="enableBulletTimeTelegraph" />
+              <n-switch id="teachings-enable-bullet-time-telegraph" name="teachings-enable-bullet-time-telegraph" v-control-id aria-label="首领大招前摇红光全局子弹时间" v-model:value="enableBulletTimeTelegraph" />
             </div>
           </div>
 
@@ -2317,7 +2317,7 @@
           border-radius="4px"
         />
 
-        <div class="h-32 bg-slate-900/90 rounded-lg p-3 font-mono text-xs overflow-y-auto space-y-1 text-gray-300 border border-slate-800/80">
+        <div role="region" tabindex="0" aria-label="初心导引推演日志" class="h-32 bg-slate-900/90 rounded-lg p-3 font-mono text-xs overflow-y-auto space-y-1 text-gray-300 border border-slate-800/80">
           <div v-for="(log, idx) in mentorLogs" :key="idx" class="flex items-start gap-2">
             <span class="text-gray-500 shrink-0">[{{ log.time }}]</span>
             <span :class="log.color">{{ log.text }}</span>
@@ -2350,8 +2350,8 @@
               提供生产级新手引导导演、子弹时间前摇判定器与名师无损传承系统实机代码。
             </p>
           </div>
-          <div class="src-tabs-row src-btn-tabs flex items-center gap-2">
-            <n-button
+          <div role="tablist" aria-label="初心导引与名师工坊源码切换" @keydown="onViewTabKeydown" class="src-tabs-row src-btn-tabs flex items-center gap-2">
+            <n-button role="tab" :id="'teachings-mentorship-code-tab-' + codeTab.id" aria-controls="teachings-mentorship-code-panel" :aria-selected="activeMentorshipCodeTab === codeTab.id" :tabindex="activeMentorshipCodeTab === codeTab.id ? 0 : -1" :class="activeMentorshipCodeTab === codeTab.id ? 'audit-choice--active' : ''" class="audit-choice"
               v-for="codeTab in mentorshipCodeTabs"
               :key="codeTab.id"
               size="tiny"
@@ -2368,7 +2368,7 @@
             </n-button>
           </div>
         </div>
-        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-rose-300 overflow-x-auto leading-relaxed max-h-[420px]">{{ currentMentorshipCode }}</pre>
+        <pre id="teachings-mentorship-code-panel" role="tabpanel" :aria-labelledby="'teachings-mentorship-code-tab-' + activeMentorshipCodeTab" tabindex="0" aria-label="初心导引与名师工坊源码" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-rose-300 overflow-x-auto leading-relaxed max-h-[420px]">{{ currentMentorshipCode }}</pre>
       </div>
     </div>
 
@@ -2418,11 +2418,11 @@
       </div>
 
       <!-- 导师奥术原型 -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div
+      <div role="group" aria-label="奥术法典导师类型选择" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <button type="button" :aria-pressed="selectedArcanaArchetypeId === arch.id"
           v-for="arch in arcanaMentorArchetypes"
           :key="arch.id"
-          class="p-4 rounded-xl border transition-all cursor-pointer relative"
+          class="p-4 rounded-xl border transition-all cursor-pointer relative audit-card-button w-full text-left block"
           :class="selectedArcanaArchetypeId === arch.id ? 'bg-cyan-950/40 border-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.3)]' : 'bg-slate-800/40 border-slate-700/60 hover:border-cyan-500/40'"
           @click="selectArcanaArchetype(arch.id)"
         >
@@ -2439,7 +2439,7 @@
             <span class="text-gray-400">基准奥术威力</span>
             <span class="text-cyan-400 font-bold">{{ arch.basePowerWeight }}</span>
           </div>
-        </div>
+        </button>
       </div>
 
       <!-- 参数调节与开关控制网格 -->
@@ -2455,7 +2455,7 @@
               <span class="text-gray-300">奥术全系共振谐波率 (%)</span>
               <span class="text-cyan-400 font-mono font-bold">{{ arcanaHarmonicResonanceRatio }} %</span>
             </div>
-            <n-slider v-model:value="arcanaHarmonicResonanceRatio" :min="50" :max="100" :step="1" />
+            <n-slider id="teachings-arcana-harmonic-resonance-ratio" name="teachings-arcana-harmonic-resonance-ratio" v-control-id v-control-label="'奥术全系共振谐波率 (%)'" v-model:value="arcanaHarmonicResonanceRatio" :min="50" :max="100" :step="1" />
           </div>
 
           <div>
@@ -2463,7 +2463,7 @@
               <span class="text-gray-300">元素反应连锁递归深度 (阶数)</span>
               <span class="text-amber-400 font-mono font-bold">{{ elementalReactionChainDepth }} 阶</span>
             </div>
-            <n-slider v-model:value="elementalReactionChainDepth" :min="2" :max="8" :step="1" />
+            <n-slider id="teachings-elemental-reaction-chain-depth" name="teachings-elemental-reaction-chain-depth" v-control-id v-control-label="'元素反应连锁递归深度 (阶数)'" v-model:value="elementalReactionChainDepth" :min="2" :max="8" :step="1" />
           </div>
 
           <div>
@@ -2471,7 +2471,7 @@
               <span class="text-gray-300">法术超载充能涌流比 (%)</span>
               <span class="text-emerald-400 font-mono font-bold">{{ spellOverloadSurgeRatio }} %</span>
             </div>
-            <n-slider v-model:value="spellOverloadSurgeRatio" :min="100" :max="400" :step="10" />
+            <n-slider id="teachings-spell-overload-surge-ratio" name="teachings-spell-overload-surge-ratio" v-control-id v-control-label="'法术超载充能涌流比 (%)'" v-model:value="spellOverloadSurgeRatio" :min="100" :max="400" :step="10" />
           </div>
 
           <div>
@@ -2479,7 +2479,7 @@
               <span class="text-gray-300">太古法脉以太能耗减免 (%)</span>
               <span class="text-purple-400 font-mono font-bold">{{ mpConsumptionEcoReductionPct }} %</span>
             </div>
-            <n-slider v-model:value="mpConsumptionEcoReductionPct" :min="20" :max="80" :step="5" />
+            <n-slider id="teachings-mp-consumption-eco-reduction-pct" name="teachings-mp-consumption-eco-reduction-pct" v-control-id v-control-label="'太古法脉以太能耗减免 (%)'" v-model:value="mpConsumptionEcoReductionPct" :min="20" :max="80" :step="5" />
           </div>
         </div>
 
@@ -2495,7 +2495,7 @@
                 <div class="text-white font-medium">元素连锁反应抹除内部冷却</div>
                 <div class="text-gray-400 text-[11px]">水火蒸发与雷火超载 0 秒无间断连发</div>
               </div>
-              <n-switch v-model:value="elementalReactionNoCooldown" />
+              <n-switch id="teachings-elemental-reaction-no-cooldown" name="teachings-elemental-reaction-no-cooldown" v-control-id aria-label="元素连锁反应抹除内部冷却" v-model:value="elementalReactionNoCooldown" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded bg-slate-900/80 border border-slate-800">
@@ -2503,7 +2503,7 @@
                 <div class="text-white font-medium">学徒受传瞬间解锁满阶奥义熟练</div>
                 <div class="text-gray-400 text-[11px]">无需耗费技能点直接习得导师终极禁咒</div>
               </div>
-              <n-switch v-model:value="apprenticeInstantSpellMastery" />
+              <n-switch id="teachings-apprentice-instant-spell-mastery" name="teachings-apprentice-instant-spell-mastery" v-control-id aria-label="学徒受传瞬间解锁满阶奥义熟练" v-model:value="apprenticeInstantSpellMastery" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded bg-slate-900/80 border border-slate-800">
@@ -2511,7 +2511,7 @@
                 <div class="text-white font-medium">终极奥术毁灭法术超越 99,999 破限</div>
                 <div class="text-gray-400 text-[11px]">超魔导禁术伤害上限提升至 99,999,999</div>
               </div>
-              <n-switch v-model:value="arcaneCataclysmLimitUncap" />
+              <n-switch id="teachings-arcane-cataclysm-limit-uncap" name="teachings-arcane-cataclysm-limit-uncap" v-control-id aria-label="终极奥术毁灭法术超越 99,999 破限" v-model:value="arcaneCataclysmLimitUncap" />
             </div>
           </div>
 
@@ -2556,7 +2556,7 @@
             <n-tag size="small" type="info" round>res://scripts/combat/teachings/</n-tag>
           </div>
           <div class="src-tabs-row flex items-center gap-2">
-            <n-radio-group class="src-tabs-strip" v-model:value="activeArcanaScriptTab" size="small">
+            <n-radio-group id="teachings-arcana-script-tab" name="teachings-arcana-script-tab" v-control-id aria-label="奥术法典源码切换" class="src-tabs-strip" v-model:value="activeArcanaScriptTab" size="small">
               <n-radio-button value="codex_engine">奥术法典引擎</n-radio-button>
               <n-radio-button value="overload_reactor">超载聚能堆</n-radio-button>
               <n-radio-button value="reaction_bus">元素反应总线</n-radio-button>
@@ -2567,7 +2567,7 @@
           </div>
         </div>
 
-        <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
+        <div role="region" tabindex="0" aria-label="奥术法典引擎源码" class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
           <pre><code>{{ currentArcanaScriptCode }}</code></pre>
         </div>
       </div>
@@ -2576,6 +2576,63 @@
 </template>
 
 <script setup lang="ts">
+import { nextTick as auditNextTick } from 'vue'
+import { vControlId } from '@/vble/utils/controlId'
+import { vControlLabel } from '@/vble/utils/controlLabel'
+
+let viewDisposed = false
+type ViewTimer = ReturnType<typeof setTimeout>
+const viewTimers = new Map<ViewTimer, { group: string; resume?: () => void }>()
+const viewIntervals = new Set<ReturnType<typeof setInterval>>()
+
+function scheduleViewTimeout(callback: () => void, delay: number, group = 'general') {
+  if (viewDisposed) return
+  const id = setTimeout(() => {
+    viewTimers.delete(id)
+    if (!viewDisposed) callback()
+  }, delay)
+  viewTimers.set(id, { group })
+}
+
+function clearViewTimers(group?: string) {
+  for (const [id, timer] of viewTimers) {
+    if (group && timer.group !== group) continue
+    clearTimeout(id)
+    viewTimers.delete(id)
+    timer.resume?.()
+  }
+}
+
+function viewScrollBehavior(): ScrollBehavior {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+}
+
+function onViewTabKeydown(event: KeyboardEvent) {
+  const target = event.target as HTMLElement
+  if (target.getAttribute('role') !== 'tab') return
+  const list = event.currentTarget as HTMLElement
+  const tabs = Array.from(list.querySelectorAll<HTMLElement>('[role="tab"]'))
+  const index = tabs.indexOf(target)
+  if (index < 0) return
+  let next: number
+  switch (event.key) {
+    case 'ArrowRight': next = (index + 1) % tabs.length; break
+    case 'ArrowLeft': next = (index - 1 + tabs.length) % tabs.length; break
+    case 'Home': next = 0; break
+    case 'End': next = tabs.length - 1; break
+    default: return
+  }
+  event.preventDefault()
+  tabs[next].click()
+  tabs[next].focus()
+  void auditNextTick(() => tabs[next].focus())
+}
+const categoryFilterRef = ref<HTMLElement | null>(null)
+function resetTeachingCategory() {
+  activeCategory.value = 'all'
+  void auditNextTick(() => categoryFilterRef.value?.querySelector<HTMLElement>('button')?.focus())
+}
+
 import '@/vble/styles/core-interactions.css'
 import { ref, computed, reactive , onMounted, onUnmounted} from 'vue'
 import { extractStudioAnchorFromHash, STUDIO_TAB_EVENT } from '../utils/studioAnchor'
@@ -2627,9 +2684,9 @@ const tabList: { key: ViewTab; label: string; icon: string; badge?: string }[] =
 
 const scrollToMysidiaFusionStudio = () => {
   activeViewTab.value = 'mysidia_fusion'
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     const el = document.getElementById('mysidia-fusion-studio')
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    if (el) el.scrollIntoView({ behavior: viewScrollBehavior(), block: 'start' })
   }, 100)
 }
 
@@ -3706,9 +3763,9 @@ const calculatedSecretArtRank = computed(() => {
 
 const scrollToMentorTrialStudio = () => {
   activeViewTab.value = 'mentor_trial'
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     const el = document.getElementById('mentor-trial-studio')
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    if (el) el.scrollIntoView({ behavior: viewScrollBehavior(), block: 'start' })
   }, 100)
 }
 
@@ -3743,26 +3800,26 @@ function runMentorTrialSimulation() {
   trialSimStage.value = 1
   appendTrialLog('▶ 启动五阶段太古导师试炼修行程序...', 'text-cyan-400 font-bold')
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     trialSimStage.value = 2
     appendTrialLog(`[阶段 1/5] 与导师【${currentMentorObj.value.name}】建立心相契合度 ${mentorAffinity.value}%，开启 ${trialDifficultyRank.value} 阶秘境`, 'text-cyan-300')
 
-    setTimeout(() => {
+    scheduleViewTimeout(() => {
       trialSimStage.value = 3
       const geneText = geneImprintingPermit.value ? '已激活强制基因烙印' : '传统受击领悟'
       appendTrialLog(`[阶段 2/5] 展开 ${inheritedSpellsCount.value} 个奥义槽位，魔物基因状态[${geneText}]`, 'text-purple-300')
 
-      setTimeout(() => {
+      scheduleViewTimeout(() => {
         trialSimStage.value = 4
         const auraText = limitBreakAura.value ? '已展开致死反噬抵御' : '未开启'
         const pactText = secretMasteryPact.value ? '已缔结血契(+30% CP)' : '普通传授'
         appendTrialLog(`[阶段 3/5] 校验导师庇护光环[${auraText}]与奥义心法[${pactText}]`, 'text-amber-300')
 
-        setTimeout(() => {
+        scheduleViewTimeout(() => {
           trialSimStage.value = 5
           appendTrialLog(`[阶段 4/5] 导师传授战力解算: ${calculatedMentorCombatPower.value.toLocaleString()} CP，伤害增幅: ${calculatedInheritedDamageBoost.value}`, 'text-emerald-300')
 
-          setTimeout(() => {
+          scheduleViewTimeout(() => {
             isTrialSimulating.value = false
             trialSimFinished.value = true
             appendTrialLog(`✓ [阶段 5/5] 导师试炼结业！胜率: ${calculatedTrialPassProbability.value}，位阶: ${calculatedSecretArtRank.value}`, 'text-emerald-400 font-bold')
@@ -3859,7 +3916,7 @@ static func imprint_blue_magic_gene(
 const scrollToNoviceMentorshipStudio = () => {
   const el = document.getElementById('novice-mentorship-studio')
   if (el) {
-    el.scrollIntoView({ behavior: 'smooth' })
+    el.scrollIntoView({ behavior: viewScrollBehavior() })
     message.success('已直达初心导引与名师指津工坊')
   }
 }
@@ -3953,7 +4010,18 @@ const selectMentorshipArchetype = (arch: MentorshipArchetype) => {
   message.info(`已装配授业流派原型: ${arch.name}`)
 }
 
+const createInitialMentorLogs = (): MentorLogEntry[] => [
+  { time: '13:00:00', text: '[MentorshipInit] 初心导引与名师指津工坊初始化就绪，等待注入研修指令...', color: 'text-gray-400' }
+]
+
 const resetMentorshipDefaults = () => {
+  clearViewTimers('mentorship')
+  isMentorSimulating.value = false
+  mentorSimStage.value = 1
+  mentorSimStageName.value = '就绪等待'
+  mentorSimProgress.value = 0
+  mentorCertHash.value = initialMentorCertHash
+  mentorLogs.value = createInitialMentorLogs()
   selectMentorshipArchetype(mentorshipArchetypes[3])
   enableNoviceShield.value = true
   enableLosslessPassiveInherit.value = true
@@ -3991,7 +4059,8 @@ const isMentorSimulating = ref(false)
 const mentorSimStage = ref(1)
 const mentorSimStageName = ref('就绪等待')
 const mentorSimProgress = ref(0)
-const mentorCertHash = ref('B4F2E7D9-9A1C-4B3E-8D5F-1C2E3D4F5A6B')
+const initialMentorCertHash = 'B4F2E7D9-9A1C-4B3E-8D5F-1C2E3D4F5A6B'
+const mentorCertHash = ref(initialMentorCertHash)
 
 interface MentorLogEntry {
   time: string
@@ -3999,9 +4068,7 @@ interface MentorLogEntry {
   color: string
 }
 
-const mentorLogs = ref<MentorLogEntry[]>([
-  { time: '13:00:00', text: '[MentorshipInit] 初心导引与名师指津工坊初始化就绪，等待注入研修指令...', color: 'text-gray-400' }
-])
+const mentorLogs = ref<MentorLogEntry[]>(createInitialMentorLogs())
 
 const runMentorshipSimulation = () => {
   if (isMentorSimulating.value) return
@@ -4013,7 +4080,7 @@ const runMentorshipSimulation = () => {
     { time: new Date().toLocaleTimeString(), text: '[NoviceShield] 致命伤锁血圣盾完成部署，兜底阈值 1 HP 保障生效', color: 'text-rose-400' }
   ]
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     mentorSimStage.value = 2
     mentorSimProgress.value = 40
     mentorSimStageName.value = '首领大招前摇子弹时间与判定帧微操对齐'
@@ -4022,9 +4089,9 @@ const runMentorshipSimulation = () => {
       text: `[BulletTime] 首领蓄力减速 75%，判定窗口 ${interruptFrames.value} 帧，打断成功率 ${calculatedTrialPassRate.value}%`,
       color: 'text-amber-400'
     })
-  }, 400)
+  }, 400, 'mentorship')
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     mentorSimStage.value = 3
     mentorSimProgress.value = 65
     mentorSimStageName.value = '青魔法魔物基因烙印与免挨打传授通道开启'
@@ -4033,9 +4100,9 @@ const runMentorshipSimulation = () => {
       text: `[GeneImprint] 免伤基因传授烙印率 ${geneImprintRate.value}%，完成 ${blueMagicDatabase.length} 种魔物拟态技能注入`,
       color: 'text-cyan-400'
     })
-  }, 800)
+  }, 800, 'mentorship')
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     mentorSimStage.value = 4
     mentorSimProgress.value = 85
     mentorSimStageName.value = '太古名师心法极意觉醒突破封板'
@@ -4044,9 +4111,9 @@ const runMentorshipSimulation = () => {
       text: `[DaoAwakening] 战力加成 +${calculatedCpBoost.value} CP，突破倍率 ${awakeningMultiplier.value.toFixed(1)}x 无损融合`,
       color: 'text-purple-400'
     })
-  }, 1200)
+  }, 1200, 'mentorship')
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     mentorSimStage.value = 5
     mentorSimProgress.value = 100
     mentorSimStageName.value = '推演闭环完成，传承证书已签署'
@@ -4059,7 +4126,7 @@ const runMentorshipSimulation = () => {
     })
     isMentorSimulating.value = false
     message.success('全息导引与名师指津推演完成！')
-  }, 1600)
+  }, 1600, 'mentorship')
 }
 
 const exportMentorCert = () => {
@@ -4212,7 +4279,7 @@ const copyActiveMentorshipCode = () => {
 const scrollToAncientArcanaCodexStudio = () => {
   const el = document.getElementById('ancient-arcana-codex-studio')
   if (el) {
-    el.scrollIntoView({ behavior: 'smooth' })
+    el.scrollIntoView({ behavior: viewScrollBehavior() })
   }
 }
 
@@ -4325,12 +4392,14 @@ const runArcanaCodexSimulation = () => {
       currentArcanaSimStage.value++
     } else {
       clearInterval(interval)
+      viewIntervals.delete(interval)
       isSimulatingArcanaCodex.value = false
       if (message) {
         message.success(`【元素反应沙盘】推演成功！奥术连锁总爆发伤害：${calculatedArcanaMetrics.value.elementalChainBurstDamage}`)
       }
     }
   }, 400)
+  viewIntervals.add(interval)
 }
 
 const exportArcanaCodexCertificate = () => {
@@ -4418,7 +4487,7 @@ const copyArcanaScript = () => {
 
 const scrollToVol13To15ContractStudio = () => {
   const el = document.getElementById('vol13-15-teaching-contract-studio')
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  if (el) el.scrollIntoView({ behavior: viewScrollBehavior(), block: 'start' })
 }
 
 const teachingContractTab = ref<'vol15' | 'vol14' | 'vol13'>('vol15')
@@ -4542,6 +4611,10 @@ onMounted(() => {
   window.addEventListener(STUDIO_TAB_EVENT, onTeachingStudioTab)
 })
 onUnmounted(() => {
+  viewDisposed = true
+  clearViewTimers()
+  for (const interval of viewIntervals) clearInterval(interval)
+  viewIntervals.clear()
   window.removeEventListener(STUDIO_TAB_EVENT, onTeachingStudioTab)
 })
 
@@ -4754,5 +4827,144 @@ const mysidiaFourCourses = [
     max-width: 100%;
     min-width: 0;
   }
+}
+
+/* 原生按钮保留卡片布局与继承文字样式 */
+.teachings-page .audit-card-button,
+.teachings-page .audit-inline-button {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+}
+.teachings-page .audit-card-button {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.teachings-page .audit-inline-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.teachings-page .audit-inline-button:hover {
+  text-decoration: underline;
+}
+.teachings-page .audit-card-button:not([aria-pressed="true"]):hover {
+  border-color: #64748b;
+}
+.teachings-page .audit-reset {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-color: #64748b;
+  font-size: 12px;
+}
+.teachings-page .audit-reset:hover {
+  background: #334155;
+  border-color: #94a3b8;
+}
+.teachings-page .audit-empty,
+.teachings-page .audit-secondary {
+  color: #cbd5e1;
+}
+@media (prefers-color-scheme: light) {
+  .teachings-page .audit-choice:not(.audit-choice--active):not(.scene-content-tab):not(.n-button) {
+    border-color: #94a3b8;
+  }
+  .teachings-page .audit-choice:not(.audit-choice--active):not(.scene-content-tab):not(.n-button):hover {
+    background-color: #e2e8f0;
+    color: #0f172a;
+    border-color: #0369a1;
+  }
+  .teachings-page .audit-card-button[aria-pressed="true"],
+  .teachings-page .audit-card-button:not([aria-pressed="true"]):hover {
+    border-color: #0369a1;
+  }
+  .teachings-page .audit-reset {
+    background: #f1f5f9;
+    color: #0369a1;
+    border-color: #64748b;
+  }
+  .teachings-page .audit-reset:hover {
+    background: #e0f2fe;
+    color: #1e3a8a;
+    border-color: #1d4ed8;
+  }
+  .teachings-page .audit-empty,
+  .teachings-page .audit-secondary {
+    color: #334155;
+  }
+  .teachings-page .audit-empty {
+    border-color: #cbd5e1;
+  }
+}
+
+/* 键盘焦点：亮色与暗色模式均保持清晰轮廓 */
+.teachings-page a[href]:focus-visible,
+.teachings-page button:focus-visible,
+.teachings-page input:focus-visible,
+.teachings-page select:focus-visible,
+.teachings-page textarea:focus-visible,
+.teachings-page summary:focus-visible,
+.teachings-page [tabindex="0"]:focus-visible,
+.teachings-page :deep([tabindex="0"]:focus-visible),
+.teachings-page :deep(.n-button:focus-visible),
+.teachings-page :deep(.n-input.n-input--focus) {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+.teachings-page [role="region"][tabindex="0"]:focus-visible,
+.teachings-page [aria-pressed]:focus-visible,
+.teachings-page [role="tab"]:focus-visible {
+  outline-offset: -2px;
+}
+@media (prefers-color-scheme: light) {
+.teachings-page a[href]:focus-visible,
+.teachings-page button:focus-visible,
+.teachings-page input:focus-visible,
+.teachings-page select:focus-visible,
+.teachings-page textarea:focus-visible,
+.teachings-page summary:focus-visible,
+.teachings-page [tabindex="0"]:focus-visible,
+.teachings-page :deep([tabindex="0"]:focus-visible),
+.teachings-page :deep(.n-button:focus-visible),
+.teachings-page :deep(.n-input.n-input--focus) {
+  outline-color: #1d4ed8;
+}
+}
+@media (max-width: 1279px) {
+  .teachings-page :deep(.n-button) {
+    max-width: 100%;
+    height: auto;
+    min-height: 28px;
+    white-space: normal;
+  }
+  .teachings-page :deep(.n-button__content) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .teachings-page,
+  .teachings-page *,
+  .teachings-page :deep(*) {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .teachings-page .hover\:-translate-y-0\.5:hover {
+    transform: none !important;
+  }
+}
+@media (prefers-color-scheme: light) {
+  html .teachings-page :deep(.n-button[class~="from-amber-400"][class~="to-rose-500"]:not(.n-button--disabled)) {
+    background-image: none !important;
+    background-color: #fde68a !important;
+  }
+  html .teachings-page :deep(.n-button[class~="from-amber-400"][class~="to-rose-500"]:not(.n-button--disabled):hover) {
+    background-color: #fcd34d !important;
+  }
+}
+.teachings-page .audit-main-tabs {
+  padding: 2px;
+  scroll-padding-inline: 4px;
 }
 </style>
