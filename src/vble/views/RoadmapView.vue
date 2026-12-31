@@ -101,15 +101,15 @@
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <button
+        <div class="flex flex-wrap items-center gap-2 audit-tab-strip">
+          <div role="tablist" aria-label="VOL.26 提交台账与路线合同切换" @keydown="onViewTabKeydown" class="audit-tab-strip flex flex-wrap items-center gap-2"><button
             type="button"
             class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border"
             :class="vol26Tab === 'commits'
               ? 'bg-emerald-500 text-slate-950 border-emerald-400'
               : 'bg-slate-900 text-gray-300 border-slate-700 hover:text-white'"
             @click="vol26Tab = 'commits'"
-          >
+           role="tab" id="roadmap-vol26-tab-commits" aria-controls="roadmap-vol26-panel-commits" :aria-selected="vol26Tab === 'commits'" :tabindex="vol26Tab === 'commits' ? 0 : -1">
             📋 15 线程提交审计台账 ({{ filteredVol26Commits.length }})
           </button>
           <button
@@ -119,30 +119,30 @@
               ? 'bg-cyan-500 text-slate-950 border-cyan-400'
               : 'bg-slate-900 text-gray-300 border-slate-700 hover:text-white'"
             @click="vol26Tab = 'routes'"
-          >
+           role="tab" id="roadmap-vol26-tab-routes" aria-controls="roadmap-vol26-panel-routes" :aria-selected="vol26Tab === 'routes'" :tabindex="vol26Tab === 'routes' ? 0 : -1">
             🧭 北窟三层 vs 风祀台合同对照
-          </button>
+          </button></div>
           <n-input
             v-if="vol26Tab === 'commits'"
             v-model:value="vol26Filter"
             placeholder="过滤 SHA / D01 / T02 / 北窟..."
             size="small"
             clearable
-            class="w-48"
-          >
+            class="w-48 max-w-full"
+           :input-props="{ id: 'roadmap-vol26-filter', name: 'roadmap-vol26-filter', 'aria-label': '过滤 SHA / D01 / T02 / 北窟' }">
             <template #prefix><span>🔍</span></template>
           </n-input>
         </div>
       </div>
 
       <!-- Tab 1: 15线程提交台账 -->
-      <div v-if="vol26Tab === 'commits'" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[380px] overflow-y-auto pr-1">
+      <div v-if="vol26Tab === 'commits'" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[380px] overflow-y-auto pr-1" id="roadmap-vol26-panel-commits" role="tabpanel" aria-labelledby="roadmap-vol26-tab-commits" tabindex="0">
         <div
           v-for="item in filteredVol26Commits"
           :key="item.sha"
           class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 hover:border-emerald-500/40 transition-all space-y-1.5 text-xs"
         >
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
             <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono font-bold border border-emerald-500/30">
               {{ item.sha }}
             </span>
@@ -155,16 +155,20 @@
             ✅ {{ item.verification }}
           </div>
         </div>
+        <div v-if="filteredVol26Commits.length === 0" role="status" class="audit-empty md:col-span-2 p-6 rounded-xl border border-dashed text-center space-y-3 text-sm">
+          <p>未找到匹配的提交记录</p>
+          <button type="button" class="audit-reset px-3 py-1.5 rounded-lg border cursor-pointer" @click="resetVol26Filter">清除过滤条件</button>
+        </div>
       </div>
 
       <!-- Tab 2: 北窟三层 vs 风祀台空间坐标及门禁合同对照 -->
-      <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+      <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs" id="roadmap-vol26-panel-routes" role="tabpanel" aria-labelledby="roadmap-vol26-tab-routes" tabindex="0">
         <div
           v-for="row in vol26RouteContracts"
           :key="row.dimension"
           class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2"
         >
-          <div class="font-bold text-amber-300 border-b border-slate-800 pb-1 flex items-center justify-between">
+          <div class="font-bold text-amber-300 border-b border-slate-800 pb-1 flex items-center justify-between flex-wrap gap-2">
             <span>📌 {{ row.dimension }}</span>
             <span class="text-[10px] font-mono text-slate-400">VOL.26 A.2</span>
           </div>
@@ -180,8 +184,8 @@
         <div class="md:col-span-2 p-3.5 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2">
           <div class="font-bold text-amber-300">🚪 VOL.26 A.2 进场门禁 · 六门往返 · 调查 / 冷读闭门撤离推演</div>
           <div class="flex flex-wrap gap-3">
-            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="nc26Trust" class="accent-emerald-400" /><span>ch02_restore_trust 已完成（北窟 Gate）</span></label>
-            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="nc26Temple" class="accent-cyan-400" /><span>ch00_arrive_temple 已完成（风祀台 Gate）</span></label>
+            <label class="flex items-center gap-1.5 cursor-pointer" for="roadmap-nc26-trust"><input type="checkbox" v-model="nc26Trust" class="accent-emerald-400"  id="roadmap-nc26-trust" name="roadmap-nc26-trust" /><span>ch02_restore_trust 已完成（北窟 Gate）</span></label>
+            <label class="flex items-center gap-1.5 cursor-pointer" for="roadmap-nc26-temple"><input type="checkbox" v-model="nc26Temple" class="accent-cyan-400"  id="roadmap-nc26-temple" name="roadmap-nc26-temple" /><span>ch00_arrive_temple 已完成（风祀台 Gate）</span></label>
             <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="nc26Reset">回到大陆</button>
           </div>
           <div class="flex flex-wrap gap-1.5">
@@ -189,14 +193,15 @@
             <button type="button" class="px-2 py-0.5 rounded border border-cyan-500/50 bg-cyan-900/30 text-cyan-100 cursor-pointer" @click="nc26Enter('wind')">从世界门 loc_wind_altar (720, 200) 进入风祀台</button>
             <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="nc26ColdRead">冷读恢复合法在场档</button>
           </div>
-          <div class="font-mono text-white">当前位置：{{ nc26PlaceLabel }}{{ nc26Pos ? ' ' + nc26Pos : '' }}</div>
+          <div class="font-mono text-white" id="roadmap-nc26-location" tabindex="-1" aria-live="polite">当前位置：{{ nc26PlaceLabel }}{{ nc26Pos ? ' ' + nc26Pos : '' }}</div>
           <div class="flex flex-wrap gap-1.5">
             <button v-for="d in nc26Doors" :key="d.label" type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="nc26UseDoor(d)">{{ d.label }}</button>
             <button v-if="nc26Place !== 'world'" type="button" class="px-2 py-0.5 rounded border border-purple-500/50 bg-purple-900/30 text-purple-100 cursor-pointer" @click="nc26Investigate">调查此处景物</button>
           </div>
-          <div v-if="nc26Msg" class="font-mono text-cyan-200 whitespace-pre-line">{{ nc26Msg }}</div>
+          <div v-if="nc26Msg" class="font-mono text-cyan-200 whitespace-pre-line" role="status">{{ nc26Msg }}</div>
           <div v-if="nc26Visited.length" class="font-mono text-[10px] text-gray-400">已到访旗：{{ nc26Visited.join('、') }}</div>
           <div class="text-[10px] text-gray-500">北窟三层各 1 处纯文本调查的具体文本 A.2 未给出，只显示写入的已到访旗。冷读按钮模拟「恢复合法在场档不借当前旧 Story Gate 否决」。风祀台仍为下一阶段独立实施中，候选返大陆坐标 (800, 180)。展示台不是进场或存档运行时。</div>
+        </div>
         <div class="md:col-span-2 p-3.5 rounded-xl bg-slate-950/85 border border-rose-500/30 space-y-2 text-xs">
           <div class="font-bold text-rose-200">📍 VOL.26 A.2 已弃用返场坐标与存档预检拒绝项</div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
@@ -211,14 +216,14 @@
               <div class="text-rose-300">原 (720, 288) / (800, 200) 静态碰山</div>
             </div>
           </div>
-          <div class="flex flex-wrap gap-1.5">
-            <button v-for="c in pre26Cases" :key="c" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="pre26Pick === c ? 'bg-rose-300 text-slate-950 border-rose-200 font-bold' : 'bg-slate-900 text-gray-200 border-slate-600'" @click="pre26Pick = c; pre26Msg = ''">{{ c }}</button>
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="存档预检情形">
+            <button v-for="c in pre26Cases" :key="c" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="pre26Pick === c ? 'bg-rose-300 text-slate-950 border-rose-200 font-bold' : 'bg-slate-900 text-gray-200 border-slate-600'" @click="pre26Pick = c; pre26Msg = ''" :aria-pressed="pre26Pick === c">{{ c }}</button>
             <button type="button" class="px-2 py-0.5 rounded border border-rose-500/50 bg-rose-900/30 text-rose-100 cursor-pointer" @click="pre26Run">执行存档预检</button>
           </div>
-          <div class="font-mono text-rose-100" data-pre26-msg>{{ pre26Msg || '尚未执行存档预检' }}</div>
+          <div class="font-mono text-rose-100" data-pre26-msg role="status">{{ pre26Msg || '尚未执行存档预检' }}</div>
           <div class="text-[10px] text-gray-500">A.2 存档与冷读安全合同：新写存档须 Gate 开放；预检拒绝坏格式 / 非有限 / 错场景 / 错误载具 / 不安全几何 / 门户圈。风祀台沿用相同严格 validator。正文另写：wrapper 坏点回退仅运行态防御，不承诺坏档可读。展示台不读写存档。</div>
         </div>
-        </div>
+
       </div>
     </div>
     <div class="mt-4 p-4 rounded-xl bg-slate-950/85 border border-emerald-500/30 space-y-2 text-xs" data-vol26-assignment-original>
@@ -226,8 +231,8 @@
       <div class="text-gray-300 leading-relaxed">真人本次明确恢复：新建13开发+2测试，原总体进度聊天只查询；覆盖历史零点停止和1%阈值。请求能执行即继续，实际平台阻断/真人停止/必要人类决定/安全阻塞除外。不购买/兑换重置/付费绕行。不push、部署或Gitee。</div>
       <div class="text-gray-300 leading-relaxed">当前基线ef82b9e2e，初始工作区干净。旧15聊天保持归档。进度原聊天01a16de4-b59a-70b0-81ca-64a7743dfe0a只读恢复，不占新15。根协调01a17af8-9a4f-7e01-b869-be9240b3a9c1。</div>
       <div class="text-gray-300 leading-relaxed">所有开发先读docs/FEATURE_DEVELOPMENT_ASSIGNMENTS_2026-10-26_RESTART.md最终状态，旧功能不得重做。优先既有规范/未完成实现，不凭空凑功能；在本人独占模块选择可逆最小实现并记录依据，真实产品规则/数值/资源决策缺失则给根具体选择，继续本域其它工作。跨界写入必须根先裁唯一owner。根负责统一接入口与Git串行收录。</div>
-      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-        <thead><tr class="text-emerald-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">职责</th><th class="py-1 pr-2">唯一可写生产范围</th><th class="py-1 pr-2">初始方向</th></tr></thead>
+      <div class="overflow-x-auto" role="region" tabindex="0" aria-label="VOL.26 线程分工表"><table class="w-full text-left border-collapse text-[11px]">
+        <thead><tr class="text-emerald-200 border-b border-slate-700"><th class="py-1 pr-2" scope="col">编号</th><th class="py-1 pr-2" scope="col">职责</th><th class="py-1 pr-2" scope="col">唯一可写生产范围</th><th class="py-1 pr-2" scope="col">初始方向</th></tr></thead>
         <tbody>
           <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><span class="font-mono text-emerald-300">D01</span></td><td class="py-1 pr-2">主线目标追踪与居民标记</td><td class="py-1 pr-2">gdscripts/scene/world/main_story_tracking_model.gd、bounty_tracking_model.gd、resident_source_registry.gd、exploration_residents.gd及main_story_tracking_early/middle/late.gd</td><td class="py-1 pr-2">先核aecbe46bd已接入的居民marker，禁止重做；沿当前公开主线目标追踪原规范找实际未完成能力并交付最小增量。首查仅静态接线后尚缺的正式来源使用，勿凭空扩大任务规则。</td></tr>
           <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><span class="font-mono text-emerald-300">D02</span></td><td class="py-1 pr-2">机关练习功能</td><td class="py-1 pr-2">gdscripts/puzzle/与gdscripts/scene/ui/partyMenu/puzzle_*.gd</td><td class="py-1 pr-2">核已交付单题/连续练习及历史筛选，沿既有机关规范补真实未完的玩家能力，复用题库，不写正式解题记录/奖励。</td></tr>
@@ -259,8 +264,8 @@
       <div class="text-gray-300 leading-relaxed">根已根据真实源码缺口追加独占范围：D01可改bounty_tracking_hud.gd的hint真实host调用接线，解决巡游NPC文字方位滞后；D07可改tavern_ale_order.gd、tavern_stout_order.gd，仅有效首购收据增加既有手册入口引导，不改购买事务。其它owner不得写上述源。两项按新增hash独验，不沿旧结果宣称通过。</div>
       <div class="text-gray-300 leading-relaxed">godot-15小时协调心跳已由官方工具创建为ACTIVE；仅有实质变化才通知。用于意外中断后的续作，不代表平台保证无限运行。原始15聊天创建后全部active，其中D07首次调查收口后已由根分配明确跨界写权并续派。尚无本批功能通过或远端发布声明。</div>
       <div class="text-gray-300 leading-relaxed">15个新聊天均经list_threads核实active。T01创建曾返回outcome-unknown，已由列表匹配真实ID恢复，没有重复创建。当前仅证明启动，不代表功能已交付。</div>
-      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-        <thead><tr class="text-emerald-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">聊天ID</th></tr></thead>
+      <div class="overflow-x-auto" role="region" tabindex="0" aria-label="VOL.26 线程聊天 ID 对照表"><table class="w-full text-left border-collapse text-[11px]">
+        <thead><tr class="text-emerald-200 border-b border-slate-700"><th class="py-1 pr-2" scope="col">编号</th><th class="py-1 pr-2" scope="col">聊天ID</th></tr></thead>
         <tbody>
           <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">D01</td><td class="py-1 pr-2">01a17afb-278b-7da1-a5c1-a198d889c50b</td></tr>
           <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">D02</td><td class="py-1 pr-2">01a17afb-317f-75f1-8f23-c98d65c0975b</td></tr>
@@ -290,8 +295,8 @@
       <div class="text-gray-300 leading-relaxed pl-3">• floor1出生(640,800)，南口(640,880)返世界；down(1080,360)→floor2(272,520)。floor2西口(200,520)→floor1(1008,360)，东北口(1080,280)→floor3(640,800)。floor3南口(640,880)→floor2(1008,280)。所有点是沿原静态已测来源的实施候选，完整身体/防反弹再验，不能拿旧静态16路径直接当正式互连通过。</div>
       <div class="text-gray-300 leading-relaxed pl-3">• 三层安全探索，不触原晶石推进、题库、故事及战斗。各一景物调查只描述可见岩地/晶簇；位置由实际可达脚点定，不穿碰撞、不造新NPC身体。</div>
       <div class="text-gray-300 leading-relaxed pl-3">• 采用原story_map及原保存合同，只增加三ID到明确可选允许域并委托本route.valid_record/valid_snapshot与safe_foot，合法原位置保持，坏点回本层安全出生，门户圈拒作冷读出生；不迁schema，不创建新档类型。</div>
-      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-        <thead><tr class="text-emerald-200 border-b border-slate-700"><th class="py-1 pr-2">owner</th><th class="py-1 pr-2">唯一新写域</th><th class="py-1 pr-2">固定接口/责任</th></tr></thead>
+      <div class="overflow-x-auto" role="region" tabindex="0" aria-label="北窟路线写入范围与接口表"><table class="w-full text-left border-collapse text-[11px]">
+        <thead><tr class="text-emerald-200 border-b border-slate-700"><th class="py-1 pr-2" scope="col">owner</th><th class="py-1 pr-2" scope="col">唯一新写域</th><th class="py-1 pr-2" scope="col">固定接口/责任</th></tr></thead>
         <tbody>
           <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">D13</td><td class="py-1 pr-2">新gdscripts/scene/world/north_cave_route.gd</td><td class="py-1 pr-2">supports_map(id),is_open(),entries(),navigation_hint(id),hud_status(id),investigations(id),make_environment(id),safe_foot(id,point),valid_snapshot(payload),valid_record(payload),can_enter(host,id,spawn),can_return(host)；原完整布局读取与有界互连配置，不改中央</td></tr>
           <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">D02</td><td class="py-1 pr-2">新gdscripts/scene/map/north_cave_route_environment.gd、north_cave_corridor_route_environment.gd、north_cave_crystal_route_environment.gd</td><td class="py-1 pr-2">各继承原对应静态组件，原ID/身体/表面保持；build(host,config)隐藏过时未接方向Label，resolve_spawn委托route.safe_foot，坏点回本层route.entries出生；不改旧静态源/JSON</td></tr>
@@ -314,7 +319,7 @@
       <div class="text-gray-300 leading-relaxed">提交范围纠正：95f925010原计划只收本进度文件，但并发同行在共享index加入web/src/config/homePortalConfig.ts、web/src/views/DungeonsView.vue、SystemsView.vue、UpdatesView.vue四文件，根误用普通git commit一并收录81行。此为根范围检查失误，不能称从未收录同行web；这四文件不归本轮功能交付或验收，未回退内容/改写历史。后续提交使用明确pathspec的git commit --only并复核受测SHA，避免吞并同行暂存。</div>
       <div class="font-bold text-emerald-300 text-sm">根核定北窟中央进入独验冻结</div>
       <div class="text-gray-300 leading-relaxed">根已逐SHA复核当前12源与D01最终candidate相同，读取36/36原接线相及最终13/13临时锁delta原件：各exit0零诊断，SQL/seed守恒，owned PID退出，私profile/工程清理。两相仅north_cave_visit.gd的临时对白锁delta不同，其它11源完全相同。根据此冻结以下7中央源+5组件交T01/T02/D06独验；D01仅补作者release文档，不另动源。这里是可进入独验，仍未宣称北窟独验/正式原输入通行/真实存档冷读通过。</div>
-      <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[11px] text-gray-300 overflow-x-auto whitespace-pre">{
+      <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[11px] text-gray-300 overflow-x-auto whitespace-pre" role="region" tabindex="0" aria-label="VOL.26 文件校验值">{
   "gdscripts/scene/world/story_map_catalog.gd": "d7f617c6822365375d6f16100b9b7b327b8fece9008a7b176427aa960337fd17",
   "gdscripts/scene/world/story_map_data.gd": "1979f6f170c86cebd77efb5948317154da397abc5a4fa4f11e654ec01987d456",
   "gdscripts/scene/map/story_map_scene.gd": "10cd63bb28643420dfdeb7423b8c20035cf3aabf46d98b03d782dc6b7077a582",
@@ -338,8 +343,8 @@
       <div class="text-gray-300 leading-relaxed">T02北窟真实SavePage producer18项actual exit0但ObjectDB退出warning一条未归因；coldL2 15/16、coldL3 23/24各exit1原红仅SQLite int对JSON float深比较；cold_sql_delta7/7保69处类型差异，两侧原全表数值相同，原红不抹，严格validator11/11。保存/独立冷读合法点、A闭门仍可读B、坏档拒、运行态fallback、L3恢复后私闭gate原门3→2→1→大陆均有各自证据，63169aebd收录。王冠独验14/14、actual exit0零诊断，03898da79及cleanup证实全部原私工程/profile/PID清理。T02现仅最多一轮verbose定位producer退出warning，不重刷冷读/改生产。</div>
       <div class="text-gray-300 leading-relaxed">风祀台为根采用的下一可逆小型地图接线，依据D12/next-map-contract及原game/world/maps稿：wind_altar_in单室、loc_wind_altar世界(720,200)，gate采用序章最后beat ch00_arrive_temple completed；室内原spawn(640,780)、南口(640,880)。原默认返(720,288)、备(800,200)完整身体静态碰山；仅批准先测(800,180)候选，Circle16中心偏移16/完整地表+旧门+实际公开路径通过才释放，必要局部返点回根裁，不改全大陆山海。唯一世界入口/安全探索，无职业、战斗、主线或奖励推进，area后续仅复用现origin_temple同[3,5]组。</div>
       <div class="text-gray-300 leading-relaxed">根核定原稿“只播晶石异响”的本轮表现：原WindStaticCrystal不改色/身体，(640,512)调查晶石台；正文“风声从石柱间穿过，在晶石台旁回荡。\n南口可返回大陆。”。复用现ridge已用res://assets/audio/ambience/loops/draft1.ogg，局部scene-owned AudioStreamPlayer、SFX bus/原用户音量、duplicate关loop、-20dB、最多2秒；对白取消/自然结束/owner/cycle/scene/host撤权立即停并清引用，重复不叠播，不动全局BGM或SceneAmbience，不下载/复制音频。节点播放/时长验证不冒真人听感。原AltarTitle与新名同点可仅新sites安装时隐藏旧Label，原静态JSON/graphic/body保留。此为根明确实施决定，不假装原稿已指定声音细节。</div>
-      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-        <thead><tr class="text-emerald-200 border-b border-slate-700"><th class="py-1 pr-2">owner</th><th class="py-1 pr-2">风祀台唯一域与启动门</th></tr></thead>
+      <div class="overflow-x-auto" role="region" tabindex="0" aria-label="风祀台路线写入范围与启动门表"><table class="w-full text-left border-collapse text-[11px]">
+        <thead><tr class="text-emerald-200 border-b border-slate-700"><th class="py-1 pr-2" scope="col">owner</th><th class="py-1 pr-2" scope="col">风祀台唯一域与启动门</th></tr></thead>
         <tbody>
           <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">D13</td><td class="py-1 pr-2">新wind_altar_route.gd，沿North组件API+SCENE/WORLD_SCENES，几何/保存validator/world来源作者最小检查；合法旧在场closedgate可南口出，正式坏record拒、runtime坏spawn才回出生。旧North冻结。</td></tr>
           <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">D02</td><td class="py-1 pr-2">新wind_altar_route_environment.gd继承原element_altar_static_environment，只隐藏未接方向，resolve_spawn委托新route；原四祀台JSON/身体不改，route最终释放后才作者窄验。</td></tr>
@@ -362,8 +367,8 @@
     <div class="mt-4 p-4 rounded-xl bg-slate-950/85 border border-slate-700 space-y-2 text-xs" data-vol26-appendix-a-tables-original>
       <div class="font-bold text-slate-200 text-sm">📋 VOL.26 附录 A.1 / A.2 提交总表与门禁合同对照表（原文照录）</div>
     <div class="font-bold text-cyan-100 text-[11px]">A.1 13 开发 + 2 测试（D01~D13 / T01~T02）本地收录提交总表</div>
-    <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-      <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">提交 SHA</th><th class="py-1 pr-2">涉及模块 Owner</th><th class="py-1 pr-2">核心交付内容与独验状态</th><th class="py-1 pr-2">保留的已知边界 / 诊断记录</th></tr></thead>
+    <div class="overflow-x-auto" role="region" tabindex="0" aria-label="VOL.26 提交审计记录表"><table class="w-full text-left border-collapse text-[11px]">
+      <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2" scope="col">提交 SHA</th><th class="py-1 pr-2" scope="col">涉及模块 Owner</th><th class="py-1 pr-2" scope="col">核心交付内容与独验状态</th><th class="py-1 pr-2" scope="col">保留的已知边界 / 诊断记录</th></tr></thead>
       <tbody>
         <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">264b8dbbd</td><td class="py-1 pr-2">D01 / D02 / D06 / D11</td><td class="py-1 pr-2">主线居民 marker 新方位、机关练习增量、任务焦点、地理百科拖移首项</td><td class="py-1 pr-2">T01 规则 21/21、任务焦点 16/16、地区拖移 15/15 全 exit0</td></tr>
         <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">45496ba72</td><td class="py-1 pr-2">D03</td><td class="py-1 pr-2">怪物百科物理/全状态免疫展示</td><td class="py-1 pr-2">保留未发现遮蔽规则</td></tr>
@@ -380,8 +385,8 @@
       </tbody>
     </table></div>
     <div class="font-bold text-cyan-100 text-[11px]">A.2 北窟三层 (north_cave ~ north_cave_3) 与风祀台 (wind_altar_in) 空间坐标及门禁合同对照表</div>
-    <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-      <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">维度</th><th class="py-1 pr-2">北窟三层可玩路线（已收录独验）</th><th class="py-1 pr-2">风祀台单室路线（下一阶段独立实施中）</th></tr></thead>
+    <div class="overflow-x-auto" role="region" tabindex="0" aria-label="北窟三层与风祀台路线对照表"><table class="w-full text-left border-collapse text-[11px]">
+      <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2" scope="col">维度</th><th class="py-1 pr-2" scope="col">北窟三层可玩路线（已收录独验）</th><th class="py-1 pr-2" scope="col">风祀台单室路线（下一阶段独立实施中）</th></tr></thead>
       <tbody>
         <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><strong class="text-gray-100">地图 ID 集合</strong></td><td class="py-1 pr-2">north_cave（1F）、north_cave_2（2F）、north_cave_3（3F）</td><td class="py-1 pr-2">wind_altar_in（单室室内）</td></tr>
         <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><strong class="text-gray-100">区域等级 (area_levels.json)</strong></td><td class="py-1 pr-2">与 glacial / ridge / north_pass 同组 <strong class="text-gray-100">[7, 10]</strong></td><td class="py-1 pr-2">复用 origin_temple 同组 <strong class="text-gray-100">[3, 5]</strong></td></tr>
@@ -409,8 +414,8 @@
     <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/RoadmapView.vue（vol26CommitLedger / vol26RouteContracts）</li>
   </ul>
   <div class="font-bold text-cyan-100 text-[11px]">B.1 已实现（官网展示）</div>
-  <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-    <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+  <div class="overflow-x-auto" role="region" tabindex="0" aria-label="VOL.26 官网行为对照表"><table class="w-full text-left border-collapse text-[11px]">
+    <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2" scope="col">合同</th><th class="py-1 pr-2" scope="col">官网行为</th><th class="py-1 pr-2" scope="col">说明</th></tr></thead>
     <tbody>
       <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">A.1 十二行本地收录</td><td class="py-1 pr-2">默认展示 12 张卡；SHA、owner 组合与核心交付方向均可对上</td><td class="py-1 pr-2"><strong class="text-gray-100">不在此重复总表</strong>。页签写作「15 线程提交审计台账」，未过滤时计数是 <strong class="text-gray-100">12 条提交</strong>，不是 15 个线程各一行。过滤框只做本地筛选</td></tr>
       <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">A.1 独验摘录</td><td class="py-1 pr-2">各卡底部用「✅」展示一句核验摘录</td><td class="py-1 pr-2">这是展示前缀，不是本批重跑。至少两处比本表更短或更满：637dc376f 未写「原 D09 选人 expected 与 D10 NOT NULL 夹具红保留」；671259492 / 63169aebd 写成「全链路……验证通过」，未写 T02 SavePage producer 退出的未归因 ObjectDB warning。45496ba72 另加「独验通过」，本表该格只写保留未发现遮蔽。上述诊断仍以本表为准。现已把三处摘录改回本表原文：637dc376f 补上「原 D09 选人 expected 与 D10 NOT NULL 夹具红保留」；671259492 / 63169aebd 改为本表的 T02 SavePage producer 未归因 ObjectDB warning 原文；45496ba72 去掉本表没有的「独验通过」</td></tr>
@@ -418,8 +423,8 @@
     </tbody>
   </table></div>
   <div class="font-bold text-cyan-100 text-[11px]">B.2 未纳入或不得误读</div>
-  <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-    <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+  <div class="overflow-x-auto" role="region" tabindex="0" aria-label="北窟与风祀台当前状态对照表"><table class="w-full text-left border-collapse text-[11px]">
+    <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2" scope="col">对象</th><th class="py-1 pr-2" scope="col">出处</th><th class="py-1 pr-2" scope="col">当前状态</th></tr></thead>
     <tbody>
       <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">北窟「已收录独验」与风祀台「下一阶段独立实施中」</td><td class="py-1 pr-2">A.2 表头、附录声明、正文续作实时点</td><td class="py-1 pr-2">两列在台上用同一套卡片样式。不得把风祀台写成已收录独验，也不得用 5bc606791 组件收录卡宣称北窟正式可玩已在网页验收</td></tr>
       <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">2F 西口、3F 南口返层坐标；撞旧门 / 碰山已弃用坐标；validator 预检清单</td><td class="py-1 pr-2">A.2 层间门户、返场、存档行</td><td class="py-1 pr-2">北窟拓扑卡已写 2F 西口 (200, 520) → 1F (1008, 360) 与 3F 南口 (640, 880) → 2F (1008, 280)。弃用坐标与预检拒绝项多未展示。现于闭门撤离推演下方加对照：北窟最终返大陆 WORLD_RETURN = (1232, 268)，已弃用原 (1200, 268) 撞旧门；风祀台候选返大陆 (800, 180)，原 (720, 288) / (800, 200) 静态碰山。预检按钮可选合法存档或坏格式 / 非有限 / 错场景 / 错误载具 / 不安全几何 / 门户圈，后六项显示预检拒绝。展示台不读写存档</td></tr>
@@ -429,8 +434,8 @@
     </tbody>
   </table></div>
   <div class="font-bold text-cyan-100 text-[11px]">B.3 门户展示验收对照</div>
-  <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-    <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网 VOL.26 工坊，不是引擎，亦不重跑历史独验）</th></tr></thead>
+  <div class="overflow-x-auto" role="region" tabindex="0" aria-label="VOL.26 门户工坊验收对照表"><table class="w-full text-left border-collapse text-[11px]">
+    <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2" scope="col">编号</th><th class="py-1 pr-2" scope="col">验收项</th><th class="py-1 pr-2" scope="col">判定方式（针对官网 VOL.26 工坊，不是引擎，亦不重跑历史独验）</th></tr></thead>
     <tbody>
       <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">DEV-PORTAL-01</td><td class="py-1 pr-2">12 条提交的 SHA 与 owner 可对上 A.1</td><td class="py-1 pr-2">可见 12 张卡；「✅」与省略的夹具红 / ObjectDB 警告不以卡片为准</td></tr>
       <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">DEV-PORTAL-02</td><td class="py-1 pr-2">北窟与风祀台对照可对上 A.2 方向，且分层仍可见</td><td class="py-1 pr-2">可见四张摘录卡；风祀台返场仍作候选，实施状态以 A.2 表头为准</td></tr>
@@ -440,24 +445,24 @@
     </div>
 
     <!-- 模式切换标签页 -->
-    <div class="flex items-center gap-2 border-b border-slate-800 pb-2 overflow-x-auto scrollbar-none">
+    <div class="flex items-center gap-2 border-b border-slate-800 pb-2 overflow-x-auto scrollbar-none audit-tab-strip audit-main-tabs flex-wrap sm:flex-nowrap" role="tablist" aria-label="路线图规划视图切换" @keydown="onViewTabKeydown">
       <button
         v-for="tab in tabList"
         :key="tab.key"
         type="button"
-        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap"
+        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap shrink-0"
         :class="activeTab === tab.key
           ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-bold shadow-[0_0_15px_rgba(245,158,11,0.35)]'
           : 'bg-slate-900 text-gray-300 hover:bg-slate-800 hover:text-white border border-slate-800'"
         @click="activeTab = tab.key"
-      >
+       role="tab" :id="'roadmap-main-tab-' + tab.key" :aria-controls="'roadmap-main-panel-' + tab.key" :aria-selected="activeTab === tab.key" :tabindex="activeTab === tab.key ? 0 : -1">
         <span>{{ tab.icon }}</span>
         <span>{{ tab.label }}</span>
       </button>
     </div>
 
     <!-- 1. 演进纪元与里程碑甘特推进轴 -->
-    <div v-if="activeTab === 'milestones'" class="space-y-6">
+    <div v-if="activeTab === 'milestones'" class="space-y-6" id="roadmap-main-panel-milestones" role="tabpanel" aria-labelledby="roadmap-main-tab-milestones" tabindex="0">
       <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
           <div>
@@ -472,17 +477,17 @@
         </div>
 
         <!-- 阶段里程碑选择器 -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" role="group" aria-label="阶段里程碑选择">
+          <button type="button" :aria-pressed="selectedEpoch.id === epoch.id"
             v-for="epoch in epochList"
             :key="epoch.id"
-            class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
+            class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden audit-card-button w-full block text-left"
             :class="selectedEpoch.id === epoch.id
               ? 'bg-gradient-to-br from-slate-900 to-amber-950/40 border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.25)]'
               : 'bg-slate-950/60 border-slate-800 hover:border-slate-700'"
             @click="selectedEpoch = epoch"
           >
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between flex-wrap gap-2">
               <span class="text-xs font-mono font-bold" :class="epoch.badgeColor">{{ epoch.code }}</span>
               <n-tag size="tiny" :type="epoch.statusType" round strong>{{ epoch.statusLabel }}</n-tag>
             </div>
@@ -500,9 +505,9 @@
                 :color="epoch.progressColor"
                 :height="6"
                 :show-indicator="false"
-              />
+               role="progressbar" :aria-label="epoch.title + ' 达成率'" :aria-valuenow="epoch.progress" aria-valuemin="0" aria-valuemax="100" />
             </div>
-          </div>
+          </button>
         </div>
 
         <!-- 选中纪元深度档案与交付拓扑 -->
@@ -578,7 +583,7 @@
     </div>
 
     <!-- 2. 特性排期沙盘模拟器 -->
-    <div v-if="activeTab === 'simulator'" class="space-y-6">
+    <div v-if="activeTab === 'simulator'" class="space-y-6" id="roadmap-main-panel-simulator" role="tabpanel" aria-labelledby="roadmap-main-tab-simulator" tabindex="0">
       <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
           <div>
@@ -606,7 +611,7 @@
                 <span class="text-gray-300">团队每周算力 (Velocity Points)</span>
                 <span class="font-mono text-amber-400 font-bold">{{ simVelocity }} pts / 周</span>
               </div>
-              <n-slider v-model:value="simVelocity" :min="30" :max="120" :step="5" />
+              <n-slider v-model:value="simVelocity" :min="30" :max="120" :step="5"  id="roadmap-sim-velocity" name="roadmap-sim-velocity" v-control-id v-control-label="'团队每周算力 (Velocity Points)'" />
               <div class="text-[10px] text-gray-500">点数越高推进越快，但高点数需要充沛工程精力。</div>
             </div>
 
@@ -615,7 +620,7 @@
                 <span class="text-gray-300">架构重构与技术债配比</span>
                 <span class="font-mono text-cyan-400 font-bold">{{ simRefactorRatio }}%</span>
               </div>
-              <n-slider v-model:value="simRefactorRatio" :min="5" :max="40" :step="5" />
+              <n-slider v-model:value="simRefactorRatio" :min="5" :max="40" :step="5"  id="roadmap-sim-refactor-ratio" name="roadmap-sim-refactor-ratio" v-control-id v-control-label="'架构重构与技术债配比'" />
               <div class="text-[10px] text-gray-500">提高重构比例可显著降低崩溃率并提升后续拓展速度。</div>
             </div>
 
@@ -624,13 +629,13 @@
                 <span class="text-gray-300">自动化测试覆盖率目标</span>
                 <span class="font-mono text-emerald-400 font-bold">{{ simTestCoverage }}%</span>
               </div>
-              <n-slider v-model:value="simTestCoverage" :min="60" :max="99" :step="1" />
+              <n-slider v-model:value="simTestCoverage" :min="60" :max="99" :step="1"  id="roadmap-sim-test-coverage" name="roadmap-sim-test-coverage" v-control-id v-control-label="'自动化测试覆盖率目标'" />
               <div class="text-[10px] text-gray-500">严格门禁校验（如 vue-tsc 与 GDScript 单元断言）。</div>
             </div>
 
             <div class="space-y-2 pt-2 border-t border-slate-800">
               <span class="text-xs text-gray-300">战略倾向模式：</span>
-              <div class="grid grid-cols-2 gap-2 mt-1">
+              <div class="grid grid-cols-2 gap-2 mt-1" role="group" aria-label="战略倾向模式">
                 <button
                   v-for="mode in simModes"
                   :key="mode.id"
@@ -640,7 +645,7 @@
                     ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold shadow'
                     : 'bg-slate-900 text-gray-300 border-slate-700 hover:bg-slate-800'"
                   @click="simActiveMode = mode.id"
-                >
+                 :aria-pressed="simActiveMode === mode.id">
                   {{ mode.name }}
                 </button>
               </div>
@@ -674,7 +679,7 @@
 
             <!-- 动态关键路径 (Critical Path) 推演 -->
             <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3">
-              <div class="text-xs font-bold text-white flex items-center justify-between">
+              <div class="text-xs font-bold text-white flex items-center justify-between flex-wrap gap-2">
                 <span class="flex items-center gap-1.5">
                   <span>🔥</span> 动态关键推进路线与依赖流水线 (Critical Path)
                 </span>
@@ -684,10 +689,10 @@
                 <div
                   v-for="(step, index) in simCriticalPath"
                   :key="index"
-                  class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80 flex items-center justify-between gap-3 text-xs"
+                  class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80 flex items-center justify-between gap-3 text-xs flex-wrap"
                 >
                   <div class="flex items-center gap-2">
-                    <span class="w-5 h-5 rounded-full bg-slate-800 text-amber-300 font-mono font-bold flex items-center justify-center text-[10px]">
+                    <span class="w-5 h-5 rounded-full bg-slate-800 text-amber-300 font-mono font-bold flex items-center justify-center text-[10px] flex-wrap min-w-0">
                       {{ index + 1 }}
                     </span>
                     <span class="font-bold text-gray-200">{{ step.title }}</span>
@@ -706,19 +711,19 @@
     </div>
 
     <!-- 3. 核心功能卡片流与心愿标记 -->
-    <div v-if="activeTab === 'features'" class="space-y-6">
+    <div v-if="activeTab === 'features'" class="space-y-6" id="roadmap-main-panel-features" role="tabpanel" aria-labelledby="roadmap-main-tab-features" tabindex="0">
       <!-- 状态筛选器 -->
-      <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+      <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none flex-wrap" role="group" aria-label="功能规划状态筛选" id="roadmap-status-filters">
         <button
           v-for="status in statusList"
           :key="status.key"
           type="button"
-          class="px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer border flex items-center gap-1.5 whitespace-nowrap select-none"
+          class="px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer border flex items-center gap-1.5 whitespace-nowrap select-none shrink-0"
           :class="activeStatus === status.key
             ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold shadow-[0_0_12px_rgba(245,158,11,0.45)]'
             : 'bg-slate-800 text-gray-200 border-slate-700 hover:bg-slate-700 hover:text-white'"
           @click="activeStatus = status.key"
-        >
+         :aria-pressed="activeStatus === status.key">
           <span>{{ status.icon }}</span>
           <span>{{ status.label }}</span>
           <span
@@ -739,12 +744,12 @@
         >
           <div class="space-y-3">
             <!-- 顶部状态与标签 -->
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="text-2xl">{{ feature.icon }}</span>
-                <h3 class="text-base sm:text-lg font-bold text-white">{{ feature.title }}</h3>
+            <div class="flex items-center justify-between gap-2 min-w-0">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-2xl shrink-0">{{ feature.icon }}</span>
+                <h3 class="text-base sm:text-lg font-bold text-white min-w-0 break-words">{{ feature.title }}</h3>
               </div>
-              <n-tag size="small" :type="feature.statusType" round strong>
+              <n-tag class="feature-status-badge shrink-0 whitespace-nowrap" size="small" :type="feature.statusType" round strong>
                 {{ feature.statusLabel }}
               </n-tag>
             </div>
@@ -769,7 +774,7 @@
           </div>
 
           <!-- 底部预定版本与点赞交互 -->
-          <div class="flex items-center justify-between pt-3 border-t border-slate-800/80 text-xs">
+          <div class="flex items-center justify-between pt-3 border-t border-slate-800/80 text-xs flex-wrap gap-2">
             <div class="flex items-center gap-2">
               <span class="text-gray-500">预定目标：</span>
               <span class="font-mono text-cyan-300 font-bold">{{ feature.targetVersion }}</span>
@@ -782,7 +787,7 @@
               :type="feature.voted ? 'warning' : 'default'"
               :secondary="!feature.voted"
               @click="toggleVote(feature)"
-            >
+             :aria-pressed="!!feature.voted">
               <template #icon>
                 <span>{{ feature.voted ? '❤️' : '🤍' }}</span>
               </template>
@@ -791,10 +796,14 @@
           </div>
         </div>
       </div>
+      <div v-if="filteredFeatures.length === 0" role="status" class="audit-empty p-6 rounded-xl border border-dashed text-center space-y-3 text-sm">
+        <p>当前筛选条件下没有功能规划</p>
+        <button type="button" class="audit-reset px-3 py-1.5 rounded-lg border cursor-pointer" @click="resetFeatureFilters">查看全部规划</button>
+      </div>
     </div>
 
     <!-- 4. 社区心愿与 RFC 提案工坊 -->
-    <div v-if="activeTab === 'proposals'" class="space-y-6">
+    <div v-if="activeTab === 'proposals'" class="space-y-6" id="roadmap-main-panel-proposals" role="tabpanel" aria-labelledby="roadmap-main-tab-proposals" tabindex="0">
       <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
@@ -819,21 +828,21 @@
             </div>
 
             <div class="space-y-1.5">
-              <label class="text-xs text-gray-300">特性标题：</label>
+              <label class="text-xs text-gray-300" for="roadmap-proposal-title">特性标题：</label>
               <input
                 v-model="newProposal.title"
                 type="text"
                 placeholder="例如：双人同屏本地合作探索模式"
                 class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-amber-400"
-              />
+               id="roadmap-proposal-title" name="roadmap-proposal-title" aria-required="true" />
             </div>
 
             <div class="space-y-1.5">
-              <label class="text-xs text-gray-300">所属模块领域：</label>
+              <label class="text-xs text-gray-300" for="roadmap-proposal-category">所属模块领域：</label>
               <select
                 v-model="newProposal.category"
                 class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-amber-400"
-              >
+               id="roadmap-proposal-category" name="roadmap-proposal-category">
                 <option value="战斗机制与职业">战斗机制与职业 (Battle & Jobs)</option>
                 <option value="大地图探索与城镇">大地图探索与城镇 (World & Towns)</option>
                 <option value="视觉视效与音频">视觉视效与音频 (VFX & Audio)</option>
@@ -843,13 +852,13 @@
             </div>
 
             <div class="space-y-1.5">
-              <label class="text-xs text-gray-300">详细描述与诉求背景：</label>
+              <label class="text-xs text-gray-300" for="roadmap-proposal-description">详细描述与诉求背景：</label>
               <textarea
                 v-model="newProposal.description"
                 rows="3"
                 placeholder="说明该特性能给冒险者带来怎样的游戏体验与代入感..."
                 class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-amber-400 resize-none"
-              ></textarea>
+               id="roadmap-proposal-description" name="roadmap-proposal-description" aria-required="true"></textarea>
             </div>
 
             <n-button
@@ -870,15 +879,15 @@
               <span class="text-gray-500 font-normal">累计 {{ communityProposals.length }} 个活跃提案</span>
             </div>
 
-            <div class="space-y-3 max-h-[500px] overflow-y-auto pr-1">
+            <div class="space-y-3 max-h-[500px] overflow-y-auto pr-1" role="region" tabindex="0" aria-label="社区心愿热度表决榜">
               <div
                 v-for="prop in sortedCommunityProposals"
                 :key="prop.id"
                 class="p-4 rounded-xl bg-slate-950/80 border border-slate-800/80 hover:border-slate-700 transition-all flex flex-col justify-between space-y-3"
               >
                 <div>
-                  <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div class="flex items-center gap-2 flex-wrap min-w-0">
                       <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-amber-300 border border-slate-700">
                         {{ prop.category }}
                       </span>
@@ -889,7 +898,7 @@
                   <p class="text-xs text-gray-300 mt-2 leading-relaxed">{{ prop.description }}</p>
                 </div>
 
-                <div class="flex items-center justify-between pt-2 border-t border-slate-800/80 text-xs">
+                <div class="flex items-center justify-between pt-2 border-t border-slate-800/80 text-xs flex-wrap gap-2">
                   <span class="text-gray-500">提议者：<span class="text-gray-400 font-mono">{{ prop.author }}</span></span>
                   <n-button
                     size="tiny"
@@ -897,7 +906,7 @@
                     :type="prop.voted ? 'warning' : 'default'"
                     :secondary="!prop.voted"
                     @click="toggleProposalVote(prop)"
-                  >
+                   :aria-pressed="!!prop.voted">
                     <span>{{ prop.voted ? '❤️ 已赞' : '🤍 支持' }} ({{ prop.votes }})</span>
                   </n-button>
                 </div>
@@ -909,7 +918,7 @@
     </div>
 
     <!-- 5. Godot 4.x 引擎特性分发管理系统源码 -->
-    <div v-if="activeTab === 'engine_code'" class="space-y-4">
+    <div v-if="activeTab === 'engine_code'" class="space-y-4" id="roadmap-main-panel-engine_code" role="tabpanel" aria-labelledby="roadmap-main-tab-engine_code" tabindex="0">
       <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
@@ -929,7 +938,7 @@
           </n-button>
         </div>
 
-        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-[550px]">{{ gdScriptCode }}</pre>
+        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-[550px]" role="region" tabindex="0" aria-label="Godot 4.x 引擎分发源码">{{ gdScriptCode }}</pre>
       </div>
     </div>
 
@@ -965,8 +974,8 @@
       </div>
 
       <!-- 演化流派原型卡 ({{ roadmapArchetypes.length }}) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" role="group" aria-label="路线图演化原型">
+        <button type="button" :aria-pressed="selectedRoadmapArchetype.id === archetype.id"
           v-for="archetype in roadmapArchetypes"
           :key="archetype.id"
           @click="selectRoadmapArchetype(archetype)"
@@ -975,7 +984,7 @@
             selectedRoadmapArchetype.id === archetype.id
               ? 'bg-amber-950/40 border-amber-500 shadow-[0_0_20px_rgba(245,158,11,0.25)]'
               : 'bg-slate-900/70 border-slate-800 hover:border-slate-700'
-          ]"
+            , 'audit-card-button w-full block text-left']"
         >
           <div class="flex items-center justify-between">
             <span class="text-xl">{{ archetype.icon }}</span>
@@ -987,7 +996,7 @@
             <span>交付周期: {{ archetype.cycle }}</span>
             <span>风控力: {{ archetype.stability }}</span>
           </div>
-        </div>
+        </button>
       </div>
 
       <!-- 核心微调滑块与调控开关 -->
@@ -1003,28 +1012,28 @@
                 <span>研发算力投入指数 (Velocity Index)</span>
                 <span class="font-mono text-amber-400 font-bold">{{ velocityIndex }} SP/Sprint</span>
               </div>
-              <n-slider v-model:value="velocityIndex" :min="30" :max="150" :step="5" />
+              <n-slider v-model:value="velocityIndex" :min="30" :max="150" :step="5"  id="roadmap-velocity-index" name="roadmap-velocity-index" v-control-id v-control-label="'研发算力投入指数 (Velocity Index)'" />
             </div>
             <div>
               <div class="flex justify-between text-gray-300 mb-1">
                 <span>自动化 CI/CD 门禁测试覆盖率 (Gate Coverage)</span>
                 <span class="font-mono text-cyan-400 font-bold">{{ gateCoverage }} %</span>
               </div>
-              <n-slider v-model:value="gateCoverage" :min="50" :max="99" :step="1" />
+              <n-slider v-model:value="gateCoverage" :min="50" :max="99" :step="1"  id="roadmap-gate-coverage" name="roadmap-gate-coverage" v-control-id v-control-label="'自动化 CI/CD 门禁测试覆盖率 (Gate Coverage)'" />
             </div>
             <div>
               <div class="flex justify-between text-gray-300 mb-1">
                 <span>架构重构与技术债消除预算比 (Tech Debt Budget)</span>
                 <span class="font-mono text-emerald-400 font-bold">{{ techDebtBudget }} %</span>
               </div>
-              <n-slider v-model:value="techDebtBudget" :min="5" :max="45" :step="1" />
+              <n-slider v-model:value="techDebtBudget" :min="5" :max="45" :step="1"  id="roadmap-tech-debt-budget" name="roadmap-tech-debt-budget" v-control-id v-control-label="'架构重构与技术债消除预算比 (Tech Debt Budget)'" />
             </div>
             <div>
               <div class="flex justify-between text-gray-300 mb-1">
                 <span>金丝雀灰度放量评估周期 (Canary Window)</span>
                 <span class="font-mono text-purple-400 font-bold">{{ canaryWindow }} 天</span>
               </div>
-              <n-slider v-model:value="canaryWindow" :min="1" :max="14" :step="1" />
+              <n-slider v-model:value="canaryWindow" :min="1" :max="14" :step="1"  id="roadmap-canary-window" name="roadmap-canary-window" v-control-id v-control-label="'金丝雀灰度放量评估周期 (Canary Window)'" />
             </div>
           </div>
         </div>
@@ -1040,21 +1049,21 @@
                 <div class="text-gray-200 font-semibold">动态关键路径 (Critical Path) 实时拓扑重平衡</div>
                 <div class="text-[10px] text-gray-400">检测任务阻塞瓶颈，自动调配闲置跨职能资源攻坚主干</div>
               </div>
-              <n-switch v-model:value="enableCriticalPathBalance" />
+              <n-switch v-model:value="enableCriticalPathBalance"  id="roadmap-enable-critical-path-balance" name="roadmap-enable-critical-path-balance" v-control-id aria-label="动态关键路径 (Critical Path) 实时拓扑重平衡" />
             </div>
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
               <div>
                 <div class="text-gray-200 font-semibold">跨纪元存档二进制向下无损迁移兼容层</div>
                 <div class="text-[10px] text-gray-400">版本回退或旧客户端加载时保证 100% 数据结构自动降级无损</div>
               </div>
-              <n-switch v-model:value="enableLosslessSaveMigrator" />
+              <n-switch v-model:value="enableLosslessSaveMigrator"  id="roadmap-enable-lossless-save-migrator" name="roadmap-enable-lossless-save-migrator" v-control-id aria-label="跨纪元存档二进制向下无损迁移兼容层" />
             </div>
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
               <div>
                 <div class="text-gray-200 font-semibold">金丝雀灰度异常毫秒级自动熔断回退</div>
                 <div class="text-[10px] text-gray-400">Crash 率突破 0.05% 时立即停止放量并回滚上一稳定生产分支</div>
               </div>
-              <n-switch v-model:value="enableAutoCircuitBreaker" />
+              <n-switch v-model:value="enableAutoCircuitBreaker"  id="roadmap-enable-auto-circuit-breaker" name="roadmap-enable-auto-circuit-breaker" v-control-id aria-label="金丝雀灰度异常毫秒级自动熔断回退" />
             </div>
           </div>
 
@@ -1097,9 +1106,9 @@
           :height="8"
           :show-indicator="false"
           border-radius="4px"
-        />
+            role="progressbar" aria-label="甘特拓扑推演进度" :aria-valuenow="roadmapSimProgress" aria-valuemin="0" aria-valuemax="100" />
 
-        <div class="h-32 bg-slate-900/90 rounded-lg p-3 font-mono text-xs overflow-y-auto space-y-1 text-gray-300 border border-slate-800/80">
+        <div class="h-32 bg-slate-900/90 rounded-lg p-3 font-mono text-xs overflow-y-auto space-y-1 text-gray-300 border border-slate-800/80" role="region" tabindex="0" aria-label="甘特拓扑推演日志">
           <div v-for="(log, idx) in roadmapLogs" :key="idx" class="flex items-start gap-2">
             <span class="text-gray-500 shrink-0">[{{ log.time }}]</span>
             <span :class="log.color">{{ log.text }}</span>
@@ -1132,8 +1141,8 @@
               提供生产级甘特关键路径解算、金丝雀灰度开关与跨纪元存档无损迁移实机驱动。
             </p>
           </div>
-          <div class="studio-src-tabs src-tabs-row src-btn-tabs flex items-center gap-2">
-            <n-button
+          <div class="studio-src-tabs src-tabs-row src-btn-tabs flex items-center gap-2 audit-tab-strip">
+            <div role="tablist" aria-label="甘特拓扑源码切换" @keydown="onViewTabKeydown" class="audit-tab-strip flex flex-wrap items-center gap-2"><n-button
               v-for="codeTab in roadmapCodeTabs"
               :key="codeTab.id"
               size="tiny"
@@ -1141,16 +1150,16 @@
               :type="activeRoadmapCodeTab === codeTab.id ? 'warning' : 'default'"
               :secondary="activeRoadmapCodeTab !== codeTab.id"
               @click="activeRoadmapCodeTab = codeTab.id"
-            >
+             role="tab" :id="'roadmap-code-tab-' + codeTab.id" :aria-controls="'roadmap-code-panel-' + codeTab.id" :aria-selected="activeRoadmapCodeTab === codeTab.id" :tabindex="activeRoadmapCodeTab === codeTab.id ? 0 : -1">
               {{ codeTab.name }}
-            </n-button>
+            </n-button></div>
             <n-button size="tiny" round secondary type="info" @click="copyActiveRoadmapCode">
               <template #icon><span>📋</span></template>
               复制代码
             </n-button>
           </div>
         </div>
-        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-amber-300 overflow-x-auto leading-relaxed max-h-[420px]">{{ currentRoadmapCode }}</pre>
+        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-amber-300 overflow-x-auto leading-relaxed max-h-[420px]" :id="'roadmap-code-panel-' + activeRoadmapCodeTab" role="tabpanel" :aria-labelledby="'roadmap-code-tab-' + activeRoadmapCodeTab" tabindex="0">{{ currentRoadmapCode }}</pre>
       </div>
     </div>
 
@@ -1200,11 +1209,11 @@
       </div>
 
       <!-- 纪元原型 ({{ epochList.length }}) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" role="group" aria-label="纪元演化原型">
+        <button type="button" :aria-pressed="selectedEpochArchetypeId === arch.id"
           v-for="arch in epochMilestoneArchetypes"
           :key="arch.id"
-          class="p-4 rounded-xl border transition-all cursor-pointer relative"
+          class="p-4 rounded-xl border transition-all cursor-pointer relative audit-card-button w-full block text-left"
           :class="selectedEpochArchetypeId === arch.id ? 'bg-blue-950/40 border-blue-400 shadow-[0_0_20px_rgba(59,130,246,0.3)]' : 'bg-slate-800/40 border-slate-700/60 hover:border-blue-500/40'"
           @click="selectEpochArchetype(arch.id)"
         >
@@ -1221,7 +1230,7 @@
             <span class="text-gray-400">已解锁进度</span>
             <span class="text-blue-400 font-bold">{{ arch.completionPct }} %</span>
           </div>
-        </div>
+        </button>
       </div>
 
       <!-- 参数调节与开关控制网格 -->
@@ -1237,7 +1246,7 @@
               <span class="text-gray-300">玩家共创投票共识加权比 (%)</span>
               <span class="text-blue-400 font-mono font-bold">{{ communityVotingConsensusWeight }} %</span>
             </div>
-            <n-slider v-model:value="communityVotingConsensusWeight" :min="50" :max="100" :step="1" />
+            <n-slider v-model:value="communityVotingConsensusWeight" :min="50" :max="100" :step="1"  id="roadmap-community-voting-consensus-weight" name="roadmap-community-voting-consensus-weight" v-control-id v-control-label="'玩家共创投票共识加权比 (%)'" />
           </div>
 
           <div>
@@ -1245,7 +1254,7 @@
               <span class="text-gray-300">里程碑攻坚迭代冲刺周期 (天)</span>
               <span class="text-amber-400 font-mono font-bold">{{ milestoneRndVelocitySprintDays }} 天</span>
             </div>
-            <n-slider v-model:value="milestoneRndVelocitySprintDays" :min="7" :max="60" :step="1" />
+            <n-slider v-model:value="milestoneRndVelocitySprintDays" :min="7" :max="60" :step="1"  id="roadmap-milestone-rnd-velocity-sprint-days" name="roadmap-milestone-rnd-velocity-sprint-days" v-control-id v-control-label="'里程碑攻坚迭代冲刺周期 (天)'" />
           </div>
 
           <div>
@@ -1253,7 +1262,7 @@
               <span class="text-gray-300">功能特性灰度金丝雀分流 (%)</span>
               <span class="text-cyan-400 font-mono font-bold">{{ featureFlagCanaryRolloutPct }} %</span>
             </div>
-            <n-slider v-model:value="featureFlagCanaryRolloutPct" :min="5" :max="50" :step="5" />
+            <n-slider v-model:value="featureFlagCanaryRolloutPct" :min="5" :max="50" :step="5"  id="roadmap-feature-flag-canary-rollout-pct" name="roadmap-feature-flag-canary-rollout-pct" v-control-id v-control-label="'功能特性灰度金丝雀分流 (%)'" />
           </div>
 
           <div>
@@ -1261,7 +1270,7 @@
               <span class="text-emerald-400">路线图准时交付置信度 (%)</span>
               <span class="text-emerald-400 font-mono font-bold">{{ roadmapConfidenceIndexPct }} %</span>
             </div>
-            <n-slider v-model:value="roadmapConfidenceIndexPct" :min="60" :max="99" :step="1" />
+            <n-slider v-model:value="roadmapConfidenceIndexPct" :min="60" :max="99" :step="1"  id="roadmap-roadmap-confidence-index-pct" name="roadmap-roadmap-confidence-index-pct" v-control-id v-control-label="'路线图准时交付置信度 (%)'" />
           </div>
         </div>
 
@@ -1277,7 +1286,7 @@
                 <div class="text-white font-medium">社区万赞提案直接免审纳入核心主干</div>
                 <div class="text-gray-400 text-[11px]">全服玩家表决破万赞直接提审自动构建管道</div>
               </div>
-              <n-switch v-model:value="communityProposalDirectPipelining" />
+              <n-switch v-model:value="communityProposalDirectPipelining"  id="roadmap-community-proposal-direct-pipelining" name="roadmap-community-proposal-direct-pipelining" v-control-id aria-label="社区万赞提案直接免审纳入核心主干" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded bg-slate-900/80 border border-slate-800">
@@ -1285,7 +1294,7 @@
                 <div class="text-white font-medium">灰度异常时毫秒级自动静默无损回滚</div>
                 <div class="text-gray-400 text-[11px]">发现异常指标瞬时切断流量回退稳定版</div>
               </div>
-              <n-switch v-model:value="automatedRollbackFaultGuard" />
+              <n-switch v-model:value="automatedRollbackFaultGuard"  id="roadmap-automated-rollback-fault-guard" name="roadmap-automated-rollback-fault-guard" v-control-id aria-label="灰度异常时毫秒级自动静默无损回滚" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded bg-slate-900/80 border border-slate-800">
@@ -1293,7 +1302,7 @@
                 <div class="text-white font-medium">跨大纪元存档数据 100% 结构无损升级</div>
                 <div class="text-gray-400 text-[11px]">全版本跨纪元数据迁移，字段兼容兜底保障</div>
               </div>
-              <n-switch v-model:value="crossEpochSaveLosslessMigration" />
+              <n-switch v-model:value="crossEpochSaveLosslessMigration"  id="roadmap-cross-epoch-save-lossless-migration" name="roadmap-cross-epoch-save-lossless-migration" v-control-id aria-label="跨大纪元存档数据 100% 结构无损升级" />
             </div>
           </div>
 
@@ -1327,7 +1336,7 @@
           </span>
           <span class="text-gray-400">{{ (currentEpochSimStage + 1) * 20 }}%</span>
         </div>
-        <n-progress type="line" :percentage="(currentEpochSimStage + 1) * 20" :show-indicator="false" status="info" />
+        <n-progress type="line" :percentage="(currentEpochSimStage + 1) * 20" :show-indicator="false" status="info" role="progressbar" aria-label="纪元演化推演进度" :aria-valuenow="(currentEpochSimStage + 1) * 20" aria-valuemin="0" aria-valuemax="100" />
       </div>
 
       <!-- Godot 4.6 LTS 源码展台 -->
@@ -1337,8 +1346,8 @@
             <span class="text-xs font-bold text-gray-300 font-mono">GODOT 4.6 LTS ROADMAP ENGINE</span>
             <n-tag size="small" type="info" round>res://scripts/core/roadmap/</n-tag>
           </div>
-          <div class="src-tabs-row flex items-center gap-2">
-            <n-radio-group class="src-tabs-strip" v-model:value="activeEpochScriptTab" size="small">
+          <div class="src-tabs-row flex items-center gap-2 flex-wrap min-w-0 max-w-full">
+            <n-radio-group class="src-tabs-strip epoch-src-tabs" v-model:value="activeEpochScriptTab" size="small" id="roadmap-active-epoch-script-tab" name="roadmap-active-epoch-script-tab" v-control-id role="radiogroup" aria-label="纪元演化源码切换">
               <n-radio-button value="roadmap_manager">纪元演化总监</n-radio-button>
               <n-radio-button value="voting_bus">共创投票总线</n-radio-button>
               <n-radio-button value="canary_guard">金丝雀断路器</n-radio-button>
@@ -1349,7 +1358,7 @@
           </div>
         </div>
 
-        <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
+        <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar" role="region" tabindex="0" aria-label="纪元演化 Godot 源码">
           <pre><code>{{ currentEpochScriptCode }}</code></pre>
         </div>
       </div>
@@ -1358,6 +1367,93 @@
 </template>
 
 <script setup lang="ts">
+import { nextTick as auditNextTick } from 'vue'
+import { vControlId } from '@/vble/utils/controlId'
+import { vControlLabel } from '@/vble/utils/controlLabel'
+
+let viewDisposed = false
+type ViewTimer = ReturnType<typeof setTimeout>
+const viewTimers = new Map<ViewTimer, { group: string; resume?: () => void }>()
+const viewIntervals = new Map<ReturnType<typeof setInterval>, string>()
+
+function scheduleViewTimeout(callback: () => void, delay: number, group = 'general') {
+  if (viewDisposed) return
+  const id = setTimeout(() => {
+    viewTimers.delete(id)
+    if (!viewDisposed) callback()
+  }, delay)
+  viewTimers.set(id, { group })
+}
+
+function clearViewTimers(group?: string) {
+  for (const [id, timerGroup] of viewIntervals) {
+    if (group && timerGroup !== group) continue
+    clearInterval(id)
+    viewIntervals.delete(id)
+  }
+  for (const [id, timer] of viewTimers) {
+    if (group && timer.group !== group) continue
+    clearTimeout(id)
+    viewTimers.delete(id)
+    timer.resume?.()
+  }
+}
+
+function viewScrollBehavior(): ScrollBehavior {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+}
+
+function onViewTabKeydown(event: KeyboardEvent) {
+  const target = event.target as HTMLElement
+  if (target.getAttribute('role') !== 'tab') return
+  const list = event.currentTarget as HTMLElement
+  const tabs = Array.from(list.querySelectorAll<HTMLElement>('[role="tab"]'))
+  const index = tabs.indexOf(target)
+  if (index < 0) return
+  let next: number
+  switch (event.key) {
+    case 'ArrowRight': next = (index + 1) % tabs.length; break
+    case 'ArrowLeft': next = (index - 1 + tabs.length) % tabs.length; break
+    case 'Home': next = 0; break
+    case 'End': next = tabs.length - 1; break
+    default: return
+  }
+  event.preventDefault()
+  tabs[next].click()
+  tabs[next].focus()
+  void auditNextTick(() => tabs[next].focus())
+}
+
+function scheduleViewInterval(callback: () => void, delay: number, group: string) {
+  if (viewDisposed) return
+  const id = setInterval(() => {
+    if (!viewDisposed) callback()
+  }, delay)
+  viewIntervals.set(id, group)
+}
+
+function focusViewElement(id: string) {
+  void auditNextTick(() => document.getElementById(id)?.focus())
+}
+
+function writeViewClipboard(text: string): Promise<void> {
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+      return Promise.reject(new Error('Clipboard unavailable'))
+    }
+    return navigator.clipboard.writeText(text)
+  } catch (error) {
+    return Promise.reject(error)
+  }
+}
+
+function copyViewText(text: string, success: string) {
+  void writeViewClipboard(text).then(() => {
+    if (!viewDisposed) message.success(success)
+  }).catch(() => {
+    if (!viewDisposed) message.error('复制失败，请手动选取复制')
+  })
+}
 import '@/vble/styles/core-interactions.css'
 type Nc26Place = 'world' | 'north_cave' | 'north_cave_2' | 'north_cave_3' | 'wind_altar_in'
 interface Nc26Door { from: Nc26Place; label: string; to: Nc26Place; pos: string }
@@ -1390,9 +1486,16 @@ function nc26Enter(which: 'cave' | 'wind') {
   }
 }
 function nc26UseDoor(d: Nc26Door) {
+  if (d.from !== nc26Place.value) return
   const closed = d.from === 'wind_altar_in' ? !nc26Temple.value : !nc26Trust.value
   nc26Place.value = d.to
   nc26Pos.value = d.pos
+  void auditNextTick(() => {
+    const active = document.activeElement
+    if (!active || active === document.body || !active.isConnected) {
+      document.getElementById('roadmap-nc26-location')?.focus({ preventScroll: true })
+    }
+  })
   nc26Msg.value = d.label + '：到达 ' + nc26PlaceLabel.value + ' ' + d.pos + (closed && d.to === 'world' ? '（Gate 已关闭，合法在场仍可由出口撤离）' : (closed ? '（Gate 已关闭，闭门仍可向出口方向撤离）' : ''))
 }
 function nc26ColdRead() {
@@ -1412,7 +1515,7 @@ function nc26Investigate() {
 function nc26Reset() {
   nc26Place.value = 'world'; nc26Pos.value = ''; nc26Msg.value = ''
 }
-import { ref, computed, reactive } from 'vue'
+import { ref, computed, reactive, watch, onUnmounted } from 'vue'
 import { useMessage } from 'naive-ui'
 import { whitepapersList } from '../config/docsConfig'
 import { mainStoryBeatsList } from '../config/mainStoryBeatsConfig'
@@ -1604,7 +1707,7 @@ const resetSimulation = () => {
 // 模拟推演计算指标
 const simWeeksV23 = computed(() => {
   const baseCost = 280
-  const effectivePoints = simVelocity.value * (1 - simRefactorRatio.value / 100)
+  const effectivePoints = Math.max(1, simVelocity.value * (1 - simRefactorRatio.value / 100))
   const coverageFactor = 1 + (simTestCoverage.value - 60) * 0.005
   const result = (baseCost * coverageFactor) / effectivePoints
   return Math.max(2.5, Number(result.toFixed(1)))
@@ -1631,7 +1734,7 @@ const simCrashRisk = computed(() => {
 
 const simBurnDownWeeks = computed(() => {
   const totalBacklogPts = 820
-  const weeks = totalBacklogPts / simVelocity.value
+  const weeks = totalBacklogPts / Math.max(1, simVelocity.value)
   return Math.round(weeks)
 })
 
@@ -1971,10 +2074,12 @@ const newProposal = reactive({
 const submitProposal = () => {
   if (!newProposal.title.trim()) {
     message.warning('请填写特性标题')
+    focusViewElement('roadmap-proposal-title')
     return
   }
   if (!newProposal.description.trim()) {
     message.warning('请填写详细描述')
+    focusViewElement('roadmap-proposal-description')
     return
   }
 
@@ -2008,10 +2113,10 @@ const toggleProposalVote = (prop: CommunityProposal) => {
 
 const copyAllProposalsJson = () => {
   const json = JSON.stringify(communityProposals.value, null, 2)
-  navigator.clipboard.writeText(json).then(() => {
+  writeViewClipboard(json).then(() => {
     message.success('已将社区心愿提案列表复制到剪贴板！')
   }).catch(() => {
-    message.info('复制完成')
+    message.error('复制失败，请手动选取复制')
   })
 }
 
@@ -2144,10 +2249,10 @@ func _save_persisted_feature_flags() -> void:
 `
 
 const copyGdScript = () => {
-  navigator.clipboard.writeText(gdScriptCode).then(() => {
+  writeViewClipboard(gdScriptCode).then(() => {
     message.success('feature_pipeline_manager.gd 源码已复制到剪贴板！')
   }).catch(() => {
-    message.info('源码已复制')
+    message.error('复制失败，请手动选取复制')
   })
 }
 
@@ -2155,7 +2260,7 @@ const copyGdScript = () => {
 const scrollToMilestoneTopologyStudio = () => {
   const el = document.getElementById('milestone-topology-studio')
   if (el) {
-    el.scrollIntoView({ behavior: 'smooth' })
+    el.scrollIntoView({ behavior: viewScrollBehavior() })
     message.success('已直达全域跨纪元路线图与甘特拓扑工坊')
   }
 }
@@ -2249,7 +2354,18 @@ const selectRoadmapArchetype = (arch: RoadmapArchetype) => {
   message.info(`已装配路线图演化原型: ${arch.name}`)
 }
 
+const resetRoadmapSimulation = () => {
+  clearViewTimers('roadmap')
+  isRoadmapSimulating.value = false
+  roadmapSimStage.value = 1
+  roadmapSimStageName.value = '就绪等待'
+  roadmapSimProgress.value = 0
+  roadmapCertHash.value = initialRoadmapCertHash
+  roadmapLogs.value = createInitialRoadmapLogs()
+}
+
 const resetRoadmapDefaults = () => {
+  resetRoadmapSimulation()
   selectRoadmapArchetype(roadmapArchetypes[0])
   enableCriticalPathBalance.value = true
   enableLosslessSaveMigrator.value = true
@@ -2258,7 +2374,7 @@ const resetRoadmapDefaults = () => {
 
 const calculatedWeeksToEpoch = computed(() => {
   const baseCost = 280
-  const effectivePoints = velocityIndex.value * (1 - techDebtBudget.value / 100)
+  const effectivePoints = Math.max(1, velocityIndex.value * (1 - techDebtBudget.value / 100))
   const coverageMultiplier = 1 + (gateCoverage.value - 70) * 0.004
   const critReduction = enableCriticalPathBalance.value ? 0.85 : 1.0
   const val = ((baseCost * coverageMultiplier) / effectivePoints) * critReduction
@@ -2290,7 +2406,8 @@ const isRoadmapSimulating = ref(false)
 const roadmapSimStage = ref(1)
 const roadmapSimStageName = ref('就绪等待')
 const roadmapSimProgress = ref(0)
-const roadmapCertHash = ref('A7B9C3D2-E4F6-4A8B-8F0E-9C3E1D4A7F20')
+const initialRoadmapCertHash = 'A7B9C3D2-E4F6-4A8B-8F0E-9C3E1D4A7F20'
+const roadmapCertHash = ref(initialRoadmapCertHash)
 
 interface RoadmapLogEntry {
   time: string
@@ -2298,9 +2415,10 @@ interface RoadmapLogEntry {
   color: string
 }
 
-const roadmapLogs = ref<RoadmapLogEntry[]>([
+const createInitialRoadmapLogs = (): RoadmapLogEntry[] => ([
   { time: '13:00:00', text: '[TopologyInit] 甘特拓扑演化引擎就绪，等待注入算力参数...', color: 'text-gray-400' }
 ])
+const roadmapLogs = ref<RoadmapLogEntry[]>(createInitialRoadmapLogs())
 
 const runRoadmapSimulation = () => {
   if (isRoadmapSimulating.value) return
@@ -2312,7 +2430,7 @@ const runRoadmapSimulation = () => {
     { time: new Date().toLocaleTimeString(), text: '[DAGParser] 开始构建全域 128 项子系统依赖有向无环图拓扑...', color: 'text-amber-400' }
   ]
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     roadmapSimStage.value = 2
     roadmapSimProgress.value = 35
     roadmapSimStageName.value = '研发算力瓶颈压力测试与闲置资源重平衡'
@@ -2321,9 +2439,9 @@ const runRoadmapSimulation = () => {
       text: `[CriticalPath] 锁定主干瓶颈模块 [CombatLogReplayer & LosslessSave]，分配 ${velocityIndex.value} SP/Sprint 算力支援`,
       color: 'text-cyan-400'
     })
-  }, 400)
+  }, 400, 'roadmap')
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     roadmapSimStage.value = 3
     roadmapSimProgress.value = 60
     roadmapSimStageName.value = 'CI/CD 自动化门禁覆盖与断路器校验'
@@ -2332,9 +2450,9 @@ const runRoadmapSimulation = () => {
       text: `[QualityGate] 自动化门禁测试通过率 ${gateCoverage.value}%，毫秒级熔断器防御态势正常`,
       color: 'text-emerald-400'
     })
-  }, 800)
+  }, 800, 'roadmap')
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     roadmapSimStage.value = 4
     roadmapSimProgress.value = 85
     roadmapSimStageName.value = '跨纪元存档二进制向下兼容协议封板'
@@ -2343,9 +2461,9 @@ const runRoadmapSimulation = () => {
       text: '[SaveMigration] 生成跨版本双向降级映射字典，测试 10,000 例边界存档 100% 验证通过',
       color: 'text-purple-400'
     })
-  }, 1200)
+  }, 1200, 'roadmap')
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     roadmapSimStage.value = 5
     roadmapSimProgress.value = 100
     roadmapSimStageName.value = '演化闭环完成，防伪证书已签名'
@@ -2358,7 +2476,7 @@ const runRoadmapSimulation = () => {
     })
     isRoadmapSimulating.value = false
     message.success('甘特拓扑与跨纪元全流程演练完成！')
-  }, 1600)
+  }, 1600, 'roadmap')
 }
 
 const exportRoadmapCert = () => {
@@ -2590,10 +2708,10 @@ const currentRoadmapCode = computed(() => {
 })
 
 const copyActiveRoadmapCode = () => {
-  navigator.clipboard.writeText(currentRoadmapCode.value).then(() => {
+  writeViewClipboard(currentRoadmapCode.value).then(() => {
     message.success(`${activeRoadmapCodeTab.value}.gd 源码已复制到剪贴板！`)
   }).catch(() => {
-    message.info('源码已复制')
+    message.error('复制失败，请手动选取复制')
   })
 }
 
@@ -2604,7 +2722,7 @@ const copyActiveRoadmapCode = () => {
 const scrollToEpochVotingStudio = () => {
   const el = document.getElementById('epoch-voting-evolution-studio')
   if (el) {
-    el.scrollIntoView({ behavior: 'smooth' })
+    el.scrollIntoView({ behavior: viewScrollBehavior() })
   }
 }
 
@@ -2678,7 +2796,7 @@ const selectEpochArchetype = (id: string) => {
 const calculatedEpochMetrics = computed(() => {
   const arch = epochMilestoneArchetypes.find(a => a.id === selectedEpochArchetypeId.value) || epochMilestoneArchetypes[0]
   const baseComp = arch.completionPct
-  const sprintMod = 1.0 + (14.0 / milestoneRndVelocitySprintDays.value) * 0.05
+  const sprintMod = 1.0 + (14.0 / Math.max(1, milestoneRndVelocitySprintDays.value)) * 0.05
   const finalProg = Math.min(99.9, baseComp * (communityVotingConsensusWeight.value / 100) * sprintMod).toFixed(1)
   
   const consensusIdx = Math.min(99.9, 90.0 + (communityVotingConsensusWeight.value / 100) * 9.5 + (communityProposalDirectPipelining.value ? 0.4 : 0)).toFixed(1)
@@ -2711,17 +2829,17 @@ const runEpochVotingSimulation = () => {
   isSimulatingEpochVoting.value = true
   currentEpochSimStage.value = 0
 
-  const interval = setInterval(() => {
+  scheduleViewInterval(() => {
     if (currentEpochSimStage.value < epochVotingStages.length - 1) {
       currentEpochSimStage.value++
     } else {
-      clearInterval(interval)
+      clearViewTimers('epoch')
       isSimulatingEpochVoting.value = false
       if (message) {
         message.success(`【纪元演化沙盘】推演成功！纪元全息推进度达：${calculatedEpochMetrics.value.effectiveMilestoneProgressPct}`)
       }
     }
-  }, 400)
+  }, 400, 'epoch')
 }
 
 const exportEpochVotingCertificate = () => {
@@ -2740,10 +2858,7 @@ const exportEpochVotingCertificate = () => {
 安全校验哈希: SHA-256:${hash}
 验证状态: 官方纪元演化路线图与金丝雀灰度分发引擎认证通过 (Godot 4.6 LTS Verified)
 =======================================================`
-  if (navigator && navigator.clipboard) {
-    navigator.clipboard.writeText(cert)
-    if (message) message.success('已导出纪元演化路线蓝图防伪证书到剪贴板！')
-  }
+  copyViewText(cert, '已导出纪元演化路线蓝图防伪证书到剪贴板！')
 }
 
 const activeEpochScriptTab = ref<'roadmap_manager' | 'voting_bus' | 'canary_guard'>('roadmap_manager')
@@ -2801,15 +2916,12 @@ const currentEpochScriptCode = computed(() => {
 })
 
 const copyEpochScript = () => {
-  if (navigator && navigator.clipboard) {
-    navigator.clipboard.writeText(currentEpochScriptCode.value)
-    if (message) message.success('已复制 Godot 4.6 LTS 路线图源码到剪贴板！')
-  }
+  copyViewText(currentEpochScriptCode.value, '已复制 Godot 4.6 LTS 路线图源码到剪贴板！')
 }
 
 const scrollToVol26LedgerStudio = () => {
   const el = document.getElementById('dev-spec-vol26-studio')
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  if (el) el.scrollIntoView({ behavior: viewScrollBehavior(), block: 'start' })
 }
 
 const vol26Tab = ref<'commits' | 'routes'>('commits')
@@ -2831,8 +2943,8 @@ const vol26CommitLedger = [
 ]
 
 const filteredVol26Commits = computed(() => {
-  if (!vol26Filter.value.trim()) return vol26CommitLedger
-  const q = vol26Filter.value.trim().toLowerCase()
+  if (!(vol26Filter.value || '').trim()) return vol26CommitLedger
+  const q = (vol26Filter.value || '').trim().toLowerCase()
   return vol26CommitLedger.filter(c =>
     c.sha.toLowerCase().includes(q) ||
     c.owners.toLowerCase().includes(q) ||
@@ -2872,6 +2984,28 @@ const vol26RouteContracts = [
   }
 ]
 
+const resetVol26Filter = () => {
+  vol26Filter.value = ''
+  focusViewElement('roadmap-vol26-filter')
+}
+
+const resetFeatureFilters = () => {
+  activeStatus.value = 'all'
+  void auditNextTick(() => document.querySelector<HTMLButtonElement>('#roadmap-status-filters button')?.focus())
+}
+
+watch(selectedRoadmapArchetype, () => resetRoadmapSimulation())
+
+watch(selectedEpochArchetypeId, () => {
+  clearViewTimers('epoch')
+  isSimulatingEpochVoting.value = false
+  currentEpochSimStage.value = 0
+})
+
+onUnmounted(() => {
+  viewDisposed = true
+  clearViewTimers()
+})
 </script>
 
 <style scoped>
@@ -2981,6 +3115,352 @@ const vol26RouteContracts = [
     scrollbar-width: thin;
     -webkit-overflow-scrolling: touch;
   }
+}
+
+/* 原生按钮保留卡片布局与继承文字样式 */
+.roadmap-view .audit-card-button,
+.roadmap-view .audit-inline-button {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+}
+.roadmap-view .audit-card-button {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.roadmap-view .audit-inline-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.roadmap-view .audit-inline-button:hover {
+  text-decoration: underline;
+}
+.roadmap-view .audit-card-button:not([aria-pressed="true"]):hover {
+  border-color: #64748b;
+}
+.roadmap-view .audit-reset {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-color: #64748b;
+  font-size: 12px;
+}
+.roadmap-view .audit-reset:hover {
+  background: #334155;
+  border-color: #94a3b8;
+}
+.roadmap-view .audit-empty,
+.roadmap-view .audit-secondary {
+  color: #cbd5e1;
+}
+@media (prefers-color-scheme: light) {
+  .roadmap-view .audit-choice:not(.audit-choice--active):not(.scene-content-tab):not(.n-button) {
+    border-color: #94a3b8;
+  }
+  .roadmap-view .audit-choice:not(.audit-choice--active):not(.scene-content-tab):not(.n-button):hover {
+    background-color: #e2e8f0;
+    color: #0f172a;
+    border-color: #0369a1;
+  }
+  .roadmap-view .audit-card-button[aria-pressed="true"],
+  .roadmap-view .audit-card-button:not([aria-pressed="true"]):hover {
+    border-color: #0369a1;
+  }
+  .roadmap-view .audit-reset {
+    background: #f1f5f9;
+    color: #0369a1;
+    border-color: #64748b;
+  }
+  .roadmap-view .audit-reset:hover {
+    background: #e0f2fe;
+    color: #1e3a8a;
+    border-color: #1d4ed8;
+  }
+  .roadmap-view .audit-empty,
+  .roadmap-view .audit-secondary {
+    color: #334155;
+  }
+  .roadmap-view .audit-empty {
+    border-color: #cbd5e1;
+  }
+}
+
+/* 键盘焦点：亮色与暗色模式均保持清晰轮廓 */
+.roadmap-view a[href]:focus-visible,
+.roadmap-view button:focus-visible,
+.roadmap-view input:focus-visible,
+.roadmap-view select:focus-visible,
+.roadmap-view textarea:focus-visible,
+.roadmap-view summary:focus-visible,
+.roadmap-view [tabindex="0"]:focus-visible,
+.roadmap-view :deep([tabindex="0"]:focus-visible),
+.roadmap-view :deep(.n-button:focus-visible),
+.roadmap-view :deep(.n-input.n-input--focus) {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+.roadmap-view [role="region"][tabindex="0"]:focus-visible,
+.roadmap-view [aria-pressed]:focus-visible,
+.roadmap-view [role="tab"]:focus-visible {
+  outline-offset: -2px;
+}
+@media (prefers-color-scheme: light) {
+.roadmap-view a[href]:focus-visible,
+.roadmap-view button:focus-visible,
+.roadmap-view input:focus-visible,
+.roadmap-view select:focus-visible,
+.roadmap-view textarea:focus-visible,
+.roadmap-view summary:focus-visible,
+.roadmap-view [tabindex="0"]:focus-visible,
+.roadmap-view :deep([tabindex="0"]:focus-visible),
+.roadmap-view :deep(.n-button:focus-visible),
+.roadmap-view :deep(.n-input.n-input--focus) {
+  outline-color: #1d4ed8;
+}
+}
+@media (max-width: 1279px) {
+  .roadmap-view :deep(.n-button) {
+    max-width: 100%;
+    height: auto;
+    min-height: 28px;
+    white-space: normal;
+  }
+  .roadmap-view :deep(.n-button__content) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roadmap-view,
+  .roadmap-view *,
+  .roadmap-view :deep(*) {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .roadmap-view .hover\:-translate-y-0\.5:hover {
+    transform: none !important;
+  }
+}
+.roadmap-view .audit-main-tabs {
+  padding: 2px;
+  scroll-padding-inline: 4px;
+}
+
+
+/* 窄屏：网格与弹性子项允许收缩，文本与标签在容器内换行 */
+.roadmap-view {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.roadmap-view > *,
+.roadmap-view .grid > *,
+.roadmap-view :deep(.n-tag) {
+  max-width: 100%;
+  min-width: 0;
+}
+.roadmap-view :deep(.n-tag__content) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.roadmap-view h1,
+.roadmap-view h2,
+.roadmap-view h3,
+.roadmap-view h4,
+.roadmap-view p,
+.roadmap-view li {
+  overflow-wrap: anywhere;
+}
+.roadmap-view .audit-tab-strip {
+  max-width: 100%;
+  min-width: 0;
+}
+.roadmap-view :is(.audit-tab-strip, .audit-card-button) {
+  box-sizing: border-box;
+}
+.roadmap-view [role="tab"] {
+  flex-shrink: 0;
+  max-width: 100%;
+}
+.roadmap-view :is(pre, [role="region"]) {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.roadmap-view pre {
+  overflow: auto;
+  overflow-wrap: normal;
+}
+.roadmap-view [role="region"]:not(pre) {
+  overflow-wrap: anywhere;
+}
+.roadmap-view :deep(.n-radio-group) {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.roadmap-view a.godot-notice-link {
+  text-underline-offset: 2px;
+}
+.roadmap-view button:disabled {
+  cursor: not-allowed;
+}
+
+@media (max-width: 767px) {
+  .roadmap-view .flex.items-center.justify-between:not([class*="flex-col"]) {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .roadmap-view .flex.items-center:not(.flex-wrap):has(> span, > .n-tag) {
+    flex-wrap: wrap;
+  }
+  .roadmap-view :deep(.n-tag) {
+    height: auto;
+    min-height: 20px;
+  }
+  .roadmap-view :deep(.n-pagination) {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+    max-width: 100%;
+  }
+  .roadmap-view .overflow-x-auto > table {
+    min-width: 100%;
+  }
+  .roadmap-view .overflow-x-auto > table:has(tr > :nth-child(3)) {
+    min-width: max(100%, 680px);
+  }
+}
+
+/* 对比度：占位文字、亮暗模式实心按钮与徽章 */
+.roadmap-view :deep(.n-input__placeholder) {
+  color: #a1a1aa;
+}
+.roadmap-view input::placeholder,
+.roadmap-view textarea::placeholder {
+  color: #a1a1aa;
+  opacity: 1;
+}
+@media (prefers-color-scheme: light) {
+  .roadmap-view :deep(.n-input__placeholder),
+  .roadmap-view input::placeholder,
+  .roadmap-view textarea::placeholder {
+    color: #475569;
+    opacity: 1;
+  }
+}
+
+.roadmap-view [role="tab"][aria-selected="true"] {
+  background-image: none;
+}
+.roadmap-view [role="tab"][id^="roadmap-main-"][aria-selected="true"] {
+  background-image: linear-gradient(to right, #fbbf24, #f59e0b) !important;
+  color: #020617 !important;
+}
+.roadmap-view button[aria-pressed="true"][class~="bg-amber-500"] > span[class~="bg-amber-900/30"] {
+  background-color: rgba(255, 255, 255, 0.55);
+  color: #020617 !important;
+}
+@media (prefers-color-scheme: light) {
+  html .roadmap-view :deep(.n-button[class~="from-cyan-400"]) {
+    background-image: none !important;
+    background-color: #a5f3fc !important;
+    color: #020617 !important;
+  }
+  html .roadmap-view :deep(.n-button[class~="from-amber-400"]),
+  html .roadmap-view :deep(.n-button--warning-type:not(.n-button--secondary):not(.n-button--tertiary):not(.n-button--quaternary)) {
+    background-image: none !important;
+    background-color: #fcd34d !important;
+    color: #020617 !important;
+  }
+  html .roadmap-view :deep(.n-button[class~="from-amber-400"] .n-button__content),
+  html .roadmap-view :deep(.n-button[class~="from-amber-400"] .n-button__icon),
+  html .roadmap-view :deep(.n-button--warning-type:not(.n-button--secondary):not(.n-button--tertiary):not(.n-button--quaternary)) .n-button__content {
+    color: #020617 !important;
+    -webkit-text-fill-color: #020617 !important;
+  }
+  html .roadmap-view :deep(.n-button[class~="from-cyan-400"] .n-button__content),
+  html .roadmap-view :deep(.n-button[class~="from-cyan-400"] .n-button__icon) {
+    color: #020617 !important;
+    -webkit-text-fill-color: #020617 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roadmap-view .feature-card:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .roadmap-view .audit-tab-strip[role="tablist"],
+  .roadmap-view .src-tabs-strip {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .roadmap-view :deep(.n-radio-group) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    white-space: normal;
+    row-gap: 4px;
+  }
+  .roadmap-view :deep(.n-radio-button) {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .roadmap-view [class*="flex-col"][class*="justify-between"] {
+    flex-wrap: wrap;
+  }
+  .roadmap-view .flex:not(.flex-col):has(> .n-button + .n-button),
+  .roadmap-view .flex:not(.flex-col):has(> .n-button) {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .roadmap-view .flex:not(.flex-col):has(> .n-button) > :deep(.n-button) {
+    flex-shrink: 1;
+  }
+  .roadmap-view :deep(.n-button) {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+}
+.roadmap-view :deep(.n-radio-group.epoch-src-tabs) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  height: auto;
+  min-height: 28px;
+  max-height: none;
+  max-width: 100%;
+  min-width: 0;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+.roadmap-view :deep(.epoch-src-tabs > .n-radio-button) {
+  flex: 0 0 auto;
+  max-width: 100%;
+  height: auto;
+  min-height: 28px;
+  white-space: normal;
+}
+
+.roadmap-view :deep(.epoch-src-tabs > .n-radio-group__splitor) {
+  display: none;
+}
+
+.roadmap-view .feature-card :deep(.n-tag.feature-status-badge) {
+  flex-shrink: 0;
+  min-width: max-content;
+  white-space: nowrap;
+}
+
+.roadmap-view .feature-card :deep(.n-tag.feature-status-badge .n-tag__content) {
+  white-space: nowrap;
+  overflow-wrap: normal;
 }
 </style>
 
