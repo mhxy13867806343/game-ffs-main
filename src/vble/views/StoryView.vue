@@ -1664,7 +1664,7 @@
         <span>{{ mode.label }}</span>
         <span
           v-if="mode.badge"
-          class="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-red-600 text-white animate-pulse"
+          class="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-red-600 text-white animate-pulse story-mode-badge"
         >
           {{ mode.badge }}
         </span>
@@ -2792,12 +2792,12 @@
             </div>
 
             <!-- 所选归档结局达成细则面板 -->
-            <div class="p-4 rounded-xl bg-slate-950/85 border border-cyan-500/35 space-y-2.5" aria-live="polite">
+            <div class="p-4 rounded-xl bg-slate-950/85 border border-cyan-500/35 space-y-2.5 ending-detail-panel" aria-live="polite">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="text-lg shrink-0">{{ selectedEndingDetail.icon }}</span>
                   <span class="text-sm font-bold text-white">{{ selectedEndingDetail.title }}</span>
-                  <span class="text-[10px] font-mono px-2 py-0.5 rounded border" :class="selectedEndingDetail.tagClass">{{ selectedEndingDetail.id }} · {{ selectedEndingDetail.badge }}</span>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded border ending-detail-badge" :class="selectedEndingDetail.tagClass">{{ selectedEndingDetail.id }} · {{ selectedEndingDetail.badge }}</span>
                 </div>
                 <span class="text-xs text-gray-300">
                   当前条件契合度：<strong class="font-mono text-amber-300">{{ calculateEndingMatch(selectedEndingDetail.id) }}%</strong>
@@ -5168,5 +5168,28 @@ input:focus-visible,
   .n-switch:focus-visible {
     outline-color: #1d4ed8;
   }
+}
+
+.story-page span.story-mode-badge {
+  animation: none !important;
+  opacity: 1 !important;
+  background: #991b1b !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.ending-detail-panel {
+  overflow-wrap: anywhere;
+}
+
+.ending-detail-panel > div:first-child > div:first-child {
+  flex-wrap: wrap;
+}
+
+.story-page .ending-detail-panel span.ending-detail-badge {
+  background: #1e3a8a !important;
+  border-color: #1e3a8a !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
 }
 </style>

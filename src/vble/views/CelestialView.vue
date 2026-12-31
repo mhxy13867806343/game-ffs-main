@@ -506,13 +506,11 @@
           <div class="text-3xl">{{ el.symbol }}</div>
           <div class="text-base font-bold" :class="el.color">{{ el.name }}</div>
           <p class="text-[11px] text-gray-400 leading-snug">{{ el.desc }}</p>
-          <button
-            type="button"
-            :aria-pressed="selectedElementResonance === el.name"
-            class="mt-2 text-[10px] px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-300 hover:text-white"
+          <span
+            class="inline-block mt-2 text-[10px] px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-300 hover:text-white"
           >
             {{ selectedElementResonance === el.name ? '✓ 当前激活' : '点击激活' }}
-          </button>
+          </span>
         </div>
       </div>
     </div>
