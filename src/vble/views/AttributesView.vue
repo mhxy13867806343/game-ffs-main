@@ -25,7 +25,7 @@
 
     <!-- 顶部分页器：角色配装器 VS 双向属性自定义编辑器 VS 怪物解析器 VS 满破极境工坊 -->
     <div class="attr-main-tabs flex justify-center">
-      <n-tabs @focusin="revealAttributeTab" v-model:value="activeCalculatorTab" type="segment" style="max-width: 920px;">
+      <n-tabs @focusin="revealAttributeTab" v-model:value="activeCalculatorTab" type="segment" style="width: 100%; max-width: 100%;">
         <n-tab-pane name="customizer">
           <template #tab>
             <button type="button" style="font: inherit;" class="border-0 bg-transparent p-0 text-inherit cursor-pointer rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400" :aria-pressed="activeCalculatorTab === 'customizer'">
@@ -4069,32 +4069,90 @@ const badgeContractEvidence = [
   }
 }
 
-/* 顶部分段页签条：容器不足以放下 8 个页签时，在容器内横向滚动，避免 375px 等窄屏下被 Naive UI flex-basis:0 挤成重叠文字。
-   宽屏（>=1845px）下原本溢出 920px 容器的页签仍完整可见，保持原样不改 */
-@media (max-width: 1844px) {
-  .attr-main-tabs {
-    max-width: 100%;
-    min-width: 0;
+/* 顶部分段页签条：所有屏幕宽度下均限制在主内容栏内，空间不足时自动换行 */
+.attr-main-tabs {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.attr-main-tabs > :deep(.n-tabs) {
+  flex: 0 1 100%;
+  width: 100%;
+  max-width: 100% !important;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.attr-main-tabs :deep(.n-tabs > .n-tabs-nav) {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.attr-main-tabs :deep(.n-tabs > .n-tabs-nav .n-tabs-rail) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+@media (min-width: 1024px) {
+  .attr-main-tabs :deep(.n-tabs > .n-tabs-nav .n-tabs-rail) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .attr-main-tabs > :deep(.n-tabs) {
-    /* 保留原 inline max-width: 920px，仅在容器更窄时收缩并在自身容器内横向滚动 */
-    max-width: min(920px, 100%) !important;
-    min-width: 0;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-    scroll-padding-inline: 3px;
+}
+.attr-main-tabs :deep(.n-tabs > .n-tabs-nav .n-tabs-rail > .n-tabs-tab-wrapper) {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+.attr-main-tabs :deep(.n-tabs > .n-tabs-nav .n-tabs-rail .n-tabs-tab) {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  min-height: 36px;
+  box-sizing: border-box;
+  white-space: normal;
+  padding: 6px 10px;
+  text-align: center;
+}
+.attr-main-tabs :deep(.n-tabs > .n-tabs-nav .n-tabs-rail .n-tabs-tab button) {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.attr-main-tabs :deep(.n-tabs > .n-tabs-nav .n-tabs-rail > .n-tabs-capsule) {
+  display: none;
+}
+.attr-main-tabs :deep(.n-tabs > .n-tabs-nav .n-tabs-rail .n-tabs-tab.n-tabs-tab--active) {
+  background-color: var(--n-tab-color-segment);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+@media (prefers-color-scheme: light) {
+  .attributes-page .attr-main-tabs :deep(.n-tabs > .n-tabs-nav .n-tabs-rail) {
+    background-color: #e2e8f0;
   }
-  .attr-main-tabs :deep(.n-tabs-rail) {
-    min-width: max-content;
+  .attributes-page .attr-main-tabs :deep(.n-tabs > .n-tabs-nav .n-tabs-rail .n-tabs-tab:not(.n-tabs-tab--active):hover) {
+    background-color: #f8fafc;
   }
-  .attr-main-tabs :deep(.n-tabs.n-tabs--segment-type .n-tabs-rail > .n-tabs-tab-wrapper) {
-    flex: 1 0 auto;
+  .attributes-page .attr-main-tabs :deep(.n-tabs > .n-tabs-nav .n-tabs-rail .n-tabs-tab.n-tabs-tab--active) {
+    background-color: #1d4ed8 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-weight: 700;
+    box-shadow: inset 0 0 0 2px #1e3a8a, inset 0 -3px 0 #fbbf24 !important;
   }
-  .attr-main-tabs :deep(.n-tabs-rail .n-tabs-tab) {
-    white-space: nowrap;
-    padding-inline: 12px;
+  .attributes-page .attr-main-tabs :deep(.n-tabs > .n-tabs-nav .n-tabs-rail .n-tabs-tab.n-tabs-tab--active * ) {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
   }
 }
 

@@ -2083,8 +2083,10 @@
     <n-modal
       v-model:show="showDetailModal"
       preset="card"
+      to="body"
+      :z-index="10000"
       :aria-label="activeMonster.name ? activeMonster.name + ' · 全息生态档案' : '魔物全息生态档案'"
-      style="max-width: 680px; width: calc(100% - 24px); margin: 12px; max-height: calc(100dvh - 24px); display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box;" :content-style="{ minHeight: '0', overflowY: 'auto', overscrollBehavior: 'contain' }"
+      style="max-width: 680px; width: calc(100% - 24px); margin: 12px auto; max-height: calc(100dvh - 24px); display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box;" :content-style="{ minHeight: '0', overflowY: 'auto', overscrollBehavior: 'contain' }"
       class="monster-detail-modal bg-[#121626] border border-amber-500/40"
     >
       <template #header>
@@ -2280,8 +2282,10 @@
     <n-modal
       v-model:show="showKnownMovesInnerModal"
       preset="card"
+      to="body"
+      :z-index="10001"
       :aria-label="activeMonster.name ? activeMonster.name + ' · 已知基础招式记载' : '已知基础招式记载'"
-      style="max-width: 620px; width: calc(100% - 24px); margin: 12px; max-height: calc(100dvh - 24px); display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box;" :content-style="{ minHeight: '0', overflowY: 'auto', overscrollBehavior: 'contain' }"
+      style="max-width: 620px; width: calc(100% - 24px); margin: 12px auto; max-height: calc(100dvh - 24px); display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box;" :content-style="{ minHeight: '0', overflowY: 'auto', overscrollBehavior: 'contain' }"
       class="monster-detail-modal bg-[#0b0e17] border border-amber-500/70 shadow-2xl"
     >
       <template #header>
@@ -5917,6 +5921,9 @@ const simCurupiraState = computed(() => {
 
 /* 详情弹窗限制在视口内，正文独立滚动 */
 .monster-detail-modal {
+  margin: 12px auto;
+  align-self: center;
+  flex-shrink: 0;
   width: calc(100% - 24px);
   max-height: calc(100vh - 24px);
   max-height: calc(100dvh - 24px);
@@ -5959,4 +5966,28 @@ const simCurupiraState = computed(() => {
   -webkit-text-fill-color: #ffffff !important;
 }
 
+</style>
+
+<!-- 弹窗通过 Teleport 挂载到 body，仅调整这两个详情弹窗的遮罩 -->
+<style>
+.n-modal-container:has(.monster-detail-modal) > .n-modal-mask {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.72);
+}
+.n-modal-container:has(.monster-detail-modal) > .n-modal-body-wrapper {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+}
+.n-modal-container:has(.monster-detail-modal) .n-modal-scroll-content {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  justify-content: center;
+}
+.n-modal-container:has(.monster-detail-modal) .monster-detail-modal > .n-card-header {
+  flex-shrink: 0;
+}
 </style>
