@@ -11,13 +11,13 @@
         <n-button size="small" type="primary" secondary @click="$router.push('/vble/modifier')">
           🛠️ 前往独立全域 GM 属性修改器专页
         </n-button>
-        <n-button size="small" type="success" secondary @click="activeCalculatorTab = 'armor_pen_attenuation'">
+        <n-button :aria-pressed="activeCalculatorTab === 'armor_pen_attenuation'" size="small" type="success" secondary @click="activeCalculatorTab = 'armor_pen_attenuation'">
           🛡️ 穿透衰减与战力工坊
         </n-button>
-        <n-button size="small" type="error" secondary @click="activeCalculatorTab = 'quantum_entropy'">
+        <n-button :aria-pressed="activeCalculatorTab === 'quantum_entropy'" size="small" type="error" secondary @click="activeCalculatorTab = 'quantum_entropy'">
           🌌 快速切入量子张量跃迁工坊
         </n-button>
-        <n-button size="small" type="warning" secondary @click="activeCalculatorTab = 'breakthrough'">
+        <n-button :aria-pressed="activeCalculatorTab === 'breakthrough'" size="small" type="warning" secondary @click="activeCalculatorTab = 'breakthrough'">
           👑 快速切入 255 满破极境工坊
         </n-button>
       </div>
@@ -25,7 +25,7 @@
 
     <!-- 顶部分页器：角色配装器 VS 双向属性自定义编辑器 VS 怪物解析器 VS 满破极境工坊 -->
     <div class="attr-main-tabs flex justify-center">
-      <n-tabs v-model:value="activeCalculatorTab" type="segment" style="max-width: 920px;">
+      <n-tabs @focusin="revealAttributeTab" v-model:value="activeCalculatorTab" type="segment" style="max-width: 920px;">
         <n-tab-pane name="customizer">
           <template #tab>
             <button type="button" style="font: inherit;" class="border-0 bg-transparent p-0 text-inherit cursor-pointer rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400" :aria-pressed="activeCalculatorTab === 'customizer'">
@@ -103,8 +103,8 @@
           <p class="text-xs text-gray-400">选择当前探险场景或地下城，系统将自动调整角色至该场景的推荐基准等级，并同步推演血量与全属性：</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
             <div>
-              <label class="text-xs text-gray-400 block mb-1">当前探索场景 / 地下城:</label>
-              <n-select v-model:value="selectedSceneId" :options="sceneOptions" size="small" @update:value="handleSceneChange" aria-label="关联场景" />
+              <label for="attributes-selected-scene-id" class="text-xs text-gray-400 block mb-1">当前探索场景 / 地下城:</label>
+              <n-select id="attributes-selected-scene-id" name="attributes-selected-scene-id" v-control-id v-control-label="'关联场景'" v-model:value="selectedSceneId" :options="sceneOptions" size="small" @update:value="handleSceneChange" aria-label="关联场景" />
             </div>
             <div class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 flex items-center justify-between">
               <div>
@@ -237,7 +237,7 @@
               </p>
 
               <!-- 力量 STR -->
-              <div class="p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 grid grid-cols-3 gap-2 items-center">
+              <div class="attr-growth-row p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 grid grid-cols-3 gap-2 items-center">
                 <span class="font-bold text-red-400">力量 (STR):</span>
                 <div>
                   <span class="text-[10px] text-gray-400 block">1 级初始</span>
@@ -254,7 +254,7 @@
               </div>
 
               <!-- 敏捷 AGI -->
-              <div class="p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 grid grid-cols-3 gap-2 items-center">
+              <div class="attr-growth-row p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 grid grid-cols-3 gap-2 items-center">
                 <span class="font-bold text-green-400">敏捷 (AGI):</span>
                 <div>
                   <span class="text-[10px] text-gray-400 block">1 级初始</span>
@@ -271,7 +271,7 @@
               </div>
 
               <!-- 体质 VIT -->
-              <div class="p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 grid grid-cols-3 gap-2 items-center">
+              <div class="attr-growth-row p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 grid grid-cols-3 gap-2 items-center">
                 <span class="font-bold text-amber-400">体质 (VIT):</span>
                 <div>
                   <span class="text-[10px] text-gray-400 block">1 级初始</span>
@@ -288,7 +288,7 @@
               </div>
 
               <!-- 魔力 MAG -->
-              <div class="p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 grid grid-cols-3 gap-2 items-center">
+              <div class="attr-growth-row p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 grid grid-cols-3 gap-2 items-center">
                 <span class="font-bold text-cyan-400">魔力 (MAG):</span>
                 <div>
                   <span class="text-[10px] text-gray-400 block">1 级初始</span>
@@ -305,7 +305,7 @@
               </div>
 
               <!-- 初始 HP 与 每级生命成长 -->
-              <div class="p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 grid grid-cols-3 gap-2 items-center">
+              <div class="attr-growth-row p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 grid grid-cols-3 gap-2 items-center">
                 <span class="attr-hp-label font-bold text-red-500">基础生命 (HP):</span>
                 <div>
                   <span class="text-[10px] text-gray-400 block">1 级初始 HP</span>
@@ -317,7 +317,7 @@
                 </div>
               </div>
 
-              <div class="flex gap-2 pt-2">
+              <div class="audit-wrap-row flex gap-2 pt-2">
                 <n-button size="small" secondary type="warning" @click="resetToDefaultGrowth">
                   还原标准配置
                 </n-button>
@@ -345,7 +345,7 @@
                 <span class="text-sm font-bold text-amber-400">级</span>
               </div>
             </div>
-            <n-slider v-model:value="characterLevel" :min="1" :max="255" :step="1" />
+            <n-slider id="attributes-character-level-growth-slider" name="attributes-character-level-growth-slider" v-control-id v-control-label="'实时调整当前角色等级'" v-model:value="characterLevel" :min="1" :max="255" :step="1" />
             <div class="flex justify-between text-[10px] text-gray-500 mt-1">
               <span>Lv.1 启程</span>
               <span>Lv.70 融合</span>
@@ -376,16 +376,16 @@
 
           <!-- 阶梯里程碑对照表 (从 Lv.1 到 Lv.255) -->
           <n-card title="📊 里程碑等级数值演进全景表 (Lv.1 ~ Lv.255 无上限)" size="small" class="border border-slate-700/60 bg-[#121626]/90 rounded-2xl">
-            <div class="milestone-table-scroll overflow-x-auto">
+            <div tabindex="0" role="region" aria-label="数据表格：等级、对应场景、HP 生命、力量" class="milestone-table-scroll overflow-x-auto">
             <n-table size="small" striped class="text-xs">
               <thead>
                 <tr>
-                  <th>等级</th>
-                  <th>对应场景</th>
-                  <th>HP 生命</th>
-                  <th>力量</th>
-                  <th>敏捷</th>
-                  <th>物攻 (P.ATK)</th>
+                  <th scope="col">等级</th>
+                  <th scope="col">对应场景</th>
+                  <th scope="col">HP 生命</th>
+                  <th scope="col">力量</th>
+                  <th scope="col">敏捷</th>
+                  <th scope="col">物攻 (P.ATK)</th>
                 </tr>
               </thead>
               <tbody>
@@ -420,10 +420,10 @@
           <!-- 1. 选择英雄角色 -->
           <n-card title="1. 选择基础英雄" size="small" class="border border-slate-700/60 bg-[#121626]/90 rounded-xl">
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <div
+              <div role="button" tabindex="0" :aria-pressed="selectedCharId === char.id" @keydown.enter.self.prevent="selectedCharId = char.id" @keydown.space.self.prevent="selectedCharId = char.id"
                 v-for="char in characters"
                 :key="char.id"
-                class="p-2.5 rounded-lg border text-center cursor-pointer transition-all"
+                class="keyboard-select-card p-2.5 rounded-lg border text-center cursor-pointer transition-all"
                 :class="selectedCharId === char.id ? 'border-amber-400 bg-amber-500/15 text-amber-300 font-bold' : 'border-slate-800 bg-slate-900/60 text-gray-300 hover:border-slate-700'"
                 @click="selectedCharId = char.id"
               >
@@ -442,7 +442,7 @@
                 <span class="text-lg font-black text-amber-400">级</span>
               </div>
             </div>
-            <n-slider v-model:value="characterLevel" :min="1" :max="255" :step="1" />
+            <n-slider id="attributes-character-level-curve-slider" name="attributes-character-level-curve-slider" v-control-id v-control-label="'实时调整当前角色等级'" v-model:value="characterLevel" :min="1" :max="255" :step="1" />
             <div class="flex justify-between text-[10px] text-gray-500 mt-1">
               <span>Lv.1 序章初出</span>
               <span>Lv.70 世界融合</span>
@@ -455,12 +455,12 @@
           <n-card title="3. 主职业转职与副技能装配" size="small" class="border border-slate-700/60 bg-[#121626]/90 rounded-xl">
             <div class="space-y-3">
               <div>
-                <label class="text-xs text-gray-400 block mb-1">主职业 (决定主属性加成与装备权限):</label>
-                <n-select v-model:value="selectedJobId" :options="jobSelectOptions" size="small" aria-label="职业" />
+                <label for="attributes-selected-job-id" class="text-xs text-gray-400 block mb-1">主职业 (决定主属性加成与装备权限):</label>
+                <n-select id="attributes-selected-job-id" name="attributes-selected-job-id" v-control-id v-control-label="'职业'" v-model:value="selectedJobId" :options="jobSelectOptions" size="small" aria-label="职业" />
               </div>
               <div>
-                <label class="text-xs text-gray-400 block mb-1">副能力被动槽位 (如二刀流/连续魔/乱打):</label>
-                <n-select v-model:value="selectedPassiveId" :options="passiveSelectOptions" size="small" aria-label="被动技能" />
+                <label for="attributes-selected-passive-id" class="text-xs text-gray-400 block mb-1">副能力被动槽位 (如二刀流/连续魔/乱打):</label>
+                <n-select id="attributes-selected-passive-id" name="attributes-selected-passive-id" v-control-id v-control-label="'被动技能'" v-model:value="selectedPassiveId" :options="passiveSelectOptions" size="small" aria-label="被动技能" />
               </div>
             </div>
           </n-card>
@@ -469,20 +469,20 @@
           <n-card title="4. 核心装备与神器搭载" size="small" class="border border-slate-700/60 bg-[#121626]/90 rounded-xl">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="text-xs text-gray-400 block mb-1">主手武器 (Main Weapon):</label>
-                <n-select v-model:value="selectedWeaponId" :options="weaponOptions" size="small" aria-label="主手武器" />
+                <label for="attributes-selected-weapon-id" class="text-xs text-gray-400 block mb-1">主手武器 (Main Weapon):</label>
+                <n-select id="attributes-selected-weapon-id" name="attributes-selected-weapon-id" v-control-id v-control-label="'主手武器'" v-model:value="selectedWeaponId" :options="weaponOptions" size="small" aria-label="主手武器" />
               </div>
               <div>
-                <label class="text-xs text-gray-400 block mb-1">副手装具 (Off-hand / Shield):</label>
-                <n-select v-model:value="selectedOffhandId" :options="offhandOptions" size="small" aria-label="副手装具" />
+                <label for="attributes-selected-offhand-id" class="text-xs text-gray-400 block mb-1">副手装具 (Off-hand / Shield):</label>
+                <n-select id="attributes-selected-offhand-id" name="attributes-selected-offhand-id" v-control-id v-control-label="'副手装具'" v-model:value="selectedOffhandId" :options="offhandOptions" size="small" aria-label="副手装具" />
               </div>
               <div>
-                <label class="text-xs text-gray-400 block mb-1">防具铠甲 (Armor):</label>
-                <n-select v-model:value="selectedArmorId" :options="armorOptions" size="small" aria-label="防具" />
+                <label for="attributes-selected-armor-id" class="text-xs text-gray-400 block mb-1">防具铠甲 (Armor):</label>
+                <n-select id="attributes-selected-armor-id" name="attributes-selected-armor-id" v-control-id v-control-label="'防具'" v-model:value="selectedArmorId" :options="armorOptions" size="small" aria-label="防具" />
               </div>
               <div>
-                <label class="text-xs text-gray-400 block mb-1">特殊饰品 (Accessory):</label>
-                <n-select v-model:value="selectedAccessoryId" :options="accessoryOptions" size="small" aria-label="饰品" />
+                <label for="attributes-selected-accessory-id" class="text-xs text-gray-400 block mb-1">特殊饰品 (Accessory):</label>
+                <n-select id="attributes-selected-accessory-id" name="attributes-selected-accessory-id" v-control-id v-control-label="'饰品'" v-model:value="selectedAccessoryId" :options="accessoryOptions" size="small" aria-label="饰品" />
               </div>
             </div>
           </n-card>
@@ -611,8 +611,8 @@
             </template>
             <div class="space-y-3">
               <div>
-                <label class="text-xs text-gray-400 block mb-1">按危险层级快速筛选:</label>
-                <div class="flex flex-wrap gap-1.5 mb-2">
+                <span id="attributes-rank-filter-label" class="text-xs text-gray-400 block mb-1">按危险层级快速筛选:</span>
+                <div class="flex flex-wrap gap-1.5 mb-2" role="group" aria-labelledby="attributes-rank-filter-label">
                   <n-button
                     v-for="r in monsterRanks"
                     :key="r.id"
@@ -628,8 +628,13 @@
               </div>
 
               <div>
-                <label class="text-xs text-gray-400 block mb-1">选择怪物:</label>
-                <n-select v-model:value="selectedMonsterId" :options="filteredMonsterOptions" size="small" filterable aria-label="选择怪物" />
+                <label for="attributes-selected-monster-id" class="text-xs text-gray-400 block mb-1">选择怪物:</label>
+                <n-select id="attributes-selected-monster-id" name="attributes-selected-monster-id" v-control-id v-control-label="'选择怪物'" v-filterable-monster-label v-model:value="selectedMonsterId" :options="filteredMonsterOptions" size="small" filterable aria-label="选择怪物" />
+                <div v-if="filteredMonsterOptions.length === 0" role="status" class="mt-2 flex flex-wrap items-center gap-2 text-xs text-gray-400">
+                  <span>当前危险层级下没有匹配的怪物。</span>
+                  <n-button size="tiny" secondary @click="selectMonsterRank('all')">显示全部怪物</n-button>
+                </div>
+                <p v-else class="mt-1 text-[11px] text-gray-400" aria-live="polite">当前层级可选 {{ filteredMonsterOptions.length }} 种怪物</p>
               </div>
             </div>
           </n-card>
@@ -638,8 +643,8 @@
           <n-card title="2. 战斗难度与词缀强化" size="small" class="border border-slate-700/60 bg-[#121626]/90 rounded-xl">
             <div class="space-y-3 text-xs">
               <div>
-                <label class="text-gray-400 block mb-1">环境难度矩阵:</label>
-                <n-select v-model:value="selectedDifficulty" :options="difficultyOptions" size="small" aria-label="环境难度矩阵" />
+                <label for="attributes-selected-difficulty" class="text-gray-400 block mb-1">环境难度矩阵:</label>
+                <n-select id="attributes-selected-difficulty" name="attributes-selected-difficulty" v-control-id v-control-label="'环境难度矩阵'" v-model:value="selectedDifficulty" :options="difficultyOptions" size="small" aria-label="环境难度矩阵" />
               </div>
               <div class="p-2.5 bg-slate-900/80 rounded border border-slate-800 text-[11px] text-gray-300">
                 {{ currentDifficultyDesc }}
@@ -651,8 +656,8 @@
           <n-card title="3. 伤害推演沙盘 (Damage Sandbox)" size="small" class="border border-slate-700/60 bg-[#121626]/90 rounded-xl">
             <div class="space-y-3 text-xs">
               <div>
-                <label class="text-gray-400 block mb-1">模拟出招指令:</label>
-                <n-select v-model:value="selectedAttackCommand" :options="attackCommandOptions" size="small" aria-label="模拟出招指令" />
+                <label for="attributes-selected-attack-command" class="text-gray-400 block mb-1">模拟出招指令:</label>
+                <n-select id="attributes-selected-attack-command" name="attributes-selected-attack-command" v-control-id v-control-label="'模拟出招指令'" v-model:value="selectedAttackCommand" :options="attackCommandOptions" size="small" aria-label="模拟出招指令" />
               </div>
 
               <div class="p-3 bg-slate-950/80 rounded border border-amber-500/30 space-y-1">
@@ -679,9 +684,9 @@
         <div class="lg:col-span-7 space-y-5">
           <!-- 怪物核心立绘与基础属性看板 -->
           <div class="p-5 bg-gradient-to-br from-[#2a131b] via-[#161226] to-[#0c101d] rounded-2xl border border-red-500/40 shadow-[0_0_25px_rgba(239,68,68,0.15)] relative">
-            <div class="flex items-center justify-between mb-4">
-              <div>
-                <div class="flex items-center gap-2">
+            <div class="audit-wrap-row flex items-center justify-between mb-4">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
                   <h3 class="text-2xl font-black text-red-400">{{ currentMonster?.name }}</h3>
                   <n-tag size="small" type="error">{{ currentMonster?.rankText || '首领怪' }}</n-tag>
                   <n-tag size="small" type="warning">{{ currentMonster?.race || '未知种族' }}</n-tag>
@@ -803,22 +808,22 @@
         <!-- 角色与等级快速调节 -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 rounded-xl bg-slate-900/80 border border-slate-800">
           <div>
-            <label class="text-[11px] text-gray-400 block mb-1">选择受测角色：</label>
-            <n-select v-model:value="allocRole" :options="allocRoleOptions" size="small" />
+            <label for="attributes-alloc-role" class="text-[11px] text-gray-400 block mb-1">选择受测角色：</label>
+            <n-select id="attributes-alloc-role" name="attributes-alloc-role" v-control-id v-control-label="'选择受测角色'" v-model:value="allocRole" :options="allocRoleOptions" size="small" />
           </div>
           <div>
             <div class="flex justify-between text-[11px] text-gray-400 mb-1">
               <span>角色当前等级 (Level)：</span>
               <span class="font-mono text-cyan-400 font-bold">Lv.{{ allocLevel }}</span>
             </div>
-            <n-slider v-model:value="allocLevel" :min="1" :max="99" :step="1" />
+            <n-slider id="attributes-alloc-level" name="attributes-alloc-level" v-control-id v-control-label="'角色当前等级 (Level)'" v-model:value="allocLevel" :min="1" :max="99" :step="1" />
           </div>
           <div>
             <div class="flex justify-between text-[11px] text-gray-400 mb-1">
               <span>服用永续秘药数 (Perm Stat Items)：</span>
               <span class="font-mono text-emerald-400 font-bold">+{{ allocBonusItems * 2 }} 点</span>
             </div>
-            <n-slider v-model:value="allocBonusItems" :min="0" :max="20" :step="1" />
+            <n-slider id="attributes-alloc-bonus-items" name="attributes-alloc-bonus-items" v-control-id v-control-label="'服用永续秘药数 (Perm Stat Items)'" v-model:value="allocBonusItems" :min="0" :max="20" :step="1" />
           </div>
         </div>
 
@@ -845,7 +850,7 @@
             </div>
           </div>
 
-          <div class="flex items-center gap-2">
+          <div class="audit-wrap-row flex items-center gap-2">
             <n-button size="small" type="primary" secondary @click="autoAllocateByRole">
               ⚡ 职业倾向一键分配
             </n-button>
@@ -891,12 +896,12 @@
                 circle
                 secondary
                 :disabled="allocPoints[stat.key] <= 0"
-                @click="adjustAllocStat(stat.key, -1)"
+                @click="adjustAllocStat(stat.key, -1)" :aria-label="'减少' + stat.name + '潜能点'"
               >
                 -
               </n-button>
 
-              <n-slider
+              <n-slider :id="'attributes-alloc-' + stat.key" name="attributes-alloc" v-control-id v-control-label="stat.name + ' 潜能加点'"
                 v-model:value="allocPoints[stat.key]"
                 :min="0"
                 :max="allocPoints[stat.key] + remainingAllocPoints"
@@ -910,7 +915,7 @@
                 type="primary"
                 secondary
                 :disabled="remainingAllocPoints <= 0"
-                @click="adjustAllocStat(stat.key, 1)"
+                @click="adjustAllocStat(stat.key, 1)" :aria-label="'增加' + stat.name + '潜能点'"
               >
                 +
               </n-button>
@@ -977,7 +982,7 @@
     <div v-if="activeCalculatorTab === 'atb_thresholds'" class="space-y-6">
       <!-- 顶部引言卡片 -->
       <div class="p-5 rounded-2xl bg-[#121626]/90 border border-cyan-500/30 space-y-3">
-        <div class="flex items-center justify-between">
+        <div class="audit-wrap-row flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="text-2xl">⏱️</span>
             <h2 class="text-lg sm:text-xl font-bold text-white text-glow-cyan">ATB (Active Time Battle) 行动流速模拟与六维属性软上限大典</h2>
@@ -998,7 +1003,7 @@
               <span class="font-bold text-white">实机实时 ATB 行动条推演工坊 (Real-Time ATB Gauge Simulator)</span>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <n-button size="tiny" :type="isAtbRunning ? 'warning' : 'primary'" round @click="toggleAtbRunning">
+              <n-button size="tiny" :type="isAtbRunning ? 'warning' : 'primary'" round @click="toggleAtbRunning" :aria-pressed="isAtbRunning">
                 {{ isAtbRunning ? '⏸️ 暂停流转' : '▶️ 开始充能' }}
               </n-button>
               <n-button size="tiny" secondary round @click="resetAtbBars">
@@ -1046,7 +1051,7 @@
                     :aria-pressed="member.status === 'haste'"
                     class="px-2 py-0.5 rounded text-[10px] border transition-all"
                     :class="member.status === 'haste' ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold shadow-[0_0_8px_rgba(245,158,11,0.5)]' : 'bg-slate-950 text-gray-400 border-slate-800 hover:text-amber-300'"
-                    @click="setMemberStatus(idx, member.status === 'haste' ? 'normal' : 'haste')"
+                    @click="setMemberStatus(idx, member.status === 'haste' ? 'normal' : 'haste')" :aria-label="member.name + ' 加速(Haste 2x)'"
                   >
                     ⏩ 加速(Haste 2x)
                   </button>
@@ -1055,7 +1060,7 @@
                     :aria-pressed="member.status === 'slow'"
                     class="px-2 py-0.5 rounded text-[10px] border transition-all"
                     :class="member.status === 'slow' ? 'bg-blue-500 text-slate-950 border-blue-400 font-bold shadow-[0_0_8px_rgba(59,130,246,0.5)]' : 'bg-slate-950 text-gray-400 border-slate-800 hover:text-blue-300'"
-                    @click="setMemberStatus(idx, member.status === 'slow' ? 'normal' : 'slow')"
+                    @click="setMemberStatus(idx, member.status === 'slow' ? 'normal' : 'slow')" :aria-label="member.name + ' 减速(Slow 0.5x)'"
                   >
                     ⏳ 减速(Slow 0.5x)
                   </button>
@@ -1085,7 +1090,7 @@
               <span class="text-cyan-400 font-bold">🎮 自定义参战角色 (Custom Fighter) 敏捷调节:</span>
               <span class="font-mono text-amber-300 font-bold">AGI: {{ customMemberAgi }} (满槽耗时: {{ calculateAtbTime(customMemberAgi, customMemberStatus).toFixed(2) }} 秒)</span>
             </div>
-            <n-slider v-model:value="customMemberAgi" :min="1" :max="255" :step="1" @update:value="syncCustomAgi" />
+            <n-slider id="attributes-custom-member-agi" name="attributes-custom-member-agi" v-control-id v-control-label="'自定义参战角色 (Custom Fighter) 敏捷调节'" v-model:value="customMemberAgi" :min="1" :max="255" :step="1" @update:value="syncCustomAgi" />
           </div>
         </div>
       </n-card>
@@ -1114,7 +1119,7 @@
                   <span class="text-xl">{{ stat.icon }}</span>
                   <span class="font-bold text-white text-sm">{{ stat.name }} ({{ stat.key.toUpperCase() }})</span>
                 </div>
-                <n-tag size="tiny" :type="stat.tagType">{{ stat.role }}</n-tag>
+                <n-tag size="tiny" :type="stat.tagType" class="attr-breakpoint-role-tag">{{ stat.role }}</n-tag>
               </div>
 
               <div class="text-xs text-gray-300 space-y-1.5 font-mono">
@@ -1153,7 +1158,7 @@
         <p class="text-xs text-gray-400">
           战斗核心模块 ATB 充能速率解析器，负责每一物理帧计算行动量表增量、处理加速/减速/停滞状态，并激发角色指令窗口：
         </p>
-        <pre class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-cyan-300 font-mono overflow-x-auto leading-relaxed">{{ atbResolverScriptCode }}</pre>
+        <pre tabindex="0" role="region" aria-label="图表或源码" class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-cyan-300 font-mono overflow-x-auto leading-relaxed">{{ atbResolverScriptCode }}</pre>
       </div>
     </div>
 
@@ -1253,10 +1258,10 @@
           </span>
 
           <div class="space-y-3">
-            <div
+            <div role="button" tabindex="0" :aria-pressed="activeGlyphs.includes(glyph.id)" @keydown.enter.self.prevent="toggleGlyph(glyph.id)" @keydown.space.self.prevent="toggleGlyph(glyph.id)"
               v-for="glyph in mythicGlyphs"
               :key="glyph.id"
-              class="p-3 rounded-lg border transition-all cursor-pointer"
+              class="keyboard-select-card p-3 rounded-lg border transition-all cursor-pointer"
               :class="activeGlyphs.includes(glyph.id) ? 'border-purple-400 bg-purple-950/40 ring-1 ring-purple-400/40' : 'border-slate-800 bg-slate-950 hover:border-slate-700'"
               @click="toggleGlyph(glyph.id)"
             >
@@ -1362,7 +1367,7 @@
         <p class="text-xs text-gray-400">
           核心战力指数级解算引擎：管理 255 满破六维非线性增长、四象水晶星格加权、伤害破限因子与综合诸神战力 (CP) 估算：
         </p>
-        <pre class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-amber-300 font-mono overflow-x-auto leading-relaxed">{{ gdTranscendenceCode }}</pre>
+        <pre tabindex="0" role="region" aria-label="图表或源码" class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-amber-300 font-mono overflow-x-auto leading-relaxed">{{ gdTranscendenceCode }}</pre>
       </div>
     </div>
 
@@ -1373,7 +1378,7 @@
         <div class="absolute -right-16 -top-16 w-56 h-56 bg-rose-500/10 rounded-full blur-3xl pointer-events-none"></div>
         <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div class="flex items-center gap-2 mb-2">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
               <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-mono font-bold text-xs border border-rose-500/40">
                 QUANTUM TENSOR & DILATION MATRIX
               </span>
@@ -1399,7 +1404,7 @@
 
       <!-- 超维量子态选择 -->
       <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
-        <div class="flex items-center justify-between">
+        <div class="audit-wrap-row flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="text-lg">⚛️</span>
             <h3 class="text-sm font-bold text-white uppercase tracking-wider">{{ quantumStatesList.length }} 大超维量子本征态配置 (Quantum Stances)</h3>
@@ -1407,10 +1412,10 @@
           <span class="text-xs text-gray-400">点击切换以激活不同量子态的张量共鸣属性</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div
+          <div role="button" tabindex="0" :aria-pressed="selectedQuantumState === st.id" @keydown.enter.self.prevent="selectedQuantumState = st.id" @keydown.space.self.prevent="selectedQuantumState = st.id"
             v-for="st in quantumStatesList"
             :key="st.id"
-            class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
+            class="keyboard-select-card p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
             :class="selectedQuantumState === st.id ? `${st.color} ring-2 ring-rose-400 shadow-[0_0_20px_rgba(244,63,94,0.3)]` : 'border-slate-800 bg-slate-950/60 hover:border-slate-700'"
             @click="selectedQuantumState = st.id"
           >
@@ -1444,7 +1449,7 @@
                 <span>希尔伯特量子能阶 / 维数 (Hilbert Dimensions)</span>
                 <span class="font-mono font-bold text-rose-400">{{ quantumDegrees }} 维</span>
               </div>
-              <n-slider v-model:value="quantumDegrees" :min="1" :max="16" :step="1" />
+              <n-slider id="attributes-quantum-degrees" name="attributes-quantum-degrees" v-control-id v-control-label="'希尔伯特量子能阶 / 维数 (Hilbert Dimensions)'" v-model:value="quantumDegrees" :min="1" :max="16" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>1 维 (标量坍缩)</span>
                 <span>8 维 (标准空间)</span>
@@ -1457,7 +1462,7 @@
                 <span>时空张量曲率因子 (Tensor Curvature)</span>
                 <span class="font-mono font-bold text-amber-400">{{ tensorCurvature.toFixed(2) }} G</span>
               </div>
-              <n-slider v-model:value="tensorCurvature" :min="0.1" :max="5.0" :step="0.05" />
+              <n-slider id="attributes-tensor-curvature" name="attributes-tensor-curvature" v-control-id v-control-label="'时空张量曲率因子 (Tensor Curvature)'" v-model:value="tensorCurvature" :min="0.1" :max="5.0" :step="0.05" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>0.10 (平直时空)</span>
                 <span>2.40 (标准扭曲)</span>
@@ -1470,7 +1475,7 @@
                 <span>特征本征能级基准 (Eigenenergy Base)</span>
                 <span class="font-mono font-bold text-cyan-400">{{ eigenEnergyLevel }} MeV</span>
               </div>
-              <n-slider v-model:value="eigenEnergyLevel" :min="100" :max="999" :step="5" />
+              <n-slider id="attributes-eigen-energy-level" name="attributes-eigen-energy-level" v-control-id v-control-label="'特征本征能级基准 (Eigenenergy Base)'" v-model:value="eigenEnergyLevel" :min="100" :max="999" :step="5" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>100 MeV (微观量子)</span>
                 <span>520 MeV (高能态)</span>
@@ -1483,7 +1488,7 @@
                 <span>虚数属性投影比率 (Imaginary Projection)</span>
                 <span class="font-mono font-bold text-purple-400">{{ imaginaryStatRatio }}%</span>
               </div>
-              <n-slider v-model:value="imaginaryStatRatio" :min="50" :max="250" :step="5" />
+              <n-slider id="attributes-imaginary-stat-ratio" name="attributes-imaginary-stat-ratio" v-control-id v-control-label="'虚数属性投影比率 (%)'" v-model:value="imaginaryStatRatio" :min="50" :max="250" :step="5" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>50% (低维投影)</span>
                 <span>140% (标准共振)</span>
@@ -1501,7 +1506,7 @@
                 </div>
                 <div class="text-[10px] text-gray-400">解除同类六维属性堆叠上限，允许战力二次幂跃迁 (+35% 综合量子战力)</div>
               </div>
-              <n-switch v-model:value="pauliExclusionBreaker" />
+              <n-switch id="attributes-pauli-exclusion-breaker" name="attributes-pauli-exclusion-breaker" v-control-id aria-label="泡利不相容态破缺 (Pauli Exclusion Breaker)" v-model:value="pauliExclusionBreaker" />
             </div>
 
             <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
@@ -1511,7 +1516,7 @@
                 </div>
                 <div class="text-[10px] text-gray-400">将本征伤害锁定在概率波峰峰值，破除一切负面数值波动 (+50% 爆发伤害)</div>
               </div>
-              <n-switch v-model:value="waveFunctionLock" />
+              <n-switch id="attributes-wave-function-lock" name="attributes-wave-function-lock" v-control-id aria-label="波函数坍缩锚定 (Wavefunction Peak Lock)" v-model:value="waveFunctionLock" />
             </div>
 
             <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
@@ -1521,7 +1526,7 @@
                 </div>
                 <div class="text-[10px] text-gray-400">生成高维负熵能量膜，格挡单次超额真实伤害并强化时空张量稳定性 (+25%)</div>
               </div>
-              <n-switch v-model:value="planckShield" />
+              <n-switch id="attributes-planck-shield" name="attributes-planck-shield" v-control-id aria-label="普朗克真伤量子护盾 (Planck Micro Shield)" v-model:value="planckShield" />
             </div>
           </div>
         </div>
@@ -1542,7 +1547,7 @@
                 <div class="text-lg sm:text-xl font-black text-rose-400 font-mono mt-1">
                   {{ calculatedQuantumCombatPower.toLocaleString() }}
                 </div>
-                <div class="text-[9px] text-rose-500/80 mt-0.5">基于希尔伯特张量矩阵</div>
+                <div class="attr-quantum-note text-[10px] text-rose-500 mt-0.5">基于希尔伯特张量矩阵</div>
               </div>
 
               <div class="p-3.5 rounded-xl bg-slate-950/80 border border-amber-500/20">
@@ -1550,7 +1555,7 @@
                 <div class="text-lg sm:text-xl font-black text-amber-400 font-mono mt-1">
                   {{ calculatedEigenDamage.toLocaleString() }}
                 </div>
-                <div class="text-[9px] text-amber-500/80 mt-0.5">波函数坍缩单发理论值</div>
+                <div class="attr-quantum-note text-[10px] text-amber-500 mt-0.5">波函数坍缩单发理论值</div>
               </div>
 
               <div class="p-3.5 rounded-xl bg-slate-950/80 border border-cyan-500/20">
@@ -1558,7 +1563,7 @@
                 <div class="text-lg sm:text-xl font-black text-cyan-400 font-mono mt-1">
                   {{ calculatedRelativisticSpeed }} <span class="text-xs font-normal">AGI</span>
                 </div>
-                <div class="text-[9px] text-cyan-500/80 mt-0.5">普朗克微秒极速响应</div>
+                <div class="attr-quantum-note text-[10px] text-cyan-500 mt-0.5">普朗克微秒极速响应</div>
               </div>
 
               <div class="p-3.5 rounded-xl bg-slate-950/80 border border-purple-500/20">
@@ -1566,7 +1571,7 @@
                 <div class="text-lg sm:text-xl font-black text-purple-400 font-mono mt-1">
                   {{ calculatedStabilityRating }}
                 </div>
-                <div class="text-[9px] text-purple-500/80 mt-0.5">曲率抗坍塌指数</div>
+                <div class="attr-quantum-note text-[10px] text-purple-500 mt-0.5">曲率抗坍塌指数</div>
               </div>
             </div>
 
@@ -1631,7 +1636,7 @@
             <span v-else-if="quantumSimFinished" class="text-xs text-emerald-400 font-mono">
               ✓ 跃迁演算就绪
             </span>
-            <button
+            <button :disabled="quantumTerminalLogs.length === 0"
               type="button"
               class="text-xs text-gray-400 hover:text-white px-2 py-0.5 rounded bg-slate-900 border border-slate-800 cursor-pointer"
               @click="quantumTerminalLogs = []"
@@ -1641,8 +1646,8 @@
           </div>
         </div>
 
-        <div class="h-44 p-3 rounded-xl bg-black/90 border border-slate-900 font-mono text-xs overflow-y-auto space-y-1 text-gray-300">
-          <div v-if="quantumTerminalLogs.length === 0" class="text-gray-600 italic">
+        <div tabindex="0" role="region" aria-label="量子推演终端日志" class="h-44 p-3 rounded-xl bg-black/90 border border-slate-900 font-mono text-xs overflow-y-auto space-y-1 text-gray-300">
+          <div v-if="quantumTerminalLogs.length === 0" class="attr-terminal-empty text-gray-400 italic">
             [终端待命中] 点击“启动五阶段量子张量推演”以解算希尔伯特高维态矢量、泡利破缺相干性与特征能级矩阵...
           </div>
           <div v-for="(log, idx) in quantumTerminalLogs" :key="idx" class="leading-relaxed">
@@ -1654,7 +1659,7 @@
 
       <!-- Godot 4.6 LTS 核心脚本展台 -->
       <div class="p-5 rounded-2xl bg-[#121626]/90 border border-slate-800 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-3">
+        <div class="attr-quantum-source-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-3">
           <div class="flex items-center gap-2">
             <span class="text-xl">📜</span>
             <div>
@@ -1662,8 +1667,8 @@
               <p class="text-xs text-gray-400">面向 RefCounted 无环解耦架构的独立高维算力套件</p>
             </div>
           </div>
-          <div class="flex items-center gap-2">
-            <n-button
+          <div class="attr-quantum-source-tabs flex flex-wrap items-center gap-2" role="group" aria-label="量子属性源码">
+            <n-button :aria-pressed="activeGdQuantumTab === 'tensor'"
               size="tiny"
               :type="activeGdQuantumTab === 'tensor' ? 'primary' : 'default'"
               secondary
@@ -1671,7 +1676,7 @@
             >
               quantum_stat_tensor_evaluator.gd
             </n-button>
-            <n-button
+            <n-button :aria-pressed="activeGdQuantumTab === 'damage'"
               size="tiny"
               :type="activeGdQuantumTab === 'damage' ? 'primary' : 'default'"
               secondary
@@ -1679,7 +1684,7 @@
             >
               eigen_damage_matrix_resolver.gd
             </n-button>
-            <n-button
+            <n-button :aria-pressed="activeGdQuantumTab === 'planck'"
               size="tiny"
               :type="activeGdQuantumTab === 'planck' ? 'primary' : 'default'"
               secondary
@@ -1690,7 +1695,7 @@
           </div>
         </div>
 
-        <pre class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-rose-300 font-mono overflow-x-auto leading-relaxed max-h-96">{{ currentGdQuantumCode }}</pre>
+        <pre tabindex="0" role="region" aria-label="图表或源码" class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-rose-300 font-mono overflow-x-auto leading-relaxed max-h-96">{{ currentGdQuantumCode }}</pre>
       </div>
     </div>
 
@@ -1739,10 +1744,10 @@
 
         <!-- 六维战力原型 -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div
+          <div role="button" tabindex="0" :aria-pressed="selectedHexagonArchetypeId === arch.id" @keydown.enter.self.prevent="selectHexagonArchetype(arch.id)" @keydown.space.self.prevent="selectHexagonArchetype(arch.id)"
             v-for="arch in hexagonStatArchetypes"
             :key="arch.id"
-            class="p-4 rounded-xl border transition-all cursor-pointer relative"
+            class="keyboard-select-card p-4 rounded-xl border transition-all cursor-pointer relative"
             :class="selectedHexagonArchetypeId === arch.id ? 'bg-emerald-950/40 border-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.3)]' : 'bg-slate-800/40 border-slate-700/60 hover:border-emerald-500/40'"
             @click="selectHexagonArchetype(arch.id)"
           >
@@ -1775,7 +1780,7 @@
                 <span class="text-gray-300">物理/魔法防御穿透深度 (%)</span>
                 <span class="text-emerald-400 font-mono font-bold">{{ armorPenetrationRatio }} %</span>
               </div>
-              <n-slider v-model:value="armorPenetrationRatio" :min="10" :max="90" :step="1" />
+              <n-slider id="attributes-armor-penetration-ratio" name="attributes-armor-penetration-ratio" v-control-id v-control-label="'物理/魔法防御穿透深度 (%)'" v-model:value="armorPenetrationRatio" :min="10" :max="90" :step="1" />
             </div>
 
             <div>
@@ -1783,7 +1788,7 @@
                 <span class="text-gray-300">护甲减伤非线性衰减指数 (Exp)</span>
                 <span class="text-amber-400 font-mono font-bold">{{ defenseAttenuationCurveExp.toFixed(2) }}</span>
               </div>
-              <n-slider v-model:value="defenseAttenuationCurveExp" :min="0.5" :max="2.0" :step="0.05" />
+              <n-slider id="attributes-defense-attenuation-curve-exp" name="attributes-defense-attenuation-curve-exp" v-control-id v-control-label="'护甲减伤非线性衰减指数 (Exp)'" v-model:value="defenseAttenuationCurveExp" :min="0.5" :max="2.0" :step="0.05" />
             </div>
 
             <div>
@@ -1791,7 +1796,7 @@
                 <span class="text-gray-300">六维基础属性成长增幅倍率 (倍)</span>
                 <span class="text-cyan-400 font-mono font-bold">{{ hexagonStatGrowthMultiplier.toFixed(1) }} x</span>
               </div>
-              <n-slider v-model:value="hexagonStatGrowthMultiplier" :min="1.0" :max="5.0" :step="0.1" />
+              <n-slider id="attributes-hexagon-stat-growth-multiplier" name="attributes-hexagon-stat-growth-multiplier" v-control-id v-control-label="'六维基础属性成长增幅倍率 (倍)'" v-model:value="hexagonStatGrowthMultiplier" :min="1.0" :max="5.0" :step="0.1" />
             </div>
 
             <div>
@@ -1799,7 +1804,7 @@
                 <span class="text-gray-300">综合战力归一化加权系数</span>
                 <span class="text-purple-400 font-mono font-bold">{{ combatPowerNormalizationFactor }}</span>
               </div>
-              <n-slider v-model:value="combatPowerNormalizationFactor" :min="100" :max="500" :step="10" />
+              <n-slider id="attributes-combat-power-normalization-factor" name="attributes-combat-power-normalization-factor" v-control-id v-control-label="'综合战力归一化加权系数'" v-model:value="combatPowerNormalizationFactor" :min="100" :max="500" :step="10" />
             </div>
           </div>
 
@@ -1815,7 +1820,7 @@
                   <div class="text-white font-medium">豁免目标硬编码护甲硬直上限</div>
                   <div class="text-gray-400 text-[11px]">无视首领固有 50% 减伤壁垒</div>
                 </div>
-                <n-switch v-model:value="armorPiercingCapExempt" />
+                <n-switch id="attributes-armor-piercing-cap-exempt" name="attributes-armor-piercing-cap-exempt" v-control-id aria-label="豁免目标硬编码护甲硬直上限" v-model:value="armorPiercingCapExempt" />
               </div>
 
               <div class="flex items-center justify-between p-2.5 rounded bg-slate-900/80 border border-slate-800">
@@ -1823,7 +1828,7 @@
                   <div class="text-white font-medium">启用六维协同二次方伤害增长</div>
                   <div class="text-gray-400 text-[11px]">六维属性均值越高提供额外平方增幅</div>
                 </div>
-                <n-switch v-model:value="quadraticDamageScaling" />
+                <n-switch id="attributes-quadratic-damage-scaling" name="attributes-quadratic-damage-scaling" v-control-id aria-label="启用六维协同二次方伤害增长" v-model:value="quadraticDamageScaling" />
               </div>
 
               <div class="flex items-center justify-between p-2.5 rounded bg-slate-900/80 border border-slate-800">
@@ -1831,7 +1836,7 @@
                   <div class="text-white font-medium">穿透溢出时 100% 转化真实创伤</div>
                   <div class="text-gray-400 text-[11px]">超过护甲值的穿透深度直接转为纯真伤</div>
                 </div>
-                <n-switch v-model:value="dynamicTrueDamageInjection" />
+                <n-switch id="attributes-dynamic-true-damage-injection" name="attributes-dynamic-true-damage-injection" v-control-id aria-label="穿透溢出时 100% 转化真实创伤" v-model:value="dynamicTrueDamageInjection" />
               </div>
             </div>
 
@@ -1876,7 +1881,7 @@
               <n-tag size="small" type="success" round>res://scripts/combat/attributes/</n-tag>
             </div>
             <div class="src-tabs-row flex items-center gap-2">
-              <n-radio-group class="src-tabs-strip" v-model:value="activeArmorPenScriptTab" size="small">
+              <n-radio-group id="attributes-active-armor-pen-script-tab" name="attributes-active-armor-pen-script-tab" v-control-id aria-label="穿透衰减与战力源码" class="src-tabs-strip" v-model:value="activeArmorPenScriptTab" size="small">
                 <n-radio-button value="damage_solver">穿透衰减解算器</n-radio-button>
                 <n-radio-button value="growth_tensor">六维成长张量</n-radio-button>
                 <n-radio-button value="true_damage">真伤注入管道</n-radio-button>
@@ -1887,7 +1892,7 @@
             </div>
           </div>
 
-          <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
+          <div tabindex="0" role="region" aria-label="图表或源码" class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
             <pre><code>{{ currentArmorPenScriptCode }}</code></pre>
           </div>
         </div>
@@ -1941,22 +1946,22 @@
           </div>
 
           <div class="space-y-2 text-xs">
-            <div class="flex items-center justify-between gap-2">
+            <div class="attr-badge-control-row flex items-center justify-between gap-2">
               <label for="attr-badge-hit-source" class="text-gray-400">结果来源 (source)</label>
               <select id="attr-badge-hit-source" name="attr-badge-hit-source" v-model="badgeHitSource" aria-label="结果来源 (source)" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono text-[11px]">
                 <option value="hit">逐 hit 实伤结果</option>
                 <option value="calculated">calculated 显示值</option>
               </select>
             </div>
-            <div class="flex items-center justify-between gap-2">
+            <div class="attr-badge-control-row flex items-center justify-between gap-2">
               <label for="attr-badge-hit-value" class="text-gray-400">HP 变化值 (正=伤害, 负=吸收/回复)</label>
               <input id="attr-badge-hit-value" name="attr-badge-hit-value" v-model.number="badgeHitValue" type="number" aria-label="HP 变化值" class="w-28 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono text-[11px] text-right" />
             </div>
             <label class="flex items-center justify-between gap-2 cursor-pointer">
               <span class="text-gray-400">strict critical === true</span>
-              <input id="attr-badge-strict-crit" name="attr-badge-strict-crit" v-model="badgeStrictCritical" type="checkbox" class="accent-amber-400" />
+              <input id="attr-badge-strict-crit" aria-label="strict critical === true" name="attr-badge-strict-crit" v-model="badgeStrictCritical" type="checkbox" class="accent-amber-400" />
             </label>
-            <div class="flex items-center justify-between gap-2">
+            <div class="attr-badge-control-row flex items-center justify-between gap-2">
               <label for="attr-badge-elem-mode" class="text-gray-400">element_multiplier</label>
               <select id="attr-badge-elem-mode" name="attr-badge-elem-mode" v-model="badgeElementMode" aria-label="element_multiplier 类型" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono text-[11px]">
                 <option value="finite">有限数值</option>
@@ -2079,8 +2084,8 @@
             <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/AttributesView.vue（badgeVerdict / badgeContractEvidence）</li>
           </ul>
           <div class="text-gray-300 leading-relaxed">可切换结果来源（逐 hit / calculated）、HP 变化值（正=伤害，负=吸收/回复）、strict critical，以及 element_multiplier（有限值滑杆 0～2、Infinity、NaN、缺省）。源码判定：</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">条件</th><th class="py-1 pr-2">源码</th><th class="py-1 pr-2">官网表现</th></tr></thead>
+          <div tabindex="0" role="region" aria-label="数据表格：条件、源码、官网表现" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">条件</th><th scope="col" class="py-1 pr-2">源码</th><th scope="col" class="py-1 pr-2">官网表现</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">徽章资格</td><td class="py-1 pr-2">source === 'hit' &amp;&amp; value &gt; 0</td><td class="py-1 pr-2">仅逐 hit 正 HP 可挂徽章；calculated 或非正 HP（吸收/回复/0）不挂</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">CRIT</td><td class="py-1 pr-2">具备资格且 strict critical === true</td><td class="py-1 pr-2">根数字 scale = 1.5，金色描边；否则 scale = 1</td></tr>
@@ -2098,8 +2103,8 @@
             <li>证据：新增用例 4/4、回归 467 通过、邻域 30/31 与 1026/1027 未全过、引擎诊断 0 条、旧吸魔结算 hits 空项 3/4（改前 baseline 同败）、自然战斗 / 真人视觉验收未进行；路径 docs/verification/damage-number-badges-20261022</li>
           </ul>
           <div class="font-bold text-cyan-100 text-[11px]">9.2 未纳入或不得误读</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+          <div tabindex="0" role="region" aria-label="数据表格：对象、出处、当前状态" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">对象</th><th scope="col" class="py-1 pr-2">出处</th><th scope="col" class="py-1 pr-2">当前状态</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">吸收伤害绿色向上浮动、血条 1.5s 底层阻尼</td><td class="py-1 pr-2">§1.2</td><td class="py-1 pr-2">原只有负值绿色 +N 静态字，无浮动与血条阻尼。现已在跳字预览下方加向上浮动与 1.5s 阻尼推演</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">反击 / 状态 / 反射 / 合批放电徽章</td><td class="py-1 pr-2">2026-10-22 备忘</td><td class="py-1 pr-2">引擎标明未扩展；官网也不模拟这些路径</td></tr>
@@ -2108,8 +2113,8 @@
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">9.3 门户推演验收对照</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网推演台）</th></tr></thead>
+          <div tabindex="0" role="region" aria-label="数据表格：编号、验收项、判定方式（针对官网推演台）" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">编号</th><th scope="col" class="py-1 pr-2">验收项</th><th scope="col" class="py-1 pr-2">判定方式（针对官网推演台）</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SYS-PORTAL-01</td><td class="py-1 pr-2">暴击+弱点预设同时挂 CRIT 与 WEAK</td><td class="py-1 pr-2">默认样例 4820 / crit / 1.5x，scale=150%，出现 WEAK 与金轮廓</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SYS-PORTAL-02</td><td class="py-1 pr-2">calculated 不挂徽章</td><td class="py-1 pr-2">选「calculated 预估」后资格判定失败，无 150% 与 WEAK</td></tr>
@@ -2131,12 +2136,52 @@
 </template>
 
 <script setup lang="ts">
+import { vControlId } from '@/vble/utils/controlId'
+import { vControlLabel } from '@/vble/utils/controlLabel'
+import { nextTick, type Directive } from 'vue'
 import '@/vble/styles/core-interactions.css'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
 import { jobsList } from '../config/jobsConfig'
 
+const vFilterableMonsterLabel: Directive<HTMLElement> = {
+  mounted(el) {
+    const apply = () => {
+      el.querySelectorAll<HTMLInputElement>('input').forEach((input) => {
+        input.id = 'attributes-selected-monster-input'
+        input.name = input.id
+        input.setAttribute('aria-label', '选择怪物')
+      })
+    }
+    apply()
+    void nextTick(apply)
+  },
+  updated(el) {
+    el.querySelectorAll<HTMLInputElement>('input').forEach((input) => {
+      input.id = 'attributes-selected-monster-input'
+      input.name = input.id
+      input.setAttribute('aria-label', '选择怪物')
+    })
+  }
+}
+
 const message = useMessage()
+
+function revealAttributeTab(event: FocusEvent) {
+  if (event.target instanceof HTMLElement && event.target.closest('.n-tabs-rail')) {
+    event.target.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }
+}
+
+const copyPageText = async (text: string, successMessage: string) => {
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable')
+    await navigator.clipboard.writeText(text)
+    message.success(successMessage)
+  } catch {
+    message.error('复制失败，请手动选取复制')
+  }
+}
 
 const gameStore = useGameStore()
 const activeCalculatorTab = ref('customizer')
@@ -2241,7 +2286,12 @@ const resetToDefaultGrowth = () => {
 
 const saveCustomGrowthConfig = () => {
   restoreClearedStats()
-  localStorage.setItem('ff_custom_stats_config', JSON.stringify(customStatsConfig))
+  try {
+    localStorage.setItem('ff_custom_stats_config', JSON.stringify(customStatsConfig))
+    message.success('自定义成长配置已保存')
+  } catch {
+    message.error('保存失败，浏览器无法写入本地存储')
+  }
 }
 
 // 目标血量反推等级输入与求解
@@ -2841,7 +2891,7 @@ let atbTimer: ReturnType<typeof setInterval> | null = null
 
 onMounted(() => {
   atbTimer = setInterval(() => {
-    if (!isAtbRunning.value) return
+    if (!isAtbRunning.value || activeCalculatorTab.value !== 'atb_thresholds') return
     atbCombatants.forEach(c => {
       const timeSec = calculateAtbTime(c.agi, c.status)
       const ratePerSec = 100 / Math.max(timeSec, 0.2)
@@ -3209,11 +3259,7 @@ const simulateTranscendenceCombat = () => {
 const copyTranscendenceData = () => {
   const cand = transcendenceCandidates.find(c => c.id === selectedCandidateId.value) || transcendenceCandidates[0]
   const text = `[满破255战力] 角色:${cand.name} | 战力:${calculatedCombatPower.value.toLocaleString()} CP (${combatPowerRank.value}) | 生命:${calculatedMaxHP.value.toLocaleString()} HP | 秒伤:${calculatedDPS.value.toLocaleString()} | 穿透:${calculatedArmorPen.value.toFixed(1)}% | 星格数:${activeGlyphs.value.length}`
-  navigator.clipboard.writeText(text).then(() => {
-    message.success('满破 255 巅峰诸神战力数据已复制！')
-  }).catch(() => {
-    message.info('数据已复制')
-  })
+  copyPageText(text, '满破 255 巅峰诸神战力数据已复制！')
 }
 
 const exportTranscendenceCert = () => {
@@ -3744,10 +3790,7 @@ const exportArmorPenCertificate = () => {
 安全校验哈希: SHA-256:${hash}
 验证状态: 官方属性成长张量与伤害穿透引擎认证通过 (Godot 4.6 LTS Verified)
 =======================================================`
-  if (navigator && navigator.clipboard) {
-    navigator.clipboard.writeText(cert)
-    if (message) message.success('已导出六维属性与穿透方案证书到剪贴板！')
-  }
+  copyPageText(cert, '已导出六维属性与穿透方案证书到剪贴板！')
 }
 
 const activeArmorPenScriptTab = ref<'damage_solver' | 'growth_tensor' | 'true_damage'>('damage_solver')
@@ -3822,10 +3865,7 @@ const currentArmorPenScriptCode = computed(() => {
 })
 
 const copyArmorPenScript = () => {
-  if (navigator && navigator.clipboard) {
-    navigator.clipboard.writeText(currentArmorPenScriptCode.value)
-    if (message) message.success('已复制 Godot 4.6 LTS 穿透衰减源码到剪贴板！')
-  }
+  copyPageText(currentArmorPenScriptCode.value, '已复制 Godot 4.6 LTS 穿透衰减源码到剪贴板！')
 }
 
 
@@ -4164,5 +4204,148 @@ const badgeContractEvidence = [
     -webkit-overflow-scrolling: touch;
   }
 }
+
+/* 键盘焦点：亮色与暗色模式均保持清晰轮廓 */
+.attributes-page .keyboard-select-card:focus-visible,
+.attributes-page a[href]:focus-visible,
+.attributes-page button:focus-visible,
+.attributes-page select:focus-visible,
+.attributes-page input:focus-visible,
+.attributes-page textarea:focus-visible,
+.attributes-page pre:focus-visible,
+.attributes-page summary:focus-visible,
+.attributes-page .overflow-x-auto:focus-visible,
+.attributes-page :deep(.n-button:focus-visible),
+.attributes-page :deep(.n-switch[role="switch"]:focus-visible),
+.attributes-page :deep(.n-slider-handle:focus-visible),
+.attributes-page :deep(.n-base-selection-label:focus-visible),
+.attributes-page :deep(.n-tabs-tab:focus-visible),
+.attributes-page :deep(.n-radio-button:has(:focus-visible)) {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: light) {
+  .attributes-page .keyboard-select-card:focus-visible,
+  .attributes-page a[href]:focus-visible,
+  .attributes-page button:focus-visible,
+  .attributes-page select:focus-visible,
+  .attributes-page input:focus-visible,
+  .attributes-page textarea:focus-visible,
+  .attributes-page pre:focus-visible,
+  .attributes-page summary:focus-visible,
+  .attributes-page .overflow-x-auto:focus-visible,
+  .attributes-page :deep(.n-button:focus-visible),
+  .attributes-page :deep(.n-switch[role="switch"]:focus-visible),
+  .attributes-page :deep(.n-slider-handle:focus-visible),
+  .attributes-page :deep(.n-base-selection-label:focus-visible),
+  .attributes-page :deep(.n-tabs-tab:focus-visible),
+  .attributes-page :deep(.n-radio-button:has(:focus-visible)) {
+    outline-color: #1d4ed8;
+  }
+}
+
+.attributes-page,
+.attributes-page pre {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.attributes-page h1,
+.attributes-page h2,
+.attributes-page h3 {
+  overflow-wrap: anywhere;
+}
+
+.audit-wrap-row {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 639px) {
+  .audit-wrap-row :deep(.n-button) {
+    max-width: 100%;
+    height: auto;
+    white-space: normal;
+    padding-block: 0.2rem;
+  }
+  .audit-wrap-row :deep(.n-button__content) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .attributes-page .keyboard-select-card {
+    transition: none;
+    transform: none;
+  }
+}
+
+.attributes-page .attr-quantum-note {
+  color: #cbd5e1 !important;
+  -webkit-text-fill-color: #cbd5e1 !important;
+}
+.attributes-page .attr-terminal-empty {
+  color: #cbd5e1;
+}
+
+@media (prefers-color-scheme: light) {
+  .attributes-page .attr-quantum-note {
+    color: #334155 !important;
+    -webkit-text-fill-color: #334155 !important;
+  }
+  .attributes-page .attr-breakpoint-role-tag {
+    --n-text-color: #1e3a8a !important;
+    --n-color: #eff6ff !important;
+    --n-border: 1px solid #93c5fd !important;
+  }
+  .attributes-page :deep(.attr-breakpoint-role-tag .n-tag__content) {
+    color: #1e3a8a !important;
+    -webkit-text-fill-color: #1e3a8a !important;
+  }
+}
+
+.attr-quantum-source-tabs {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 1279px) {
+  .attr-quantum-source-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .attr-quantum-source-tabs :deep(.n-button) {
+    max-width: 100%;
+    height: auto;
+    min-height: 22px;
+  }
+  .attr-quantum-source-tabs :deep(.n-button__content) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 639px) {
+  .attr-badge-control-row {
+    flex-wrap: wrap;
+  }
+  .attr-badge-control-row > select {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .attr-growth-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .attr-growth-row > span:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
 </style>
 

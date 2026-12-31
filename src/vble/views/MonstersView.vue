@@ -45,7 +45,7 @@
             class="godot-notice-link block rounded-md px-1 py-0.5 -mx-1 transition-colors hover:bg-slate-800/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/80"
           >
             • <strong :class="notice.titleClass">{{ notice.title }}</strong>：{{ notice.summary }}
-            <span class="text-amber-400/80 text-[10px] ml-1">详情 →</span>
+            <span class="monster-notice-detail text-amber-400/80 text-[10px] ml-1">详情 →</span>
           </router-link>
         </div>
       </div>
@@ -106,12 +106,16 @@
             <p class="text-xs text-slate-300 leading-relaxed">{{ ch.highlights }}</p>
           </div>
           <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
-            <span class="text-[10px] font-mono text-emerald-300 truncate">{{ ch.crossVolumeTag }}</span>
+            <span class="text-[10px] font-mono text-emerald-300 min-w-0 break-words" :title="ch.crossVolumeTag">{{ ch.crossVolumeTag }}</span>
             <router-link custom :to="ch.docPath" v-slot="{ href, navigate, isExactActive }">
               <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" type="info" secondary class="vble-nav-link">{{ ch.docLabel }} →</n-button>
             </router-link>
           </div>
         </div>
+      </div>
+      <div v-if="filteredBestiaryChapters.length === 0" role="status" class="flex flex-wrap items-center gap-2 text-xs text-gray-400 p-4 rounded-xl border border-slate-700">
+        <span class="break-words">没有匹配的图鉴主题章节。</span>
+        <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="clearBestiaryChapterFilter">清除章节筛选</button>
       </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs" data-vol17-front-matter-original>
       <div class="font-bold text-cyan-300 text-sm">📖 VOL.17 文首说明、目录与收录规模、附录 B 易混淆说明与附录 C 记录格式（原文照录）</div>
@@ -120,8 +124,8 @@
       <div class="text-gray-300">这份图鉴把“Boss”按你的使用习惯扩大为：<strong class="text-gray-100">史前巨兽、现实猛兽、神兽凶兽、妖魔鬼怪、冥界人物、神话诸神、历史强人，以及游戏、动漫、电影中的强敌和宇宙存在。</strong> 蚩尤、地狱、月球和《月之归还》均有专门覆盖，不再只列恐龙和几种游戏怪物。</div>
       <div class="text-gray-300"><strong class="text-gray-100">全篇 650 条编目记录，分为 14 个主题章、40 个分组。</strong> 记录中既有单一角色，也有物种／族群、角色的不同形态与不同作品版本；因此不是“650 种真实生物”，也不是“全人类文化所有怪物”的穷尽名单。本文是扩展检索图鉴，不是跨作品战斗力排行榜。</div>
       <div class="font-bold text-cyan-200 text-[11px]">阅读时的三个区分</div>
-      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-        <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">区分</th><th class="py-1 pr-2">在本文里怎么处理</th></tr></thead>
+      <div tabindex="0" role="region" aria-label="数据表格：区分、在本文里怎么处理" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+        <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">区分</th><th scope="col" class="py-1 pr-2">在本文里怎么处理</th></tr></thead>
         <tbody>
           <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">真实动物与虚构怪物</td><td class="py-1 pr-2">史前、现生动物按生物与地质时代描述；神话与作品角色明确写出来源。</td></tr>
           <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">历史人物与神话人物</td><td class="py-1 pr-2">秦始皇、项羽、吕布等归历史人物；蚩尤、刑天等按传说／神话处理，不能把超自然故事直接当史实。</td></tr>
@@ -132,8 +136,8 @@
       <div class="text-gray-300">[蚩尤与中国上古神话] · [中国地狱与十殿阎王] · [世界地狱与恶魔] · [中国历史／世界历史] · [FF4、月之归还与月球] · [宇宙怪物]</div>
       <div class="text-gray-300">每条记录提供 <strong class="text-gray-100">编号、名称、来源／时代、身份类型、识别说明、资料入口</strong>。中文译名不统一的角色，尽量附上英文名。编号只用于查找，不代表强弱排名。</div>
       <div class="font-bold text-cyan-200 text-[11px]">目录与收录规模</div>
-      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-        <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">章节</th><th class="py-1 pr-2">内容</th><th class="py-1 pr-2">编目记录数</th></tr></thead>
+      <div tabindex="0" role="region" aria-label="数据表格：章节、内容、编目记录数" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+        <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">章节</th><th scope="col" class="py-1 pr-2">内容</th><th scope="col" class="py-1 pr-2">编目记录数</th></tr></thead>
         <tbody>
           <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">01</td><td class="py-1 pr-2">[真实地球：从早期动物到史前巨兽]</td><td class="py-1 pr-2">82</td></tr>
           <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">02</td><td class="py-1 pr-2">[今天仍存在的猛兽、巨兽与深海动物]</td><td class="py-1 pr-2">30</td></tr>
@@ -153,8 +157,8 @@
         </tbody>
       </table></div>
       <div class="font-bold text-cyan-200 text-[11px]">附录B：最容易弄混的地方</div>
-      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-        <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">容易混淆</th><th class="py-1 pr-2">应当分开</th></tr></thead>
+      <div tabindex="0" role="region" aria-label="数据表格：容易混淆、应当分开" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+        <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">容易混淆</th><th scope="col" class="py-1 pr-2">应当分开</th></tr></thead>
         <tbody>
           <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">蚩尤 = 一个已考古证实的多臂怪物</td><td class="py-1 pr-2">古籍传说、祖先／神灵观念、后世游戏造型三层不同。[CHI]</td></tr>
           <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">秦始皇 = 不死尸皇</td><td class="py-1 pr-2">历史皇帝与作品虚构身份不同。[SHIJI]</td></tr>
@@ -172,7 +176,7 @@
       </table></div>
       <div class="font-bold text-cyan-200 text-[11px]">附录C：继续扩充时采用的记录格式</div>
       <div class="text-gray-300">这是资料组织建议，不是声称所有作品都有这些系统。</div>
-      <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">编号：Bxxxx
+      <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">编号：Bxxxx
 名称：中文名 + 原文／英文名
 性质：真实动物 / 历史人物 / 神话宗教 / 文学 / 游戏 / 动漫 / 影视
 来源：具体作品、文化传统或地质时代
@@ -188,8 +192,8 @@
     <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol17-appendix-a-original>
       <div class="font-bold text-teal-300 text-sm">🗂️ VOL.17 附录A：按怪物主题快速回查（原文照录）</div>
       <div class="text-gray-300">下表只是对正文的索引，不额外增加条目，也不把同题材的对象视为同一物种。</div>
-      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-        <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">想找的方向</th><th class="py-1 pr-2">本文中的例子</th><th class="py-1 pr-2">主要章节</th></tr></thead>
+      <div tabindex="0" role="region" aria-label="数据表格：想找的方向、本文中的例子、主要章节" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+        <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">想找的方向</th><th scope="col" class="py-1 pr-2">本文中的例子</th><th scope="col" class="py-1 pr-2">主要章节</th></tr></thead>
         <tbody>
           <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">蛮荒战争、巨人、人形战神</td><td class="py-1 pr-2">蚩尤、刑天、夸父、安泰俄斯、尤弥尔</td><td class="py-1 pr-2">[中国上古]、[世界神话]</td></tr>
           <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">中国凶兽与异兽</td><td class="py-1 pr-2">饕餮、穷奇、梼杌、混沌、相柳、九婴</td><td class="py-1 pr-2">[山海经]</td></tr>
@@ -210,7 +214,7 @@
     <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol17-sources-original>
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="font-bold text-amber-300 text-sm">📚 VOL.17 资料来源与延伸检索（{{ vol17Sources.length }} 条，原文照录）</div>
-        <n-input v-model:value="vol17SourceFilter" placeholder="筛选资料：NASA / 博物馆 / FF4 / 月球..." size="small" clearable class="w-full sm:w-64">
+        <n-input :input-props="{ id: 'monsters-vol17-source-filter', name: 'monsters-vol17-source-filter', 'aria-label': '筛选 VOL.17 资料来源' }" v-model:value="vol17SourceFilter" placeholder="筛选资料：NASA / 博物馆 / FF4 / 月球..." size="small" clearable class="w-full sm:w-64">
           <template #prefix><span>🔍</span></template>
         </n-input>
       </div>
@@ -224,7 +228,7 @@
           <a :href="s.url" target="_blank" rel="noopener noreferrer" class="text-amber-300 underline break-all">打开资料</a>
         </div>
       </div>
-      <div v-if="filteredVol17Sources.length === 0" class="text-gray-400">没有匹配的资料来源。</div>
+      <div v-if="filteredVol17Sources.length === 0" class="flex flex-wrap items-center gap-2 text-gray-400" role="status"><span>没有匹配的资料来源。</span><button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="clearVol17SourceFilter">清除资料筛选</button></div>
       <div class="text-[10px] text-gray-500">按 VOL.17「资料来源与延伸检索」原文照录 99 条资料的标题、类型说明与链接；链接为文档原有外部出处，本页不核验其可访问性，也不新增 650 条图鉴卡片。</div>
     </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs" data-vol17-chapter-intros-original>
@@ -236,8 +240,8 @@
             <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">本章 82 条。</strong> [返回目录]</div>
             <div class="font-bold text-amber-200 text-[11px] pt-1">从“地球出生”开始，而不是从恐龙开始</div>
             <div class="text-gray-300 leading-relaxed">地球约形成于 <strong class="text-gray-100">45 亿年前</strong>，但地球刚形成时并没有已知的大型动物。生命史的早期与现代的巨兽想象相距甚远；本文的具名动物表从早期大型／多细胞动物记录进入，而不是虚构一批“地球诞生时的魔兽”。[EARTH] [PALEO]</div>
-            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">时间段（约数）</th><th class="py-1 pr-2">在这份图鉴中的位置</th></tr></thead>
+            <div tabindex="0" role="region" aria-label="数据表格：时间段（约数）、在这份图鉴中的位置" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">时间段（约数）</th><th scope="col" class="py-1 pr-2">在这份图鉴中的位置</th></tr></thead>
               <tbody>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">地球形成至早期生命时代</td><td class="py-1 pr-2">背景阶段，不列没有科学证据的巨型怪兽。</td></tr>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">埃迪卡拉纪与寒武纪</td><td class="py-1 pr-2">早期动物、奇虾、怪诞虫等。</td></tr>
@@ -339,8 +343,8 @@
           <div class="mt-2 space-y-1.5">
             <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">本章 39 条。</strong> [返回目录]</div>
             <div class="font-bold text-amber-200 text-[11px] pt-1">先把四种“月球上面的”分开</div>
-            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">情况</th><th class="py-1 pr-2">这里如何收录</th></tr></thead>
+            <div tabindex="0" role="region" aria-label="数据表格：情况、这里如何收录" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">情况</th><th scope="col" class="py-1 pr-2">这里如何收录</th></tr></thead>
               <tbody>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">现实地球的月球</td><td class="py-1 pr-2">目前没有可靠证据证明月球有本土生命，更没有已发现的月球怪物。[MOON]</td></tr>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">中国等文化的月宫、月神故事</td><td class="py-1 pr-2">按神话、传说收录，如嫦娥、玉兔，不当成科学发现。</td></tr>
@@ -352,8 +356,8 @@
             <div class="text-gray-300 leading-relaxed">这是《FF4》的续作，官方发行介绍把故事放在原作事件 <strong class="text-gray-100">17年之后</strong>，并介绍了另一个月亮出现及后续危机。[TAYOFF]</div>
             <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">《FF4》的泽姆斯／泽罗姆斯，与《月之归还》的造物主不是同一个最终Boss。</strong> 续作的 <strong class="text-gray-100">真月（True Moon）</strong> 是造物主的飞船式载体，与他记录、筛选生命的水晶实验相联系；“神秘少女”也不是只有一个人的身份。详细角色按下表分别列出。[FF4CHAR] [TAY]</div>
             <div class="font-bold text-amber-200 text-[11px] pt-1">版本边界</div>
-            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">版本／内容</th><th class="py-1 pr-2">阅读本表时的限制</th></tr></thead>
+            <div tabindex="0" role="region" aria-label="数据表格：版本／内容、阅读本表时的限制" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">版本／内容</th><th scope="col" class="py-1 pr-2">阅读本表时的限制</th></tr></thead>
               <tbody>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">FF4 原版及重制版</td><td class="py-1 pr-2">月球首领与其他大陆上的Boss分开；不同移植版的隐藏内容不能一概相同。</td></tr>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">月之归还 2D版与3D版</td><td class="py-1 pr-2">不能假定附加迷宫、客串Boss和全部敌人配置完全一样。</td></tr>
@@ -421,26 +425,26 @@
     <div id="vol17-650-catalog" class="p-4 rounded-xl bg-slate-950/85 border border-emerald-500/30 space-y-2 text-xs" data-vol17-650-catalog-original>
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="font-bold text-emerald-300 text-sm">🗂️ VOL.17 第 01～14 章 650 条编目记录检索表（原文照录）</div>
-        <n-input v-model:value="vol17CatalogQuery" placeholder="检索：编号 / 名称 / 来源 / 身份 / 识别说明，如 B0113、蚩尤、月球" size="small" clearable class="w-full sm:w-80">
+        <n-input :input-props="{ id: 'monsters-vol17-catalog-query', name: 'monsters-vol17-catalog-query', 'aria-label': '检索 VOL.17 编目记录的编号、名称、来源或身份' }" v-model:value="vol17CatalogQuery" placeholder="检索：编号 / 名称 / 来源 / 身份 / 识别说明，如 B0113、蚩尤、月球" size="small" clearable class="w-full sm:w-80">
           <template #prefix><span>🔍</span></template>
         </n-input>
       </div>
-      <div class="flex flex-wrap gap-1.5" data-vol17-catalog-chapters>
-        <button type="button" class="px-2 py-0.5 rounded border text-[11px]" :class="vol17CatalogChapter === 'all' ? 'bg-emerald-500/30 border-emerald-400 text-emerald-100' : 'bg-slate-900 border-slate-700 text-gray-300'" @click="vol17CatalogChapter = 'all'; vol17CatalogGroup = 'all'">全部 14 章</button>
-        <button v-for="c in vol17CatalogChapters" :key="c.id" type="button" class="px-2 py-0.5 rounded border text-[11px]" :class="vol17CatalogChapter === c.id ? 'bg-emerald-500/30 border-emerald-400 text-emerald-100' : 'bg-slate-900 border-slate-700 text-gray-300'" @click="vol17CatalogChapter = c.id; vol17CatalogGroup = 'all'">{{ c.title }}</button>
+      <div class="flex flex-wrap gap-1.5" data-vol17-catalog-chapters role="group" aria-label="按章节筛选编目">
+        <button :aria-pressed="vol17CatalogChapter === 'all'" type="button" class="px-2 py-0.5 rounded border text-[11px]" :class="vol17CatalogChapter === 'all' ? 'bg-emerald-500/30 border-emerald-400 text-emerald-100' : 'bg-slate-900 border-slate-700 text-gray-300'" @click="vol17CatalogChapter = 'all'; vol17CatalogGroup = 'all'">全部 14 章</button>
+        <button :aria-pressed="vol17CatalogChapter === c.id" v-for="c in vol17CatalogChapters" :key="c.id" type="button" class="px-2 py-0.5 rounded border text-[11px]" :class="vol17CatalogChapter === c.id ? 'bg-emerald-500/30 border-emerald-400 text-emerald-100' : 'bg-slate-900 border-slate-700 text-gray-300'" @click="vol17CatalogChapter = c.id; vol17CatalogGroup = 'all'">{{ c.title }}</button>
       </div>
-      <div v-if="vol17CatalogChapter !== 'all'" class="flex flex-wrap gap-1.5" data-vol17-catalog-groups>
-        <button type="button" class="px-2 py-0.5 rounded border text-[11px]" :class="vol17CatalogGroup === 'all' ? 'bg-teal-500/30 border-teal-400 text-teal-100' : 'bg-slate-900 border-slate-700 text-gray-300'" @click="vol17CatalogGroup = 'all'">本章全部分组</button>
-        <button v-for="g in vol17CatalogGroupsInChapter" :key="g" type="button" class="px-2 py-0.5 rounded border text-[11px]" :class="vol17CatalogGroup === g ? 'bg-teal-500/30 border-teal-400 text-teal-100' : 'bg-slate-900 border-slate-700 text-gray-300'" @click="vol17CatalogGroup = g">{{ g }}</button>
+      <div v-if="vol17CatalogChapter !== 'all'" class="flex flex-wrap gap-1.5" data-vol17-catalog-groups role="group" aria-label="按分组筛选编目">
+        <button :aria-pressed="vol17CatalogGroup === 'all'" type="button" class="px-2 py-0.5 rounded border text-[11px]" :class="vol17CatalogGroup === 'all' ? 'bg-teal-500/30 border-teal-400 text-teal-100' : 'bg-slate-900 border-slate-700 text-gray-300'" @click="vol17CatalogGroup = 'all'">本章全部分组</button>
+        <button :aria-pressed="vol17CatalogGroup === g" v-for="g in vol17CatalogGroupsInChapter" :key="g" type="button" class="px-2 py-0.5 rounded border text-[11px]" :class="vol17CatalogGroup === g ? 'bg-teal-500/30 border-teal-400 text-teal-100' : 'bg-slate-900 border-slate-700 text-gray-300'" @click="vol17CatalogGroup = g">{{ g }}</button>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-300">
-        <span data-vol17-catalog-count>当前显示 {{ vol17CatalogFiltered.length }} / {{ vol17CatalogEntries.length }} 条<span v-if="vol17CatalogFiltered.length">，第 {{ vol17CatalogPage }} / {{ vol17CatalogPageCount }} 页</span></span>
+        <span data-vol17-catalog-count aria-live="polite">当前显示 {{ vol17CatalogFiltered.length }} / {{ vol17CatalogEntries.length }} 条<span v-if="vol17CatalogFiltered.length">，第 {{ vol17CatalogPage }} / {{ vol17CatalogPageCount }} 页</span></span>
         <span class="flex flex-wrap items-center gap-1.5">
           <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-200 disabled:opacity-40" :disabled="vol17CatalogPage <= 1" @click="vol17CatalogPage--">上一页</button>
           <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-200 disabled:opacity-40" :disabled="vol17CatalogPage >= vol17CatalogPageCount" @click="vol17CatalogPage++">下一页</button>
           <form class="flex items-center gap-1" data-vol17-catalog-jump @submit.prevent="jumpVol17CatalogPage">
             <label class="whitespace-nowrap text-gray-200" for="vol17-catalog-jump-input">跳至</label>
-            <input
+            <input name="vol17-catalog-jump-input"
               id="vol17-catalog-jump-input"
               v-model="vol17CatalogJumpInput"
               type="text"
@@ -458,17 +462,17 @@
         </span>
         <span v-if="vol17CatalogJumpMsg" class="basis-full text-amber-300" data-vol17-catalog-jump-msg role="status">{{ vol17CatalogJumpMsg }}</span>
       </div>
-      <div class="overflow-x-auto" data-vol17-catalog-scroll>
+      <div tabindex="0" role="region" aria-label="数据表格：编号、名称、来源／时代、身份类型" class="overflow-x-auto" data-vol17-catalog-scroll>
         <table class="w-full min-w-[760px] text-left border-collapse">
           <thead>
             <tr class="border-b border-slate-700 text-emerald-200">
-              <th class="py-1 pr-2 whitespace-nowrap">编号</th>
-              <th class="py-1 pr-2">名称</th>
-              <th class="py-1 pr-2">来源／时代</th>
-              <th class="py-1 pr-2">身份类型</th>
-              <th class="py-1 pr-2">识别说明</th>
-              <th class="py-1 pr-2">资料</th>
-              <th class="py-1 pr-2">分组</th>
+              <th scope="col" class="py-1 pr-2 whitespace-nowrap">编号</th>
+              <th scope="col" class="py-1 pr-2">名称</th>
+              <th scope="col" class="py-1 pr-2">来源／时代</th>
+              <th scope="col" class="py-1 pr-2">身份类型</th>
+              <th scope="col" class="py-1 pr-2">识别说明</th>
+              <th scope="col" class="py-1 pr-2">资料</th>
+              <th scope="col" class="py-1 pr-2">分组</th>
             </tr>
           </thead>
           <tbody>
@@ -500,8 +504,8 @@
       <div class="space-y-1.5">
       <div class="font-bold text-emerald-300 text-sm">附录D：14 主题章编号区间（<code>B0001</code>~<code>B0650</code>）工程检索索引与跨卷映射总表</div>
       <div class="text-gray-300 leading-relaxed">为便于门户图鉴检索与《VOL.03 首领战术》《VOL.09 次元虚空城》《VOL.22 亚马逊生态》跨卷联动，以下汇总全篇 14 章 650 条记录的精确编号区间及核心跨卷锚点：</div>
-      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-        <thead><tr class="text-emerald-200 border-b border-slate-700"><th class="py-1 pr-2">章号</th><th class="py-1 pr-2">主题章节名称</th><th class="py-1 pr-2">编号区间</th><th class="py-1 pr-2">条目数</th><th class="py-1 pr-2">跨卷联动代表条目与考据红线说明</th></tr></thead>
+      <div tabindex="0" role="region" aria-label="数据表格：章号、主题章节名称、编号区间、条目数" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+        <thead><tr class="text-emerald-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">章号</th><th scope="col" class="py-1 pr-2">主题章节名称</th><th scope="col" class="py-1 pr-2">编号区间</th><th scope="col" class="py-1 pr-2">条目数</th><th scope="col" class="py-1 pr-2">跨卷联动代表条目与考据红线说明</th></tr></thead>
         <tbody>
           <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><strong class="text-gray-100">01</strong></td><td class="py-1 pr-2">真实地球：从早期动物到史前巨兽</td><td class="py-1 pr-2"><code>B0001 ~ B0082</code></td><td class="py-1 pr-2">82</td><td class="py-1 pr-2">含 <code>B0002</code> 奇虾、<code>B0010</code> 邓氏鱼、<code>B0014</code> 异齿龙（合弓类非恐龙）、<code>B0029</code> 霸王龙、<code>B0077</code> 大地懒（映射《VOL.22》马平瓜里原型）</td></tr>
           <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><strong class="text-gray-100">02</strong></td><td class="py-1 pr-2">今天仍存在的猛兽、巨兽与深海动物</td><td class="py-1 pr-2"><code>B0083 ~ B0112</code></td><td class="py-1 pr-2">30</td><td class="py-1 pr-2">联动《VOL.22 亚马逊生态》：<code>B0085</code> 美洲豹、<code>B0100</code> 绿森蚺、<code>B0102</code> 电鳗；严格区分现实动物习性与影视夸张误区</td></tr>
@@ -535,8 +539,8 @@
           <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/MonstersView.vue（bestiary14Chapters / filteredBestiaryChapters）</li>
         </ul>
         <div class="font-bold text-cyan-100 text-[11px]">已实现（官网展示）</div>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+        <div tabindex="0" role="region" aria-label="数据表格：合同、官网行为、说明" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">合同</th><th scope="col" class="py-1 pr-2">官网行为</th><th scope="col" class="py-1 pr-2">说明</th></tr></thead>
           <tbody>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">附录 D 十四章号、章名、区间、条目数</td><td class="py-1 pr-2">14 张卡的章号、名称、B0001 ~ B0082 至 B0615 ~ B0650、条目数 82/30/27/45/57/31/89/48/26/39/47/48/45/36 均可对上</td><td class="py-1 pr-2"><strong class="text-gray-100">不在此重复附录 D 总表，也不转抄 650 条名录</strong>。区间连续、合计 650，与文首目录一致。过滤框只按章号 / 章名 / 区间 / 摘录 / 标签做本地筛选</td></tr>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">附录 D「代表条目与考据红线」摘录</td><td class="py-1 pr-2">各卡 highlights 与该列方向一致（如第 1 章奇虾 / 邓氏鱼 / 异齿龙 / 霸王龙 / 大地懒，第 2 章现实习性与影视误区，第 9 章历史人物而非真实怪物，第 10 章神话月宫 / FF4 / 月之归还分层）</td><td class="py-1 pr-2">第 11 章卡末句写「经典幻兽」，附录 D 该列还写了「软泥怪」。摘录详略以附录 D 为准</td></tr>
@@ -544,8 +548,8 @@
           </tbody>
         </table></div>
         <div class="font-bold text-cyan-100 text-[11px]">未纳入或不得误读</div>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+        <div tabindex="0" role="region" aria-label="数据表格：对象、出处、当前状态" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">对象</th><th scope="col" class="py-1 pr-2">出处</th><th scope="col" class="py-1 pr-2">当前状态</th></tr></thead>
           <tbody>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">其余章的台上 crossVolumeTag</td><td class="py-1 pr-2">第 3–5 章指向 VOL.27 本篇、第 7 章 VOL.09、第 8 章 VOL.19、第 9 章 VOL.13、第 12 章 VOL.17、第 13 章 VOL.18、第 14 章 VOL.23</td><td class="py-1 pr-2">附录 D 导语提到 VOL.03 / 09 / 22，但并未在每一行都落笔上述标签。本批不裁定这些标签是否构成合同映射</td></tr>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">650 条正文记录、40 个分组、条目资料链</td><td class="py-1 pr-2">文首、各章正文</td><td class="py-1 pr-2">本工坊不展示条目卡，不能当成已收录可玩怪物或已验收</td></tr>
@@ -553,8 +557,8 @@
           </tbody>
         </table></div>
         <div class="font-bold text-cyan-100 text-[11px]">门户展示验收对照</div>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网 14 章索引卡，不是引擎，亦不验收 650 条可玩）</th></tr></thead>
+        <div tabindex="0" role="region" aria-label="数据表格：编号、验收项、判定方式（针对官网 14 章索引卡，不是引擎，亦不验收 650 条可玩）" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">编号</th><th scope="col" class="py-1 pr-2">验收项</th><th scope="col" class="py-1 pr-2">判定方式（针对官网 14 章索引卡，不是引擎，亦不验收 650 条可玩）</th></tr></thead>
           <tbody>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">CW-PORTAL-01</td><td class="py-1 pr-2">14 章号、名称、编号区间与条目数可对上附录 D</td><td class="py-1 pr-2">可见 14 张卡，区间连续且合计 650</td></tr>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">CW-PORTAL-02</td><td class="py-1 pr-2">索引卡保持为检索目录</td><td class="py-1 pr-2">可见摘录与部分文档跳转；不以标签裁定跨卷映射，也不把本工坊写成 650 只怪物已可玩</td></tr>
@@ -590,7 +594,7 @@
           </h2>
         </div>
         <div class="flex flex-wrap gap-1.5">
-          <button
+          <button :aria-pressed="vol22StudioTab === 'creatures'"
             type="button"
             class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
             :class="vol22StudioTab === 'creatures' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
@@ -598,7 +602,7 @@
           >
             🐊 AMZ-01~10 雨林生物参数与科学辟谣 (§7)
           </button>
-          <button
+          <button :aria-pressed="vol22StudioTab === 'mechanics'"
             type="button"
             class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
             :class="vol22StudioTab === 'mechanics' ? 'bg-amber-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
@@ -650,7 +654,7 @@
               <span class="text-gray-400">当前雨林生态破坏值 (`Eco_Damage`):</span>
               <span class="font-mono font-bold text-amber-300">{{ simEcoDamage }} / 100</span>
             </div>
-            <n-slider v-model:value="simEcoDamage" :min="0" :max="140" :step="5" />
+            <n-slider id="monsters-sim-eco-damage" name="monsters-sim-eco-damage" v-control-id v-control-label="'当前雨林生态破坏值 (Eco_Damage)'" v-model:value="simEcoDamage" :min="0" :max="140" :step="5" />
           </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1 text-gray-300">
             <div><strong>当前状态节点：</strong>{{ simCurupiraState.stateName }}</div>
@@ -659,7 +663,7 @@
           <div class="p-3 rounded-lg bg-slate-900/90 border border-emerald-500/30 space-y-2">
             <div class="font-bold text-emerald-200">§8.1 边界值与惩戒分步推演</div>
             <div class="flex flex-wrap gap-1.5">
-              <button v-for="v in [45, 49, 50, 95, 99, 100]" :key="'eco' + v" type="button" class="px-2 py-0.5 rounded border cursor-pointer font-mono" :class="simEcoDamage === v ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="simEcoDamage = v; eco22Phase = ''">{{ v }}</button>
+              <button :aria-pressed="simEcoDamage === v" v-for="v in [45, 49, 50, 95, 99, 100]" :key="'eco' + v" type="button" class="px-2 py-0.5 rounded border cursor-pointer font-mono" :class="simEcoDamage === v ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="simEcoDamage = v; eco22Phase = ''">{{ v }}</button>
             </div>
             <div class="font-mono text-gray-200">Eco_Damage = {{ simEcoDamage }} → {{ simEcoDamage >= 100 ? '惩戒（>= 100）' : simEcoDamage >= 50 ? 'Warning 警告（50～99）' : 'Harmony 和谐（0～49）' }}</div>
             <div class="flex flex-wrap gap-1.5">
@@ -683,11 +687,11 @@
                 <span class="text-gray-400">巨骨舌鱼当前战斗回合:</span>
                 <span class="font-mono font-bold text-cyan-300">第 {{ simArapaimaTurn }} 回合</span>
               </div>
-              <n-slider v-model:value="simArapaimaTurn" :min="1" :max="9" :step="1" />
+              <n-slider id="monsters-sim-arapaima-turn" name="monsters-sim-arapaima-turn" v-control-id v-control-label="'巨骨舌鱼当前战斗回合'" v-model:value="simArapaimaTurn" :min="1" :max="9" :step="1" />
             </div>
             <div>
-              <label class="text-gray-400 block mb-1">对箭毒蛙攻击方式:</label>
-              <select v-model="simFrogAttackType" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-white text-xs">
+              <label for="monsters-sim-frog-attack-type" class="text-gray-400 block mb-1">对箭毒蛙攻击方式:</label>
+              <select id="monsters-sim-frog-attack-type" name="monsters-sim-frog-attack-type" aria-label="对箭毒蛙攻击方式" v-model="simFrogAttackType" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-white text-xs">
                 <option value="melee">近战劈砍 / 徒手搏击 (接触)</option>
                 <option value="ranged">弓箭射击 / 投掷飞镖 (非接触)</option>
                 <option value="magic">黑魔法 / 召唤术 (非接触)</option>
@@ -719,7 +723,7 @@
         <div class="p-4 rounded-xl bg-slate-950/85 border border-sky-500/30 space-y-2 text-xs">
           <div class="font-bold text-sky-300 text-sm">🐟 AMZ-AC-02 巨骨舌鱼物理攻击结算推演</div>
           <div class="flex justify-between"><span class="text-gray-400">物理攻击基准伤害（展示用输入）</span><span class="font-mono text-sky-300" data-ara-base>{{ ara22Base }}</span></div>
-          <input v-model.number="ara22Base" type="range" min="100" max="2000" step="50" class="w-full accent-sky-400 cursor-pointer" />
+          <input id="monsters-ara22-base" name="monsters-ara22-base" aria-label="物理攻击基准伤害（展示用输入）" v-model.number="ara22Base" type="range" min="100" max="2000" step="50" class="w-full accent-sky-400 cursor-pointer" />
           <div class="flex flex-wrap gap-1.5">
             <button type="button" class="px-2 py-0.5 rounded border border-sky-500/50 bg-sky-900/30 text-sky-100 cursor-pointer" @click="ara22Hit(false)">常态物理攻击</button>
             <button type="button" class="px-2 py-0.5 rounded border border-sky-500/50 bg-sky-900/30 text-sky-100 cursor-pointer" @click="ara22Hit(true)">浮水换气期间物理攻击</button>
@@ -908,8 +912,8 @@
       <div class="p-4 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2 text-xs" data-vol22-habitat-table-original>
         <div class="font-bold text-teal-300 text-sm">VOL.22 §七 四大雨林生境游戏化数值参数与状态机制表（原文照录）</div>
         <div class="text-gray-300">为将上述 8 种亚马逊真实动物与 2 大原住民传说生物接入游戏生态地图与《VOL.17 跨世界 500 Boss 与 1000 小怪考据总表》体系，以下定义各单位的生境遇敌权重、核心战斗状态机参数及跨卷考据编号映射：</div>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">生态编号</th><th class="py-1 pr-2">生物/传说名称</th><th class="py-1 pr-2">所属生境层</th><th class="py-1 pr-2">定位与《VOL.17》映射</th><th class="py-1 pr-2">核心被动 / 触发条件</th><th class="py-1 pr-2">标志性技能与数值效果</th><th class="py-1 pr-2">弱点与生态反制手段</th></tr></thead>
+        <div tabindex="0" role="region" aria-label="数据表格：生态编号、生物/传说名称、所属生境层、定位与《VOL.17》映射" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">生态编号</th><th scope="col" class="py-1 pr-2">生物/传说名称</th><th scope="col" class="py-1 pr-2">所属生境层</th><th scope="col" class="py-1 pr-2">定位与《VOL.17》映射</th><th scope="col" class="py-1 pr-2">核心被动 / 触发条件</th><th scope="col" class="py-1 pr-2">标志性技能与数值效果</th><th scope="col" class="py-1 pr-2">弱点与生态反制手段</th></tr></thead>
           <tbody>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">AMZ-01</td><td class="py-1 pr-2">电鳗<br/><i>Electric Eel</i></td><td class="py-1 pr-2">场景一：深水河流与泛滥湖泊</td><td class="py-1 pr-2">精英哨兵<br/>映射 B0102（电鳗）</td><td class="py-1 pr-2">【弱电声呐】：每回合脉冲扫描，破除半径 6 格内所有敌方【隐匿/潜行】状态</td><td class="py-1 pr-2">【高压放电】：受近战物理攻击时 45% 概率触发反伤（雷属性 120 倍率）并附加 1 回合【麻痹】</td><td class="py-1 pr-2">绝缘装备、远程物理或土/木属性法术攻击（不触发近战导电反伤）</td></tr>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">AMZ-02</td><td class="py-1 pr-2">红腹食人鱼<br/><i>Piranha</i></td><td class="py-1 pr-2">场景一：深水河流与泛滥湖泊</td><td class="py-1 pr-2">群聚巡游怪（3~6 只编队）</td><td class="py-1 pr-2">【血腥嗅觉】：场上存在带有【流血】或 HP &lt; 30% 的目标时，行动速度（SPD）提升 35%</td><td class="py-1 pr-2">【交错撕咬】：单体物理连击；若目标已处于【流血】态，暴击率额外 +40%</td><td class="py-1 pr-2">仅在枯水期洼地或巢穴警戒圈内主动追击；使用群体雷/冰法术可快速驱散鱼群</td></tr>
@@ -930,7 +934,7 @@
         <div class="text-gray-400 italic">本文档基于亚马逊 8 种真实动物与 2 大民间传说整理，结合其生活生态、习性机制与文化背景，按照雨林四大生境场景（河流/深水湖泊、水陆浅滩与湿地、地面落叶层与低矮灌木、雨林林冠与林间迷域）进行场景化归档与展示。可作为游戏生态地图构建、区域怪兽设计、遇敌机制与图鉴系统的参考资料。</div>
         <div class="font-bold text-emerald-200 text-[11px]">场景一：深水河流与泛滥湖泊（Deep Waters &amp; Flood Lakes）</div>
         <div class="text-gray-300">场景特征：缓流水域、雨林主干支流、季节性泛滥湖泊。水质浑浊或富含腐殖质，潜伏着凭借特殊感官或庞大体量主宰水域的古老生物。</div>
-        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">[场景图示]
+        <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">[场景图示]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 水面
       [电鳗] (感知/电击区)
    &lt;&gt;&lt;   &lt;&gt;&lt; [食人鱼群] (撕咬/食腐)
@@ -939,7 +943,7 @@
 ============================= 河床</pre>
         <div class="font-bold text-emerald-200 text-[11px]">场景二：水陆交界、浅滩与沼泽湿地（Margin Swamps &amp; Shallows）</div>
         <div class="text-gray-300">场景特征：浅而缓慢的泥泞水流、红树林根系、草泽湿地。这里是两栖潜伏杀手的温床，陆地与水生生态在此高度重叠。</div>
-        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">[场景图示]
+        <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">[场景图示]
        [浅滩芦苇丛/泥潭]
      -------------------
      [绿森蚺] (水底潜伏/巨躯缠绕)
@@ -947,13 +951,13 @@
      ~~~~~~~~~~~~~~~~~~~</pre>
         <div class="font-bold text-emerald-200 text-[11px]">场景三：地面落叶层、灌木与密林树冠（Forest Floor &amp; Canopy）</div>
         <div class="text-gray-300">场景特征：密不透风的雨林底层，堆积着厚重的湿润落叶与腐木；中层树干与顶层树冠阳光斑驳。微型毒物与顶尖猛兽在此共存。</div>
-        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">[场景图示]
+        <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">[场景图示]
  [树冠/林木上层]  --&gt; [美洲豹] (攀爬/高空扑杀)
  [低矮植物/落叶]  --&gt; [箭毒蛙] (警戒色/神经剧毒)
  [地表洞穴/落叶堆] --&gt; [巨人食鸟蛛] (地穴潜伏/刺激刚毛)</pre>
         <div class="font-bold text-emerald-200 text-[11px]">场景四：密林禁区与远古迷域（Forbidden Canopy &amp; Mythic Depths）</div>
         <div class="text-gray-300">场景特征：未被踏足的雨林腹地、古老原住民敬畏的圣地。这里流传着人与森林关系的古老寓言与超自然怪兽传说。</div>
-        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">[场景图示]
+        <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">[场景图示]
         [迷雾远古巨木]
              |
    [库鲁皮拉 Curupira]  --&gt; 反向脚印 / 迷失幻境 / 森林戒律
@@ -964,16 +968,16 @@
       <div class="p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol22-summary-sources>
         <div class="font-bold text-lime-300 text-sm">🌴 VOL.22 §五 场景遇敌与特征汇总矩阵 &amp; §六 参考资料与溯源链接（原文展示）</div>
         <div class="font-bold text-lime-200 text-[11px]">§五 场景遇敌与特征汇总矩阵</div>
-        <div class="overflow-x-auto">
+        <div tabindex="0" role="region" aria-label="数据表格：场景划分、生物/传说怪物、真实/传说、核心生态武器/本领" class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-[11px]">
             <thead>
               <tr class="text-lime-200 border-b border-slate-700">
-                <th class="py-1 pr-2">场景划分</th>
-                <th class="py-1 pr-2">生物/传说怪物</th>
-                <th class="py-1 pr-2">真实/传说</th>
-                <th class="py-1 pr-2">核心生态武器/本领</th>
-                <th class="py-1 pr-2">危险评级</th>
-                <th class="py-1 pr-2">电影误区 vs 现实事实</th>
+                <th scope="col" class="py-1 pr-2">场景划分</th>
+                <th scope="col" class="py-1 pr-2">生物/传说怪物</th>
+                <th scope="col" class="py-1 pr-2">真实/传说</th>
+                <th scope="col" class="py-1 pr-2">核心生态武器/本领</th>
+                <th scope="col" class="py-1 pr-2">危险评级</th>
+                <th scope="col" class="py-1 pr-2">电影误区 vs 现实事实</th>
               </tr>
             </thead>
             <tbody>
@@ -1080,7 +1084,7 @@
       <div class="p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol22-eco-state-acceptance>
         <div class="font-bold text-lime-300 text-sm">🌿 VOL.22 §8.1 生态戒律状态机图与 §8.2 验收标准（原文展示）</div>
         <div class="font-bold text-lime-200 text-[11px]">§8.1 亚马逊雨林「生态破坏值 (Eco_Damage)」与库鲁皮拉触发状态机图（原文照录）</div>
-        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">stateDiagram-v2
+        <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">stateDiagram-v2
     [*] --&gt; Harmony: 进入雨林生态区 (Eco_Damage = 0)
     Harmony --&gt; Warning: 过度采伐/猎杀幼兽 (50 &lt;= Eco_Damage &lt; 100)
     Warning --&gt; Harmony: 停止采伐并随时间自然恢复 / 植树献祭
@@ -1106,8 +1110,8 @@
             <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/MonstersView.vue（vol22AmazonCreatures / simCurupiraState / simArapaimaTurn / simFrogAttackType）</li>
           </ul>
           <div class="font-bold text-cyan-100 text-[11px]">9.1 已实现（官网展示）</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+          <div tabindex="0" role="region" aria-label="数据表格：合同、官网行为、说明" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">合同</th><th scope="col" class="py-1 pr-2">官网行为</th><th scope="col" class="py-1 pr-2">说明</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">第七节 AMZ-01～10</td><td class="py-1 pr-2">十个编号、名称、生境与主要被动/技能数值可对上（如电鳗 45% / 120 倍率反伤、绿森蚺无毒缠绕 18% 与 &gt;8% 打断、美洲豹 220% 穿甲、马平瓜里减伤 65%）</td><td class="py-1 pr-2"><strong class="text-gray-100">不在此重复十行表</strong>。VOL.17 映射只在有编号的卡片上写作 B0102 / B0100 / B0096/0097 / B0085 / B0077，本批不展开也不重核这些 ID。黑凯门鳄卡未写「靠近巢穴 4 格必定先制」。现已在黑凯门鳄被动栏补上「靠近巢穴 4 格内必定先制攻击」。食人鱼「仅在枯水期洼地或巢穴警戒圈主动追击」出现在总表反制列，卡片技能未写，却写进了误区栏的「现实中」一句。现已在食人鱼技能栏补上「仅在枯水期洼地或巢穴警戒圈内主动追击；使用群体雷/冰法术可快速驱散鱼群」，误区栏原文不改，不得把游戏反制条件当成自然事实。箭毒蛙「最高 3 层」未在推演里逐层演示</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">AMZ-AC-01 误区对照栏</td><td class="py-1 pr-2">十张卡都有「误区辟谣」文案，覆盖电鳗整河带电、食人鱼几秒白骨、绿森蚺无毒且极少追吞人类等与第八节举例相近的句子</td><td class="py-1 pr-2">这是设计要求的展示栏，不是本批对现实世界的鉴定。美洲豹卡额外写「可咬穿龟甲与鳄鱼头骨」，第五节/第七节没有这句。箭毒蛙卡把食性积累写成「有毒蚁螨」，第五节只说「食性积累且品类悬殊」。马平瓜里卡复述地懒记忆说，但正文要求「切勿当成现存科学发现」，台上未写这句限制。现已在马平瓜里误区栏补上「但切勿将其当成现存科学发现」。上述多出或改写的句子一律不升级为已验证事实</td></tr>
@@ -1117,16 +1121,16 @@
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">9.2 未纳入或不得误读</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+          <div tabindex="0" role="region" aria-label="数据表格：对象、出处、当前状态" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">对象</th><th scope="col" class="py-1 pr-2">出处</th><th scope="col" class="py-1 pr-2">当前状态</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">把误区栏当成已完成的外部科学核验</td><td class="py-1 pr-2">AMZ-AC-01、第五节、第六节文献列表</td><td class="py-1 pr-2">禁止。展示不等于已验证。现于亚马逊工坊末尾按 §五 / §六 原文加场景遇敌与特征汇总矩阵和 12 条参考资料与溯源链接；并在 §五 汇总矩阵之前按文首导语与场景一～场景四原文加四大生境的场景特征与场景图示（ASCII 示意照录）；并在四大生境场景卡之前按第 1～10 条原文逐条加十大生物与传说条目（分类属性、场景定位、生态本领 / 传说特征、误区澄清 / 文化背景与游戏化设计参考）；现于 §五 / §六 原文卡之后按 §8.1 mermaid 源码原文照录生态戒律状态机图，并按 §8.2 原文加 AMZ-AC-01～04 验收标准，展示不代表已通过</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">同页跨界索引、游荡首领缩放、AI/掉落等其他工坊</td><td class="py-1 pr-2">#cross-world-index-studio 及后续区块</td><td class="py-1 pr-2"><strong class="text-gray-100">不属于</strong>本契约工坊（本工坊在第 214 行结束）</td></tr>
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">9.3 门户展示验收对照</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网亚马逊工坊，不是引擎，亦不把误区栏当作已核验事实）</th></tr></thead>
+          <div tabindex="0" role="region" aria-label="数据表格：编号、验收项、判定方式（针对官网亚马逊工坊，不是引擎，亦不把误区栏当作已核验事实）" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">编号</th><th scope="col" class="py-1 pr-2">验收项</th><th scope="col" class="py-1 pr-2">判定方式（针对官网亚马逊工坊，不是引擎，亦不把误区栏当作已核验事实）</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">AMZ-PORTAL-01</td><td class="py-1 pr-2">十张卡覆盖 AMZ-01～10 的编号与主要游戏数值</td><td class="py-1 pr-2">十个编号均在；不以本页复制或替代第七节总表</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">AMZ-PORTAL-02</td><td class="py-1 pr-2">Eco_Damage 三档标签与 8.1 阈值方向一致</td><td class="py-1 pr-2">合同分界仍是 0～49 / 50～99 / &gt;=100（和谐 / 警告 / 惩戒），&lt; 100 未标成敌对。台上滑杆 0～140、步进 5，默认 35 为和谐；45 和谐、50 警告、95 警告、100 惩戒。49 与 99 无法录入，不得把步进写成新阈值。没有贡品重置交互</td></tr>
@@ -1151,19 +1155,19 @@
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <n-button size="tiny" secondary :type="showRoamingStudio ? 'warning' : 'default'" @click="showRoamingStudio = !showRoamingStudio">
+          <n-button :aria-expanded="showRoamingStudio" aria-controls="monsters-roaming-studio-panel" size="tiny" secondary :type="showRoamingStudio ? 'warning' : 'default'" @click="showRoamingStudio = !showRoamingStudio">
             {{ showRoamingStudio ? '收起测算台 ⌃' : '展开测算台 ⌄' }}
           </n-button>
         </div>
       </div>
 
-      <div v-show="showRoamingStudio" class="space-y-4">
+      <div v-show="showRoamingStudio" id="monsters-roaming-studio-panel" class="space-y-4">
         <!-- 控制面板 -->
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4 bg-slate-900/60 p-3.5 rounded-xl border border-slate-800">
           <!-- 选择首领 -->
           <div>
-            <label class="text-xs font-bold text-gray-300 block mb-1.5">🎯 目标首领模板:</label>
-            <n-select
+            <label for="monsters-selected-roaming-boss-id" class="text-xs font-bold text-gray-300 block mb-1.5">🎯 目标首领模板:</label>
+            <n-select id="monsters-selected-roaming-boss-id" name="monsters-selected-roaming-boss-id" v-control-id v-control-label="'目标首领模板'"
               v-model:value="selectedRoamingBossId"
               :options="roamingBossOptions"
               size="small"
@@ -1177,30 +1181,30 @@
           <!-- 地区等级基准 -->
           <div>
             <div class="flex items-center justify-between mb-1.5">
-              <label class="text-xs font-bold text-gray-300">🗺️ 遭遇地区最低等级:</label>
+              <label for="monsters-area-min-level" class="text-xs font-bold text-gray-300">🗺️ 遭遇地区最低等级:</label>
               <span class="text-xs font-mono font-bold text-amber-400">Lv.{{ areaMinLevel }}</span>
             </div>
-            <n-slider v-model:value="areaMinLevel" :min="1" :max="80" :step="1" />
+            <n-slider id="monsters-area-min-level" name="monsters-area-min-level" v-control-id v-control-label="'遭遇地区最低等级'" v-model:value="areaMinLevel" :min="1" :max="80" :step="1" />
             <div class="text-[10px] text-gray-500 mt-1">区域下限等级区间 (1~80)</div>
           </div>
 
           <!-- 首领加成等级 -->
           <div>
             <div class="flex items-center justify-between mb-1.5">
-              <label class="text-xs font-bold text-gray-300">🎖️ 首领浮动加成 (level_bonus):</label>
+              <label for="monsters-roaming-bonus-level" class="text-xs font-bold text-gray-300">🎖️ 首领浮动加成 (level_bonus):</label>
               <span class="text-xs font-mono font-bold text-cyan-400">+{{ roamingBonusLevel }} 级</span>
             </div>
-            <n-slider v-model:value="roamingBonusLevel" :min="3" :max="5" :step="1" />
+            <n-slider id="monsters-roaming-bonus-level" name="monsters-roaming-bonus-level" v-control-id v-control-label="'首领浮动加成 (level_bonus)'" v-model:value="roamingBonusLevel" :min="3" :max="5" :step="1" />
             <div class="text-[10px] text-gray-500 mt-1">规范常数 [3, 5] 随机浮动</div>
           </div>
 
           <!-- 漫游行走步数/像素 -->
           <div>
             <div class="flex items-center justify-between mb-1.5">
-              <label class="text-xs font-bold text-gray-300">🚶 漫游行走步长 (像素):</label>
+              <label for="monsters-travel-pixels" class="text-xs font-bold text-gray-300">🚶 漫游行走步长 (像素):</label>
               <span class="text-xs font-mono font-bold text-emerald-400">{{ travelPixels }} px</span>
             </div>
-            <n-slider v-model:value="travelPixels" :min="0" :max="5120" :step="320" />
+            <n-slider id="monsters-travel-pixels" name="monsters-travel-pixels" v-control-id v-control-label="'漫游行走步长 (像素)'" v-model:value="travelPixels" :min="0" :max="5120" :step="320" />
             <div class="text-[10px] text-gray-500 mt-1">每 640px 触发 25% 概率检定</div>
           </div>
         </div>
@@ -1270,7 +1274,7 @@
       <!-- 头部与操作栏 -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-purple-900/40 pb-3">
         <div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center flex-wrap gap-2">
             <span class="text-2xl">🧠</span>
             <h2 class="text-lg sm:text-xl font-black text-purple-300">
               魔物全息 AI 仇恨行动树、弱点抗性雷达与掉落物概率工坊 (Monster AI Studio)
@@ -1281,7 +1285,7 @@
             解密深渊魔物的核心逻辑：阶段转换血线、仇恨锁定规则、八元属性克制/吸收/反弹雷达，以及盗贼偷盗与战利品概率模拟！
           </p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="audit-wrap-row flex items-center gap-2">
           <n-button size="small" secondary type="warning" @click="resetAiStudio">
             🔄 重置推演参数
           </n-button>
@@ -1298,7 +1302,7 @@
         </div>
         <div class="flex flex-wrap gap-2">
           <button
-            v-for="proto in monsterAiPrototypes"
+            v-for="proto in monsterAiPrototypes" :aria-pressed="selectedAiProtoId === proto.id"
             :key="proto.id"
             type="button"
             class="ai-proto-chip px-3 py-1.5 rounded-xl border text-xs cursor-pointer transition-all flex items-center gap-1.5 select-none"
@@ -1334,13 +1338,13 @@
                   {{ aiHpPct }}% ({{ getHpPhaseName(aiHpPct) }})
                 </span>
               </div>
-              <n-slider v-model:value="aiHpPct" :min="1" :max="100" :step="5" />
+              <n-slider id="monsters-ai-hp-pct" name="monsters-ai-hp-pct" v-control-id v-control-label="'魔物当前血线 (HP 阶段)'" v-model:value="aiHpPct" :min="1" :max="100" :step="5" />
             </div>
 
             <!-- 仇恨锁定策略选择 -->
             <div>
-              <label class="text-[11px] text-gray-400 block mb-1">当前仇恨导向逻辑 (Aggro Target Target):</label>
-              <n-select
+              <label for="monsters-ai-aggro-mode" class="text-[11px] text-gray-400 block mb-1">当前仇恨导向逻辑 (Aggro Target Target):</label>
+              <n-select id="monsters-ai-aggro-mode" name="monsters-ai-aggro-mode" v-control-id v-control-label="'当前仇恨导向逻辑'"
                 v-model:value="aiAggroMode"
                 :options="aggroModeOptions"
                 size="small"
@@ -1497,10 +1501,10 @@
           <span>选择生态演化地理环境 (Ecological Biome Selection)</span>
         </span>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div
+          <div role="button" tabindex="0" :aria-pressed="selectedBiomeId === biome.id" @keydown.enter.self.prevent="selectedBiomeId = biome.id" @keydown.space.self.prevent="selectedBiomeId = biome.id"
             v-for="biome in ecologicalBiomes"
             :key="biome.id"
-            class="ecology-biome-card p-3.5 rounded-xl border transition-all cursor-pointer bg-slate-900/80 hover:scale-[1.01]"
+            class="keyboard-select-card ecology-biome-card p-3.5 rounded-xl border transition-all cursor-pointer bg-slate-900/80 hover:scale-[1.01]"
             :class="selectedBiomeId === biome.id ? 'ecology-biome-card--active border-emerald-400 bg-emerald-950/40 shadow-[0_0_15px_rgba(16,185,129,0.3)] ring-1 ring-emerald-400/50' : 'border-slate-800 hover:border-slate-700'"
             @click="selectedBiomeId = biome.id"
           >
@@ -1532,7 +1536,7 @@
                 <span class="text-gray-400">地脉以太浓度 (Aether Density):</span>
                 <span class="font-mono font-bold text-emerald-300">{{ aetherDensity }}%</span>
               </div>
-              <input
+              <input id="monsters-aether-density" name="monsters-aether-density" aria-label="地脉以太浓度 (Aether Density)"
                 v-model.number="aetherDensity"
                 type="range"
                 min="10"
@@ -1552,7 +1556,7 @@
                 <span class="text-gray-400">掠食淘汰压强 (Predation Pressure):</span>
                 <span class="font-mono font-bold text-cyan-300">{{ predationPressure.toFixed(1) }}x</span>
               </div>
-              <input
+              <input id="monsters-predation-pressure" name="monsters-predation-pressure" aria-label="掠食淘汰压强 (Predation Pressure)"
                 v-model.number="predationPressure"
                 type="range"
                 min="1.0"
@@ -1572,7 +1576,7 @@
                 <span class="text-gray-400">基因变异诱导率 (Mutation Inducer):</span>
                 <span class="font-mono font-bold text-amber-300">{{ mutationFactor }}%</span>
               </div>
-              <input
+              <input id="monsters-mutation-factor" name="monsters-mutation-factor" aria-label="基因变异诱导率 (Mutation Inducer)"
                 v-model.number="mutationFactor"
                 type="range"
                 min="0"
@@ -1597,10 +1601,10 @@
           </span>
 
           <div class="space-y-2.5">
-            <div
+            <div role="button" tabindex="0" :aria-pressed="selectedApexId === apex.id" @keydown.enter.self.prevent="selectedApexId = apex.id" @keydown.space.self.prevent="selectedApexId = apex.id"
               v-for="apex in apexPredators"
               :key="apex.id"
-              class="p-2.5 rounded-lg border transition-all cursor-pointer flex items-start gap-2.5"
+              class="keyboard-select-card p-2.5 rounded-lg border transition-all cursor-pointer flex items-start gap-2.5"
               :class="selectedApexId === apex.id ? 'border-cyan-400 bg-cyan-950/30 ring-1 ring-cyan-400/40' : 'border-slate-800 bg-slate-950 hover:border-slate-700'"
               @click="selectedApexId = apex.id"
             >
@@ -1709,7 +1713,7 @@
           </div>
           <n-tag type="success" size="tiny" round>Godot 4.6 LTS Ecology Core</n-tag>
         </div>
-        <pre class="p-3.5 rounded-lg bg-slate-950 border border-slate-900 text-xs text-emerald-300 font-mono overflow-x-auto leading-relaxed">{{ gdEcologySimulatorCode }}</pre>
+        <pre tabindex="0" role="region" aria-label="图表或源码" class="p-3.5 rounded-lg bg-slate-950 border border-slate-900 text-xs text-emerald-300 font-mono overflow-x-auto leading-relaxed">{{ gdEcologySimulatorCode }}</pre>
       </div>
     </div>
 
@@ -1756,8 +1760,8 @@
         </n-tabs>
 
         <!-- 视图切换 (卡片 / 表格) -->
-        <div class="flex items-center gap-2">
-          <n-button
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="魔物图鉴视图">
+          <n-button :aria-pressed="viewMode === 'grid'"
             size="tiny"
             :type="viewMode === 'grid' ? 'primary' : 'default'"
             secondary
@@ -1765,7 +1769,7 @@
           >
             🔲 卡片视图
           </n-button>
-          <n-button
+          <n-button :aria-pressed="viewMode === 'table'"
             size="tiny"
             :type="viewMode === 'table' ? 'primary' : 'default'"
             secondary
@@ -1777,11 +1781,11 @@
       </div>
 
       <!-- 快捷搜索与多维过滤 -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="monsters-filter-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <!-- 搜索框 -->
         <div>
-          <label class="text-[11px] text-gray-400 block mb-1">搜索魔物名称 / 技能 / 掉落:</label>
-          <n-input
+          <label for="monsters-search-keyword" class="text-[11px] text-gray-400 block mb-1">搜索魔物名称 / 技能 / 掉落:</label>
+          <n-input :input-props="{ id: 'monsters-search-keyword', name: 'monsters-search-keyword', 'aria-label': '搜索魔物名称 / 技能 / 掉落' }"
             v-model:value="searchKeyword"
             placeholder="如: 狼、毒蜂、提亚马特、长剑..."
             size="small"
@@ -1793,8 +1797,8 @@
 
         <!-- 种族筛选 -->
         <div>
-          <label class="text-[11px] text-gray-400 block mb-1">种族分类筛选:</label>
-          <n-select
+          <label for="monsters-selected-race" class="text-[11px] text-gray-400 block mb-1">种族分类筛选:</label>
+          <n-select id="monsters-selected-race" name="monsters-selected-race" v-control-id v-control-label="'种族分类筛选'"
             v-model:value="selectedRace"
             :options="raceOptions"
             size="small"
@@ -1804,8 +1808,8 @@
 
         <!-- 区域筛选 -->
         <div>
-          <label class="text-[11px] text-gray-400 block mb-1">出没区域 / 场景筛选:</label>
-          <n-select
+          <label for="monsters-selected-location" class="text-[11px] text-gray-400 block mb-1">出没区域 / 场景筛选:</label>
+          <n-select id="monsters-selected-location" name="monsters-selected-location" v-control-id v-control-label="'出没区域 / 场景筛选'"
             v-model:value="selectedLocation"
             :options="locationOptions"
             size="small"
@@ -1815,8 +1819,8 @@
 
         <!-- 排序方式 -->
         <div>
-          <label class="text-[11px] text-gray-400 block mb-1">排序方式:</label>
-          <n-select
+          <label for="monsters-sort-by" class="text-[11px] text-gray-400 block mb-1">排序方式:</label>
+          <n-select id="monsters-sort-by" name="monsters-sort-by" v-control-id v-control-label="'排序方式'"
             v-model:value="sortBy"
             :options="sortOptions"
             size="small"
@@ -1825,8 +1829,8 @@
       </div>
 
       <!-- 当前筛选状态统计 -->
-      <div class="flex flex-wrap items-center justify-between text-xs text-gray-400 pt-1">
-        <div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400 pt-1">
+        <div role="status" aria-live="polite">
           筛选匹配：<span class="text-amber-400 font-bold font-mono">{{ filteredMonsters.length }}</span> / 全部 {{ allMonsters.length }} 种；本页 {{ paginatedMonsters.length }} 种
         </div>
         <div class="flex gap-2">
@@ -1841,19 +1845,16 @@
         v-for="m in paginatedMonsters"
         :key="m.id"
         class="bg-[#121626]/90 border border-slate-800 hover:border-amber-500/60 transition-all rounded-xl p-4 shadow-lg flex flex-col justify-between cursor-pointer hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
-        role="button"
-        tabindex="0"
-        :aria-label="`查看${m.name}详情`"
+        role="group"
+        :aria-label="m.name"
         @click="openMonsterDetail(m)"
-        @keydown.enter.self.prevent="!$event.repeat && openMonsterDetail(m)"
-        @keydown.space.self.prevent="!$event.repeat && openMonsterDetail(m)"
       >
         <div>
           <!-- 头部：名称 + 等级 + Rank徽章 -->
           <div class="flex items-start justify-between gap-2 mb-2">
             <div>
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-bold text-gray-100 text-base">{{ m.name }}</span>
+                <button type="button" class="monster-detail-trigger font-bold text-gray-100 text-base" :data-monster-detail="m.id" :aria-label="'查看' + m.name + '详情'" aria-haspopup="dialog" @click.stop="openMonsterDetail(m)">{{ m.name }}</button>
                 <n-tag
                   size="tiny"
                   :type="m.rank === 'boss' ? 'error' : m.rank === 'coliseum' ? 'warning' : 'info'"
@@ -1906,7 +1907,7 @@
             </div>
             <div class="flex items-center justify-between text-gray-400 text-[11px]">
               <span>出没场景:</span>
-              <span class="text-cyan-300 truncate max-w-[180px]">{{ m.location }}</span>
+              <span class="text-cyan-300 min-w-0 text-right break-words" :title="m.location">{{ m.location }}</span>
             </div>
             <div class="flex items-center justify-between text-gray-400 text-[11px]">
               <span>克制弱点:</span>
@@ -1935,7 +1936,7 @@
 
         <!-- 卡片底部：掉落物品与经验金币 + 独立详情档案按钮 -->
         <div class="border-t border-slate-800/80 pt-2 flex flex-wrap items-center justify-between gap-1 text-[11px] text-gray-400">
-          <div class="truncate max-w-[160px]">
+          <div class="monster-card-drops min-w-0">
             <span>🎁 掉落: </span>
             <span v-if="m.drops && m.drops.length" class="text-gray-300">
               {{ m.drops.map((d: any) => d.name).join('、') }}
@@ -1958,22 +1959,22 @@
 
     <!-- ================= 视图二：表格视图 (Data Table) ================= -->
     <div v-else class="bg-[#121626]/90 border border-slate-700/60 rounded-xl overflow-hidden shadow-xl">
-      <div class="overflow-x-auto">
+      <div tabindex="0" role="region" aria-label="数据表格：名称 / ID、类别、等级、生命值 HP" class="overflow-x-auto">
         <table class="w-full text-left text-xs text-gray-300 border-collapse">
           <thead>
             <tr class="bg-slate-900/90 border-b border-slate-800 text-gray-400 text-[11px]">
-              <th class="p-3">名称 / ID</th>
-              <th class="p-3">类别</th>
-              <th class="p-3">等级</th>
-              <th class="p-3">生命值 HP</th>
-              <th class="p-3">魔力 MP</th>
-              <th class="p-3">攻击/防御</th>
-              <th class="p-3">魔攻/魔防</th>
-              <th class="p-3">速度</th>
-              <th class="p-3">弱点</th>
-              <th class="p-3">出没场景</th>
-              <th class="p-3">掉落物</th>
-              <th class="p-3 text-right">操作</th>
+              <th scope="col" class="p-3">名称 / ID</th>
+              <th scope="col" class="p-3">类别</th>
+              <th scope="col" class="p-3">等级</th>
+              <th scope="col" class="p-3">生命值 HP</th>
+              <th scope="col" class="p-3">魔力 MP</th>
+              <th scope="col" class="p-3">攻击/防御</th>
+              <th scope="col" class="p-3">魔攻/魔防</th>
+              <th scope="col" class="p-3">速度</th>
+              <th scope="col" class="p-3">弱点</th>
+              <th scope="col" class="p-3">出没场景</th>
+              <th scope="col" class="p-3">掉落物</th>
+              <th scope="col" class="p-3 text-right">操作</th>
             </tr>
           </thead>
           <tbody>
@@ -2003,7 +2004,7 @@
               <td class="p-3 font-mono">{{ m.magic_attack || m.attack }} / {{ m.magic_defense || m.defense }}</td>
               <td class="p-3 font-mono">{{ m.speed }}</td>
               <td class="p-3 text-rose-400 font-medium">{{ m.weakness || '常规物攻' }}</td>
-              <td class="p-3 text-gray-400 truncate max-w-[120px]">{{ m.location }}</td>
+              <td class="p-3 text-gray-400" :title="m.location">{{ m.location }}</td>
               <td class="p-3 text-gray-300">
                 <span v-if="m.drops && m.drops.length">
                   {{ m.drops.map((d: any) => `${d.name} (${d.rate})`).join('、') }}
@@ -2011,7 +2012,7 @@
                 <span v-else class="text-gray-500">无</span>
               </td>
               <td class="p-3 text-right">
-                <n-button size="tiny" type="primary" secondary @click="openMonsterDetail(m)">
+                <n-button size="tiny" type="primary" secondary :aria-label="'查看' + m.name + '详情'" aria-haspopup="dialog" :data-monster-detail="m.id" @click="openMonsterDetail(m)">
                   详情
                 </n-button>
               </td>
@@ -2044,7 +2045,7 @@
       @click.capture="captureSimplePaginationActivation"
       @click="preserveSimplePaginationFocus"
     >
-      <n-pagination
+      <n-pagination role="navigation" aria-label="魔物图鉴分页"
         v-model:page="currentPage"
         v-model:page-size="pageSize"
         :item-count="total"
@@ -2082,11 +2083,12 @@
     <n-modal
       v-model:show="showDetailModal"
       preset="card"
-      style="max-width: 680px;"
-      class="bg-[#121626] border border-amber-500/40"
+      :aria-label="activeMonster.name ? activeMonster.name + ' · 全息生态档案' : '魔物全息生态档案'"
+      style="max-width: 680px; width: calc(100% - 24px); margin: 12px; max-height: calc(100dvh - 24px); display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box;" :content-style="{ minHeight: '0', overflowY: 'auto', overscrollBehavior: 'contain' }"
+      class="monster-detail-modal bg-[#121626] border border-amber-500/40"
     >
       <template #header>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
           <span class="text-xl">👾</span>
           <span class="font-bold text-amber-300">{{ activeMonster.name }} · 全息生态档案</span>
           <n-tag size="tiny" :type="activeMonster.rank === 'boss' ? 'error' : 'info'">
@@ -2096,6 +2098,11 @@
       </template>
 
       <div v-if="activeMonster.id" class="space-y-4">
+        <nav v-if="activeMonsterIndex >= 0" class="flex flex-wrap items-center justify-between gap-2" aria-label="切换魔物详情">
+          <n-button size="tiny" secondary :aria-disabled="activeMonsterIndex <= 0" @click="navigateMonsterDetail(-1)">← 上一只</n-button>
+          <span class="text-xs text-gray-400" aria-live="polite">{{ activeMonsterIndex + 1 }} / {{ filteredMonsters.length }}</span>
+          <n-button size="tiny" secondary :aria-disabled="activeMonsterIndex >= filteredMonsters.length - 1" @click="navigateMonsterDetail(1)">下一只 →</n-button>
+        </nav>
         <!-- 头部概览 -->
         <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
           <div>
@@ -2227,7 +2234,7 @@
 
         <!-- 实机魔物图鉴独立招式全息面板 (MonsterKnownMovesView / KnownMovesButton) -->
         <div class="p-3 rounded-xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-indigo-950/40 border border-amber-500/50 space-y-2">
-          <div class="flex items-center justify-between">
+          <div class="audit-wrap-row flex items-center justify-between">
             <span class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
               <span>📖</span>
               <span>实机图鉴「基础招式记载」全息面板 (MonsterKnownMovesView)</span>
@@ -2241,9 +2248,9 @@
             <div><strong class="text-gray-200">• 独占遮罩隔离：</strong>模态展开时隐藏底层卡片与导航，阻断旧按钮穿透。</div>
             <div><strong class="text-gray-200">• 票据与退役校验：</strong>换档或换周目即刻清空快照，杜绝把旧详情授给新档。</div>
           </div>
-          <div class="pt-1 flex items-center justify-between">
+          <div class="audit-wrap-row pt-1 flex items-center justify-between">
             <span class="text-[10px] text-gray-500">仅展示每次行动可选基础项 (every: 1)，过滤阶段转换 AI</span>
-            <n-button size="tiny" type="warning" secondary @click="showKnownMovesInnerModal = true">
+            <n-button aria-haspopup="dialog" size="tiny" type="warning" secondary @click="showKnownMovesInnerModal = true">
               📖 打开【基础招式记载】全息面板 (MonsterKnownMovesView)
             </n-button>
           </div>
@@ -2273,11 +2280,12 @@
     <n-modal
       v-model:show="showKnownMovesInnerModal"
       preset="card"
-      style="max-width: 620px;"
-      class="bg-[#0b0e17] border border-amber-500/70 shadow-2xl"
+      :aria-label="activeMonster.name ? activeMonster.name + ' · 已知基础招式记载' : '已知基础招式记载'"
+      style="max-width: 620px; width: calc(100% - 24px); margin: 12px; max-height: calc(100dvh - 24px); display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box;" :content-style="{ minHeight: '0', overflowY: 'auto', overscrollBehavior: 'contain' }"
+      class="monster-detail-modal bg-[#0b0e17] border border-amber-500/70 shadow-2xl"
     >
       <template #header>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
           <span class="text-xl">📜</span>
           <span class="font-bold text-amber-300">{{ activeMonster.name }} · 已知基础招式记载</span>
           <n-tag size="tiny" type="warning">MonsterKnownMovesView</n-tag>
@@ -2292,8 +2300,8 @@
         </div>
 
         <!-- 4 类白名单快速过滤 Tab -->
-        <div class="flex flex-wrap items-center gap-1.5 border-b border-slate-800 pb-2">
-          <n-button
+        <div class="flex flex-wrap items-center gap-1.5 border-b border-slate-800 pb-2" role="group" aria-label="按类型筛选基础招式">
+          <n-button :aria-pressed="selectedMoveKindFilter === 'all'"
             size="tiny"
             :type="selectedMoveKindFilter === 'all' ? 'warning' : 'default'"
             secondary
@@ -2301,7 +2309,7 @@
           >
             全部招式 ({{ (activeMonster.skills || []).length }})
           </n-button>
-          <n-button
+          <n-button :aria-pressed="selectedMoveKindFilter === 'physical'"
             size="tiny"
             :type="selectedMoveKindFilter === 'physical' ? 'warning' : 'default'"
             secondary
@@ -2309,7 +2317,7 @@
           >
             ⚔️ 物理招式 (physical)
           </n-button>
-          <n-button
+          <n-button :aria-pressed="selectedMoveKindFilter === 'magic'"
             size="tiny"
             :type="selectedMoveKindFilter === 'magic' ? 'warning' : 'default'"
             secondary
@@ -2317,7 +2325,7 @@
           >
             ✨ 魔法招式 (magic)
           </n-button>
-          <n-button
+          <n-button :aria-pressed="selectedMoveKindFilter === 'status'"
             size="tiny"
             :type="selectedMoveKindFilter === 'status' ? 'warning' : 'default'"
             secondary
@@ -2325,7 +2333,7 @@
           >
             🌀 状态招式 (status)
           </n-button>
-          <n-button
+          <n-button :aria-pressed="selectedMoveKindFilter === 'mp_drain'"
             size="tiny"
             :type="selectedMoveKindFilter === 'mp_drain' ? 'warning' : 'default'"
             secondary
@@ -2337,8 +2345,9 @@
 
         <!-- 招式列表展示 -->
         <div class="space-y-2 max-h-[300px] overflow-y-auto pr-1">
-          <div v-if="getKnownBaseMovesList.length === 0" class="text-center py-8 text-gray-500 text-xs">
-            当前分类下暂无已收录的无条件基础招式
+          <div v-if="getKnownBaseMovesList.length === 0" class="text-center py-8 text-gray-500 text-xs space-y-2" role="status">
+            <p>当前分类下暂无已收录的无条件基础招式</p>
+            <n-button v-if="selectedMoveKindFilter !== 'all'" size="tiny" secondary @click="selectedMoveKindFilter = 'all'">查看全部招式</n-button>
           </div>
           <div
             v-for="move in getKnownBaseMovesList"
@@ -2422,10 +2431,10 @@
 
       <!-- 基因原型谱系 ({{ geneticTaxonomies.length }}) -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 relative z-10">
-        <div
+        <div role="button" tabindex="0" :aria-pressed="selectedTaxonId === taxon.id" @keydown.enter.self.prevent="selectedTaxonId = taxon.id" @keydown.space.self.prevent="selectedTaxonId = taxon.id"
           v-for="taxon in geneticTaxonomies"
           :key="taxon.id"
-          class="p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between"
+          class="keyboard-select-card p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between"
           :class="selectedTaxonId === taxon.id
             ? 'bg-emerald-950/40 border-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.25)]'
             : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'"
@@ -2566,7 +2575,7 @@
               <span>基因畸变纯度 (Gene Purity):</span>
               <span class="font-mono text-emerald-400 font-bold">{{ genePurity }} %</span>
             </div>
-            <n-slider v-model:value="genePurity" :min="50" :max="100" :step="1" />
+            <n-slider id="monsters-gene-purity" name="monsters-gene-purity" v-control-id v-control-label="'基因畸变纯度 (Gene Purity)'" v-model:value="genePurity" :min="50" :max="100" :step="1" />
             <div class="flex justify-between text-[9px] text-gray-500">
               <span>50% 杂合体</span>
               <span>80% 深度变异</span>
@@ -2580,7 +2589,7 @@
               <span>元素抗性硬化度 (Resistance Hardening):</span>
               <span class="font-mono text-amber-400 font-bold">{{ resistanceHardening }} %</span>
             </div>
-            <n-slider v-model:value="resistanceHardening" :min="10" :max="90" :step="1" />
+            <n-slider id="monsters-resistance-hardening" name="monsters-resistance-hardening" v-control-id v-control-label="'元素抗性硬化度 (Resistance Hardening)'" v-model:value="resistanceHardening" :min="10" :max="90" :step="1" />
           </div>
 
           <!-- 突变活性代谢率 -->
@@ -2589,7 +2598,7 @@
               <span>突变活性代谢率 (Metabolic Rate):</span>
               <span class="font-mono text-cyan-400 font-bold">{{ metabolicRate }}x</span>
             </div>
-            <n-slider v-model:value="metabolicRate" :min="1.0" :max="5.0" :step="0.1" />
+            <n-slider id="monsters-metabolic-rate" name="monsters-metabolic-rate" v-control-id v-control-label="'突变活性代谢率 (Metabolic Rate)'" v-model:value="metabolicRate" :min="1.0" :max="5.0" :step="0.1" />
           </div>
 
           <!-- 逆向弱点暴露熵 -->
@@ -2598,7 +2607,7 @@
               <span>逆向弱点暴露熵 (Vulnerability Entropy):</span>
               <span class="font-mono text-purple-400 font-bold">{{ vulnerabilityEntropy }}</span>
             </div>
-            <n-slider v-model:value="vulnerabilityEntropy" :min="1.0" :max="10.0" :step="0.1" />
+            <n-slider id="monsters-vulnerability-entropy" name="monsters-vulnerability-entropy" v-control-id v-control-label="'逆向弱点暴露熵 (Vulnerability Entropy)'" v-model:value="vulnerabilityEntropy" :min="1.0" :max="10.0" :step="0.1" />
           </div>
 
           <!-- 3 项生物战术开关 -->
@@ -2607,19 +2616,19 @@
               <span class="text-gray-300 flex items-center gap-1.5">
                 <span>🎯</span> 逆向基因靶向锁定 (100% 弱点暴击)
               </span>
-              <n-switch v-model:value="reverseTargetingLock" size="small" />
+              <n-switch id="monsters-reverse-targeting-lock" name="monsters-reverse-targeting-lock" v-control-id aria-label="逆向基因靶向锁定 (100% 弱点暴击)" v-model:value="reverseTargetingLock" size="small" />
             </div>
             <div class="flex items-center justify-between text-xs">
               <span class="text-gray-300 flex items-center gap-1.5">
                 <span>🧪</span> 细胞自愈再生抑制剂 (阻断每回合再生)
               </span>
-              <n-switch v-model:value="regenInhibitor" size="small" />
+              <n-switch id="monsters-regen-inhibitor" name="monsters-regen-inhibitor" v-control-id aria-label="细胞自愈再生抑制剂 (阻断每回合再生)" v-model:value="regenInhibitor" size="small" />
             </div>
             <div class="flex items-center justify-between text-xs">
               <span class="text-gray-300 flex items-center gap-1.5">
                 <span>✨</span> 虚空变异基因解序器 (稀有基因掉落)
               </span>
-              <n-switch v-model:value="voidGeneSequencer" size="small" />
+              <n-switch id="monsters-void-gene-sequencer" name="monsters-void-gene-sequencer" v-control-id aria-label="虚空变异基因解序器 (稀有基因掉落)" v-model:value="voidGeneSequencer" size="small" />
             </div>
           </div>
         </div>
@@ -2638,7 +2647,7 @@
 
           <div class="studio-src-tabs src-tabs-row flex items-center gap-2">
             <div class="src-tabs-strip flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs font-mono">
-              <button
+              <button :aria-pressed="activeGeneCodeTab === 'reverse'"
                 type="button"
                 class="px-2.5 py-1 rounded transition cursor-pointer"
                 :class="activeGeneCodeTab === 'reverse' ? 'bg-emerald-600 text-white font-bold' : 'text-gray-400 hover:text-gray-200'"
@@ -2646,7 +2655,7 @@
               >
                 gene_reverse_engineering.gd
               </button>
-              <button
+              <button :aria-pressed="activeGeneCodeTab === 'affinity'"
                 type="button"
                 class="px-2.5 py-1 rounded transition cursor-pointer"
                 :class="activeGeneCodeTab === 'affinity' ? 'bg-emerald-600 text-white font-bold' : 'text-gray-400 hover:text-gray-200'"
@@ -2654,7 +2663,7 @@
               >
                 taxonomic_affinity.gd
               </button>
-              <button
+              <button :aria-pressed="activeGeneCodeTab === 'inhibitor'"
                 type="button"
                 class="px-2.5 py-1 rounded transition cursor-pointer"
                 :class="activeGeneCodeTab === 'inhibitor' ? 'bg-emerald-600 text-white font-bold' : 'text-gray-400 hover:text-gray-200'"
@@ -2675,7 +2684,7 @@
           </div>
         </div>
 
-        <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
+        <div tabindex="0" role="region" aria-label="图表或源码" class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
           <pre><code>{{ currentGeneCode }}</code></pre>
         </div>
       </div>
@@ -2742,10 +2751,10 @@
 
       <!-- 四阶变异原型矩阵 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10">
-        <div
+        <div role="button" tabindex="0" :aria-pressed="selectedAbyssArchetypeId === archetype.id" @keydown.enter.self.prevent="selectedAbyssArchetypeId = archetype.id" @keydown.space.self.prevent="selectedAbyssArchetypeId = archetype.id"
           v-for="archetype in abyssArchetypes"
           :key="archetype.id"
-          class="p-4 rounded-xl cursor-pointer transition-all duration-300 border text-left"
+          class="keyboard-select-card p-4 rounded-xl cursor-pointer transition-all duration-300 border text-left"
           :class="selectedAbyssArchetypeId === archetype.id
             ? 'bg-purple-900/40 border-purple-400 shadow-[0_0_20px_rgba(168,85,247,0.3)]'
             : 'bg-slate-900/60 border-slate-800 hover:border-purple-600/50'"
@@ -2782,7 +2791,7 @@
                 <span class="text-gray-300 font-medium">以太侵蚀深度 (Erosion Depth):</span>
                 <span class="font-mono text-purple-400 font-bold">{{ mutationErosionDepth }}%</span>
               </div>
-              <n-slider v-model:value="mutationErosionDepth" :min="10" :max="100" :step="5" />
+              <n-slider id="monsters-mutation-erosion-depth" name="monsters-mutation-erosion-depth" v-control-id v-control-label="'以太侵蚀深度 (Erosion Depth)'" v-model:value="mutationErosionDepth" :min="10" :max="100" :step="5" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>微量侵蚀 (10%)</span>
                 <span>标准畸变 (50%)</span>
@@ -2795,7 +2804,7 @@
                 <span class="text-gray-300 font-medium">词缀遗传代数 (Inheritance Generations):</span>
                 <span class="font-mono text-amber-400 font-bold">{{ affixInheritanceGen }} 代</span>
               </div>
-              <n-slider v-model:value="affixInheritanceGen" :min="1" :max="12" :step="1" />
+              <n-slider id="monsters-affix-inheritance-gen" name="monsters-affix-inheritance-gen" v-control-id v-control-label="'词缀遗传代数 (Inheritance Generations)'" v-model:value="affixInheritanceGen" :min="1" :max="12" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>初代突变 (1代)</span>
                 <span>跨代嵌合 (6代)</span>
@@ -2808,7 +2817,7 @@
                 <span class="text-gray-300 font-medium">狂暴临界血线 (Berserk HP Threshold):</span>
                 <span class="font-mono text-red-400 font-bold">{{ berserkThresholdRatio }}%</span>
               </div>
-              <n-slider v-model:value="berserkThresholdRatio" :min="15" :max="50" :step="5" />
+              <n-slider id="monsters-berserk-threshold-ratio" name="monsters-berserk-threshold-ratio" v-control-id v-control-label="'狂暴临界血线 (Berserk HP Threshold)'" v-model:value="berserkThresholdRatio" :min="15" :max="50" :step="5" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>濒死狂暴 (15%)</span>
                 <span>半血超频 (30%)</span>
@@ -2821,7 +2830,7 @@
                 <span class="text-gray-300 font-medium">狂暴破防易伤率 (Stagger Vulnerability Multiplier):</span>
                 <span class="font-mono text-cyan-400 font-bold">{{ staggerVulnerability.toFixed(1) }}x</span>
               </div>
-              <n-slider v-model:value="staggerVulnerability" :min="1.2" :max="4.0" :step="0.1" />
+              <n-slider id="monsters-stagger-vulnerability" name="monsters-stagger-vulnerability" v-control-id v-control-label="'狂暴破防易伤率 (Stagger Vulnerability Multiplier)'" v-model:value="staggerVulnerability" :min="1.2" :max="4.0" :step="0.1" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>常规易伤 (1.2x)</span>
                 <span>深度硬直 (2.5x)</span>
@@ -2837,7 +2846,7 @@
                 <div class="text-xs font-bold text-gray-200">深渊突变基因阻断锁 (Abyss Gene Damper)</div>
                 <div class="text-[11px] text-gray-400">阻断不可逆恶性畸变扩散，理智阈值保底 +25%，免疫全域精神崩溃</div>
               </div>
-              <n-switch v-model:value="abyssGeneDamperEnabled" size="small" />
+              <n-switch id="monsters-abyss-gene-damper-enabled" name="monsters-abyss-gene-damper-enabled" v-control-id aria-label="深渊突变基因阻断锁 (Abyss Gene Damper)" v-model:value="abyssGeneDamperEnabled" size="small" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-950/60 border border-slate-800">
@@ -2845,7 +2854,7 @@
                 <div class="text-xs font-bold text-gray-200">远古首领词缀逆转环 (Boss Affix Inverter)</div>
                 <div class="text-[11px] text-gray-400">将敌方首领狂暴死星词缀逆转为对光之战士全员生效的暴击增益光环</div>
               </div>
-              <n-switch v-model:value="bossAffixInverterEnabled" size="small" />
+              <n-switch id="monsters-boss-affix-inverter-enabled" name="monsters-boss-affix-inverter-enabled" v-control-id aria-label="远古首领词缀逆转环 (Boss Affix Inverter)" v-model:value="bossAffixInverterEnabled" size="small" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-950/60 border border-slate-800">
@@ -2853,7 +2862,7 @@
                 <div class="text-xs font-bold text-gray-200">999999 破限暴击承伤脱壳 (Breakthrough Decoupling)</div>
                 <div class="text-[11px] text-gray-400">承受单发百万级真伤暴击时强制触发 4.5 秒阶段性硬直脱壳，防止瞬间团灭</div>
               </div>
-              <n-switch v-model:value="breakthroughDecouplingEnabled" size="small" />
+              <n-switch id="monsters-breakthrough-decoupling-enabled" name="monsters-breakthrough-decoupling-enabled" v-control-id aria-label="999999 破限暴击承伤脱壳 (Breakthrough Decoupling)" v-model:value="breakthroughDecouplingEnabled" size="small" />
             </div>
           </div>
         </div>
@@ -2924,7 +2933,7 @@
           </div>
           <div class="studio-src-tabs src-tabs-row flex items-center gap-2">
             <div class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
-              <button
+              <button :aria-pressed="activeAbyssCodeTab === 'pipeline'"
                 type="button"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activeAbyssCodeTab === 'pipeline' ? 'bg-purple-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
@@ -2932,7 +2941,7 @@
               >
                 abyss_mutation_pipeline.gd
               </button>
-              <button
+              <button :aria-pressed="activeAbyssCodeTab === 'overdrive'"
                 type="button"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activeAbyssCodeTab === 'overdrive' ? 'bg-purple-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
@@ -2940,7 +2949,7 @@
               >
                 boss_berserk_overdrive.gd
               </button>
-              <button
+              <button :aria-pressed="activeAbyssCodeTab === 'lineage'"
                 type="button"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activeAbyssCodeTab === 'lineage' ? 'bg-purple-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
@@ -2955,7 +2964,7 @@
           </div>
         </div>
 
-        <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
+        <div tabindex="0" role="region" aria-label="图表或源码" class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
           <pre><code>{{ currentAbyssCode }}</code></pre>
         </div>
       </div>
@@ -3008,10 +3017,10 @@
 
       <!-- 魔物生态原型 ({{ weaknessDropArchetypes.length }}) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div
+        <div role="button" tabindex="0" :aria-pressed="selectedDropArchetypeId === arch.id" @keydown.enter.self.prevent="selectDropArchetype(arch.id)" @keydown.space.self.prevent="selectDropArchetype(arch.id)"
           v-for="arch in weaknessDropArchetypes"
           :key="arch.id"
-          class="p-4 rounded-xl border transition-all cursor-pointer relative"
+          class="keyboard-select-card p-4 rounded-xl border transition-all cursor-pointer relative"
           :class="selectedDropArchetypeId === arch.id ? 'bg-emerald-950/40 border-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.3)]' : 'bg-slate-800/40 border-slate-700/60 hover:border-emerald-500/40'"
           @click="selectDropArchetype(arch.id)"
         >
@@ -3044,7 +3053,7 @@
               <span class="text-gray-300">全域稀有掉落运气暴击增幅 (倍率)</span>
               <span class="text-emerald-400 font-mono font-bold">{{ dropRateLuckMultiplier.toFixed(1) }}x</span>
             </div>
-            <n-slider v-model:value="dropRateLuckMultiplier" :min="1.0" :max="10.0" :step="0.5" />
+            <n-slider id="monsters-drop-rate-luck-multiplier" name="monsters-drop-rate-luck-multiplier" v-control-id v-control-label="'全域稀有掉落运气暴击增幅 (倍率)'" v-model:value="dropRateLuckMultiplier" :min="1.0" :max="10.0" :step="0.5" />
           </div>
 
           <div>
@@ -3052,7 +3061,7 @@
               <span class="text-gray-300">属性弱点极限穿透深度 (%)</span>
               <span class="text-amber-400 font-mono font-bold">{{ weaknessElementalPenetration }} %</span>
             </div>
-            <n-slider v-model:value="weaknessElementalPenetration" :min="20" :max="90" :step="2" />
+            <n-slider id="monsters-weakness-elemental-penetration" name="monsters-weakness-elemental-penetration" v-control-id v-control-label="'属性弱点极限穿透深度 (%)'" v-model:value="weaknessElementalPenetration" :min="20" :max="90" :step="2" />
           </div>
 
           <div>
@@ -3060,7 +3069,7 @@
               <span class="text-gray-300">太古秘宝保底触发阈值 (击杀频次)</span>
               <span class="text-cyan-400 font-mono font-bold">{{ abyssDropPityThreshold }} 击杀</span>
             </div>
-            <n-slider v-model:value="abyssDropPityThreshold" :min="10" :max="100" :step="5" />
+            <n-slider id="monsters-abyss-drop-pity-threshold" name="monsters-abyss-drop-pity-threshold" v-control-id v-control-label="'太古秘宝保底触发阈值 (击杀频次)'" v-model:value="abyssDropPityThreshold" :min="10" :max="100" :step="5" />
           </div>
 
           <div>
@@ -3068,7 +3077,7 @@
               <span class="text-gray-300">生态种群游荡遭遇密度 (%)</span>
               <span class="text-purple-400 font-mono font-bold">{{ monstersEcologySpawnDensity }} %</span>
             </div>
-            <n-slider v-model:value="monstersEcologySpawnDensity" :min="50" :max="200" :step="10" />
+            <n-slider id="monsters-monsters-ecology-spawn-density" name="monsters-monsters-ecology-spawn-density" v-control-id v-control-label="'生态种群游荡遭遇密度 (%)'" v-model:value="monstersEcologySpawnDensity" :min="50" :max="200" :step="10" />
           </div>
         </div>
 
@@ -3084,7 +3093,7 @@
                 <div class="text-white font-medium">盗贼大师必定顺手牵羊神兵</div>
                 <div class="text-gray-400 text-[11px]">发动偷窃技能时 100% 盗取首领稀有槽位</div>
               </div>
-              <n-switch v-model:value="stolenItemGuaranteedDrop" />
+              <n-switch id="monsters-stolen-item-guaranteed-drop" name="monsters-stolen-item-guaranteed-drop" v-control-id aria-label="盗贼大师必定顺手牵羊神兵" v-model:value="stolenItemGuaranteedDrop" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded bg-slate-900/80 border border-slate-800">
@@ -3092,7 +3101,7 @@
                 <div class="text-white font-medium">弱点属性过载绝对瘫痪麻痹</div>
                 <div class="text-gray-400 text-[11px]">连续击中 3 次弱点属性触发强制眩晕</div>
               </div>
-              <n-switch v-model:value="elementalOverloadStun" />
+              <n-switch id="monsters-elemental-overload-stun" name="monsters-elemental-overload-stun" v-control-id aria-label="弱点属性过载绝对瘫痪麻痹" v-model:value="elementalOverloadStun" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded bg-slate-900/80 border border-slate-800">
@@ -3100,7 +3109,7 @@
                 <div class="text-white font-medium">太古隐藏秘宝无尽保底防非</div>
                 <div class="text-gray-400 text-[11px]">达到阈值必定由系统补发最高阶太古武器</div>
               </div>
-              <n-switch v-model:value="infiniteDropPitySystem" />
+              <n-switch id="monsters-infinite-drop-pity-system" name="monsters-infinite-drop-pity-system" v-control-id aria-label="太古隐藏秘宝无尽保底防非" v-model:value="infiniteDropPitySystem" />
             </div>
           </div>
 
@@ -3145,7 +3154,7 @@
             <n-tag size="small" type="success" round>res://scripts/combat/monsters/</n-tag>
           </div>
           <div class="src-tabs-row flex items-center gap-2">
-            <n-radio-group class="src-tabs-strip" v-model:value="activeDropScriptTab" size="small">
+            <n-radio-group id="monsters-active-drop-script-tab" name="monsters-active-drop-script-tab" v-control-id aria-label="弱点雷达与稀有掉落源码" class="src-tabs-strip" v-model:value="activeDropScriptTab" size="small">
               <n-radio-button value="weakness_radar">弱点雷达解算器</n-radio-button>
               <n-radio-button value="pity_system">太古保底掉落引擎</n-radio-button>
               <n-radio-button value="ecology_spawn">生态繁衍生成总监</n-radio-button>
@@ -3156,7 +3165,7 @@
           </div>
         </div>
 
-        <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
+        <div tabindex="0" role="region" aria-label="图表或源码" class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
           <pre><code>{{ currentDropScriptCode }}</code></pre>
         </div>
       </div>
@@ -3165,6 +3174,8 @@
 </template>
 
 <script setup lang="ts">
+import { vControlId } from '@/vble/utils/controlId'
+import { vControlLabel } from '@/vble/utils/controlLabel'
 
 // VOL.17「资料来源与延伸检索」原文（99 条）
 const vol17Sources: { title: string; type: string; url: string }[] = [
@@ -3361,6 +3372,17 @@ import { vol22AmazonCreatures } from '../config/amazonEcologyConfig'
 const monstersGodotNotices = getGodotNoticesByListPath('/vble/monsters')
 
 const message = useMessage()
+
+const copyPageText = async (text: string, successMessage: string) => {
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable')
+    await navigator.clipboard.writeText(text)
+    message.success(successMessage)
+  } catch {
+    message.error('复制失败，请手动选取复制')
+  }
+}
+
 const gameStore = useGameStore()
 
 // ================= 👾 魔物全息 AI 仇恨行动树与掉落工坊 (monster_ai_combat_resolver.gd) =================
@@ -4054,13 +4076,29 @@ const {
 const labelSimplePageInput = (container: HTMLElement) => {
   container.querySelector<HTMLInputElement>('.n-pagination--simple input')
     ?.setAttribute('aria-label', '魔物图鉴当前页')
+  container.querySelectorAll<HTMLInputElement>('.n-pagination input').forEach((input) => {
+    const simple = !!input.closest('.n-pagination--simple')
+    input.id = 'monsters-pagination-' + (simple ? 'current' : 'jump')
+    input.name = input.id
+    if (!input.getAttribute('aria-label')) input.setAttribute('aria-label', '跳转魔物图鉴页码')
+  })
+  container.querySelectorAll<HTMLElement>('.n-pagination .n-select .n-base-selection-label').forEach((selection) => {
+    selection.id = 'monsters-pagination-page-size'
+    selection.setAttribute('aria-label', '魔物图鉴每页条数')
+    selection.setAttribute('role', 'button')
+    selection.setAttribute('aria-haspopup', 'listbox')
+  })
 }
 const vSimplePageLabel: Directive<HTMLElement> = {
-  mounted: labelSimplePageInput,
-  updated: labelSimplePageInput
+  mounted(container) {
+    labelSimplePageInput(container)
+    void nextTick(() => labelSimplePageInput(container))
+  },
+  updated(container) {
+    labelSimplePageInput(container)
+    void nextTick(() => labelSimplePageInput(container))
+  }
 }
-
-// 暂存同一次原生点击的起点，避免给普通页码更新或鼠标操作追加移焦。
 let simplePaginationActivation: { event: MouseEvent; button: HTMLButtonElement; page: number } | null = null
 const captureSimplePaginationActivation = (event: MouseEvent) => {
   simplePaginationActivation = null
@@ -4090,9 +4128,48 @@ watch([activeCategoryTab, selectedRace, selectedLocation, searchKeyword, sortBy]
   resetPage()
 })
 
+const activeMonsterIndex = computed(() => filteredMonsters.value.findIndex((m: any) => m.id === activeMonster.value.id))
+
 const openMonsterDetail = (monster: any) => {
   activeMonster.value = monster
+  selectedMoveKindFilter.value = 'all'
   showDetailModal.value = true
+}
+
+const navigateMonsterDetail = (offset: number) => {
+  const index = activeMonsterIndex.value
+  if (index < 0) return
+  const next = filteredMonsters.value[index + offset]
+  if (!next) return
+  activeMonster.value = next
+  selectedMoveKindFilter.value = 'all'
+  currentPage.value = Math.floor((index + offset) / pageSize.value) + 1
+  void nextTick(() => {
+    document.querySelector('.monster-detail-modal')?.scrollTo({ top: 0 })
+    document.querySelector('.monster-detail-modal .n-card-content')?.scrollTo({ top: 0 })
+  })
+}
+
+watch(showDetailModal, (shown) => {
+  if (shown) return
+  window.setTimeout(() => {
+    if (showDetailModal.value) return
+    const active = document.activeElement
+    if (!active || active === document.body || active.closest('.monster-detail-modal')) {
+      const buttons = Array.from(document.querySelectorAll<HTMLElement>('.monsters-page [data-monster-detail]'))
+      const target = buttons.find(el => el.getAttribute('data-monster-detail') === String(activeMonster.value.id))
+      target?.focus({ preventScroll: true })
+    }
+  }, 400)
+})
+
+const clearBestiaryChapterFilter = () => {
+  bestiaryChapterFilter.value = ''
+  document.getElementById('monsters-bestiary-chapter-filter')?.focus()
+}
+const clearVol17SourceFilter = () => {
+  vol17SourceFilter.value = ''
+  document.getElementById('monsters-vol17-source-filter')?.focus()
 }
 
 const scrollToGeneStudio = () => {
@@ -4301,7 +4378,7 @@ const copyEcologyConfig = () => {
   const biome = currentBiome.value
   const apex = currentApex.value
   const configText = `[生态演化遥测] 生态圈:${biome.name} | 霸主:${apex.name} | 承载力:${calculatedCarryingCapacity.value.toLocaleString()} | 平衡指数:${calculatedEquilibriumIndex.value.toFixed(1)}% | 突变率:${calculatedMutationRate.value.toFixed(1)}% | 稀有掉落率:${calculatedRareDropRate.value.toFixed(2)}%`
-  navigator.clipboard.writeText(configText).catch(() => {})
+  copyPageText(configText, '生态数据已复制至剪贴板！')
 }
 
 const exportEcologyCert = () => {
@@ -4670,6 +4747,8 @@ const copyGeneCode = () => {
     }).catch(() => {
       if (message) message.error('复制失败，请手动选取复制')
     })
+  } else {
+    message.error('复制失败，请手动选取复制')
   }
 }
 
@@ -4976,6 +5055,8 @@ const copyAbyssCode = () => {
     }).catch(() => {
       if (message) message.error('复制失败，请手动选取复制')
     })
+  } else {
+    message.error('复制失败，请手动选取复制')
   }
 }
 
@@ -5135,10 +5216,7 @@ const exportWeaknessDropCertificate = () => {
 安全校验哈希: SHA-256:${hash}
 验证状态: 官方掉落伪随机与保底逻辑认证通过 (Godot 4.6 LTS Verified)
 =======================================================`
-  if (navigator && navigator.clipboard) {
-    navigator.clipboard.writeText(cert)
-    if (message) message.success('已导出魔物生态与掉落方案防伪证书到剪贴板！')
-  }
+  copyPageText(cert, '已导出魔物生态与掉落方案防伪证书到剪贴板！')
 }
 
 const activeDropScriptTab = ref<'weakness_radar' | 'pity_system' | 'ecology_spawn'>('weakness_radar')
@@ -5215,10 +5293,7 @@ const currentDropScriptCode = computed(() => {
 })
 
 const copyDropScript = () => {
-  if (navigator && navigator.clipboard) {
-    navigator.clipboard.writeText(currentDropScriptCode.value)
-    if (message) message.success('已复制 Godot 4.6 LTS 魔物生态源码到剪贴板！')
-  }
+  copyPageText(currentDropScriptCode.value, '已复制 Godot 4.6 LTS 魔物生态源码到剪贴板！')
 }
 
 const scrollToCrossWorldIndexStudio = () => {
@@ -5736,4 +5811,152 @@ const simCurupiraState = computed(() => {
     white-space: nowrap;
   }
 }
+
+/* 键盘焦点：亮色与暗色模式均保持清晰轮廓 */
+.monsters-page .keyboard-select-card:focus-visible,
+.monsters-page a[href]:focus-visible,
+.monsters-page button:focus-visible,
+.monsters-page select:focus-visible,
+.monsters-page input:focus-visible,
+.monsters-page textarea:focus-visible,
+.monsters-page pre:focus-visible,
+.monsters-page summary:focus-visible,
+.monsters-page .overflow-x-auto:focus-visible,
+.monsters-page :deep(.n-button:focus-visible),
+.monsters-page :deep(.n-switch[role="switch"]:focus-visible),
+.monsters-page :deep(.n-slider-handle:focus-visible),
+.monsters-page :deep(.n-base-selection-label:focus-visible),
+.monsters-page :deep(.n-tabs-tab:focus-visible),
+.monsters-page :deep(.n-radio-button:has(:focus-visible)) {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: light) {
+  .monsters-page .keyboard-select-card:focus-visible,
+  .monsters-page a[href]:focus-visible,
+  .monsters-page button:focus-visible,
+  .monsters-page select:focus-visible,
+  .monsters-page input:focus-visible,
+  .monsters-page textarea:focus-visible,
+  .monsters-page pre:focus-visible,
+  .monsters-page summary:focus-visible,
+  .monsters-page .overflow-x-auto:focus-visible,
+  .monsters-page :deep(.n-button:focus-visible),
+  .monsters-page :deep(.n-switch[role="switch"]:focus-visible),
+  .monsters-page :deep(.n-slider-handle:focus-visible),
+  .monsters-page :deep(.n-base-selection-label:focus-visible),
+  .monsters-page :deep(.n-tabs-tab:focus-visible),
+  .monsters-page :deep(.n-radio-button:has(:focus-visible)) {
+    outline-color: #1d4ed8;
+  }
+}
+
+.monsters-page,
+.monsters-page pre {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.monsters-page h1,
+.monsters-page h2,
+.monsters-page h3 {
+  overflow-wrap: anywhere;
+}
+
+.audit-wrap-row {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 639px) {
+  .audit-wrap-row :deep(.n-button) {
+    max-width: 100%;
+    height: auto;
+    white-space: normal;
+    padding-block: 0.2rem;
+  }
+  .audit-wrap-row :deep(.n-button__content) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monsters-page .keyboard-select-card {
+    transition: none;
+    transform: none;
+  }
+}
+
+.monster-detail-trigger {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.monster-detail-trigger:hover,
+.monster-detail-trigger:focus-visible {
+  text-decoration-color: currentColor;
+}
+.monster-card-drops {
+  overflow-wrap: anywhere;
+}
+.monsters-filter-grid > div {
+  min-width: 0;
+}
+
+/* 详情弹窗限制在视口内，正文独立滚动 */
+.monster-detail-modal {
+  width: calc(100% - 24px);
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.monster-detail-modal :deep(.n-card-content),
+.monster-detail-modal :deep(.n-card__content) {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.monster-detail-modal :deep(.n-card-header__main) {
+  overflow-wrap: anywhere;
+}
+.monster-detail-modal :deep(:focus-visible) {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+
+
+@media (prefers-color-scheme: light) {
+  .monster-detail-modal :deep(:focus-visible) {
+    outline-color: #1d4ed8;
+  }
+  .monsters-page .monster-notice-detail {
+    color: #92400e !important;
+    -webkit-text-fill-color: #92400e !important;
+  }
+}
+
+
+/* 启用中的源码页签使用更深底色，保证白色文字对比度 */
+.monsters-page .studio-src-tabs button.bg-emerald-600[aria-pressed="true"] {
+  background-color: #047857 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
 </style>
