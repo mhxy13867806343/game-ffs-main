@@ -27,7 +27,7 @@
             >
               <span>🗡️</span>
               <span>神兵矩阵与经济架构白皮书 (VOL.05)</span>
-              <span class="text-[10px] opacity-70 group-hover:translate-x-0.5 transition-transform">→</span>
+              <span aria-hidden="true" class="text-[10px] group-hover:translate-x-0.5 transition-transform">→</span>
             </router-link>
             <router-link
               to="/vble/docs/16_TAIL_EXCHANGE"
@@ -35,7 +35,7 @@
             >
               <span>🦊</span>
               <span>极罕尾巴兑换白皮书 (VOL.16)</span>
-              <span class="text-[10px] opacity-70 group-hover:translate-x-0.5 transition-transform">→</span>
+              <span aria-hidden="true" class="text-[10px] group-hover:translate-x-0.5 transition-transform">→</span>
             </router-link>
           </div>
           <div class="mt-3 p-2.5 rounded-lg bg-slate-900/60 border border-slate-700/50 text-xs text-gray-300 max-w-2xl">
@@ -67,7 +67,7 @@
             <template #icon><span>🗡️</span></template>
             VOL.05 超越神兵与主角圣器
           </n-button>
-          <n-button
+          <n-button :aria-pressed="activeTab === 'sealed_relic_breakthrough'"
             type="warning"
             size="medium"
             round
@@ -78,7 +78,7 @@
             <template #icon><span>⚡</span></template>
             太古神兵破限工坊
           </n-button>
-          <n-button
+          <n-button :aria-pressed="activeTab === 'essence_infusion'"
             type="warning"
             size="medium"
             round
@@ -89,7 +89,7 @@
             <template #icon><span>👑</span></template>
             圣遗物灵髓注能工坊
           </n-button>
-          <n-button
+          <n-button :aria-pressed="activeTab === 'rune_infusion'"
             type="warning"
             size="medium"
             round
@@ -100,7 +100,7 @@
             <template #icon><span>🔮</span></template>
             太古符文熔铸工坊
           </n-button>
-          <n-button
+          <n-button :aria-pressed="activeTab === 'relic_forge'"
             type="primary"
             size="medium"
             round
@@ -151,8 +151,8 @@
             🗡️ VOL.05 终焉超越神兵、主角专属传说圣器与 T1~T5 商店价格带 / ECO-C01~05 消歧工坊
           </h2>
         </div>
-        <div class="flex flex-wrap gap-1.5">
-          <button
+        <div role="group" aria-label="VOL.05 神兵与商店资料" class="flex flex-wrap gap-1.5 audit-tab-bar">
+          <button :aria-pressed="vol05EquipTab === 'relics'"
             type="button"
             class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
             :class="vol05EquipTab === 'relics' ? 'bg-amber-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
@@ -160,7 +160,7 @@
           >
             ⚔️ 超越神兵 &amp; 主角专属圣器 (§1.1-§1.2)
           </button>
-          <button
+          <button :aria-pressed="vol05EquipTab === 'shops'"
             type="button"
             class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
             :class="vol05EquipTab === 'shops' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
@@ -212,17 +212,17 @@
 
       <!-- Tab 2: T1~T5 商店价格带 & ECO-C01~05 跨文档消歧 -->
       <div v-else class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
-        <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2 overflow-x-auto">
+        <div tabindex="0" role="region" aria-label="数据表格：阶位 / 代表城镇 / 武器价格带 / 防具价格带" class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2 overflow-x-auto">
           <div class="font-bold text-cyan-300 text-sm">🏪 §5.1 {{ vol05ShopTiers.length }}阶城镇商店价格带 (T1 宁静村 ~ T5 幻影之村黑市)</div>
           <table class="w-full text-left border-collapse text-[11px]">
             <thead>
               <tr class="border-b border-slate-800 text-gray-400">
-                <th class="py-1.5 pr-2">阶位</th>
-                <th class="py-1.5 px-2">代表城镇</th>
-                <th class="py-1.5 px-2">武器价格带</th>
-                <th class="py-1.5 px-2">防具价格带</th>
-                <th class="py-1.5 px-2">魔法价格带</th>
-                <th class="py-1.5 pl-2">常备消耗品规则</th>
+                <th scope="col" class="py-1.5 pr-2">阶位</th>
+                <th scope="col" class="py-1.5 px-2">代表城镇</th>
+                <th scope="col" class="py-1.5 px-2">武器价格带</th>
+                <th scope="col" class="py-1.5 px-2">防具价格带</th>
+                <th scope="col" class="py-1.5 px-2">魔法价格带</th>
+                <th scope="col" class="py-1.5 pl-2">常备消耗品规则</th>
               </tr>
             </thead>
             <tbody>
@@ -271,7 +271,7 @@
           </div>
         </div>
         <div class="font-bold text-amber-200">§1 石板与神兵解封关系图（原文照录）</div>
-        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol05-sealed-graph>graph TD
+        <pre tabindex="0" role="region" aria-label="四大远古石板解封关系图" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol05-sealed-graph>graph TD
     Tablets["四大远古石板 (Four Ancient Tablets)"]
     Tablets --&gt; T1["石板一：古代金字塔 (Pyramid)&lt;br/&gt;守护神兽：梅露吉奴"]
     Tablets --&gt; T2["石板二：孤岛神殿 (Island Shrine)&lt;br/&gt;守护神兽：温迪戈"]
@@ -291,21 +291,21 @@
     Seals --&gt; W10["法师之袍 (Sage's Robe) - 全异常抗性与咏唱加速"]
     Seals --&gt; W11["防火之盾 (Aegis Shield) - 33% 概率格挡一切魔法伤害"]
     Seals --&gt; W12["天王之剑 (Brave Blade) - 随零逃跑场次攻击力线性提升至 150"]</pre>
-        <div class="text-[10px] text-gray-500">上方为 §1 关系图的 mermaid 源码照录。</div>
-        <div class="text-[10px] text-gray-500">§1 原文展示。不裁定 ECO-C05 的 W11 英文名，也不把此处与《16_TAIL_EXCHANGE.md》的石板名称用字差异抹平。</div>
+        <div class="text-[10px] text-gray-400">上方为 §1 关系图的 mermaid 源码照录。</div>
+        <div class="text-[10px] text-gray-400">§1 原文展示。不裁定 ECO-C05 的 W11 英文名，也不把此处与《16_TAIL_EXCHANGE.md》的石板名称用字差异抹平。</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-purple-500/30 space-y-2 text-xs" data-vol05-relics>
         <div class="font-bold text-purple-300 text-sm">🗡️ §1.1 终焉超越神兵系列（原文展示）</div>
         <div class="text-gray-300">超越十二封印神兵之上、由虚无次元深渊超神守护的至高武器矩阵：</div>
-        <div class="overflow-x-auto max-h-72 overflow-y-auto">
+        <div tabindex="0" role="region" aria-label="数据表格：神器全名 / 武器类别 / 核心获取途径 / 守护兽 / 面板攻击与加成" class="overflow-x-auto max-h-72 overflow-y-auto">
           <table class="w-full text-left border-collapse text-[11px]">
             <thead>
               <tr class="text-purple-200 border-b border-slate-700 sticky top-0 bg-slate-950">
-                <th class="py-1 pr-2">神器全名</th>
-                <th class="py-1 pr-2">武器类别</th>
-                <th class="py-1 pr-2">核心获取途径 / 守护兽</th>
-                <th class="py-1 pr-2">面板攻击与加成</th>
-                <th class="py-1">专属特殊机制与实战特效</th>
+                <th scope="col" class="py-1 pr-2">神器全名</th>
+                <th scope="col" class="py-1 pr-2">武器类别</th>
+                <th scope="col" class="py-1 pr-2">核心获取途径 / 守护兽</th>
+                <th scope="col" class="py-1 pr-2">面板攻击与加成</th>
+                <th scope="col" class="py-1">专属特殊机制与实战特效</th>
               </tr>
             </thead>
             <tbody>
@@ -347,19 +347,19 @@
             </tbody>
           </table>
         </div>
-        <div class="text-[10px] text-gray-500">按 VOL.05 §1.1 原文展示；不关闭 ECO-C01～C04 / WLD-C02。</div>
+        <div class="text-[10px] text-gray-400">按 VOL.05 §1.1 原文展示；不关闭 ECO-C01～C04 / WLD-C02。</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-rose-500/30 space-y-2 text-xs" data-vol05-personal>
         <div class="font-bold text-rose-300 text-sm">⚔️ §1.2 五大主角个人专属传说神兵（原文展示）</div>
-        <div class="overflow-x-auto">
+        <div tabindex="0" role="region" aria-label="数据表格：对应主角 / 专属神兵名 / 类别 / 试炼地宫" class="overflow-x-auto">
           <table class="m-scroll-table w-full text-left border-collapse text-[11px]">
             <thead>
               <tr class="text-rose-200 border-b border-slate-700">
-                <th class="py-1 pr-2">对应主角</th>
-                <th class="py-1 pr-2">专属神兵名</th>
-                <th class="py-1 pr-2">类别</th>
-                <th class="py-1 pr-2">试炼地宫</th>
-                <th class="py-1">专属战斗共鸣与极意</th>
+                <th scope="col" class="py-1 pr-2">对应主角</th>
+                <th scope="col" class="py-1 pr-2">专属神兵名</th>
+                <th scope="col" class="py-1 pr-2">类别</th>
+                <th scope="col" class="py-1 pr-2">试炼地宫</th>
+                <th scope="col" class="py-1">专属战斗共鸣与极意</th>
               </tr>
             </thead>
             <tbody>
@@ -401,20 +401,20 @@
             </tbody>
           </table>
         </div>
-        <div class="text-[10px] text-gray-500">按 VOL.05 §1.2 原文展示；WLD-C02 命名与 ECO-C01 / C02 仍未裁定，不能把展示页签当成已统一。</div>
+        <div class="text-[10px] text-gray-400">按 VOL.05 §1.2 原文展示；WLD-C02 命名与 ECO-C01 / C02 仍未裁定，不能把展示页签当成已统一。</div>
         <div class="text-gray-400 italic">官网神兵矩阵页对 §1.1 / §1.2 的展示对照见本卷 §10。那是卡片陈列，不是战斗或掉落运行时。WLD-C02 命名与 ECO-C01 / C02 仍未裁定，不能把展示页签当成已统一。</div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol05-consistency-acceptance>
         <div class="font-bold text-lime-300 text-sm">⚖️ VOL.05 §7 跨文档一致性待裁定清单与 §8 验收标准（原文展示）</div>
         <div class="font-bold text-lime-200 text-[11px]">§7 跨文档一致性待裁定清单</div>
-        <div class="overflow-x-auto">
+        <div tabindex="0" role="region" aria-label="数据表格：编号 / 冲突点 / 位置 A / 位置 B" class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-[11px]">
             <thead>
               <tr class="text-lime-200 border-b border-slate-700">
-                <th class="py-1 pr-2">编号</th>
-                <th class="py-1 pr-2">冲突点</th>
-                <th class="py-1 pr-2">位置 A</th>
-                <th class="py-1 pr-2">位置 B</th>
-                <th class="py-1 pr-2">建议</th>
+                <th scope="col" class="py-1 pr-2">编号</th>
+                <th scope="col" class="py-1 pr-2">冲突点</th>
+                <th scope="col" class="py-1 pr-2">位置 A</th>
+                <th scope="col" class="py-1 pr-2">位置 B</th>
+                <th scope="col" class="py-1 pr-2">建议</th>
               </tr>
             </thead>
             <tbody>
@@ -458,13 +458,13 @@
         </div>
         <div class="text-gray-400 italic">官网消歧展示对照见本卷 §10。页签上的「resolution」是把本节「建议」及部分台上自拟口径拿来陈列，不是已裁定；ECO-C01～05 与 ECO-AC-06 仍按本节与 §8 处理。禁忌调合双源对照仍见 §9，此处不重复配方表。</div>
         <div class="font-bold text-lime-200 text-[11px]">§8 验收标准</div>
-        <div class="overflow-x-auto">
+        <div tabindex="0" role="region" aria-label="数据表格：编号 / 验收项 / 判定方式" class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-[11px]">
             <thead>
               <tr class="text-lime-200 border-b border-slate-700">
-                <th class="py-1 pr-2">编号</th>
-                <th class="py-1 pr-2">验收项</th>
-                <th class="py-1 pr-2">判定方式</th>
+                <th scope="col" class="py-1 pr-2">编号</th>
+                <th scope="col" class="py-1 pr-2">验收项</th>
+                <th scope="col" class="py-1 pr-2">判定方式</th>
               </tr>
             </thead>
             <tbody>
@@ -501,7 +501,7 @@
             </tbody>
           </table>
         </div>
-        <div class="text-[10px] text-gray-500">按 VOL.05 §7 / §8 原文展示；ECO-C01～C05 仍待裁定，本表只陈列冲突与文档建议；ECO-AC-01～06 是验收清单，展示不代表已通过。</div>
+        <div class="text-[10px] text-gray-400">按 VOL.05 §7 / §8 原文展示；ECO-C01～C05 仍待裁定，本表只陈列冲突与文档建议；ECO-AC-01～06 是验收清单，展示不代表已通过。</div>
       </div>
       </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol05-portal-section10-original>
@@ -512,8 +512,8 @@
             <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/EquipmentView.vue（vol05SuperbossRelics / vol05ProtagonistWeapons / vol05ShopTiers / vol05Disambiguations）</li>
           </ul>
           <div class="font-bold text-cyan-100 text-[11px]">10.1 已实现（官网展示）</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+          <div tabindex="0" role="region" aria-label="数据表格：合同 / 官网行为 / 说明" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">合同</th><th scope="col" class="py-1 pr-2">官网行为</th><th scope="col" class="py-1 pr-2">说明</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§1.1 五件超越神兵</td><td class="py-1 pr-2">名称、攻击/防御数值、获取途径与机制摘要与表一致（如 Ragnarok ATK+180、「·改」ATK+200、杖 +175、铠 DEF+75 / MDEF+60、正宗 +168）</td><td class="py-1 pr-2">正宗先制条多写了「甚至先于神龙大海啸」，并把「使用指令」写成「使用道具指令」。这些是台上措辞，不是对 §1.1 的改写。现已把正宗先制条改回 §1.1 原文：「战斗先制先攻特权：装备者在任何战斗中必定开局最先行动（ATB 满格先手）；使用指令自动施放【急速 (Haste)】。」</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§1.2 五件专属神兵</td><td class="py-1 pr-2">晨辉圣剑、终焉诸神之黄昏、泰空神盾、全知贤者之杖、龙王极枪的类别、试炼地宫与共鸣摘要可对上</td><td class="py-1 pr-2">昼隐试炼地宫写作「密西迪亚大魔道院」，§1.2 原文是「米西迪亚大魔道院」，只照录差异，不改名。同页下方另有「诸神之黄昏」展台，不属于本工坊</td></tr>
@@ -524,8 +524,8 @@
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">10.2 ECO-C01～05：展示建议，不是已裁定</div>
           <div class="text-gray-300 leading-relaxed">页签标题作「消歧规范」，字段名为 resolution，容易被读成已经结案。下列对照必须以 §7 原文为准，<strong class="text-gray-100">全部仍待策划裁定</strong>（ECO-AC-06 要求全部关闭前不发布经济数值版本）。</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">台上 resolution 在做什么</th><th class="py-1 pr-2">不得误读为</th></tr></thead>
+          <div tabindex="0" role="region" aria-label="数据表格：编号 / 台上 resolution 在做什么 / 不得误读为" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">编号</th><th scope="col" class="py-1 pr-2">台上 resolution 在做什么</th><th scope="col" class="py-1 pr-2">不得误读为</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-C01</td><td class="py-1 pr-2">复述 §7「建议」：通用 Ragnarok +180 与纳哈特专属「·改」+200 拆成两件</td><td class="py-1 pr-2">已经完成命名统一。§1.2 纳哈特行仍写 终焉诸神之黄昏 (Ragnarok)</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-C02</td><td class="py-1 pr-2">写成「试炼态 +40%，完成 49 层「·改」后升格 +50%」；专属卡也写「40%～50%」</td><td class="py-1 pr-2"><strong class="text-gray-100">该升格路径只存在于推演台</strong>。§7 的建议只是「统一为一个数值」，白皮书没有这条升级链</td></tr>
@@ -535,8 +535,8 @@
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">10.3 未纳入或不得误读</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+          <div tabindex="0" role="region" aria-label="数据表格：对象 / 出处 / 当前状态" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">对象</th><th scope="col" class="py-1 pr-2">出处</th><th scope="col" class="py-1 pr-2">当前状态</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">十二封印神兵 W1～W12 解封</td><td class="py-1 pr-2">§1 正文</td><td class="py-1 pr-2">本工坊不覆盖。现于神兵矩阵工坊末尾按 §1 原文加展示：封印之城库扎、四大远古石板与守护神兽、解封祭坛，以及 W1～W12 的名称与效果。现于同页按 §1.1 / §1.2 原文加终焉超越神兵五件表与五大主角专属神兵表；W11 仍写 §1 的「防火之盾 (Aegis Shield)」，不采用台上拟名；只是原文展示，不是解封交互；现于 §1 展示末尾按 §1 原文照录石板与神兵解封关系图的 mermaid 源码</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">BaseGold、回购、掷金击</td><td class="py-1 pr-2">§5.2 / §5.3 / §6</td><td class="py-1 pr-2">神兵矩阵工坊不覆盖。掷金击与 50% 回购测算、BaseGold 五档与招财猫倍率不叠加演示见本卷 <strong class="text-gray-100">§11</strong>（经济页）</td></tr>
@@ -544,15 +544,15 @@
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">10.4 门户展示验收对照</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网神兵矩阵工坊，不是引擎，亦不关闭 §7）</th></tr></thead>
+          <div tabindex="0" role="region" aria-label="数据表格：编号 / 验收项 / 判定方式（针对官网神兵矩阵工坊，不是引擎，亦不关闭 §7）" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">编号</th><th scope="col" class="py-1 pr-2">验收项</th><th scope="col" class="py-1 pr-2">判定方式（针对官网神兵矩阵工坊，不是引擎，亦不关闭 §7）</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-PORTAL-07</td><td class="py-1 pr-2">五件超越神兵与五件专属的名称、关键数值可对上 §1.1 / §1.2</td><td class="py-1 pr-2">可见 Ragnarok +180、「·改」+200、杖 +175、铠 75/60、正宗 +168，以及五件专属名称</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-PORTAL-08</td><td class="py-1 pr-2">T1～T5 武器/防具/魔法价格带与 §5.1 一致</td><td class="py-1 pr-2">五阶三列上下限相符（含魔法：T1 100～300 … T5 20,000～60,000）</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-PORTAL-09</td><td class="py-1 pr-2">消歧页仍是待裁定清单</td><td class="py-1 pr-2">五项都在，且不能把 C02 升格链或 C05 Flame/Aegis Ward 当成已通过的裁定</td></tr>
             </tbody>
           </table></div>
-        <div class="text-[10px] text-gray-500">按 VOL.05 §10 原文照录；门户对照说明，展示不代表验收已通过。ECO-C01～C04 仍待裁定。</div>
+        <div class="text-[10px] text-gray-400">按 VOL.05 §10 原文照录；门户对照说明，展示不代表验收已通过。ECO-C01～C04 仍待裁定。</div>
       </div>
     </div>
 
@@ -587,7 +587,7 @@
           <p class="text-[11px] text-gray-400">
             包含诸神之黄昏 (圣剑)、诸神之杖 (法系1.5倍穿甲)、诸神之铠 (全属性吸收免控)
           </p>
-          <n-button size="small" type="warning" secondary @click="selectedCategory = 'ragnarok'">
+          <n-button :aria-pressed="selectedCategory === 'ragnarok'" size="small" type="warning" secondary @click="selectedCategory = 'ragnarok'">
             筛选诸神系列装备
           </n-button>
         </div>
@@ -595,8 +595,8 @@
     </div>
 
     <!-- 模式切换标签页 -->
-    <div class="flex items-center gap-2 border-b border-slate-800 pb-2 overflow-x-auto scrollbar-none">
-      <button
+    <div role="group" aria-label="神兵矩阵功能" class="flex items-center gap-2 border-b border-slate-800 pb-2 overflow-x-auto scrollbar-none equipment-main-tabs audit-tab-bar">
+      <button :aria-pressed="activeTab === tab.key"
         v-for="tab in tabList"
         :key="tab.key"
         type="button"
@@ -620,7 +620,7 @@
     <!-- 1. 神兵全图鉴矩阵 -->
     <div v-if="activeTab === 'catalog'" class="space-y-6">
       <!-- 过滤器与搜索栏 -->
-      <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-900/60 p-3.5 rounded-xl border border-slate-800">
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-900/60 p-3.5 rounded-xl border border-slate-800 audit-wrap-row">
         <div class="flex flex-wrap gap-1.5" role="group" aria-label="神兵分类">
           <n-button
             v-for="cat in categories"
@@ -658,10 +658,10 @@
           :class="{ 'border-amber-500/60! shadow-[0_0_20px_rgba(245,158,11,0.2)] bg-gradient-to-b from-[#181a2e] to-[#121626]': eq.name.includes('诸神') }"
         >
           <template #header>
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between audit-wrap-row">
               <div class="flex items-center gap-1.5 overflow-hidden">
                 <span v-if="eq.name.includes('诸神')" class="text-amber-400 text-sm">👑</span>
-                <span class="text-base font-bold text-amber-300 truncate">{{ eq.name }}</span>
+                <span class="text-base font-bold text-amber-300 truncate equipment-card-name">{{ eq.name }}</span>
               </div>
               <n-tag size="tiny" :type="eq.name.includes('诸神') ? 'error' : 'warning'">{{ eq.type }}</n-tag>
             </div>
@@ -711,7 +711,7 @@
           分类：{{ categories.find(c => c.id === selectedCategory)?.name || '全部神兵' }}；关键词：{{ searchQuery.trim() || '未设置' }}。请调整分类或关键词后重试。
         </p>
         <div class="flex flex-wrap justify-center gap-3 mt-4">
-          <n-button size="small" type="primary" secondary @click="selectedCategory = 'all'; searchQuery = ''">重置筛选</n-button>
+          <n-button size="small" type="primary" secondary @click="resetEquipmentFilters">重置筛选</n-button>
         </div>
       </div>
     </div>
@@ -792,9 +792,9 @@
 
             <!-- 乱打战技模式 -->
             <div class="space-y-1 pt-2 border-t border-slate-800">
-              <label class="text-xs text-gray-300 font-semibold">攻击姿态 / 战技:</label>
-              <div class="grid grid-cols-2 gap-2 mt-1">
-                <button
+              <span class="block text-xs text-gray-300 font-semibold">攻击姿态 / 战技:</span>
+              <div role="group" aria-label="攻击姿态 / 战技" class="grid grid-cols-2 gap-2 mt-1 audit-tab-bar">
+                <button :aria-pressed="dwState.stance === 'normal'"
                   type="button"
                   class="p-2 rounded-lg text-xs font-semibold border transition-all text-center"
                   :class="dwState.stance === 'normal'
@@ -804,7 +804,7 @@
                 >
                   双刀常规普攻 (2连)
                 </button>
-                <button
+                <button :aria-pressed="dwState.stance === 'rapid_fire'"
                   type="button"
                   class="p-2 rounded-lg text-xs font-semibold border transition-all text-center"
                   :class="dwState.stance === 'rapid_fire'
@@ -823,7 +823,7 @@
                 <span class="text-gray-300">角色力量 (STR):</span>
                 <span class="font-mono text-amber-400 font-bold">{{ dwStr }} 点</span>
               </div>
-              <n-slider v-model:value="dwStr" :min="10" :max="120" :step="5" />
+              <n-slider id="equipment-dw-str" name="equipment-dw-str" v-control-id v-control-label="'角色力量 (STR)'" v-model:value="dwStr" :min="10" :max="120" :step="5" />
             </div>
 
             <!-- 目标首领与防御 -->
@@ -849,7 +849,7 @@
                 <span class="text-gray-300">敌方基础护甲 (DEF):</span>
                 <span class="font-mono text-cyan-400 font-bold">{{ dwTargetDef }} 点</span>
               </div>
-              <n-slider v-model:value="dwTargetDef" :min="0" :max="200" :step="10" />
+              <n-slider id="equipment-dw-target-def" name="equipment-dw-target-def" v-control-id v-control-label="'敌方基础护甲 (DEF)'" v-model:value="dwTargetDef" :min="0" :max="200" :step="10" />
             </div>
           </div>
 
@@ -859,17 +859,17 @@
               <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
                 <div class="text-xs text-gray-400">单轮攻击总段数</div>
                 <div class="text-2xl font-black text-amber-400 font-mono mt-1">{{ dwTotalHits }} 击</div>
-                <div class="text-[10px] text-gray-500 mt-0.5">{{ dwState.stance === 'rapid_fire' ? '8 段连续穿刺' : '主副双刀斩' }}</div>
+                <div class="text-[10px] text-gray-400 mt-0.5">{{ dwState.stance === 'rapid_fire' ? '8 段连续穿刺' : '主副双刀斩' }}</div>
               </div>
               <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
                 <div class="text-xs text-gray-400">右手单发伤害</div>
                 <div class="text-2xl font-black text-cyan-400 font-mono mt-1">{{ dwMainHandHitDmg }}</div>
-                <div class="text-[10px] text-gray-500 mt-0.5">主手武器面板</div>
+                <div class="text-[10px] text-gray-400 mt-0.5">主手武器面板</div>
               </div>
               <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
                 <div class="text-xs text-gray-400">左手单发伤害</div>
                 <div class="text-2xl font-black text-cyan-400 font-mono mt-1">{{ dwOffHandHitDmg }}</div>
-                <div class="text-[10px] text-gray-500 mt-0.5">副手武器面板</div>
+                <div class="text-[10px] text-gray-400 mt-0.5">副手武器面板</div>
               </div>
               <div class="p-3.5 rounded-xl bg-slate-950/80 border border-amber-500/30 text-center bg-amber-950/20">
                 <div class="text-xs text-amber-300">预期总爆发伤害</div>
@@ -887,7 +887,7 @@
                 <n-tag size="tiny" type="success">严格还原实机算法</n-tag>
               </div>
 
-              <div class="space-y-2 text-xs font-mono text-gray-300 bg-slate-900/60 p-3 rounded-lg border border-slate-800">
+              <div tabindex="0" role="region" aria-label="二刀流伤害计算公式" class="space-y-2 text-xs font-mono text-gray-300 bg-slate-900/60 p-3 rounded-lg border border-slate-800 audit-formula">
                 <div>▸ 主手单发: (力{{ dwStr }}/2 + 武器攻{{ currentMainW.atk }}) × 基础倍率{{ dwMultiplier }} - (护甲{{ effectiveDef }} × 0.5) = {{ dwMainHandHitDmg }}</div>
                 <div>▸ 副手单发: (力{{ dwStr }}/2 + 武器攻{{ currentOffW.atk }}) × 基础倍率{{ dwMultiplier }} - (护甲{{ effectiveDef }} × 0.5) = {{ dwOffHandHitDmg }}</div>
                 <div v-if="dwState.spellblade !== 'none'" class="text-cyan-300">▸ 魔法剑附魔加成: {{ spellbladeDesc }}</div>
@@ -903,12 +903,12 @@
                 <div class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
                   <span>⚡</span> 8连击乱打实机时钟出招流演练
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 audit-wrap-row">
                   <n-button size="tiny" type="primary" secondary round class="font-bold" :loading="isSimulatingHits" @click="runRapidFireSimulation">
                     ⚔️ 触发乱打连续攻击
                   </n-button>
                   <n-button size="tiny" secondary round @click="copyDualWieldReport">
-                    📋 导出伤害报告
+                    {{ copiedActions.dual ? '✓ 已复制报告' : '📋 导出伤害报告' }}
                   </n-button>
                 </div>
               </div>
@@ -922,7 +922,7 @@
                   :class="{ 'border-amber-500/50 bg-amber-950/20': hit.isCrit }"
                 >
                   <span class="text-gray-400">#{{ idx + 1 }} {{ hit.hand === 'main' ? '右手' : '左手' }}</span>
-                  <span class="font-bold" :class="hit.isCrit ? 'text-amber-400 animate-pulse' : 'text-cyan-300'">
+                  <span class="font-bold" :class="hit.isCrit ? 'text-amber-400' : 'text-cyan-300'">
                     {{ hit.dmg }} {{ hit.isCrit ? '★' : '' }}
                   </span>
                 </div>
@@ -984,7 +984,7 @@
             </div>
 
             <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs">
-              <span class="text-gray-500 font-mono text-[11px]">封印之城 库扎</span>
+              <span class="text-gray-400 font-mono text-[11px]">封印之城 库扎</span>
               <n-tag size="tiny" type="warning" round strong>太古圣遗物</n-tag>
             </div>
           </div>
@@ -1114,7 +1114,7 @@
                   <span>精炼突破阶位 (Overlimit Level):</span>
                   <span class="font-mono text-amber-400 font-bold text-sm">+{{ overlimitLevel }} 阶</span>
                 </div>
-                <n-slider v-model:value="overlimitLevel" :min="0" :max="10" :step="1" />
+                <n-slider id="equipment-overlimit-level" name="equipment-overlimit-level" v-control-id v-control-label="'精炼突破阶位 (Overlimit Level)'" v-model:value="overlimitLevel" :min="0" :max="10" :step="1" />
               </div>
 
               <!-- 附魔宝石选择 -->
@@ -1139,7 +1139,7 @@
                   <span>暴击伤害加权倍率:</span>
                   <span class="font-mono text-cyan-400 font-bold">{{ critMultiplier.toFixed(1) }}x</span>
                 </div>
-                <n-slider v-model:value="critMultiplier" :min="1.5" :max="3.5" :step="0.1" />
+                <n-slider id="equipment-crit-multiplier" name="equipment-crit-multiplier" v-control-id v-control-label="'暴击伤害加权倍率'" v-model:value="critMultiplier" :min="1.5" :max="3.5" :step="0.1" />
               </div>
 
               <div>
@@ -1147,7 +1147,7 @@
                   <span>真实穿甲率 (Armor Pierce):</span>
                   <span class="font-mono text-emerald-400 font-bold">{{ armorPierceRate }}%</span>
                 </div>
-                <n-slider v-model:value="armorPierceRate" :min="0" :max="100" :step="5" />
+                <n-slider id="equipment-armor-pierce-rate" name="equipment-armor-pierce-rate" v-control-id v-control-label="'真实穿甲率 (Armor Pierce)'" v-model:value="armorPierceRate" :min="0" :max="100" :step="5" />
               </div>
 
               <!-- 最终实机面板指标卡 -->
@@ -1251,7 +1251,7 @@
             </p>
           </div>
 
-          <div class="flex items-center gap-2 shrink-0">
+          <div class="flex items-center gap-2 shrink-0 audit-wrap-row">
             <n-button
               type="primary"
               size="small"
@@ -1278,10 +1278,10 @@
 
         <!-- 铭文预设 Presets ({{ runeInscriptions.length }}) -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div
+          <div role="button" tabindex="0" :aria-pressed="selectedRuneInscriptionId === inscription.id" @keydown.enter.self.prevent="applyRuneInscription(inscription.id)" @keydown.space.self.prevent="applyRuneInscription(inscription.id)"
             v-for="inscription in runeInscriptions"
             :key="inscription.id"
-            class="p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between"
+            class="p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between keyboard-select-card"
             :class="selectedRuneInscriptionId === inscription.id
               ? 'bg-amber-950/40 border-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.25)]'
               : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'"
@@ -1320,7 +1320,7 @@
                     transform: `scale(${1 + voidCatalyst * 0.05})`
                   }"
                 ></div>
-                <svg class="w-60 h-60 opacity-60 animate-[spin_35s_linear_infinite]" viewBox="0 0 200 200">
+                <svg aria-hidden="true" class="w-60 h-60 opacity-60 animate-[spin_35s_linear_infinite]" viewBox="0 0 200 200">
                   <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(245,158,11,0.4)" stroke-width="1.5" stroke-dasharray="6 3" />
                   <circle cx="100" cy="100" r="72" fill="none" stroke="rgba(168,85,247,0.4)" stroke-width="1" />
                   <rect x="50" y="50" width="100" height="100" fill="none" stroke="rgba(6,182,212,0.5)" stroke-width="1.5" transform="rotate(45 100 100)" />
@@ -1330,9 +1330,9 @@
               </div>
 
               <!-- 顶部状态指示灯与采样模式 -->
-              <div class="relative z-10 flex items-center justify-between text-xs">
+              <div class="relative z-10 flex items-center justify-between text-xs audit-wrap-row">
                 <div class="flex items-center gap-2">
-                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+                  <span aria-hidden="true" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
                   <span class="font-mono text-amber-300 font-bold">RUNE INFUSION ACTIVE</span>
                   <span class="text-gray-400 font-mono text-[10px]">| {{ forgeTemperature }}°C</span>
                 </div>
@@ -1363,22 +1363,22 @@
               <div class="p-3 rounded-lg bg-slate-950/70 border border-slate-800">
                 <div class="text-[10px] text-gray-400">熔铸最终攻击力</div>
                 <div class="font-mono text-amber-400 font-bold text-sm mt-0.5">{{ runeMetrics.finalAtk }} Atk</div>
-                <div class="text-[9px] text-gray-500 mt-0.5">基础 + 符文能级</div>
+                <div class="text-[9px] text-gray-400 mt-0.5">基础 + 符文能级</div>
               </div>
               <div class="p-3 rounded-lg bg-slate-950/70 border border-slate-800">
                 <div class="text-[10px] text-gray-400">词缀综合评分</div>
                 <div class="font-mono text-cyan-400 font-bold text-sm mt-0.5">{{ runeMetrics.affixScore }}</div>
-                <div class="text-[9px] text-gray-500 mt-0.5">神兵 Gear Score</div>
+                <div class="text-[9px] text-gray-400 mt-0.5">神兵 Gear Score</div>
               </div>
               <div class="p-3 rounded-lg bg-slate-950/70 border border-slate-800">
                 <div class="text-[10px] text-gray-400">热应力安全余量</div>
                 <div class="font-mono text-emerald-400 font-bold text-sm mt-0.5">{{ runeMetrics.safetyMargin }}%</div>
-                <div class="text-[9px] text-gray-500 mt-0.5">晶格防崩塌稳态</div>
+                <div class="text-[9px] text-gray-400 mt-0.5">晶格防崩塌稳态</div>
               </div>
               <div class="p-3 rounded-lg bg-slate-950/70 border border-slate-800">
                 <div class="text-[10px] text-gray-400">熔炼精炼评级</div>
                 <div class="font-mono text-purple-400 font-bold text-xs mt-0.5 truncate">{{ runeMetrics.rating }}</div>
-                <div class="text-[9px] text-gray-500 mt-0.5">太古封印铭刻</div>
+                <div class="text-[9px] text-gray-400 mt-0.5">太古封印铭刻</div>
               </div>
             </div>
 
@@ -1388,9 +1388,9 @@
                 <span class="flex items-center gap-1.5 text-amber-300 font-bold">
                   <span>💻</span> 符文熔铸与词缀萃取日志 (Rune Infusion Terminal)
                 </span>
-                <span class="text-[10px] text-gray-500">晶格自适应: 实时同步</span>
+                <span class="text-[10px] text-gray-400">晶格自适应: 实时同步</span>
               </div>
-              <div class="space-y-1 text-[11px] text-gray-300 max-h-28 overflow-y-auto custom-scrollbar">
+              <div tabindex="0" role="region" aria-label="符文熔铸日志" class="space-y-1 text-[11px] text-gray-300 max-h-28 overflow-y-auto custom-scrollbar">
                 <div v-for="(log, idx) in runeSimulationLogs" :key="idx" class="flex items-start gap-1.5">
                   <span class="text-amber-500 select-none">&gt;</span>
                   <span :class="log.includes('完成') || log.includes('成功') ? 'text-emerald-400' : 'text-gray-300'">{{ log }}</span>
@@ -1420,8 +1420,8 @@
                 <span>符文共鸣能级 (Rune Energy Level):</span>
                 <span class="font-mono text-amber-400 font-bold">{{ runeEnergyLevel }} 卢恩</span>
               </div>
-              <n-slider v-model:value="runeEnergyLevel" :min="100" :max="999" :step="5" />
-              <div class="flex justify-between text-[9px] text-gray-500">
+              <n-slider id="equipment-rune-energy-level" name="equipment-rune-energy-level" v-control-id v-control-label="'符文共鸣能级 (Rune Energy Level)'" v-model:value="runeEnergyLevel" :min="100" :max="999" :step="5" />
+              <div class="flex justify-between text-[9px] text-gray-400">
                 <span>100 基础符文</span>
                 <span>550 远古以太</span>
                 <span>999 创世神威</span>
@@ -1434,7 +1434,7 @@
                 <span>词缀萃取纯度 (Affix Purity):</span>
                 <span class="font-mono text-cyan-400 font-bold">{{ affixPurity }}%</span>
               </div>
-              <n-slider v-model:value="affixPurity" :min="50" :max="100" :step="1" />
+              <n-slider id="equipment-affix-purity" name="equipment-affix-purity" v-control-id v-control-label="'词缀萃取纯度 (Affix Purity)'" v-model:value="affixPurity" :min="50" :max="100" :step="1" />
             </div>
 
             <!-- 晶石熔铸温度 -->
@@ -1443,7 +1443,7 @@
                 <span>晶石熔铸温度 (Forge Temperature):</span>
                 <span class="font-mono text-rose-400 font-bold">{{ forgeTemperature }} °C</span>
               </div>
-              <n-slider v-model:value="forgeTemperature" :min="800" :max="2400" :step="20" />
+              <n-slider id="equipment-forge-temperature" name="equipment-forge-temperature" v-control-id v-control-label="'晶石熔铸温度 (Forge Temperature)'" v-model:value="forgeTemperature" :min="800" :max="2400" :step="20" />
             </div>
 
             <!-- 虚空催化剂注入量 -->
@@ -1452,22 +1452,22 @@
                 <span>虚空催化剂注入量 (Void Catalyst Dosage):</span>
                 <span class="font-mono text-purple-400 font-bold">{{ voidCatalyst.toFixed(1) }} ml</span>
               </div>
-              <n-slider v-model:value="voidCatalyst" :min="0.0" :max="10.0" :step="0.1" />
+              <n-slider id="equipment-void-catalyst" name="equipment-void-catalyst" v-control-id v-control-label="'虚空催化剂注入量 (Void Catalyst Dosage)'" v-model:value="voidCatalyst" :min="0.0" :max="10.0" :step="0.1" />
             </div>
 
             <!-- 特性开关组 -->
             <div class="pt-2 border-t border-slate-800 space-y-2 text-xs">
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">开启【太古原始词缀固化锁 (Affix Lock)】:</span>
-                <n-switch v-model:value="enableAncientAffixLock" size="small" />
+                <n-switch id="equipment-enable-ancient-affix-lock" name="equipment-enable-ancient-affix-lock" v-control-id aria-label="开启【太古原始词缀固化锁 (Affix Lock)】" v-model:value="enableAncientAffixLock" size="small" />
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">开启【超导以太晶格退火 (Cryo Annealing)】:</span>
-                <n-switch v-model:value="enableSuperconductingMatrix" size="small" />
+                <n-switch id="equipment-enable-superconducting-matrix" name="equipment-enable-superconducting-matrix" v-control-id aria-label="开启【超导以太晶格退火 (Cryo Annealing)】" v-model:value="enableSuperconductingMatrix" size="small" />
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">开启【超限词缀基因激变 (Mutation)】:</span>
-                <n-switch v-model:value="enableOverlimitExtraction" size="small" />
+                <n-switch id="equipment-enable-overlimit-extraction" name="equipment-enable-overlimit-extraction" v-control-id aria-label="开启【超限词缀基因激变 (Mutation)】" v-model:value="enableOverlimitExtraction" size="small" />
               </div>
             </div>
 
@@ -1513,10 +1513,10 @@
 
         <!-- 圣遗物神格流派选择卡 -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div
+          <div role="button" tabindex="0" :aria-pressed="selectedEssenceId === arch.id" @keydown.enter.self.prevent="selectedEssenceId = arch.id" @keydown.space.self.prevent="selectedEssenceId = arch.id"
             v-for="arch in essenceArchetypes"
             :key="arch.id"
-            class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
+            class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden keyboard-select-card"
             :class="selectedEssenceId === arch.id
               ? 'bg-amber-950/50 border-amber-400 shadow-[0_0_18px_rgba(245,158,11,0.3)] ring-1 ring-amber-400/50'
               : 'bg-slate-900/80 border-slate-800 hover:border-slate-700 hover:bg-slate-850'"
@@ -1563,14 +1563,14 @@
                 </span>
                 <span class="font-mono text-cyan-400 font-bold">{{ essenceDepth }}%</span>
               </div>
-              <n-slider
+              <n-slider id="equipment-essence-depth" name="equipment-essence-depth" v-control-id v-control-label="'灵髓浸润深度 (Essence Depth)'"
                 v-model:value="essenceDepth"
                 :min="10"
                 :max="100"
                 :step="5"
                 :tooltip="false"
               />
-              <div class="flex justify-between text-[10px] text-gray-500 font-mono">
+              <div class="flex justify-between text-[10px] text-gray-400 font-mono">
                 <span>10% (表层附着)</span>
                 <span>55% (晶格交融)</span>
                 <span>100% (神核始源同化)</span>
@@ -1585,14 +1585,14 @@
                 </span>
                 <span class="font-mono text-amber-400 font-bold">{{ resonanceHertz }} Hz</span>
               </div>
-              <n-slider
+              <n-slider id="equipment-resonance-hertz" name="equipment-resonance-hertz" v-control-id v-control-label="'神性共鸣频率 (Resonance Hertz)'"
                 v-model:value="resonanceHertz"
                 :min="100"
                 :max="999"
                 :step="10"
                 :tooltip="false"
               />
-              <div class="flex justify-between text-[10px] text-gray-500 font-mono">
+              <div class="flex justify-between text-[10px] text-gray-400 font-mono">
                 <span>100 Hz (低频脉冲)</span>
                 <span>528 Hz (神圣奇迹谐波)</span>
                 <span>999 Hz (太古创世神频)</span>
@@ -1607,14 +1607,14 @@
                 </span>
                 <span class="font-mono text-rose-400 font-bold">{{ quenchTemp }} ℃</span>
               </div>
-              <n-slider
+              <n-slider id="equipment-quench-temp" name="equipment-quench-temp" v-control-id v-control-label="'高炉淬火极温 (Quenching Temp)'"
                 v-model:value="quenchTemp"
                 :min="1200"
                 :max="4500"
                 :step="100"
                 :tooltip="false"
               />
-              <div class="flex justify-between text-[10px] text-gray-500 font-mono">
+              <div class="flex justify-between text-[10px] text-gray-400 font-mono">
                 <span>1200 ℃ (晶钢重铸)</span>
                 <span>2800 ℃ (以太熔融态)</span>
                 <span>4500 ℃ (超新星等离子炽炎)</span>
@@ -1629,14 +1629,14 @@
                 </span>
                 <span class="font-mono text-purple-400 font-bold">{{ aetherCompression.toFixed(1) }}x</span>
               </div>
-              <n-slider
+              <n-slider id="equipment-aether-compression" name="equipment-aether-compression" v-control-id v-control-label="'以太压缩比率 (Compression Ratio)'"
                 v-model:value="aetherCompression"
                 :min="1.0"
                 :max="5.0"
                 :step="0.1"
                 :tooltip="false"
               />
-              <div class="flex justify-between text-[10px] text-gray-500 font-mono">
+              <div class="flex justify-between text-[10px] text-gray-400 font-mono">
                 <span>1.0x (常压自然态)</span>
                 <span>3.0x (结晶致密化)</span>
                 <span>5.0x (奇点无限坍缩)</span>
@@ -1659,7 +1659,7 @@
                   </div>
                   <div class="text-[11px] text-gray-400">极温超频失败零碎裂降阶，保底返还 90% 灵髓</div>
                 </div>
-                <n-switch v-model:value="antiShatterDivineSeal" size="small" />
+                <n-switch id="equipment-anti-shatter-divine-seal" name="equipment-anti-shatter-divine-seal" v-control-id aria-label="晶格过热防碎裂神圣封印" v-model:value="antiShatterDivineSeal" size="small" />
               </div>
 
               <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-3">
@@ -1669,7 +1669,7 @@
                   </div>
                   <div class="text-[11px] text-gray-400">锁定暴击与穿透词缀下限，必出 SSS 级神性特质</div>
                 </div>
-                <n-switch v-model:value="godhoodAffixLock" size="small" />
+                <n-switch id="equipment-godhood-affix-lock" name="equipment-godhood-affix-lock" v-control-id aria-label="神格觉醒极品词缀锁相环" v-model:value="godhoodAffixLock" size="small" />
               </div>
 
               <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-3">
@@ -1679,7 +1679,7 @@
                   </div>
                   <div class="text-[11px] text-gray-400">解除伤害上限，单次暴击最高可达 9,999,999</div>
                 </div>
-                <n-switch v-model:value="transcendenceTrueDamageCap" size="small" />
+                <n-switch id="equipment-transcendence-true-damage-cap" name="equipment-transcendence-true-damage-cap" v-control-id aria-label="超越 999999 破限真伤之印" v-model:value="transcendenceTrueDamageCap" size="small" />
               </div>
             </div>
 
@@ -1764,23 +1764,23 @@
               class="p-2.5 rounded-lg border text-xs transition-all flex flex-col justify-between"
               :class="essenceSimulationStep >= idx + 1
                 ? 'bg-amber-950/40 border-amber-500/60 text-amber-300'
-                : 'bg-slate-900/60 border-slate-800/80 text-gray-500'"
+                : 'bg-slate-900/60 border-slate-800/80 text-gray-400'"
             >
               <div class="font-bold mb-1 flex items-center gap-1">
                 <span>{{ essenceSimulationStep >= idx + 1 ? '✅' : '⏳' }}</span>
                 <span>第 {{ idx + 1 }} 阶: {{ stg.title }}</span>
               </div>
-              <div class="text-[10px] leading-tight opacity-80">{{ stg.desc }}</div>
+              <div class="text-[10px] leading-tight">{{ stg.desc }}</div>
             </div>
           </div>
 
           <!-- 推演日志视窗 -->
-          <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-gray-300 max-h-48 overflow-y-auto space-y-1">
+          <div tabindex="0" role="region" aria-label="灵髓注能推演日志" class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-gray-300 max-h-48 overflow-y-auto space-y-1">
             <div v-for="(log, idx) in essenceLogs" :key="idx" class="flex items-start gap-2">
               <span class="text-amber-400 select-none">›</span>
               <span :class="log.color || 'text-gray-300'">{{ log.text }}</span>
             </div>
-            <div v-if="essenceLogs.length === 0" class="text-gray-600 italic">
+            <div v-if="essenceLogs.length === 0" class="text-gray-400 italic">
               等待启动推演... 点击上方【启动全流程神格觉醒推演】按键开始推演。
             </div>
           </div>
@@ -1788,13 +1788,13 @@
 
         <!-- Godot 4.6 LTS 3 Tab 源码展台 -->
         <div class="p-5 sm:p-6 rounded-2xl bg-[#0f1422] border border-slate-800 shadow-xl space-y-4">
-          <div class="portal-src-head flex items-center justify-between pb-3 border-b border-slate-800">
+          <div class="portal-src-head flex items-center justify-between pb-3 border-b border-slate-800 audit-wrap-row">
             <div class="portal-src-title flex items-center gap-2">
               <span class="text-cyan-400 font-bold text-sm">💻 Godot 4.6 LTS 圣遗物灵髓注能实机脚本</span>
               <n-tag type="info" size="tiny" round>RefCounted 核心架构</n-tag>
             </div>
-            <div class="portal-src-tabs flex gap-2">
-              <button
+            <div role="group" aria-label="灵髓注能源码" class="portal-src-tabs flex gap-2 audit-tab-bar">
+              <button :aria-pressed="activeEssenceScriptTab === st.key"
                 v-for="st in essenceScriptTabs"
                 :key="st.key"
                 type="button"
@@ -1810,13 +1810,13 @@
           </div>
 
           <div class="relative">
-            <pre class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-cyan-300 font-mono overflow-x-auto leading-relaxed max-h-96">{{ currentEssenceScriptCode }}</pre>
+            <pre tabindex="0" role="region" aria-label="圣遗物灵髓注能 Godot 源码" class="pt-10 p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-cyan-300 font-mono overflow-x-auto leading-relaxed max-h-96">{{ currentEssenceScriptCode }}</pre>
             <button
               type="button"
               class="absolute top-3 right-3 px-2.5 py-1 rounded bg-slate-800/80 hover:bg-slate-700 text-[11px] text-gray-300 border border-slate-700 cursor-pointer transition-colors"
               @click="copyEssenceScript"
             >
-              📋 复制代码
+              {{ copiedActions.essence ? '✓ 已复制代码' : '📋 复制代码' }}
             </button>
           </div>
         </div>
@@ -1843,7 +1843,7 @@
               深度解析库扎封印城太古 {{ twelveRelicsList.length }} 神兵真名觉醒、四件套跨界共鸣光环、二刀流零衰减副手破限与 Godot 4.6 LTS 实机驱动。
             </p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 audit-wrap-row">
             <n-button size="small" round secondary type="warning" @click="resetRelicDefaults">
               <template #icon><span>↺</span></template>
               重置参数
@@ -1861,10 +1861,10 @@
 
         <!-- 太古神兵原型选择 ({{ relicArchetypes.length }}) -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div
+          <div role="button" tabindex="0" :aria-pressed="selectedRelicArchetype === archetype.id" @keydown.enter.self.prevent="selectRelicArchetype(archetype.id)" @keydown.space.self.prevent="selectRelicArchetype(archetype.id)"
             v-for="archetype in relicArchetypes"
             :key="archetype.id"
-            class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
+            class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden keyboard-select-card"
             :class="selectedRelicArchetype === archetype.id ? 'bg-amber-950/40 border-amber-500 ring-2 ring-amber-500/30' : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'"
             @click="selectRelicArchetype(archetype.id)"
           >
@@ -1901,8 +1901,8 @@
                 <span class="text-gray-300">神兵精炼强化等级 (阶数):</span>
                 <span class="text-amber-400 font-mono font-bold">+{{ relicRefineLevel }} 阶 (极意真火)</span>
               </div>
-              <n-slider v-model:value="relicRefineLevel" :min="1" :max="20" :step="1" />
-              <div class="flex justify-between text-[10px] text-gray-500">
+              <n-slider id="equipment-relic-refine-level" name="equipment-relic-refine-level" v-control-id v-control-label="'神兵精炼强化等级 (阶数)'" v-model:value="relicRefineLevel" :min="1" :max="20" :step="1" />
+              <div class="flex justify-between text-[10px] text-gray-400">
                 <span>+1 凡铁</span>
                 <span>+10 灵阶</span>
                 <span>+20 太古神话</span>
@@ -1914,8 +1914,8 @@
                 <span class="text-gray-300">太古封印解锁深度 (%):</span>
                 <span class="text-cyan-400 font-mono font-bold">{{ sealUnlockDepth }}% 符文解封</span>
               </div>
-              <n-slider v-model:value="sealUnlockDepth" :min="10" :max="100" :step="5" />
-              <div class="flex justify-between text-[10px] text-gray-500">
+              <n-slider id="equipment-seal-unlock-depth" name="equipment-seal-unlock-depth" v-control-id v-control-label="'太古封印解锁深度 (%)'" v-model:value="sealUnlockDepth" :min="10" :max="100" :step="5" />
+              <div class="flex justify-between text-[10px] text-gray-400">
                 <span>10% 初识封印</span>
                 <span>50% 核心解封</span>
                 <span>100% 完整真名</span>
@@ -1927,8 +1927,8 @@
                 <span class="text-gray-300">套装羁绊共鸣共振频段 (MHz):</span>
                 <span class="text-purple-400 font-mono font-bold">{{ synergyResonanceHz }} MHz (以太律动)</span>
               </div>
-              <n-slider v-model:value="synergyResonanceHz" :min="100" :max="1000" :step="50" />
-              <div class="flex justify-between text-[10px] text-gray-500">
+              <n-slider id="equipment-synergy-resonance-hz" name="equipment-synergy-resonance-hz" v-control-id v-control-label="'套装羁绊共鸣共振频段 (MHz)'" v-model:value="synergyResonanceHz" :min="100" :max="1000" :step="50" />
+              <div class="flex justify-between text-[10px] text-gray-400">
                 <span>100 低频</span>
                 <span>500 中频谐振</span>
                 <span>1000 极意高频</span>
@@ -1940,8 +1940,8 @@
                 <span class="text-gray-300">极意破限附魔纯度 (%):</span>
                 <span class="text-emerald-400 font-mono font-bold">{{ breakthroughPurity }}% (秘银圣印)</span>
               </div>
-              <n-slider v-model:value="breakthroughPurity" :min="50" :max="100" :step="1" />
-              <div class="flex justify-between text-[10px] text-gray-500">
+              <n-slider id="equipment-breakthrough-purity" name="equipment-breakthrough-purity" v-control-id v-control-label="'极意破限附魔纯度 (%)'" v-model:value="breakthroughPurity" :min="50" :max="100" :step="1" />
+              <div class="flex justify-between text-[10px] text-gray-400">
                 <span>50% 凡阶纯度</span>
                 <span>80% 圣阶沉淀</span>
                 <span>100% 绝品真圣</span>
@@ -1957,7 +1957,7 @@
               <div class="text-xs font-bold text-white">封印神兵真名觉醒</div>
               <div class="text-[10px] text-gray-400 mt-0.5">真伤倍率突破至 3.5x，触发觉醒特写</div>
             </div>
-            <n-switch v-model:value="enableTrueNameAwakening" size="small" />
+            <n-switch id="equipment-enable-true-name-awakening" name="equipment-enable-true-name-awakening" v-control-id aria-label="封印神兵真名觉醒" v-model:value="enableTrueNameAwakening" size="small" />
           </div>
 
           <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between">
@@ -1965,7 +1965,7 @@
               <div class="text-xs font-bold text-white">太古四件套跨界共鸣光环</div>
               <div class="text-[10px] text-gray-400 mt-0.5">全队全属性抗性 +50% 且攻击附带破甲</div>
             </div>
-            <n-switch v-model:value="enableOmniSetAura" size="small" />
+            <n-switch id="equipment-enable-omni-set-aura" name="equipment-enable-omni-set-aura" v-control-id aria-label="太古四件套跨界共鸣光环" v-model:value="enableOmniSetAura" size="small" />
           </div>
 
           <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between">
@@ -1973,7 +1973,7 @@
               <div class="text-xs font-bold text-white">二刀流破限零惩罚平衡</div>
               <div class="text-[10px] text-gray-400 mt-0.5">副手武器 100% 全额输出与独立暴击判定</div>
             </div>
-            <n-switch v-model:value="enableDualWieldZeroPenalty" size="small" />
+            <n-switch id="equipment-enable-dual-wield-zero-penalty" name="equipment-enable-dual-wield-zero-penalty" v-control-id aria-label="二刀流破限零惩罚平衡" v-model:value="enableDualWieldZeroPenalty" size="small" />
           </div>
         </div>
 
@@ -1984,7 +1984,7 @@
             <div class="text-xl sm:text-2xl font-black text-amber-400 font-mono mt-1">
               {{ relicEstimatedTrueDmg.toLocaleString() }}
             </div>
-            <div class="text-[10px] text-gray-500 mt-0.5">单次极意真伤</div>
+            <div class="text-[10px] text-gray-400 mt-0.5">单次极意真伤</div>
           </div>
 
           <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
@@ -1992,7 +1992,7 @@
             <div class="text-xl sm:text-2xl font-black text-cyan-400 font-mono mt-1">
               {{ relicResonanceStability }}%
             </div>
-            <div class="text-[10px] text-gray-500 mt-0.5">以太抗衰减率</div>
+            <div class="text-[10px] text-gray-400 mt-0.5">以太抗衰减率</div>
           </div>
 
           <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
@@ -2000,7 +2000,7 @@
             <div class="text-xl sm:text-2xl font-black text-emerald-400 font-mono mt-1">
               {{ relicBreakthroughPurityPct }}%
             </div>
-            <div class="text-[10px] text-gray-500 mt-0.5">灵髓附魔转化</div>
+            <div class="text-[10px] text-gray-400 mt-0.5">灵髓附魔转化</div>
           </div>
 
           <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
@@ -2008,7 +2008,7 @@
             <div class="text-sm sm:text-base font-black text-purple-400 font-mono mt-1 truncate">
               {{ relicTierBadge }}
             </div>
-            <div class="text-[10px] text-gray-500 mt-0.5">太古封印神兵谱系</div>
+            <div class="text-[10px] text-gray-400 mt-0.5">太古封印神兵谱系</div>
           </div>
         </div>
 
@@ -2027,7 +2027,7 @@
             processing
             status="warning"
           />
-          <div class="max-h-36 overflow-y-auto space-y-1 font-mono text-[11px] text-gray-400 pt-2 border-t border-slate-900">
+          <div tabindex="0" role="region" aria-label="神兵破限推演日志" class="max-h-36 overflow-y-auto space-y-1 font-mono text-[11px] text-gray-400 pt-2 border-t border-slate-900">
             <div v-for="(log, idx) in relicLog" :key="idx" class="flex items-start gap-2">
               <span class="text-amber-500">›</span>
               <span :class="idx === relicLog.length - 1 ? 'text-amber-300 font-bold' : 'text-gray-400'">{{ log }}</span>
@@ -2043,8 +2043,8 @@
               <h3 class="text-sm font-bold text-white">太古封印神兵谱系与共鸣破限引擎源码展台</h3>
             </div>
             <div class="flex items-center gap-2">
-              <div class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
-                <button
+              <div role="group" aria-label="神兵破限源码" class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-800 audit-tab-bar">
+                <button :aria-pressed="activeRelicScriptTab === 'controller'"
                   type="button"
                   class="px-2.5 py-1 rounded text-xs transition-colors"
                   :class="activeRelicScriptTab === 'controller' ? 'bg-amber-500/20 text-amber-300 font-bold' : 'text-gray-400 hover:text-white'"
@@ -2052,7 +2052,7 @@
                 >
                   封印突破控制器
                 </button>
-                <button
+                <button :aria-pressed="activeRelicScriptTab === 'synergy_bus'"
                   type="button"
                   class="px-2.5 py-1 rounded text-xs transition-colors"
                   :class="activeRelicScriptTab === 'synergy_bus' ? 'bg-amber-500/20 text-amber-300 font-bold' : 'text-gray-400 hover:text-white'"
@@ -2060,7 +2060,7 @@
                 >
                   套装共鸣总线
                 </button>
-                <button
+                <button :aria-pressed="activeRelicScriptTab === 'dual_wield'"
                   type="button"
                   class="px-2.5 py-1 rounded text-xs transition-colors"
                   :class="activeRelicScriptTab === 'dual_wield' ? 'bg-amber-500/20 text-amber-300 font-bold' : 'text-gray-400 hover:text-white'"
@@ -2071,11 +2071,11 @@
               </div>
               <n-button size="small" round secondary type="warning" @click="copyRelicScript">
                 <template #icon><span>📋</span></template>
-                复制代码
+                {{ copiedActions.relic ? '✓ 已复制代码' : '复制代码' }}
               </n-button>
             </div>
           </div>
-          <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-amber-300 overflow-x-auto leading-relaxed max-h-[460px]">{{ currentRelicScriptCode }}</pre>
+          <pre tabindex="0" role="region" aria-label="太古封印神兵破限 Godot 源码" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-amber-300 overflow-x-auto leading-relaxed max-h-[460px]">{{ currentRelicScriptCode }}</pre>
         </div>
       </div>
     </div>
@@ -2090,8 +2090,8 @@
                 GODOT 4.6 LTS RELIC STAT RESOLVER ENGINE
               </span>
             </div>
-            <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800 flex-wrap">
-              <button
+            <div role="group" aria-label="属性解析引擎源码" class="flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800 flex-wrap audit-tab-bar">
+              <button :aria-pressed="activeCodeScriptTab === 'stats'"
                 type="button"
                 class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
                 :class="activeCodeScriptTab === 'stats' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -2099,7 +2099,7 @@
               >
                 equipment_stats_resolver.gd
               </button>
-              <button
+              <button :aria-pressed="activeCodeScriptTab === 'forge'"
                 type="button"
                 class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
                 :class="activeCodeScriptTab === 'forge' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -2107,7 +2107,7 @@
               >
                 relic_resonance_forge_engine.gd
               </button>
-              <button
+              <button :aria-pressed="activeCodeScriptTab === 'rune'"
                 type="button"
                 class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
                 :class="activeCodeScriptTab === 'rune' ? 'bg-purple-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -2119,18 +2119,20 @@
           </div>
           <n-button size="small" round secondary type="info" @click="copyGdScript">
             <template #icon><span>📋</span></template>
-            {{ copiedScriptCode ? '✓ 已复制代码' : '复制代码' }}
+            {{ copiedActions.engine ? '✓ 已复制代码' : '复制代码' }}
           </n-button>
         </div>
 
-        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-[550px]">{{ activeCodeScriptTab === 'stats' ? gdScriptCode : (activeCodeScriptTab === 'forge' ? gdForgeScriptCode : gdRuneScriptCode) }}</pre>
+        <pre tabindex="0" role="region" aria-label="属性解析引擎 Godot 源码" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-[550px]">{{ activeCodeScriptTab === 'stats' ? gdScriptCode : (activeCodeScriptTab === 'forge' ? gdForgeScriptCode : gdRuneScriptCode) }}</pre>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, reactive } from 'vue'
+import { vControlId } from '@/vble/utils/controlId'
+import { vControlLabel } from '@/vble/utils/controlLabel'
+import { ref, computed, reactive, watch, nextTick, onBeforeUnmount } from 'vue'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
 import { getGodotNoticesByListPath } from '../config/godotNoticesConfig'
@@ -2141,6 +2143,78 @@ import '@/vble/styles/core-interactions.css'
 const equipmentGodotNotices = getGodotNoticesByListPath('/vble/equipment')
 
 const message = useMessage()
+
+// 统一管理页面定时器：重置、切换页签及卸载时停止，避免回调继续修改状态。
+const pageTimers = new Map<string, Set<() => void>>()
+let pageDisposed = false
+
+const trackTimer = (group: string, cancel: () => void) => {
+  if (!pageTimers.has(group)) pageTimers.set(group, new Set())
+  pageTimers.get(group)!.add(cancel)
+  return () => {
+    const timers = pageTimers.get(group)
+    timers?.delete(cancel)
+    if (timers && timers.size === 0) pageTimers.delete(group)
+  }
+}
+
+const cancelPageTimers = (group: string) => {
+  const timers = pageTimers.get(group)
+  if (!timers) return
+  pageTimers.delete(group)
+  timers.forEach(cancel => cancel())
+}
+
+const pageTimeout = (group: string, callback: () => void, delay: number) => {
+  if (pageDisposed) return
+  let untrack: () => void
+  const cancel = () => {
+    clearTimeout(id)
+    untrack()
+  }
+  const id = setTimeout(() => {
+    untrack()
+    callback()
+  }, delay)
+  untrack = trackTimer(group, cancel)
+}
+
+const pageInterval = (group: string, callback: (stop: () => void) => void, delay: number) => {
+  if (pageDisposed) return
+  const stop = () => {
+    clearInterval(id)
+    untrack()
+  }
+  const id = setInterval(() => callback(stop), delay)
+  const untrack = trackTimer(group, stop)
+}
+
+const copiedActions = reactive<Record<string, boolean>>({})
+
+const markCopyFeedback = (key: string, visible: boolean) => {
+  cancelPageTimers('copy-' + key)
+  copiedActions[key] = visible
+  if (visible && !pageDisposed) pageTimeout('copy-' + key, () => { copiedActions[key] = false }, 3000)
+}
+
+const copyWithFeedback = async (key: string, content: string, success: string, stillCurrent: () => boolean = () => true) => {
+  try {
+    await navigator.clipboard.writeText(content)
+    if (pageDisposed) return
+    message.success(success)
+    if (stillCurrent()) markCopyFeedback(key, true)
+  } catch {
+    if (pageDisposed) return
+    markCopyFeedback(key, false)
+    message.error('复制失败，请手动选取复制')
+  }
+}
+
+const clearAllPageTimers = () => {
+  pageDisposed = true
+  for (const group of [...pageTimers.keys()]) cancelPageTimers(group)
+}
+onBeforeUnmount(clearAllPageTimers)
 const gameStore = useGameStore()
 const equipment = computed(() => gameStore.db.equipment || [])
 
@@ -2242,9 +2316,9 @@ const runRapidFireSimulation = () => {
 
   const total = dwTotalHits.value
   let current = 0
-  const timer = setInterval(() => {
+  pageInterval('dual', stop => {
     if (current >= total) {
-      clearInterval(timer)
+      stop()
       isSimulatingHits.value = false
       const totalDmg = simulatedHits.value.reduce((sum, h) => sum + h.dmg, 0)
       simulatedDpsVerdict.value = `${total}段打击瞬爆 ${totalDmg.toLocaleString()} 点极意伤害！`
@@ -2280,13 +2354,23 @@ const copyDualWieldReport = async () => {
   ]
   try {
     await navigator.clipboard.writeText(lines.join('\n'))
+    if (pageDisposed) return
     message.success('已复制二刀流伤害推演报告至剪贴板！')
+    if (activeTab.value === 'dual_wield') markCopyFeedback('dual', true)
   } catch {
-    message.info('报告已生成')
+    if (pageDisposed) return
+    markCopyFeedback('dual', false)
+    message.error('复制失败，请手动选取复制')
   }
 }
 
+const stopDualSimulation = () => {
+  cancelPageTimers('dual')
+  isSimulatingHits.value = false
+}
+
 const resetDualWield = () => {
+  stopDualSimulation()
   dwState.mainWeaponId = 'ragnarok'
   dwState.offWeaponId = 'masamune'
   dwState.spellblade = 'flare'
@@ -2474,7 +2558,6 @@ const sealedWeapons: SealedWeapon[] = [
 
 // Godot 4.x 代码
 const activeCodeScriptTab = ref<'stats' | 'forge' | 'rune'>('stats')
-const copiedScriptCode = ref(false)
 
 const gdScriptCode = `# ==============================================================================
 # EquipmentStatsResolver - 装备属性加成、双持二刀流与属性守恒解析器
@@ -2585,28 +2668,20 @@ const gdForgeScriptCode = [
 ].join('\n')
 
 const copyGdScript = async () => {
-  try {
-    let code = ''
-    let filename = ''
-    if (activeCodeScriptTab.value === 'stats') {
-      code = gdScriptCode
-      filename = 'equipment_stats_resolver.gd'
-    } else if (activeCodeScriptTab.value === 'forge') {
-      code = gdForgeScriptCode
-      filename = 'relic_resonance_forge_engine.gd'
-    } else {
-      code = gdRuneScriptCode
-      filename = 'relic_rune_infusion_engine.gd'
-    }
-    await navigator.clipboard.writeText(code)
-    copiedScriptCode.value = true
-    message.success(`${filename} 源码已复制到剪贴板！`)
-    setTimeout(() => {
-      copiedScriptCode.value = false
-    }, 3000)
-  } catch {
-    message.error('复制失败，请手动选取复制')
+  const tab = activeCodeScriptTab.value
+  let code = ''
+  let filename = ''
+  if (tab === 'stats') {
+    code = gdScriptCode
+    filename = 'equipment_stats_resolver.gd'
+  } else if (tab === 'forge') {
+    code = gdForgeScriptCode
+    filename = 'relic_resonance_forge_engine.gd'
+  } else {
+    code = gdRuneScriptCode
+    filename = 'relic_rune_infusion_engine.gd'
   }
+  await copyWithFeedback('engine', code, filename + ' 源码已复制到剪贴板！', () => tab === activeCodeScriptTab.value && activeTab.value === 'engine_code')
 }
 
 // ================= 太古神兵共鸣与破限精炼工坊状态 =================
@@ -2947,7 +3022,13 @@ const applyRuneInscription = (id: string) => {
   }
 }
 
+const stopRuneSimulation = () => {
+  cancelPageTimers('rune')
+  isSimulatingRune.value = false
+}
+
 const resetRuneParams = () => {
+  stopRuneSimulation()
   applyRuneInscription('solaris_genesis')
   affixPurity.value = 88
   forgeTemperature.value = 1680
@@ -2985,6 +3066,7 @@ const runeMetrics = computed(() => {
 })
 
 const simulateRuneInfusion = () => {
+  if (isSimulatingRune.value) return
   isSimulatingRune.value = true
   const now = new Date()
   const ts = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`
@@ -2998,7 +3080,7 @@ const simulateRuneInfusion = () => {
     `[${ts}] ✨ 熔铸萃取完成！最终实机攻击 ${runeMetrics.value.finalAtk} Atk，综合装备评分 ${runeMetrics.value.affixScore} 分！`
   ]
 
-  setTimeout(() => {
+  pageTimeout('rune', () => {
     isSimulatingRune.value = false
     message.success(`⚡ 符文熔铸萃取完成！装备综合评分 ${runeMetrics.value.affixScore}`)
   }, 600)
@@ -3200,6 +3282,7 @@ const relicDivineTier = computed(() => {
 })
 
 const resetEssenceParameters = () => {
+  stopEssenceSimulation()
   essenceDepth.value = 85
   resonanceHertz.value = 720
   quenchTemp.value = 3200
@@ -3227,8 +3310,28 @@ const essenceStages = [
   { id: 5, title: '神格觉醒完成入库', desc: '颁发传世认证书与真神圣遗物' }
 ]
 
+let essenceRun = 0
+const essenceDelay = (ms: number) => {
+  const run = essenceRun
+  return new Promise<boolean>(resolve => {
+    if (pageDisposed) {
+      resolve(false)
+      return
+    }
+    const id = setTimeout(() => {
+      untrack()
+      resolve(run === essenceRun && !pageDisposed)
+    }, ms)
+    const untrack = trackTimer('essence', () => {
+      clearTimeout(id)
+      resolve(false)
+    })
+  })
+}
+
 const runEssenceSimulation = async () => {
   if (isSimulatingEssence.value) return
+  essenceRun++
   isSimulatingEssence.value = true
   essenceSimulationStep.value = 0
   essenceLogs.value = []
@@ -3238,27 +3341,27 @@ const runEssenceSimulation = async () => {
   }
 
   appendLog('[INIT] 启动全域太古神兵灵髓注能与神格觉醒管线...', 'text-amber-400 font-bold')
-  await new Promise(r => setTimeout(r, 400))
+  if (!(await essenceDelay(400))) return
 
   // Step 1
   essenceSimulationStep.value = 1
   appendLog(`[STEP 1] 选定圣遗物【${currentEssence.value.name}】，灵髓浸润深度 ${essenceDepth.value}%，共鸣赫兹 ${resonanceHertz.value} Hz。`, 'text-cyan-300')
-  await new Promise(r => setTimeout(r, 450))
+  if (!(await essenceDelay(450))) return
 
   // Step 2
   essenceSimulationStep.value = 2
   appendLog(`[STEP 2] 激活防碎裂神圣封印: ${antiShatterDivineSeal.value ? '已就绪 (90%返还)' : '未开启'}；词缀锁相环: ${godhoodAffixLock.value ? '已锁定' : '未开启'}。`, 'text-purple-300')
-  await new Promise(r => setTimeout(r, 450))
+  if (!(await essenceDelay(450))) return
 
   // Step 3
   essenceSimulationStep.value = 3
   appendLog(`[STEP 3] 高炉升温至 ${quenchTemp.value} ℃！以太压缩比 ${aetherCompression.value.toFixed(1)}x，神兵战力估值跃升至 +${calculatedRelicCP.value.toLocaleString()} CP！`, 'text-rose-400 font-bold')
-  await new Promise(r => setTimeout(r, 500))
+  if (!(await essenceDelay(500))) return
 
   // Step 4
   essenceSimulationStep.value = 4
   appendLog(`[STEP 4] 突破伤害天花板: 爆发期望真伤达 ${calculatedTrueDmg.value.toLocaleString()} DMG，成功率 ${calculatedInfusionSuccessRate.value.toFixed(1)}%！`, 'text-emerald-300')
-  await new Promise(r => setTimeout(r, 450))
+  if (!(await essenceDelay(450))) return
 
   // Step 5
   essenceSimulationStep.value = 5
@@ -3393,8 +3496,8 @@ const currentEssenceScriptCode = computed(() => {
 })
 
 const copyEssenceScript = () => {
-  navigator.clipboard.writeText(currentEssenceScriptCode.value)
-  message?.success('已复制 Godot 4.6 LTS 脚本源码到剪贴板！')
+  const tab = activeEssenceScriptTab.value
+  return copyWithFeedback('essence', currentEssenceScriptCode.value, '已复制 Godot 4.6 LTS 脚本源码到剪贴板！', () => tab === activeEssenceScriptTab.value && activeTab.value === 'essence_infusion')
 }
 
 
@@ -3497,6 +3600,7 @@ const selectRelicArchetype = (id: string) => {
 }
 
 const resetRelicDefaults = () => {
+  stopRelicSimulation()
   relicRefineLevel.value = 15
   sealUnlockDepth.value = 85
   synergyResonanceHz.value = 750
@@ -3522,14 +3626,14 @@ const runRelicSimulation = () => {
   ]
 
   let idx = 0
-  const interval = setInterval(() => {
+  pageInterval('relic', stop => {
     if (idx < steps.length) {
       relicSimProgress.value = steps[idx].p
       relicSimStep.value = steps[idx].step
       relicLog.value.push(steps[idx].log)
       idx++
     } else {
-      clearInterval(interval)
+      stop()
       isRelicSimulating.value = false
       message?.success('太古封印神兵破限沙盘推演圆满完成！')
     }
@@ -3647,8 +3751,8 @@ const currentRelicScriptCode = computed(() => {
 })
 
 const copyRelicScript = () => {
-  navigator.clipboard.writeText(currentRelicScriptCode.value)
-  message?.success('已复制 Godot 4.6 LTS 太古神兵源码到剪贴板！')
+  const tab = activeRelicScriptTab.value
+  return copyWithFeedback('relic', currentRelicScriptCode.value, '已复制 Godot 4.6 LTS 太古神兵源码到剪贴板！', () => tab === activeRelicScriptTab.value && activeTab.value === 'sealed_relic_breakthrough')
 }
 
 // VOL.05 §1.1/§1.2/§5/§7 超越神兵、主角专属圣器与 ECO-C01~05 消歧工坊 (v2.2.373)
@@ -3703,6 +3807,35 @@ const vol05Disambiguations = [
   { code: 'ECO-C05', topic: '防火之盾 Aegis Shield 与主角艾吉斯命名区分', resolution: '库扎 W11 封印盾使用 Flame/Aegis Ward 标识，卫珩专属巨盾定名「泰空神盾 (Aegis Bastion)」，主角龙骑定名「艾吉斯 (aigis)」。' }
 ]
 
+
+const stopEssenceSimulation = () => {
+  essenceRun++
+  cancelPageTimers('essence')
+  isSimulatingEssence.value = false
+}
+const stopRelicSimulation = () => {
+  cancelPageTimers('relic')
+  isRelicSimulating.value = false
+}
+
+watch(activeTab, () => {
+  stopDualSimulation()
+  stopRuneSimulation()
+  stopEssenceSimulation()
+  stopRelicSimulation()
+  for (const key of Object.keys(copiedActions)) markCopyFeedback(key, false)
+}, { flush: 'sync' })
+
+watch(activeEssenceScriptTab, () => markCopyFeedback('essence', false), { flush: 'sync' })
+watch(activeRelicScriptTab, () => markCopyFeedback('relic', false), { flush: 'sync' })
+watch(activeCodeScriptTab, () => markCopyFeedback('engine', false), { flush: 'sync' })
+
+const resetEquipmentFilters = async () => {
+  selectedCategory.value = 'all'
+  searchQuery.value = ''
+  await nextTick()
+  document.getElementById('equipment-catalog-search')?.focus({ preventScroll: true })
+}
 </script>
 
 <style scoped>
@@ -3757,5 +3890,190 @@ const vol05Disambiguations = [
     flex-shrink: 0;
     white-space: nowrap;
   }
+}
+
+/* 页面与栅格限制在主内容栏内，页签和筛选栏空间不足时自动换行 */
+.equipment-page {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+}
+.equipment-page > *,
+.equipment-page .grid,
+.equipment-page .grid > * {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.equipment-page h1,
+.equipment-page h2,
+.equipment-page h3 {
+  overflow-wrap: anywhere;
+}
+.equipment-page .audit-wrap-row {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+  gap: 0.5rem;
+}
+.equipment-page .audit-tab-bar {
+  flex-wrap: wrap;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 3px;
+}
+.equipment-page .audit-tab-bar > button {
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.equipment-page code,
+.equipment-page .n-tag {
+  overflow-wrap: anywhere;
+}
+.equipment-page :deep(.n-tag) {
+  max-width: 100%;
+  height: auto;
+  min-height: 22px;
+}
+.equipment-page :deep(.n-tag__content) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.equipment-page pre,
+.equipment-page [role="region"][tabindex="0"] {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: normal;
+}
+.equipment-page .overflow-x-auto,
+.equipment-page .audit-formula {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.equipment-page .audit-formula > div,
+.equipment-page div.audit-formula {
+  white-space: pre;
+}
+.equipment-page table {
+  min-width: max(100%, 480px);
+}
+.equipment-page select,
+.equipment-page input {
+  max-width: 100%;
+}
+.equipment-page svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 输入控件边界：亮暗模式下保持可辨识 */
+.equipment-page select,
+.equipment-page input:not([type="checkbox"]):not([type="range"]) {
+  border-color: #94a3b8;
+}
+@media (prefers-color-scheme: light) {
+  .equipment-page select,
+  .equipment-page input:not([type="checkbox"]):not([type="range"]) {
+    border-color: #64748b;
+  }
+}
+
+@media (max-width: 639px) {
+  .equipment-page .header-card {
+    padding: 1rem;
+  }
+  .equipment-page :deep(.n-button) {
+    max-width: 100%;
+    height: auto;
+    min-height: 24px;
+    white-space: normal;
+  }
+  .equipment-page :deep(.n-button__content) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .equipment-page .audit-wrap-row {
+    flex-shrink: 1;
+    width: 100%;
+  }
+}
+
+/* 键盘焦点：亮色与暗色模式均保持清晰轮廓 */
+.equipment-page a[href]:focus-visible,
+.equipment-page button:focus-visible,
+.equipment-page select:focus-visible,
+.equipment-page input:focus-visible,
+.equipment-page textarea:focus-visible,
+.equipment-page summary:focus-visible,
+.equipment-page [tabindex="0"]:focus-visible,
+.equipment-page :deep(.n-button:focus-visible),
+.equipment-page :deep(.n-switch[role="switch"]:focus-visible),
+.equipment-page :deep(.n-slider-handle:focus-visible),
+.equipment-page :deep(.n-base-selection-label:focus-visible) {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+@media (prefers-color-scheme: light) {
+  .equipment-page a[href]:focus-visible,
+  .equipment-page button:focus-visible,
+  .equipment-page select:focus-visible,
+  .equipment-page input:focus-visible,
+  .equipment-page textarea:focus-visible,
+  .equipment-page summary:focus-visible,
+  .equipment-page [tabindex="0"]:focus-visible,
+  .equipment-page :deep(.n-button:focus-visible),
+  .equipment-page :deep(.n-switch[role="switch"]:focus-visible),
+  .equipment-page :deep(.n-slider-handle:focus-visible),
+  .equipment-page :deep(.n-base-selection-label:focus-visible) {
+  outline-color: #1d4ed8;
+}
+}
+.equipment-page [role="region"][tabindex="0"]:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .equipment-page,
+  .equipment-page *,
+  .equipment-page :deep(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* 主页签在所有宽度下保留在主内容栏，窄屏允许换行显示全部功能 */
+.equipment-page .equipment-main-tabs {
+  overflow-x: visible;
+  padding-bottom: 0.5rem;
+}
+.equipment-page .equipment-card-name {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.equipment-page .equipment-category-button:focus-visible {
+  outline-color: #22d3ee;
+}
+@media (prefers-color-scheme: light) {
+  .equipment-page .equipment-category-button:focus-visible {
+    outline-color: #1d4ed8;
+  }
+}
+.equipment-page pre[aria-label="圣遗物灵髓注能 Godot 源码"] {
+  padding-top: 2.75rem;
+}
+
+/* 标题与徽标并排时允许自然换行，避免标题和徽标被挤窄 */
+.equipment-page .flex:has(> h1):has(> :nth-child(2)),
+.equipment-page .flex:has(> h2):has(> :nth-child(2)),
+.equipment-page .flex:has(> h3):has(> :nth-child(2)) {
+  flex-wrap: wrap;
 }
 </style>
