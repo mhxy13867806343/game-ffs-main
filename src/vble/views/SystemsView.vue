@@ -75,19 +75,27 @@
             🏛️ VOL.08 存档迁移链 (v1→v5) / 通关 S 级计分器 &amp; VOL.25 五层架构裁决优先级与跨卷一致性总账
           </h2>
         </div>
-        <div class="flex flex-wrap gap-1.5">
+        <div role="tablist" aria-label="VOL.08 与 VOL.25 架构合同切换" class="flex flex-wrap gap-1.5 audit-tab-bar">
           <button
+            id="systems-tab-vol08"
             type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
-            :class="vol08Vol25Tab === 'vol08' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
+            role="tab"
+            :aria-selected="vol08Vol25Tab === 'vol08'"
+            aria-controls="systems-panel-vol08"
+            class="systems-contract-tab px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
+            :class="vol08Vol25Tab === 'vol08' ? 'systems-contract-tab--cyan bg-cyan-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
             @click="vol08Vol25Tab = 'vol08'"
           >
             💾 VOL.08 存档迁移 (v1→v5) 与通关评级计分器
           </button>
           <button
+            id="systems-tab-vol25"
             type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
-            :class="vol08Vol25Tab === 'vol25' ? 'bg-amber-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
+            role="tab"
+            :aria-selected="vol08Vol25Tab === 'vol25'"
+            aria-controls="systems-panel-vol25"
+            class="systems-contract-tab px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
+            :class="vol08Vol25Tab === 'vol25' ? 'systems-contract-tab--amber bg-amber-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
             @click="vol08Vol25Tab = 'vol25'"
           >
             🏛️ VOL.25 五层架构 DAG 与跨卷一致性总账
@@ -96,7 +104,7 @@
       </div>
 
       <!-- Tab 1: VOL.08 存档版本迁移链、错误码与通关评级计分器 -->
-      <div v-if="vol08Vol25Tab === 'vol08'" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+      <div v-if="vol08Vol25Tab === 'vol08'" id="systems-panel-vol08" role="tabpanel" aria-labelledby="systems-tab-vol08" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-3">
           <div class="font-bold text-cyan-300 text-sm">💾 §5.1 存档版本逐级迁移链 (v1→v5) &amp; §7 SAVE-E01~05 错误码</div>
           <div class="space-y-1.5">
@@ -204,28 +212,28 @@
                 <span class="text-gray-400">通关耗时 (hours):</span>
                 <span class="font-mono text-white">{{ simClearHours }}h</span>
               </div>
-              <n-slider v-model:value="simClearHours" :min="15" :max="75" :step="1" />
+              <n-slider id="systems-sim-clear-hours" name="systems-sim-clear-hours" v-control-id v-control-label="'通关耗时 (hours)'" v-model:value="simClearHours" :min="15" :max="75" :step="1" />
             </div>
             <div>
               <div class="flex justify-between mb-1">
                 <span class="text-gray-400">宝箱收集率 (R_chest):</span>
                 <span class="font-mono text-cyan-300">{{ simChestRate }}%</span>
               </div>
-              <n-slider v-model:value="simChestRate" :min="0" :max="100" :step="1" />
+              <n-slider id="systems-sim-chest-rate" name="systems-sim-chest-rate" v-control-id v-control-label="'宝箱收集率 (R_chest)'" v-model:value="simChestRate" :min="0" :max="100" :step="1" />
             </div>
             <div>
               <div class="flex justify-between mb-1">
                 <span class="text-gray-400">图鉴完成率 (R_codex):</span>
                 <span class="font-mono text-emerald-300">{{ simCodexRate }}%</span>
               </div>
-              <n-slider v-model:value="simCodexRate" :min="0" :max="100" :step="1" />
+              <n-slider id="systems-sim-codex-rate" name="systems-sim-codex-rate" v-control-id v-control-label="'图鉴完成率 (R_codex)'" v-model:value="simCodexRate" :min="0" :max="100" :step="1" />
             </div>
             <div>
               <div class="flex justify-between mb-1">
                 <span class="text-gray-400">团灭次数 (wipes):</span>
                 <span class="font-mono text-rose-300">{{ simWipeCount }} 次</span>
               </div>
-              <n-slider v-model:value="simWipeCount" :min="0" :max="15" :step="1" />
+              <n-slider id="systems-sim-wipe-count" name="systems-sim-wipe-count" v-control-id v-control-label="'团灭次数 (wipes)'" v-model:value="simWipeCount" :min="0" :max="15" :step="1" />
             </div>
           </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1 font-mono text-[11px]">
@@ -262,7 +270,7 @@
           </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-rose-500/30 space-y-2 text-xs lg:col-span-2" data-vol08-errors>
             <div class="font-bold text-rose-300 text-sm">⚠️ §7 存档错误码约定（原文展示）</div>
-            <div class="overflow-x-auto">
+            <div tabindex="0" role="region" aria-label="数据表格：VOL.08 §7 存档错误码约定" class="overflow-x-auto">
               <table class="m-scroll-table w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-rose-200 border-b border-slate-700">
@@ -343,7 +351,7 @@
           </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-indigo-500/30 space-y-2 text-xs" data-vol08-save-json-full-original>
             <div class="font-bold text-indigo-300 text-sm">💾 §3.1 3 槽位数据结构与校验和（JSON 原文照录）</div>
-            <div class="font-mono text-[11px] text-cyan-200 whitespace-pre overflow-x-auto leading-relaxed">{
+            <div tabindex="0" role="region" aria-label="VOL.08 §3.1 3 槽位数据结构 JSON 示例" class="font-mono text-[11px] text-cyan-200 whitespace-pre overflow-x-auto leading-relaxed">{
   "slot_id": 1,
   "save_time": "2026-09-07T20:30:00",
   "checksum": "a1b2c3d4e5f6...",
@@ -388,7 +396,7 @@
             <div class="space-y-1" data-vol08-save-migration-original>
               <div class="font-bold text-cyan-100 text-[11px]">5.1 存档版本号与迁移链（原文照录）</div>
               <div class="text-gray-300">存档根节点新增 schema_version（整数，单调递增）。读档时按版本逐级迁移，禁止跨版本直接映射：</div>
-              <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+              <div tabindex="0" role="region" aria-label="数据表格：5.1 存档版本号与迁移链" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
                 <thead><tr class="text-sky-200 border-b border-slate-700"><th class="py-1 pr-2">迁移步骤</th><th class="py-1 pr-2">处理规则</th><th class="py-1 pr-2">失败策略</th></tr></thead>
                 <tbody>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">v1 → v2</td><td class="py-1 pr-2">计算并补写 checksum</td><td class="py-1 pr-2">不可能失败</td></tr>
@@ -403,7 +411,7 @@
               <div class="text-[10px] text-gray-500">按 VOL.08 §5.1 导语、迁移步骤表与两条说明原文照录；上方三行是摘录。checksum 算法本节未规定，不补写。</div>
             </div>
             <div class="font-bold text-gray-200 text-[11px]">§5.1 存档版本迁移链流程图（mermaid 源码照录）</div>
-            <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol08-migrate-graph>flowchart LR
+            <pre tabindex="0" role="region" aria-label="VOL.08 §5.1 存档版本迁移链流程图源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol08-migrate-graph>flowchart LR
     V1["v1 初版 (无 checksum)"] --&gt; V2["v2 增加 checksum"]
     V2 --&gt; V3["v3 增加 quest_progress"]
     V3 --&gt; V4["v4 增加 vehicle_positions"]
@@ -426,7 +434,7 @@
           </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs lg:col-span-2" data-vol08-acceptance>
             <div class="font-bold text-lime-300 text-sm">✅ VOL.08 §8 验收标准（原文展示）</div>
-            <div class="overflow-x-auto">
+            <div tabindex="0" role="region" aria-label="数据表格：VOL.08 §8 验收标准" class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-lime-200 border-b border-slate-700">
@@ -475,7 +483,7 @@
       </div>
 
       <!-- Tab 2: VOL.25 五层架构依赖 DAG、三级优先级裁决铁律与跨卷一致性总账 -->
-      <div v-else class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+      <div v-else id="systems-panel-vol25" role="tabpanel" aria-labelledby="systems-tab-vol25" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2.5">
           <div class="font-bold text-amber-300 text-sm">🏛️ VOL.25 §6 五层架构依赖有向无环图 (L0 → L4) &amp; 裁决铁律</div>
           <div class="space-y-1.5">
@@ -500,7 +508,7 @@
 
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2">
           <div class="font-bold text-cyan-300 text-sm">📋 VOL.25 §7 全域跨卷一致性待裁定总账 (Global Consistency Ledger)</div>
-          <div class="space-y-1.5 max-h-[265px] overflow-y-auto">
+          <div tabindex="0" role="region" aria-label="VOL.25 §7 全域跨卷一致性待裁定总账列表" class="space-y-1.5 max-h-[265px] overflow-y-auto">
             <div
               v-for="item in vol25ConsistencyLedger"
               :key="item.code"
@@ -518,7 +526,7 @@
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-700 space-y-2 text-xs" data-vol25-consistency-ledger-original>
           <div class="font-bold text-cyan-300 text-sm">VOL.25 §7 全域跨卷一致性待裁定总账（原文照录）</div>
             <div class="text-gray-300">汇总本轮各卷审查发现的跨文档口径差异，供策划与主程统一裁定：</div>
-            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <div tabindex="0" role="region" aria-label="数据表格：VOL.25 §7 全域跨卷一致性待裁定总账" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
               <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">类别</th><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">所在卷</th><th class="py-1 pr-2">核心差异摘要</th><th class="py-1 pr-2">当前兜底规则</th></tr></thead>
               <tbody>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">叙事</td><td class="py-1 pr-2">WLD-C01</td><td class="py-1 pr-2">VOL.01 / VOL.10</td><td class="py-1 pr-2">12 章 96 节拍（FF5 致敬稿）vs 30 章编年（VOL.10）vs 实机 12 章 44 节拍（mainStoryBeatsConfig.ts）</td><td class="py-1 pr-2">实机节拍与门禁以 44 节拍为唯一真源</td></tr>
@@ -545,7 +553,7 @@
           <div class="font-bold text-cyan-300 text-sm">VOL.25 §3 新世界主干白皮书矩阵与导航索引、§5 全域 27 卷白皮书完整编目矩阵（原文照录）</div>
           <div class="font-bold text-cyan-100 text-[11px]">3. 新世界主干白皮书矩阵与导航索引 (Master Whitepapers Index)</div>
           <div class="text-gray-300">为了彻底解决旧文档体系中 77 份 Markdown 文档存在的碎片化、同题割裂与标准不一问题，新世界架构体系（news-world/new-world/）全面重组为 12 大专业白皮书：</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="数据表格：新世界主干白皮书矩阵与导航索引" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">规范白皮书</th><th class="py-1 pr-2">核心涵盖主题</th><th class="py-1 pr-2">整合的旧世界文档源 (olds-world)</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">01_WORLD_BIBLE_AND_NARRATIVE_DESIGN.md</td><td class="py-1 pr-2">双月宇宙观、光暗双线、世界三阶段演变、全 12 章 96 节拍主线大纲、全域 NPC 行为树与过场演出</td><td class="py-1 pr-2">FINAL_FANTASY_DIMENSIONS_DESIGN_DOCUMENT.md, STORY_PROGRESSION_AND_MAP_CATALOG.md, WORLD_MERGE_AND_LANDSCAPE_SPEC.md, WORLD_MAP_COLLISION_AND_TRAVEL_SPEC.md, NPC_GUIDE.md, DIALOGUE_SCRIPT_AND_CUTSCENE_SPEC.md</td></tr>
@@ -563,7 +571,7 @@
             </tbody></table></div>
           <div class="font-bold text-cyan-100 text-[11px]">5. 全域 27 卷白皮书完整编目矩阵（VOL.01 ~ VOL.27，对齐 docsConfig.ts）</div>
           <div class="text-gray-400 italic">随着专项实施合同（VOL.13~16）、跨界生态与深渊扩展（VOL.17~24）以及顶层研发规程（VOL.25~27）的纳入，白皮书大典由最初的 12 卷演进为 27 卷全量矩阵：</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="数据表格：全域 27 卷白皮书完整编目矩阵" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">卷号</th><th class="py-1 pr-2">规范代码 (code)</th><th class="py-1 pr-2">标题</th><th class="py-1 pr-2">架构分层</th><th class="py-1 pr-2">性质</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">VOL.01</td><td class="py-1 pr-2">01_WORLD_BIBLE</td><td class="py-1 pr-2">世界圣经与叙事世界观</td><td class="py-1 pr-2">叙事编年层</td><td class="py-1 pr-2">主干设计</td></tr>
@@ -613,7 +621,7 @@
           <div class="font-bold text-amber-300 text-sm">VOL.25 §1 顶层设计哲学与三大核心支柱、§2 核心游玩主循环（原文照录）</div>
           <div class="font-bold text-amber-200 text-[11px]">1. 顶层设计哲学与三大核心支柱 (Core Design Pillars)</div>
           <div class="text-gray-300">本游戏以《最终幻想：传奇 / 时空之轮》(Final Fantasy Dimensions) 与《最终幻想5》(Final Fantasy V) 为核心范本，深度融合《最终幻想4》的宇宙双月宏大叙事与现代 Godot 4.6 2D 引擎技术架构。</div>
-          <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">                    ┌──────────────────────────────────────┐
+          <pre tabindex="0" role="region" aria-label="VOL.25 核心支柱结构图" class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">                    ┌──────────────────────────────────────┐
                     │    核心支柱一：深度晶石与职业进化    │
                     │  48类职业分支 + 跨职业融合技 + 自由人│
                     └──────────────────┬───────────────────┘
@@ -628,7 +636,7 @@
                     │  多阶段转换 + 属性克制 + 极致穿甲连携│
                     └──────────────────────────────────────┘</pre>
           <div class="font-bold text-amber-200 text-[11px]">2. 核心游玩主循环 (Core Gameplay Loop)</div>
-          <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">graph TD
+          <pre tabindex="0" role="region" aria-label="VOL.25 核心游玩主循环流程图源码" class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">graph TD
     Town["城镇整备与补给&lt;br/&gt;(宿屋、买卖货架、酒馆打听传闻、钢琴演奏)"] --&gt; Overworld["大地图全维探险&lt;br/&gt;(徒步、陆行鸟穿山、帆船跨海、潜艇海沟巡航)"]
     Overworld --&gt; Dungeon["地下城攻坚与机关解谜&lt;br/&gt;(重力踏板、隐藏暗道穿透、水下闭气倒计时)"]
     Dungeon --&gt; Combat["ATB/回合制战术决算&lt;br/&gt;(二刀流、魔法剑弱点、乱打穿甲、连续魔调合)"]
@@ -649,7 +657,7 @@
         </div>
         <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs" data-vol25-architecture-dag-original>
           <div class="font-bold text-cyan-300 text-sm">VOL.25 §6 五层架构依赖有向无环图与 §6.1 规范优先级裁决铁律（原文照录）</div>
-          <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TB
+          <pre tabindex="0" role="region" aria-label="VOL.25 §6 五层架构依赖有向无环图源码" class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TB
     L0["顶层总纲与工程规程层&lt;br/&gt;VOL.25 设计总纲 · VOL.26 研发规程 · VOL.08 系统架构 · VOL.24 场景生成"]
     L1["叙事编年与世界观层&lt;br/&gt;VOL.01 世界圣经 · VOL.07 支线秘闻 · VOL.10 三十章编年 · VOL.19 骨王死神 · VOL.20 NPC 交互"]
     L2["关卡地貌与立体交通层&lt;br/&gt;VOL.02 地宫拓扑 · VOL.06 载具探索 · VOL.09 虚空天体 · VOL.21 天空之城 · VOL.22 亚马逊生态 · VOL.23 坠星礁"]
@@ -678,7 +686,7 @@
             <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/SystemsView.vue（vol08SaveMigrations / vol08SaveErrors / simClearRankResult）</li>
           </ul>
           <div class="font-bold text-cyan-100 text-[11px]">10.1 已实现（官网推演）</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="数据表格：10.1 已实现（官网推演）" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§5.1 四级迁移 v1→v2→v3→v4→v5</td><td class="py-1 pr-2">列出四步及补写字段：checksum、quest_progress = {}、vehicle_positions、mognet_letters_delivered = 0 / piano_tier = 0</td><td class="py-1 pr-2">与迁移表一致。这是静态说明，原没有载入 v1～v4 样本或写出 slot_N.v{old}.bak。现于版本闸门下方加逐级迁移推演：载入 v1～v4 样本，「迁移下一级」每次只升一级并按迁移表补字段，到 v5 显示字段齐全；首次迁移前显示复制出 slot_N.v{old}.bak 并保留最近 1 份。checksum 算法仍不写。仍不能当成已完成 SYS-AC-02</td></tr>
@@ -692,7 +700,7 @@
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">10.2 未纳入或不得误读</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="数据表格：10.2 未纳入或不得误读" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SAVE-E05（无效地图 / 道具 ID）</td><td class="py-1 pr-2">§7</td><td class="py-1 pr-2">推演台已列出 E05 与提示语「部分数据无法识别」；仍无真实读档丢弃交互，不能当成引擎已验收。现于自动存档推演下方加 SAVE-E05 推演：勾选「存档引用了不存在的地图 ID / 道具 ID」后点「读档」，有无效引用时提示「部分数据无法识别」，丢弃该引用并写日志，有效引用保留。引用只用泛称。仍不是真实读档</td></tr>
@@ -702,7 +710,7 @@
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">10.3 门户推演验收对照</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="数据表格：10.3 门户推演验收对照" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网系统页推演台）</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SYS-PORTAL-06</td><td class="py-1 pr-2">SYS-AC-06 公式边界在计算器上成立</td><td class="py-1 pr-2">耗时 30h、宝箱与图鉴 100%、团灭 0 时，显示 100.0 分、评级 S</td></tr>
@@ -737,6 +745,7 @@
           <n-button
             size="small"
             :type="isSimStress ? 'error' : 'primary'"
+            :aria-pressed="isSimStress"
             class="font-bold shadow"
             @click="toggleStressSimulation"
           >
@@ -843,6 +852,7 @@
                 v-for="preset in dspPresets"
                 :key="preset.id"
                 type="button"
+                :aria-pressed="activeDspPresetId === preset.id"
                 class="px-2.5 py-1 rounded-lg border text-xs cursor-pointer transition-all flex items-center gap-1"
                 :class="activeDspPresetId === preset.id
                   ? 'bg-amber-950/60 border-amber-400 text-amber-200 font-bold'
@@ -861,7 +871,7 @@
                   <span>主音量 (Master Bus):</span>
                   <span class="font-mono text-cyan-400 font-bold">{{ masterVolume }} dB</span>
                 </div>
-                <n-slider v-model:value="masterVolume" :min="-40" :max="6" :step="1" />
+                <n-slider id="systems-dsp-master-volume" name="systems-dsp-master-volume" v-control-id v-control-label="'主音量 (Master Bus)'" v-model:value="masterVolume" :min="-40" :max="6" :step="1" />
               </div>
 
               <div>
@@ -869,7 +879,7 @@
                   <span>背景音乐 (BGM Bus):</span>
                   <span class="font-mono text-amber-400 font-bold">{{ bgmVolume }} dB</span>
                 </div>
-                <n-slider v-model:value="bgmVolume" :min="-40" :max="6" :step="1" />
+                <n-slider id="systems-dsp-bgm-volume" name="systems-dsp-bgm-volume" v-control-id v-control-label="'背景音乐 (BGM Bus)'" v-model:value="bgmVolume" :min="-40" :max="6" :step="1" />
               </div>
 
               <div>
@@ -879,7 +889,7 @@
                     {{ lowPassCutoff }} Hz {{ lowPassCutoff <= 1000 ? '(已阻隔高频 · 菜单微闷音质)' : '(全频放行)' }}
                   </span>
                 </div>
-                <n-slider v-model:value="lowPassCutoff" :min="400" :max="20000" :step="200" />
+                <n-slider id="systems-dsp-lowpass-cutoff" name="systems-dsp-lowpass-cutoff" v-control-id v-control-label="'低通滤波截止频率 (Low-Pass Filter)'" v-model:value="lowPassCutoff" :min="400" :max="20000" :step="200" />
               </div>
             </div>
           </div>
@@ -1159,17 +1169,17 @@
 
               <div>
                 <span class="text-gray-400 text-[10px] block mb-1">动态地点过滤 (已购聚合):</span>
-                <n-select aria-label="动态地点过滤" v-model:value="selectedLocation" size="tiny" :options="availableLocations.map(l => ({ label: l === 'all' ? '全部已购地点' : l, value: l }))" />
+                <n-select id="systems-intel-location" name="systems-intel-location" v-control-id v-control-label="'动态地点过滤'" aria-label="动态地点过滤" v-model:value="selectedLocation" size="tiny" :options="availableLocations.map(l => ({ label: l === 'all' ? '全部已购地点' : l, value: l }))" />
               </div>
 
               <div>
                 <span class="text-gray-400 text-[10px] block mb-1">章节分段选择器 (Sections):</span>
-                <n-select aria-label="章节分段选择器" v-model:value="selectedSection" size="tiny" :options="sectionOptions.map((s: any) => ({ label: s.title, value: s.id }))" />
+                <n-select id="systems-intel-section" name="systems-intel-section" v-control-id v-control-label="'章节分段选择器'" aria-label="章节分段选择器" v-model:value="selectedSection" size="tiny" :options="sectionOptions.map((s: any) => ({ label: s.title, value: s.id }))" />
               </div>
 
               <div>
                 <label for="systems-intel-query" class="text-gray-400 text-[10px] block mb-1">快速关键词检索:</label>
-                <n-input v-model:value="activeQuery" :input-props="{ id: 'systems-intel-query', name: 'systems-intel-query', 'aria-label': '快速关键词检索' }" size="tiny" placeholder="检索标题 / 地点..." clearable />
+                <n-input ref="intelQueryInputRef" v-model:value="activeQuery" :input-props="{ id: 'systems-intel-query', name: 'systems-intel-query', 'aria-label': '快速关键词检索' }" size="tiny" placeholder="检索标题 / 地点..." clearable />
               </div>
             </div>
 
@@ -1181,24 +1191,32 @@
                   <span>已购情报清单 ({{ filteredIntelList.length }})</span>
                   <span class="text-[10px] text-amber-400 font-mono">MODEL.entries()</span>
                 </div>
-                <div v-if="filteredIntelList.length === 0" class="text-center py-6 text-gray-500 text-xs">
-                  暂无已购情报，请勾选上方酒馆购买
+                <div v-if="filteredIntelList.length === 0" class="text-center py-6 text-gray-400 text-xs space-y-2" role="status">
+                  <div>{{ activeQuery || selectedLocation !== 'all' ? '当前筛选条件下无匹配情报' : '暂无已购情报，请勾选上方酒馆购买' }}</div>
+                  <button
+                    v-if="activeQuery || selectedLocation !== 'all'"
+                    type="button"
+                    class="systems-reset-btn px-2.5 py-1 rounded-md text-[11px] font-bold border border-slate-700 bg-slate-800 text-cyan-300 hover:border-cyan-400 cursor-pointer"
+                    @click="resetIntelFilters"
+                  >重置筛选条件</button>
                 </div>
-                <div
+                <button
                   v-for="item in filteredIntelList"
                   :key="item.id"
+                  type="button"
+                  :aria-pressed="selectedEntryId === item.id"
                   @click="selectedEntryId = item.id; selectedSection = 'all'"
-                  class="p-2 rounded cursor-pointer transition-colors text-xs"
+                  class="w-full text-left p-2 rounded cursor-pointer transition-colors text-xs block"
                   :class="selectedEntryId === item.id ? 'bg-amber-950/60 border border-amber-500/50 text-amber-200' : 'bg-slate-950/60 border border-slate-800 text-gray-300 hover:border-slate-700'"
                 >
                   <div class="font-bold flex items-center justify-between">
                     <span>📜 {{ item.title }}</span>
                   </div>
-                  <div class="text-[10px] text-gray-500 mt-0.5 flex items-center justify-between">
+                  <div class="text-[10px] text-gray-400 mt-0.5 flex items-center justify-between">
                     <span>{{ item.location }}</span>
                     <span class="text-amber-400 font-mono">{{ item.cost }}</span>
                   </div>
-                </div>
+                </button>
               </div>
 
               <!-- 右侧正文与会话状态 -->
@@ -1432,7 +1450,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 bg-slate-900/60 p-3 rounded-lg border border-slate-800">
               <div class="space-y-1">
                 <div class="text-gray-400 text-[10px] font-bold">选择施法秘术 (Magic Spell):</div>
-                <n-select aria-label="选择施法秘术" v-model:value="selectedMysidiaSpell" size="small" :options="mysidiaSpellOptions" />
+                <n-select id="systems-mysidia-spell" name="systems-mysidia-spell" v-control-id v-control-label="'选择施法秘术'" aria-label="选择施法秘术" v-model:value="selectedMysidiaSpell" size="small" :options="mysidiaSpellOptions" />
               </div>
 
               <div class="space-y-1">
@@ -2446,23 +2464,25 @@
           </div>
           <span class="text-xs text-gray-400">选择不同底层调度模型以校验跨线程吞吐量与内存边界</span>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div
+        <div role="group" aria-label="引擎并发拓扑模式选择" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <button
             v-for="arch in engineArchList"
             :key="arch.id"
-            class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
+            type="button"
+            :aria-pressed="selectedEngineArchId === arch.id"
+            class="w-full text-left p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden block"
             :class="selectedEngineArchId === arch.id ? `${arch.color} ring-2 ring-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.3)]` : 'border-slate-800 bg-slate-950/60 hover:border-slate-700'"
             @click="selectedEngineArchId = arch.id"
           >
             <div class="flex items-center justify-between mb-2">
-              <span class="text-2xl">{{ arch.icon }}</span>
+              <span class="text-2xl" aria-hidden="true">{{ arch.icon }}</span>
               <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-gray-300">
                 {{ arch.featureTag }}
               </span>
             </div>
             <div class="font-bold text-sm text-white mb-1">{{ arch.name }}</div>
             <p class="text-xs text-gray-400 leading-snug">{{ arch.desc }}</p>
-          </div>
+          </button>
         </div>
       </div>
 
@@ -2484,7 +2504,7 @@
                 <span>WorkerThreadPool 并发工作核心数 (Worker Threads)</span>
                 <span class="font-mono font-bold text-cyan-400">{{ workerThreadsCount }} 核心</span>
               </div>
-              <n-slider v-model:value="workerThreadsCount" :min="2" :max="32" :step="2" />
+              <n-slider id="systems-worker-threads" name="systems-worker-threads" v-control-id v-control-label="'WorkerThreadPool 并发工作核心数'" v-model:value="workerThreadsCount" :min="2" :max="32" :step="2" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>2 核心 (轻量移动端)</span>
                 <span>8 核心 (主流桌面端)</span>
@@ -2497,7 +2517,7 @@
                 <span>RingBuffer 共享内存区容量 (Shared Ring Buffer)</span>
                 <span class="font-mono font-bold text-emerald-400">{{ ringBufferSizeMb }} MB</span>
               </div>
-              <n-slider v-model:value="ringBufferSizeMb" :min="16" :max="512" :step="16" />
+              <n-slider id="systems-ring-buffer-mb" name="systems-ring-buffer-mb" v-control-id v-control-label="'RingBuffer 共享内存区容量'" v-model:value="ringBufferSizeMb" :min="16" :max="512" :step="16" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>16 MB (紧凑缓存)</span>
                 <span>128 MB (标准拓扑)</span>
@@ -2510,7 +2530,7 @@
                 <span>逻辑主帧预算微秒上限 (Frame Budget Target)</span>
                 <span class="font-mono font-bold text-amber-400">{{ frameBudgetMicroseconds }} μs</span>
               </div>
-              <n-slider v-model:value="frameBudgetMicroseconds" :min="4000" :max="16666" :step="333" />
+              <n-slider id="systems-frame-budget-us" name="systems-frame-budget-us" v-control-id v-control-label="'逻辑主帧预算微秒上限'" v-model:value="frameBudgetMicroseconds" :min="4000" :max="16666" :step="333" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>4000 μs (240 FPS 极限竞技)</span>
                 <span>8333 μs (120 FPS 高刷流畅)</span>
@@ -2523,7 +2543,7 @@
                 <span>WeakRef 孤儿与垃圾回收周期 (GC Sweep Interval)</span>
                 <span class="font-mono font-bold text-purple-400">{{ gcCollectionIntervalSec }} 秒</span>
               </div>
-              <n-slider v-model:value="gcCollectionIntervalSec" :min="1" :max="30" :step="1" />
+              <n-slider id="systems-gc-sweep-sec" name="systems-gc-sweep-sec" v-control-id v-control-label="'WeakRef 孤儿与垃圾回收周期'" v-model:value="gcCollectionIntervalSec" :min="1" :max="30" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>1 秒 (激进即时清理)</span>
                 <span>5 秒 (标准平衡周期)</span>
@@ -2541,7 +2561,7 @@
                 </div>
                 <div class="text-[10px] text-gray-400">实时探测互斥锁有向环路依赖，监测到死锁隐患时自动按优先级强制解约避险</div>
               </div>
-              <n-switch v-model:value="deadlockAutoDetection" />
+              <n-switch id="systems-deadlock-detection" name="systems-deadlock-detection" v-control-id aria-label="死锁与竞态主动抢占侦测" v-model:value="deadlockAutoDetection" />
             </div>
 
             <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
@@ -2551,7 +2571,7 @@
                 </div>
                 <div class="text-[10px] text-gray-400">实时扫描未释放 RefCounted 与孤儿 Node 节点树，内存空间有效利用率 +3.5%</div>
               </div>
-              <n-switch v-model:value="memoryLeakSanitizer" />
+              <n-switch id="systems-memory-leak-sanitizer" name="systems-memory-leak-sanitizer" v-control-id aria-label="内存泄漏哨兵探测器" v-model:value="memoryLeakSanitizer" />
             </div>
 
             <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
@@ -2561,7 +2581,7 @@
                 </div>
                 <div class="text-[10px] text-gray-400">保证战斗 ATB 行动条与图形渲染时序零锁步，吞吐量提升 +25%，帧时抖动降低</div>
               </div>
-              <n-switch v-model:value="priorityPreemptionQueue" />
+              <n-switch id="systems-priority-preemption" name="systems-priority-preemption" v-control-id aria-label="物理与渲染高优先抢占队列" v-model:value="priorityPreemptionQueue" />
             </div>
           </div>
         </div>
@@ -2573,7 +2593,7 @@
               <h3 class="text-xs font-bold text-cyan-300 uppercase tracking-widest flex items-center gap-1.5">
                 <span>📊</span> 引擎并发精算遥测 (Kernel Telemetry)
               </h3>
-              <span class="text-[10px] font-mono text-emerald-400 animate-pulse">● 内核线程池就绪</span>
+              <span class="text-[10px] font-mono text-emerald-400">● 内核线程池就绪</span>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
@@ -2665,7 +2685,7 @@
             <h3 class="text-sm font-bold text-white font-mono uppercase">引擎并发调度控制台 (Concurrency Kernel Terminal)</h3>
           </div>
           <div class="flex items-center gap-2">
-            <span v-if="isEngineSimulating" class="text-xs text-cyan-400 animate-pulse font-mono">
+            <span v-if="isEngineSimulating" class="text-xs text-cyan-400 font-mono">
               STAGE {{ engineSimStage }}/5 推演中
             </span>
             <span v-else-if="engineSimFinished" class="text-xs text-emerald-400 font-mono">
@@ -2681,7 +2701,7 @@
           </div>
         </div>
 
-        <div class="h-44 p-3 rounded-xl bg-black/90 border border-slate-900 font-mono text-xs overflow-y-auto space-y-1 text-gray-300">
+        <div tabindex="0" role="region" aria-label="引擎并发调度控制台日志" class="systems-terminal h-44 p-3 rounded-xl bg-black/90 border border-slate-900 font-mono text-xs overflow-y-auto space-y-1 text-gray-300">
           <div v-if="engineTerminalLogs.length === 0" class="text-gray-600 italic">
             [终端待命中] 点击“启动五阶段跨线程零拷贝推演”以解算 WorkerThreadPool 任务池、RingBuffer 零拷贝与内存安全边界...
           </div>
@@ -2702,10 +2722,11 @@
               <p class="text-xs text-gray-400">面向高吞吐低时延微秒调度内核的 RefCounted 独立类套件</p>
             </div>
           </div>
-          <div class="src-tabs-strip src-btn-tabs flex items-center gap-2">
+          <div role="group" aria-label="零拷贝跨线程引擎源码切换" class="src-tabs-strip src-btn-tabs flex items-center gap-2">
             <n-button
               size="tiny"
               :type="activeEngineCodeTab === 'ring_buffer' ? 'primary' : 'default'"
+              :aria-pressed="activeEngineCodeTab === 'ring_buffer'"
               secondary
               @click="activeEngineCodeTab = 'ring_buffer'"
             >
@@ -2714,6 +2735,7 @@
             <n-button
               size="tiny"
               :type="activeEngineCodeTab === 'worker_pool' ? 'primary' : 'default'"
+              :aria-pressed="activeEngineCodeTab === 'worker_pool'"
               secondary
               @click="activeEngineCodeTab = 'worker_pool'"
             >
@@ -2722,6 +2744,7 @@
             <n-button
               size="tiny"
               :type="activeEngineCodeTab === 'sanitizer' ? 'primary' : 'default'"
+              :aria-pressed="activeEngineCodeTab === 'sanitizer'"
               secondary
               @click="activeEngineCodeTab = 'sanitizer'"
             >
@@ -2731,7 +2754,7 @@
           <p class="src-tabs-hint">← 左右滑动查看更多 →</p>
         </div>
 
-        <pre class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-cyan-300 font-mono overflow-x-auto leading-relaxed max-h-96">{{ currentEngineCodeSnippet }}</pre>
+        <pre tabindex="0" role="region" aria-label="Godot 4.6 LTS 零拷贝跨线程与内存沙盒引擎源码" class="systems-code-pre p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-cyan-300 font-mono overflow-x-auto leading-relaxed max-h-96">{{ currentEngineCodeSnippet }}</pre>
       </div>
     </div>
 
@@ -2795,18 +2818,20 @@
       </div>
 
       <!-- 底层系统架构原型 -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10">
-        <div
+      <div role="group" aria-label="ECS 实体架构原型选择" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10">
+        <button
           v-for="archetype in ecsArchetypes"
           :key="archetype.id"
-          class="p-4 rounded-xl cursor-pointer transition-all duration-300 border text-left"
+          type="button"
+          :aria-pressed="selectedEcsArchetypeId === archetype.id"
+          class="w-full p-4 rounded-xl cursor-pointer transition-all duration-300 border text-left block"
           :class="selectedEcsArchetypeId === archetype.id
             ? 'bg-cyan-950/50 border-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.3)]'
             : 'bg-slate-900/60 border-slate-800 hover:border-cyan-600/50'"
           @click="selectedEcsArchetypeId = archetype.id"
         >
           <div class="flex items-center justify-between mb-2">
-            <span class="text-2xl">{{ archetype.icon }}</span>
+            <span class="text-2xl" aria-hidden="true">{{ archetype.icon }}</span>
             <n-tag size="tiny" :type="archetype.tagType" round>{{ archetype.tag }}</n-tag>
           </div>
           <div class="font-bold text-sm text-gray-100">{{ archetype.name }}</div>
@@ -2816,7 +2841,7 @@
             <span>吞吐: {{ (archetype.throughput / 10000).toFixed(0) }}万/s</span>
             <span class="text-emerald-400">时延: {{ archetype.latencyUs }}μs</span>
           </div>
-        </div>
+        </button>
       </div>
 
       <!-- 核心调控滑块与高能开关 -->
@@ -2836,7 +2861,7 @@
                 <span class="text-gray-300 font-medium">实体并发处理容量 (ECS Entity Batch Capacity):</span>
                 <span class="font-mono text-cyan-400 font-bold">{{ (ecsEntityBatchCapacity / 10000).toFixed(0) }} 万实体</span>
               </div>
-              <n-slider v-model:value="ecsEntityBatchCapacity" :min="10000" :max="200000" :step="10000" />
+              <n-slider id="systems-ecs-entity-capacity" name="systems-ecs-entity-capacity" v-control-id v-control-label="'实体并发处理容量'" v-model:value="ecsEntityBatchCapacity" :min="10000" :max="200000" :step="10000" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>轻量沙盒 (1万)</span>
                 <span>标准大世界 (8万)</span>
@@ -2849,7 +2874,7 @@
                 <span class="text-gray-300 font-medium">环形缓冲总线带宽 (Ring Buffer Bandwidth):</span>
                 <span class="font-mono text-amber-400 font-bold">{{ ringBufferBandwidthGbps }} Gbps</span>
               </div>
-              <n-slider v-model:value="ringBufferBandwidthGbps" :min="10" :max="200" :step="10" />
+              <n-slider id="systems-ring-bandwidth" name="systems-ring-bandwidth" v-control-id v-control-label="'环形缓冲总线带宽'" v-model:value="ringBufferBandwidthGbps" :min="10" :max="200" :step="10" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>标准传输 (10Gbps)</span>
                 <span>超高速总线 (80Gbps)</span>
@@ -2862,7 +2887,7 @@
                 <span class="text-gray-300 font-medium">帧预算时钟抖动容限 (Frame Budget Jitter Tolerance):</span>
                 <span class="font-mono text-emerald-400 font-bold">{{ frameBudgetToleranceUs }} μs</span>
               </div>
-              <n-slider v-model:value="frameBudgetToleranceUs" :min="100" :max="2000" :step="100" />
+              <n-slider id="systems-frame-tolerance-us" name="systems-frame-tolerance-us" v-control-id v-control-label="'帧预算时钟抖动容限'" v-model:value="frameBudgetToleranceUs" :min="100" :max="2000" :step="100" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>微秒精控 (100μs)</span>
                 <span>流畅平稳 (400μs)</span>
@@ -2875,7 +2900,7 @@
                 <span class="text-gray-300 font-medium">弱引用生命周期回收频次 (GC Collection Frequency):</span>
                 <span class="font-mono text-purple-400 font-bold">{{ gcCollectionFrequencyHz }} Hz</span>
               </div>
-              <n-slider v-model:value="gcCollectionFrequencyHz" :min="10" :max="120" :step="5" />
+              <n-slider id="systems-gc-frequency-hz" name="systems-gc-frequency-hz" v-control-id v-control-label="'弱引用生命周期回收频次'" v-model:value="gcCollectionFrequencyHz" :min="10" :max="120" :step="5" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>低频防卡顿 (10Hz)</span>
                 <span>对齐物理帧 (60Hz)</span>
@@ -2891,7 +2916,7 @@
                 <div class="text-xs font-bold text-gray-200">跨进程环形缓冲区零内存拷贝锁 (Zero-Copy Ring Buffer Lock)</div>
                 <div class="text-[11px] text-gray-400">消除系统 memcpy 额外开销，直接通过物理页指针在核心间零延迟共享</div>
               </div>
-              <n-switch v-model:value="zeroCopyRingBufferLock" size="small" />
+              <n-switch id="systems-zero-copy-lock" name="systems-zero-copy-lock" v-control-id aria-label="跨进程环形缓冲区零内存拷贝锁" v-model:value="zeroCopyRingBufferLock" size="small" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-950/60 border border-slate-800">
@@ -2899,7 +2924,7 @@
                 <div class="text-xs font-bold text-gray-200">核心物理线程无锁工作窃取仲裁 (Lockfree Work Stealing)</div>
                 <div class="text-[11px] text-gray-400">杜绝主线程等待互斥锁卡顿现象，让 8~16 个 CPU 物理核心始终满载运转</div>
               </div>
-              <n-switch v-model:value="lockfreeJobStealingArbitration" size="small" />
+              <n-switch id="systems-lockfree-stealing" name="systems-lockfree-stealing" v-control-id aria-label="核心物理线程无锁工作窃取仲裁" v-model:value="lockfreeJobStealingArbitration" size="small" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-950/60 border border-slate-800">
@@ -2907,7 +2932,7 @@
                 <div class="text-xs font-bold text-gray-200">孤儿节点与循环引用内存防泄漏沙盒 (Memory Leak Sanitizer)</div>
                 <div class="text-[11px] text-gray-400">自动侦测与切断 Node 树孤儿节点循环依赖，内存占用始终平稳零溢出</div>
               </div>
-              <n-switch v-model:value="memoryLeakSanitizerSandbox" size="small" />
+              <n-switch id="systems-leak-sandbox" name="systems-leak-sandbox" v-control-id aria-label="孤儿节点与循环引用内存防泄漏沙盒" v-model:value="memoryLeakSanitizerSandbox" size="small" />
             </div>
           </div>
         </div>
@@ -2977,27 +3002,30 @@
             <n-tag size="tiny" type="warning" round>RefCounted 零开销架构</n-tag>
           </div>
           <div class="studio-src-tabs src-tabs-row flex items-center gap-2">
-            <div class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
+            <div role="group" aria-label="ECS 实体与零拷贝总线源码切换" class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
               <button
                 type="button"
-                class="px-2.5 py-1 text-xs rounded transition-all"
-                :class="activeEcsCodeTab === 'kernel' ? 'bg-cyan-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
+                :aria-pressed="activeEcsCodeTab === 'kernel'"
+                class="systems-code-tab px-2.5 py-1 text-xs rounded transition-all cursor-pointer"
+                :class="activeEcsCodeTab === 'kernel' ? 'systems-code-tab--active bg-cyan-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeEcsCodeTab = 'kernel'"
               >
                 ecs_sparse_set.gd
               </button>
               <button
                 type="button"
-                class="px-2.5 py-1 text-xs rounded transition-all"
-                :class="activeEcsCodeTab === 'bus' ? 'bg-cyan-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
+                :aria-pressed="activeEcsCodeTab === 'bus'"
+                class="systems-code-tab px-2.5 py-1 text-xs rounded transition-all cursor-pointer"
+                :class="activeEcsCodeTab === 'bus' ? 'systems-code-tab--active bg-cyan-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeEcsCodeTab = 'bus'"
               >
                 zero_copy_bus.gd
               </button>
               <button
                 type="button"
-                class="px-2.5 py-1 text-xs rounded transition-all"
-                :class="activeEcsCodeTab === 'scheduler' ? 'bg-cyan-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
+                :aria-pressed="activeEcsCodeTab === 'scheduler'"
+                class="systems-code-tab px-2.5 py-1 text-xs rounded transition-all cursor-pointer"
+                :class="activeEcsCodeTab === 'scheduler' ? 'systems-code-tab--active bg-cyan-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeEcsCodeTab = 'scheduler'"
               >
                 lockfree_scheduler.gd
@@ -3010,7 +3038,7 @@
           </div>
         </div>
 
-        <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
+        <div tabindex="0" role="region" aria-label="ECS 实体组件与零拷贝总线 Godot 源码" class="systems-code-box p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
           <pre><code>{{ currentEcsBusCode }}</code></pre>
         </div>
       </div>
@@ -3062,16 +3090,18 @@
       </div>
 
       <!-- 系统架构原型 -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div
+      <div role="group" aria-label="底层主循环架构原型选择" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <button
           v-for="arch in systemArchitectureArchetypes"
           :key="arch.id"
-          class="p-4 rounded-xl border transition-all cursor-pointer relative"
+          type="button"
+          :aria-pressed="selectedArchArchetypeId === arch.id"
+          class="w-full text-left p-4 rounded-xl border transition-all cursor-pointer relative block"
           :class="selectedArchArchetypeId === arch.id ? 'bg-cyan-950/40 border-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.3)]' : 'bg-slate-800/40 border-slate-700/60 hover:border-cyan-500/40'"
           @click="selectArchArchetype(arch.id)"
         >
           <div class="flex items-center justify-between mb-2">
-            <span class="text-2xl">{{ arch.icon }}</span>
+            <span class="text-2xl" aria-hidden="true">{{ arch.icon }}</span>
             <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
               {{ arch.tag }}
             </span>
@@ -3083,7 +3113,7 @@
             <span class="text-gray-400">吞吐量基底</span>
             <span class="text-cyan-400 font-bold">{{ arch.baseThroughputKops }} K ops/s</span>
           </div>
-        </div>
+        </button>
       </div>
 
       <!-- 参数调节与开关控制网格 -->
@@ -3099,7 +3129,7 @@
               <span class="text-gray-300">主循环单帧硬预算微秒 (µs)</span>
               <span class="text-cyan-400 font-mono font-bold">{{ mainLoopFrameBudgetBudgetMicros }} µs</span>
             </div>
-            <n-slider v-model:value="mainLoopFrameBudgetBudgetMicros" :min="5000" :max="16666" :step="200" />
+            <n-slider id="systems-mainloop-frame-budget" name="systems-mainloop-frame-budget" v-control-id v-control-label="'主循环单帧硬预算微秒'" v-model:value="mainLoopFrameBudgetBudgetMicros" :min="5000" :max="16666" :step="200" />
           </div>
 
           <div>
@@ -3107,7 +3137,7 @@
               <span class="text-gray-300">SLAB 专属预分配内存池 (MB)</span>
               <span class="text-amber-400 font-mono font-bold">{{ slabMemoryPoolCapacityMb }} MB</span>
             </div>
-            <n-slider v-model:value="slabMemoryPoolCapacityMb" :min="128" :max="1024" :step="32" />
+            <n-slider id="systems-slab-pool-mb" name="systems-slab-pool-mb" v-control-id v-control-label="'SLAB 专属预分配内存池'" v-model:value="slabMemoryPoolCapacityMb" :min="128" :max="1024" :step="32" />
           </div>
 
           <div>
@@ -3115,7 +3145,7 @@
               <span class="text-gray-300">微秒纤程时间片轮转粒度 (µs)</span>
               <span class="text-emerald-400 font-mono font-bold">{{ fiberCoroutineQuantumMicros }} µs</span>
             </div>
-            <n-slider v-model:value="fiberCoroutineQuantumMicros" :min="10" :max="200" :step="5" />
+            <n-slider id="systems-fiber-quantum-us" name="systems-fiber-quantum-us" v-control-id v-control-label="'微秒纤程时间片轮转粒度'" v-model:value="fiberCoroutineQuantumMicros" :min="10" :max="200" :step="5" />
           </div>
 
           <div>
@@ -3123,7 +3153,7 @@
               <span class="text-purple-400">GC 垃圾回收硬上限微秒 (µs)</span>
               <span class="text-purple-400 font-mono font-bold">{{ garbageCollectionLatencyCeilingMicros }} µs</span>
             </div>
-            <n-slider v-model:value="garbageCollectionLatencyCeilingMicros" :min="100" :max="2000" :step="50" />
+            <n-slider id="systems-gc-ceiling-us" name="systems-gc-ceiling-us" v-control-id v-control-label="'GC 垃圾回收硬上限微秒'" v-model:value="garbageCollectionLatencyCeilingMicros" :min="100" :max="2000" :step="50" />
           </div>
         </div>
 
@@ -3139,7 +3169,7 @@
                 <div class="text-white font-medium">战斗主循环每 Tick 零堆动态分配</div>
                 <div class="text-gray-400 text-[11px]">全量对象预先驻留环形缓冲区，拒绝 GC 抖动</div>
               </div>
-              <n-switch v-model:value="zeroGcPerTickAllocationPolicy" />
+              <n-switch id="systems-zero-gc-tick" name="systems-zero-gc-tick" v-control-id aria-label="战斗主循环每 Tick 零堆动态分配" v-model:value="zeroGcPerTickAllocationPolicy" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded bg-slate-900/80 border border-slate-800">
@@ -3147,7 +3177,7 @@
                 <div class="text-white font-medium">全域物理与技能判定强确定性</div>
                 <div class="text-gray-400 text-[11px]">跨平台定点数运算，保障回放微秒级逐帧一致</div>
               </div>
-              <n-switch v-model:value="deterministicLockstepExecution" />
+              <n-switch id="systems-deterministic-lockstep" name="systems-deterministic-lockstep" v-control-id aria-label="全域物理与技能判定强确定性" v-model:value="deterministicLockstepExecution" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded bg-slate-900/80 border border-slate-800">
@@ -3155,7 +3185,7 @@
                 <div class="text-white font-medium">内存段错误硬件信号热捕捉免崩溃</div>
                 <div class="text-gray-400 text-[11px]">拦截 SIGSEGV 并无缝切换至冗余备用副本</div>
               </div>
-              <n-switch v-model:value="silentPageFaultCrashProofGuard" />
+              <n-switch id="systems-pagefault-guard" name="systems-pagefault-guard" v-control-id aria-label="内存段错误硬件信号热捕捉免崩溃" v-model:value="silentPageFaultCrashProofGuard" />
             </div>
           </div>
 
@@ -3200,7 +3230,7 @@
             <n-tag size="small" type="info" round>res://scripts/core/systems/</n-tag>
           </div>
           <div class="src-tabs-row flex items-center gap-2">
-            <n-radio-group class="src-tabs-strip" v-model:value="activeMicroLoopScriptTab" size="small">
+            <n-radio-group class="src-tabs-strip" aria-label="主循环与内存沙盒源码切换" v-model:value="activeMicroLoopScriptTab" size="small">
               <n-radio-button value="fiber_scheduler">纤程调度器</n-radio-button>
               <n-radio-button value="slab_allocator">SLAB 内存池</n-radio-button>
               <n-radio-button value="crash_guard">段错误隔离器</n-radio-button>
@@ -3212,7 +3242,7 @@
           </div>
         </div>
 
-        <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
+        <div tabindex="0" role="region" aria-label="微秒级主循环与内存沙盒 Godot 源码" class="systems-code-box p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
           <pre><code>{{ currentMicroLoopScriptCode }}</code></pre>
         </div>
       </div>
@@ -3222,7 +3252,10 @@
 </template>
 
 <script setup lang="ts">
+import { nextTick } from 'vue'
 import { extractStudioAnchorFromHash, STUDIO_TAB_EVENT } from '../utils/studioAnchor'
+import { vControlId } from '@/vble/utils/controlId'
+import { vControlLabel } from '@/vble/utils/controlLabel'
 import '@/vble/styles/core-interactions.css'
 import { useMessage } from 'naive-ui'
 import { getGodotNoticesByListPath } from '../config/godotNoticesConfig'
@@ -3238,6 +3271,14 @@ const systemsGodotNotices = getGodotNoticesByListPath('/vble/systems')
 
 const message = useMessage()
 // ================= 冒险情报手册会话模拟器 (Adventure Intel Session & Reading Model) =================
+const intelQueryInputRef = ref<{ focus?: () => void } | null>(null)
+const resetIntelFilters = () => {
+  activeQuery.value = ''
+  selectedLocation.value = 'all'
+  void nextTick(() => {
+    intelQueryInputRef.value?.focus?.()
+  })
+}
 const intelFlags = reactive({
   tavern_ale_read: true,
   tavern_stout_read: false
@@ -3895,41 +3936,53 @@ function appendEngineLog(msg: string, color = 'text-cyan-400') {
   engineTerminalLogs.value.push({ time: timeStr, message: msg, color })
 }
 
+let engineSimTimers: ReturnType<typeof setTimeout>[] = []
+function clearEngineSimTimers() {
+  engineSimTimers.forEach(t => clearTimeout(t))
+  engineSimTimers = []
+}
+
 function runEngineConcurrencySimulation() {
   if (isEngineSimulating.value) return
+  clearEngineSimTimers()
   isEngineSimulating.value = true
   engineSimFinished.value = false
   engineSimStage.value = 1
   appendEngineLog('▶ 启动五阶段跨线程零拷贝推演...', 'text-cyan-400 font-bold')
 
-  setTimeout(() => {
+  const schedule = (fn: () => void, delay: number) => {
+    const id = setTimeout(fn, delay)
+    engineSimTimers.push(id)
+  }
+
+  schedule(() => {
     engineSimStage.value = 2
     appendEngineLog(`[阶段 1/5] 激活架构【${currentEngineArchObj.value.name}】，配置 ${workerThreadsCount.value} 个并发工作核心与 ${ringBufferSizeMb.value} MB 环形共享缓冲区`, 'text-cyan-300')
-
-    setTimeout(() => {
-      engineSimStage.value = 3
-      appendEngineLog(`[阶段 2/5] 逻辑帧预算标界 ${frameBudgetMicroseconds.value} μs，全域吞吐量推演至: ${calculatedThroughputOps.value}`, 'text-amber-300')
-
-      setTimeout(() => {
-        engineSimStage.value = 4
-        const deadlockText = deadlockAutoDetection.value ? '已部署 (有向依赖环路监控)' : '未激活'
-        const leakText = memoryLeakSanitizer.value ? '已开启孤儿节点截断' : '未开启'
-        appendEngineLog(`[阶段 3/5] 死锁侦测[${deadlockText}]，内存泄漏哨兵[${leakText}]`, 'text-purple-300')
-
-        setTimeout(() => {
-          engineSimStage.value = 5
-          appendEngineLog(`[阶段 4/5] 内存有效利用率 ${calculatedMemoryEfficiency.value}，帧时抖动降低至 ${calculatedFrameJitterMs.value}`, 'text-emerald-300')
-
-          setTimeout(() => {
-            isEngineSimulating.value = false
-            engineSimFinished.value = true
-            appendEngineLog(`✓ [阶段 5/5] 跨线程调度推演圆满完成！评级: ${calculatedConcurrencyHealth.value}，生成离线架构报告凭证`, 'text-emerald-400 font-bold')
-            message.success('跨线程零拷贝沙盒五阶段推演完成！')
-          }, 350)
-        }, 350)
-      }, 350)
-    }, 350)
   }, 350)
+
+  schedule(() => {
+    engineSimStage.value = 3
+    appendEngineLog(`[阶段 2/5] 逻辑帧预算标界 ${frameBudgetMicroseconds.value} μs，全域吞吐量推演至: ${calculatedThroughputOps.value}`, 'text-amber-300')
+  }, 700)
+
+  schedule(() => {
+    engineSimStage.value = 4
+    const deadlockText = deadlockAutoDetection.value ? '已部署 (有向依赖环路监控)' : '未激活'
+    const leakText = memoryLeakSanitizer.value ? '已开启孤儿节点截断' : '未开启'
+    appendEngineLog(`[阶段 3/5] 死锁侦测[${deadlockText}]，内存泄漏哨兵[${leakText}]`, 'text-purple-300')
+  }, 1050)
+
+  schedule(() => {
+    engineSimStage.value = 5
+    appendEngineLog(`[阶段 4/5] 内存有效利用率 ${calculatedMemoryEfficiency.value}，帧时抖动降低至 ${calculatedFrameJitterMs.value}`, 'text-emerald-300')
+  }, 1400)
+
+  schedule(() => {
+    isEngineSimulating.value = false
+    engineSimFinished.value = true
+    appendEngineLog(`✓ [阶段 5/5] 跨线程调度推演圆满完成！评级: ${calculatedConcurrencyHealth.value}，生成离线架构报告凭证`, 'text-emerald-400 font-bold')
+    message.success('跨线程零拷贝沙盒五阶段推演完成！')
+  }, 1750)
 }
 
 function exportEngineArchitectureCertificate() {
@@ -4173,36 +4226,47 @@ const resetEcsBusParameters = () => {
   zeroCopyRingBufferLock.value = true
   lockfreeJobStealingArbitration.value = true
   memoryLeakSanitizerSandbox.value = true
+  clearEcsSimTimers()
+  isSimulatingEcsBus.value = false
+  ecsSimStep.value = 0
+  ecsSimCurrentLog.value = '底层 ECS 实体架构与零拷贝微秒总线已就绪，等待调度指令。'
   message.info('已恢复底层架构工坊初始调控参数')
+}
+
+let ecsSimTimers: ReturnType<typeof setTimeout>[] = []
+const clearEcsSimTimers = () => {
+  ecsSimTimers.forEach(t => clearTimeout(t))
+  ecsSimTimers = []
 }
 
 const runEcsBusSimulation = () => {
   if (isSimulatingEcsBus.value) return
+  clearEcsSimTimers()
   isSimulatingEcsBus.value = true
   ecsSimStep.value = 1
   ecsSimCurrentLog.value = '阶段 1/5: 扫描底层硬件拓扑与 CPU 核心数，初始化 ECS 稀疏集实体容器...'
 
-  setTimeout(() => {
+  ecsSimTimers.push(setTimeout(() => {
     ecsSimStep.value = 2
     ecsSimCurrentLog.value = '阶段 2/5: 映射物理共享内存页，挂载 80 Gbps 零拷贝微秒事件总线...'
-  }, 400)
+  }, 400))
 
-  setTimeout(() => {
+  ecsSimTimers.push(setTimeout(() => {
     ecsSimStep.value = 3
     ecsSimCurrentLog.value = '阶段 3/5: 加载任务窃取无锁队列，校准 60 FPS 物理帧预算时限...'
-  }, 800)
+  }, 800))
 
-  setTimeout(() => {
+  ecsSimTimers.push(setTimeout(() => {
     ecsSimStep.value = 4
     ecsSimCurrentLog.value = '阶段 4/5: 激活内存防泄漏沙盒，扫描孤儿 Node 节点与循环引用...'
-  }, 1200)
+  }, 1200))
 
-  setTimeout(() => {
+  ecsSimTimers.push(setTimeout(() => {
     ecsSimStep.value = 5
     ecsSimCurrentLog.value = '阶段 5/5: 生成系统架构白皮书方案证书，锁定实机运行时底层配置！'
     isSimulatingEcsBus.value = false
     message.success('底层架构与零拷贝总线推演完成！')
-  }, 1600)
+  }, 1600))
 }
 
 const exportEcsBusCertificate = () => {
@@ -4433,16 +4497,25 @@ const microLoopStages = [
   '架构韧性安全审计哈希生成与证书封装...'
 ]
 
+let microLoopInterval: ReturnType<typeof setInterval> | null = null
+const clearMicroLoopInterval = () => {
+  if (microLoopInterval !== null) {
+    clearInterval(microLoopInterval)
+    microLoopInterval = null
+  }
+}
+
 const runMicroLoopSimulation = () => {
   if (isSimulatingMicroLoop.value) return
+  clearMicroLoopInterval()
   isSimulatingMicroLoop.value = true
   currentLoopSimStage.value = 0
 
-  const interval = setInterval(() => {
+  microLoopInterval = setInterval(() => {
     if (currentLoopSimStage.value < microLoopStages.length - 1) {
       currentLoopSimStage.value++
     } else {
-      clearInterval(interval)
+      clearMicroLoopInterval()
       isSimulatingMicroLoop.value = false
       if (message) {
         message.success(`【底层架构沙盘】推演成功！主循环抖动低至：${calculatedLoopMetrics.value.averageMainLoopJitterUs}，碎片率：${calculatedLoopMetrics.value.memoryFragmentationRate}`)
@@ -4526,8 +4599,13 @@ const currentMicroLoopScriptCode = computed(() => {
 
 const copyMicroLoopScript = () => {
   if (navigator && navigator.clipboard) {
-    navigator.clipboard.writeText(currentMicroLoopScriptCode.value)
-    if (message) message.success('已复制 Godot 4.6 LTS 底层架构源码到剪贴板！')
+    navigator.clipboard.writeText(currentMicroLoopScriptCode.value).then(() => {
+      if (message) message.success('已复制 Godot 4.6 LTS 底层架构源码到剪贴板！')
+    }).catch(() => {
+      if (message) message.error('复制失败，请手动选取复制')
+    })
+  } else if (message) {
+    message.error('当前环境不支持剪贴板 API，请手动选取复制')
   }
 }
 
@@ -4588,6 +4666,9 @@ onMounted(() => {
 })
 onUnmounted(() => {
   window.removeEventListener(STUDIO_TAB_EVENT, onVol08Vol25StudioTab)
+  clearEngineSimTimers()
+  clearEcsSimTimers()
+  clearMicroLoopInterval()
 })
 
 const vol08SaveMigrations = [
@@ -4886,5 +4967,120 @@ const vol25ConsistencyLedger = [
   .src-tabs-hint {
     color: #475569;
   }
+}
+
+/* 暗色模式：提升低对比度灰阶说明文字可读性 */
+.systems-page .text-gray-500,
+.systems-page .text-gray-600 {
+  color: #94a3b8;
+}
+
+/* 亮色模式：补齐终端、源码区、合同页签、按钮与弱提示文字对比度（暗色保持原样） */
+@media (prefers-color-scheme: light) {
+  .systems-page .text-gray-500,
+  .systems-page .text-gray-600 {
+    color: #475569 !important;
+  }
+  .systems-page .systems-contract-tab {
+    background-color: #f1f5f9 !important;
+    color: #1e293b !important;
+    border-color: #cbd5e1 !important;
+  }
+  .systems-page .systems-contract-tab--cyan {
+    background-color: #0284c7 !important;
+    color: #ffffff !important;
+    border-color: #0369a1 !important;
+  }
+  .systems-page .systems-contract-tab--amber {
+    background-color: #b45309 !important;
+    color: #ffffff !important;
+    border-color: #92400e !important;
+  }
+  .systems-page .systems-code-tab {
+    color: #334155 !important;
+  }
+  .systems-page .systems-code-tab--active {
+    background-color: #0284c7 !important;
+    color: #ffffff !important;
+  }
+  .systems-page .systems-terminal {
+    background-color: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    color: #1e293b !important;
+  }
+  .systems-page .systems-code-pre,
+  .systems-page .systems-code-box {
+    background-color: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+  .systems-page .systems-reset-btn {
+    background-color: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+    color: #0369a1 !important;
+  }
+}
+
+@media (max-width: 639px) {
+  .systems-page :deep(.n-button) {
+    max-width: 100%;
+    height: auto;
+    min-height: 24px;
+    white-space: normal;
+  }
+  .systems-page :deep(.n-button__content) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* 键盘焦点：亮色与暗色模式均保持清晰轮廓 */
+.systems-page a[href]:focus-visible,
+.systems-page button:focus-visible,
+.systems-page select:focus-visible,
+.systems-page input:focus-visible,
+.systems-page textarea:focus-visible,
+.systems-page summary:focus-visible,
+.systems-page [tabindex="0"]:focus-visible,
+.systems-page :deep(.n-button:focus-visible),
+.systems-page :deep(.n-switch[role="switch"]:focus-visible),
+.systems-page :deep(.n-slider-handle:focus-visible),
+.systems-page :deep(.n-base-selection-label:focus-visible) {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+@media (prefers-color-scheme: light) {
+  .systems-page a[href]:focus-visible,
+  .systems-page button:focus-visible,
+  .systems-page select:focus-visible,
+  .systems-page input:focus-visible,
+  .systems-page textarea:focus-visible,
+  .systems-page summary:focus-visible,
+  .systems-page [tabindex="0"]:focus-visible,
+  .systems-page :deep(.n-button:focus-visible),
+  .systems-page :deep(.n-switch[role="switch"]:focus-visible),
+  .systems-page :deep(.n-slider-handle:focus-visible),
+  .systems-page :deep(.n-base-selection-label:focus-visible) {
+    outline-color: #1d4ed8;
+  }
+}
+.systems-page [role="region"][tabindex="0"]:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .systems-page,
+  .systems-page *,
+  .systems-page :deep(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* 标题与徽标并排时允许自然换行，避免标题和徽标被挤窄 */
+.systems-page .flex:has(> h1):has(> :nth-child(2)),
+.systems-page .flex:has(> h2):has(> :nth-child(2)),
+.systems-page .flex:has(> h3):has(> :nth-child(2)) {
+  flex-wrap: wrap;
 }
 </style>
