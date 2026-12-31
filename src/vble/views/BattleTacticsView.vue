@@ -135,7 +135,7 @@
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
+        <div role="group" aria-label="回合限制与软泥猜拳推演" class="flex flex-wrap items-center gap-2">
           <button
             type="button"
             :aria-pressed="vol11Vol12Tab === 'turn16'"
@@ -169,14 +169,14 @@
               <span class="font-bold text-cyan-300">🎚️ 开战瞬间出战队伍算术平均等级 floor(Party.AvgLevel):</span>
               <span class="font-mono font-black text-amber-300 text-sm">Lv.{{ partyAvgLevelSim }}</span>
             </div>
-            <n-slider v-model:value="partyAvgLevelSim" :min="1" :max="150" :step="1" />
+            <n-slider id="battle-tactics-party-avg-level-sim" name="battle-tactics-party-avg-level-sim" v-control-id v-control-label="'开战瞬间出战队伍算术平均等级 floor(Party.AvgLevel)'" v-model:value="partyAvgLevelSim" :min="1" :max="150" :step="1" />
             <div class="text-[11px] text-gray-400">
               公式：<code>T_limit = max(2, T_base - floor(max(0, AvgLv - RecLv) / 3) * 2)</code> · 战中饮用「龙之力」或受「黑之冲击」不重算上限；时魔 Quick 额外行动不扣回合。
             </div>
           </div>
           <div class="flex items-center gap-3 text-xs bg-slate-900/90 px-3.5 py-2.5 rounded-lg border border-slate-800">
             <span>🐉 神龙宝箱硬核 3 回合速杀挑战:</span>
-            <n-switch v-model:value="shinryuHardcore3Turn" size="small" />
+            <n-switch id="battle-tactics-shinryu-hardcore-3-turn" name="battle-tactics-shinryu-hardcore-3-turn" v-control-id aria-label="神龙宝箱硬核 3 回合速杀挑战" v-model:value="shinryuHardcore3Turn" size="small" />
           </div>
         </div>
 
@@ -184,9 +184,9 @@
           <div class="font-bold text-cyan-200">§9 开战瞬间出战槽平均等级与特殊技能边界推演</div>
           <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
             <div v-for="(slot, i) in vol11Slots" :key="i" class="p-2 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1">
-              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="slot.inSlot" /> 出战槽 {{ i + 1 }}</label>
-              <div class="flex items-center gap-1"><span class="text-gray-400">等级</span><input type="number" min="1" v-model.number="slot.level" :aria-label="'出战槽 ' + (i + 1) + ' 等级'" class="w-16 px-1 rounded bg-slate-950 border border-slate-700 text-white font-mono" :data-vol11-level="i" /></div>
-              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="slot.ko" /> 开战即 K.O.</label>
+              <label :for="'battle-tactics-slot-in-slot-' + (i + 1)" class="flex items-center gap-1 cursor-pointer"><input :id="'battle-tactics-slot-in-slot-' + (i + 1)" name="battle-tactics-slot-in-slot" :aria-label="'出战槽 ' + (i + 1)" type="checkbox" v-model="slot.inSlot" /> 出战槽 {{ i + 1 }}</label>
+              <div class="flex items-center gap-1"><span class="text-gray-400">等级</span><input :id="'battle-tactics-slot-level-' + (i + 1)" name="battle-tactics-slot-level" type="number" min="1" v-model.number="slot.level" :aria-label="'出战槽 ' + (i + 1) + ' 等级'" class="w-16 px-1 rounded bg-slate-950 border border-slate-700 text-white font-mono" :data-vol11-level="i" /></div>
+              <label :for="'battle-tactics-slot-ko-' + (i + 1)" class="flex items-center gap-1 cursor-pointer"><input :id="'battle-tactics-slot-ko-' + (i + 1)" name="battle-tactics-slot-ko" :aria-label="'出战槽 ' + (i + 1) + ' 开战即 K.O.'" type="checkbox" v-model="slot.ko" /> 开战即 K.O.</label>
             </div>
           </div>
           <div class="flex flex-wrap gap-1.5">
@@ -203,10 +203,10 @@
             <div class="font-bold text-cyan-200">§9 加速与龙骑士跳跃滞空边界推演</div>
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-gray-400">首领：</span>
-              <select v-model="vol11BossPick" class="px-1 py-0.5 rounded bg-slate-950 border border-slate-700 text-white" data-vol11-boss>
+              <select id="battle-tactics-vol-11-boss-pick" name="battle-tactics-vol-11-boss-pick" aria-label="首领" v-model="vol11BossPick" class="px-1 py-0.5 rounded bg-slate-950 border border-slate-700 text-white" data-vol11-boss>
                 <option v-for="b in computedBoss16Turns" :key="b.id" :value="b.id">{{ b.name }}（限 {{ b.effectiveTurnLimit }} 回合）</option>
               </select>
-              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="vol11Haste" data-vol11-haste /> 时魔「加速 (Haste)」</label>
+              <label for="battle-tactics-vol-11-haste" class="flex items-center gap-1 cursor-pointer"><input id="battle-tactics-vol-11-haste" name="battle-tactics-vol-11-haste" type="checkbox" v-model="vol11Haste" data-vol11-haste /> 时魔「加速 (Haste)」</label>
             </div>
             <div class="flex flex-wrap gap-1.5">
               <button type="button" class="px-2 py-0.5 rounded border border-slate-500/50 bg-slate-900 text-slate-100 cursor-pointer" data-vol11-global @click="vol11Global">全局回合推进 1 回合</button>
@@ -287,9 +287,9 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div class="space-y-2">
               <div class="flex justify-between"><span class="text-gray-400">演示限回合上限 Y</span><span class="font-mono text-amber-300">{{ tlHudLimit }}</span></div>
-              <input v-model.number="tlHudLimit" type="range" min="3" max="20" step="1" class="w-full accent-amber-400 cursor-pointer" />
+              <input id="battle-tactics-tl-hud-limit" name="battle-tactics-tl-hud-limit" aria-label="演示限回合上限 Y" v-model.number="tlHudLimit" type="range" min="3" max="20" step="1" class="w-full accent-amber-400 cursor-pointer" />
               <div class="flex justify-between"><span class="text-gray-400">剩余回合 X</span><span class="battle-hud-value font-mono" :style="{ color: tlHudTone.color }">{{ tlHudRemaining }}</span></div>
-              <input v-model.number="tlHudRemaining" type="range" :min="1" :max="tlHudLimit" step="1" class="w-full accent-rose-400 cursor-pointer" />
+              <input id="battle-tactics-tl-hud-remaining" name="battle-tactics-tl-hud-remaining" aria-label="剩余回合 X" v-model.number="tlHudRemaining" type="range" :min="1" :max="tlHudLimit" step="1" class="w-full accent-rose-400 cursor-pointer" />
             </div>
             <div class="battle-hud-preview p-3 rounded-lg border space-y-1.5" :style="{ borderColor: tlHudTone.color + '66', background: tlHudTone.bg }">
               <div class="text-[10px] text-gray-400">左上角回合指示器预览（§5）</div>
@@ -301,7 +301,7 @@
             </div>
             <div class="space-y-2">
               <div class="text-gray-400">回合末裁决场景（§4.1）</div>
-              <div class="flex flex-wrap gap-1.5">
+              <div role="group" aria-label="超时裁决场景" class="flex flex-wrap gap-1.5">
                 <button type="button" :aria-pressed="tlVerdictScene === 'clutch'" class="px-2 py-1 rounded border text-[11px] cursor-pointer"
                   :class="tlVerdictScene === 'clutch' ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'"
                   @click="tlVerdictScene = 'clutch'">压哨击杀</button>
@@ -323,7 +323,7 @@
             <button :aria-pressed="chest11Kind === m" v-for="m in chest11Kinds" :key="m" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="chest11Kind === m ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="chest11Kind = m; chest11Reset()">{{ m }}</button>
           </div>
           <div class="flex justify-between"><span class="text-gray-400">队伍平均等级（展示用，宝箱怪不适用等级递减）</span><span class="font-mono text-amber-300">Lv.{{ chest11AvgLv }}</span></div>
-          <input v-model.number="chest11AvgLv" type="range" min="1" max="99" step="1" class="w-full accent-amber-400 cursor-pointer" />
+          <input id="battle-tactics-chest-11-avg-lv" name="battle-tactics-chest-11-avg-lv" aria-label="队伍平均等级（展示用，宝箱怪不适用等级递减）" v-model.number="chest11AvgLv" type="range" min="1" max="99" step="1" class="w-full accent-amber-400 cursor-pointer" />
           <div class="font-mono text-gray-200">限制回合：{{ chest11Limit }}（无视等级修正，全域严格锁定 3 次） · 当前：第 {{ chest11Round }} 回合 · 宝箱怪：{{ chest11Alive ? '存活' : '已被击杀' }}</div>
           <div class="font-mono text-gray-200">宝箱吞噬倒计时：{{ Math.max(0, chest11Limit - chest11Round + (chest11Alive ? 1 : 0)) }} / 3 回合</div>
           <div class="flex flex-wrap gap-1.5">
@@ -368,7 +368,7 @@
           <div class="font-bold text-amber-300 text-sm">⏱️ VOL.11 §1 核心设计哲学、§4 超时判定与裁决流程、§4.1 核心裁决铁律、§5 UI/UX 视觉与警示规范、§7 验收测试用例矩阵（原文展示）</div>
           <div class="font-bold text-amber-200 text-[11px]">§1 核心设计哲学与机制意图</div>
           <div class="text-gray-300">为了彻底根除传统回合制 JRPG 中依靠全辅助套盾、极度苟活拖延回合、毫无操作张力的无脑磨血战术，本规范正式引入“硬限回合生存与歼灭决算体系”：</div>
-          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+          <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
     Encounter["切入战斗 (Encounter Start)"] --&gt; CheckType{"遭遇战类型判定"}
     
     CheckType --&gt;|剧情 Boss 战| StoryBoss["读取 Boss 基准推荐等级与基准回合数&lt;br/&gt;(最低保底 2 次，最多封顶 9999 次)"]
@@ -389,7 +389,7 @@
           <div class="text-[10px] text-gray-500">上方为图示的 mermaid 源码照录。</div>
           <div class="font-bold text-amber-200 text-[11px]">§4 超时判定与游戏失败裁决流程</div>
           <div class="text-gray-300">当剧情 Boss 战或宝箱怪战的回合计数递增超过限制上限时，触发系统终极制裁：</div>
-          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">sequenceDiagram
+          <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">sequenceDiagram
     autonumber
     participant TM as TurnManager / Bars
     participant BS as BattleSceneRuntime
@@ -416,7 +416,7 @@
           </ul>
           <div class="font-bold text-amber-200 text-[11px]">§5 UI/UX 视觉与警示规范</div>
           <div class="text-gray-300">为了给玩家提供清晰的战场时间压力反馈，战斗界面必须实时呈现倒计时状态：</div>
-          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">┌─────────────────────────────────────────────────────────────┐
+          <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">┌─────────────────────────────────────────────────────────────┐
 │  [战斗主视口]                                               │
 │                                                             │
 │  ┌──────────────────────────────┐                           │
@@ -637,7 +637,7 @@
         <div class="space-y-1.5">
       <div class="font-bold text-emerald-300 text-sm">6. 系统架构伪代码设计参考 (Architecture Reference)</div>
       <div class="text-gray-400 italic leading-relaxed border-l-2 border-slate-600 pl-2">注：本节仅作为技术设计说明，供后续引擎接入参考，不直接修改现有工程脚本。</div>
-      <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[11px] text-gray-300 overflow-x-auto whitespace-pre"># 战斗限回合决算器 (BattleTurnLimitResolver)
+      <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[11px] text-gray-300 overflow-x-auto whitespace-pre"># 战斗限回合决算器 (BattleTurnLimitResolver)
 class_name BattleTurnLimitResolver
 extends RefCounted
 
@@ -731,7 +731,7 @@ static func check_turn_limit_exceeded(current_round: int, max_turns: int, has_al
                 {{ slimeTestAttack }} ({{ slimeTestAttack >= 320 ? '✅ 已破阈值正常命中' : '⚠️ 未达320：99%胶质滑移MISS' }})
               </span>
             </div>
-            <n-slider v-model:value="slimeTestAttack" :min="50" :max="500" :step="5" />
+            <n-slider id="battle-tactics-slime-test-attack" name="battle-tactics-slime-test-attack" v-control-id v-control-label="'角色有效物理攻击 (attack + bonus + hero_stat_bonus)'" v-model:value="slimeTestAttack" :min="50" :max="500" :step="5" />
           </div>
           <div class="space-y-2">
             <div
@@ -751,30 +751,30 @@ static func check_turn_limit_exceeded(current_round: int, max_turns: int, has_al
           <div class="p-2.5 rounded-lg bg-slate-900/90 border border-cyan-500/40 space-y-2 text-xs" data-slime12-rules>
             <div class="font-bold text-cyan-200">💧 9.2 失明先判、必中与专属弱点 3.0 倍率推演</div>
             <div class="flex flex-wrap gap-3">
-              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="slime12Blind" data-slime12-blind /> 施术者失明</label>
-              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="slime12Sure" data-slime12-sure /> 瞄准 / 必中</label>
-              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="slime12NonSlime" data-slime12-nonslime /> 目标为非软泥</label>
+              <label for="battle-tactics-slime-12-blind" class="flex items-center gap-1 cursor-pointer"><input id="battle-tactics-slime-12-blind" name="battle-tactics-slime-12-blind" type="checkbox" v-model="slime12Blind" data-slime12-blind /> 施术者失明</label>
+              <label for="battle-tactics-slime-12-sure" class="flex items-center gap-1 cursor-pointer"><input id="battle-tactics-slime-12-sure" name="battle-tactics-slime-12-sure" type="checkbox" v-model="slime12Sure" data-slime12-sure /> 瞄准 / 必中</label>
+              <label for="battle-tactics-slime-12-non-slime" class="flex items-center gap-1 cursor-pointer"><input id="battle-tactics-slime-12-non-slime" name="battle-tactics-slime-12-non-slime" type="checkbox" v-model="slime12NonSlime" data-slime12-nonslime /> 目标为非软泥</label>
             </div>
             <div class="font-mono" :class="slime12Physical.miss ? 'text-rose-300' : 'text-emerald-300'" data-slime12-physical>{{ slime12Physical.text }}</div>
             <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center gap-2">
               <span class="text-gray-400">目标：</span>
               <button :aria-pressed="slime12Target === s.id" v-for="s in slime3Contracts" :key="s.id" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="slime12Target === s.id ? 'bg-cyan-300 text-slate-950 border-cyan-200 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="slime12Target = s.id">{{ s.name }}</button>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
+            <div role="group" aria-label="法术 magic_id" class="flex flex-wrap items-center gap-2">
               <span class="text-gray-400">法术 magic_id：</span>
               <button :aria-pressed="slime12Magic === m" v-for="m in slime12Magics" :key="m" type="button" class="px-2 py-0.5 rounded border cursor-pointer font-mono" :class="slime12Magic === m ? 'bg-amber-300 text-slate-950 border-amber-200 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="slime12Magic = m">{{ m }}</button>
             </div>
             <div class="flex flex-wrap gap-3">
-              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="slime12Elem" data-slime12-elem /> 属性匹配</label>
-              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="slime12Weak" data-slime12-weak /> 当前弱点倍率匹配</label>
-              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="slime12Higher" data-slime12-higher /> 已有更高倍率</label>
+              <label for="battle-tactics-slime-12-elem" class="flex items-center gap-1 cursor-pointer"><input id="battle-tactics-slime-12-elem" name="battle-tactics-slime-12-elem" type="checkbox" v-model="slime12Elem" data-slime12-elem /> 属性匹配</label>
+              <label for="battle-tactics-slime-12-weak" class="flex items-center gap-1 cursor-pointer"><input id="battle-tactics-slime-12-weak" name="battle-tactics-slime-12-weak" type="checkbox" v-model="slime12Weak" data-slime12-weak /> 当前弱点倍率匹配</label>
+              <label for="battle-tactics-slime-12-higher" class="flex items-center gap-1 cursor-pointer"><input id="battle-tactics-slime-12-higher" name="battle-tactics-slime-12-higher" type="checkbox" v-model="slime12Higher" data-slime12-higher /> 已有更高倍率</label>
             </div>
             <div class="font-mono" :class="slime12Spell.boost ? 'text-amber-300' : 'text-gray-300'" data-slime12-spell>{{ slime12Spell.text }}</div>
             <div class="text-[10px] text-gray-500">9.2：失明先判；瞄准 / 必中仅免除失明，不能绕过胶质滑移；非软泥及达到阈值者不新增该抽签。仅正确法术 ID、属性、该来源弱点与当前弱点倍率同时匹配，最终倍率提高至 3.0（不是原 2 倍再乘成 6 倍；已有更高倍率保留）。免疫、吸收、魔盾、耐性及普通元素武器保持原合同。</div>
           </div>
           <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-500/40 space-y-2 text-xs">
             <div class="font-bold text-slate-200">💨 §6 全局 MISS 浮字与向后撤步身法推演</div>
-            <div class="flex flex-wrap gap-1.5">
+            <div role="group" aria-label="全局 MISS 浮字与向后撤步身法推演" class="flex flex-wrap gap-1.5">
               <button :aria-pressed="miss12Pick === c.id" v-for="c in miss12Cases" :key="c.id" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="miss12Pick === c.id ? 'bg-slate-300 text-slate-950 border-slate-200 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="miss12Pick = c.id">{{ c.label }}</button>
             </div>
             <button type="button" class="px-2 py-0.5 rounded border border-slate-400/60 bg-slate-800 text-slate-100 cursor-pointer" @click="miss12Play">触发 MISS</button>
@@ -809,11 +809,11 @@ static func check_turn_limit_exceeded(current_round: int, max_turns: int, has_al
                    <div class="font-bold text-emerald-200">9.1 古王陵答错 / 猜拳失败 · 温和惩罚矩阵推演</div>
                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
                      <div v-for="(m, i) in gentle12Party" :key="i" class="p-1.5 rounded bg-slate-950 border border-slate-800 space-y-1">
-                       <div class="flex items-center justify-between"><span>出战者 {{ i + 1 }}</span><label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="m.alive" /> 存活</label></div>
-                       <div class="flex items-center gap-1"><span class="text-gray-400">HP</span><input type="number" min="0" v-model.number="m.hp" :aria-label="'出战者 ' + (i + 1) + ' HP'" class="w-14 px-1 rounded bg-slate-900 border border-slate-700 text-white font-mono" /><span class="text-gray-400">MP</span><input type="number" min="0" v-model.number="m.mp" :aria-label="'出战者 ' + (i + 1) + ' MP'" class="w-14 px-1 rounded bg-slate-900 border border-slate-700 text-white font-mono" /></div>
+                       <div class="flex items-center justify-between"><span>出战者 {{ i + 1 }}</span><label :for="'battle-tactics-m-alive-' + (i + 1)" class="flex items-center gap-1 cursor-pointer"><input :id="'battle-tactics-m-alive-' + (i + 1)" name="battle-tactics-m-alive" :aria-label="'出战者 ' + (i + 1) + ' 存活'" type="checkbox" v-model="m.alive" /> 存活</label></div>
+                       <div class="flex flex-wrap items-center gap-1"><span class="text-gray-400">HP</span><input :id="'battle-tactics-m-hp-' + (i + 1)" name="battle-tactics-m-hp" type="number" min="0" v-model.number="m.hp" :aria-label="'出战者 ' + (i + 1) + ' HP'" class="w-14 px-1 rounded bg-slate-900 border border-slate-700 text-white font-mono" /><span class="text-gray-400">MP</span><input :id="'battle-tactics-m-mp-' + (i + 1)" name="battle-tactics-m-mp" type="number" min="0" v-model.number="m.mp" :aria-label="'出战者 ' + (i + 1) + ' MP'" class="w-14 px-1 rounded bg-slate-900 border border-slate-700 text-white font-mono" /></div>
                      </div>
                    </div>
-                   <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" v-model="gentle12Immune" data-gentle12-immune /> 首存活者对混乱免疫</label>
+                   <label for="battle-tactics-gentle-12-immune" class="flex items-center gap-1 cursor-pointer"><input id="battle-tactics-gentle-12-immune" name="battle-tactics-gentle-12-immune" type="checkbox" v-model="gentle12Immune" data-gentle12-immune /> 首存活者对混乱免疫</label>
                    <div class="flex flex-wrap gap-1.5">
                      <button type="button" class="px-2 py-0.5 rounded border border-rose-500/50 bg-rose-900/40 text-rose-100 cursor-pointer" data-gentle12-apply @click="gentle12Apply">答错 / 猜拳失败</button>
                      <button type="button" class="px-2 py-0.5 rounded border border-slate-500/50 bg-slate-900 text-slate-100 cursor-pointer" data-gentle12-act @click="gentle12Act">首存活者完成 1 次本人行动</button>
@@ -831,13 +831,13 @@ static func check_turn_limit_exceeded(current_round: int, max_turns: int, has_al
               <div class="text-gray-300">• <strong>我方猜拳失败</strong>：执行温和矩阵后，对首存活者判即死（尊重免疫与一次不屈），随后存活前五判中毒。</div>
               <div class="mt-2 p-2.5 rounded-lg bg-slate-950/80 border border-amber-500/25 space-y-2 text-[11px]">
                 <div class="font-bold text-amber-200">9.1 第 28 章神将开局一次猜拳 · 结果推演</div>
-                <div class="flex flex-wrap gap-1.5">
+                <div role="group" aria-label="猜拳场景" class="flex flex-wrap gap-1.5">
                   <button :aria-pressed="rps12Outcome === 'win'" type="button" class="px-2 py-1 rounded border cursor-pointer" :class="rps12Outcome === 'win' ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="rps12Outcome = 'win'">我方猜拳获胜</button>
                   <button :aria-pressed="rps12Outcome === 'lose'" type="button" class="px-2 py-1 rounded border cursor-pointer" :class="rps12Outcome === 'lose' ? 'bg-rose-500 text-slate-950 border-rose-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="rps12Outcome = 'lose'">我方猜拳失败</button>
                 </div>
                 <div v-if="rps12Outcome === 'lose'" class="flex flex-wrap gap-3">
-                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="rps12FirstImmune" class="accent-rose-400" /><span>首存活者免疫即死</span></label>
-                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="rps12FirstEndure" class="accent-rose-400" /><span>首存活者持有一次不屈</span></label>
+                  <label for="battle-tactics-rps-12-first-immune" class="flex items-center gap-2 cursor-pointer"><input id="battle-tactics-rps-12-first-immune" name="battle-tactics-rps-12-first-immune" type="checkbox" v-model="rps12FirstImmune" class="accent-rose-400" /><span>首存活者免疫即死</span></label>
+                  <label for="battle-tactics-rps-12-first-endure" class="flex items-center gap-2 cursor-pointer"><input id="battle-tactics-rps-12-first-endure" name="battle-tactics-rps-12-first-endure" type="checkbox" v-model="rps12FirstEndure" class="accent-rose-400" /><span>首存活者持有一次不屈</span></label>
                 </div>
                 <ul class="space-y-0.5 font-mono text-gray-200">
                   <li v-for="line in rps12Lines" :key="line">• {{ line }}</li>
@@ -856,8 +856,8 @@ static func check_turn_limit_exceeded(current_round: int, max_turns: int, has_al
                 <div class="mt-1 pt-2 border-t border-slate-800 space-y-1.5">
                   <div class="font-bold text-emerald-200">我方获胜后左卫：有效物防为 0 期间的基础 DEF 与增减益保持、到期恢复</div>
                   <div class="flex flex-wrap gap-3">
-                    <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="def12Buff" class="accent-emerald-400" /><span>左卫带有独立增益（名称与数值文档未给出，只记有 / 无）</span></label>
-                    <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="def12Debuff" class="accent-rose-400" /><span>左卫带有独立减益（名称与数值文档未给出，只记有 / 无）</span></label>
+                    <label for="battle-tactics-def-12-buff" class="flex items-center gap-2 cursor-pointer"><input id="battle-tactics-def-12-buff" name="battle-tactics-def-12-buff" type="checkbox" v-model="def12Buff" class="accent-emerald-400" /><span>左卫带有独立增益（名称与数值文档未给出，只记有 / 无）</span></label>
+                    <label for="battle-tactics-def-12-debuff" class="flex items-center gap-2 cursor-pointer"><input id="battle-tactics-def-12-debuff" name="battle-tactics-def-12-debuff" type="checkbox" v-model="def12Debuff" class="accent-rose-400" /><span>左卫带有独立减益（名称与数值文档未给出，只记有 / 无）</span></label>
                   </div>
                   <div class="flex flex-wrap gap-1.5">
                     <button type="button" class="px-2 py-1 rounded border border-emerald-500/50 bg-emerald-900/40 text-emerald-100 cursor-pointer" @click="def12Start">我方获胜 · 左卫开始跳过充能</button>
@@ -903,7 +903,7 @@ static func check_turn_limit_exceeded(current_round: int, max_turns: int, has_al
           </div>
           <div class="space-y-1" data-vol12-whitelist-cadence-original>
             <div class="font-bold text-cyan-100 text-[11px]">§2.2 场景白名单与战斗计数器情境决策（原文照录）</div>
-            <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[11px] font-mono text-gray-300 overflow-x-auto">P(Trigger) = BaseRate(Scene) × StageFactor(BattleCount)</pre>
+            <pre tabindex="0" role="region" aria-label="公式演示" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[11px] font-mono text-gray-300 overflow-x-auto">P(Trigger) = BaseRate(Scene) × StageFactor(BattleCount)</pre>
             <ol class="list-decimal pl-5 space-y-0.5 text-gray-300">
               <li>场景白名单约束（Special Scenes Only）：
                 <ul class="list-disc pl-5 space-y-0.5">
@@ -939,7 +939,7 @@ static func check_turn_limit_exceeded(current_round: int, max_turns: int, has_al
             </div>
           </div>
           <div class="font-bold text-gray-200 text-[11px]">§4.2 双方胜负结算流程图（mermaid 源码照录）</div>
-          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol12-rps-result-graph>flowchart LR
+          <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol12-rps-result-graph>flowchart LR
     RpsResult{"猜拳对决最终胜负"}
     
     RpsResult --&gt;|我方率先胜 2 局| PlayerWin["【我方获胜】&lt;br/&gt;1. 直接击杀目标敌人 (Instant Defeat)&lt;br/&gt;或 2. 造成敌方巨额真伤与全破防瘫痪"]
@@ -962,7 +962,7 @@ static func check_turn_limit_exceeded(current_round: int, max_turns: int, has_al
             </li>
           </ol>
           <div class="font-bold text-cyan-100 text-[11px]">4.2 双方胜负结算对照</div>
-          <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart LR
+          <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart LR
     RpsResult{"猜拳对决最终胜负"}
     
     RpsResult --&gt;|我方率先胜 2 局| PlayerWin["【我方获胜】&lt;br/&gt;1. 直接击杀目标敌人 (Instant Defeat)&lt;br/&gt;或 2. 造成敌方巨额真伤与全破防瘫痪"]
@@ -1006,7 +1006,7 @@ static func check_turn_limit_exceeded(current_round: int, max_turns: int, has_al
           </ul>
           <div class="font-bold text-cyan-100 text-[11px]">5.2 物理 99% 未命中（MISS）判定法则</div>
           <div class="text-gray-300">由于软泥怪具备非牛顿流体特性，任何常规物理刀刃、钝击、箭矢接触瞬间均会被其凝胶身躯化解或穿透滑移：</div>
-          <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">SlimeHitRate_physical = 1.0   若 Attacker.ATK ≥ Threshold_pierce(Slime)
+          <pre tabindex="0" role="region" aria-label="公式演示" class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">SlimeHitRate_physical = 1.0   若 Attacker.ATK ≥ Threshold_pierce(Slime)
 SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre>
           <ul class="list-disc pl-5 space-y-0.5 text-gray-300">
             <li>默认判定：常规角色攻击力未达到破壳阈值时，强制仅有 1% 命中率，即 99% 的概率无法击中！</li>
@@ -1075,7 +1075,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
           <div class="font-bold text-sky-300 text-sm">🎲 VOL.12 §1 核心设计哲学、§6 全局 MISS 与撤步身法、§7.2 / §7.3 数据结构、§8 实施阶段与测试验收清单（原文展示）</div>
           <div class="font-bold text-sky-200 text-[11px]">§1 核心设计哲学与机制意图</div>
           <div class="text-gray-300">为了打破传统回合制 JRPG 战斗后期数值固化、玩家流程操作机械化的痛点，本规范正式确立四大战斗衍生机制维度：</div>
-          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+          <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
     BattleStart["切入战场 (Battle Encounter)"] --&gt; SceneCheck{"特殊场景判定 &amp; 章节检查&lt;br/&gt;(第6章~第30章准入)"}
     
     SceneCheck --&gt;|命中特殊战场与触发条件| EventBranch{"突发事件类型判定"}
@@ -1114,7 +1114,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
           </ul>
           <div class="font-bold text-sky-200 text-[11px]">§6.2 阵营站位与向后撤步身法算法</div>
           <div class="text-gray-300">当角色触发 MISS 闪避成功时，被攻击方角色身体迅速执行一段“后撤闪避动作”（迅速后撤一段距离，随后平滑弹回原位）。</div>
-          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+          <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
     TriggerMiss["攻击落空，触发 MISS 闪避"] --&gt; CheckTeam{"被攻击方阵营与战场阵型"}
     
     CheckTeam --&gt;|我方默认站位 (右侧，面朝左)| PlayerNormal["我方后撤向量：向右方移动 (+X)&lt;br/&gt;StepOffset = (+28px, 0)"]
@@ -1175,7 +1175,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             </table>
           </div>
           <div class="font-bold text-sky-200 text-[11px]">§7.2 猜拳决斗数据结构 (battle_rps_duel.json)</div>
-          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">{
+          <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">{
   "event_id": "event_rps_shadow_gambler",
   "min_chapter": 6,
   "max_chapter": 30,
@@ -1196,7 +1196,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
   }
 }</pre>
           <div class="font-bold text-sky-200 text-[11px]">§7.3 软泥怪特质数据接口 (slime_defense_traits.json)</div>
-          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">{
+          <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">{
   "slime_id_list": [
     "ff1_black_slime",
     "ff1_yellow_slime",
@@ -1454,8 +1454,8 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
 
             <!-- 连招选择 -->
             <div>
-              <label class="text-[11px] text-gray-400 block mb-1">选定经典组合技 (Synergy Preset):</label>
-              <n-select
+              <label for="battle-tactics-selected-combo-id" class="text-[11px] text-gray-400 block mb-1">选定经典组合技 (Synergy Preset):</label>
+              <n-select id="battle-tactics-selected-combo-id" name="battle-tactics-selected-combo-id" v-control-id v-control-label="'选定经典组合技 (Synergy Preset)'"
                 v-model:value="selectedComboId"
                 :options="comboOptions"
                 size="small"
@@ -1579,7 +1579,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
               <div
                 v-for="hero in heroAttackers"
                 :key="hero.id"
-                class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-3 text-xs"
+                class="battle-hero-action-row p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-3 text-xs"
               >
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="text-lg">{{ hero.icon }}</span>
@@ -1589,7 +1589,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
                   </div>
                 </div>
                 <div class="flex-1 max-w-[200px]">
-                  <n-select
+                  <n-select :id="'battle-tactics-hero-selected-action-' + hero.id" name="battle-tactics-hero-selected-action" v-control-id v-control-label="hero.name + ' 行动选择'"
                     v-model:value="hero.selectedAction"
                     :options="hero.actionOptions"
                     size="tiny"
@@ -1604,17 +1604,17 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             <!-- 元素环境参数调节 -->
             <div class="grid grid-cols-2 gap-3 pt-1">
               <div>
-                <label class="text-[11px] text-gray-400 block mb-1 font-semibold">首领当前主要属性弱点:</label>
-                <n-select
+                <label for="battle-tactics-boss-weak-element" class="text-[11px] text-gray-400 block mb-1 font-semibold">首领当前主要属性弱点:</label>
+                <n-select id="battle-tactics-boss-weak-element" name="battle-tactics-boss-weak-element" v-control-id v-control-label="'首领当前主要属性弱点'"
                   v-model:value="bossWeakElement"
                   :options="elementOptions"
                   size="small"
                 />
               </div>
               <div>
-                <label class="text-[11px] text-gray-400 block mb-1 font-semibold">元素同调共鸣增幅层数:</label>
+                <label for="battle-tactics-chain-stacks" class="text-[11px] text-gray-400 block mb-1 font-semibold">元素同调共鸣增幅层数:</label>
                 <div class="flex items-center gap-2">
-                  <n-slider v-model:value="chainStacks" :min="1" :max="4" :step="1" class="flex-1" />
+                  <n-slider id="battle-tactics-chain-stacks" name="battle-tactics-chain-stacks" v-control-id v-control-label="'元素同调共鸣增幅层数'" v-model:value="chainStacks" :min="1" :max="4" :step="1" class="flex-1" />
                   <span class="text-xs font-mono font-bold text-cyan-300">{{ chainStacks }} 层</span>
                 </div>
               </div>
@@ -1661,7 +1661,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
                 TOTAL COMBO BURST DAMAGE
               </div>
               <div class="flex items-center justify-center gap-3">
-                <span class="text-4xl font-black font-mono text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-rose-400 to-cyan-300 drop-shadow-[0_0_15px_rgba(244,63,94,0.4)]">
+                <span class="battle-burst-damage text-4xl font-black font-mono text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-rose-400 to-cyan-300 drop-shadow-[0_0_15px_rgba(244,63,94,0.4)]">
                   {{ calculatedBurstDamage.toLocaleString() }}
                 </span>
                 <span v-if="hasWeakHit" class="px-2 py-0.5 rounded text-xs font-black bg-rose-600 text-white animate-bounce shadow">
@@ -1724,7 +1724,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
       <!-- Godot 4.6 LTS 源码展台 -->
       <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2">
-          <div class="flex flex-wrap items-center gap-2">
+          <div role="group" aria-label="元素连锁源码" class="flex flex-wrap items-center gap-2">
             <button
               type="button"
               :aria-pressed="activeTacticsGdTab === 'elemental'"
@@ -1764,7 +1764,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             复制代码
           </n-button>
         </div>
-        <pre class="bg-black/50 p-3 rounded-lg border border-slate-900 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-48 scrollbar-thin"><code v-if="activeTacticsGdTab === 'elemental'">{{ gdElementalComboCode }}</code><code v-else-if="activeTacticsGdTab === 'atb'">{{ gdAtbClockCode }}</code><code v-else>{{ gdMicroPriorityCode }}</code></pre>
+        <pre tabindex="0" role="region" aria-label="图表或源码" class="bg-black/50 p-3 rounded-lg border border-slate-900 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-48 scrollbar-thin"><code v-if="activeTacticsGdTab === 'elemental'">{{ gdElementalComboCode }}</code><code v-else-if="activeTacticsGdTab === 'atb'">{{ gdAtbClockCode }}</code><code v-else>{{ gdMicroPriorityCode }}</code></pre>
       </div>
     </div>
 
@@ -1780,11 +1780,11 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             <div class="space-y-3">
               <div>
                 <span class="text-xs text-gray-400">我方等级:</span>
-                <n-slider v-model:value="playerLevel" :min="1" :max="99" :step="1" />
+                <n-slider id="battle-tactics-player-level" name="battle-tactics-player-level" v-control-id v-control-label="'我方等级'" v-model:value="playerLevel" :min="1" :max="99" :step="1" />
               </div>
               <div>
                 <span class="text-xs text-gray-400">怪物等级:</span>
-                <n-slider v-model:value="monsterLevel" :min="1" :max="99" :step="1" />
+                <n-slider id="battle-tactics-monster-level" name="battle-tactics-monster-level" v-control-id v-control-label="'怪物等级'" v-model:value="monsterLevel" :min="1" :max="99" :step="1" />
               </div>
             </div>
           </div>
@@ -2204,7 +2204,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
               <span>1️⃣ 选定预判敌方目标</span>
               <span class="text-[10px] text-gray-400">Actor Instance</span>
             </div>
-            <select
+            <select id="battle-tactics-pred-selected-enemy-id" name="battle-tactics-pred-selected-enemy-id" aria-label="选定预判敌方目标"
               v-model="predSelectedEnemyId"
               class="w-full bg-slate-800 border border-slate-700 text-white rounded p-1.5 text-xs focus:border-cyan-500 outline-none"
             >
@@ -2231,7 +2231,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
               <span>2️⃣ 我方随后的反制行动选型</span>
               <span class="text-[10px] text-amber-400">Next Action</span>
             </div>
-            <select
+            <select id="battle-tactics-pred-selected-action-type" name="battle-tactics-pred-selected-action-type" aria-label="我方随后的反制行动选型"
               v-model="predSelectedActionType"
               class="w-full bg-slate-800 border border-slate-700 text-white rounded p-1.5 text-xs focus:border-cyan-500 outline-none"
             >
@@ -2244,7 +2244,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             <div class="p-2 bg-slate-950/80 rounded border border-slate-800 text-xs space-y-1">
               <div class="text-gray-400 text-[11px]">基准伤害输出：</div>
               <div class="flex items-center gap-2">
-                <input
+                <input id="battle-tactics-pred-base-damage" name="battle-tactics-pred-base-damage" aria-label="基准伤害输出"
                   v-model.number="predBaseDamage"
                   type="number"
                   min="100"
@@ -2354,13 +2354,13 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 bg-slate-900/70 p-3 rounded-lg border border-slate-800">
             <div>
               <span class="text-gray-400 text-[10px] block mb-1">选择演唱曲目 (Song):</span>
-              <n-select v-model:value="singingSong" size="small" :options="singingSongOptions" :disabled="isSingingInterrupted" />
+              <n-select id="battle-tactics-singing-song" name="battle-tactics-singing-song" v-control-id v-control-label="'选择演唱曲目 (Song)'" v-model:value="singingSong" size="small" :options="singingSongOptions" :disabled="isSingingInterrupted" />
             </div>
 
             <div>
               <span class="text-gray-400 text-[10px] block mb-1">神兵乐器配装:</span>
-              <label class="flex items-center gap-2 text-xs text-gray-200 mt-1 cursor-pointer">
-                <input type="checkbox" v-model="hasMaestroBaton" />
+              <label for="battle-tactics-has-maestro-baton" class="flex items-center gap-2 text-xs text-gray-200 mt-1 cursor-pointer">
+                <input id="battle-tactics-has-maestro-baton" name="battle-tactics-has-maestro-baton" type="checkbox" v-model="hasMaestroBaton" />
                 <span>佩戴【大师指挥棒】(1.5s 脉冲)</span>
               </label>
             </div>
@@ -2827,8 +2827,8 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
 
           <!-- 预设选择器 -->
           <div class="space-y-1.5">
-            <label class="text-[11px] text-gray-400 block">选择战术连携预设 (Tactical Preset):</label>
-            <select
+            <label for="battle-tactics-selected-micro-preset-id" class="text-[11px] text-gray-400 block">选择战术连携预设 (Tactical Preset):</label>
+            <select id="battle-tactics-selected-micro-preset-id" name="battle-tactics-selected-micro-preset-id" aria-label="选择战术连携预设 (Tactical Preset)"
               v-model="selectedMicroPresetId"
               class="w-full bg-slate-950 border border-slate-700 text-xs text-cyan-300 font-bold rounded-lg p-2 focus:border-cyan-400 focus:outline-none"
               @change="applyMicroPreset"
@@ -2994,10 +2994,10 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
 
       <!-- 四相连续魔与时钟战姿 (4 Overdrive Stances) -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 relative z-10">
-        <div
+        <div role="button" tabindex="0" :aria-pressed="selectedOverdriveStanceId === stance.id" @keydown.enter.self.prevent="selectedOverdriveStanceId = stance.id" @keydown.space.self.prevent="selectedOverdriveStanceId = stance.id"
           v-for="stance in overdriveStances"
           :key="stance.id"
-          class="p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between"
+          class="keyboard-select-card p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between"
           :class="selectedOverdriveStanceId === stance.id
             ? 'bg-cyan-950/40 border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.25)]'
             : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'"
@@ -3035,7 +3035,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
                   transform: `scale(${1 + resonanceRatio / 250})`
                 }"
               ></div>
-              <svg class="w-64 h-64 opacity-50 animate-[spin_40s_linear_infinite]" viewBox="0 0 200 200">
+              <svg aria-hidden="true" focusable="false" class="w-64 h-64 opacity-50 animate-[spin_40s_linear_infinite]" viewBox="0 0 200 200">
                 <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(6,182,212,0.4)" stroke-width="1.5" stroke-dasharray="4 4" />
                 <circle cx="100" cy="100" r="68" fill="none" stroke="rgba(59,130,246,0.5)" stroke-width="1.2" />
                 <circle cx="100" cy="100" r="45" fill="none" stroke="rgba(168,85,247,0.5)" stroke-width="1" stroke-dasharray="2 2" />
@@ -3138,7 +3138,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
               <span>ATB 时钟倍频 (Clock Multiplier):</span>
               <span class="font-mono text-cyan-400 font-bold">{{ atbClockMultiplier }}x</span>
             </div>
-            <n-slider v-model:value="atbClockMultiplier" :min="1.0" :max="5.0" :step="0.1" />
+            <n-slider id="battle-tactics-atb-clock-multiplier" name="battle-tactics-atb-clock-multiplier" v-control-id v-control-label="'ATB 时钟倍频 (Clock Multiplier)'" v-model:value="atbClockMultiplier" :min="1.0" :max="5.0" :step="0.1" />
             <div class="flex justify-between text-[9px] text-gray-500">
               <span>1.0x 标准基频</span>
               <span>3.0x 极速充能</span>
@@ -3152,7 +3152,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
               <span>连续魔共鸣阶数 (Dualcast Ranks):</span>
               <span class="font-mono text-amber-400 font-bold">{{ dualcastRanks }} 阶</span>
             </div>
-            <n-slider v-model:value="dualcastRanks" :min="2" :max="8" :step="1" />
+            <n-slider id="battle-tactics-dualcast-ranks" name="battle-tactics-dualcast-ranks" v-control-id v-control-label="'连续魔共鸣阶数 (Dualcast Ranks)'" v-model:value="dualcastRanks" :min="2" :max="8" :step="1" />
           </div>
 
           <!-- 插队敏感度 -->
@@ -3161,7 +3161,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
               <span>插队判定敏感度 (Preemption Sensitivity):</span>
               <span class="font-mono text-rose-400 font-bold">{{ preemptionSensitivity }} ms</span>
             </div>
-            <n-slider v-model:value="preemptionSensitivity" :min="10" :max="100" :step="5" />
+            <n-slider id="battle-tactics-preemption-sensitivity" name="battle-tactics-preemption-sensitivity" v-control-id v-control-label="'插队判定敏感度 (Preemption Sensitivity)'" v-model:value="preemptionSensitivity" :min="10" :max="100" :step="5" />
           </div>
 
           <!-- 属性共振比 -->
@@ -3170,7 +3170,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
               <span>属性共振过载比 (Resonance Ratio):</span>
               <span class="font-mono text-purple-400 font-bold">{{ resonanceRatio }} %</span>
             </div>
-            <n-slider v-model:value="resonanceRatio" :min="50" :max="200" :step="5" />
+            <n-slider id="battle-tactics-resonance-ratio" name="battle-tactics-resonance-ratio" v-control-id v-control-label="'属性共振过载比 (Resonance Ratio)'" v-model:value="resonanceRatio" :min="50" :max="200" :step="5" />
           </div>
 
           <!-- 3 项战术开关 -->
@@ -3179,19 +3179,19 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
               <span class="text-gray-300 flex items-center gap-1.5">
                 <span>⚡</span> 零咏唱极速击发许可 (Instant Cast)
               </span>
-              <n-switch v-model:value="instantCastPermit" size="small" />
+              <n-switch id="battle-tactics-instant-cast-permit" name="battle-tactics-instant-cast-permit" v-control-id aria-label="零咏唱极速击发许可 (Instant Cast)" v-model:value="instantCastPermit" size="small" />
             </div>
             <div class="flex items-center justify-between text-xs">
               <span class="text-gray-300 flex items-center gap-1.5">
                 <span>💥</span> 伤害上限突破许可 (Break 99999 Cap)
               </span>
-              <n-switch v-model:value="damageCapBreaker" size="small" />
+              <n-switch id="battle-tactics-damage-cap-breaker" name="battle-tactics-damage-cap-breaker" v-control-id aria-label="伤害上限突破许可 (Break 99999 Cap)" v-model:value="damageCapBreaker" size="small" />
             </div>
             <div class="flex items-center justify-between text-xs">
               <span class="text-gray-300 flex items-center gap-1.5">
                 <span>🛡️</span> 敌方反制时滞吸收护盾 (Counter Absorb)
               </span>
-              <n-switch v-model:value="counterAbsorbWard" size="small" />
+              <n-switch id="battle-tactics-counter-absorb-ward" name="battle-tactics-counter-absorb-ward" v-control-id aria-label="敌方反制时滞吸收护盾 (Counter Absorb)" v-model:value="counterAbsorbWard" size="small" />
             </div>
           </div>
         </div>
@@ -3209,7 +3209,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
           </div>
 
           <div class="studio-src-tabs src-tabs-row flex items-center gap-2">
-            <div class="src-tabs-strip flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs font-mono">
+            <div role="group" aria-label="超载魔连携源码" class="src-tabs-strip flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs font-mono">
               <button
                 type="button"
                 :aria-pressed="activeOverdriveCodeTab === 'engine'"
@@ -3251,7 +3251,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
         </div>
 
         <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
-          <pre><code>{{ currentOverdriveCode }}</code></pre>
+          <pre tabindex="0" role="region" aria-label="图表或源码"><code>{{ currentOverdriveCode }}</code></pre>
         </div>
       </div>
     </div>
@@ -3317,10 +3317,10 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
 
       <!-- 战斗时序原型 ({{ atbFrameArchetypes.length }}) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10">
-        <div
+        <div role="button" tabindex="0" :aria-pressed="selectedAtbFrameArchetypeId === archetype.id" @keydown.enter.self.prevent="selectedAtbFrameArchetypeId = archetype.id" @keydown.space.self.prevent="selectedAtbFrameArchetypeId = archetype.id"
           v-for="archetype in atbFrameArchetypes"
           :key="archetype.id"
-          class="p-4 rounded-xl cursor-pointer transition-all duration-300 border text-left"
+          class="keyboard-select-card p-4 rounded-xl cursor-pointer transition-all duration-300 border text-left"
           :class="selectedAtbFrameArchetypeId === archetype.id
             ? 'bg-emerald-950/50 border-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.3)]'
             : 'bg-slate-900/60 border-slate-800 hover:border-emerald-600/50'"
@@ -3357,7 +3357,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
                 <span class="text-gray-300 font-medium">ATB 时钟倍频加速比率 (Clock Frequency Scale):</span>
                 <span class="font-mono text-emerald-400 font-bold">{{ atbClockFrequency.toFixed(1) }}x</span>
               </div>
-              <n-slider v-model:value="atbClockFrequency" :min="1.0" :max="5.0" :step="0.1" />
+              <n-slider id="battle-tactics-atb-clock-frequency" name="battle-tactics-atb-clock-frequency" v-control-id v-control-label="'ATB 时钟倍频加速比率 (Clock Frequency Scale)'" v-model:value="atbClockFrequency" :min="1.0" :max="5.0" :step="0.1" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>标准时间流 (1.0x)</span>
                 <span>高频加速 (2.8x)</span>
@@ -3370,7 +3370,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
                 <span class="text-gray-300 font-medium">连携合击对齐帧宽 (Combo Frame Window):</span>
                 <span class="font-mono text-amber-400 font-bold">{{ comboFrameWindow }} 帧 ({{ (comboFrameWindow * 16.6).toFixed(0) }}ms)</span>
               </div>
-              <n-slider v-model:value="comboFrameWindow" :min="1" :max="12" :step="1" />
+              <n-slider id="battle-tactics-combo-frame-window" name="battle-tactics-combo-frame-window" v-control-id v-control-label="'连携合击对齐帧宽 (Combo Frame Window)'" v-model:value="comboFrameWindow" :min="1" :max="12" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>像素级同帧 (1帧)</span>
                 <span>标准合击 (4帧)</span>
@@ -3383,7 +3383,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
                 <span class="text-gray-300 font-medium">领主破防易伤增幅 (Stagger Vulnerability Boost):</span>
                 <span class="font-mono text-red-400 font-bold">+{{ staggerVulnerabilityBoost }}%</span>
               </div>
-              <n-slider v-model:value="staggerVulnerabilityBoost" :min="50" :max="300" :step="10" />
+              <n-slider id="battle-tactics-stagger-vulnerability-boost" name="battle-tactics-stagger-vulnerability-boost" v-control-id v-control-label="'领主破防易伤增幅 (Stagger Vulnerability Boost)'" v-model:value="staggerVulnerabilityBoost" :min="50" :max="300" :step="10" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>常规易伤 (+50%)</span>
                 <span>深度硬直 (+180%)</span>
@@ -3396,7 +3396,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
                 <span class="text-gray-300 font-medium">连携暴击穿透层数 (Combo Penetration Stacks):</span>
                 <span class="font-mono text-cyan-400 font-bold">{{ comboPenetrationStacks }} 层</span>
               </div>
-              <n-slider v-model:value="comboPenetrationStacks" :min="1" :max="8" :step="1" />
+              <n-slider id="battle-tactics-combo-penetration-stacks" name="battle-tactics-combo-penetration-stacks" v-control-id v-control-label="'连携暴击穿透层数 (Combo Penetration Stacks)'" v-model:value="comboPenetrationStacks" :min="1" :max="8" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>微光穿透 (1层)</span>
                 <span>多重连携 (5层)</span>
@@ -3412,7 +3412,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
                 <div class="text-xs font-bold text-gray-200">零延迟瞬时输入缓冲断路器 (Zero Latency Buffer)</div>
                 <div class="text-[11px] text-gray-400">消除网络与按键抖动，战技指令精准锁相于物理帧第 0 纳秒触发</div>
               </div>
-              <n-switch v-model:value="zeroLatencyInputBuffer" size="small" />
+              <n-switch id="battle-tactics-zero-latency-input-buffer" name="battle-tactics-zero-latency-input-buffer" v-control-id aria-label="零延迟瞬时输入缓冲断路器 (Zero Latency Buffer)" v-model:value="zeroLatencyInputBuffer" size="small" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-950/60 border border-slate-800">
@@ -3420,7 +3420,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
                 <div class="text-xs font-bold text-gray-200">完美同帧合体技必定暴击锁 (Perfect Frame Combo Crit Lock)</div>
                 <div class="text-[11px] text-gray-400">双角色在 3 帧内完成合击时 100% 触发真伤暴击，无视敌方抗性</div>
               </div>
-              <n-switch v-model:value="perfectFrameComboCritLock" size="small" />
+              <n-switch id="battle-tactics-perfect-frame-combo-crit-lock" name="battle-tactics-perfect-frame-combo-crit-lock" v-control-id aria-label="完美同帧合体技必定暴击锁 (Perfect Frame Combo Crit Lock)" v-model:value="perfectFrameComboCritLock" size="small" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-950/60 border border-slate-800">
@@ -3428,7 +3428,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
                 <div class="text-xs font-bold text-gray-200">999999 破限爆发伤害天花板穿透器 (Damage Cap Governor)</div>
                 <div class="text-[11px] text-gray-400">解除所有技能 999999 伤害天花板，单次连携最高斩击冲破 9,999,999</div>
               </div>
-              <n-switch v-model:value="breakthroughDamageCapGovernor" size="small" />
+              <n-switch id="battle-tactics-breakthrough-damage-cap-governor" name="battle-tactics-breakthrough-damage-cap-governor" v-control-id aria-label="999999 破限爆发伤害天花板穿透器 (Damage Cap Governor)" v-model:value="breakthroughDamageCapGovernor" size="small" />
             </div>
           </div>
         </div>
@@ -3498,7 +3498,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             <n-tag size="tiny" type="warning" round>RefCounted 零开销架构</n-tag>
           </div>
           <div class="studio-src-tabs src-tabs-row flex items-center gap-2">
-            <div class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
+            <div role="group" aria-label="ATB 帧数对齐源码" class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
               <button
                 type="button"
                 :aria-pressed="activeAtbFrameCodeTab === 'scheduler'"
@@ -3534,7 +3534,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
         </div>
 
         <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
-          <pre><code>{{ currentAtbFrameCode }}</code></pre>
+          <pre tabindex="0" role="region" aria-label="图表或源码"><code>{{ currentAtbFrameCode }}</code></pre>
         </div>
       </div>
     </div>
@@ -3576,10 +3576,10 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
 
       <!-- 战斗阵形极意原型 ({{ formationArchetypes.length }}) -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div
+        <div role="button" tabindex="0" :aria-pressed="selectedFormationArchetype === archetype.id" @keydown.enter.self.prevent="selectFormationArchetype(archetype.id)" @keydown.space.self.prevent="selectFormationArchetype(archetype.id)"
           v-for="archetype in formationArchetypes"
           :key="archetype.id"
-          class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
+          class="keyboard-select-card p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
           :class="selectedFormationArchetype === archetype.id ? 'bg-cyan-950/40 border-cyan-500 ring-2 ring-cyan-500/30' : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'"
           @click="selectFormationArchetype(archetype.id)"
         >
@@ -3616,7 +3616,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
               <span class="text-gray-300">ATB 行动时序倍频流速 (x):</span>
               <span class="text-cyan-400 font-mono font-bold">{{ atbTimeFlowFactor.toFixed(1) }}x (动态充能流速)</span>
             </div>
-            <n-slider v-model:value="atbTimeFlowFactor" :min="1.0" :max="4.0" :step="0.2" />
+            <n-slider id="battle-tactics-atb-time-flow-factor" name="battle-tactics-atb-time-flow-factor" v-control-id v-control-label="'ATB 行动时序倍频流速 (x)'" v-model:value="atbTimeFlowFactor" :min="1.0" :max="4.0" :step="0.2" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>1.0x 标准经典</span>
               <span>2.0x 极速对决</span>
@@ -3629,7 +3629,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
               <span class="text-gray-300">四人连携技对齐窗口公差 (ms):</span>
               <span class="text-amber-400 font-mono font-bold">{{ synergyAlignToleranceMs }} ms (判定帧宽)</span>
             </div>
-            <n-slider v-model:value="synergyAlignToleranceMs" :min="10" :max="100" :step="5" />
+            <n-slider id="battle-tactics-synergy-align-tolerance-ms" name="battle-tactics-synergy-align-tolerance-ms" v-control-id v-control-label="'四人连携技对齐窗口公差 (ms)'" v-model:value="synergyAlignToleranceMs" :min="10" :max="100" :step="5" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>10 ms 精准帧对齐</span>
               <span>35 ms 黄金窗口</span>
@@ -3642,7 +3642,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
               <span class="text-gray-300">伤害天花板破限阈值 (Mln Dmg):</span>
               <span class="text-purple-400 font-mono font-bold">{{ damageUncapLimitMln.toFixed(1) }} M (真伤突破)</span>
             </div>
-            <n-slider v-model:value="damageUncapLimitMln" :min="9.99" :max="99.99" :step="5.0" />
+            <n-slider id="battle-tactics-damage-uncap-limit-mln" name="battle-tactics-damage-uncap-limit-mln" v-control-id v-control-label="'伤害天花板破限阈值 (Mln Dmg)'" v-model:value="damageUncapLimitMln" :min="9.99" :max="99.99" :step="5.0" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>9.99M 破百万</span>
               <span>49.99M 圣殿级</span>
@@ -3655,7 +3655,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
               <span class="text-gray-300">阵形协同以太光环半径 (m):</span>
               <span class="text-emerald-400 font-mono font-bold">{{ formationAuraRadiusM }} 米 (全队同频)</span>
             </div>
-            <n-slider v-model:value="formationAuraRadiusM" :min="5" :max="25" :step="1" />
+            <n-slider id="battle-tactics-formation-aura-radius-m" name="battle-tactics-formation-aura-radius-m" v-control-id v-control-label="'阵形协同以太光环半径 (m)'" v-model:value="formationAuraRadiusM" :min="5" :max="25" :step="1" />
             <div class="flex justify-between text-[10px] text-gray-500">
               <span>5m 密集阵形</span>
               <span>15m 战术散开</span>
@@ -3672,7 +3672,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             <div class="text-xs font-bold text-white">全息 ATB 时间冻结决策等待模式</div>
             <div class="text-[10px] text-gray-400 mt-0.5">选择魔法与道具时全场时钟绝对停顿</div>
           </div>
-          <n-switch v-model:value="enableActiveTimeFreezeWaitMode" size="small" />
+          <n-switch id="battle-tactics-enable-active-time-freeze-wait-mode" name="battle-tactics-enable-active-time-freeze-wait-mode" v-control-id aria-label="全息 ATB 时间冻结决策等待模式" v-model:value="enableActiveTimeFreezeWaitMode" size="small" />
         </div>
 
         <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between">
@@ -3680,7 +3680,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             <div class="text-xs font-bold text-white">99999999 极限真伤天花板解限</div>
             <div class="text-[10px] text-gray-400 mt-0.5">突破 999999 旧引擎硬上限限制</div>
           </div>
-          <n-switch v-model:value="enableUnlimitedTrueDamageUncap" size="small" />
+          <n-switch id="battle-tactics-enable-unlimited-true-damage-uncap" name="battle-tactics-enable-unlimited-true-damage-uncap" v-control-id aria-label="99999999 极限真伤天花板解限" v-model:value="enableUnlimitedTrueDamageUncap" size="small" />
         </div>
 
         <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between">
@@ -3688,7 +3688,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             <div class="text-xs font-bold text-white">濒死绝境四人极意奥义连携爆发</div>
             <div class="text-[10px] text-gray-400 mt-0.5">全员 HP &lt; 25% 瞬发零消耗终焉斩</div>
           </div>
-          <n-switch v-model:value="enableCrisisLimitBreakCombo" size="small" />
+          <n-switch id="battle-tactics-enable-crisis-limit-break-combo" name="battle-tactics-enable-crisis-limit-break-combo" v-control-id aria-label="濒死绝境四人极意奥义连携爆发" v-model:value="enableCrisisLimitBreakCombo" size="small" />
         </div>
       </div>
 
@@ -3758,7 +3758,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             <h3 class="text-sm font-bold text-white">全息 ATB 动态时序与阵形战术引擎源码展台</h3>
           </div>
           <div class="sub-src-tabs flex items-center gap-2">
-            <div class="sub-src-strip flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
+            <div role="group" aria-label="全息 ATB 源码" class="sub-src-strip flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
               <button
                 type="button"
                 :aria-pressed="activeOmniAtbScriptTab === 'coordinator'"
@@ -3793,7 +3793,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             </n-button>
           </div>
         </div>
-        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-[460px]">{{ currentOmniAtbScriptCode }}</pre>
+        <pre tabindex="0" role="region" aria-label="图表或源码" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-[460px]">{{ currentOmniAtbScriptCode }}</pre>
       </div>
     </div>
 
@@ -3801,6 +3801,8 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
 </template>
 
 <script setup lang="ts">
+import { vControlId } from '@/vble/utils/controlId'
+import { vControlLabel } from '@/vble/utils/controlLabel'
 import '@/vble/styles/core-interactions.css'
 import { ref, computed, onUnmounted , onMounted, watch} from 'vue'
 import { extractStudioAnchorFromHash, STUDIO_TAB_EVENT } from '../utils/studioAnchor'
@@ -6438,6 +6440,68 @@ const slime3Contracts = [
     white-space: normal;
     overflow-wrap: anywhere;
     text-align: left;
+  }
+}
+.keyboard-select-card:focus-visible,
+a[href]:focus-visible,
+button:focus-visible,
+:deep(a.n-button:focus-visible),
+:deep(button.n-button:focus-visible),
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+pre:focus-visible,
+.overflow-x-auto:focus-visible,
+:deep(.n-switch[role="switch"]:focus-visible),
+:deep(.n-slider-handle:focus-visible),
+:deep(.n-base-selection-label:focus-visible),
+.n-switch:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: light) {
+  .keyboard-select-card:focus-visible,
+  a[href]:focus-visible,
+  button:focus-visible,
+  :deep(a.n-button:focus-visible),
+  :deep(button.n-button:focus-visible),
+  select:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  pre:focus-visible,
+  .overflow-x-auto:focus-visible,
+  :deep(.n-switch[role="switch"]:focus-visible),
+  :deep(.n-slider-handle:focus-visible),
+  :deep(.n-base-selection-label:focus-visible),
+  .n-switch:focus-visible {
+    outline-color: #1d4ed8;
+  }
+}
+
+pre {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (prefers-color-scheme: light) {
+  /* 浅色底上的连击总伤害渐变字对比度不足，改用深色文字 */
+  .battle-tactics-page span.battle-burst-damage {
+    background-image: none !important;
+    color: #92400e !important;
+    -webkit-text-fill-color: #92400e !important;
+    filter: none !important;
+  }
+}
+
+@media (max-width: 639px) {
+  .battle-hero-action-row {
+    flex-wrap: wrap;
+  }
+  .battle-hero-action-row > div:nth-child(2) {
+    flex: 1 1 120px;
+    min-width: 0;
+    max-width: 100%;
   }
 }
 </style>

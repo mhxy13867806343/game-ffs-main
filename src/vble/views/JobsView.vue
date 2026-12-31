@@ -7,7 +7,7 @@
       <p class="text-gray-400 max-w-2xl mx-auto text-sm">
         当前目录收录 {{ jobsList.length }} 个职业，其中水晶职业 {{ jobsList.filter(j => j.crystal !== 'special').length }} 个；支持多维分类查阅、双职业构筑连锁、自由人全被动继承、进阶转生太古奥义与极限命座星图推演。
       </p>
-      <div class="flex flex-wrap justify-center gap-2 mt-3">
+      <div class="jobs-header-actions flex flex-wrap justify-center gap-2 mt-3">
         <router-link custom to="/vble/docs/04_JOB_SYSTEM" v-slot="{ href, navigate, isExactActive }">
           <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" type="warning" secondary round class="vble-nav-link">
             📖 研读职业体系与转职成长白皮书 (VOL.04)
@@ -55,8 +55,8 @@
             💎 VOL.04 四水晶批次 (1+6+5+4+4+1=21)、AP 等级阈值与转职 HP/继承池最大值验算工坊
           </h2>
         </div>
-        <div class="flex flex-wrap gap-1.5">
-          <button
+        <div role="group" aria-label="职业契约工坊" class="flex flex-wrap gap-1.5">
+          <button :aria-pressed="vol04StudioTab === 'batches'"
             type="button"
             class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
             :class="vol04StudioTab === 'batches' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
@@ -64,7 +64,7 @@
           >
             🔮 水晶解锁批次与Lv.1~8阈值 (JOB-AC-01/02)
           </button>
-          <button
+          <button :aria-pressed="vol04StudioTab === 'calculator'"
             type="button"
             class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
             :class="vol04StudioTab === 'calculator' ? 'bg-amber-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
@@ -143,11 +143,11 @@
               <span class="text-gray-400">当前累计 AP (测试点 9/10/399/400):</span>
               <span class="font-mono font-bold text-cyan-300">{{ simJobAp }} AP</span>
             </div>
-            <n-slider v-model:value="simJobAp" aria-label="当前累计 AP 滑杆" :min="0" :max="450" :step="1" />
+            <n-slider id="jobs-sim-job-ap" name="jobs-sim-job-ap" v-control-id v-control-label="'当前累计 AP 滑杆'" v-model:value="simJobAp" aria-label="当前累计 AP 滑杆" :min="0" :max="450" :step="1" />
           </div>
           <div class="flex items-center justify-between">
             <span class="text-gray-400">战斗结束时角色是否 K.O.：</span>
-            <n-switch v-model:value="simIsKO" aria-label="战斗结束时角色是否 K.O." size="small" />
+            <n-switch id="jobs-sim-is-ko" name="jobs-sim-is-ko" v-control-id v-model:value="simIsKO" aria-label="战斗结束时角色是否 K.O." size="small" />
           </div>
           <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1 font-mono">
             <div>当前职业等级: <strong class="text-amber-300">{{ simJobLevelResult.levelLabel }}</strong></div>
@@ -156,8 +156,8 @@
           </div>
           <div class="p-2.5 rounded-lg bg-slate-900/90 border border-violet-500/30 space-y-1.5">
             <div class="font-bold text-violet-200">§8.1 按来源发放 AP 档位推演</div>
-            <div class="flex flex-wrap gap-1.5">
-              <button v-for="s in ap04Sources" :key="s.label" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="ap04Pick === s.label ? 'bg-violet-300 text-slate-950 border-violet-200 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="ap04Pick = s.label">{{ s.label }}</button>
+            <div role="group" aria-label="AP 测试点" class="flex flex-wrap gap-1.5">
+              <button :aria-pressed="ap04Pick === s.label" v-for="s in ap04Sources" :key="s.label" type="button" class="px-2 py-0.5 rounded border cursor-pointer" :class="ap04Pick === s.label ? 'bg-violet-300 text-slate-950 border-violet-200 font-bold' : 'bg-slate-950 text-gray-300 border-slate-700'" @click="ap04Pick = s.label">{{ s.label }}</button>
             </div>
             <div class="font-mono text-violet-100" data-ap04-msg>{{ ap04Msg }}</div>
             <div class="text-[10px] text-gray-500">§8.1：普通杂兵战 1～3（按区域档位）、迷宫深层杂兵战 4～6、首领战 10～30；逃跑 / 团灭为 0；战斗不能（K.O.）的角色为 0。区间内的具体点数文档未逐场给出，本台只显示档位区间。沿用上方 K.O. 开关。不改写累计 AP。</div>
@@ -165,7 +165,7 @@
           <div class="p-2.5 rounded-lg bg-slate-900/90 border border-violet-500/30 space-y-1.5">
             <div class="font-bold text-violet-200">§8.2 模仿士 Lv.8 门槛 999 AP（单独滑杆）</div>
             <div class="flex justify-between"><span class="text-gray-400">模仿士累计 AP</span><span class="font-mono text-violet-300" data-mime-ap>{{ mime04Ap }} AP</span></div>
-            <n-slider v-model:value="mime04Ap" aria-label="模仿士累计 AP 滑杆" :min="0" :max="1200" :step="1" />
+            <n-slider id="jobs-mime-04-ap" name="jobs-mime-04-ap" v-control-id v-control-label="'模仿士累计 AP 滑杆'" v-model:value="mime04Ap" aria-label="模仿士累计 AP 滑杆" :min="0" :max="1200" :step="1" />
             <div class="flex flex-wrap gap-1.5">
               <button type="button" class="px-2 py-0.5 rounded border border-violet-500/50 bg-violet-900/30 text-violet-100 cursor-pointer" @click="mime04Ap = 400">设为 400 AP</button>
               <button type="button" class="px-2 py-0.5 rounded border border-violet-500/50 bg-violet-900/30 text-violet-100 cursor-pointer" @click="mime04Ap = 998">设为 998 AP</button>
@@ -281,7 +281,7 @@
             </div>
             <div class="text-gray-300">融合 FFV 与 FFD 精髓，光暗水晶阵营对立演进。自由人（Freelancer）为终极全能底座，吸纳所有 Master 属性；经基础五职（战士/武僧/盗贼/白魔/黑魔）分支至骑士、狂战士、武士、忍者、游侠、魔兽使、时魔、药师、赤魔、召唤等，终局汇入模仿师（Mime）与回忆士（Memorist）。</div>
             <div class="font-bold text-gray-200 text-[11px]">§1 职业进阶分支与转职拓扑图（mermaid 源码照录）</div>
-            <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol04-job-tree-graph>graph TD
+            <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol04-job-tree-graph>graph TD
     FL["自由人 (Freelancer)&lt;br/&gt;终极全能底座，吸纳所有 Master 属性"] --&gt; FND["基础晶石 (Basic 5 Jobs)"]
     FND --&gt; WAR["战士 (Warrior)"]
     FND --&gt; MNK["武僧 (Monk)"]
@@ -546,12 +546,12 @@
             <div>
               <span class="text-gray-400 block mb-1">原职业当前/最大 HP:</span>
               <div class="font-mono text-white">{{ simOldCurHp }} / {{ simOldMaxHp }} ({{ Math.round((simOldCurHp / simOldMaxHp) * 100) }}%)</div>
-              <n-slider v-model:value="simOldCurHp" aria-label="原职业当前 HP 滑杆" :min="1" :max="simOldMaxHp" :step="10" />
+              <n-slider id="jobs-sim-old-cur-hp" name="jobs-sim-old-cur-hp" v-control-id v-control-label="'原职业当前 HP 滑杆'" v-model:value="simOldCurHp" aria-label="原职业当前 HP 滑杆" :min="1" :max="simOldMaxHp" :step="10" />
             </div>
             <div>
               <span class="text-gray-400 block mb-1">新职业最大 HP 上限:</span>
               <div class="font-mono text-cyan-300">{{ simNewMaxHp }} HP</div>
-              <n-slider v-model:value="simNewMaxHp" aria-label="新职业最大 HP 上限滑杆" :min="400" :max="4000" :step="50" />
+              <n-slider id="jobs-sim-new-max-hp" name="jobs-sim-new-max-hp" v-control-id v-control-label="'新职业最大 HP 上限滑杆'" v-model:value="simNewMaxHp" aria-label="新职业最大 HP 上限滑杆" :min="400" :max="4000" :step="50" />
             </div>
           </div>
           <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1 text-[11px]">
@@ -610,8 +610,8 @@
 
     <!-- 主视图模式切换 Tabs -->
     <div class="flex justify-center border-b border-slate-800 pb-3">
-      <div class="inline-flex p-1 bg-slate-900/90 rounded-xl border border-slate-800 flex-wrap justify-center gap-1">
-        <button
+      <div role="group" aria-label="职业页面视图" class="inline-flex p-1 bg-slate-900/90 rounded-xl border border-slate-800 flex-wrap justify-center gap-1">
+        <button :aria-pressed="activeMainTab === 'catalog'"
           type="button"
           class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all"
           :class="activeMainTab === 'catalog' ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/30' : 'text-gray-400 hover:text-white'"
@@ -619,7 +619,7 @@
         >
           📜 职业全典与精通继承 ({{ jobsList.length }}职)
         </button>
-        <button
+        <button :aria-pressed="activeMainTab === 'studio'"
           type="button"
           class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all flex items-center gap-1.5"
           :class="activeMainTab === 'studio' ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/30' : 'text-gray-400 hover:text-white'"
@@ -628,7 +628,7 @@
           <span>⚡</span>
           <span>职业技能可用性与转职推演</span>
         </button>
-        <button
+        <button :aria-pressed="activeMainTab === 'synergy'"
           type="button"
           class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all flex items-center gap-1.5"
           :class="activeMainTab === 'synergy' ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/30 font-black' : 'text-gray-400 hover:text-white'"
@@ -638,7 +638,7 @@
           <span>双职业构筑搭配与连锁共鸣工坊</span>
           <n-badge value="HOT" type="error" />
         </button>
-        <button
+        <button :aria-pressed="activeMainTab === 'abp_mastery'"
           type="button"
           class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all flex items-center gap-1.5"
           :class="activeMainTab === 'abp_mastery' ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/30 font-black' : 'text-gray-400 hover:text-white'"
@@ -647,7 +647,7 @@
           <span>💎</span>
           <span>自由人极意被动继承与ABP挂机推演沙盘</span>
         </button>
-        <button
+        <button :aria-pressed="activeMainTab === 'transcendence_tree'"
           type="button"
           class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all flex items-center gap-1.5"
           :class="activeMainTab === 'transcendence_tree' ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/30 font-black' : 'text-gray-400 hover:text-white'"
@@ -657,7 +657,7 @@
           <span>进阶转生与太古奥义传承工坊</span>
           <n-badge value="v2.2.263" type="warning" />
         </button>
-        <button
+        <button :aria-pressed="activeMainTab === 'hyper_mastery_matrix'"
           type="button"
           class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all flex items-center gap-1.5"
           :class="activeMainTab === 'hyper_mastery_matrix' ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/30 font-black' : 'text-gray-400 hover:text-white'"
@@ -667,7 +667,7 @@
           <span>太古职业潜能觉醒与极限命座星图工坊</span>
           <n-badge value="v2.2.282" type="warning" />
         </button>
-        <button
+        <button :aria-pressed="activeMainTab === 'omni_pioneer_matrix'"
           type="button"
           class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all flex items-center gap-1.5"
           :class="activeMainTab === 'omni_pioneer_matrix' ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/30 font-black' : 'text-gray-400 hover:text-white'"
@@ -677,7 +677,7 @@
           <span>已收录职业双轨觉醒与万能先驱者矩阵工坊</span>
           <n-badge value="v2.2.302" type="error" />
         </button>
-        <button
+        <button :aria-pressed="activeMainTab === 'crystal_passive_rebirth'"
           type="button"
           class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all flex items-center gap-1.5"
           :class="activeMainTab === 'crystal_passive_rebirth' ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/30 font-black' : 'text-gray-400 hover:text-white'"
@@ -891,7 +891,7 @@
         @click.capture="captureSimplePaginationActivation"
         @click="preserveSimplePaginationFocus"
       >
-        <n-pagination
+        <n-pagination id="jobs-current-page" name="jobs-current-page" v-control-id role="navigation" aria-label="职业目录分页"
           v-model:page="currentPage"
           v-model:page-size="pageSize"
           :item-count="total"
@@ -944,8 +944,8 @@
             <div class="text-xs font-bold text-amber-400 flex items-center gap-1.5">
               <span>1️⃣</span> 选定受测主角 (Character)
             </div>
-            <div class="space-y-2">
-              <button
+            <div role="group" aria-label="选择英雄" class="space-y-2">
+              <button :aria-pressed="selectedHero.id === hero.id"
                 v-for="hero in studioHeroes"
                 :key="hero.id"
                 type="button"
@@ -969,7 +969,7 @@
             </div>
             <div>
               <label for="jobs-studio-target-job" class="text-[11px] text-gray-400 mb-1 block">目标职业 (Target Job)</label>
-              <select
+              <select aria-label="目标职业 (Target Job)"
                 id="jobs-studio-target-job"
                 name="jobs-studio-target-job"
                 v-model="studioSelectedJobId"
@@ -987,7 +987,7 @@
                 <span class="text-gray-300">当前职业等级 (JLV):</span>
                 <span class="text-amber-400 font-mono font-bold text-sm">JLV {{ studioJlv }} / 20</span>
               </div>
-              <n-slider v-model:value="studioJlv" :min="1" :max="20" :step="1" />
+              <n-slider id="jobs-studio-jlv" name="jobs-studio-jlv" v-control-id v-control-label="'当前职业等级 (JLV)'" v-model:value="studioJlv" :min="1" :max="20" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono">
                 <span>入门 (JLV 1)</span>
                 <span>熟练 (JLV 8)</span>
@@ -999,12 +999,12 @@
             <div class="space-y-1.5 pt-1">
               <div class="text-[11px] text-gray-400 font-bold">剧情旗标解锁状态 (Story Flags):</div>
               <div class="grid grid-cols-2 gap-2 text-[10px] text-gray-300">
-                <label class="flex items-center gap-1.5 cursor-pointer">
-                  <input type="checkbox" v-model="studioFlags.wind_crystal" />
+                <label for="jobs-studio-flags-wind-crystal" class="flex items-center gap-1.5 cursor-pointer">
+                  <input id="jobs-studio-flags-wind-crystal" name="jobs-studio-flags-wind-crystal" type="checkbox" v-model="studioFlags.wind_crystal" />
                   <span>风之水晶共鸣</span>
                 </label>
-                <label class="flex items-center gap-1.5 cursor-pointer">
-                  <input type="checkbox" v-model="studioFlags.story_sealed_temple" />
+                <label for="jobs-studio-flags-story-sealed-temple" class="flex items-center gap-1.5 cursor-pointer">
+                  <input id="jobs-studio-flags-story-sealed-temple" name="jobs-studio-flags-story-sealed-temple" type="checkbox" v-model="studioFlags.story_sealed_temple" />
                   <span>深渊神殿传承</span>
                 </label>
               </div>
@@ -1045,7 +1045,7 @@
 
         <!-- 特技入列可用性与资格判读列表 -->
         <div class="space-y-3 pt-2 border-t border-slate-800">
-          <div class="flex items-center justify-between">
+          <div class="jobs-responsive-head flex flex-wrap items-center justify-between gap-1.5">
             <h3 class="text-sm font-bold text-amber-300 flex items-center gap-1.5">
               <span>📜</span>
               <span>【{{ currentTargetJobObj?.name }}】特技入列可用性核验矩阵 (JobSkillEligibility Validator)</span>
@@ -1096,7 +1096,7 @@
               </span>
             </div>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="jobs-responsive-actions flex flex-wrap items-center gap-2">
             <n-tag :type="isMasteryInheritTarget ? 'success' : 'warning'" size="small" round strong>
               {{ isMasteryInheritTarget ? '🌟 继承生效中 (自由人/模仿士)' : '🔒 常规职业不激活跨职汇聚' }}
             </n-tag>
@@ -1136,18 +1136,18 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 bg-slate-900/70 p-3 rounded-lg border border-slate-800">
           <div>
             <span class="text-gray-400 text-[10px] block mb-1">受测英雄 (ACTORS):</span>
-            <n-select v-model:value="selectedMasteryActor" size="small" :options="masteryActorOptions" aria-label="受测英雄 (ACTORS)" />
+            <n-select id="jobs-selected-mastery-actor" name="jobs-selected-mastery-actor" v-control-id v-control-label="'受测英雄 (ACTORS)'" v-model:value="selectedMasteryActor" size="small" :options="masteryActorOptions" aria-label="受测英雄 (ACTORS)" />
           </div>
 
           <div>
             <span class="text-gray-400 text-[10px] block mb-1">当前就任职业 (Current Job):</span>
-            <n-select v-model:value="selectedMasteryCurrentJob" size="small" :options="masteryCurrentJobOptions" aria-label="当前就任职业 (Current Job)" />
+            <n-select id="jobs-selected-mastery-current-job" name="jobs-selected-mastery-current-job" v-control-id v-control-label="'当前就任职业 (Current Job)'" v-model:value="selectedMasteryCurrentJob" size="small" :options="masteryCurrentJobOptions" aria-label="当前就任职业 (Current Job)" />
           </div>
 
           <div class="sm:col-span-2">
             <span class="text-gray-400 text-[10px] block mb-1">勾选已达 JLV 20 极意精通的职业 (已精通 {{ masteredJobsCount }} 个):</span>
-            <div class="flex flex-wrap gap-2 pt-0.5">
-              <button
+            <div role="group" aria-label="精通职业" class="flex flex-wrap gap-2 pt-0.5">
+              <button :aria-pressed="masteredJobIds.includes(job.id)"
                 v-for="job in candidateMasteryJobs"
                 :key="job.id"
                 type="button"
@@ -1197,7 +1197,7 @@
           <div v-else-if="inheritedPassives.length === 0" class="text-xs text-gray-500 italic">
             尚未精通可继承特性的职业（如忍者、骑士、盗贼、武僧等）。请在上方面板勾选精通。
           </div>
-          <div v-else class="flex flex-wrap gap-2">
+          <div v-else class="jobs-inherited-passives flex flex-wrap gap-2">
             <n-tag v-for="p in inheritedPassives" :key="p.name" type="success" size="small" round>
               🌟 {{ p.name }} (源自: {{ p.job }}) - {{ p.desc }}
             </n-tag>
@@ -1266,7 +1266,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
             <div>
               <span class="text-gray-400 text-[10px] block mb-1 font-bold">选择施展战术特技 (Job Technique):</span>
-              <n-select v-model:value="selectedTechniqueId" size="small" :options="techniqueSelectOptions" aria-label="选择施展战术特技 (Job Technique)" />
+              <n-select id="jobs-selected-technique-id" name="jobs-selected-technique-id" v-control-id v-control-label="'选择施展战术特技 (Job Technique)'" v-model:value="selectedTechniqueId" size="small" :options="techniqueSelectOptions" aria-label="选择施展战术特技 (Job Technique)" />
             </div>
 
             <div>
@@ -1335,7 +1335,7 @@
               自由搭配主修职业、副职业指令槽与被动特性槽，实时解算 ATB 攻速补正、爆发倍率与战场生存评级；一键推演回合实战伤害！
             </p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="jobs-responsive-actions flex flex-wrap items-center gap-2">
             <n-button size="small" secondary type="warning" @click="resetSynergyBuild">
               🔄 恢复默认构筑
             </n-button>
@@ -1350,8 +1350,8 @@
           <div class="text-xs font-bold text-gray-400 flex items-center gap-1.5">
             <span>✨</span> 官方预设巅峰流派快速套用 (Pre-tuned Archetypes):
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-            <button
+          <div role="group" aria-label="双职业构筑预设" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <button :aria-pressed="selectedArchetypeId === p.id"
               v-for="p in masterArchetypes"
               :key="p.id"
               type="button"
@@ -1385,7 +1385,7 @@
                 </span>
                 <span class="text-gray-400 text-[11px]">决定基础属性体质与可用武器防具</span>
               </div>
-              <n-select
+              <n-select id="jobs-synergy-primary-job-id" name="jobs-synergy-primary-job-id" v-control-id v-control-label="'主修职业 (Primary Job)'"
                 v-model:value="synergyPrimaryJobId"
                 :options="primaryJobSelectOptions"
                 size="small"
@@ -1405,7 +1405,7 @@
                 </span>
                 <span class="text-gray-400 text-[11px]">赋予主职原本不具备的超规格战技</span>
               </div>
-              <n-select
+              <n-select id="jobs-synergy-secondary-ability-id" name="jobs-synergy-secondary-ability-id" v-control-id v-control-label="'副修战斗指令槽 (!Command Slot)'"
                 v-model:value="synergySecondaryAbilityId"
                 :options="secondaryAbilityOptions"
                 size="small"
@@ -1424,7 +1424,7 @@
                 </span>
                 <span class="text-gray-400 text-[11px]">全战斗常驻触发的底层机制法则</span>
               </div>
-              <n-select
+              <n-select id="jobs-synergy-passive-trait-id" name="jobs-synergy-passive-trait-id" v-control-id v-control-label="'被动共鸣特性槽 (Passive Resonance)'"
                 v-model:value="synergyPassiveTraitId"
                 :options="passiveTraitOptions"
                 size="small"
@@ -1500,12 +1500,12 @@
 
         <!-- 底层 GDScript 源码对齐展台 -->
         <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-          <div class="flex items-center justify-between text-xs font-bold text-cyan-300">
+          <div class="jobs-responsive-head flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-cyan-300">
             <span>🛠️ Godot 4.6 LTS 双职业指令分发器架构 (dual_class_synergy_resolver.gd)</span>
             <n-tag size="tiny" type="info">纯读安全 · 零内存泄漏</n-tag>
           </div>
           <div class="p-3 bg-slate-900 rounded font-mono text-[11px] text-emerald-300 overflow-x-auto max-h-48 custom-scrollbar">
-<pre><code># Godot 4.6 LTS - dual_class_synergy_resolver.gd
+<pre tabindex="0" role="region" aria-label="图表或源码"><code># Godot 4.6 LTS - dual_class_synergy_resolver.gd
 class_name DualClassSynergyResolver extends RefCounted
 
 static func resolve_battle_commands(hero: HeroData) -> Array[BattleAction]:
@@ -1567,8 +1567,8 @@ static func resolve_battle_commands(hero: HeroData) -> Array[BattleAction]:
               </div>
               <span class="text-[11px] text-gray-500">不同英雄拥有初始微差 {{ freelancerPeakStatDefs.length }} 维倾向</span>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-              <button
+            <div role="group" aria-label="精通继承英雄" class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              <button :aria-pressed="selectedMasterHeroId === hero.id"
                 v-for="hero in masterHeroes"
                 :key="hero.id"
                 type="button"
@@ -1600,8 +1600,8 @@ static func resolve_battle_commands(hero: HeroData) -> Array[BattleAction]:
               </div>
               <span class="text-[11px] text-gray-500">仅自由人与模仿士可享全精通继承</span>
             </div>
-            <div class="grid grid-cols-2 gap-3">
-              <button
+            <div role="group" aria-label="精通继承基础职业" class="grid grid-cols-2 gap-3">
+              <button :aria-pressed="selectedMasterBaseClass === 'freelancer'"
                 type="button"
                 class="p-3 rounded-lg border text-left transition-all cursor-pointer"
                 :class="selectedMasterBaseClass === 'freelancer'
@@ -1617,7 +1617,7 @@ static func resolve_battle_commands(hero: HeroData) -> Array[BattleAction]:
                   2个自由能力槽，任意重甲武器皆可佩戴，极意{{ freelancerPeakStatDefs.length }}维无损映射。
                 </div>
               </button>
-              <button
+              <button :aria-pressed="selectedMasterBaseClass === 'mime'"
                 type="button"
                 class="p-3 rounded-lg border text-left transition-all cursor-pointer"
                 :class="selectedMasterBaseClass === 'mime'
@@ -1682,10 +1682,10 @@ static func resolve_battle_commands(hero: HeroData) -> Array[BattleAction]:
 
           <!-- 职业网格卡片 -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
-            <div
+            <div role="button" tabindex="0" :aria-pressed="selectedMasteredJobIds.includes(job.id)" @keydown.enter.self.prevent="toggleJobMastery(job.id)" @keydown.space.self.prevent="toggleJobMastery(job.id)"
               v-for="job in registryMasterJobs"
               :key="job.id"
-              class="p-3 rounded-lg border transition-all cursor-pointer relative"
+              class="keyboard-select-card p-3 rounded-lg border transition-all cursor-pointer relative"
               :class="selectedMasteredJobIds.includes(job.id)
                 ? 'bg-gradient-to-br from-slate-900 via-cyan-950/30 to-slate-900 border-cyan-500/60 shadow-md shadow-cyan-950/40 ring-1 ring-cyan-500/40'
                 : 'bg-slate-950/70 border-slate-800/80 text-gray-500 opacity-75 hover:opacity-100'"
@@ -1821,8 +1821,8 @@ static func resolve_battle_commands(hero: HeroData) -> Array[BattleAction]:
           </div>
 
           <!-- 刷点四选一卡片 -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <button
+          <div role="group" aria-label="挂机地点" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <button :aria-pressed="selectedFarmSpotId === spot.id"
               v-for="spot in farmSpots"
               :key="spot.id"
               type="button"
@@ -1858,12 +1858,12 @@ static func resolve_battle_commands(hero: HeroData) -> Array[BattleAction]:
                 装备与契约加成 (Gear &amp; Relic Modifiers):
               </div>
               <div class="grid grid-cols-2 gap-2">
-                <label
+                <label :for="'jobs-selected-booster-ids-' + b.id"
                   v-for="b in farmBoosters"
                   :key="b.id"
                   class="p-2 rounded bg-slate-950 border border-slate-800/80 flex items-center gap-2 cursor-pointer transition hover:border-slate-700 text-xs"
                 >
-                  <input
+                  <input :id="'jobs-selected-booster-ids-' + b.id" name="jobs-booster-ids"
                     type="checkbox"
                     :value="b.id"
                     v-model="selectedBoosterIds"
@@ -1931,8 +1931,8 @@ static func resolve_battle_commands(hero: HeroData) -> Array[BattleAction]:
               <n-tag size="tiny" type="info">纯读安全 · 零内存泄漏</n-tag>
             </div>
             <!-- 双 Tab 切换 -->
-            <div class="jobs-freelancer-src-tabs inline-flex p-0.5 bg-slate-900 rounded-lg border border-slate-800">
-              <button
+            <div role="group" aria-label="自由人极意被动源码" class="jobs-freelancer-src-tabs inline-flex p-0.5 bg-slate-900 rounded-lg border border-slate-800">
+              <button :aria-pressed="activeJobGodotTab === 'job_system'"
                 type="button"
                 class="px-2.5 py-1 text-xs rounded-md transition cursor-pointer"
                 :class="activeJobGodotTab === 'job_system' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -1940,7 +1940,7 @@ static func resolve_battle_commands(hero: HeroData) -> Array[BattleAction]:
               >
                 📄 job_system.gd
               </button>
-              <button
+              <button :aria-pressed="activeJobGodotTab === 'freelancer_passive'"
                 type="button"
                 class="px-2.5 py-1 text-xs rounded-md transition cursor-pointer"
                 :class="activeJobGodotTab === 'freelancer_passive' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -1952,7 +1952,7 @@ static func resolve_battle_commands(hero: HeroData) -> Array[BattleAction]:
           </div>
 
           <div class="p-3 bg-slate-900 rounded font-mono text-[11px] text-emerald-300 overflow-x-auto max-h-56 custom-scrollbar">
-<pre v-if="activeJobGodotTab === 'job_system'"><code># Godot 4.6 LTS - job_system.gd
+<pre tabindex="0" role="region" aria-label="图表或源码" v-if="activeJobGodotTab === 'job_system'"><code># Godot 4.6 LTS - job_system.gd
 class_name JobSystem extends RefCounted
 
 class JobProfile:
@@ -1978,7 +1978,7 @@ static func simulate_farming_efficiency(spot_abp: float, battle_duration: float,
         "abp": total_abp,
         "abp_per_hour": int(float(total_abp) / (total_minutes / 60.0))
     }</code></pre>
-<pre v-else><code># Godot 4.6 LTS - freelancer_passive_resolver.gd
+<pre tabindex="0" role="region" aria-label="图表或源码" v-else><code># Godot 4.6 LTS - freelancer_passive_resolver.gd
 class_name FreelancerPassiveResolver extends RefCounted
 
 ## 自由人与模仿士属性汇聚极意算法
@@ -2059,8 +2059,8 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
               </div>
 
               <!-- 英雄选择 -->
-              <div class="grid grid-cols-4 gap-2">
-                <button
+              <div role="group" aria-label="进阶转生英雄" class="grid grid-cols-4 gap-2">
+                <button :aria-pressed="selectedTranscendenceHeroId === hero.id"
                   v-for="hero in transcendenceHeroesList"
                   :key="hero.id"
                   type="button"
@@ -2079,7 +2079,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
               <!-- 转生职业选择 -->
               <div class="space-y-1">
                 <label for="jobs-transcendence-job" class="text-[11px] text-gray-400 block">进阶转生职业流派 (Transcendence Job):</label>
-                <select
+                <select aria-label="进阶转生职业流派 (Transcendence Job)"
                   id="jobs-transcendence-job"
                   name="jobs-transcendence-job"
                   v-model="selectedTranscendenceJobId"
@@ -2132,7 +2132,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
               <div
                 v-for="node in transcendenceNodes"
                 :key="node.id"
-                class="p-3 rounded-lg border transition-all cursor-pointer"
+                class="jobs-transcendence-node p-3 rounded-lg border transition-all cursor-pointer"
                 :class="node.unlocked
                   ? 'bg-purple-950/40 border-purple-400/60 shadow-[0_0_12px_rgba(168,85,247,0.2)]'
                   : 'bg-slate-950 border-slate-800 opacity-60 hover:opacity-90'"
@@ -2148,7 +2148,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                       <div class="text-[10px] text-gray-500 font-mono">{{ node.cost }} 以太碎片</div>
                     </div>
                   </div>
-                  <n-switch :value="node.unlocked" size="small" @click.stop="toggleNode(node.id)" />
+                  <n-switch :id="'jobs-transcendence-node-' + node.id" name="jobs-transcendence-node" v-control-id :aria-label="node.tierName + ': ' + node.name" @update:value="toggleNode(node.id)" :value="node.unlocked" size="small" @click.stop />
                 </div>
                 <p class="text-[11px] text-gray-300 mt-1.5 leading-snug">{{ node.effectDesc }}</p>
               </div>
@@ -2188,7 +2188,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
 
               <div>
                 <label for="jobs-transcendence-target" class="text-[11px] text-gray-400 block mb-1">靶场对战目标 (Target Dummy):</label>
-                <select
+                <select aria-label="靶场对战目标 (Target Dummy)"
                   id="jobs-transcendence-target"
                   name="jobs-transcendence-target"
                   v-model="selectedTranscendenceTargetId"
@@ -2245,7 +2245,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
               {{ copiedTransCode ? '✓ 已复制代码' : '复制代码' }}
             </n-button>
           </div>
-          <pre class="p-3 bg-slate-950 rounded text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed border border-slate-900 max-h-56">{{ godotTransCodeText }}</pre>
+          <pre tabindex="0" role="region" aria-label="图表或源码" class="p-3 bg-slate-950 rounded text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed border border-slate-900 max-h-56">{{ godotTransCodeText }}</pre>
         </div>
       </div>
     </div>
@@ -2295,10 +2295,10 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
 
         <!-- 极限命座星图流派 ({{ hyperConstellations.length }}) -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 relative z-10">
-          <div
+          <div role="button" tabindex="0" :aria-pressed="selectedConstellationId === constell.id" @keydown.enter.self.prevent="selectedConstellationId = constell.id" @keydown.space.self.prevent="selectedConstellationId = constell.id"
             v-for="constell in hyperConstellations"
             :key="constell.id"
-            class="p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between"
+            class="keyboard-select-card p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between"
             :class="selectedConstellationId === constell.id
               ? 'bg-cyan-950/40 border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.25)]'
               : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'"
@@ -2336,7 +2336,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                     transform: `scale(${1 + overloadMultiplier / 5.0})`
                   }"
                 ></div>
-                <svg class="w-64 h-64 opacity-50 animate-[spin_50s_linear_infinite]" viewBox="0 0 200 200">
+                <svg aria-hidden="true" focusable="false" class="w-64 h-64 opacity-50 animate-[spin_50s_linear_infinite]" viewBox="0 0 200 200">
                   <polygon points="100,15 125,75 190,80 140,125 155,190 100,155 45,190 60,125 10,80 75,75" fill="none" stroke="rgba(6,182,212,0.4)" stroke-width="1.5" stroke-dasharray="3 3" />
                   <circle cx="100" cy="100" r="55" fill="none" stroke="rgba(168,85,247,0.5)" stroke-width="1.2" />
                   <circle cx="100" cy="100" r="25" fill="none" stroke="rgba(245,158,11,0.5)" stroke-width="1" stroke-dasharray="2 2" />
@@ -2438,7 +2438,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                 <span>命座星核共鸣能级 (Astral Energy):</span>
                 <span class="font-mono text-cyan-400 font-bold">{{ astralEnergyLevel }} AU</span>
               </div>
-              <n-slider v-model:value="astralEnergyLevel" :min="100" :max="999" :step="1" />
+              <n-slider id="jobs-astral-energy-level" name="jobs-astral-energy-level" v-control-id v-control-label="'命座星核共鸣能级 (Astral Energy)'" v-model:value="astralEnergyLevel" :min="100" :max="999" :step="1" />
               <div class="flex justify-between text-[9px] text-gray-500">
                 <span>100AU 初阶觉醒</span>
                 <span>600AU 核心充盈</span>
@@ -2452,7 +2452,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                 <span>职业潜能过载倍率 (Overload Multiplier):</span>
                 <span class="font-mono text-amber-400 font-bold">{{ overloadMultiplier }}x</span>
               </div>
-              <n-slider v-model:value="overloadMultiplier" :min="1.0" :max="4.0" :step="0.1" />
+              <n-slider id="jobs-overload-multiplier" name="jobs-overload-multiplier" v-control-id v-control-label="'职业潜能过载倍率 (Overload Multiplier)'" v-model:value="overloadMultiplier" :min="1.0" :max="4.0" :step="0.1" />
             </div>
 
             <!-- 命座星环节点解锁数 -->
@@ -2461,7 +2461,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                 <span>星环节点解锁数 (Unlocked Nodes):</span>
                 <span class="font-mono text-emerald-400 font-bold">{{ unlockedNodes }} / 12 节点</span>
               </div>
-              <n-slider v-model:value="unlockedNodes" :min="1" :max="12" :step="1" />
+              <n-slider id="jobs-unlocked-nodes" name="jobs-unlocked-nodes" v-control-id v-control-label="'星环节点解锁数 (Unlocked Nodes)'" v-model:value="unlockedNodes" :min="1" :max="12" :step="1" />
             </div>
 
             <!-- 属性转化率 -->
@@ -2470,7 +2470,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                 <span>以太属性转化率 (Conversion Ratio):</span>
                 <span class="font-mono text-purple-400 font-bold">{{ statConversionRatio }} %</span>
               </div>
-              <n-slider v-model:value="statConversionRatio" :min="50" :max="200" :step="5" />
+              <n-slider id="jobs-stat-conversion-ratio" name="jobs-stat-conversion-ratio" v-control-id v-control-label="'以太属性转化率 (Conversion Ratio)'" v-model:value="statConversionRatio" :min="50" :max="200" :step="5" />
             </div>
 
             <!-- 3 项星图开关 -->
@@ -2479,19 +2479,19 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                 <span class="text-gray-300 flex items-center gap-1.5">
                   <span>🔓</span> 宿命之锁破限解除 (允许突破255上限)
                 </span>
-                <n-switch v-model:value="destinyCapUnlock" size="small" />
+                <n-switch id="jobs-destiny-cap-unlock" name="jobs-destiny-cap-unlock" v-control-id aria-label="宿命之锁破限解除 (允许突破255上限)" v-model:value="destinyCapUnlock" size="small" />
               </div>
               <div class="flex items-center justify-between text-xs">
                 <span class="text-gray-300 flex items-center gap-1.5">
                   <span>⚔️</span> 双持武器双手互搏 (+1.0x 终极倍率)
                 </span>
-                <n-switch v-model:value="dualWieldMastery" size="small" />
+                <n-switch id="jobs-dual-wield-mastery" name="jobs-dual-wield-mastery" v-control-id aria-label="双持武器双手互搏 (+1.0x 终极倍率)" v-model:value="dualWieldMastery" size="small" />
               </div>
               <div class="flex items-center justify-between text-xs">
                 <span class="text-gray-300 flex items-center gap-1.5">
                   <span>🛡️</span> 星图超载反噬防护盾 (免除10%自损)
                 </span>
-                <n-switch v-model:value="reboundAegis" size="small" />
+                <n-switch id="jobs-rebound-aegis" name="jobs-rebound-aegis" v-control-id aria-label="星图超载反噬防护盾 (免除10%自损)" v-model:value="reboundAegis" size="small" />
               </div>
             </div>
           </div>
@@ -2509,8 +2509,8 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
             </div>
 
             <div class="jobs-hyper-src-tabs flex items-center gap-2">
-              <div class="jobs-hyper-src-strip flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs font-mono">
-                <button
+              <div role="group" aria-label="命座星图源码" class="jobs-hyper-src-strip flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs font-mono">
+                <button :aria-pressed="activeHyperCodeTab === 'matrix'"
                   type="button"
                   class="px-2.5 py-1 rounded transition cursor-pointer"
                   :class="activeHyperCodeTab === 'matrix' ? 'bg-cyan-600 text-white font-bold' : 'text-gray-400 hover:text-gray-200'"
@@ -2518,7 +2518,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                 >
                   hyper_mastery_matrix.gd
                 </button>
-                <button
+                <button :aria-pressed="activeHyperCodeTab === 'tree'"
                   type="button"
                   class="px-2.5 py-1 rounded transition cursor-pointer"
                   :class="activeHyperCodeTab === 'tree' ? 'bg-cyan-600 text-white font-bold' : 'text-gray-400 hover:text-gray-200'"
@@ -2526,7 +2526,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                 >
                   constellation_skill_tree.gd
                 </button>
-                <button
+                <button :aria-pressed="activeHyperCodeTab === 'dual'"
                   type="button"
                   class="px-2.5 py-1 rounded transition cursor-pointer"
                   :class="activeHyperCodeTab === 'dual' ? 'bg-cyan-600 text-white font-bold' : 'text-gray-400 hover:text-gray-200'"
@@ -2548,7 +2548,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
           </div>
 
           <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
-            <pre><code>{{ currentHyperCode }}</code></pre>
+            <pre tabindex="0" role="region" aria-label="图表或源码"><code>{{ currentHyperCode }}</code></pre>
           </div>
         </div>
       </div>
@@ -2613,10 +2613,10 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
 
         <!-- 先驱者双轨原型 ({{ pioneerArchetypes.length }}) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10">
-          <div
+          <div role="button" tabindex="0" :aria-pressed="selectedPioneerArchetypeId === archetype.id" @keydown.enter.self.prevent="selectedPioneerArchetypeId = archetype.id" @keydown.space.self.prevent="selectedPioneerArchetypeId = archetype.id"
             v-for="archetype in pioneerArchetypes"
             :key="archetype.id"
-            class="p-4 rounded-xl cursor-pointer transition-all duration-300 border text-left"
+            class="keyboard-select-card p-4 rounded-xl cursor-pointer transition-all duration-300 border text-left"
             :class="selectedPioneerArchetypeId === archetype.id
               ? 'bg-cyan-950/50 border-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.3)]'
               : 'bg-slate-900/60 border-slate-800 hover:border-cyan-600/50'"
@@ -2653,7 +2653,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                   <span class="text-gray-300 font-medium">双轨觉醒共鸣度 (Dual-Track Resonance Sync):</span>
                   <span class="font-mono text-cyan-400 font-bold">{{ dualAwakeningSync }}%</span>
                 </div>
-                <n-slider v-model:value="dualAwakeningSync" :min="10" :max="100" :step="5" />
+                <n-slider id="jobs-dual-awakening-sync" name="jobs-dual-awakening-sync" v-control-id v-control-label="'双轨觉醒共鸣度 (Dual-Track Resonance Sync)'" v-model:value="dualAwakeningSync" :min="10" :max="100" :step="5" />
                 <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                   <span>微光共鸣 (10%)</span>
                   <span>双轨交织 (50%)</span>
@@ -2666,7 +2666,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                   <span class="text-gray-300 font-medium">天梯极意流转层数 (Secret Flow Stacks):</span>
                   <span class="font-mono text-amber-400 font-bold">{{ secretFlowStacks }} 层</span>
                 </div>
-                <n-slider v-model:value="secretFlowStacks" :min="1" :max="10" :step="1" />
+                <n-slider id="jobs-secret-flow-stacks" name="jobs-secret-flow-stacks" v-control-id v-control-label="'天梯极意流转层数 (Secret Flow Stacks)'" v-model:value="secretFlowStacks" :min="1" :max="10" :step="1" />
                 <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                   <span>初悟极意 (1层)</span>
                   <span>万流归宗 (5层)</span>
@@ -2679,7 +2679,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                   <span class="text-gray-300 font-medium">ABP 极速注入速率 (ABP Injection Velocity):</span>
                   <span class="font-mono text-emerald-400 font-bold">{{ abpInjectionRate }} ABP/s</span>
                 </div>
-                <n-slider v-model:value="abpInjectionRate" :min="100" :max="5000" :step="100" />
+                <n-slider id="jobs-abp-injection-rate" name="jobs-abp-injection-rate" v-control-id v-control-label="'ABP 极速注入速率 (ABP Injection Velocity)'" v-model:value="abpInjectionRate" :min="100" :max="5000" :step="100" />
                 <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                   <span>常规精通 (100)</span>
                   <span>超频催化 (2500)</span>
@@ -2692,7 +2692,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                   <span class="text-gray-300 font-medium">全被动贯通乘数 (Passive Penetration Multiplier):</span>
                   <span class="font-mono text-purple-400 font-bold">{{ passivePenetrationMultiplier.toFixed(1) }}x</span>
                 </div>
-                <n-slider v-model:value="passivePenetrationMultiplier" :min="1.5" :max="5.0" :step="0.1" />
+                <n-slider id="jobs-passive-penetration-multiplier" name="jobs-passive-penetration-multiplier" v-control-id v-control-label="'全被动贯通乘数 (Passive Penetration Multiplier)'" v-model:value="passivePenetrationMultiplier" :min="1.5" :max="5.0" :step="0.1" />
                 <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                   <span>基底继承 (1.5x)</span>
                   <span>自由人共鸣 (3.2x)</span>
@@ -2708,7 +2708,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                   <div class="text-xs font-bold text-gray-200">自由人全职业被动无损贯通锁 (Lossless Passive Bridge)</div>
                   <div class="text-[11px] text-gray-400">已收录职业所有进阶被动特权 100% 贯通至自由人，零属性损耗衰减</div>
                 </div>
-                <n-switch v-model:value="freemanLosslessPassiveLock" size="small" />
+                <n-switch id="jobs-freeman-lossless-passive-lock" name="jobs-freeman-lossless-passive-lock" v-control-id aria-label="自由人全职业被动无损贯通锁 (Lossless Passive Bridge)" v-model:value="freemanLosslessPassiveLock" size="small" />
               </div>
 
               <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-950/60 border border-slate-800">
@@ -2716,7 +2716,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                   <div class="text-xs font-bold text-gray-200">天梯极意流转瞬发断路器 (Instant Secret Flow Breaker)</div>
                   <div class="text-[11px] text-gray-400">技能后摇与咏唱延迟归零，双轨战技无需等待直接无缝连环触发</div>
                 </div>
-                <n-switch v-model:value="secretArtsInstantTrigger" size="small" />
+                <n-switch id="jobs-secret-arts-instant-trigger" name="jobs-secret-arts-instant-trigger" v-control-id aria-label="天梯极意流转瞬发断路器 (Instant Secret Flow Breaker)" v-model:value="secretArtsInstantTrigger" size="small" />
               </div>
 
               <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-950/60 border border-slate-800">
@@ -2724,7 +2724,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                   <div class="text-xs font-bold text-gray-200">999999 伤害天花板神力破限器 (Limit Break Divine Governor)</div>
                   <div class="text-[11px] text-gray-400">全面解除所有单段攻击 999999 伤害限制，真伤斩击最高飙升至 9,999,999</div>
                 </div>
-                <n-switch v-model:value="limitBreakDivineGovernor" size="small" />
+                <n-switch id="jobs-limit-break-divine-governor" name="jobs-limit-break-divine-governor" v-control-id aria-label="999999 伤害天花板神力破限器 (Limit Break Divine Governor)" v-model:value="limitBreakDivineGovernor" size="small" />
               </div>
             </div>
           </div>
@@ -2794,8 +2794,8 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
               <n-tag size="tiny" type="warning" round>RefCounted 零开销架构</n-tag>
             </div>
             <div class="studio-src-tabs src-tabs-row flex items-center gap-2">
-              <div class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
-                <button
+              <div role="group" aria-label="先驱者觉醒源码" class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
+                <button :aria-pressed="activePioneerCodeTab === 'awakening'"
                   type="button"
                   class="px-2.5 py-1 text-xs rounded transition-all"
                   :class="activePioneerCodeTab === 'awakening' ? 'bg-cyan-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
@@ -2803,7 +2803,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                 >
                   omni_pioneer_awakening.gd
                 </button>
-                <button
+                <button :aria-pressed="activePioneerCodeTab === 'bridge'"
                   type="button"
                   class="px-2.5 py-1 text-xs rounded transition-all"
                   :class="activePioneerCodeTab === 'bridge' ? 'bg-cyan-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
@@ -2811,7 +2811,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                 >
                   freeman_passive_bridge.gd
                 </button>
-                <button
+                <button :aria-pressed="activePioneerCodeTab === 'secret'"
                   type="button"
                   class="px-2.5 py-1 text-xs rounded transition-all"
                   :class="activePioneerCodeTab === 'secret' ? 'bg-cyan-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
@@ -2827,7 +2827,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
           </div>
 
           <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
-            <pre><code>{{ currentPioneerCode }}</code></pre>
+            <pre tabindex="0" role="region" aria-label="图表或源码"><code>{{ currentPioneerCode }}</code></pre>
           </div>
         </div>
       </div>
@@ -2878,10 +2878,10 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
 
         <!-- 水晶转生原型 ({{ crystalRebirthArchetypes.length }}) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div
+          <div role="button" tabindex="0" :aria-pressed="selectedRebirthArchetypeId === arch.id" @keydown.enter.self.prevent="selectRebirthArchetype(arch.id)" @keydown.space.self.prevent="selectRebirthArchetype(arch.id)"
             v-for="arch in crystalRebirthArchetypes"
             :key="arch.id"
-            class="p-4 rounded-xl border transition-all cursor-pointer relative"
+            class="keyboard-select-card p-4 rounded-xl border transition-all cursor-pointer relative"
             :class="selectedRebirthArchetypeId === arch.id ? 'bg-cyan-950/40 border-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.3)]' : 'bg-slate-800/40 border-slate-700/60 hover:border-cyan-500/40'"
             @click="selectRebirthArchetype(arch.id)"
           >
@@ -2914,7 +2914,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                 <span class="text-gray-300">水晶共振同调谐波率 (%)</span>
                 <span class="text-cyan-400 font-mono font-bold">{{ crystalResonanceHarmonyRatio }} %</span>
               </div>
-              <n-slider v-model:value="crystalResonanceHarmonyRatio" :min="50" :max="100" :step="1" />
+              <n-slider id="jobs-crystal-resonance-harmony-ratio" name="jobs-crystal-resonance-harmony-ratio" v-control-id v-control-label="'水晶共振同调谐波率 (%)'" v-model:value="crystalResonanceHarmonyRatio" :min="50" :max="100" :step="1" />
             </div>
 
             <div>
@@ -2922,7 +2922,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                 <span class="text-gray-300">被动技能融合槽位容量 (槽)</span>
                 <span class="text-amber-400 font-mono font-bold">{{ passiveFusionSynergyCapacity }} 槽</span>
               </div>
-              <n-slider v-model:value="passiveFusionSynergyCapacity" :min="4" :max="16" :step="1" />
+              <n-slider id="jobs-passive-fusion-synergy-capacity" name="jobs-passive-fusion-synergy-capacity" v-control-id v-control-label="'被动技能融合槽位容量 (槽)'" v-model:value="passiveFusionSynergyCapacity" :min="4" :max="16" :step="1" />
             </div>
 
             <div>
@@ -2930,7 +2930,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                 <span class="text-gray-300">转生全属性继承倍率 (%)</span>
                 <span class="text-emerald-400 font-mono font-bold">{{ rebirthStatBonusPct }} %</span>
               </div>
-              <n-slider v-model:value="rebirthStatBonusPct" :min="110" :max="250" :step="5" />
+              <n-slider id="jobs-rebirth-stat-bonus-pct" name="jobs-rebirth-stat-bonus-pct" v-control-id v-control-label="'转生全属性继承倍率 (%)'" v-model:value="rebirthStatBonusPct" :min="110" :max="250" :step="5" />
             </div>
 
             <div>
@@ -2938,7 +2938,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                 <span class="text-gray-300">奥义冷却极速缩减率 (%)</span>
                 <span class="text-purple-400 font-mono font-bold">{{ secretArtsCooldownReductionPct }} %</span>
               </div>
-              <n-slider v-model:value="secretArtsCooldownReductionPct" :min="20" :max="80" :step="5" />
+              <n-slider id="jobs-secret-arts-cooldown-reduction-pct" name="jobs-secret-arts-cooldown-reduction-pct" v-control-id v-control-label="'奥义冷却极速缩减率 (%)'" v-model:value="secretArtsCooldownReductionPct" :min="20" :max="80" :step="5" />
             </div>
           </div>
 
@@ -2954,7 +2954,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                   <div class="text-white font-medium">突破职业界限全被动自由融合</div>
                   <div class="text-gray-400 text-[11px]">任何职业均可无视类别装配法系/物理被动</div>
                 </div>
-                <n-switch v-model:value="crossJobPassiveFusionUnrestricted" />
+                <n-switch id="jobs-cross-job-passive-fusion-unrestricted" name="jobs-cross-job-passive-fusion-unrestricted" v-control-id aria-label="突破职业界限全被动自由融合" v-model:value="crossJobPassiveFusionUnrestricted" />
               </div>
 
               <div class="flex items-center justify-between p-2.5 rounded bg-slate-900/80 border border-slate-800">
@@ -2962,7 +2962,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                   <div class="text-white font-medium">ABP 满级溢出自动转生奥义点</div>
                   <div class="text-gray-400 text-[11px]">达到 MAX ABP 后经验 100% 转化转生灵力</div>
                 </div>
-                <n-switch v-model:value="autoAbpMasteryOverflowAccumulation" />
+                <n-switch id="jobs-auto-abp-mastery-overflow-accumulation" name="jobs-auto-abp-mastery-overflow-accumulation" v-control-id aria-label="ABP 满级溢出自动转生奥义点" v-model:value="autoAbpMasteryOverflowAccumulation" />
               </div>
 
               <div class="flex items-center justify-between p-2.5 rounded bg-slate-900/80 border border-slate-800">
@@ -2970,7 +2970,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                   <div class="text-white font-medium">奥义转生超越 999,999 伤害破限</div>
                   <div class="text-gray-400 text-[11px]">解锁太古极限伤害上限至 99,999,999</div>
                 </div>
-                <n-switch v-model:value="secretArtsLimitBreakUncap" />
+                <n-switch id="jobs-secret-arts-limit-break-uncap" name="jobs-secret-arts-limit-break-uncap" v-control-id aria-label="奥义转生超越 999,999 伤害破限" v-model:value="secretArtsLimitBreakUncap" />
               </div>
             </div>
 
@@ -3015,7 +3015,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
               <n-tag size="small" type="info" round>res://scripts/combat/jobs/</n-tag>
             </div>
             <div class="jobs-rebirth-src-tabs flex items-center gap-2">
-              <n-radio-group class="jobs-rebirth-src-strip" v-model:value="activeRebirthScriptTab" size="small">
+              <n-radio-group id="jobs-active-rebirth-script-tab" name="jobs-active-rebirth-script-tab" v-control-id role="radiogroup" aria-label="水晶转职树源码" class="jobs-rebirth-src-strip" v-model:value="activeRebirthScriptTab" size="small">
                 <n-radio-button value="tree_orchestrator">水晶星盘树</n-radio-button>
                 <n-radio-button value="fusion_matrix">被动融合引擎</n-radio-button>
                 <n-radio-button value="rebirth_controller">奥义转生控制器</n-radio-button>
@@ -3027,7 +3027,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
           </div>
 
           <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
-            <pre><code>{{ currentRebirthScriptCode }}</code></pre>
+            <pre tabindex="0" role="region" aria-label="图表或源码"><code>{{ currentRebirthScriptCode }}</code></pre>
           </div>
         </div>
       </div>
@@ -3036,6 +3036,8 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
 </template>
 
 <script setup lang="ts">
+import { vControlId } from '@/vble/utils/controlId'
+import { vControlLabel } from '@/vble/utils/controlLabel'
 import { ref, computed } from 'vue'
 import type { Directive } from 'vue'
 import { useMessage } from 'naive-ui'
@@ -3083,8 +3085,22 @@ const {
 
 // simple 输入未开放 input-props；局部指令在挂载和响应式切换后为实际输入具名。
 const labelSimplePageInput = (container: HTMLElement) => {
-  container.querySelector<HTMLInputElement>('.n-pagination--simple input')
-    ?.setAttribute('aria-label', '职业目录当前页')
+  const simple = container.querySelector<HTMLInputElement>('.n-pagination--simple input')
+  if (simple) {
+    simple.setAttribute('aria-label', '职业目录当前页')
+    simple.id = 'jobs-current-page'
+    simple.name = 'jobs-current-page'
+  }
+  container.querySelectorAll<HTMLElement>('.n-pagination-quick-jumper input, .n-select .n-base-selection-label').forEach((el) => {
+    if (el.matches('.n-select .n-base-selection-label') || el.closest('.n-select')) {
+      const selected = el.querySelector('.n-base-selection-input__content')?.textContent?.trim()
+      el.setAttribute('role', 'button')
+      el.setAttribute('aria-haspopup', 'listbox')
+      el.setAttribute('aria-label', selected ? '职业目录每页数量：' + selected : '职业目录每页数量')
+    } else {
+      el.setAttribute('aria-label', '跳转职业目录页码')
+    }
+  })
 }
 const vSimplePageLabel: Directive<HTMLElement> = {
   mounted: labelSimplePageInput,
@@ -5695,6 +5711,98 @@ const simConvertedHp = computed(() => {
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
   }
+}
+.keyboard-select-card:focus-visible,
+a[href]:focus-visible,
+button:focus-visible,
+:deep(a.n-button:focus-visible),
+:deep(button.n-button:focus-visible),
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+pre:focus-visible,
+.overflow-x-auto:focus-visible,
+:deep(.n-switch[role="switch"]:focus-visible),
+:deep(.n-slider-handle:focus-visible),
+:deep(.n-base-selection-label:focus-visible),
+.n-switch:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: light) {
+  .keyboard-select-card:focus-visible,
+  a[href]:focus-visible,
+  button:focus-visible,
+  :deep(a.n-button:focus-visible),
+  :deep(button.n-button:focus-visible),
+  select:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  pre:focus-visible,
+  .overflow-x-auto:focus-visible,
+  :deep(.n-switch[role="switch"]:focus-visible),
+  :deep(.n-slider-handle:focus-visible),
+  :deep(.n-base-selection-label:focus-visible),
+  .n-switch:focus-visible {
+    outline-color: #1d4ed8;
+  }
+}
+
+pre {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.jobs-inherited-passives :deep(.n-tag),
+.jobs-responsive-actions :deep(.n-tag) {
+  max-width: 100%;
+  height: auto;
+  min-height: 22px;
+  white-space: normal;
+}
+.jobs-inherited-passives :deep(.n-tag .n-tag__content),
+.jobs-responsive-actions :deep(.n-tag .n-tag__content) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  .jobs-header-actions > *,
+  .jobs-header-actions :deep(.n-button) {
+    max-width: 100%;
+  }
+  .jobs-page .jobs-header-actions :deep(.n-button) {
+    height: auto;
+    min-height: 22px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+  .jobs-page .jobs-header-actions :deep(.n-button__content) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  .jobs-responsive-head,
+  .jobs-responsive-actions {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .jobs-responsive-head > * {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    flex-wrap: wrap;
+  }
+  .jobs-responsive-head > :deep(.n-tag) {
+    flex-shrink: 0;
+  }
+}
+
+/* 未精通与未解锁卡片仍可操作，保留完整文字对比度，以边框和文字状态区分 */
+.jobs-page .keyboard-select-card.opacity-75,
+.jobs-page .jobs-transcendence-node.opacity-60 {
+  opacity: 1;
 }
 </style>
 
