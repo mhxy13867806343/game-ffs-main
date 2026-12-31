@@ -361,7 +361,7 @@ async function copyAll() {
     color: #334155 !important;
   }
   .configs-mode-btn--active {
-    background-color: #0284c7 !important;
+    background-color: #0369a1 !important;
     color: #ffffff !important;
   }
   .config-pre {
