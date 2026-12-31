@@ -223,6 +223,25 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-dec31-0922-rewrite-cab28a514',
+    version: 'game-2026-12-31',
+    date: '2026-12-31',
+    title: '一代 12-31 09:22：分支重写为 cab28a514，文档不变，排除无损压图结果与 3 个测试脚本',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🛠️',
+    tagType: 'info',
+    description: '依据 antigravity/starlight-academy-20261215 在 2026-12-31 09:22（上海时间）的本地重写整理。09:22:18 从已同步尖端 58b679889 建立备份分支 backup/20261230-full-with-pngs；09:22:35 重置到 63057f124；09:22:37 提交 cab28a514「chore(sync): integrate 2026-12-30 Gen-1 code, Codex 00-32 fixes, QoL/i18n/UI polish, and docs (exclude heavy PNG blobs & test scripts)」。',
+    highlights: [
+      '相对父提交 63057f124，cab28a514 改了 162 个文件，新增 4294 行、删除 1158 行。相对备份尖端 58b679889，三份文档 docs/PROJECT_SCHEDULE.md、docs/GEN1_1231_PROGRESS.md、docs/ANTIGRAVITY_TO_CODEX_HANDOFF_2026-12-30.md 内容相同。',
+      '相对 58b679889，非 PNG 差异只有删除 tools/audit_1230_integration_smoke.gd、tools/audit_qol_and_save_gates.py、tools/test_qol_and_asset_tools.py。另有 1222 个 PNG 与备份尖端不同，并与 63057f124 一致。tools/optimize_ui_pngs.py 仍保留。',
+      '核对时 origin/antigravity/starlight-academy-20261215 已指向 cab28a514，工作区干净。configs/ 树校验和仍是 c8734524bee5e2ecb03d711315a06232ef43d985692ffd17915171ec83eaece9，player_manual.json 校验和仍是 576e4debf4764cb6976e4530be77bf5dcbbf47ae69c8dd83cc79746e26cb93dd。codex/world-20261215（857b766b6）与二代分支 codex/hold-sequel-20261223（4e31664db）无新增提交。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec30-1624-waves-1-25-and-gen1-1231',
     version: 'game-2026-12-30',
     date: '2026-12-30',

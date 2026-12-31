@@ -967,6 +967,13 @@
       </ul>
     </section>
 
+    <section class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+      <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>📌</span> 12-31 一代分支重写提交（<code>cab28a514</code>）</h2>
+      <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
+        <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:22</span><span><strong class="text-white">本地分支重置后，把 12-30 已同步内容收成一个提交，并排除无损压图结果与 3 个测试脚本</strong>：<code>antigravity/starlight-academy-20261215</code> 在 2026-12-31 09:22:18（上海时间）从已同步尖端 <code>58b679889</code> 建立备份分支 <code>backup/20261230-full-with-pngs</code>。09:22:35 该分支重置到 <code>origin/antigravity/starlight-academy-20261215</code> 的 <code>63057f124</code>。09:22:37 提交 <code>cab28a514</code>「chore(sync): integrate 2026-12-30 Gen-1 code, Codex 00-32 fixes, QoL/i18n/UI polish, and docs (exclude heavy PNG blobs &amp; test scripts)」，父提交为 <code>63057f124</code>。相对 <code>63057f124</code>，这次提交改了 162 个文件，新增 4294 行、删除 1158 行。相对备份尖端 <code>58b679889</code>，<code>docs/PROJECT_SCHEDULE.md</code>、<code>docs/GEN1_1231_PROGRESS.md</code> 与 <code>docs/ANTIGRAVITY_TO_CODEX_HANDOFF_2026-12-30.md</code> 内容相同，校验和仍分别是 <code>4c90284d770e06a7a1ae2e3f10030738bda1768aa78d9b17736a8db0d2321dbb</code>、<code>55e6c5aa0ed4e3e73011fe7ccbe8bf7f86221eef966d1c3453f0965c5db3f419</code>、<code>1ee64adbedeef2294e2970d13ed548835e612a15e7f2bafc719e887ab21f4ffb</code>。非 PNG 差异只有删除 3 个文件：<code>tools/audit_1230_integration_smoke.gd</code>、<code>tools/audit_qol_and_save_gates.py</code>、<code>tools/test_qol_and_asset_tools.py</code>。另有 1222 个 PNG 与备份尖端不同，并与父提交 <code>63057f124</code> 一致。<code>tools/optimize_ui_pngs.py</code> 仍在当前尖端。核对时 <code>origin/antigravity/starlight-academy-20261215</code> 已指向 <code>cab28a514</code>，工作区干净。<code>configs/</code> 树校验和仍是 <code>c8734524bee5e2ecb03d711315a06232ef43d985692ffd17915171ec83eaece9</code>，<code>json/static/scene/ui/player_manual.json</code> 校验和仍是 <code>576e4debf4764cb6976e4530be77bf5dcbbf47ae69c8dd83cc79746e26cb93dd</code>。<code>codex/world-20261215</code> 仍停在 <code>857b766b6</code>，二代分支 <code>codex/hold-sequel-20261223</code> 仍停在 <code>4e31664db</code>。</span></li>
+      </ul>
+    </section>
+
     <!-- 后续安排 -->
     <section class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
       <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>🧭</span> 后续安排（摘自交接报告）</h2>
