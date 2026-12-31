@@ -950,22 +950,22 @@
           </div>
           <div class="grid grid-cols-3 gap-2">
             <div>
-              <label class="text-gray-400 block mb-1">所在天体法则:</label>
-              <select v-model="simWuxingRealm" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-white text-xs">
+              <label for="story-sim-wuxing-realm" class="text-gray-400 block mb-1">所在天体法则:</label>
+              <select id="story-sim-wuxing-realm" name="story-sim-wuxing-realm" aria-label="所在天体法则" v-model="simWuxingRealm" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-white text-xs">
                 <option value="earth">地球母界·正五行 (Ch.01~22)</option>
                 <option value="moon">双月镜像·逆五行 (Ch.27~29)</option>
                 <option value="void">Ch.30 五行圣所 5体同台</option>
               </select>
             </div>
             <div>
-              <label class="text-gray-400 block mb-1">攻击五行属性:</label>
-              <select v-model="simAtkElement" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-white text-xs">
+              <label for="story-sim-atk-element" class="text-gray-400 block mb-1">攻击五行属性:</label>
+              <select id="story-sim-atk-element" name="story-sim-atk-element" aria-label="攻击五行属性" v-model="simAtkElement" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-white text-xs">
                 <option v-for="el in wuxingElements" :key="el.id" :value="el.id">{{ el.label }}</option>
               </select>
             </div>
             <div>
-              <label class="text-gray-400 block mb-1">目标五行属性:</label>
-              <select v-model="simDefElement" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-white text-xs">
+              <label for="story-sim-def-element" class="text-gray-400 block mb-1">目标五行属性:</label>
+              <select id="story-sim-def-element" name="story-sim-def-element" aria-label="目标五行属性" v-model="simDefElement" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-white text-xs">
                 <option v-for="el in wuxingElements" :key="el.id" :value="el.id">{{ el.label }}</option>
               </select>
             </div>
@@ -1041,8 +1041,8 @@
           <div class="p-2.5 rounded-lg bg-slate-900/80 border border-cyan-500/30 text-[11px] text-gray-300 space-y-2">
             <div class="font-bold text-cyan-200">第六节 切图状态机逐步推演</div>
             <div class="flex flex-wrap gap-3">
-              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="scn24GateOk" class="accent-cyan-400" /><span>章节门禁与载具资格满足（can_enter_scene）</span></label>
-              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="scn24ThrottleOk" class="accent-cyan-400" /><span>满足存档节流间隔</span></label>
+              <label for="story-scn24-gate-ok" class="flex items-center gap-1.5 cursor-pointer"><input id="story-scn24-gate-ok" name="story-scn24-gate-ok" type="checkbox" v-model="scn24GateOk" class="accent-cyan-400" /><span>章节门禁与载具资格满足（can_enter_scene）</span></label>
+              <label for="story-scn24-throttle-ok" class="flex items-center gap-1.5 cursor-pointer"><input id="story-scn24-throttle-ok" name="story-scn24-throttle-ok" type="checkbox" v-model="scn24ThrottleOk" class="accent-cyan-400" /><span>满足存档节流间隔</span></label>
             </div>
             <div class="flex flex-wrap gap-1">
               <span v-for="st in scn24States" :key="st" class="px-1.5 py-0.5 rounded border font-mono" :class="scn24State === st ? (st === 'Rejected' ? 'border-rose-400 bg-rose-500/30 text-rose-100' : 'border-cyan-400 bg-cyan-500/30 text-cyan-100') : 'border-slate-700 bg-slate-950 text-gray-400'">{{ st }}</span>
@@ -1055,7 +1055,7 @@
             <div class="font-mono" :class="scn24State === 'Rejected' ? 'text-rose-300' : 'text-gray-200'">当前状态：{{ scn24State }} · {{ scn24Desc }}</div>
             <div class="pt-2 border-t border-slate-800 space-y-1">
               <div class="font-bold text-amber-200">SCN-AC-03 剧情首领战逃跑</div>
-              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="scn24Encounter" class="accent-amber-400" /><span>当前战斗带 encounter_id（剧情 Boss 遭遇战）</span></label>
+              <label for="story-scn24-encounter" class="flex items-center gap-1.5 cursor-pointer"><input id="story-scn24-encounter" name="story-scn24-encounter" type="checkbox" v-model="scn24Encounter" class="accent-amber-400" /><span>当前战斗带 encounter_id（剧情 Boss 遭遇战）</span></label>
               <div class="flex flex-wrap gap-1.5">
                 <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="scn24Flee('逃跑指令')">逃跑指令</button>
                 <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="scn24Flee('烟雾弹')">烟雾弹</button>
@@ -1779,8 +1779,11 @@
         </div>
         <div class="w-full sm:w-72 shrink-0">
           <n-input
+            id="story-beat-search-keyword"
+            name="story-beat-search-keyword"
+            v-control-id
             v-model:value="beatSearchKeyword"
-            :input-props="{ 'aria-label': '搜索主线目标节拍' }"
+            :input-props="{ id: 'story-beat-search-keyword', name: 'story-beat-search-keyword', 'aria-label': '搜索主线目标节拍' }"
             placeholder="搜索节拍代号 / 场景 / 居民 / 动作..."
             clearable
             size="small"
@@ -2153,11 +2156,16 @@
           <div
             v-for="line in timelineArchetypes"
             :key="line.id"
-            class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
+            role="button"
+            tabindex="0"
+            :aria-pressed="selectedTimelineId === line.id"
+            class="keyboard-select-card p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
             :class="selectedTimelineId === line.id
               ? 'bg-indigo-950/50 border-indigo-400 shadow-[0_0_18px_rgba(99,102,241,0.3)] ring-1 ring-indigo-400/50'
               : 'bg-slate-900/80 border-slate-800 hover:border-slate-700 hover:bg-slate-850'"
             @click="selectedTimelineId = line.id"
+            @keydown.enter.self.prevent="selectedTimelineId = line.id"
+            @keydown.space.self.prevent="selectedTimelineId = line.id"
           >
             <div class="flex items-center justify-between mb-2">
               <span class="text-2xl">{{ line.icon }}</span>
@@ -2202,7 +2210,7 @@
               <span class="font-mono text-indigo-400 font-bold">{{ causalityEntropy.toFixed(2) }} S/k</span>
             </div>
             <n-slider
-              v-model:value="causalityEntropy"
+              id="story-causality-entropy" name="story-causality-entropy" v-control-id v-control-label="'因果干涉熵值 (Causality Entropy)'" v-model:value="causalityEntropy"
               :min="0.10"
               :max="5.00"
               :step="0.05"
@@ -2224,7 +2232,7 @@
               <span class="font-mono text-cyan-400 font-bold">{{ attractorRadius }} Mpc</span>
             </div>
             <n-slider
-              v-model:value="attractorRadius"
+              id="story-attractor-radius" name="story-attractor-radius" v-control-id v-control-label="'世界线收束吸引子半径 (Attractor Radius)'" v-model:value="attractorRadius"
               :min="50"
               :max="1000"
               :step="25"
@@ -2246,7 +2254,7 @@
               <span class="font-mono text-emerald-400 font-bold">{{ decisionCoherence }}%</span>
             </div>
             <n-slider
-              v-model:value="decisionCoherence"
+              id="story-decision-coherence" name="story-decision-coherence" v-control-id v-control-label="'量子抉择相干度 (Decision Coherence)'" v-model:value="decisionCoherence"
               :min="10"
               :max="100"
               :step="5"
@@ -2268,7 +2276,7 @@
               <span class="font-mono text-amber-400 font-bold">{{ timelineRewindDepth }} 纪元</span>
             </div>
             <n-slider
-              v-model:value="timelineRewindDepth"
+              id="story-timeline-rewind-depth" name="story-timeline-rewind-depth" v-control-id v-control-label="'超时间轴回溯深度 (Rewind Depth)'" v-model:value="timelineRewindDepth"
               :min="1"
               :max="10"
               :step="1"
@@ -2297,7 +2305,7 @@
                 </div>
                 <div class="text-[11px] text-gray-400">严禁封闭类时曲线 CTC，彻底消除祖父悖论死锁</div>
               </div>
-              <n-switch v-model:value="chronologyProtectionField" size="small" />
+              <n-switch id="story-chronology-protection-field" name="story-chronology-protection-field" v-control-id aria-label="霍金时序防环护盾" v-model:value="chronologyProtectionField" size="small" />
             </div>
 
             <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-3">
@@ -2307,7 +2315,7 @@
                 </div>
                 <div class="text-[11px] text-gray-400">主观意志锁定量子波态坍缩，防止世界线震荡漂移</div>
               </div>
-              <n-switch v-model:value="observerAnchorMatrix" size="small" />
+              <n-switch id="story-observer-anchor-matrix" name="story-observer-anchor-matrix" v-control-id aria-label="世界线观测者锚定仪" v-model:value="observerAnchorMatrix" size="small" />
             </div>
 
             <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-3">
@@ -2317,7 +2325,7 @@
                 </div>
                 <div class="text-[11px] text-gray-400">因果反冲超载瞬间熔断异界扰动，保全主干线</div>
               </div>
-              <n-switch v-model:value="entanglementCircuitBreaker" size="small" />
+              <n-switch id="story-entanglement-circuit-breaker" name="story-entanglement-circuit-breaker" v-control-id aria-label="量子纠缠因果断路器" v-model:value="entanglementCircuitBreaker" size="small" />
             </div>
           </div>
 
@@ -2521,7 +2529,7 @@
                 </span>
                 <span class="font-mono font-bold text-amber-300">{{ heroSurvivalRate }}%</span>
               </div>
-              <n-slider v-model:value="heroSurvivalRate" :step="5" :min="25" :max="100" />
+              <n-slider id="story-hero-survival-rate" name="story-hero-survival-rate" v-control-id v-control-label="'核心光暗同伴全员生还率'" v-model:value="heroSurvivalRate" :step="5" :min="25" :max="100" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono">
                 <span>25% (惨烈伤亡)</span>
                 <span>50% (半数牺牲)</span>
@@ -2538,7 +2546,7 @@
                 </span>
                 <span class="font-mono font-bold text-cyan-300">{{ unsealedWeaponsCount }} / {{ twelveRelicsList.length }} 把</span>
               </div>
-              <n-slider v-model:value="unsealedWeaponsCount" :step="1" :min="0" :max="twelveRelicsList.length" />
+              <n-slider id="story-unsealed-weapons-count" name="story-unsealed-weapons-count" v-control-id v-control-label="'库扎封印城神兵解封数'" v-model:value="unsealedWeaponsCount" :step="1" :min="0" :max="twelveRelicsList.length" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono">
                 <span>0把 (纯肉身抗衡)</span>
                 <span>4把 (基础觉醒)</span>
@@ -2555,7 +2563,7 @@
                 </span>
                 <span class="font-mono font-bold text-purple-300">{{ singularityStability }}%</span>
               </div>
-              <n-slider v-model:value="singularityStability" :step="1" :min="10" :max="100" />
+              <n-slider id="story-singularity-stability" name="story-singularity-stability" v-control-id v-control-label="'最终决战虚空奇点稳定度'" v-model:value="singularityStability" :step="1" :min="10" :max="100" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono">
                 <span>10% (坍缩瓦解)</span>
                 <span>50% (临界失控)</span>
@@ -2572,7 +2580,7 @@
                 </span>
                 <span class="font-mono font-bold text-emerald-300">{{ sacredKnowledgeRate }}%</span>
               </div>
-              <n-slider v-model:value="sacredKnowledgeRate" :step="5" :min="0" :max="100" />
+              <n-slider id="story-sacred-knowledge-rate" name="story-sacred-knowledge-rate" v-control-id v-control-label="'始源学者白皮书矩阵解析度'" v-model:value="sacredKnowledgeRate" :step="5" :min="0" :max="100" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono">
                 <span>0% (无知盲目)</span>
                 <span>50% (通晓晶理)</span>
@@ -2588,7 +2596,7 @@
                 </div>
                 <div class="text-[10px] text-gray-400 mt-0.5">解除次元夹缝的超远古机械与龙神枷锁</div>
               </div>
-              <n-switch v-model:value="omegaShinryuDefeated" />
+              <n-switch id="story-omega-shinryu-defeated" name="story-omega-shinryu-defeated" v-control-id aria-label="击破欧米茄与神龙终极双神" v-model:value="omegaShinryuDefeated" />
             </div>
 
             <!-- 参数 6：英雄决战意愿抉择 -->
@@ -2752,17 +2760,22 @@
               <div
                 v-for="ending in allEndingsList"
                 :key="ending.id"
-                class="p-3 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
-                :class="activeEnding.id === ending.id
+                role="button"
+                tabindex="0"
+                :aria-pressed="selectedEndingDetail.id === ending.id"
+                class="keyboard-select-card p-3 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
+                :class="selectedEndingDetail.id === ending.id
                   ? 'bg-slate-800/90 border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.25)]'
                   : 'bg-slate-950/60 border-slate-800/80 hover:bg-slate-900/80 hover:border-slate-700'"
                 @click="selectedEndingDetailId = ending.id"
+                @keydown.enter.self.prevent="selectedEndingDetailId = ending.id"
+                @keydown.space.self.prevent="selectedEndingDetailId = ending.id"
               >
-                <div v-if="activeEnding.id === ending.id" class="absolute top-0 right-0 w-2 h-2 bg-cyan-400 rounded-bl-md"></div>
-                <div class="flex items-center gap-2">
-                  <span class="text-xl">{{ ending.icon }}</span>
+                <div v-if="activeEnding.id === ending.id" class="absolute top-0 right-0 px-1.5 py-0.5 text-[9px] font-bold bg-cyan-500/20 text-cyan-200 rounded-bl-md border-l border-b border-cyan-400/40">当前匹配</div>
+                <div class="flex items-start gap-2">
+                  <span class="text-xl shrink-0">{{ ending.icon }}</span>
                   <div class="min-w-0">
-                    <div class="text-xs font-bold text-white truncate">{{ ending.title }}</div>
+                    <div class="text-xs font-bold text-white leading-snug break-words">{{ ending.title }}</div>
                     <div class="text-[10px] text-gray-400 font-mono truncate">{{ ending.id }}</div>
                   </div>
                 </div>
@@ -2770,10 +2783,36 @@
                   {{ ending.subtitle }}
                 </div>
                 <div class="mt-2 pt-1.5 border-t border-slate-800/60 flex items-center justify-between text-[10px]">
-                  <span class="text-gray-500">匹配契合度</span>
-                  <span class="font-mono font-bold" :class="calculateEndingMatch(ending.id) >= 80 ? 'text-amber-400' : 'text-gray-400'">
+                  <span class="text-gray-400">匹配契合度</span>
+                  <span class="font-mono font-bold" :class="calculateEndingMatch(ending.id) >= 80 ? 'text-amber-400' : 'text-gray-300'">
                     {{ calculateEndingMatch(ending.id) }}%
                   </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 所选归档结局达成细则面板 -->
+            <div class="p-4 rounded-xl bg-slate-950/85 border border-cyan-500/35 space-y-2.5" aria-live="polite">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-lg shrink-0">{{ selectedEndingDetail.icon }}</span>
+                  <span class="text-sm font-bold text-white">{{ selectedEndingDetail.title }}</span>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded border" :class="selectedEndingDetail.tagClass">{{ selectedEndingDetail.id }} · {{ selectedEndingDetail.badge }}</span>
+                </div>
+                <span class="text-xs text-gray-300">
+                  当前条件契合度：<strong class="font-mono text-amber-300">{{ calculateEndingMatch(selectedEndingDetail.id) }}%</strong>
+                </span>
+              </div>
+              <div class="text-xs font-semibold text-cyan-200">{{ selectedEndingDetail.subtitle }}</div>
+              <p class="text-xs text-gray-300 leading-relaxed">{{ selectedEndingDetail.synopsis }}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
+                <div
+                  v-for="(reward, rIdx) in selectedEndingDetail.rewards"
+                  :key="rIdx"
+                  class="px-2.5 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800 text-[11px] text-gray-200 flex items-start gap-1.5"
+                >
+                  <span class="text-amber-400 shrink-0">✦</span>
+                  <span>{{ reward }}</span>
                 </div>
               </div>
             </div>
@@ -2829,9 +2868,9 @@
 
               <!-- 预设选择器 -->
               <div class="space-y-1.5">
-                <label class="text-[11px] text-gray-400 block">选择创世回响分支 (Epilogue Branch):</label>
+                <label for="story-selected-epilogue-id" class="text-[11px] text-gray-400 block">选择创世回响分支 (Epilogue Branch):</label>
                 <select
-                  v-model="selectedEpilogueId"
+                  id="story-selected-epilogue-id" name="story-selected-epilogue-id" aria-label="选择创世回响分支 (Epilogue Branch)" v-model="selectedEpilogueId"
                   class="w-full bg-slate-950 border border-slate-700 text-xs text-purple-300 font-bold rounded-lg p-2 focus:border-purple-400 focus:outline-none"
                   @change="onEpilogueChanged"
                 >
@@ -2887,7 +2926,7 @@
                   <span class="font-mono font-bold text-cyan-300">{{ worldHarmonyIndex }}%</span>
                 </div>
                 <input
-                  v-model.number="worldHarmonyIndex"
+                  id="story-world-harmony-index" name="story-world-harmony-index" aria-label="世界创世调和度 (World Harmony)" v-model.number="worldHarmonyIndex"
                   type="range"
                   min="50"
                   max="100"
@@ -2901,7 +2940,7 @@
                   <span class="font-mono font-bold text-purple-300">{{ voidPurgeRate }}%</span>
                 </div>
                 <input
-                  v-model.number="voidPurgeRate"
+                  id="story-void-purge-rate" name="story-void-purge-rate" aria-label="虚无残留暗质净化率 (Void Purge)" v-model.number="voidPurgeRate"
                   type="range"
                   min="70"
                   max="100"
@@ -2915,7 +2954,7 @@
                   <span class="font-mono font-bold text-amber-400">{{ heroTranscendencePower.toLocaleString() }} Pt</span>
                 </div>
                 <input
-                  v-model.number="heroTranscendencePower"
+                  id="story-hero-transcendence-power" name="story-hero-transcendence-power" aria-label="四主角破限神性指数 (Transcendence)" v-model.number="heroTranscendencePower"
                   type="range"
                   min="10000"
                   max="99999"
@@ -3045,9 +3084,14 @@
           <div
             v-for="archetype in epicChronicleArchetypes"
             :key="archetype.id"
-            class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
+            role="button"
+            tabindex="0"
+            :aria-pressed="selectedEpicChronicleArchetype === archetype.id"
+            class="keyboard-select-card p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
             :class="selectedEpicChronicleArchetype === archetype.id ? 'bg-purple-950/40 border-purple-500 ring-2 ring-purple-500/30' : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'"
             @click="selectEpicChronicleArchetype(archetype.id)"
+            @keydown.enter.self.prevent="selectEpicChronicleArchetype(archetype.id)"
+            @keydown.space.self.prevent="selectEpicChronicleArchetype(archetype.id)"
           >
             <div class="flex items-start justify-between">
               <div class="text-2xl">{{ archetype.icon }}</div>
@@ -3082,7 +3126,7 @@
                 <span class="text-gray-300">主线推演推进节拍 (Beat):</span>
                 <span class="text-cyan-400 font-mono font-bold">第 {{ storyProgressionBeat }} / {{ mainStoryBeatsList.length }} 节拍 (全息推进)</span>
               </div>
-              <n-slider v-model:value="storyProgressionBeat" :min="1" :max="mainStoryBeatsList.length" :step="1" />
+              <n-slider id="story-progression-beat" name="story-progression-beat" v-control-id v-control-label="'主线推演推进节拍 (Beat)'" v-model:value="storyProgressionBeat" :min="1" :max="mainStoryBeatsList.length" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500">
                 <span>Beat 1 风殿碎裂</span>
                 <span>Beat 24 艾克斯迪斯现世</span>
@@ -3095,7 +3139,7 @@
                 <span class="text-gray-300">光暗双线因果交汇契合度 (%):</span>
                 <span class="text-amber-400 font-mono font-bold">{{ lightDarkSynergyPct }}% (双界同频)</span>
               </div>
-              <n-slider v-model:value="lightDarkSynergyPct" :min="50" :max="100" :step="1" />
+              <n-slider id="story-light-dark-synergy-pct" name="story-light-dark-synergy-pct" v-control-id v-control-label="'光暗双线因果交汇契合度 (%)'" v-model:value="lightDarkSynergyPct" :min="50" :max="100" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500">
                 <span>50% 初步交汇</span>
                 <span>88% 命运闭环</span>
@@ -3108,7 +3152,7 @@
                 <span class="text-gray-300">虚空引力场坍缩抑制率:</span>
                 <span class="text-purple-400 font-mono font-bold">{{ voidCollapseDamping.toFixed(2) }} (奇点阻尼)</span>
               </div>
-              <n-slider v-model:value="voidCollapseDamping" :min="0.30" :max="0.95" :step="0.05" />
+              <n-slider id="story-void-collapse-damping" name="story-void-collapse-damping" v-control-id v-control-label="'虚空引力场坍缩抑制率'" v-model:value="voidCollapseDamping" :min="0.30" :max="0.95" :step="0.05" />
               <div class="flex justify-between text-[10px] text-gray-500">
                 <span>0.30 危险剧烈</span>
                 <span>0.82 稳固守护</span>
@@ -3121,7 +3165,7 @@
                 <span class="text-gray-300">先烈遗志与灵魂誓约共鸣深度:</span>
                 <span class="text-emerald-400 font-mono font-bold">{{ martyrResonanceDepth }} 点 (晓之四战)</span>
               </div>
-              <n-slider v-model:value="martyrResonanceDepth" :min="100" :max="1000" :step="50" />
+              <n-slider id="story-martyr-resonance-depth" name="story-martyr-resonance-depth" v-control-id v-control-label="'先烈遗志与灵魂誓约共鸣深度'" v-model:value="martyrResonanceDepth" :min="100" :max="1000" :step="50" />
               <div class="flex justify-between text-[10px] text-gray-500">
                 <span>100 基础感应</span>
                 <span>500 灵魂借力</span>
@@ -3138,7 +3182,7 @@
               <div class="text-xs font-bold text-white">已收录章节 CG 与回忆画卷免锁</div>
               <div class="text-[10px] text-gray-400 mt-0.5">随时回顾所有关键过场与声优台本</div>
             </div>
-            <n-switch v-model:value="enableAllChapterCgUnlocked" size="small" />
+            <n-switch id="story-all-chapter-cg-unlocked" name="story-all-chapter-cg-unlocked" v-control-id aria-label="已收录章节 CG 与回忆画卷免锁" v-model:value="enableAllChapterCgUnlocked" size="small" />
           </div>
 
           <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between">
@@ -3146,7 +3190,7 @@
               <div class="text-xs font-bold text-white">晓之四战士先烈英魂守护结界</div>
               <div class="text-[10px] text-gray-400 mt-0.5">全员濒死自动触发无敌并回满 MP</div>
             </div>
-            <n-switch v-model:value="enableDawnWarriorsAegis" size="small" />
+            <n-switch id="story-dawn-warriors-aegis" name="story-dawn-warriors-aegis" v-control-id aria-label="晓之四战士先烈英魂守护结界" v-model:value="enableDawnWarriorsAegis" size="small" />
           </div>
 
           <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between">
@@ -3154,7 +3198,7 @@
               <div class="text-xs font-bold text-white">完美大圆满世界线终局锚定</div>
               <div class="text-[10px] text-gray-400 mt-0.5">破除宿命牺牲，达成全员归来真结局</div>
             </div>
-            <n-switch v-model:value="enablePerfectEndingAttractor" size="small" />
+            <n-switch id="story-perfect-ending-attractor" name="story-perfect-ending-attractor" v-control-id aria-label="完美大圆满世界线终局锚定" v-model:value="enablePerfectEndingAttractor" size="small" />
           </div>
         </div>
 
@@ -3268,6 +3312,8 @@
 
 <script setup lang="ts">
 import '@/vble/styles/core-interactions.css'
+import { vControlId } from '@/vble/utils/controlId'
+import { vControlLabel } from '@/vble/utils/controlLabel'
 const cel03Talk = ref(false)
 const cel03Battle = ref(false)
 const cel03Msg = ref('')
@@ -3621,6 +3667,10 @@ const activeEnding = computed(() => {
     return allEndingsList.find(e => e.id === 'END-ODYSSEY-03')!
   }
   return allEndingsList.find(e => e.id === 'END-TWILIGHT-06')!
+})
+
+const selectedEndingDetail = computed(() => {
+  return allEndingsList.find(e => e.id === selectedEndingDetailId.value) ?? activeEnding.value
 })
 
 const exportEndingCertificate = () => {
@@ -5090,6 +5140,33 @@ const vol24ExtraPalettes = [
   .portal-src-head > .portal-src-tabs > button {
     flex-shrink: 0;
     white-space: nowrap;
+  }
+}
+
+.keyboard-select-card:focus-visible,
+a[href]:focus-visible,
+:deep(a.n-button:focus-visible),
+select:focus-visible,
+input:focus-visible,
+:deep(.n-switch[role="switch"]:focus-visible),
+:deep(.n-slider-handle:focus-visible),
+:deep(.n-base-selection-label:focus-visible),
+.n-switch:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: light) {
+  .keyboard-select-card:focus-visible,
+  a[href]:focus-visible,
+  :deep(a.n-button:focus-visible),
+  select:focus-visible,
+  input:focus-visible,
+  :deep(.n-switch[role="switch"]:focus-visible),
+  :deep(.n-slider-handle:focus-visible),
+  :deep(.n-base-selection-label:focus-visible),
+  .n-switch:focus-visible {
+    outline-color: #1d4ed8;
   }
 }
 </style>

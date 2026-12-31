@@ -168,11 +168,15 @@
             {{ tab.label }} ({{ tab.count }})
           </button>
           <n-input
+            id="celestial-void23-filter"
+            name="celestial-void23-filter"
+            v-control-id
             v-model:value="void23Filter"
+            :input-props="{ 'aria-label': '过滤虚空首领名、ID 或 AI 脚本' }"
             placeholder="过滤首领名 / ID / AI脚本..."
             size="small"
             clearable
-            class="w-48"
+            class="w-full sm:w-48 max-w-full"
           >
             <template #prefix><span>🔍</span></template>
           </n-input>
@@ -238,11 +242,11 @@
           <div class="grid grid-cols-2 gap-2 pt-1">
             <div>
               <div class="flex justify-between text-gray-400 mb-1"><span>示例目标 MaxHP</span><span class="font-mono text-amber-300">{{ voidErosionMaxHp.toLocaleString() }}</span></div>
-              <n-slider v-model:value="voidErosionMaxHp" :min="1000" :max="20000" :step="500" />
+              <n-slider id="celestial-void-erosion-max-hp" name="celestial-void-erosion-max-hp" v-control-id v-control-label="'示例目标 MaxHP'" v-model:value="voidErosionMaxHp" :min="1000" :max="20000" :step="500" />
             </div>
             <div>
               <div class="flex justify-between text-gray-400 mb-1"><span>侵蚀比例 P</span><span class="font-mono text-rose-300">{{ voidErosionPct }}%</span></div>
-              <n-slider v-model:value="voidErosionPct" :min="1" :max="5" :step="1" />
+              <n-slider id="celestial-void-erosion-pct" name="celestial-void-erosion-pct" v-control-id v-control-label="'虚空侵蚀比例 P'" v-model:value="voidErosionPct" :min="1" :max="5" :step="1" />
             </div>
           </div>
           <div class="p-2 rounded bg-slate-900/90 border border-slate-800 font-mono text-[11px] flex justify-between">
@@ -253,10 +257,10 @@
            <div class="p-2 rounded bg-slate-900/90 border border-rose-500/30 space-y-1.5 text-[11px]">
              <div class="font-bold text-rose-200">§2.2 技能命中结算推演</div>
              <div class="flex justify-between"><span class="text-gray-400">示例 Damage_Skill（展示用输入）</span><span class="font-mono text-amber-300">{{ voidHitSkill.toLocaleString() }}</span></div>
-             <input v-model.number="voidHitSkill" type="range" min="0" max="5000" step="100" class="w-full accent-amber-400 cursor-pointer" />
+             <input id="celestial-void-hit-skill" name="celestial-void-hit-skill" aria-label="示例 Damage_Skill（展示用输入）" v-model.number="voidHitSkill" type="range" min="0" max="5000" step="100" class="w-full accent-amber-400 cursor-pointer" />
              <div class="flex flex-wrap gap-3">
-               <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="voidHitHighDef" class="accent-rose-400" /><span>目标处于高额防御</span></label>
-               <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="voidHitBlock" class="accent-rose-400" /><span>目标处于格挡</span></label>
+               <label for="celestial-void-hit-high-def" class="flex items-center gap-1.5 cursor-pointer"><input id="celestial-void-hit-high-def" name="celestial-void-hit-high-def" type="checkbox" v-model="voidHitHighDef" class="accent-rose-400" /><span>目标处于高额防御</span></label>
+               <label for="celestial-void-hit-block" class="flex items-center gap-1.5 cursor-pointer"><input id="celestial-void-hit-block" name="celestial-void-hit-block" type="checkbox" v-model="voidHitBlock" class="accent-rose-400" /><span>目标处于格挡</span></label>
              </div>
              <button type="button" class="px-2 py-0.5 rounded border border-rose-500/50 bg-rose-900/40 text-rose-100 cursor-pointer" @click="voidHitDone = true">结算一次技能命中</button>
              <div v-if="voidHitDone" class="font-mono text-gray-200 space-y-0.5">
@@ -490,9 +494,14 @@
         <div
           v-for="el in fiveElementsList"
           :key="el.name"
-          class="p-4 bg-slate-950/80 border rounded-xl text-center space-y-1.5 transition-all hover:scale-[1.02]"
+          role="button"
+          tabindex="0"
+          :aria-pressed="selectedElementResonance === el.name"
+          class="keyboard-select-card p-4 bg-slate-950/80 border rounded-xl text-center space-y-1.5 transition-all cursor-pointer hover:scale-[1.02]"
           :class="selectedElementResonance === el.name ? 'border-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.25)]' : 'border-slate-800 hover:border-slate-700'"
           @click="selectedElementResonance = el.name"
+          @keydown.enter.self.prevent="selectedElementResonance = el.name"
+          @keydown.space.self.prevent="selectedElementResonance = el.name"
         >
           <div class="text-3xl">{{ el.symbol }}</div>
           <div class="text-base font-bold" :class="el.color">{{ el.name }}</div>
@@ -545,8 +554,12 @@
 
           <div class="space-y-3 text-xs">
             <div>
-              <label class="text-gray-400 block mb-1">主导行星投影 (Dominant Planet)</label>
+              <label for="celestial-selected-planet" class="text-gray-400 block mb-1">主导行星投影 (Dominant Planet)</label>
               <n-select
+                id="celestial-selected-planet"
+                name="celestial-selected-planet"
+                v-control-id
+                v-control-label="'主导行星投影 (Dominant Planet)'"
                 v-model:value="selectedPlanet"
                 :options="planetSelectOptions"
                 size="small"
@@ -554,8 +567,12 @@
             </div>
 
             <div>
-              <label class="text-gray-400 block mb-1">当前交战次元阶层 (Void Stage)</label>
+              <label for="celestial-selected-stage-id" class="text-gray-400 block mb-1">当前交战次元阶层 (Void Stage)</label>
               <n-select
+                id="celestial-selected-stage-id"
+                name="celestial-selected-stage-id"
+                v-control-id
+                v-control-label="'当前交战次元阶层 (Void Stage)'"
                 v-model:value="selectedStageId"
                 :options="stageSelectOptions"
                 size="small"
@@ -567,17 +584,17 @@
                 <span>行星引力流速强弱 (Gravity Intensity):</span>
                 <span class="font-mono text-purple-400 font-bold text-sm">{{ gravityIntensity }}%</span>
               </div>
-              <n-slider v-model:value="gravityIntensity" :min="10" :max="200" :step="10" />
+              <n-slider id="celestial-gravity-intensity" name="celestial-gravity-intensity" v-control-id v-control-label="'行星引力流速强弱 (Gravity Intensity)'" v-model:value="gravityIntensity" :min="10" :max="200" :step="10" />
             </div>
 
             <div class="pt-2 border-t border-slate-800 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">佩戴【星体引力稳定锚】(免疫下坠/时滞):</span>
-                <n-switch v-model:value="hasGravityAnchor" size="small" />
+                <n-switch id="celestial-has-gravity-anchor" name="celestial-has-gravity-anchor" v-control-id aria-label="佩戴星体引力稳定锚" v-model:value="hasGravityAnchor" size="small" />
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">激活【虚空晶石共鸣】(抗衡全异常):</span>
-                <n-switch v-model:value="hasVoidCrystalSync" size="small" />
+                <n-switch id="celestial-has-void-crystal-sync" name="celestial-has-void-crystal-sync" v-control-id aria-label="激活虚空晶石共鸣" v-model:value="hasVoidCrystalSync" size="small" />
               </div>
             </div>
           </div>
@@ -591,8 +608,12 @@
 
           <div class="space-y-3 text-xs">
             <div>
-              <label class="text-gray-400 block mb-1">队伍始源水晶亲和 (Elemental Affinity)</label>
+              <label for="celestial-selected-element-resonance" class="text-gray-400 block mb-1">队伍始源水晶亲和 (Elemental Affinity)</label>
               <n-select
+                id="celestial-selected-element-resonance"
+                name="celestial-selected-element-resonance"
+                v-control-id
+                v-control-label="'队伍始源水晶亲和 (Elemental Affinity)'"
                 v-model:value="selectedElementResonance"
                 :options="elementSelectOptions"
                 size="small"
@@ -604,17 +625,17 @@
                 <span>虚空坍缩倒计时 (Collapse Countdown):</span>
                 <span class="font-mono text-rose-400 font-bold">{{ collapseCountdown }} 轮次</span>
               </div>
-              <n-slider v-model:value="collapseCountdown" :min="1" :max="15" :step="1" />
+              <n-slider id="celestial-collapse-countdown" name="celestial-collapse-countdown" v-control-id v-control-label="'次元坍缩倒计时 (Collapse Countdown)'" v-model:value="collapseCountdown" :min="1" :max="15" :step="1" />
             </div>
 
             <div class="pt-2 border-t border-slate-800 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">敌方处于【不死系冥界狂暴态】:</span>
-                <n-switch v-model:value="isEnemyUndeadRage" size="small" />
+                <n-switch id="celestial-enemy-undead-rage" name="celestial-enemy-undead-rage" v-control-id aria-label="敌方处于不死系冥界狂暴态" v-model:value="isEnemyUndeadRage" size="small" />
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-gray-300">施展【青魔法全场贯通】:</span>
-                <n-switch v-model:value="isBlueMagicSurge" size="small" />
+                <n-switch id="celestial-blue-magic-surge" name="celestial-blue-magic-surge" v-control-id aria-label="施展青魔法全场贯通" v-model:value="isBlueMagicSurge" size="small" />
               </div>
             </div>
           </div>
@@ -1178,9 +1199,14 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
         <div
           v-for="p in solarPlanetsList"
           :key="p.name"
-          class="p-4 rounded-xl bg-slate-900/80 border transition-all cursor-pointer hover:border-yellow-400/50"
+          role="button"
+          tabindex="0"
+          :aria-pressed="selectedPlanet === p.name"
+          class="keyboard-select-card p-4 rounded-xl bg-slate-900/80 border transition-all cursor-pointer hover:border-yellow-400/50"
           :class="selectedPlanet === p.name ? 'border-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.25)] ring-1 ring-yellow-400/40' : 'border-slate-800'"
           @click="selectedPlanet = p.name"
+          @keydown.enter.self.prevent="selectedPlanet = p.name"
+          @keydown.space.self.prevent="selectedPlanet = p.name"
         >
           <div class="flex items-center justify-between">
             <span class="text-sm font-bold text-yellow-300">{{ p.name }}</span>
@@ -1223,7 +1249,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
                 <span>双月会合相位角 (Phase Angle):</span>
                 <span class="font-mono text-cyan-400 font-bold text-sm">{{ lunarPhaseAngle }}° ({{ getPhaseName(lunarPhaseAngle) }})</span>
               </div>
-              <n-slider v-model:value="lunarPhaseAngle" :min="0" :max="360" :step="1" />
+              <n-slider id="celestial-lunar-phase-angle" name="celestial-lunar-phase-angle" v-control-id v-control-label="'双月相位夹角 (Lunar Phase Angle)'" v-model:value="lunarPhaseAngle" :min="0" :max="360" :step="1" />
             </div>
 
             <!-- 天象预设快捷按钮 -->
@@ -1265,7 +1291,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
             <!-- 自动周期轮转开关 -->
             <div class="pt-2 border-t border-slate-800 flex items-center justify-between">
               <span class="text-gray-300">双月轨道自动公转演示 (Orbital Tick):</span>
-              <n-switch v-model:value="isLunarRevolving" size="small" />
+              <n-switch id="celestial-is-lunar-revolving" name="celestial-is-lunar-revolving" v-control-id aria-label="双月轨道自动公转演示 (Orbital Tick)" v-model:value="isLunarRevolving" size="small" />
             </div>
           </div>
         </div>
@@ -1456,7 +1482,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
                 type="range"
                 min="0"
                 max="100"
-                v-model.number="anchorWindTune"
+                id="celestial-anchor-wind-tune" name="celestial-anchor-wind-tune" aria-label="风之水晶锚 (抗风涡流对冲)" v-model.number="anchorWindTune"
                 class="w-full accent-emerald-400 cursor-pointer"
               />
               <div class="text-[9px] text-gray-500">抵消大气剧变引起的物理弹道偏折与撕裂风压</div>
@@ -1474,7 +1500,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
                 type="range"
                 min="0"
                 max="100"
-                v-model.number="anchorWaterTune"
+                id="celestial-anchor-water-tune" name="celestial-anchor-water-tune" aria-label="水之水晶锚 (空间浮力缓冲)" v-model.number="anchorWaterTune"
                 class="w-full accent-cyan-400 cursor-pointer"
               />
               <div class="text-[9px] text-gray-500">提供柔性以太阻尼，抑制黑洞引力潮汐对 ATB 行动条的削减</div>
@@ -1492,7 +1518,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
                 type="range"
                 min="0"
                 max="100"
-                v-model.number="anchorFireTune"
+                id="celestial-anchor-fire-tune" name="celestial-anchor-fire-tune" aria-label="火之水晶锚 (伽马喷流消散)" v-model.number="anchorFireTune"
                 class="w-full accent-rose-400 cursor-pointer"
               />
               <div class="text-[9px] text-gray-500">吸收高能粒子辐射，将每秒混沌真实伤害转化为无害以太热能</div>
@@ -1510,7 +1536,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
                 type="range"
                 min="0"
                 max="100"
-                v-model.number="anchorEarthTune"
+                id="celestial-anchor-earth-tune" name="celestial-anchor-earth-tune" aria-label="土之水晶锚 (地核引力对冲)" v-model.number="anchorEarthTune"
                 class="w-full accent-amber-400 cursor-pointer"
               />
               <div class="text-[9px] text-gray-500">锚定大陆板块与地壳重力底盘，阻止奇点坍缩吞噬现实维度</div>
@@ -1613,11 +1639,16 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
           <div
             v-for="mode in tidalModesList"
             :key="mode.id"
-            class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
+            role="button"
+            tabindex="0"
+            :aria-pressed="selectedTidalModeId === mode.id"
+            class="keyboard-select-card p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
             :class="selectedTidalModeId === mode.id
               ? 'bg-purple-950/40 border-purple-400 shadow-[0_0_20px_rgba(168,85,247,0.3)] ring-1 ring-purple-400'
               : 'bg-slate-900/70 border-slate-800 hover:border-slate-700'"
             @click="selectTidalMode(mode.id)"
+            @keydown.enter.self.prevent="selectTidalMode(mode.id)"
+            @keydown.space.self.prevent="selectTidalMode(mode.id)"
           >
             <div class="flex items-start gap-3">
               <span class="text-3xl p-2 rounded-xl bg-slate-800/80 shrink-0 border border-slate-700">{{ mode.icon }}</span>
@@ -1649,7 +1680,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
             <span class="font-mono text-purple-300 font-bold">{{ tidalAmplitude }}%</span>
           </div>
           <input
-            v-model.number="tidalAmplitude"
+            id="celestial-tidal-amplitude" name="celestial-tidal-amplitude" aria-label="引力潮汐振幅" v-model.number="tidalAmplitude"
             type="range"
             min="10"
             max="300"
@@ -1671,7 +1702,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
             <span class="font-mono text-cyan-300 font-bold">{{ schwarzschildRadius }} km</span>
           </div>
           <input
-            v-model.number="schwarzschildRadius"
+            id="celestial-schwarzschild-radius" name="celestial-schwarzschild-radius" aria-label="史瓦西视界半径" v-model.number="schwarzschildRadius"
             type="range"
             min="50"
             max="1000"
@@ -1693,7 +1724,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
             <span class="font-mono text-emerald-300 font-bold">{{ crystalCancellationRate }}%</span>
           </div>
           <input
-            v-model.number="crystalCancellationRate"
+            id="celestial-crystal-cancellation-rate" name="celestial-crystal-cancellation-rate" aria-label="四晶核对冲谐振率" v-model.number="crystalCancellationRate"
             type="range"
             min="0"
             max="100"
@@ -1715,7 +1746,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
             <span class="font-mono text-amber-300 font-bold">{{ aetherSuperconductingDamping }}%</span>
           </div>
           <input
-            v-model.number="aetherSuperconductingDamping"
+            id="celestial-aether-superconducting-damping" name="celestial-aether-superconducting-damping" aria-label="以太超导位面阻尼" v-model.number="aetherSuperconductingDamping"
             type="range"
             min="20"
             max="100"
@@ -1749,7 +1780,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
         </div>
         <div class="celestial-inversion-actions flex items-center gap-3 shrink-0">
           <label class="flex items-center gap-2 cursor-pointer text-xs text-gray-300 select-none">
-            <input v-model="enableLensingPrism" type="checkbox" class="accent-purple-400 rounded cursor-pointer" />
+            <input id="celestial-enable-lensing-prism" name="celestial-enable-lensing-prism" v-model="enableLensingPrism" type="checkbox" class="accent-purple-400 rounded cursor-pointer" />
             <span>装配引力透镜偏折棱镜 (Lensing Prism, 逆转成功率 +25%)</span>
           </label>
           <button
@@ -1890,9 +1921,14 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
           <div
             v-for="regime in cosmicRegimesList"
             :key="regime.id"
-            class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
+            role="button"
+            tabindex="0"
+            :aria-pressed="selectedRegimeId === regime.id"
+            class="keyboard-select-card p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
             :class="selectedRegimeId === regime.id ? `${regime.color} ring-2 ring-rose-400 shadow-[0_0_20px_rgba(244,63,94,0.3)]` : 'border-slate-800 bg-slate-950/60 hover:border-slate-700'"
             @click="selectedRegimeId = regime.id"
+            @keydown.enter.self.prevent="selectedRegimeId = regime.id"
+            @keydown.space.self.prevent="selectedRegimeId = regime.id"
           >
             <div class="flex items-center justify-between mb-2">
               <span class="text-2xl">{{ regime.icon }}</span>
@@ -1924,7 +1960,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
                 <span>宇宙学常数 Λ 相对密度 (Cosmological Constant)</span>
                 <span class="font-mono font-bold text-rose-400">{{ cosmologicalConstantLambda.toFixed(2) }} Λ</span>
               </div>
-              <n-slider v-model:value="cosmologicalConstantLambda" :min="0.1" :max="5.0" :step="0.05" />
+              <n-slider id="celestial-cosmological-constant" name="celestial-cosmological-constant" v-control-id v-control-label="'宇宙学常数 Λ 相对密度 (Cosmological Constant)'" v-model:value="cosmologicalConstantLambda" :min="0.1" :max="5.0" :step="0.05" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>0.10 Λ (引力坍缩占优)</span>
                 <span>1.68 Λ (标准加速膨胀)</span>
@@ -1937,7 +1973,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
                 <span>快子标量场势能 (Tachyon Field Potential)</span>
                 <span class="font-mono font-bold text-purple-400">{{ tachyonFieldPotential }} GeV</span>
               </div>
-              <n-slider v-model:value="tachyonFieldPotential" :min="100" :max="999" :step="5" />
+              <n-slider id="celestial-tachyon-field-potential" name="celestial-tachyon-field-potential" v-control-id v-control-label="'快子标量场势能 (Tachyon Field Potential)'" v-model:value="tachyonFieldPotential" :min="100" :max="999" :step="5" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>100 GeV (亚微扰)</span>
                 <span>540 GeV (视界临界破裂)</span>
@@ -1950,7 +1986,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
                 <span>超弦紧致化空间维数 (Superstring Dimensions)</span>
                 <span class="font-mono font-bold text-cyan-400">{{ superstringDimensions }} 维</span>
               </div>
-              <n-slider v-model:value="superstringDimensions" :min="4" :max="11" :step="1" />
+              <n-slider id="celestial-superstring-dimensions" name="celestial-superstring-dimensions" v-control-id v-control-label="'超弦紧致化空间维数 (Superstring Dimensions)'" v-model:value="superstringDimensions" :min="4" :max="11" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>4 维 (宏观平直时空)</span>
                 <span>10 维 (超弦标准模型)</span>
@@ -1963,7 +1999,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
                 <span>假真空泡形核衰变速率 (Vacuum Decay Rate)</span>
                 <span class="font-mono font-bold text-amber-400">{{ vacuumDecayRate.toFixed(2) }} Γ</span>
               </div>
-              <n-slider v-model:value="vacuumDecayRate" :min="0.01" :max="1.0" :step="0.01" />
+              <n-slider id="celestial-vacuum-decay-rate" name="celestial-vacuum-decay-rate" v-control-id v-control-label="'假真空泡形核衰变速率 (Vacuum Decay Rate)'" v-model:value="vacuumDecayRate" :min="0.01" :max="1.0" :step="0.01" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>0.01 Γ (亚稳态稳固)</span>
                 <span>0.25 Γ (控制相变)</span>
@@ -1981,7 +2017,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
                 </div>
                 <div class="text-[10px] text-gray-400">封闭类时曲线 (CTC) 防御，杜绝快子反冲导致时序闭环逻辑死锁</div>
               </div>
-              <n-switch v-model:value="causalityProtectionField" />
+              <n-switch id="celestial-causality-protection-field" name="celestial-causality-protection-field" v-control-id aria-label="霍金时序因果律保护场 (Causality Protection)" v-model:value="causalityProtectionField" />
             </div>
 
             <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
@@ -1991,7 +2027,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
                 </div>
                 <div class="text-[10px] text-gray-400">阻止假真空向真真空发生灾难性穿隧相变，量子真空安全度大幅提升 (+20%)</div>
               </div>
-              <n-switch v-model:value="higgsMetastabilityShield" />
+              <n-switch id="celestial-higgs-metastability-shield" name="celestial-higgs-metastability-shield" v-control-id aria-label="希格斯亚稳态真空锁相屏障 (Higgs Metastability Shield)" v-model:value="higgsMetastabilityShield" />
             </div>
 
             <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
@@ -2001,7 +2037,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
                 </div>
                 <div class="text-[10px] text-gray-400">锁定 6 维紧致空间几何拓扑半径，避免超弦微振动失控反噬</div>
               </div>
-              <n-switch v-model:value="calabiYauFluxStabilizer" />
+              <n-switch id="celestial-calabi-yau-flux-stabilizer" name="celestial-calabi-yau-flux-stabilizer" v-control-id aria-label="卡拉比-丘流形超对称稳定器 (Calabi-Yau Stabilizer)" v-model:value="calabiYauFluxStabilizer" />
             </div>
           </div>
         </div>
@@ -2229,9 +2265,14 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
         <div
           v-for="archetype in singularityArchetypes"
           :key="archetype.id"
+          role="button"
+          tabindex="0"
+          :aria-pressed="selectedSingularityArchetype.id === archetype.id"
           @click="selectSingularityArchetype(archetype)"
+          @keydown.enter.self.prevent="selectSingularityArchetype(archetype)"
+          @keydown.space.self.prevent="selectSingularityArchetype(archetype)"
           :class="[
-            'p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden',
+            'keyboard-select-card p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden',
             selectedSingularityArchetype.id === archetype.id
               ? 'bg-purple-950/40 border-purple-500 shadow-[0_0_20px_rgba(168,85,247,0.25)]'
               : 'bg-slate-900/70 border-slate-800 hover:border-slate-700'
@@ -2263,28 +2304,28 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
                 <span>引力场扭曲曲率半径 (Curvature Radius)</span>
                 <span class="font-mono text-purple-400 font-bold">{{ curvatureRadius }} AU</span>
               </div>
-              <n-slider v-model:value="curvatureRadius" :min="10" :max="100" :step="2" />
+              <n-slider id="celestial-curvature-radius" name="celestial-curvature-radius" v-control-id v-control-label="'引力场扭曲曲率半径 (Curvature Radius)'" v-model:value="curvatureRadius" :min="10" :max="100" :step="2" />
             </div>
             <div>
               <div class="flex justify-between text-gray-300 mb-1">
                 <span>奇点以太密度压缩比 (Density Ratio)</span>
                 <span class="font-mono text-cyan-400 font-bold">{{ densityRatio }} g/cm³</span>
               </div>
-              <n-slider v-model:value="densityRatio" :min="1000" :max="50000" :step="1000" />
+              <n-slider id="celestial-density-ratio" name="celestial-density-ratio" v-control-id v-control-label="'奇点以太密度压缩比 (Density Ratio)'" v-model:value="densityRatio" :min="1000" :max="50000" :step="1000" />
             </div>
             <div>
               <div class="flex justify-between text-gray-300 mb-1">
                 <span>霍金辐射逆流增益系数 (Hawking Siphon)</span>
                 <span class="font-mono text-amber-400 font-bold">{{ hawkingSiphon.toFixed(1) }} x</span>
               </div>
-              <n-slider v-model:value="hawkingSiphon" :min="1.0" :max="8.0" :step="0.2" />
+              <n-slider id="celestial-hawking-siphon" name="celestial-hawking-siphon" v-control-id v-control-label="'霍金辐射逆流增益系数 (Hawking Siphon)'" v-model:value="hawkingSiphon" :min="1.0" :max="8.0" :step="0.2" />
             </div>
             <div>
               <div class="flex justify-between text-gray-300 mb-1">
                 <span>潮汐锁定同步时钟 (Tidal Lock Frequency)</span>
                 <span class="font-mono text-emerald-400 font-bold">{{ tidalLockFreq }} mHz</span>
               </div>
-              <n-slider v-model:value="tidalLockFreq" :min="30" :max="360" :step="10" />
+              <n-slider id="celestial-tidal-lock-freq" name="celestial-tidal-lock-freq" v-control-id v-control-label="'潮汐锁定同步时钟 (Tidal Lock Frequency)'" v-model:value="tidalLockFreq" :min="30" :max="360" :step="10" />
             </div>
           </div>
         </div>
@@ -2300,21 +2341,21 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
                 <div class="text-gray-200 font-semibold">视界边缘时间膨胀超慢速保护</div>
                 <div class="text-[10px] text-gray-400">逼近黑洞奇点视界时战局时间流速自动放缓至 15% 防止瞬秒</div>
               </div>
-              <n-switch v-model:value="enableHorizonTimeDilation" />
+              <n-switch id="celestial-horizon-time-dilation" name="celestial-horizon-time-dilation" v-control-id aria-label="视界边缘时间膨胀超慢速保护" v-model:value="enableHorizonTimeDilation" />
             </div>
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
               <div>
                 <div class="text-gray-200 font-semibold">负能量湮灭排斥对冲圣盾</div>
                 <div class="text-[10px] text-gray-400">注入反粒子流抵消奇点潮汐力撕扯，全员真伤减免 50%</div>
               </div>
-              <n-switch v-model:value="enableNegativeEnergyShield" />
+              <n-switch id="celestial-negative-energy-shield" name="celestial-negative-energy-shield" v-control-id aria-label="负能量湮灭排斥对冲圣盾" v-model:value="enableNegativeEnergyShield" />
             </div>
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
               <div>
                 <div class="text-gray-200 font-semibold">跨星系零延迟量子纠缠以太中继</div>
                 <div class="text-[10px] text-gray-400">在 {{ voidStagesList.length }} 大虚空层级间建立超光速双向以太能量回流管道</div>
               </div>
-              <n-switch v-model:value="enableQuantumEntanglement" />
+              <n-switch id="celestial-quantum-entanglement" name="celestial-quantum-entanglement" v-control-id aria-label="跨星系零延迟量子纠缠以太中继" v-model:value="enableQuantumEntanglement" />
             </div>
           </div>
 
@@ -2465,9 +2506,14 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
         <div
           v-for="arch in celestialSlingshotArchetypes"
           :key="arch.id"
-          class="p-4 rounded-xl border transition-all cursor-pointer relative"
+          role="button"
+          tabindex="0"
+          :aria-pressed="selectedSlingshotArchetypeId === arch.id"
+          class="keyboard-select-card p-4 rounded-xl border transition-all cursor-pointer relative"
           :class="selectedSlingshotArchetypeId === arch.id ? 'bg-indigo-950/40 border-indigo-400 shadow-[0_0_20px_rgba(99,102,241,0.3)]' : 'bg-slate-800/40 border-slate-700/60 hover:border-indigo-500/40'"
           @click="selectSlingshotArchetype(arch.id)"
+          @keydown.enter.self.prevent="selectSlingshotArchetype(arch.id)"
+          @keydown.space.self.prevent="selectSlingshotArchetype(arch.id)"
         >
           <div class="flex items-center justify-between mb-2">
             <span class="text-2xl">{{ arch.icon }}</span>
@@ -2498,7 +2544,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
               <span class="text-gray-300">引力弹弓曲率加速度 (G)</span>
               <span class="text-indigo-400 font-mono font-bold">{{ slingshotCurvatureAcceleration.toFixed(1) }} G</span>
             </div>
-            <n-slider v-model:value="slingshotCurvatureAcceleration" :min="1.0" :max="50.0" :step="0.5" />
+            <n-slider id="celestial-slingshot-curvature-acceleration" name="celestial-slingshot-curvature-acceleration" v-control-id v-control-label="'引力弹弓曲率加速度 (G)'" v-model:value="slingshotCurvatureAcceleration" :min="1.0" :max="50.0" :step="0.5" />
           </div>
 
           <div>
@@ -2506,7 +2552,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
               <span class="text-gray-300">时空裂缝折叠压缩比 (%)</span>
               <span class="text-amber-400 font-mono font-bold">{{ spacetimeRiftFoldCompressionRatio }} %</span>
             </div>
-            <n-slider v-model:value="spacetimeRiftFoldCompressionRatio" :min="50" :max="99" :step="1" />
+            <n-slider id="celestial-spacetime-rift-fold-compression" name="celestial-spacetime-rift-fold-compression" v-control-id v-control-label="'时空裂缝折叠压缩比 (%)'" v-model:value="spacetimeRiftFoldCompressionRatio" :min="50" :max="99" :step="1" />
           </div>
 
           <div>
@@ -2514,7 +2560,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
               <span class="text-gray-300">视界临界安全掠过近心距 (AU)</span>
               <span class="text-cyan-400 font-mono font-bold">{{ eventHorizonSafeApproachDistanceAu.toFixed(2) }} AU</span>
             </div>
-            <n-slider v-model:value="eventHorizonSafeApproachDistanceAu" :min="0.1" :max="5.0" :step="0.1" />
+            <n-slider id="celestial-event-horizon-safe-distance" name="celestial-event-horizon-safe-distance" v-control-id v-control-label="'视界临界安全掠过近心距 (AU)'" v-model:value="eventHorizonSafeApproachDistanceAu" :min="0.1" :max="5.0" :step="0.1" />
           </div>
 
           <div>
@@ -2522,7 +2568,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
               <span class="text-purple-400">快子脉冲推进超光速倍率 (倍)</span>
               <span class="text-purple-400 font-mono font-bold">{{ tachyonPulseVelocityFactor.toFixed(1) }} x</span>
             </div>
-            <n-slider v-model:value="tachyonPulseVelocityFactor" :min="2.0" :max="30.0" :step="0.5" />
+            <n-slider id="celestial-tachyon-pulse-velocity" name="celestial-tachyon-pulse-velocity" v-control-id v-control-label="'快子脉冲推进超光速倍率 (倍)'" v-model:value="tachyonPulseVelocityFactor" :min="2.0" :max="30.0" :step="0.5" />
           </div>
         </div>
 
@@ -2538,7 +2584,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
                 <div class="text-white font-medium">能层彭罗斯过程 100% 负能量汲取</div>
                 <div class="text-gray-400 text-[11px]">从黑洞自转能中抽取无限清洁曲率动力</div>
               </div>
-              <n-switch v-model:value="ergosphereNegativeEnergyExtraction" />
+              <n-switch id="celestial-ergosphere-negative-energy" name="celestial-ergosphere-negative-energy" v-control-id aria-label="能层彭罗斯过程 100% 负能量汲取" v-model:value="ergosphereNegativeEnergyExtraction" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded bg-slate-900/80 border border-slate-800">
@@ -2546,7 +2592,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
                 <div class="text-white font-medium">柯罗诺斯潮汐阻尼抵消千万重力超载</div>
                 <div class="text-gray-400 text-[11px]">保证乘员与舰体处于 1.0G 绝对舒适稳态</div>
               </div>
-              <n-switch v-model:value="chronosTidalDampingInertialField" />
+              <n-switch id="celestial-chronos-tidal-damping" name="celestial-chronos-tidal-damping" v-control-id aria-label="柯罗诺斯潮汐阻尼抵消千万重力超载" v-model:value="chronosTidalDampingInertialField" />
             </div>
 
             <div class="flex items-center justify-between p-2.5 rounded bg-slate-900/80 border border-slate-800">
@@ -2554,7 +2600,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
                 <div class="text-white font-medium">奇点坍缩时空倒流毫秒级紧急回溯</div>
                 <div class="text-gray-400 text-[11px]">发生视界吸积撕裂时 100% 倒流至安全锚点</div>
               </div>
-              <n-switch v-model:value="transcendentWarpEmergencyAbort" />
+              <n-switch id="celestial-transcendent-warp-abort" name="celestial-transcendent-warp-abort" v-control-id aria-label="奇点坍缩时空倒流毫秒级紧急回溯" v-model:value="transcendentWarpEmergencyAbort" />
             </div>
           </div>
 
@@ -2599,7 +2645,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
             <n-tag size="small" type="info" round>res://scripts/combat/celestial/</n-tag>
           </div>
           <div class="src-tabs-row flex items-center gap-2">
-            <n-radio-group class="src-tabs-strip" v-model:value="activeSlingshotScriptTab" size="small">
+            <n-radio-group id="celestial-slingshot-script-tab" name="celestial-slingshot-script-tab" v-control-id aria-label="引力弹弓源码脚本页签" class="src-tabs-strip" v-model:value="activeSlingshotScriptTab" size="small">
               <n-radio-button value="trajectory_solver">弹弓轨道解算器</n-radio-button>
               <n-radio-button value="warp_manifold">时空裂缝折叠流形</n-radio-button>
               <n-radio-button value="penrose_core">能层彭罗斯核心</n-radio-button>
@@ -2620,6 +2666,8 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
 
 <script setup lang="ts">
 import '@/vble/styles/core-interactions.css'
+import { vControlId } from '@/vble/utils/controlId'
+import { vControlLabel } from '@/vble/utils/controlLabel'
 
 const solForms = [
   { n: 1, name: '日冕初生态', look: '悬浮赤金光球，日珥环绕', trait: '基础均衡形态，全属性抗性 50%' },
@@ -4572,6 +4620,33 @@ const filteredVoid23Bosses = computed(() => {
     grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr));
     padding-left: 4px;
     padding-right: 4px;
+  }
+}
+
+.keyboard-select-card:focus-visible,
+a[href]:focus-visible,
+:deep(a.n-button:focus-visible),
+select:focus-visible,
+input:focus-visible,
+:deep(.n-switch[role="switch"]:focus-visible),
+:deep(.n-slider-handle:focus-visible),
+:deep(.n-base-selection-label:focus-visible),
+.n-switch:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: light) {
+  .keyboard-select-card:focus-visible,
+  a[href]:focus-visible,
+  :deep(a.n-button:focus-visible),
+  select:focus-visible,
+  input:focus-visible,
+  :deep(.n-switch[role="switch"]:focus-visible),
+  :deep(.n-slider-handle:focus-visible),
+  :deep(.n-base-selection-label:focus-visible),
+  .n-switch:focus-visible {
+    outline-color: #1d4ed8;
   }
 }
 </style>
