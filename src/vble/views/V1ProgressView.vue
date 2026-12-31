@@ -12,7 +12,7 @@
             <span class="text-xs text-gray-400 leading-snug">整理日期：2026-12-26（上海时间）</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-start gap-2 leading-snug">
-            <span class="shrink-0">📗</span>
+            <span class="shrink-0" aria-hidden="true">📗</span>
             <span class="min-w-0">一代开发进度纪要</span>
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-3xl leading-relaxed">
@@ -22,7 +22,7 @@
         <div class="flex flex-wrap items-center gap-2 self-start xl:self-auto xl:max-w-[460px] xl:justify-end">
           <router-link custom to="/vble/v2" v-slot="{ href, navigate, isExactActive }">
             <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="primary" size="medium" round class="shadow-md font-bold vble-nav-link">
-              <template #icon><span>🚀</span></template>
+              <template #icon><span aria-hidden="true">🚀</span></template>
               前往二代页面 →
             </n-button>
           </router-link>
@@ -46,8 +46,8 @@
     </div>
 
     <!-- 一代收口 -->
-    <section class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
-      <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>🏁</span> 一代收口：范围与终点</h2>
+    <section aria-labelledby="v1-progress-heading-1" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+      <h2 id="v1-progress-heading-1" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">🏁</span> 一代收口：范围与终点</h2>
       <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
         2026-12-23 的《一代瘦身裁切与二代〈星海方舟〉交接架构报告》明确：一代主线推进至第 30 章，击败最终 Boss（皇帝言昭 → 混沌言昭）、救出双子、复原世界并播放尾声后正式结束，不再继续扩编周边支线与微工坊。已合入一代的功能与存档键不删除，保持旧档兼容，通过「功能冻结 + 入口收束 + 资产移交二代」完成瘦身。
       </p>
@@ -74,78 +74,78 @@
     </section>
 
     <!-- 最近进展 -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>🗓️</span> 最近进展（2026-12-21 ～ 12-22）</h2>
+    <section aria-labelledby="v1-progress-heading-2" class="space-y-4">
+      <h2 id="v1-progress-heading-2" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">🗓️</span> 最近进展（2026-12-21 ～ 12-22）</h2>
       <div v-for="d in recentDays" :key="d.date" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
         <div class="flex items-center gap-2 flex-wrap border-b border-slate-800/80 pb-2">
-          <span class="text-base font-bold text-white">{{ d.title }}</span>
+          <span class="v1-subheading text-base font-bold text-white" role="heading" aria-level="3">{{ d.title }}</span>
           <span class="text-xs font-mono text-gray-400">📅 {{ d.date }}</span>
         </div>
         <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
           <li v-for="(item, i) in d.items" :key="i" class="flex items-start gap-2">
-            <span class="text-cyan-400 font-bold shrink-0">•</span><span>{{ item }}</span>
+            <span class="text-cyan-400 font-bold shrink-0" aria-hidden="true">•</span><span>{{ item }}</span>
           </li>
         </ul>
       </div>
     </section>
 
     <!-- 今天 -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>📌</span> 12-23 白天的进展</h2>
+    <section aria-labelledby="v1-progress-heading-3" class="space-y-4">
+      <h2 id="v1-progress-heading-3" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">📌</span> 12-23 白天的进展</h2>
 
       <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
-        <div class="text-base font-bold text-white">方向调整</div>
+        <div class="v1-subheading text-base font-bold text-white" role="heading" aria-level="3">方向调整</div>
         <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
           <li v-for="(item, i) in todayDirection" :key="i" class="flex items-start gap-2">
-            <span class="text-amber-400 font-bold shrink-0">•</span><span>{{ item }}</span>
+            <span class="text-amber-400 font-bold shrink-0" aria-hidden="true">•</span><span>{{ item }}</span>
           </li>
         </ul>
       </div>
 
       <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
-        <div class="text-base font-bold text-white">主线收尾：序章、终战、片尾与 END（世界分支）</div>
+        <div class="v1-subheading text-base font-bold text-white" role="heading" aria-level="3">主线收尾：序章、终战、片尾与 END（世界分支）</div>
         <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
           <li v-for="(item, i) in todayStory" :key="i" class="flex items-start gap-2">
-            <span class="text-cyan-400 font-bold shrink-0">•</span><span>{{ item }}</span>
+            <span class="text-cyan-400 font-bold shrink-0" aria-hidden="true">•</span><span>{{ item }}</span>
           </li>
         </ul>
       </div>
 
       <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
-        <div class="text-base font-bold text-white">新游戏、休整点与辅助功能</div>
+        <div class="v1-subheading text-base font-bold text-white" role="heading" aria-level="3">新游戏、休整点与辅助功能</div>
         <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
           <li v-for="(item, i) in todaySystems" :key="i" class="flex items-start gap-2">
-            <span class="text-cyan-400 font-bold shrink-0">•</span><span>{{ item }}</span>
+            <span class="text-cyan-400 font-bold shrink-0" aria-hidden="true">•</span><span>{{ item }}</span>
           </li>
         </ul>
       </div>
 
       <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
-        <div class="text-base font-bold text-white">主线引导与存读档打磨（按章节）</div>
+        <div class="v1-subheading text-base font-bold text-white" role="heading" aria-level="3">主线引导与存读档打磨（按章节）</div>
         <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
           <li v-for="(item, i) in todayGuidance" :key="i" class="flex items-start gap-2">
-            <span class="text-cyan-400 font-bold shrink-0">•</span><span>{{ item }}</span>
+            <span class="text-cyan-400 font-bold shrink-0" aria-hidden="true">•</span><span>{{ item }}</span>
           </li>
         </ul>
       </div>
 
       <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
-        <div class="text-base font-bold text-white">体验与辅助中心：纯一代实用工具与趣味互动（Wave 1–17）</div>
+        <div class="v1-subheading text-base font-bold text-white" role="heading" aria-level="3">体验与辅助中心：纯一代实用工具与趣味互动（Wave 1–17）</div>
         <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
           今天共完成 Wave 1–17，累计 67 项新功能/升级与 202 张无损像素配图，每波终检 <code>tools/audit_release_readiness.py --summary</code> 均为 17/17 通过。
         </p>
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left border-collapse">
+        <div id="v1-progress-waves-table" class="v1-table-scroll overflow-x-auto" tabindex="0" role="region" aria-label="体验与辅助中心 Wave 1–17 开发进度表">
+          <table class="w-full text-xs text-left border-collapse" aria-label="体验与辅助中心 Wave 1–17 开发进度表">
             <thead>
               <tr class="text-cyan-300 border-b border-slate-700">
-                <th class="py-2 pr-3 whitespace-nowrap">波次</th>
-                <th class="py-2 pr-3 whitespace-nowrap">时间</th>
-                <th class="py-2">内容</th>
+                <th scope="col" class="py-2 pr-3 whitespace-nowrap">波次</th>
+                <th scope="col" class="py-2 pr-3 whitespace-nowrap">时间</th>
+                <th scope="col" class="py-2">内容</th>
               </tr>
             </thead>
             <tbody>
               <tr v-for="w in todayWaves" :key="w.wave" class="border-b border-slate-800/70 align-top">
-                <td class="py-2 pr-3 font-mono text-emerald-300 whitespace-nowrap">{{ w.wave }}</td>
+                <th scope="row" class="py-2 pr-3 font-mono font-normal text-emerald-300 whitespace-nowrap">{{ w.wave }}</th>
                 <td class="py-2 pr-3 font-mono text-gray-400 whitespace-nowrap">{{ w.time }}</td>
                 <td class="py-2 text-gray-300">{{ w.text }}</td>
               </tr>
@@ -156,13 +156,13 @@
     </section>
 
     <!-- 12-23 晚间与 12-24 上午 -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>🌙</span> 12-23 晚间与 12-24 上午的进展</h2>
+    <section aria-labelledby="v1-progress-heading-4" class="space-y-4">
+      <h2 id="v1-progress-heading-4" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">🌙</span> 12-23 晚间与 12-24 上午的进展</h2>
       <p class="text-xs text-gray-400">依据 <code>codex/world-20261215</code> 分支提交记录、<code>docs/PROJECT_SCHEDULE.md</code>、<code>docs/CODEX_2026-12-23.md</code> 与 <code>docs/CODEX_2026-12-24.md</code> 整理。晚间增量保留在本地 Codex 分支；验证均为隔离无窗口测试，尚未做窗口目测。</p>
 
       <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
         <div class="flex items-center gap-2 flex-wrap border-b border-slate-800/80 pb-2">
-          <span class="text-base font-bold text-white">12-23 晚间 · 休整建议与一代桌面追加</span>
+          <span class="v1-subheading text-base font-bold text-white" role="heading" aria-level="3">12-23 晚间 · 休整建议与一代桌面追加</span>
           <span class="text-xs font-mono text-gray-400">📅 2026-12-23 21:06 – 21:32</span>
         </div>
         <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">21:03 用户追加一项一代功能（休整建议）；随后晚间追加，先完成已列 25 项，范围限定为桌面端一代的战斗、手记、补给、换装及探索体验，不扩二代。</p>
@@ -178,7 +178,7 @@
 
       <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
         <div class="flex items-center gap-2 flex-wrap border-b border-slate-800/80 pb-2">
-          <span class="text-base font-bold text-white">12-24 上午 · 一代桌面追加 20 项（10:08 清单 20/20 完成）</span>
+          <span class="v1-subheading text-base font-bold text-white" role="heading" aria-level="3">12-24 上午 · 一代桌面追加 20 项（10:08 清单 20/20 完成）</span>
           <span class="text-xs font-mono text-gray-400">📅 2026-12-24 09:43 – 12:33</span>
         </div>
         <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">用户确认全部开发，先完成 20 项清单再追加有价值的功能，计划上海时间 17:35 结束。截至 10:08，清单 20 项已全部完成（20/20）；随后 10:09–12:33 又完成 56 项追加改进（追加 01–56），并修复了追加 18 引入的一处回归，以及波间整备回复量误计入上一波行动者战绩的问题。</p>
@@ -365,8 +365,8 @@
 
 
     <!-- 12-25 回归 -->
-    <section class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
-      <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>🧪</span> 12-25 一代桌面回归</h2>
+    <section aria-labelledby="v1-progress-heading-5" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+      <h2 id="v1-progress-heading-5" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">🧪</span> 12-25 一代桌面回归</h2>
       <p class="text-xs text-gray-400">依据 <code>codex/world-20261215</code> 提交 <code>a63f815a0</code>、<code>b187d19d9</code>、<code>8d0ce1b90</code>、<code>17600d8ab</code>、<code>324c37841</code>、<code>090b615f7</code>、<code>f96cae2d5</code>、<code>a8a4431ae</code>、<code>e8d10a25c</code>、<code>71b9b2dd5</code>、<code>d0d03238c</code>、<code>9a7be245b</code>、<code>2f876c1e1</code>、<code>fcd6de230</code>、<code>2030366f8</code>、<code>7b898b1dd</code>、<code>6908cc5f6</code>、<code>2bc01b29c</code>、<code>426b6a64f</code>、<code>aa5eaf31f</code>、<code>29d27f2b7</code>、<code>d98104ec1</code>、<code>7c5a793d1</code>、<code>c8d180dce</code>、<code>f7b132a02</code>、<code>a1aec2ceb</code>、<code>21a708c98</code>、<code>8fa28b5b6</code>、<code>c2fb57c0a</code>、<code>c85575fc4</code>、<code>2cb61e604</code>、<code>bf06ccdbc</code>、<code>2f082c9e4</code>、<code>8a4ad6885</code>、<code>95d0be2d7</code>、<code>0b4aa2c77</code>、<code>ca8d289a1</code> 与 <code>docs/CODEX_2026-12-25.md</code>、<code>docs/PROJECT_SCHEDULE.md</code> 整理。前几条提交只登记回归记录和排期；<code>a8a4431ae</code> 修改了烬堡东市棚屋和药商的创建时机。</p>
       <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:57</span><span><strong class="text-white">记录一代桌面 45 组隔离回归及跨周目读档结果</strong>：提交 a63f815a0「记录一代桌面45组隔离回归及跨周目读档结果」，仅新增 docs/CODEX_2026-12-25.md。分支 codex/world-20261215，运行基线 d59581674；沿用 12 月 24 日清单的候选编号。前两批 76、140 项单列；第三批 50 项中改动 34 项，沿用 16 项。</span></li>
@@ -420,8 +420,8 @@
     </section>
 
     <!-- 12-26 回归 -->
-    <section class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
-      <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>🧪</span> 12-26 一代桌面回归接续</h2>
+    <section aria-labelledby="v1-progress-heading-6" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+      <h2 id="v1-progress-heading-6" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">🧪</span> 12-26 一代桌面回归接续</h2>
       <p class="text-xs text-gray-400">依据 <code>codex/world-20261215</code> 提交 <code>0c7501089</code>、<code>da83efa91</code>、<code>de58af394</code> 与 <code>docs/CODEX_2026-12-26.md</code>、<code>docs/PROJECT_SCHEDULE.md</code> 整理。三条提交只改文档，无游戏代码变更。</p>
       <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">07:17</span><span><strong class="text-white">恢复回归，第 22 批中止，第 23 批开始</strong>：提交 <code>0c7501089</code>「记录一代回归续测、龙栖岭泉水两种结算及烬堡存档复核」。始源神殿北门复验通过；第 19 批混沌言昭战前档的副本复验击败终敌并看到 END，这两项单列，不计正式轮次。第 22 批前 2 步通过，第 3 步在龙栖岭恢复泉中止：队伍当时无需恢复，旧测试脚本却固定要求扣一顶帐篷，该批不计入全量。隔离测试脚本改为按点按前的实际伤势判定后，两份存档复验通过：无需恢复时帐篷 3 → 3，受损时 HP +137、MP +56，帐篷 3 → 2。07:12:35 第 23 批从空档启动，07:16:58 主线 7/50、专项 0/168，已通过上次停测的烬堡。</span></li>
@@ -432,8 +432,8 @@
     </section>
 
     <!-- 12-26 功能提交 -->
-    <section class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
-      <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>🪨</span> 12-26 山洞岩壁、轻甲突击与菜单修复</h2>
+    <section aria-labelledby="v1-progress-heading-7" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+      <h2 id="v1-progress-heading-7" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">🪨</span> 12-26 山洞岩壁、轻甲突击与菜单修复</h2>
       <p class="text-xs text-gray-400">依据 <code>antigravity/starlight-academy-20261215</code> 本地提交 <code>d587a9209</code>、<code>2433c93cb</code>、<code>a8d8b10bb</code>、<code>1939e88e5</code> 的代码差异，以及 <code>docs/PROJECT_SCHEDULE.md</code> 未提交的新增排期整理。同步时四条提交尚未推送到远端，提交说明未附验收记录。</p>
       <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">11:37</span><span><strong class="text-white">队伍菜单预载修复</strong>：提交 <code>d587a9209</code>「修复队伍菜单预载公会模块时的静态星尘方法调用」。涉及 124 个文件，公会模块发放星尘时改为直接调用静态方法，去掉原先的方法存在判断。</span></li>
@@ -633,8 +633,8 @@
     </section>
 
     <!-- 12-27 本地提交 -->
-    <section class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
-      <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>📌</span> 12-27 一代本地提交</h2>
+    <section aria-labelledby="v1-progress-heading-8" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+      <h2 id="v1-progress-heading-8" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">📌</span> 12-27 一代本地提交</h2>
       <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">00:03</span><span><strong class="text-white">12-27 00:03 此前未提交的内容已在本地提交</strong>：<code>antigravity/starlight-academy-20261215</code> 在 2026-12-27 00:03:37（上海时间）新增本地提交 <code>feb40e8a1</code>「完善帧率与网络显示、战斗补给和转场，补充剧情引导与控制器验证」，相对 <code>d6a00e68f</code> 涉及 41 个文件。此前文档记为尚未提交的桌面分支内容，现已包含在这次本地提交中。<code>codex/world-20261215</code> 在 2026-12-27 00:03:38（上海时间）新增本地提交 <code>080484e14</code>「同步 12 月 26 日项目排期与第 30 批回归记录」，只改 <code>docs/CODEX_2026-12-26.md</code> 和 <code>docs/PROJECT_SCHEDULE.md</code>。此前文档记为尚未提交的第 30 批回归记录和项目排期，现已包含在这次本地提交中。已核对的文件内容与此前作为未提交内容同步到文档时一致，没有再改。截至 2026-12-27 00:06（上海时间），两次提交都没有推送到各自的 <code>origin</code>：<code>antigravity/starlight-academy-20261215</code> 领先其 <code>origin</code> 103 个提交，<code>codex/world-20261215</code> 领先其 <code>origin</code> 15 个提交。以上 12-26 条目中的「未提交」是当时记录的状态。</span></li>
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">06:12</span><span><strong class="text-white">梦境醒来后施放时间倒流的隔离实测</strong>：<code>antigravity/starlight-academy-20261215</code> 在 2026-12-27 06:12:36（上海时间）提交 <code>80f7fbd28</code>「记录梦境醒来后从第二回合施放时间倒流的隔离实测」。docs/DREAM_CHAPTER.md 新增隔离实测记录：在 feb40e8a1 的隔离副本中用 Godot 4.6.3 无窗口运行，使用独立存档和数据库。测试预置第 6 章门槛、五人队全员 60 级、第五人的时魔道士及教材资格，将入梦概率设为 100%、林地野狼生命调到 99,000；正式配置不变。醒来后回到同一场普通遭遇，全队行动进入第 2 回合，野狼剩 98,751 HP。第五人从「魔法 → 时空魔法 → 时间倒流」施放，战斗回到第 1 波第 1 回合，野狼恢复至 99,000 HP，施法者 MP 从 252 变为 251。队伍生命、其余魔力、双方状态、阵型、先手、背包和金币与开局一致。梦境保持完成，再次用该普通遭遇检查入梦，即使概率为 100% 也无法重入。</span></li>
@@ -732,8 +732,8 @@
     </section>
 
     <!-- 12-28 本地提交 -->
-    <section class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
-      <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>📌</span> 12-28 一代本地提交</h2>
+    <section aria-labelledby="v1-progress-heading-9" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+      <h2 id="v1-progress-heading-9" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">📌</span> 12-28 一代本地提交</h2>
       <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">13:10</span><span><strong class="text-white">按当前出战队伍平均等级限制剧情 Boss 开场与挑战</strong>：<code>antigravity/starlight-academy-20261215</code> 在 2026-12-28 13:10:24 +0800（上海时间）提交 <code>ca469eafa</code>「按当前出战队伍平均等级限制剧情 Boss 开场与挑战」，涉及 6 个文件（M 6），共新增 41 行、删除 1 行。上次同步记到该分支的 <code>74cb4b56a</code>。文档变动：<code>M docs/PROJECT_SCHEDULE.md</code>。<code>codex/world-20261215</code> 仍停在 <code>857b766b6</code>。<code>codex/hold-sequel-20261223</code> 仍停在 <code>4e31664db</code>，<code>codex/necropolis-20261216</code> 仍停在 <code>fb343a6c5</code>。截至 2026-12-28 13:15（上海时间）的核对，桌面分支领先其 <code>origin</code> 75 个提交，这次提交尚未推送；世界分支仍领先其 <code>origin</code> 3 个提交。桌面工作区没有未提交改动。<code>configs/</code> 仍是 17 个文件，目录校验和仍是 <code>c8734524bee5e2ecb03d711315a06232ef43d985692ffd17915171ec83eaece9</code>。<code>json/static/scene/ui/player_manual.json</code> 的校验和仍是 <code>576e4debf4764cb6976e4530be77bf5dcbbf47ae69c8dd83cc79746e26cb93dd</code>，没有变化。</span></li>
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">13:10</span><span><strong class="text-white">出战队伍平均等级低于首领等级时，不触发该场剧情和战斗</strong>：开场对白和地图交互共用门槛。当前节拍没有 <code>encounter_id</code>，或查到的首领等级不大于 0 时，不拦截。首领等级先看 <code>json/static/scene/world/story_encounter_resolver.json</code> 新增的 <code>BOSS_LEVELS</code>，其中 <code>boka_pirate</code> 为 14；没有这项时再看限回合配置的 <code>recommended_level</code>，再查战役名录。太阳之影按混沌言昭的等级计算，代码注释写明太阳之影紧接混沌言昭，途中没有练级机会。战役名录中混沌言昭的 <code>recommended_level</code> 是 50。比较时按出战顺序计入倒地角色，后备不参与，最多计入前五位，用等级总和与「首领等级 × 计入人数」比较，不四舍五入。未达到时提示「出战队伍平均等级为 %.1f，达到 %d 级后才能挑战此处的首领。」剧情地图的开场会显示这句并返回，不播放开场对白。山洞场景的开场同样显示这句并返回；节拍无法推进时，改为显示返回的原因，提示时长由 2.4 秒改为 3.5 秒。</span></li>
@@ -839,8 +839,8 @@
     </section>
 
     <!-- 12-29 本地提交 -->
-    <section class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
-      <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>📌</span> 12-29 一代本地提交</h2>
+    <section aria-labelledby="v1-progress-heading-10" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+      <h2 id="v1-progress-heading-10" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">📌</span> 12-29 一代本地提交</h2>
       <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:17</span><span><strong class="text-white">野外工坊追踪仅查询缺料，入库即时更新缺口与制作提示</strong>：<code>antigravity/starlight-academy-20261215</code> 在 2026-12-29 09:17:18（上海时间）提交 <code>51bde7c30</code>「野外工坊追踪仅查询缺料，入库即时更新缺口与制作提示」，涉及 2 个文件，新增 33 行、删除 10 行。上次同步记到该分支的 <code>918ebf093</code>。<code>gdscripts/scene/ui/partyMenu/field_workbench.gd</code> 在构建控件时连接 <code>GameState.inventory_changed</code>。库存变化时，若面板未在制作、仍有效、且配方与批次都已选中，并且当前计划与预览不同，才刷新面板；注释写明只在当前配方库存改变时刷新，避免无关掉落冲掉地点提示或制作回执。当前配方已追踪时，提示区显示追踪行。追踪文字改由共享函数 <code>_tracking_line</code> 生成，分队和合成页共用缺口与成品容量判断。材料仍缺时显示「缺 …」。材料已齐时，若本次份数大于成品堆叠上限减去现有数量，显示「成品空间不足，请减少份数。」，否则显示「材料已齐，可在合成页确认制作。」。<code>json/static/scene/ui/partyMenu/field_workbench.json</code> 的 <code>ready</code> 由「材料已齐」改为「材料已齐，可在合成页确认制作。」。主动查询材料出没地点时，若当前配方正在追踪，只查询仍缺的材料；若已经不缺，则刷新面板并返回，不再列出全部材料地点。</span></li>
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:17</span><span><strong class="text-white">一代1231：药店按战后补血缺口和批购预算填单</strong>：同一分支在 2026-12-29 09:17:26（上海时间）提交 <code>b9df55773</code>「一代1231：药店按战后补血缺口和批购预算填单」，涉及 4 个文件，新增 60 行、删除 2 行。<code>gdscripts/scene/ui/shop/shop_party_needs.gd</code> 预载 <code>after_battle_care.gd</code>。队伍需求在打开时的补血计划存在且仍有缺口时，显示「战后补血至 %d%% · 保留 %d 瓶 · 恢复药缺 %d 瓶」。可填数量取缺口、该行可买上限，以及扣除批量订单中其他商品后的剩余金币所能购买的瓶数中的较小值。若可填数量大于当前草稿，出现按钮「恢复药填至 %d 瓶（%d G）· 仍缺 %d 瓶 · 需另按购买」。若缺口仍大于草稿但预算或容量不够，显示「当前预算或背包容量不足，已保留原单。」。填单前重新核对队伍和货架；需求或报价变化时提示「补给需求或报价已变化，请重新打开队伍需求。」并关闭。核对通过后只把恢复药数量写入草稿并定位该行，仍由购买键完成交易。注释写明缺口是整行目标，重复打开不会累加。<code>json/static/scene/ui/shop/shop_party_needs.json</code> 的标题由「队伍需求 · 即用药品 · 选择后定位货架，不改订单」改为「队伍需求 · 即用药品 · 选择药品定位货架」。末尾说明改为「复苏药按现有库存估算。补血填单会为批量订单中的其他商品预留金币。」。<code>docs/PROJECT_SCHEDULE.md</code> 新增 1 行，日期 2026-12-29，标题「一代桌面 · 一代1231 多窗口两分钟扩展」。内容写明用户要求按任务并行推进其他功能：主窗口接通 16 / 24 药店 F5 战后补血填单，另开 21 野外工坊、27 连续讨伐、29 邮递和 30 特种币商人四个独立窗口。负责人为 Codex。说明写明仅在开启战后补血且有缺口时，按现有库存、保留数、容量和预算填入恢复药，保留其他商品，仍由玩家确认购买；各窗口独立验证，分项记录结果，里程碑不变。排期校验和由 <code>986911eeca822c2a956c3b9c7a0756b94f04a129324a14aa86794fe3df61a2a9</code> 变为 <code>d6035b6ba68785b9f94c254ed3abe03a0aa82953163d259520cf05d2fe55be51</code>。<code>docs/GEN1_1231_PROGRESS.md</code> 新增小节「2026-12-29 · 16 / 24 药店按战后补血缺口填单」。记录写明：Godot 4.6.3 无窗口，使用隔离 coins30 工程副本和 45 层中断副本，进入深渊游商药店按 F5。100% 补血、保留 3、已有 3，缺 205 瓶。触发填单后另一行仍为 2 件，库存和金币未变，重开没有重复填单。确认购买后恢复药 3→208，12441→1891 G。已读中断档无法再次继续，取同一起点新副本复测。打开后变更另一行至 80 件，旧报价被拒，重开按剩余预算仅填 8 瓶，改成 81 件后未缩减已有草稿。日志在 <code>/tmp/needs29.yablKC</code> 的 <code>success.log</code> 和 <code>run.log</code>。未验窗口排版与整合版全流程。台账校验和由 <code>bc7de5e480e53b4b0cbc3ee40f224ddb894d3004c6b4d79b158ad42a0eac9590</code> 变为 <code>e3ce6f8182167e4f1d7d11a40b58924d0a06314dc51c4462a77dd321f7661ab0</code>。</span></li>
@@ -957,8 +957,8 @@
       </ul>
     </section>
 
-    <section class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
-      <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>📌</span> 12-30 一代本地提交（<code>63057f124..58b679889</code>，共 118 个提交）</h2>
+    <section aria-labelledby="v1-progress-heading-11" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+      <h2 id="v1-progress-heading-11" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">📌</span> 12-30 一代本地提交（<code>63057f124..58b679889</code>，共 118 个提交）</h2>
       <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:27–11:04</span><span><strong class="text-white">12-30 整合 Waves 1–16（UI 皮肤、改键、防泄漏、三语对齐、门禁与首批无损压图）</strong>：<code>antigravity/starlight-academy-20261215</code> 从 <code>3c035c71a</code> 到 <code>f32128cf4</code> 推进 Antigravity 12-30 整合波次，并新建交接台账 <code>docs/ANTIGRAVITY_TO_CODEX_HANDOFF_2026-12-30.md</code>。Wave 1–3（<code>3c035c71a</code>、<code>6e608db3f</code>、<code>5b6d45efc</code>、<code>3529542a8</code>、<code>e8dea07b5</code>、<code>f5dadde41</code>）修复开发期 <code>quick_assist</code> 齿轮在探索右上角与菜单/帮助按钮重叠，接入 <code>F9</code>（随身听）/<code>F12</code>（快捷截图）改键与动态按键提示，<code>TitleGrandAtlasPanel</code>/<code>MiniBgmCapsule</code>/<code>RuntimeInspectorHud</code> 接入 <code>UiSkinThemeSystem</code> 动态皮肤，<code>DialogueBlipSystem</code> 将 34 名一代角色映射至 15 套声线，新增 <code>tools/audit_qol_and_save_gates.py</code> 并扩展 <code>tools/audit_title_and_release_gates.gd</code> 校验 7 个新增面板。Wave 4–8（<code>804767dbd</code>..<code>d6557e1ea</code>）为世界地图、亡灵之城与世界/战斗特效补齐 <code>_exit_tree()</code> 清理，对齐公会/研习院 ESC 栈与焦点恢复，<code>story_special_coin_economy_system.gd</code> 补齐 <code>SAVED_FIELDS</code> 归一化，<code>SaveDiagnosticsPanel</code> 新增 6 项 QoL 只读探针，新增 <code>tools/audit_1230_integration_smoke.gd</code> 无头冒烟。Wave 9–16（<code>b840e1356</code>..<code>f32128cf4</code>）新增 <code>tools/optimize_ui_pngs.py</code> 并对 <code>assets/ui/</code> 与 <code>assets/maps/</code>（353 张 &gt;500 KB）执行无损 RGBA 压图，离线 HTML 百科同步接入 650 条跨世界图鉴（<code>cross_world_650_catalog.json</code>），全怪物图鉴、体验中心、公会/研习院旗舰大厅、配装/攻略/整备与特效面板补齐皮肤、焦点恢复、<code>reduce_flash</code> 与三语 <code>UI.t()</code>（<code>localization/ui_systems.{zh,en,ja}.po</code> 对齐至 374 键），并扩展 <code>exploration_audio.json</code> 117 处音频交叉校验。</span></li>
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:53–11:01</span><span><strong class="text-white">一代 1231 面板交互回归修复、声线焦点与主线实走</strong>：同一分支提交 <code>00dd14379</code>..<code>fec699d40</code>，集中修复 12 个公会面板点击刷新与首次晋升领奖（<code>00dd14379</code>）、研习院 46 个面板选项刷新与残局棋盘首次加载（<code>a71ebedde</code>）、首领攻略/配装模板/魔物图鉴（<code>b08030ab4</code>）、成就厅（<code>6818dc0c4</code>）、体验中心与技能/手记/传送/职业面板（<code>4028b61b6</code>）、鉴定所八域捐赠与基础馆藏分列（<code>7dc0b68ae</code>）、跨世界图鉴/阵型/元素图鉴/魔法速查卡/世界地名志（<code>2490e019f</code>..<code>b61c24764</code>）以及战斗模拟器、短剧编辑器、连招剧场、音乐盒、声景混音台、肖像画廊、角色留声机与奇遇重开防误触（<code>8d1b28f5b</code>..<code>68bb27464</code>）。同时统一肖像馆与标题图鉴的名录声线（<code>fee71e257</code>），整队配装刷新后恢复原操作键盘焦点（<code>19c6a5ae9</code>），秘法都导航补充石化免费治疗路线与观测/手稿缺项提示（<code>b665dd7fd</code>、<code>7c66bffa0</code>），影乡传承学全后改指寄体挑战并列出回魔与复苏库存（<code>9cf6fe8f6</code>）；<code>docs/GEN1_1231_PROGRESS.md</code> 补记公会/研习院回归、终门补给、影乡寄体首胜、秘法都达标与艾诺四印首胜等实走验收。</span></li>
@@ -967,28 +967,28 @@
       </ul>
     </section>
 
-    <section class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
-      <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>📌</span> 12-31 一代分支重写提交（<code>cab28a514</code>）</h2>
+    <section aria-labelledby="v1-progress-heading-12" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+      <h2 id="v1-progress-heading-12" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">📌</span> 12-31 一代分支重写提交（<code>cab28a514</code>）</h2>
       <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:22</span><span><strong class="text-white">本地分支重置后，把 12-30 已同步内容收成一个提交，并排除无损压图结果与 3 个测试脚本</strong>：<code>antigravity/starlight-academy-20261215</code> 在 2026-12-31 09:22:18（上海时间）从已同步尖端 <code>58b679889</code> 建立备份分支 <code>backup/20261230-full-with-pngs</code>。09:22:35 该分支重置到 <code>origin/antigravity/starlight-academy-20261215</code> 的 <code>63057f124</code>。09:22:37 提交 <code>cab28a514</code>「chore(sync): integrate 2026-12-30 Gen-1 code, Codex 00-32 fixes, QoL/i18n/UI polish, and docs (exclude heavy PNG blobs &amp; test scripts)」，父提交为 <code>63057f124</code>。相对 <code>63057f124</code>，这次提交改了 162 个文件，新增 4294 行、删除 1158 行。相对备份尖端 <code>58b679889</code>，<code>docs/PROJECT_SCHEDULE.md</code>、<code>docs/GEN1_1231_PROGRESS.md</code> 与 <code>docs/ANTIGRAVITY_TO_CODEX_HANDOFF_2026-12-30.md</code> 内容相同，校验和仍分别是 <code>4c90284d770e06a7a1ae2e3f10030738bda1768aa78d9b17736a8db0d2321dbb</code>、<code>55e6c5aa0ed4e3e73011fe7ccbe8bf7f86221eef966d1c3453f0965c5db3f419</code>、<code>1ee64adbedeef2294e2970d13ed548835e612a15e7f2bafc719e887ab21f4ffb</code>。非 PNG 差异只有删除 3 个文件：<code>tools/audit_1230_integration_smoke.gd</code>、<code>tools/audit_qol_and_save_gates.py</code>、<code>tools/test_qol_and_asset_tools.py</code>。另有 1222 个 PNG 与备份尖端不同，并与父提交 <code>63057f124</code> 一致。<code>tools/optimize_ui_pngs.py</code> 仍在当前尖端。核对时 <code>origin/antigravity/starlight-academy-20261215</code> 已指向 <code>cab28a514</code>，工作区干净。<code>configs/</code> 树校验和仍是 <code>c8734524bee5e2ecb03d711315a06232ef43d985692ffd17915171ec83eaece9</code>，<code>json/static/scene/ui/player_manual.json</code> 校验和仍是 <code>576e4debf4764cb6976e4530be77bf5dcbbf47ae69c8dd83cc79746e26cb93dd</code>。<code>codex/world-20261215</code> 仍停在 <code>857b766b6</code>，二代分支 <code>codex/hold-sequel-20261223</code> 仍停在 <code>4e31664db</code>。</span></li>
       </ul>
     </section>
 
     <!-- 后续安排 -->
-    <section class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
-      <h2 class="text-lg font-bold text-white flex items-center gap-2"><span>🧭</span> 后续安排（摘自交接报告）</h2>
+    <section aria-labelledby="v1-progress-heading-13" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+      <h2 id="v1-progress-heading-13" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">🧭</span> 后续安排（摘自交接报告）</h2>
       <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
-        <li class="flex items-start gap-2"><span class="text-cyan-400 font-bold shrink-0">•</span><span>阶段 B · 2027-01-01 至 01-20：从标题页开新档，不改档、不跳关，实走第 1–30 章直至通关并导出传承档。</span></li>
-        <li class="flex items-start gap-2"><span class="text-cyan-400 font-bold shrink-0">•</span><span>阶段 C · 2027-01-21 至 02-15：真机窗口验收战斗帧率、数值与职业平衡、音频、手柄/键鼠与长程切图稳定性。</span></li>
-        <li class="flex items-start gap-2"><span class="text-cyan-400 font-bold shrink-0">•</span><span>阶段 D · 2027-02-16 至 03-01：导出干净发行包并复测；2027-03-01 一代验收交付后转入二代开发。</span></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 font-bold shrink-0" aria-hidden="true">•</span><span>阶段 B · 2027-01-01 至 01-20：从标题页开新档，不改档、不跳关，实走第 1–30 章直至通关并导出传承档。</span></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 font-bold shrink-0" aria-hidden="true">•</span><span>阶段 C · 2027-01-21 至 02-15：真机窗口验收战斗帧率、数值与职业平衡、音频、手柄/键鼠与长程切图稳定性。</span></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 font-bold shrink-0" aria-hidden="true">•</span><span>阶段 D · 2027-02-16 至 03-01：导出干净发行包并复测；2027-03-01 一代验收交付后转入二代开发。</span></li>
       </ul>
       <p class="text-[11px] text-gray-500">里程碑：2026-12-30 首轮整合试玩版 → 2027-02-05 首轮全流程复测 → 2027-03-01 一代正式开发交付验收。</p>
     </section>
 
     <!-- 二代入口 -->
-    <section class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-indigo-950/60 via-slate-900/80 to-purple-950/60 border border-indigo-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <section aria-labelledby="v1-progress-v2-heading" class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-indigo-950/60 via-slate-900/80 to-purple-950/60 border border-indigo-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div>
-        <div class="text-base font-bold text-white">🚀 二代《星海方舟》</div>
+        <div id="v1-progress-v2-heading" class="v1-subheading text-base font-bold text-white" role="heading" aria-level="2">🚀 二代《星海方舟》</div>
         <p class="text-xs text-gray-300 mt-1">一代结局 300 年后的独立篇章，已有独立预告页面。</p>
       </div>
       <router-link custom to="/vble/v2" v-slot="{ href, navigate, isExactActive }">
@@ -1086,3 +1086,200 @@ const todayWaves = [
   { wave: 'Wave 17', time: '16:57', text: '封板：召唤兽演出剧场、元素三角对决、荣誉称号名片柜 3 套。' }
 ]
 </script>
+
+<style scoped>
+.v1-progress-view {
+  --v1-text: #e5e7eb;
+  --v1-muted: #cbd5e1;
+  --v1-border: #475569;
+  --v1-code-bg: rgba(148, 163, 184, 0.14);
+  --v1-code: #a5f3fc;
+  --v1-table-head: #1e293b;
+  --v1-table-stripe: rgba(148, 163, 184, 0.08);
+  --v1-focus: #22d3ee;
+  min-width: 0;
+  max-width: 72rem;
+  overflow-wrap: anywhere;
+  color: var(--v1-text);
+}
+.v1-progress-view *,
+.v1-progress-view *::before,
+.v1-progress-view *::after {
+  box-sizing: border-box;
+}
+.v1-progress-view > *,
+.v1-progress-view .grid > *,
+.v1-progress-view li.flex > span:last-child {
+  min-width: 0;
+  max-width: 100%;
+}
+.v1-progress-view :is(h1, h2, p, li, code, strong, td, th, .v1-subheading) {
+  overflow-wrap: anywhere;
+}
+.v1-progress-view h2 > span:first-child {
+  flex-shrink: 0;
+}
+.v1-progress-view li {
+  overflow-wrap: anywhere;
+}
+.v1-progress-view li > span {
+  max-width: 100%;
+}
+
+/* 提高辅助说明、卡片边界与行内代码的辨识度 */
+.v1-progress-view :is(.text-gray-400, .text-gray-500) {
+  color: var(--v1-muted) !important;
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+}
+.v1-progress-view :is(.text-\[10px\], .text-\[11px\]) {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.v1-progress-view .border,
+.v1-progress-view .border-b {
+  border-color: var(--v1-border) !important;
+}
+.v1-progress-view code {
+  display: inline;
+  padding: 0.08em 0.25em;
+  border-radius: 4px;
+  background-color: var(--v1-code-bg);
+  color: var(--v1-code) !important;
+  -webkit-text-fill-color: currentColor;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.v1-progress-view .rounded-full.border {
+  border-color: #34d399 !important;
+}
+
+/* 表格：保留横向滚动区域，增强表头和行分隔 */
+.v1-table-scroll {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  border: 1px solid var(--v1-border);
+  border-radius: 10px;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+.v1-progress-view .v1-table-scroll table {
+  font-size: 13px;
+  line-height: 1.65;
+}
+.v1-progress-view .v1-table-scroll :is(th, td) {
+  padding: 8px 12px;
+  text-align: left;
+}
+.v1-progress-view .v1-table-scroll thead th {
+  background-color: var(--v1-table-head);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.v1-progress-view .v1-table-scroll tbody tr:nth-child(even) {
+  background-color: var(--v1-table-stripe);
+}
+.v1-progress-view .v1-table-scroll tbody tr:last-child {
+  border-bottom-width: 0;
+}
+
+.v1-progress-view :is(a[href], button, [tabindex="0"]):focus-visible,
+.v1-progress-view :deep(.n-button:focus-visible) {
+  outline: 2px solid var(--v1-focus);
+  outline-offset: 3px;
+}
+.v1-progress-view .v1-table-scroll:focus-visible {
+  outline-offset: -3px;
+}
+
+.v1-progress-view :deep(.n-button) {
+  max-width: 100%;
+  height: auto;
+  min-height: 36px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  white-space: normal;
+}
+.v1-progress-view :deep(.n-button__content) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.v1-progress-view :deep(.n-button:focus-visible) .n-button__state-border {
+  box-shadow: none !important;
+}
+
+@media (prefers-color-scheme: light) {
+  .v1-progress-view {
+    --v1-text: #1e293b;
+    --v1-muted: #334155;
+    --v1-border: #94a3b8;
+    --v1-code-bg: #e2e8f0;
+    --v1-code: #164e63;
+    --v1-table-head: #e0f2fe;
+    --v1-table-stripe: #f1f5f9;
+    --v1-focus: #1d4ed8;
+  }
+  .v1-progress-view .rounded-full.border {
+    background-color: #d1fae5 !important;
+    border-color: #047857 !important;
+    color: #064e3b !important;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+@media (max-width: 639px) {
+  .v1-progress-view .header-card,
+  .v1-progress-view section.p-5,
+  .v1-progress-view div.p-5 {
+    padding: 16px;
+  }
+  .v1-progress-view .grid > .p-4 {
+    padding: 12px;
+  }
+  .v1-progress-view .header-card h1 {
+    overflow-wrap: anywhere;
+  }
+  /* 较长的时间区间在窄屏上单独占一行，给正文留出阅读宽度 */
+  .v1-progress-view li.flex > span.font-mono:first-child {
+    flex-shrink: 0;
+    max-width: 100%;
+  }
+  .v1-progress-view li.flex:has(> span.font-mono:first-child) {
+    flex-wrap: wrap;
+    gap: 2px 8px;
+  }
+  .v1-progress-view li.flex:has(> span.font-mono:first-child) > span:last-child {
+    flex: 1 1 calc(100% - 6.5rem);
+    min-width: 0;
+  }
+  .v1-progress-view .v1-table-scroll :is(th, td) {
+    padding: 8px 5px;
+  }
+  .v1-progress-view .v1-table-scroll td:last-child {
+    min-width: 9rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .v1-progress-view .grid.grid-cols-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v1-progress-view,
+  .v1-progress-view *,
+  .v1-progress-view *::before,
+  .v1-progress-view *::after,
+  .v1-progress-view :deep(*),
+  .v1-progress-view :deep(*::before),
+  .v1-progress-view :deep(*::after) {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
