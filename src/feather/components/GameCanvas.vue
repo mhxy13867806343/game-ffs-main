@@ -1135,4 +1135,10 @@ html .feather-layout .feather-game button.from-red-600.to-amber-600 {
     overflow-wrap: anywhere;
   }
 }
+/* 首领警告横幅：浅色模式下全局文字色覆盖会把白字改成深色，红底上对比度仅约 4.1；固定为白字加深红底，亮暗模式均 ≥ 4.5 */
+.feather-game .feather-stage > [role="alert"] {
+  background-color: #b91c1c !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
 </style>
