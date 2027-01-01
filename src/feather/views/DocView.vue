@@ -16,7 +16,7 @@
 
       <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
         <!-- Search filter with match count -->
-        <div class="relative flex-1 sm:flex-none min-w-0">
+        <div class="feather-doc-search-wrap relative w-full basis-full sm:basis-auto sm:w-auto sm:flex-none min-w-0">
           <input
             id="feather-doc-search"
             v-model="searchQuery"
@@ -486,7 +486,7 @@ const liveAnnouncement = computed(() => {
   }
 
   .feather-size-btn-active {
-    background-color: #d97706 !important;
+    background-color: #92400e !important;
     color: #ffffff !important;
   }
 

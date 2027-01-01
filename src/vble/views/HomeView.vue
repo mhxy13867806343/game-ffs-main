@@ -2364,4 +2364,19 @@ const filteredPortal27Volumes = computed(() => {
     color: #ffffff !important;
   }
 }
+
+/* 亮色模式：加深 27 卷契约矩阵、新闻标题、下载盒与适龄提示等低对比度文字 */
+@media (prefers-color-scheme: light) {
+  .home-portal .text-amber-200,
+  .home-portal .text-amber-300,
+  .home-portal .text-amber-400 {
+    color: #78350f !important;
+  }
+
+  .home-portal .text-cyan-200,
+  .home-portal .text-cyan-300,
+  .home-portal .text-cyan-400 {
+    color: #155e75 !important;
+  }
+}
 </style>
