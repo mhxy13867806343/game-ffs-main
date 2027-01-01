@@ -88,6 +88,12 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '本地修改器源码与编译指南 - 罪终幻想之太阳的毁灭' }
       },
       {
+        path: 'local-tools/:slug',
+        name: 'VbleLocalToolDetail',
+        component: () => import('@/vble/views/LocalToolsDetailView.vue'),
+        meta: { title: '本地修改器详情与编译指南 - 罪终幻想之太阳的毁灭' }
+      },
+      {
         path: 'jobs',
         name: 'VbleJobs',
         component: () => import('@/vble/views/JobsView.vue'),
