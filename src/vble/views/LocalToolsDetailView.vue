@@ -7,7 +7,7 @@
       <span class="lt-crumb-sep" aria-hidden="true">/</span>
       <router-link to="/vble/local-tools" class="lt-crumb-link">本地修改器列表</router-link>
       <span class="lt-crumb-sep" aria-hidden="true">/</span>
-      <span class="lt-crumb-current">{{ tool ? tool.name : '未找到该工具' }}</span>
+      <span class="lt-crumb-current" aria-current="page">{{ tool ? tool.name : '未找到该工具' }}</span>
     </nav>
 
     <section v-if="!tool" class="lt-not-found" aria-labelledby="lt-not-found-title">
@@ -45,7 +45,7 @@
         </div>
         <p class="lt-subtitle">{{ tool.summary }}</p>
         <div class="lt-link-row">
-          <a :href="localToolZipUrl(tool)" :download="tool.zipFile" class="lt-btn lt-btn-primary">下载 {{ tool.zipFile }}</a>
+          <a :href="localToolZipUrl(tool)" :download="tool.zipFile" :aria-label="'下载源码 ZIP：' + tool.zipFile" class="lt-btn lt-btn-primary">下载 {{ tool.zipFile }}</a>
           <a :href="tool.githubUrl" target="_blank" rel="noopener noreferrer" class="lt-btn lt-btn-outline">GitHub 源码目录</a>
           <router-link to="/vble/local-tools" class="lt-btn lt-btn-secondary">返回列表</router-link>
         </div>
@@ -111,7 +111,7 @@
             <p class="lt-section-lead">适用场景：{{ tool.scenario }}</p>
           </div>
           <div class="lt-link-row">
-            <a :href="localToolZipUrl(tool)" :download="tool.zipFile" class="lt-btn lt-btn-primary">下载 {{ tool.zipFile }}</a>
+            <a :href="localToolZipUrl(tool)" :download="tool.zipFile" :aria-label="'下载源码 ZIP：' + tool.zipFile" class="lt-btn lt-btn-primary">下载 {{ tool.zipFile }}</a>
             <a :href="tool.githubUrl" target="_blank" rel="noopener noreferrer" class="lt-btn lt-btn-outline">GitHub 源码目录</a>
           </div>
         </div>
@@ -128,12 +128,19 @@
         </p>
         <div v-for="cmd in [tool.oneLine.windows, tool.oneLine.mac]" :key="cmd.id" class="lt-cmd-card">
           <div class="lt-cmd-head">
-            <span class="lt-cmd-label">{{ cmd.label }}</span>
-            <button type="button" class="lt-copy-btn" @click="copyCmd(cmd.id, cmd.code)">
-              {{ copiedKey === cmd.id ? '已复制' : '一键复制' }}
+            <span :id="'lt-label-' + cmd.id" class="lt-cmd-label">{{ cmd.label }}</span>
+            <button
+              type="button"
+              :id="'lt-copy-' + cmd.id"
+              class="lt-copy-btn"
+              :aria-describedby="'lt-label-' + cmd.id"
+              @click="copyCmd(cmd.id, cmd.code)"
+            >
+              {{ copiedKey === cmd.id ? '已复制' : failedKey === cmd.id ? '复制失败' : '一键复制' }}
             </button>
           </div>
-          <pre class="lt-pre"><code>{{ cmd.code }}</code></pre>
+          <pre :id="'lt-code-' + cmd.id" class="lt-pre" tabindex="0" role="region" :aria-labelledby="'lt-label-' + cmd.id"><code>{{ cmd.code }}</code></pre>
+          <p v-if="failedKey === cmd.id" class="lt-copy-error">复制失败，请手动选中代码块复制</p>
         </div>
       </section>
 
@@ -144,12 +151,19 @@
         <div class="lt-cmd-grid">
           <div v-for="cmd in [tool.steps.windows, tool.steps.mac]" :key="cmd.id" class="lt-cmd-card">
             <div class="lt-cmd-head">
-              <span class="lt-cmd-label">{{ cmd.label }}</span>
-              <button type="button" class="lt-copy-btn" @click="copyCmd(cmd.id, cmd.code)">
-                {{ copiedKey === cmd.id ? '已复制' : '一键复制' }}
+              <span :id="'lt-label-' + cmd.id" class="lt-cmd-label">{{ cmd.label }}</span>
+              <button
+                type="button"
+                :id="'lt-copy-' + cmd.id"
+                class="lt-copy-btn"
+                :aria-describedby="'lt-label-' + cmd.id"
+                @click="copyCmd(cmd.id, cmd.code)"
+              >
+                {{ copiedKey === cmd.id ? '已复制' : failedKey === cmd.id ? '复制失败' : '一键复制' }}
               </button>
             </div>
-            <pre class="lt-pre"><code>{{ cmd.code }}</code></pre>
+            <pre :id="'lt-code-' + cmd.id" class="lt-pre" tabindex="0" role="region" :aria-labelledby="'lt-label-' + cmd.id"><code>{{ cmd.code }}</code></pre>
+            <p v-if="failedKey === cmd.id" class="lt-copy-error">复制失败，请手动选中代码块复制</p>
           </div>
         </div>
       </section>
@@ -162,12 +176,19 @@
             <strong>{{ f.q }}</strong>：{{ f.a }}
             <div v-if="f.command" class="lt-cmd-card lt-cmd-inline">
               <div class="lt-cmd-head">
-                <span class="lt-cmd-label">{{ f.command.label }}</span>
-                <button type="button" class="lt-copy-btn" @click="copyCmd(f.command.id, f.command.code)">
-                  {{ copiedKey === f.command.id ? '已复制' : '一键复制' }}
+                <span :id="'lt-label-' + f.command.id" class="lt-cmd-label">{{ f.command.label }}</span>
+                <button
+                  type="button"
+                  :id="'lt-copy-' + f.command.id"
+                  class="lt-copy-btn"
+                  :aria-describedby="'lt-label-' + f.command.id"
+                  @click="copyCmd(f.command.id, f.command.code)"
+                >
+                  {{ copiedKey === f.command.id ? '已复制' : failedKey === f.command.id ? '复制失败' : '一键复制' }}
                 </button>
               </div>
-              <pre class="lt-pre"><code>{{ f.command.code }}</code></pre>
+              <pre :id="'lt-code-' + f.command.id" class="lt-pre" tabindex="0" role="region" :aria-labelledby="'lt-label-' + f.command.id"><code>{{ f.command.code }}</code></pre>
+              <p v-if="failedKey === f.command.id" class="lt-copy-error">复制失败，请手动选中代码块复制</p>
             </div>
           </li>
         </ul>
@@ -225,30 +246,63 @@ const copiedKey = ref('')
 const copyStatusAnnouncement = ref('')
 let copyTimer: ReturnType<typeof setTimeout> | null = null
 
+const failedKey = ref('')
+let copySequence = 0
+
+function legacyCopy(text: string): boolean {
+  const ta = document.createElement('textarea')
+  ta.value = text
+  ta.readOnly = true
+  ta.style.position = 'fixed'
+  ta.style.opacity = '0'
+  try {
+    document.body.appendChild(ta)
+    ta.select()
+    return document.execCommand('copy')
+  } catch {
+    return false
+  } finally {
+    ta.remove()
+  }
+}
+
 async function copyCmd(key: string, text: string) {
+  const sequence = ++copySequence
+  let success = false
   try {
     if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(text)
-    } else {
-      const ta = document.createElement('textarea')
-      ta.value = text
-      ta.style.position = 'fixed'
-      ta.style.opacity = '0'
-      document.body.appendChild(ta)
-      ta.select()
-      document.execCommand('copy')
-      document.body.removeChild(ta)
+      success = true
     }
-    copiedKey.value = key
-    copyStatusAnnouncement.value = '命令已复制到剪贴板'
-    if (copyTimer) clearTimeout(copyTimer)
-    copyTimer = setTimeout(() => {
-      copiedKey.value = ''
-      copyStatusAnnouncement.value = ''
-    }, 2200)
   } catch {
-    copyStatusAnnouncement.value = '复制失败，请手动选中代码块复制'
+    // Clipboard API 可能被浏览器权限拦截，继续尝试回退方案。
   }
+  if (sequence !== copySequence) return
+  if (!success) success = legacyCopy(text)
+
+  if (copyTimer) clearTimeout(copyTimer)
+  copiedKey.value = success ? key : ''
+  failedKey.value = success ? '' : key
+  copyStatusAnnouncement.value = ''
+  if (!success) {
+    const code = document.getElementById('lt-code-' + key)
+    const selection = window.getSelection()
+    if (code && selection) {
+      const range = document.createRange()
+      range.selectNodeContents(code)
+      selection.removeAllRanges()
+      selection.addRange(range)
+    }
+  }
+  await nextTick()
+  if (sequence !== copySequence) return
+  copyStatusAnnouncement.value = success ? '命令已复制到剪贴板' : '复制失败，请手动选中代码块复制'
+  copyTimer = setTimeout(() => {
+    copiedKey.value = ''
+    failedKey.value = ''
+    copyStatusAnnouncement.value = ''
+    copyTimer = null
+  }, success ? 2200 : 6000)
 }
 
 const versionOpen = ref(false)
@@ -336,6 +390,8 @@ watch(
 )
 
 onBeforeUnmount(() => {
+  copySequence++
+  if (copyTimer) clearTimeout(copyTimer)
   if (lightboxOpen.value || versionOpen.value) unlockScroll()
 })
 </script>

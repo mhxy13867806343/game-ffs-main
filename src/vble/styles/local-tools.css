@@ -3,7 +3,7 @@
   --lt-surface: #0f172a;
   --lt-surface-2: #162036;
   --lt-border: #334155;
-  --lt-border-strong: #475569;
+  --lt-border-strong: #8492a6;
   --lt-text: #f8fafc;
   --lt-text-secondary: #cbd5e1;
   --lt-text-muted: #94a3b8;
@@ -43,7 +43,7 @@
     --lt-surface: #ffffff;
     --lt-surface-2: #f8fafc;
     --lt-border: #cbd5e1;
-    --lt-border-strong: #94a3b8;
+    --lt-border-strong: #64748b;
     --lt-text: #0f172a;
     --lt-text-secondary: #334155;
     --lt-text-muted: #475569;
@@ -1176,4 +1176,100 @@
   font-weight: 700;
   color: var(--lt-md-text);
   line-height: 1.35;
+}
+
+/* ===== 继承并行修复（PR #1069）的无障碍与响应式改进 ===== */
+.lt-crumb-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.lt-btn {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.lt-cmd-label {
+  flex: 1 1 180px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lt-copy-btn {
+  box-sizing: border-box;
+  min-width: 76px;
+  min-height: 44px;
+  margin-left: auto;
+}
+
+.lt-copy-btn:focus-visible {
+  outline-color: #38bdf8;
+}
+
+.lt-pre:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: -3px;
+}
+
+.lt-copy-error {
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--lt-code-head-bg);
+  border-top: 1px solid var(--lt-border);
+  color: #fca5a5;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.lt-page {
+  overflow-wrap: break-word;
+}
+
+.lt-version-trigger {
+  min-height: 44px;
+}
+
+.lt-lightbox-btn,
+.lt-modal-close {
+  min-height: 44px;
+}
+
+@media (max-width: 480px) {
+  .lt-title {
+    font-size: 1.35rem;
+  }
+  .lt-hero,
+  .lt-section-box,
+  .lt-tool-card,
+  .lt-detail-head {
+    padding: 16px 14px;
+  }
+  .lt-hero-actions,
+  .lt-link-row,
+  .lt-tool-card-actions {
+    min-width: 0;
+    width: 100%;
+    flex-shrink: 1;
+    align-items: stretch;
+  }
+  .lt-hero-actions > *,
+  .lt-link-row > *,
+  .lt-tool-card-actions > * {
+    flex: 1 1 auto;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .lt-cmd-head,
+  .lt-pre {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
 }

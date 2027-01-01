@@ -5,7 +5,7 @@
       <span class="lt-crumb-sep" aria-hidden="true">/</span>
       <router-link to="/vble/modifier" class="lt-crumb-link">属性修改器</router-link>
       <span class="lt-crumb-sep" aria-hidden="true">/</span>
-      <span class="lt-crumb-current">本地修改器源码与自行编译指南</span>
+      <span class="lt-crumb-current" aria-current="page">本地修改器源码与自行编译指南</span>
     </nav>
 
     <header class="lt-hero">
@@ -88,7 +88,7 @@
             <router-link :to="'/vble/local-tools/' + tool.slug" class="lt-btn lt-btn-primary">
               查看详情与编译指南
             </router-link>
-            <a :href="localToolZipUrl(tool)" :download="tool.zipFile" class="lt-btn lt-btn-outline">
+            <a :href="localToolZipUrl(tool)" :download="tool.zipFile" :aria-label="'下载源码 ZIP：' + tool.zipFile" class="lt-btn lt-btn-outline">
               下载源码 ZIP
             </a>
           </div>
