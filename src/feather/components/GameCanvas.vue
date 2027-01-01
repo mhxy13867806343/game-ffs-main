@@ -65,7 +65,7 @@
     </div>
 
     <!-- Main Game Canvas Area -->
-    <div class="relative w-full h-[520px] overflow-hidden bg-black flex items-center justify-center">
+    <div class="feather-stage relative w-full h-[520px] overflow-hidden bg-black flex items-center justify-center">
       <canvas
         ref="canvasRef"
         width="960"
@@ -78,7 +78,7 @@
       <!-- Start Overlay Screen -->
       <div
         v-if="gameState === 'ready'"
-        class="absolute inset-0 bg-[#080d1a]/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-20"
+        class="feather-overlay absolute inset-0 bg-[#080d1a]/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-20"
       >
         <div class="inline-block px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-semibold mb-3">
           单机 2D 横版卷轴飞行射击 · 试玩演示
@@ -136,7 +136,7 @@
         v-if="gameState === 'gameover'"
         role="status"
         aria-live="polite"
-        class="absolute inset-0 bg-red-950/80 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-20"
+        class="feather-overlay absolute inset-0 bg-red-950/80 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-20"
       >
         <div class="text-5xl mb-2">💥</div>
         <h3 class="text-3xl font-extrabold text-red-400 tracking-wider mb-2">机体坠毁 MISSION FAILED</h3>
@@ -159,7 +159,7 @@
         v-if="gameState === 'victory'"
         role="status"
         aria-live="polite"
-        class="absolute inset-0 bg-gradient-to-b from-[#0a1f18]/90 to-[#07130f]/95 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-20"
+        class="feather-overlay absolute inset-0 bg-gradient-to-b from-[#0a1f18]/90 to-[#07130f]/95 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-20"
       >
         <div class="text-5xl mb-2">🏆</div>
         <div class="text-amber-400 font-bold text-sm tracking-widest uppercase mb-1">STAGE CLEARED · 关卡大捷</div>
@@ -1108,6 +1108,31 @@ html .feather-layout .feather-game button.from-red-600.to-amber-600 {
   .feather-game a,
   .feather-game [role="button"] {
     transition-duration: 0.01ms !important;
+  }
+}
+/* 窄屏（<640px）：开始/结束/胜利浮层内容高于固定 520px 舞台时，舞台随内容增高，避免顶部标签与按键提示被纵向裁切；640px 及以上保持原桌面布局 */
+@media (max-width: 639px) {
+  .feather-game .feather-stage {
+    height: auto;
+    min-height: 520px;
+  }
+  .feather-game .feather-stage > canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .feather-game .feather-stage > .feather-overlay {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    min-height: 520px;
+    box-sizing: border-box;
+    padding: 1.25rem 1rem;
+  }
+  .feather-game .feather-stage > .feather-overlay h2,
+  .feather-game .feather-stage > .feather-overlay h3 {
+    overflow-wrap: anywhere;
   }
 }
 </style>

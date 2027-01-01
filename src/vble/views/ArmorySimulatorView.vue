@@ -246,21 +246,20 @@
         <div class="space-y-3">
           <!-- 槽位 1: 主手武器 -->
           <div
-            class="p-3.5 rounded-xl border transition-all cursor-pointer bg-[#121626]/90"
+            class="armory-slot p-3.5 rounded-xl border transition-all cursor-pointer bg-[#121626]/90"
             :class="activeHero.loadout.weapon ? 'border-amber-500/60 shadow-[0_0_12px_rgba(245,158,11,0.2)]' : 'border-slate-800 hover:border-slate-700'"
-            role="button"
-            tabindex="0"
-            :aria-label="'主手武器槽位：' + (activeHero.loadout.weapon ? activeHero.loadout.weapon.name + '（查看详情）' : '点击挑选装备')"
-            @click="activeHero.loadout.weapon ? openItemInspector(activeHero.loadout.weapon) : openSlotPicker('weapon')"
-            @keydown.enter.self.prevent="activeHero.loadout.weapon ? openItemInspector(activeHero.loadout.weapon) : openSlotPicker('weapon')"
-            @keydown.space.self.prevent
-            @keyup.space.self.prevent="activeHero.loadout.weapon ? openItemInspector(activeHero.loadout.weapon) : openSlotPicker('weapon')"
+            @click="onArmorySlotSurfaceClick($event, 'weapon')"
           >
             <div class="armory-slot-head flex items-center justify-between mb-1.5">
-              <div class="flex items-center gap-2">
-                <span class="text-lg">🗡️</span>
-                <span class="text-xs font-bold text-gray-200">主手武器 (Main Weapon)</span>
-              </div>
+              <button
+                type="button"
+                class="armory-slot-main flex items-center gap-2 cursor-pointer text-left"
+                :aria-label="'主手武器槽位：' + (activeHero.loadout.weapon ? activeHero.loadout.weapon.name + '（查看详情）' : '点击挑选装备')"
+                @click.stop="activeHero.loadout.weapon ? openItemInspector(activeHero.loadout.weapon) : openSlotPicker('weapon')"
+              >
+                  <span class="text-lg">🗡️</span>
+                  <span class="text-xs font-bold text-gray-200">主手武器 (Main Weapon)</span>
+              </button>
               <div class="armory-slot-actions flex flex-wrap items-center gap-2">
                 <n-tag v-if="activeHero.loadout.weapon" size="tiny" type="warning">{{ activeHero.loadout.weapon.typeName }}</n-tag>
                 <n-button v-if="activeHero.loadout.weapon" size="tiny" quaternary type="info" @click.stop="openItemInspector(activeHero.loadout.weapon)">
@@ -285,21 +284,20 @@
 
           <!-- 槽位 2: 副手装备 -->
           <div
-            class="p-3.5 rounded-xl border transition-all cursor-pointer bg-[#121626]/90"
+            class="armory-slot p-3.5 rounded-xl border transition-all cursor-pointer bg-[#121626]/90"
             :class="activeHero.loadout.offhand ? 'border-blue-500/60 shadow-[0_0_12px_rgba(59,130,246,0.2)]' : 'border-slate-800 hover:border-slate-700'"
-            role="button"
-            tabindex="0"
-            :aria-label="'副手盾牌或法器槽位：' + (activeHero.loadout.offhand ? activeHero.loadout.offhand.name + '（查看详情）' : '点击挑选装备')"
-            @click="activeHero.loadout.offhand ? openItemInspector(activeHero.loadout.offhand) : openSlotPicker('offhand')"
-            @keydown.enter.self.prevent="activeHero.loadout.offhand ? openItemInspector(activeHero.loadout.offhand) : openSlotPicker('offhand')"
-            @keydown.space.self.prevent
-            @keyup.space.self.prevent="activeHero.loadout.offhand ? openItemInspector(activeHero.loadout.offhand) : openSlotPicker('offhand')"
+            @click="onArmorySlotSurfaceClick($event, 'offhand')"
           >
             <div class="armory-slot-head flex items-center justify-between mb-1.5">
-              <div class="flex items-center gap-2">
-                <span class="text-lg">🛡️</span>
-                <span class="text-xs font-bold text-gray-200">副手装具 (Off-hand / Shield)</span>
-              </div>
+              <button
+                type="button"
+                class="armory-slot-main flex items-center gap-2 cursor-pointer text-left"
+                :aria-label="'副手盾牌或法器槽位：' + (activeHero.loadout.offhand ? activeHero.loadout.offhand.name + '（查看详情）' : '点击挑选装备')"
+                @click.stop="activeHero.loadout.offhand ? openItemInspector(activeHero.loadout.offhand) : openSlotPicker('offhand')"
+              >
+                  <span class="text-lg">🛡️</span>
+                  <span class="text-xs font-bold text-gray-200">副手装具 (Off-hand / Shield)</span>
+              </button>
               <div class="armory-slot-actions flex flex-wrap items-center gap-2">
                 <n-tag v-if="activeHero.loadout.offhand" size="tiny" type="info">{{ activeHero.loadout.offhand.typeName }}</n-tag>
                 <n-button v-if="activeHero.loadout.offhand" size="tiny" quaternary type="info" @click.stop="openItemInspector(activeHero.loadout.offhand)">
@@ -324,21 +322,20 @@
 
           <!-- 槽位 3: 头部防具 -->
           <div
-            class="p-3.5 rounded-xl border transition-all cursor-pointer bg-[#121626]/90"
+            class="armory-slot p-3.5 rounded-xl border transition-all cursor-pointer bg-[#121626]/90"
             :class="activeHero.loadout.head ? 'border-purple-500/60 shadow-[0_0_12px_rgba(168,85,247,0.2)]' : 'border-slate-800 hover:border-slate-700'"
-            role="button"
-            tabindex="0"
-            :aria-label="'头部防具槽位：' + (activeHero.loadout.head ? activeHero.loadout.head.name + '（查看详情）' : '点击挑选装备')"
-            @click="activeHero.loadout.head ? openItemInspector(activeHero.loadout.head) : openSlotPicker('head')"
-            @keydown.enter.self.prevent="activeHero.loadout.head ? openItemInspector(activeHero.loadout.head) : openSlotPicker('head')"
-            @keydown.space.self.prevent
-            @keyup.space.self.prevent="activeHero.loadout.head ? openItemInspector(activeHero.loadout.head) : openSlotPicker('head')"
+            @click="onArmorySlotSurfaceClick($event, 'head')"
           >
             <div class="armory-slot-head flex items-center justify-between mb-1.5">
-              <div class="flex items-center gap-2">
-                <span class="text-lg">🪖</span>
-                <span class="text-xs font-bold text-gray-200">头部防具 (Headgear / Ribbon)</span>
-              </div>
+              <button
+                type="button"
+                class="armory-slot-main flex items-center gap-2 cursor-pointer text-left"
+                :aria-label="'头部防具槽位：' + (activeHero.loadout.head ? activeHero.loadout.head.name + '（查看详情）' : '点击挑选装备')"
+                @click.stop="activeHero.loadout.head ? openItemInspector(activeHero.loadout.head) : openSlotPicker('head')"
+              >
+                  <span class="text-lg">🪖</span>
+                  <span class="text-xs font-bold text-gray-200">头部防具 (Headgear / Ribbon)</span>
+              </button>
               <div class="armory-slot-actions flex flex-wrap items-center gap-2">
                 <n-tag v-if="activeHero.loadout.head" size="tiny" type="default">{{ activeHero.loadout.head.typeName }}</n-tag>
                 <n-button v-if="activeHero.loadout.head" size="tiny" quaternary type="info" @click.stop="openItemInspector(activeHero.loadout.head)">
@@ -363,21 +360,20 @@
 
           <!-- 槽位 4: 身体防具 -->
           <div
-            class="p-3.5 rounded-xl border transition-all cursor-pointer bg-[#121626]/90"
+            class="armory-slot p-3.5 rounded-xl border transition-all cursor-pointer bg-[#121626]/90"
             :class="activeHero.loadout.body ? 'border-emerald-500/60 shadow-[0_0_12px_rgba(16,185,129,0.2)]' : 'border-slate-800 hover:border-slate-700'"
-            role="button"
-            tabindex="0"
-            :aria-label="'身体防具槽位：' + (activeHero.loadout.body ? activeHero.loadout.body.name + '（查看详情）' : '点击挑选装备')"
-            @click="activeHero.loadout.body ? openItemInspector(activeHero.loadout.body) : openSlotPicker('body')"
-            @keydown.enter.self.prevent="activeHero.loadout.body ? openItemInspector(activeHero.loadout.body) : openSlotPicker('body')"
-            @keydown.space.self.prevent
-            @keyup.space.self.prevent="activeHero.loadout.body ? openItemInspector(activeHero.loadout.body) : openSlotPicker('body')"
+            @click="onArmorySlotSurfaceClick($event, 'body')"
           >
             <div class="armory-slot-head flex items-center justify-between mb-1.5">
-              <div class="flex items-center gap-2">
-                <span class="text-lg">🥋</span>
-                <span class="text-xs font-bold text-gray-200">身体防具 (Body Armor / Robe)</span>
-              </div>
+              <button
+                type="button"
+                class="armory-slot-main flex items-center gap-2 cursor-pointer text-left"
+                :aria-label="'身体防具槽位：' + (activeHero.loadout.body ? activeHero.loadout.body.name + '（查看详情）' : '点击挑选装备')"
+                @click.stop="activeHero.loadout.body ? openItemInspector(activeHero.loadout.body) : openSlotPicker('body')"
+              >
+                  <span class="text-lg">🥋</span>
+                  <span class="text-xs font-bold text-gray-200">身体防具 (Body Armor / Robe)</span>
+              </button>
               <div class="armory-slot-actions flex flex-wrap items-center gap-2">
                 <n-tag v-if="activeHero.loadout.body" size="tiny" type="success">{{ activeHero.loadout.body.typeName }}</n-tag>
                 <n-button v-if="activeHero.loadout.body" size="tiny" quaternary type="info" @click.stop="openItemInspector(activeHero.loadout.body)">
@@ -402,21 +398,20 @@
 
           <!-- 槽位 5: 特殊饰品 -->
           <div
-            class="p-3.5 rounded-xl border transition-all cursor-pointer bg-[#121626]/90"
+            class="armory-slot p-3.5 rounded-xl border transition-all cursor-pointer bg-[#121626]/90"
             :class="activeHero.loadout.accessory ? 'border-rose-500/60 shadow-[0_0_12px_rgba(244,63,94,0.2)]' : 'border-slate-800 hover:border-slate-700'"
-            role="button"
-            tabindex="0"
-            :aria-label="'饰品槽位：' + (activeHero.loadout.accessory ? activeHero.loadout.accessory.name + '（查看详情）' : '点击挑选装备')"
-            @click="activeHero.loadout.accessory ? openItemInspector(activeHero.loadout.accessory) : openSlotPicker('accessory')"
-            @keydown.enter.self.prevent="activeHero.loadout.accessory ? openItemInspector(activeHero.loadout.accessory) : openSlotPicker('accessory')"
-            @keydown.space.self.prevent
-            @keyup.space.self.prevent="activeHero.loadout.accessory ? openItemInspector(activeHero.loadout.accessory) : openSlotPicker('accessory')"
+            @click="onArmorySlotSurfaceClick($event, 'accessory')"
           >
             <div class="armory-slot-head flex items-center justify-between mb-1.5">
-              <div class="flex items-center gap-2">
-                <span class="text-lg">💍</span>
-                <span class="text-xs font-bold text-gray-200">特殊饰品 (Accessory / Ring)</span>
-              </div>
+              <button
+                type="button"
+                class="armory-slot-main flex items-center gap-2 cursor-pointer text-left"
+                :aria-label="'饰品槽位：' + (activeHero.loadout.accessory ? activeHero.loadout.accessory.name + '（查看详情）' : '点击挑选装备')"
+                @click.stop="activeHero.loadout.accessory ? openItemInspector(activeHero.loadout.accessory) : openSlotPicker('accessory')"
+              >
+                  <span class="text-lg">💍</span>
+                  <span class="text-xs font-bold text-gray-200">特殊饰品 (Accessory / Ring)</span>
+              </button>
               <div class="armory-slot-actions flex flex-wrap items-center gap-2">
                 <n-tag v-if="activeHero.loadout.accessory" size="tiny" type="error">{{ activeHero.loadout.accessory.typeName }}</n-tag>
                 <n-button v-if="activeHero.loadout.accessory" size="tiny" quaternary type="info" @click.stop="openItemInspector(activeHero.loadout.accessory)">
@@ -3320,6 +3315,15 @@ const unequipSlot = (hero: HeroModel, slot: EquipSlotType) => {
   }
 }
 
+// 槽位卡片为非交互容器：点击卡片空白/正文区域时，转交给该槽位的主按钮处理（点击内部按钮时不重复触发）
+const onArmorySlotSurfaceClick = (event: MouseEvent, slot: EquipSlotType) => {
+  const target = event.target as HTMLElement | null
+  if (target?.closest('button, a[href], input, select, textarea, [role="button"]')) return
+  const item = activeHero.value.loadout[slot]
+  if (item) openItemInspector(item)
+  else openSlotPicker(slot)
+}
+
 // 槽位挑选器
 const openSlotPicker = (slot: EquipSlotType) => {
   activeCatalogSlot.value = slot
@@ -5557,6 +5561,36 @@ const jobSwitchResult = computed(() => {
   .armory-affix-tabs :deep(.n-radio-button--checked .n-radio__label) {
     color: #1e40af !important;
     -webkit-text-fill-color: #1e40af !important;
+  }
+}
+/* 装备槽位：外层为非交互容器，主按钮与「立绘详情」「卸下」为兄弟按钮，避免嵌套交互元素 */
+.armory-page .armory-slot-main {
+  min-width: 44px;
+  min-height: 44px;
+  margin: -0.375rem 0;
+  padding: 0.375rem 0.25rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.armory-page .armory-slot-main:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+.armory-page .armory-slot-actions :deep(.n-button) {
+  min-height: 32px;
+}
+@media (pointer: coarse) {
+  .armory-page .armory-slot-actions :deep(.n-button) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+@media (prefers-color-scheme: light) {
+  .armory-page .armory-slot-main:focus-visible {
+    outline-color: #b45309;
   }
 }
 </style>
