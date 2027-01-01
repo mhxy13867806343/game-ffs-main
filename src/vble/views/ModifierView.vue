@@ -31,6 +31,12 @@
             <template #icon><span>💾</span></template>
             GM内存热补丁工坊
           </n-button>
+          <router-link custom to="/vble/local-tools" v-slot="{ href, navigate, isExactActive }">
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="primary" size="medium" round secondary class="shadow-md vble-nav-link">
+              <template #icon><span>📦</span></template>
+              本地源码与编译
+            </n-button>
+          </router-link>
           <router-link custom to="/vble/characters" v-slot="{ href, navigate, isExactActive }">
             <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="info" size="medium" round secondary class="shadow-md vble-nav-link">
               <template #icon><span>👥</span></template>

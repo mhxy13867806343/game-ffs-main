@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>旅团 · 属性控制器</title>
+<link rel="stylesheet" href="/style.css">
+<header>
+ <div class="brand"><svg width="36" height="40" viewBox="0 0 36 40" fill="none" aria-hidden="true"><path d="M18 0 34 14 18 40 2 14Z" fill="#5be4c6"/><path d="M18 0 25 14H11Z" fill="#deffed"/><path d="M11 14 18 40 2 14Z" fill="#24ac9a"/><path d="M25 14 18 40 34 14Z" fill="#248685"/><path d="M18 0 34 14H25Z" fill="#a2f5dc"/></svg>
+ <div><h1>旅团 · 属性控制器</h1><small>WINDOWS &nbsp; / &nbsp; 本机模式</small></div></div>
+ <div class="connection"><b id="device">正在连接控制器…</b><small id="saved"></small></div>
+ <button id="quit">退出控制器</button>
+</header>
+<main hidden>
+ <div class="bar"><nav id="tabs" aria-label="配置标签"></nav><button id="newTab" title="最多 9 个标签">＋ 新标签</button></div>
+ <div class="bar banner"><strong id="active"></strong><span id="mapping"></span><button id="rename">重命名</button><button id="clone">复制</button><button id="drop">删除标签</button></div>
+ <div id="warning" role="alert" hidden></div>
+ <div id="types" aria-label="属性分类"></div>
+ <section>
+  <aside><div class="line"><h2>设置组</h2><button id="add">＋ 添加</button></div><div id="rules"></div>
+  <p>每组可设置多个属性。同一目标的相同属性以后面的组为准。</p>
+  <details><summary>生效与备份</summary><p>切换标签自动映射。修改数值后按回车或移开焦点。请回到探索地图等待回执，战斗与菜单中暂缓切换。</p><p>当前量只设置一次。关闭或切换时撤回未消耗的设置。若已存档，恢复请使用备份。</p><div id="backup"></div></details>
+  </aside>
+  <article>
+   <div class="line"><h2 id="groupName">选择目标</h2><button id="remove">移除此组</button></div>
+
+   <div id="scope" class="line"><div><button id="one">单个</button><button id="some">指定多个</button><button id="all">全部可调</button></div><input type="search" id="search" placeholder="搜索名称或 ID" aria-label="搜索对象"></div>
+   <div id="filters"><select id="category" aria-label="筛选分类"></select><select id="picker" aria-label="选择对象"></select></div>
+   <div class="line" id="pager" hidden>
+    <button id="prevPage">上一页</button><small id="pageInfo" aria-live="polite"></small><button id="nextPage">下一页</button>
+   </div>
+   <div id="targets"></div>
+   <div id="info"></div><div id="facts"></div><div id="note"></div>
+   <div id="editor"><div class="line fieldsTitle"><h2>调整属性</h2><button id="clear">清空本组数值</button></div>
+   <p id="hint"></p>
+   <div id="fields"></div></div>
+  </article>
+ </section>
+ <footer>仅与本机游戏通信 &nbsp; · &nbsp; 留空沿用游戏值 &nbsp; · &nbsp; 关闭窗口后自动停止</footer>
+</main>
+<script src="/app.js"></script>
+</html>
