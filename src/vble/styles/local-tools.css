@@ -1056,8 +1056,8 @@
   background: var(--lt-md-btn-hover);
 }
 
-.lt-modal-close:focus-visible,
-.lt-version-shot-btn:focus-visible {
+.lt-modal .lt-modal-dialog button.lt-modal-close:focus-visible,
+.lt-modal .lt-modal-dialog button.lt-version-shot-btn:focus-visible {
   outline: 3px solid var(--lt-md-accent);
   outline-offset: 2px;
 }
