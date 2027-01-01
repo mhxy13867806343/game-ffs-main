@@ -72,6 +72,13 @@
             {{ copyAllStatusText }}
           </n-button>
           <router-link
+            to="/vble/local-tools"
+            class="px-3.5 py-2 rounded-full bg-slate-900 border border-cyan-500/60 hover:border-cyan-400 text-xs font-bold text-cyan-300 hover:text-white transition-all flex items-center gap-1.5"
+          >
+            <span>🛠️</span>
+            <span>本地修改器源码与编译</span>
+          </router-link>
+          <router-link
             to="/vble/updates"
             class="px-3.5 py-2 rounded-full bg-slate-900 border border-slate-700 hover:border-cyan-400 text-xs text-gray-300 hover:text-cyan-300 transition-all flex items-center gap-1.5"
           >
