@@ -1,13 +1,15 @@
 <template>
-  <section class="p-4 sm:p-5 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-4" data-extras-section>
-    <div class="flex flex-wrap gap-1.5">
+  <section class="extras-panel p-4 sm:p-5 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-4" data-extras-section aria-label="实用信息扩展面板">
+    <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="实用信息扩展页签">
       <button
         v-for="t in tabs"
         :key="t.key"
         type="button"
+        role="tab"
+        :aria-selected="tab === t.key"
         :aria-pressed="tab === t.key"
-        class="text-xs px-3 py-1.5 rounded-lg border cursor-pointer transition-colors font-semibold"
-        :class="tab === t.key ? 'bg-violet-500/20 border-violet-400/60 text-violet-300' : 'bg-slate-800/60 border-slate-700 text-gray-300 hover:border-violet-500/40'"
+        class="extras-tab-btn text-xs px-3 py-1.5 rounded-lg border cursor-pointer transition-colors font-semibold"
+        :class="tab === t.key ? 'extras-tab-active bg-violet-500/20 border-violet-400/60 text-violet-200' : 'bg-slate-800/60 border-slate-700 text-slate-200 hover:border-violet-500/40'"
         :data-extra-tab="t.key"
         @click="open(t.key)"
       >
@@ -15,8 +17,8 @@
       </button>
     </div>
 
-    <div v-if="state[tab].loading" class="text-xs text-gray-500 py-6 text-center">加载中…</div>
-    <div v-else-if="state[tab].error" class="text-xs text-rose-300 py-4">
+    <div v-if="state[tab].loading" role="status" aria-live="polite" class="extras-muted text-xs text-slate-300 py-6 text-center">加载中…</div>
+    <div v-else-if="state[tab].error" role="alert" class="extras-error text-xs text-rose-300 py-4">
       {{ state[tab].error }}
       <button type="button" class="ml-2 text-cyan-300 bg-transparent border-0 cursor-pointer" @click="load(tab, true)">重试</button>
     </div>
@@ -183,7 +185,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue'
+import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import {
   fetchAlmanac,
   fetchBingWallpaper,
@@ -315,11 +317,17 @@ async function switchHot(p: string) {
   }
 }
 
+let copyTimer: ReturnType<typeof setTimeout> | null = null
+
 async function copy(text: string) {
   try {
     await navigator.clipboard.writeText(text)
     copied.value = true
-    setTimeout(() => (copied.value = false), 1500)
+    if (copyTimer) clearTimeout(copyTimer)
+    copyTimer = setTimeout(() => {
+      copied.value = false
+      copyTimer = null
+    }, 1500)
   } catch {}
 }
 
@@ -333,16 +341,86 @@ function fmtDate(iso: string) {
 onMounted(() => {
   void load('quote')
 })
+
+onBeforeUnmount(() => {
+  if (copyTimer) {
+    clearTimeout(copyTimer)
+    copyTimer = null
+  }
+})
 </script>
 
 <style scoped>
 .xbtn {
-  font-size: 11px;
-  padding: 4px 10px;
+  font-size: 12px;
+  padding: 5px 12px;
   border-radius: 8px;
-  border: 1px solid rgba(139, 92, 246, 0.45);
-  background: rgba(139, 92, 246, 0.15);
-  color: #ddd6fe;
+  border: 1px solid rgba(139, 92, 246, 0.5);
+  background: rgba(139, 92, 246, 0.18);
+  color: #ede9fe;
   cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.xbtn:hover {
+  background: rgba(139, 92, 246, 0.3);
+  border-color: rgba(167, 139, 250, 0.8);
+}
+.extras-tab-btn:focus-visible,
+.xbtn:focus-visible,
+.extras-panel a:focus-visible,
+.extras-panel button:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+@media (pointer: coarse), (max-width: 640px) {
+  .extras-tab-btn,
+  .xbtn {
+    min-height: 38px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+}
+@media (prefers-color-scheme: light) {
+  .extras-panel {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+  .extras-tab-btn {
+    background-color: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+    color: #1e293b !important;
+  }
+  .extras-tab-btn.extras-tab-active {
+    background-color: #5b21b6 !important;
+    border-color: #4c1d95 !important;
+    color: #ffffff !important;
+  }
+  .xbtn {
+    background-color: #f5f3ff !important;
+    border-color: #7c3aed !important;
+    color: #4c1d95 !important;
+  }
+  .xbtn:hover {
+    background-color: #ede9fe !important;
+  }
+  .extras-muted {
+    color: #475569 !important;
+  }
+  .extras-error {
+    color: #b91c1c !important;
+  }
+  .extras-tab-btn:focus-visible,
+  .xbtn:focus-visible,
+  .extras-panel a:focus-visible,
+  .extras-panel button:focus-visible {
+    outline-color: #0369a1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .extras-tab-btn,
+  .xbtn {
+    transition: none !important;
+  }
 }
 </style>
