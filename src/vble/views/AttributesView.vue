@@ -492,10 +492,10 @@
         <div class="lg:col-span-6 space-y-5">
           <!-- 核心战力总评卡 -->
           <div class="p-5 bg-gradient-to-br from-[#1b223d] via-[#121629] to-[#0c101d] rounded-2xl border border-cyan-500/40 shadow-[0_0_25px_rgba(0,243,255,0.15)] relative overflow-hidden">
-            <div class="flex items-center justify-between mb-4">
-              <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="min-w-0">
                 <span class="text-xs text-cyan-300 font-mono">UNCAPPED COMPUTED STATS</span>
-                <h3 class="text-xl font-black text-white flex items-center gap-2 mt-0.5">
+                <h3 class="text-xl font-black text-white flex flex-wrap items-center gap-2 mt-0.5">
                   <span>{{ currentChar?.name }}</span>
                   <span class="text-xs text-amber-400 font-normal">({{ currentJob?.name }}) · Lv.{{ characterLevel }}</span>
                 </h3>
@@ -1435,12 +1435,12 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- 左侧参数调节面板 -->
         <div class="lg:col-span-7 p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-5">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-            <div class="flex items-center gap-2">
-              <span class="text-lg">🎛️</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-lg shrink-0">🎛️</span>
               <h3 class="text-sm font-bold text-white uppercase tracking-wider">量子张量核心拓扑参数</h3>
             </div>
-            <n-tag type="error" size="tiny" round>微积分动态解算</n-tag>
+            <n-tag type="error" size="tiny" round class="shrink-0">微积分动态解算</n-tag>
           </div>
 
           <div class="space-y-4">
@@ -1534,7 +1534,7 @@
         <!-- 右侧实时遥测仪表盘 -->
         <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
           <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-900/90 to-rose-950/40 border border-rose-500/30 space-y-4">
-            <div class="flex items-center justify-between border-b border-rose-500/20 pb-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-rose-500/20 pb-2">
               <h3 class="text-xs font-bold text-rose-300 uppercase tracking-widest flex items-center gap-1.5">
                 <span>📊</span> 实时量子数值遥测 (Telemetry)
               </h3>
@@ -1624,12 +1624,12 @@
 
       <!-- 五阶段量子跃迁推演终端 -->
       <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="text-lg">💻</span>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-lg shrink-0">💻</span>
             <h3 class="text-sm font-bold text-white font-mono uppercase">量子张量推演控制台 (Quantum Transition Terminal)</h3>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <span v-if="isQuantumSimulating" class="text-xs text-rose-400 animate-pulse font-mono">
               STAGE {{ quantumSimStage }}/5 解算中
             </span>
@@ -1638,7 +1638,7 @@
             </span>
             <button :disabled="quantumTerminalLogs.length === 0"
               type="button"
-              class="text-xs text-gray-400 hover:text-white px-2 py-0.5 rounded bg-slate-900 border border-slate-800 cursor-pointer"
+              class="text-xs text-gray-400 hover:text-white px-2 py-0.5 rounded bg-slate-900 border border-slate-800 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               @click="quantumTerminalLogs = []"
             >
               清屏
@@ -2904,10 +2904,16 @@ onMounted(() => {
   }, 50)
 })
 
+let armorPenSimTimer: ReturnType<typeof setInterval> | null = null
+
 onUnmounted(() => {
   if (atbTimer) {
     clearInterval(atbTimer)
     atbTimer = null
+  }
+  if (armorPenSimTimer) {
+    clearInterval(armorPenSimTimer)
+    armorPenSimTimer = null
   }
 })
 
@@ -3762,11 +3768,15 @@ const runArmorPenSimulation = () => {
   isSimulatingArmorPen.value = true
   currentArmorPenSimStage.value = 0
 
-  const interval = setInterval(() => {
+  if (armorPenSimTimer) clearInterval(armorPenSimTimer)
+  armorPenSimTimer = setInterval(() => {
     if (currentArmorPenSimStage.value < armorPenStages.length - 1) {
       currentArmorPenSimStage.value++
     } else {
-      clearInterval(interval)
+      if (armorPenSimTimer) {
+        clearInterval(armorPenSimTimer)
+        armorPenSimTimer = null
+      }
       isSimulatingArmorPen.value = false
       if (message) {
         message.success(`【穿透衰减沙盘】推演成功！英雄综合战力指数：${calculatedArmorMetrics.value.compositeHeroCombatPower}`)

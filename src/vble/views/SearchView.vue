@@ -77,13 +77,13 @@
         </n-input>
 
         <!-- 热门关键词快速填入 -->
-        <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+        <div role="group" aria-label="热门搜索推荐" class="flex flex-wrap items-center justify-center gap-2 text-xs">
           <span class="text-gray-400 font-medium">🔥 热门搜索推荐:</span>
           <button
             v-for="hot in hotKeywords"
             :key="hot"
             type="button"
-            class="px-2.5 py-1 rounded-full bg-slate-800 text-gray-300 border border-slate-700 hover:border-cyan-400 hover:text-cyan-300 transition-all cursor-pointer text-xs"
+            class="search-chip-btn px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-full bg-slate-800 text-gray-300 border border-slate-700 hover:border-cyan-400 hover:text-cyan-300 transition-all cursor-pointer text-xs"
             @click="keyword = hot"
           >
             {{ hot }}
@@ -94,13 +94,13 @@
 
     <!-- 分类过滤与统计导航 -->
     <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-wrap gap-2 items-center justify-between">
-      <div class="flex flex-wrap items-center gap-1.5">
+      <div role="group" aria-label="按分类筛选搜索结果" class="flex flex-wrap items-center gap-1.5">
         <button
           v-for="cat in filterCategories"
           :key="cat.id"
           type="button"
           :aria-pressed="selectedCategory === cat.id"
-          class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1"
+          class="search-cat-btn px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1 cursor-pointer"
           :class="selectedCategory === cat.id ? 'bg-cyan-600 text-white shadow-md' : 'bg-slate-800 text-gray-300 hover:text-white'"
           @click="selectedCategory = cat.id"
         >
@@ -121,32 +121,34 @@
     <!-- 搜索结果网格列表 -->
     <div v-if="filteredResults.length > 0" class="space-y-4">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-      <div
+      <article
         v-for="res in paginatedResults"
         :key="res.key"
-        role="button"
-        tabindex="0"
-        class="p-5 rounded-xl bg-[#0f1422]/90 border border-slate-800 transition-all duration-300 hover:border-cyan-400/50 hover:shadow-[0_0_20px_rgba(6,182,212,0.15)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 flex flex-col justify-between cursor-pointer group"
+        class="p-5 rounded-xl bg-[#0f1422]/90 border border-slate-800 transition-all duration-300 hover:border-cyan-400/50 hover:shadow-[0_0_20px_rgba(6,182,212,0.15)] flex flex-col justify-between cursor-pointer group"
         @click="openItem(res)"
-        @keydown.enter.self.prevent="openItem(res)"
-        @keydown.space.self.prevent="openItem(res)"
       >
         <div class="space-y-3">
           <div class="flex items-start justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="text-2xl">{{ res.icon }}</span>
-              <div>
-                <h3 class="text-base font-bold text-gray-100 group-hover:text-cyan-300 transition-colors">
-                  {{ res.name }}
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-2xl shrink-0" aria-hidden="true">{{ res.icon }}</span>
+              <div class="min-w-0">
+                <h3 class="text-base font-bold text-gray-100 group-hover:text-cyan-300 transition-colors break-words">
+                  <template v-for="(seg, sIdx) in highlightParts(res.name)" :key="sIdx">
+                    <mark v-if="seg.match" class="search-hit-mark">{{ seg.text }}</mark>
+                    <template v-else>{{ seg.text }}</template>
+                  </template>
                 </h3>
-                <span class="text-[11px] text-gray-400 font-mono">{{ res.sourcePath }}</span>
+                <span class="text-[11px] text-gray-400 font-mono break-all">{{ res.sourcePath }}</span>
               </div>
             </div>
-            <n-tag size="tiny" :type="res.tagType">{{ res.categoryName }}</n-tag>
+            <n-tag size="tiny" :type="res.tagType" class="shrink-0">{{ res.categoryName }}</n-tag>
           </div>
 
           <p class="text-xs text-gray-300 line-clamp-3 leading-relaxed">
-            {{ res.desc }}
+            <template v-for="(seg, sIdx) in highlightParts(res.desc)" :key="sIdx">
+              <mark v-if="seg.match" class="search-hit-mark">{{ seg.text }}</mark>
+              <template v-else>{{ seg.text }}</template>
+            </template>
           </p>
 
           <div v-if="res.extra" class="p-2 rounded bg-slate-950/70 border border-slate-850 text-amber-300/90 font-mono text-xs truncate">
@@ -157,7 +159,14 @@
         <div class="mt-3 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-gray-500">
           <span class="min-w-0 break-all">标识: {{ res.key }}</span>
           <span class="flex flex-wrap items-center gap-2 shrink-0">
-            <span class="text-cyan-400 font-medium group-hover:underline">点击展开详情 ➔</span>
+            <button
+              type="button"
+              class="search-detail-btn text-cyan-400 font-medium hover:underline group-hover:underline px-1.5 py-0.5 rounded cursor-pointer bg-transparent border-0"
+              :aria-label="`展开详情：${res.name}`"
+              @click.stop="openItem(res)"
+            >
+              展开详情 ➔
+            </button>
             <router-link
               v-if="res.sourcePath"
               :to="res.sourcePath"
@@ -169,7 +178,7 @@
             </router-link>
           </span>
         </div>
-      </div>
+      </article>
       </div>
 
       <div v-if="filteredResults.length > pageSize" v-search-pagination role="navigation" aria-label="搜索结果分页" class="search-pagination flex justify-center pt-2">
@@ -185,15 +194,26 @@
 
     <!-- 无结果提示 -->
     <div v-else-if="keyword.trim()" role="status" class="search-empty-state text-center py-16 p-8 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3">
-      <div class="text-4xl">🔭</div>
-      <div class="text-base font-bold text-gray-300">未检索到与 “{{ keyword }}” 相关的档案内容</div>
+      <div class="text-4xl" aria-hidden="true">🔭</div>
+      <div v-if="selectedCategory !== 'all' && allIndexedResults.length > 0" class="text-base font-bold text-gray-300">
+        当前分类下未检索到 “{{ keyword }}”，但全部分类中共有 {{ allIndexedResults.length }} 条匹配
+      </div>
+      <div v-else class="text-base font-bold text-gray-300">未检索到与 “{{ keyword }}” 相关的档案内容</div>
       <p class="text-xs text-gray-500 max-w-md mx-auto leading-relaxed">
-        请尝试简化搜索词或选用上方热门词汇。本引擎已支持魔物、地城、神装、职业、角色、召唤兽、载具、支线与调合全域跨表搜索。
+        {{ selectedCategory !== 'all' && allIndexedResults.length > 0
+          ? '你可以直接切换到「全部分类」查看全部匹配条目，或重置检索条件重新搜索。'
+          : '请尝试简化搜索词或选用上方热门词汇。本引擎已支持魔物、地城、神装、职业、角色、召唤兽、载具、支线与调合全域跨表搜索。' }}
       </p>
       <div class="flex flex-wrap justify-center gap-3 pt-2">
         <button
+          v-if="selectedCategory !== 'all' && allIndexedResults.length > 0"
           type="button"
-          class="search-reset-filter px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-600 bg-slate-800 text-cyan-300 hover:border-cyan-400 cursor-pointer"
+          class="px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-semibold border border-cyan-500/60 bg-cyan-600 text-white hover:bg-cyan-500 cursor-pointer"
+          @click="selectedCategory = 'all'"
+        >查看全部分类 ({{ allIndexedResults.length }} 条)</button>
+        <button
+          type="button"
+          class="search-reset-filter px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-semibold border border-slate-600 bg-slate-800 text-cyan-300 hover:border-cyan-400 cursor-pointer"
           @click="resetSearchFilters"
         >重置检索</button>
       </div>
@@ -210,7 +230,7 @@
     <div id="relation-studio" class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#0c1424] via-[#101b30] to-[#0a0f1d] border border-cyan-500/40 shadow-[0_0_30px_rgba(6,182,212,0.18)] space-y-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
         <div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
               CROSS-SYSTEM RELATION MATRIX
             </span>
@@ -536,9 +556,9 @@
 
       <!-- Godot 4.6 LTS 源码展台 (3 Tabs) -->
       <div class="space-y-3 bg-slate-950/70 p-4 sm:p-5 rounded-xl border border-slate-800">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
-          <div>
-            <div class="flex items-center gap-2">
+        <div class="studio-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="text-[10px] font-mono bg-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded border border-cyan-500/30">
                 GODOT 4.6 LTS SEARCH KERNEL
               </span>
@@ -548,7 +568,7 @@
               提供生产级倒排 N-Gram 索引器、图谱语义重排器与微秒级精准召回管线源码。
             </p>
           </div>
-          <div class="src-tabs-row src-btn-tabs flex items-center gap-2">
+          <div class="studio-src-tabs src-tabs-row src-btn-tabs flex items-center gap-2">
             <n-button :aria-pressed="activeSearchCodeTab === codeTab.id"
               v-for="codeTab in searchCodeTabs"
               :key="codeTab.id"
@@ -802,8 +822,8 @@
       <!-- Godot 4.6 LTS 源码展台 (3 Tabs) -->
       <div class="space-y-3 bg-slate-950/70 p-4 sm:p-5 rounded-xl border border-slate-800">
         <div class="studio-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
-          <div>
-            <div class="flex items-center gap-2">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="text-[10px] font-mono bg-teal-500/20 text-teal-300 px-2 py-0.5 rounded border border-teal-500/30">
                 GODOT 4.6 LTS SEARCH ENGINE
               </span>
@@ -1382,6 +1402,19 @@ const pageStartIndex = computed(() =>
 const pageEndIndex = computed(() =>
   Math.min(currentPage.value * pageSize, filteredResults.value.length)
 )
+
+const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+const highlightParts = (text: string): Array<{ text: string; match: boolean }> => {
+  const source = String(text ?? '')
+  const q = keyword.value.trim()
+  if (!q) return [{ text: source, match: false }]
+  const regex = new RegExp(`(${escapeRegExp(q)})`, 'gi')
+  return source
+    .split(regex)
+    .filter(Boolean)
+    .map(part => ({ text: part, match: part.toLowerCase() === q.toLowerCase() }))
+}
 
 const getCategoryCount = (catId: string) => {
   if (catId === 'all') return allIndexedResults.value.length
@@ -2327,14 +2360,39 @@ const copyActiveSemanticCode = () => {
   }
 }
 
-.keyboard-select-card:focus-visible {
+.keyboard-select-card:focus-visible,
+button:focus-visible,
+a[href]:focus-visible,
+:deep(button.n-button:focus-visible),
+:deep(a.n-button:focus-visible),
+:deep(.n-switch[role="switch"]:focus-visible),
+:deep(.n-slider-handle:focus-visible) {
   outline: 2px solid #22d3ee;
   outline-offset: 2px;
 }
 
+.search-hit-mark {
+  background-color: rgba(34, 211, 238, 0.24);
+  color: #e0f2fe;
+  padding: 0 0.125rem;
+  border-radius: 0.2rem;
+}
+
 @media (prefers-color-scheme: light) {
-  .keyboard-select-card:focus-visible {
+  .keyboard-select-card:focus-visible,
+  button:focus-visible,
+  a[href]:focus-visible,
+  :deep(button.n-button:focus-visible),
+  :deep(a.n-button:focus-visible),
+  :deep(.n-switch[role="switch"]:focus-visible),
+  :deep(.n-slider-handle:focus-visible) {
     outline-color: #1d4ed8;
+  }
+
+  .search-hit-mark {
+    background-color: #fef08a;
+    color: #0f172a;
+    -webkit-text-fill-color: #0f172a;
   }
 }
 

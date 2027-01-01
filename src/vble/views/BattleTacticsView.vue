@@ -258,7 +258,7 @@
         </div>
         <div class="p-3 rounded-lg bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol11-boss-turn-table-original>
           <div class="font-bold text-lime-300 text-sm">VOL.11 §8 全域首领基准回合与推荐等级配置表（原文照录）</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="数据表格：VOL.11 §8 全域首领基准回合与推荐等级配置表" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">站点 ID</th><th class="py-1 pr-2">首领名称</th><th class="py-1 pr-2">战斗类别</th><th class="py-1 pr-2">推荐等级</th><th class="py-1 pr-2">基准回合 T_base</th><th class="py-1 pr-2">触发 2 回合硬保底的队伍均等</th><th class="py-1 pr-2">特殊规则备注</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">wing-raptor</td><td class="py-1 pr-2">翼手龙</td><td class="py-1 pr-2">剧情 Boss</td><td class="py-1 pr-2">4</td><td class="py-1 pr-2">12</td><td class="py-1 pr-2">Lv. 19+</td><td class="py-1 pr-2">闭翼回合同样计入总回合</td></tr>
@@ -442,7 +442,7 @@
           </ul>
           <div class="text-gray-400 italic">⚠️ 【战意压迫】队伍等级过高，首领警惕度提升！决战回合削减至 T 回合！</div>
           <div class="font-bold text-amber-200 text-[11px]">§7 验收测试用例矩阵</div>
-          <div class="overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="数据表格：§7 验收测试用例矩阵" class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-[11px]">
               <thead>
                 <tr class="text-amber-200 border-b border-slate-700">
@@ -497,7 +497,7 @@
         <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol11-level-edge-rules>
           <div class="font-bold text-lime-300 text-sm">⏳ VOL.11 §2.2 等级削减实例速查表与 §9 回合计数边界规则（原文展示）</div>
           <div class="font-bold text-lime-200 text-[11px]">等级削减实例速查表（以某基准 Lv.20、初始 15 回合的 Boss 为例）</div>
-          <div class="overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="数据表格：等级削减实例速查表" class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-[11px]">
               <thead>
                 <tr class="text-lime-200 border-b border-slate-700">
@@ -554,7 +554,7 @@
             </table>
           </div>
           <div class="font-bold text-lime-200 text-[11px]">§9 回合计数定义与特殊技能边界规则</div>
-          <div class="overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="数据表格：§9 回合计数定义与特殊技能边界规则" class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-[11px]">
               <thead>
                 <tr class="text-lime-200 border-b border-slate-700">
@@ -686,7 +686,7 @@ static func check_turn_limit_exceeded(current_round: int, max_turns: int, has_al
             <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/BattleTacticsView.vue（boss16BaseTable / computedBoss16Turns / shinryuHardcore3Turn）</li>
           </ul>
           <div class="font-bold text-cyan-100 text-[11px]">10.1 已实现（官网展示）</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="数据表格：VOL.11 10.1 已实现官网展示" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§8 十六首领 k=3、C=2 公式</td><td class="py-1 pr-2">默认平均等级 35；T_limit = max(2, T_base - floor(max(0, AvgLv - RecLv) / 3) * 2)</td><td class="py-1 pr-2">与本节规定的步长 3、每阶扣 2 及硬保底 2 一致，可对上 §2.2 速查表示例（如推荐 20 / 基准 15、队伍 35 时为 5 回合）。默认未开硬核时，可用非吉尔伽美什卡复核同一公式：远古翠绿羽蛇神（推荐 34 / 基准 18）显示 18（越级 1，不足一阶）；古代始祖龙（28 / 22）显示 18；液态火焰（18 / 15）显示 5；翼手龙触到保底 2。滑杆 1～150 是台上范围，且直接当作已向下取整的平均等级，没有 4 人出战槽计算。现于滑杆下方加 4 个出战槽输入（是否编入、等级、开战即 K.O.），「按开战瞬间计算平均等级」只统计编入者（含开战即 K.O.），向下取整后代入滑杆并锁定各首领 T_limit。「龙之力 / 黑之冲击不重算、Quick 不扣回合」只写在公式旁，没有对应推演。§9 的加速与跳跃滞空原没有对应推演。现于同一推演再加：首领下拉、「加速 (Haste)」勾选（只注明提升个人行动频率，不加速全局回合上限流逝）、「龙骑士在当前回合跃起滞空」与两个回合末按钮；在第 T_limit 回合滞空且回合末无其他动作击杀首领时，显示进入第 T_limit+1 回合初先触发超时 Game Over、滞空下坠不再结算。不在第 T_limit 回合的跳跃不推演。现于同一推演加按钮：战斗中饮用「龙之力」（临时 +20 级）或受到「黑之冲击」（等级减半）后，T_limit 仍为开战锁定值；「Quick」额外 2 次自由行动不增加已推进回合数。黑之冲击减半后的取整方式 §9 未写，只显示减半、不取整。公式未写出 9999 上限；在本节基准下也演示不到该上限。吉尔伽美什仍以本节区间为准，不以台上单值改写</td></tr>
@@ -696,7 +696,7 @@ static func check_turn_limit_exceeded(current_round: int, max_turns: int, has_al
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">10.2 未纳入或不得误读</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="数据表格：VOL.11 10.2 未纳入或不得误读" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">普通迷宫宝箱怪全域锁 3 回合、第 4 回合初吞噬</td><td class="py-1 pr-2">§3、TC-06</td><td class="py-1 pr-2">本工坊没有独立的宝箱怪计算器，不得用神龙硬核 3 回合替代。现于超时裁决推演下方加独立宝箱怪推演：举例三类宝箱怪按钮；队伍平均等级滑杆不改变限制回合，恒为 3；「本回合击杀宝箱怪」在第 3 回合判压哨胜利；「进入下一回合」到第 4 回合初仍存活则触发【宝箱合拢·时空吞噬】直接 Game Over；「逃跑指令」显示全局禁用；现于 §2.2 实例表与 §9 原文卡之后按 §2.1 原文加回合参数边界与保底约束，并按 §3 原文加宝箱怪物三回合绝杀规则与超时即死演出</td></tr>
@@ -706,7 +706,7 @@ static func check_turn_limit_exceeded(current_round: int, max_turns: int, has_al
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">10.3 门户展示验收对照</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="数据表格：VOL.11 10.3 门户展示验收对照" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网限回合页签，不是引擎，亦不改写吉尔伽美什区间）</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">TL-PORTAL-01</td><td class="py-1 pr-2">各 ID 的推荐等级 / 基准回合多数可对上 §8</td><td class="py-1 pr-2">预览卡均在；吉尔伽美什仍以本节区间为准，不以台上单值替代</td></tr>
@@ -1025,7 +1025,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
           <div class="text-gray-300">§3.1 发起方：由当前战场中的首领怪、精英怪或指定主脑怪物代表敌方阵营发起。</div>
           <div class="text-gray-300">§3.1 交互界面：战斗进入瞬时决断状态，时间轴冻结；屏幕正上方呈现怪物的冷酷质问对白，下方呈现 4 个独立选择支。选项结构：严格为 4 个选项，其中仅有 1 个正确选项，其余 3 个为错误/陷阱选项。题目范畴：涵盖世界观历史、古代晶石法则、怪物生理弱点、逻辑哲学诡辩或两难决断。</div>
           <div class="text-gray-300">§3.2 如果玩家选中 3 个错误选项之一，立即面临惨烈的多重惩罚组合，由系统根据怪物属性与当前战局严重程度执行判决：</div>
-          <div class="overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="数据表格：§3.2 错误选项惩罚组合" class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-[11px]">
               <thead>
                 <tr class="text-rose-200 border-b border-slate-700">
@@ -1131,7 +1131,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
     ExecTween --&gt; MotionDetails["1. 快速后撤：耗时 0.08~0.12s, EASE_OUT&lt;br/&gt;2. 滞空瞬停：短暂微停留 0.05s&lt;br/&gt;3. 平滑归位：耗时 0.15~0.18s, EASE_IN_OUT 归位至 RestPosition"]</pre>
           <div class="text-[10px] text-gray-500">上方为流程图的 mermaid 源码照录。</div>
           <div class="text-gray-300">#### 精确坐标位移对照表：</div>
-          <div class="overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="数据表格：精确坐标位移对照表" class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-[11px]">
               <thead>
                 <tr class="text-sky-200 border-b border-slate-700">
@@ -1252,7 +1252,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
           <div class="text-gray-400 italic">合同边界声明</div>
           <div class="text-gray-400 italic">本附录严格依据文首《2026-10-11 已授权首批实现口径》整理结构化速查表，不新增未授权场景、不改写既有来源身份与 17 项事实或抗性。四色软泥条目与其余规划未实装题库仍属后续设计 backlog，不参与生产处罚。</div>
           <div class="font-bold text-cyan-100 text-[11px]">9.1 突发问答 / 猜拳事件双场景实装参数对照表</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="数据表格：9.1 突发问答与猜拳事件双场景实装参数对照表" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">维度</th><th class="py-1 pr-2">普通地图首发：古王陵 (old_kingdom_tomb)</th><th class="py-1 pr-2">显式非波次剧情白名单：第 28 章神将左右卫 (divine_generals)</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">场景与篇章绑定</td><td class="py-1 pr-2">old_kingdom_tomb 普通可见/随机遭遇；产品第 19–20 章起（运行时篇章 ID 不等同产品章号）</td><td class="py-1 pr-2">divine_generals / empire_capital / ch11_finale_one 显式非波次剧情战</td></tr>
@@ -1262,7 +1262,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">战斗连续性与结算收尾</td><td class="py-1 pr-2">题库保留外部常识并在答题前明确标注；规划未实装题不参与生产处罚</td><td class="py-1 pr-2">高级代价和真实处罚结果均可见；正常全灭走既有 GameOver，胜利/奖励/剧情返图只沿原路径执行一次</td></tr>
             </tbody></table></div>
           <div class="font-bold text-cyan-100 text-[11px]">9.2 首发软泥三来源 (ff1_pr_027 / 029 / 044) 物理穿透与专属法术合同表</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="数据表格：9.2 首发软泥三来源物理穿透与专属法术合同表" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">来源 ID</th><th class="py-1 pr-2">正式名称</th><th class="py-1 pr-2">有效物理攻击穿透阈值公式</th><th class="py-1 pr-2">未达阈值物理命中率</th><th class="py-1 pr-2">失明 / 必中交互规则</th><th class="py-1 pr-2">专属弱点倍率提升法术 (magic_id)</th><th class="py-1 pr-2">来源弱点匹配与最终倍率规则</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ff1_pr_027</td><td class="py-1 pr-2">绿软泥</td><td class="py-1 pr-2">attack + attack_bonus + hero_stat_bonus("attack") ≥ 320</td><td class="py-1 pr-2">1%（99% 触发胶质滑移 MISS）</td><td class="py-1 pr-2">1. 失明先判<br/>2. 瞄准/必中仅免除失明，不能绕过胶质滑移<br/>3. 技能倍率不影响 320 阈值<br/>4. 非软泥及达到阈值者不新增该抽签</td><td class="py-1 pr-2">fire、hail、fira</td><td class="py-1 pr-2">弱火、冰；仅当正确 magic_id、属性、该来源弱点与当前弱点倍率同时匹配时，最终弱点倍率直接提高至 3.0（不是原 2 倍再乘成 6 倍；已有更高倍率保留）</td></tr>
@@ -1289,7 +1289,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/BattleTacticsView.vue（slime3Contracts / slimeTestAttack）</li>
           </ul>
           <div class="font-bold text-cyan-100 text-[11px]">10.1 已实现（官网展示）</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="数据表格：VOL.12 10.1 已实现官网展示" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">9.2 三来源与 320 阈值</td><td class="py-1 pr-2">默认有效攻击 280，显示「未达 320：99% 胶质滑移 MISS / 命中率 1%」；&gt;= 320 显示「已破阈值」。三张卡为 ff1_pr_027 绿软泥、029 灰软泥、044 黄果冻，专属法术 ID 与弱点（火冰 / 雷 / 火冰）可对上</td><td class="py-1 pr-2">滑杆 50～500（步进 5）是台上范围。达标后文案写作「100%常规」，容易读成必中。§5.2 公式在达标时写命中率 1.0，而文首授权与 9.2 写「达到阈值不新增该抽签」（改走常规命中，失明等仍可 MISS）。两处口径未完全同一，本批不裁定，也<strong class="text-gray-100">不能</strong>把必中写成合同。失明先判、必中不能绕过胶质滑移、四条件同时匹配才把倍率提到 3.0（不是 2×3=6）均未做成交互。现于三张软泥卡下方加推演：勾选「施术者失明」「瞄准 / 必中」「目标为非软泥」，失明且未瞄准时先判失明挥空；瞄准免除失明后，软泥未达 320 仍按命中率 1% 胶质滑移，必中不能绕过；非软泥或已达 320 不新增该抽签。另选目标与 magic_id，并勾选属性匹配、当前弱点倍率匹配、已有更高倍率：四条件同时匹配时显示最终倍率提高至 3.0（不是原 2 倍再乘成 6 倍），已有更高倍率则保留；否则保持原合同</td></tr>
@@ -1298,7 +1298,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">10.2 未纳入或不得误读</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="数据表格：VOL.12 10.2 未纳入或不得误读" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">黑/黄/红/紫四色软泥谱系</td><td class="py-1 pr-2">§5.1</td><td class="py-1 pr-2">首发只覆盖三个来源 ID，不覆盖四色规划条目。现于 VOL.12 页签末尾按 §2.1 / §2.2、§4.1 / §4.2、§5.1～§5.3 原文加章节准入与场景白名单、生死猜拳规则与胜负结算、四色软泥谱系说明卡；问答题目与选项不补写。另于四色软泥卡之后按 §3.1 / §3.2 原文加四选一问答规则与六行严厉惩罚决算矩阵、战斗不强制终止保护原则；问答题目与选项仍不补写，不做问答交互；软泥谱系摘录卡之后按 §5 原文照录四色软泥谱系、§5.2 物理 99% 未命中判定（命中率公式按原文分段改写为两行）与 §5.3 特种属性魔法克制</td></tr>
@@ -1306,7 +1306,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">10.3 门户展示验收对照</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="数据表格：VOL.12 10.3 门户展示验收对照" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网软泥/场景页签，不是引擎，亦不裁定达标后必中与否）</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">EVT-PORTAL-01</td><td class="py-1 pr-2">三来源与 320 阈值标签可对上 9.2</td><td class="py-1 pr-2">默认有效攻击 280（滑杆 50～500、步进 5）显示未达阈值、命中率 1%；调到 320 显示台上「已破阈值 / 100%常规」标签。三个来源 ID 可见。分界按 9.2「达标后不再套用胶质抽签」阅读，不以「100%常规」改写合同</td></tr>
@@ -3493,9 +3493,9 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
       <!-- Godot 4.6 LTS 实机驱动源码展台 -->
       <div class="bg-slate-900/80 p-4 sm:p-5 rounded-xl border border-slate-800 space-y-3 relative z-10">
         <div class="studio-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
             <span class="text-sm font-bold text-gray-200">Godot 4.6 LTS 实机引擎源码架构展台</span>
-            <n-tag size="tiny" type="warning" round>RefCounted 零开销架构</n-tag>
+            <n-tag size="tiny" type="warning" round class="shrink-0">RefCounted 零开销架构</n-tag>
           </div>
           <div class="studio-src-tabs src-tabs-row flex items-center gap-2">
             <div role="group" aria-label="ATB 帧数对齐源码" class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
@@ -5530,9 +5530,15 @@ const copyAtbFrameCode = () => {
   }
 }
 
+let omniAtbSimTimer: ReturnType<typeof setInterval> | null = null
+
 onUnmounted(() => {
   if (atbTimer) clearInterval(atbTimer)
   if (microAtbTimer) clearInterval(microAtbTimer)
+  if (omniAtbSimTimer) {
+    clearInterval(omniAtbSimTimer)
+    omniAtbSimTimer = null
+  }
 })
 
 // ==========================================
@@ -5657,15 +5663,19 @@ const runOmniAtbSynergySimulation = () => {
     { p: 100, step: 'ATB 阵形推演圆满收敛，战术宗师认证证书签发！', log: `连携秒伤: ${theoreticalComboDps.value.toLocaleString()}，破防耗时: ${staggerBreakDurationSec.value}s，认证: ${omniAtbTierBadge.value}。` }
   ]
 
+  if (omniAtbSimTimer) clearInterval(omniAtbSimTimer)
   let idx = 0
-  const interval = setInterval(() => {
+  omniAtbSimTimer = setInterval(() => {
     if (idx < steps.length) {
       omniAtbSimProgress.value = steps[idx].p
       omniAtbSimStep.value = steps[idx].step
       omniAtbLogs.value.push(steps[idx].log)
       idx++
     } else {
-      clearInterval(interval)
+      if (omniAtbSimTimer) {
+        clearInterval(omniAtbSimTimer)
+        omniAtbSimTimer = null
+      }
       isOmniAtbSimulating.value = false
       if (message) message.success('全息 ATB 极意阵形战术沙盘推演圆满完成！')
     }
@@ -6256,6 +6266,9 @@ const slime3Contracts = [
 <style scoped>
 .miss12-float { animation: miss12Float 1s ease-out forwards; }
 @keyframes miss12Float { from { transform: translate(-50%, 10px); opacity: 1; } to { transform: translate(-30%, -22px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .miss12-float { animation: none; }
+}
 /* 移动端：多列表格保持列宽并在容器内横向滚动，避免列被挤窄 */
 @media (max-width: 767px) {
   .overflow-x-auto > table:has(tr > :nth-child(3)),
@@ -6366,7 +6379,8 @@ const slime3Contracts = [
   }
   .spec-src-title > span {
     max-width: 100%;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 
