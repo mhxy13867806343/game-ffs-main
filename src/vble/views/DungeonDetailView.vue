@@ -70,13 +70,13 @@
           <div class="p-5 rounded-xl bg-slate-950/80 border border-slate-700 space-y-3 min-w-[220px] shrink-0" data-detail-summary>
             <div>
               <div class="text-xs text-slate-400">核心机制 / 地貌</div>
-              <div class="text-sm text-cyan-200 mt-0.5 leading-relaxed">
+              <div class="text-sm text-cyan-200 mt-0.5 leading-relaxed detail-summary-balance">
                 {{ dungeon.features || '未收录' }}
               </div>
             </div>
             <div class="border-t border-slate-800 pt-2">
               <div class="text-xs text-slate-400">出没魔物</div>
-              <div class="text-sm text-rose-300 mt-0.5 leading-relaxed">
+              <div class="text-sm text-rose-300 mt-0.5 leading-relaxed detail-summary-balance">
                 {{ dungeon.monsters || '未收录' }}
               </div>
             </div>
@@ -202,6 +202,10 @@ const nearbyProgression = computed<{ id: string; name: string; tier?: string }[]
 </script>
 
 <style scoped>
+/* 概览面板文字换行时均衡各行长度，避免末行只剩一个字（如 375px 与桌面端 320px 面板下的「…世界分裂裂痕」） */
+.dungeon-detail-page [data-detail-summary] .detail-summary-balance {
+  text-wrap: balance;
+}
 /* 390px 等窄屏：第二个分隔斜杠「/」与当前条目名称绑定为一组，避免换行时斜杠单独落在行首或长标题溢出卡片右侧 */
 .detail-breadcrumb-current {
   max-width: 100%;
