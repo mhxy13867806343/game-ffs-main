@@ -30,17 +30,17 @@
         <h3 class="text-base font-bold text-white group-hover:text-blue-400 transition-colors truncate">
           {{ game.title }}
         </h3>
-        <p class="text-xs text-gray-400 mt-1 line-clamp-1">
+        <p class="home-portal-card-subtitle text-xs text-slate-300 mt-1 line-clamp-1">
           {{ game.subtitle }}
         </p>
       </div>
 
       <!-- 底部简洁进入提示 -->
-      <div class="mt-4 pt-3 border-t border-[#1a2334] flex items-center justify-between">
-        <span class="text-xs text-blue-400 font-medium group-hover:translate-x-1 transition-transform flex items-center gap-1">
-          进入游戏 <span>→</span>
+      <div class="home-portal-card-footer mt-4 pt-3 border-t border-[#1a2334] flex items-center justify-between gap-2">
+        <span class="home-portal-card-cta text-xs text-sky-300 font-medium group-hover:translate-x-1 transition-transform flex items-center gap-1">
+          进入游戏 <span aria-hidden="true">→</span>
         </span>
-        <span class="text-[11px] text-gray-500 group-hover:text-gray-300 transition-colors">
+        <span class="home-portal-card-meta text-[11px] text-slate-300 group-hover:text-white transition-colors">
           点击进入
         </span>
       </div>
@@ -61,7 +61,7 @@ const router = useRouter()
 function goToGame() {
   if (props.game.path) {
     if (props.game.path.startsWith('http')) {
-      window.open(props.game.path, '_blank')
+      window.open(props.game.path, '_blank', 'noopener,noreferrer')
     } else {
       router.push(props.game.path)
     }
@@ -79,9 +79,24 @@ function goToGame() {
     outline-color: #0369a1;
   }
   .home-portal-card-badge {
-    background-color: rgba(15, 23, 42, 0.86) !important;
+    background-color: rgba(15, 23, 42, 0.88) !important;
     color: #f8fafc !important;
     border-color: rgba(255, 255, 255, 0.24) !important;
+  }
+  .home-portal-card-subtitle,
+  .home-portal-card-meta {
+    color: #334155 !important;
+  }
+  .home-portal-card-cta {
+    color: #1d4ed8 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-portal-card,
+  .home-portal-card img,
+  .home-portal-card-cta {
+    transition: none !important;
+    transform: none !important;
   }
 }
 </style>

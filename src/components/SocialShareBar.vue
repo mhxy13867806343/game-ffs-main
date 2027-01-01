@@ -506,19 +506,23 @@ function scheduleFloatingShare() {
 }
 
 function onShareKeydown(e: KeyboardEvent) {
-  if (props.mode === 'floating' && e.key === 'Escape' && isOpen.value) {
-    isOpen.value = false
+  if (e.key !== 'Escape') return
+  if (showWechatQr.value) {
     showWechatQr.value = false
+    return
+  }
+  if (props.mode === 'floating' && isOpen.value) {
+    isOpen.value = false
     floatingRef.value?.querySelector<HTMLElement>('.share-fab-trigger')?.focus()
   }
 }
 
 onMounted(() => {
   generateWechatQr()
+  window.addEventListener('keydown', onShareKeydown)
   if (props.mode === 'floating') {
     window.addEventListener('scroll', scheduleFloatingShare, { passive: true, capture: true })
     window.addEventListener('resize', scheduleFloatingShare)
-    window.addEventListener('keydown', onShareKeydown)
     shareObserver = new MutationObserver(scheduleFloatingShare)
     shareObserver.observe(document.body, { childList: true, subtree: true })
     scheduleFloatingShare()
@@ -747,9 +751,41 @@ watch(
   }
 }
 
-.share-fab-trigger:focus-visible {
-  outline: 3px solid #0e7490;
-  outline-offset: 3px;
+.share-fab-trigger:focus-visible,
+:deep(.social-share-icon:focus-visible),
+.social-share-inline button:focus-visible,
+.share-floating-panel button:focus-visible {
+  outline: 3px solid #38bdf8;
+  outline-offset: 2px;
+}
+@media (prefers-color-scheme: light) {
+  .share-fab-trigger:focus-visible,
+  :deep(.social-share-icon:focus-visible),
+  .social-share-inline button:focus-visible,
+  .share-floating-panel button:focus-visible {
+    outline-color: #0369a1;
+  }
+  .share-floating-panel {
+    background-color: rgba(255, 255, 255, 0.98) !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16) !important;
+  }
+  .wechat-popover {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .share-slide-enter-active,
+  .share-slide-leave-active,
+  .animate-fade-in,
+  :deep(.social-share-icon) {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
 }
 
 /* 矮屏：微信二维码放入面板内，面板可滚动，避免二维码超出视口顶部 */

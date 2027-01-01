@@ -8,6 +8,7 @@ import { useDialog } from 'naive-ui'
 import { createVersionPolling, type VersionPolling } from 'version-polling'
 
 let poller: VersionPolling | null = null
+let activeDialog: ReturnType<ReturnType<typeof useDialog>['info']> | null = null
 const dialog = useDialog()
 
 // 计算精确的 index.html 绝对路径，消除 GitHub Pages 路由下的 301 重定向隐患
@@ -20,9 +21,10 @@ const getHtmlFileUrl = () => {
   return `${origin}${pathname}index.html`
 }
 
-// 弹出版本更新对话框
+// 弹出版本更新对话框（防止焦点切换或重复轮询叠加多个弹窗）
 const showUpdateDialog = (onRefresh?: () => void, onCancel?: () => void) => {
-  dialog.info({
+  if (activeDialog) return
+  activeDialog = dialog.info({
     title: '🚀 发现新版本更新',
     content: '检测到《光之战士：时空裂隙》官方系统与文档已部署最新发布版本。为了确保所有数值模拟器、风土地图与数据正常运作，建议立即刷新页面。',
     positiveText: '立即刷新',
@@ -30,6 +32,7 @@ const showUpdateDialog = (onRefresh?: () => void, onCancel?: () => void) => {
     closable: true,
     maskClosable: false,
     onPositiveClick: () => {
+      activeDialog = null
       if (onRefresh) {
         onRefresh()
       } else {
@@ -37,9 +40,11 @@ const showUpdateDialog = (onRefresh?: () => void, onCancel?: () => void) => {
       }
     },
     onNegativeClick: () => {
+      activeDialog = null
       if (onCancel) onCancel()
     },
     onClose: () => {
+      activeDialog = null
       if (onCancel) onCancel()
     }
   })
@@ -86,6 +91,10 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  if (activeDialog) {
+    activeDialog.destroy()
+    activeDialog = null
+  }
   if (poller) {
     poller.stop()
     poller = null

@@ -19,7 +19,7 @@
         <n-tag v-if="item.rank" type="error" size="small">{{ item.rank }}</n-tag>
       </div>
 
-      <p v-if="item.desc || item.summary" class="text-sm text-gray-300 mb-4">
+      <p v-if="item.desc || item.summary" class="global-detail-desc text-sm text-slate-200 mb-4">
         {{ item.desc || item.summary }}
       </p>
 
@@ -50,12 +50,12 @@
         </n-descriptions-item>
       </n-descriptions>
 
-      <div v-if="item.lore" class="mt-3 px-3 py-2 rounded-md bg-black/40 text-gray-400 italic text-xs border-l-3 border-amber-400">
+      <div v-if="item.lore" class="global-detail-lore mt-3 px-3 py-2 rounded-md bg-black/40 text-slate-200 italic text-xs border-l-3 border-amber-400">
         “{{ item.lore }}”
       </div>
     </div>
     <template #footer>
-      <div class="flex justify-end gap-2">
+      <div class="global-detail-footer flex flex-wrap justify-end gap-2">
         <n-button size="small" class="global-detail-close" @click="gameStore.closeDetail">关闭</n-button>
         <n-button size="small" type="primary" class="global-detail-search" @click="navigateToSearch">
           在全能资料库检索相似项
@@ -85,7 +85,30 @@ const navigateToSearch = () => {
 </script>
 
 <style scoped>
+.global-detail-close:focus-visible,
+.global-detail-search:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+@media (pointer: coarse), (max-width: 640px) {
+  .global-detail-close,
+  .global-detail-search {
+    min-height: 40px;
+  }
+}
 @media (prefers-color-scheme: light) {
+  .global-detail-desc {
+    color: #1e293b !important;
+  }
+  .global-detail-lore {
+    background-color: #f8fafc !important;
+    color: #334155 !important;
+    border-left-color: #b45309 !important;
+  }
+  .global-detail-close:focus-visible,
+  .global-detail-search:focus-visible {
+    outline-color: #0369a1;
+  }
   .global-detail-close,
   .global-detail-close :deep(.n-button__content) {
     color: #1e40af !important;
