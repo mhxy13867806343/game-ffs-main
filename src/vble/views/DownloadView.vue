@@ -73,9 +73,9 @@
           </n-button>
           <router-link
             to="/vble/local-tools"
-            class="px-3.5 py-2 rounded-full bg-slate-900 border border-cyan-500/60 hover:border-cyan-400 text-xs font-bold text-cyan-300 hover:text-white transition-all flex items-center gap-1.5"
+            class="download-local-tools-link px-3.5 py-2 rounded-full bg-slate-900 border border-cyan-500/60 hover:border-cyan-400 text-xs font-bold text-cyan-300 hover:text-white transition-all flex items-center gap-1.5"
           >
-            <span>🛠️</span>
+            <span aria-hidden="true">🛠️</span>
             <span>本地修改器源码与编译</span>
           </router-link>
           <router-link
@@ -3112,6 +3112,30 @@ const copyDistScript = () => {
 </script>
 
 <style scoped>
+.download-page .download-local-tools-link {
+  box-sizing: border-box;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  justify-content: center;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.download-page .download-local-tools-link:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+@media (prefers-color-scheme: light) {
+  html .download-page .download-local-tools-link,
+  html .download-page .download-local-tools-link:hover {
+    border-color: #0e7490 !important;
+  }
+  .download-page .download-local-tools-link:focus-visible {
+    outline-color: #0369a1;
+  }
+}
+
 .text-glow-amber {
   text-shadow: 0 0 25px rgba(245, 158, 11, 0.45);
 }
@@ -3125,8 +3149,8 @@ const copyDistScript = () => {
   box-shadow: 0 10px 30px -10px rgba(0, 243, 255, 0.15);
 }
 
-/* lg 横排起：顶部 5 个快捷按钮组 shrink-0 不收缩，1024px 等宽度下「更新日志」被挤出视口右侧；允许按钮组收缩并换行 */
-@media (min-width: 1024px) and (max-width: 1365px) {
+/* 所有 lg 及以上桌面宽度：允许顶部快捷按钮组收缩并换行，避免挤压左侧标题区或挤出容器 */
+@media (min-width: 1024px) {
   .download-quick-actions {
     flex-shrink: 1;
     min-width: 0;
