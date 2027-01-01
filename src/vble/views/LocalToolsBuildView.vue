@@ -6,7 +6,7 @@
       <span class="lt-crumb-sep" aria-hidden="true">/</span>
       <router-link to="/vble/modifier" class="lt-crumb-link">属性修改器</router-link>
       <span class="lt-crumb-sep" aria-hidden="true">/</span>
-      <span class="lt-crumb-current">本地修改器源码与自行编译指南</span>
+      <span class="lt-crumb-current" aria-current="page">本地修改器源码与自行编译指南</span>
     </nav>
 
     <!-- 顶部英雄横幅 -->
@@ -57,6 +57,7 @@
           <a
             :href="ddsZipUrl"
             download="dev-data-studio-src.zip"
+            aria-label="下载源码 ZIP：dev-data-studio-src.zip"
             class="lt-btn lt-btn-outline"
           >
             下载源码 ZIP
@@ -84,6 +85,7 @@
           <a
             :href="acZipUrl"
             download="attribute-controller-src.zip"
+            aria-label="下载源码 ZIP：attribute-controller-src.zip"
             class="lt-btn lt-btn-outline"
           >
             下载源码 ZIP
@@ -129,8 +131,9 @@
 
     <!-- 面板 1：dev_data_studio -->
     <section
-      v-if="activeTool === 'dev_data_studio'"
+      v-show="activeTool === 'dev_data_studio'"
       id="lt-panel-dev_data_studio"
+      tabindex="0"
       role="tabpanel"
       aria-labelledby="lt-tab-dev_data_studio"
       class="lt-panel"
@@ -173,66 +176,70 @@
 
         <div class="lt-cmd-card">
           <div class="lt-cmd-head">
-            <span class="lt-cmd-label">Windows（PowerShell）一行下载并编译 .exe</span>
+            <span id="lt-label-dds-win-one" class="lt-cmd-label">Windows（PowerShell）一行下载并编译 .exe</span>
             <button
               type="button"
-              class="lt-copy-btn"
+              id="lt-copy-dds-win-one" class="lt-copy-btn" aria-describedby="lt-label-dds-win-one"
               @click="copyCmd('dds-win-one', cmds.ddsWinOne)"
             >
-              {{ copiedKey === 'dds-win-one' ? '已复制' : '一键复制' }}
+              {{ copiedKey === 'dds-win-one' ? '已复制' : failedKey === 'dds-win-one' ? '复制失败' : '一键复制' }}
             </button>
           </div>
-          <pre class="lt-pre"><code>{{ cmds.ddsWinOne }}</code></pre>
+          <pre id="lt-code-dds-win-one" class="lt-pre" tabindex="0" role="region" aria-labelledby="lt-label-dds-win-one"><code>{{ cmds.ddsWinOne }}</code></pre>
+          <p v-if="failedKey === 'dds-win-one'" class="lt-copy-error">复制失败，请手动选中代码块复制</p>
         </div>
 
         <div class="lt-cmd-card">
           <div class="lt-cmd-head">
-            <span class="lt-cmd-label">macOS（Terminal / zsh）一行下载并编译 .app / .dmg</span>
+            <span id="lt-label-dds-mac-one" class="lt-cmd-label">macOS（Terminal / zsh）一行下载并编译 .app / .dmg</span>
             <button
               type="button"
-              class="lt-copy-btn"
+              id="lt-copy-dds-mac-one" class="lt-copy-btn" aria-describedby="lt-label-dds-mac-one"
               @click="copyCmd('dds-mac-one', cmds.ddsMacOne)"
             >
-              {{ copiedKey === 'dds-mac-one' ? '已复制' : '一键复制' }}
+              {{ copiedKey === 'dds-mac-one' ? '已复制' : failedKey === 'dds-mac-one' ? '复制失败' : '一键复制' }}
             </button>
           </div>
-          <pre class="lt-pre"><code>{{ cmds.ddsMacOne }}</code></pre>
+          <pre id="lt-code-dds-mac-one" class="lt-pre" tabindex="0" role="region" aria-labelledby="lt-label-dds-mac-one"><code>{{ cmds.ddsMacOne }}</code></pre>
+          <p v-if="failedKey === 'dds-mac-one'" class="lt-copy-error">复制失败，请手动选中代码块复制</p>
         </div>
       </div>
 
       <div class="lt-section-box">
         <h2 class="lt-section-title">3. 分步自行编译命令（已手动下载源码包时）</h2>
         <p class="lt-section-lead">
-          如果你已通过上方按钮下载并解压了 <code>dev-data-studio-src.zip</code>，进入解压后的 <code>dev_data_studio</code> 目录后按系统执行对应步骤：
+          如果你已通过上方按钮下载并解压了 <code>dev-data-studio-src.zip</code>，在包含 <code>dev_data_studio</code> 目录的解压位置，按系统执行对应步骤：
         </p>
 
         <div class="lt-cmd-grid">
           <div class="lt-cmd-card">
             <div class="lt-cmd-head">
-              <span class="lt-cmd-label">Windows（PowerShell）分步编译</span>
+              <span id="lt-label-dds-win-step" class="lt-cmd-label">Windows（PowerShell）分步编译</span>
               <button
                 type="button"
-                class="lt-copy-btn"
+                id="lt-copy-dds-win-step" class="lt-copy-btn" aria-describedby="lt-label-dds-win-step"
                 @click="copyCmd('dds-win-step', cmds.ddsWinStep)"
               >
-                {{ copiedKey === 'dds-win-step' ? '已复制' : '一键复制' }}
+                {{ copiedKey === 'dds-win-step' ? '已复制' : failedKey === 'dds-win-step' ? '复制失败' : '一键复制' }}
               </button>
             </div>
-            <pre class="lt-pre"><code>{{ cmds.ddsWinStep }}</code></pre>
+            <pre id="lt-code-dds-win-step" class="lt-pre" tabindex="0" role="region" aria-labelledby="lt-label-dds-win-step"><code>{{ cmds.ddsWinStep }}</code></pre>
+            <p v-if="failedKey === 'dds-win-step'" class="lt-copy-error">复制失败，请手动选中代码块复制</p>
           </div>
 
           <div class="lt-cmd-card">
             <div class="lt-cmd-head">
-              <span class="lt-cmd-label">macOS（Terminal / zsh）分步编译</span>
+              <span id="lt-label-dds-mac-step" class="lt-cmd-label">macOS（Terminal / zsh）分步编译</span>
               <button
                 type="button"
-                class="lt-copy-btn"
+                id="lt-copy-dds-mac-step" class="lt-copy-btn" aria-describedby="lt-label-dds-mac-step"
                 @click="copyCmd('dds-mac-step', cmds.ddsMacStep)"
               >
-                {{ copiedKey === 'dds-mac-step' ? '已复制' : '一键复制' }}
+                {{ copiedKey === 'dds-mac-step' ? '已复制' : failedKey === 'dds-mac-step' ? '复制失败' : '一键复制' }}
               </button>
             </div>
-            <pre class="lt-pre"><code>{{ cmds.ddsMacStep }}</code></pre>
+            <pre id="lt-code-dds-mac-step" class="lt-pre" tabindex="0" role="region" aria-labelledby="lt-label-dds-mac-step"><code>{{ cmds.ddsMacStep }}</code></pre>
+            <p v-if="failedKey === 'dds-mac-step'" class="lt-copy-error">复制失败，请手动选中代码块复制</p>
           </div>
         </div>
       </div>
@@ -292,8 +299,9 @@
 
     <!-- 面板 2：attribute_controller -->
     <section
-      v-else
+      v-show="activeTool === 'attribute_controller'"
       id="lt-panel-attribute_controller"
+      tabindex="0"
       role="tabpanel"
       aria-labelledby="lt-tab-attribute_controller"
       class="lt-panel"
@@ -336,66 +344,70 @@
 
         <div class="lt-cmd-card">
           <div class="lt-cmd-head">
-            <span class="lt-cmd-label">Windows（PowerShell）一行下载并编译 AttributeController.exe</span>
+            <span id="lt-label-ac-win-one" class="lt-cmd-label">Windows（PowerShell）一行下载并编译 AttributeController.exe</span>
             <button
               type="button"
-              class="lt-copy-btn"
+              id="lt-copy-ac-win-one" class="lt-copy-btn" aria-describedby="lt-label-ac-win-one"
               @click="copyCmd('ac-win-one', cmds.acWinOne)"
             >
-              {{ copiedKey === 'ac-win-one' ? '已复制' : '一键复制' }}
+              {{ copiedKey === 'ac-win-one' ? '已复制' : failedKey === 'ac-win-one' ? '复制失败' : '一键复制' }}
             </button>
           </div>
-          <pre class="lt-pre"><code>{{ cmds.acWinOne }}</code></pre>
+          <pre id="lt-code-ac-win-one" class="lt-pre" tabindex="0" role="region" aria-labelledby="lt-label-ac-win-one"><code>{{ cmds.acWinOne }}</code></pre>
+          <p v-if="failedKey === 'ac-win-one'" class="lt-copy-error">复制失败，请手动选中代码块复制</p>
         </div>
 
         <div class="lt-cmd-card">
           <div class="lt-cmd-head">
-            <span class="lt-cmd-label">macOS（Terminal / zsh）一行下载并编译 AttributeController</span>
+            <span id="lt-label-ac-mac-one" class="lt-cmd-label">macOS（Terminal / zsh）一行下载并编译 AttributeController</span>
             <button
               type="button"
-              class="lt-copy-btn"
+              id="lt-copy-ac-mac-one" class="lt-copy-btn" aria-describedby="lt-label-ac-mac-one"
               @click="copyCmd('ac-mac-one', cmds.acMacOne)"
             >
-              {{ copiedKey === 'ac-mac-one' ? '已复制' : '一键复制' }}
+              {{ copiedKey === 'ac-mac-one' ? '已复制' : failedKey === 'ac-mac-one' ? '复制失败' : '一键复制' }}
             </button>
           </div>
-          <pre class="lt-pre"><code>{{ cmds.acMacOne }}</code></pre>
+          <pre id="lt-code-ac-mac-one" class="lt-pre" tabindex="0" role="region" aria-labelledby="lt-label-ac-mac-one"><code>{{ cmds.acMacOne }}</code></pre>
+          <p v-if="failedKey === 'ac-mac-one'" class="lt-copy-error">复制失败，请手动选中代码块复制</p>
         </div>
       </div>
 
       <div class="lt-section-box">
         <h2 class="lt-section-title">3. 分步自行编译命令（含交叉编译）</h2>
         <p class="lt-section-lead">
-          解压 <code>attribute-controller-src.zip</code> 并进入 <code>attribute_controller</code> 目录后执行：
+          解压 <code>attribute-controller-src.zip</code> 后，在包含 <code>attribute_controller</code> 目录的解压位置执行：
         </p>
 
         <div class="lt-cmd-grid">
           <div class="lt-cmd-card">
             <div class="lt-cmd-head">
-              <span class="lt-cmd-label">Windows（PowerShell）分步编译</span>
+              <span id="lt-label-ac-win-step" class="lt-cmd-label">Windows（PowerShell）分步编译</span>
               <button
                 type="button"
-                class="lt-copy-btn"
+                id="lt-copy-ac-win-step" class="lt-copy-btn" aria-describedby="lt-label-ac-win-step"
                 @click="copyCmd('ac-win-step', cmds.acWinStep)"
               >
-                {{ copiedKey === 'ac-win-step' ? '已复制' : '一键复制' }}
+                {{ copiedKey === 'ac-win-step' ? '已复制' : failedKey === 'ac-win-step' ? '复制失败' : '一键复制' }}
               </button>
             </div>
-            <pre class="lt-pre"><code>{{ cmds.acWinStep }}</code></pre>
+            <pre id="lt-code-ac-win-step" class="lt-pre" tabindex="0" role="region" aria-labelledby="lt-label-ac-win-step"><code>{{ cmds.acWinStep }}</code></pre>
+            <p v-if="failedKey === 'ac-win-step'" class="lt-copy-error">复制失败，请手动选中代码块复制</p>
           </div>
 
           <div class="lt-cmd-card">
             <div class="lt-cmd-head">
-              <span class="lt-cmd-label">macOS（Terminal / zsh）分步编译</span>
+              <span id="lt-label-ac-mac-step" class="lt-cmd-label">macOS（Terminal / zsh）分步编译</span>
               <button
                 type="button"
-                class="lt-copy-btn"
+                id="lt-copy-ac-mac-step" class="lt-copy-btn" aria-describedby="lt-label-ac-mac-step"
                 @click="copyCmd('ac-mac-step', cmds.acMacStep)"
               >
-                {{ copiedKey === 'ac-mac-step' ? '已复制' : '一键复制' }}
+                {{ copiedKey === 'ac-mac-step' ? '已复制' : failedKey === 'ac-mac-step' ? '复制失败' : '一键复制' }}
               </button>
             </div>
-            <pre class="lt-pre"><code>{{ cmds.acMacStep }}</code></pre>
+            <pre id="lt-code-ac-mac-step" class="lt-pre" tabindex="0" role="region" aria-labelledby="lt-label-ac-mac-step"><code>{{ cmds.acMacStep }}</code></pre>
+            <p v-if="failedKey === 'ac-mac-step'" class="lt-copy-error">复制失败，请手动选中代码块复制</p>
           </div>
         </div>
       </div>
@@ -404,7 +416,7 @@
         <h2 class="lt-section-title">4. 运行参数与常见问题（必读）</h2>
         <ul class="lt-faq-list">
           <li>
-            <strong>Windows 启动方式</strong>：双击 <code>AttributeController.exe</code> 会自动在默认浏览器打开控制台，默认读取 <code>%APPDATA%Godotapp_userdatagodot-2d-turn-based</code>。若自定义了游戏用户目录，可传入 <code>.AttributeController.exe -data "D:GamesMyGameData"</code>。
+            <strong>Windows 启动方式</strong>：双击 <code>AttributeController.exe</code> 会自动在默认浏览器打开控制台，默认读取 <code>%APPDATA%\Godot\app_userdata\godot-2d-turn-based</code>。若自定义了游戏用户目录，可传入 <code>.\AttributeController.exe -data "D:\Games\MyGameData"</code>。
           </li>
           <li>
             <strong>macOS / Linux 启动方式（重要）</strong>：非 Windows 平台由 <code>platform_unix.go</code> 编译，不会自动探测默认路径或自动拉起浏览器，必须显式传入 <code>-data</code>（绝对路径）与 <code>-no-browser</code> 参数：
@@ -413,16 +425,17 @@
 
         <div class="lt-cmd-card lt-cmd-inline">
           <div class="lt-cmd-head">
-            <span class="lt-cmd-label">macOS 运行示例（复制终端输出的 http://127.0.0.1:... 地址到浏览器打开）</span>
+            <span id="lt-label-ac-mac-run" class="lt-cmd-label">macOS 运行示例（复制终端输出的 http://127.0.0.1:... 地址到浏览器打开）</span>
             <button
               type="button"
-              class="lt-copy-btn"
+              id="lt-copy-ac-mac-run" class="lt-copy-btn" aria-describedby="lt-label-ac-mac-run"
               @click="copyCmd('ac-mac-run', cmds.acMacRun)"
             >
-              {{ copiedKey === 'ac-mac-run' ? '已复制' : '一键复制' }}
+              {{ copiedKey === 'ac-mac-run' ? '已复制' : failedKey === 'ac-mac-run' ? '复制失败' : '一键复制' }}
             </button>
           </div>
-          <pre class="lt-pre"><code>{{ cmds.acMacRun }}</code></pre>
+          <pre id="lt-code-ac-mac-run" class="lt-pre" tabindex="0" role="region" aria-labelledby="lt-label-ac-mac-run"><code>{{ cmds.acMacRun }}</code></pre>
+          <p v-if="failedKey === 'ac-mac-run'" class="lt-copy-error">复制失败，请手动选中代码块复制</p>
         </div>
 
         <ul class="lt-faq-list">
@@ -555,6 +568,8 @@ type ToolKey = 'dev_data_studio' | 'attribute_controller'
 
 const activeTool = ref<ToolKey>('dev_data_studio')
 const copiedKey = ref<string>('')
+const failedKey = ref<string>('')
+let copySequence = 0
 const copyStatusAnnouncement = ref<string>('')
 let copyTimer: ReturnType<typeof setTimeout> | null = null
 
@@ -567,16 +582,16 @@ const PUBLIC_ORIGIN = 'https://mhxy13867806343.github.io/game-ffs-main/downloads
 const cmds = {
   ddsWinOne: [
     `$u="${PUBLIC_ORIGIN}/dev-data-studio-src.zip"`,
-    '$d="$HOME\dev-data-studio-build"',
+    '$d="$HOME\\dev-data-studio-build"',
     'Remove-Item -Recurse -Force $d -ErrorAction SilentlyContinue',
     'New-Item -ItemType Directory -Force $d | Out-Null',
-    'Invoke-WebRequest -Uri $u -OutFile "$d\src.zip"',
-    'Expand-Archive -Force "$d\src.zip" -DestinationPath $d',
-    'Set-Location "$d\dev_data_studio"',
+    'Invoke-WebRequest -Uri $u -OutFile "$d\\src.zip"',
+    'Expand-Archive -Force "$d\\src.zip" -DestinationPath $d',
+    'Set-Location "$d\\dev_data_studio"',
     'python -m venv .venv',
-    '.\.venv\Scripts\python.exe -m pip install -U pip -r requirements.txt',
-    '.\.venv\Scripts\pyinstaller.exe --noconfirm --clean --windowed --onefile --name DevDataStudio --paths . --hidden-import PyQt5.sip --hidden-import openpyxl --hidden-import PIL.Image --hidden-import PIL.ImageDraw --hidden-import sqlite3 main.py',
-    'Write-Host "编译完成: $d\dev_data_studio\dist\DevDataStudio.exe"'
+    '.\\.venv\\Scripts\\python.exe -m pip install -U pip -r requirements.txt',
+    '.\\.venv\\Scripts\\pyinstaller.exe --noconfirm --clean --windowed --onefile --name DevDataStudio --paths . --hidden-import PyQt5.sip --hidden-import openpyxl --hidden-import PIL.Image --hidden-import PIL.ImageDraw --hidden-import sqlite3 main.py',
+    'Write-Host "编译完成: $d\\dev_data_studio\\dist\\DevDataStudio.exe"'
   ].join('; '),
 
   ddsMacOne: [
@@ -596,18 +611,18 @@ const cmds = {
     '# 1. 进入解压后的源码目录',
     'cd dev_data_studio',
     '',
-    '# 2. 创建并激活独立虚拟环境，安装依赖',
+    '# 2. 创建独立虚拟环境并安装依赖',
     'python -m venv .venv',
-    '.\.venv\Scripts\python.exe -m pip install -U pip -r requirements.txt',
+    '.\\.venv\\Scripts\\python.exe -m pip install -U pip -r requirements.txt',
     '',
     '# 3. 使用 PyInstaller 编译为单文件 Windows .exe',
-    '.\.venv\Scripts\pyinstaller.exe --noconfirm --clean --windowed --onefile ^',
-    '  --name DevDataStudio --paths . ^',
-    '  --hidden-import PyQt5.sip --hidden-import openpyxl ^',
-    '  --hidden-import PIL.Image --hidden-import PIL.ImageDraw ^',
+    '.\\.venv\\Scripts\\pyinstaller.exe --noconfirm --clean --windowed --onefile `',
+    '  --name DevDataStudio --paths . `',
+    '  --hidden-import PyQt5.sip --hidden-import openpyxl `',
+    '  --hidden-import PIL.Image --hidden-import PIL.ImageDraw `',
     '  --hidden-import sqlite3 main.py',
     '',
-    '# 产物位于: dist\DevDataStudio.exe（如需免打包直接运行可执行: .\.venv\Scripts\python.exe main.py）'
+    '# 产物位于: dist\\DevDataStudio.exe（如需免打包直接运行可执行: .\\.venv\\Scripts\\python.exe main.py）'
   ].join('\n'),
 
   ddsMacStep: [
@@ -632,16 +647,16 @@ const cmds = {
 
   acWinOne: [
     `$u="${PUBLIC_ORIGIN}/attribute-controller-src.zip"`,
-    '$d="$HOME\attribute-controller-build"',
+    '$d="$HOME\\attribute-controller-build"',
     'Remove-Item -Recurse -Force $d -ErrorAction SilentlyContinue',
     'New-Item -ItemType Directory -Force $d | Out-Null',
-    'Invoke-WebRequest -Uri $u -OutFile "$d\src.zip"',
-    'Expand-Archive -Force "$d\src.zip" -DestinationPath $d',
-    'Set-Location "$d\attribute_controller"',
+    'Invoke-WebRequest -Uri $u -OutFile "$d\\src.zip"',
+    'Expand-Archive -Force "$d\\src.zip" -DestinationPath $d',
+    'Set-Location "$d\\attribute_controller"',
     '$env:GOOS="windows"',
     '$env:GOARCH="amd64"',
     'go build -trimpath -ldflags="-s -w -H=windowsgui" -o AttributeController.exe .',
-    'Write-Host "编译完成: $d\attribute_controller\AttributeController.exe"'
+    'Write-Host "编译完成: $d\\attribute_controller\\AttributeController.exe"'
   ].join('; '),
 
   acMacOne: [
@@ -664,7 +679,7 @@ const cmds = {
     '$env:GOOS="windows"; $env:GOARCH="amd64"',
     'go build -trimpath -ldflags="-s -w -H=windowsgui" -o AttributeController.exe .',
     '',
-    '# 产物位于当前目录: .\AttributeController.exe（双击即启动浏览器控制台）'
+    '# 产物位于当前目录: .\\AttributeController.exe（双击即启动浏览器控制台）'
   ].join('\n'),
 
   acMacStep: [
@@ -830,48 +845,95 @@ onBeforeUnmount(() => {
   if (lightboxOpen.value) document.body.style.overflow = previousBodyOverflow
 })
 
-function selectTool(tool: ToolKey) {
+async function selectTool(tool: ToolKey) {
   activeTool.value = tool
+  await nextTick()
+  const tab = document.getElementById('lt-tab-' + tool)
+  if (!tab) return
+  tab.focus({ preventScroll: true })
+  tab.scrollIntoView({
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    block: 'start'
+  })
 }
 
 function onTabKeydown(e: KeyboardEvent) {
+  if (e.altKey || e.ctrlKey || e.metaKey) return
   const order: ToolKey[] = ['dev_data_studio', 'attribute_controller']
   const idx = order.indexOf(activeTool.value)
-  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-    e.preventDefault()
-    const nextIdx = e.key === 'ArrowRight' ? (idx + 1) % order.length : (idx - 1 + order.length) % order.length
-    const nextTool = order[nextIdx]
-    activeTool.value = nextTool
-    const el = document.getElementById(`lt-tab-${nextTool}`)
-    el?.focus()
+  let nextIdx: number
+  if (e.key === 'ArrowRight') nextIdx = (idx + 1) % order.length
+  else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + order.length) % order.length
+  else if (e.key === 'Home') nextIdx = 0
+  else if (e.key === 'End') nextIdx = order.length - 1
+  else return
+  e.preventDefault()
+  const nextTool = order[nextIdx]
+  activeTool.value = nextTool
+  document.getElementById('lt-tab-' + nextTool)?.focus()
+}
+
+function legacyCopy(text: string, key: string): boolean {
+  const ta = document.createElement('textarea')
+  ta.value = text
+  ta.readOnly = true
+  ta.style.position = 'fixed'
+  ta.style.opacity = '0'
+  try {
+    document.body.appendChild(ta)
+    ta.select()
+    return document.execCommand('copy')
+  } catch {
+    return false
+  } finally {
+    ta.remove()
+    document.getElementById('lt-copy-' + key)?.focus({ preventScroll: true })
   }
 }
 
 async function copyCmd(key: string, text: string) {
+  const sequence = ++copySequence
+  let success = false
   try {
     if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(text)
-    } else {
-      const ta = document.createElement('textarea')
-      ta.value = text
-      ta.style.position = 'fixed'
-      ta.style.opacity = '0'
-      document.body.appendChild(ta)
-      ta.select()
-      document.execCommand('copy')
-      document.body.removeChild(ta)
+      success = true
     }
-    copiedKey.value = key
-    copyStatusAnnouncement.value = '命令已复制到剪贴板'
-    if (copyTimer) clearTimeout(copyTimer)
-    copyTimer = setTimeout(() => {
-      copiedKey.value = ''
-      copyStatusAnnouncement.value = ''
-    }, 2200)
   } catch {
-    copyStatusAnnouncement.value = '复制失败，请手动选中代码块复制'
+    // The Clipboard API can be blocked by browser permissions; try the fallback.
   }
+  if (sequence !== copySequence) return
+  if (!success) success = legacyCopy(text, key)
+
+  if (copyTimer) clearTimeout(copyTimer)
+  copiedKey.value = success ? key : ''
+  failedKey.value = success ? '' : key
+  copyStatusAnnouncement.value = ''
+  if (!success) {
+    const code = document.getElementById('lt-code-' + key)
+    const selection = window.getSelection()
+    if (code && selection) {
+      const range = document.createRange()
+      range.selectNodeContents(code)
+      selection.removeAllRanges()
+      selection.addRange(range)
+    }
+  }
+  await nextTick()
+  if (sequence !== copySequence) return
+  copyStatusAnnouncement.value = success ? '命令已复制到剪贴板' : '复制失败，请手动选中代码块复制'
+  copyTimer = setTimeout(() => {
+    copiedKey.value = ''
+    failedKey.value = ''
+    copyStatusAnnouncement.value = ''
+    copyTimer = null
+  }, success ? 2200 : 6000)
 }
+
+onBeforeUnmount(() => {
+  copySequence++
+  if (copyTimer) clearTimeout(copyTimer)
+})
 </script>
 
 <style scoped>
@@ -879,7 +941,7 @@ async function copyCmd(key: string, text: string) {
   --lt-surface: #0f172a;
   --lt-surface-2: #162036;
   --lt-border: #334155;
-  --lt-border-strong: #475569;
+  --lt-border-strong: #8492a6;
   --lt-text: #f8fafc;
   --lt-text-secondary: #cbd5e1;
   --lt-text-muted: #94a3b8;
@@ -919,7 +981,7 @@ async function copyCmd(key: string, text: string) {
     --lt-surface: #ffffff;
     --lt-surface-2: #f8fafc;
     --lt-border: #cbd5e1;
-    --lt-border-strong: #94a3b8;
+    --lt-border-strong: #64748b;
     --lt-text: #0f172a;
     --lt-text-secondary: #334155;
     --lt-text-muted: #475569;
@@ -948,12 +1010,17 @@ async function copyCmd(key: string, text: string) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 0 8px;
   font-size: 0.85rem;
   color: var(--lt-text-muted);
 }
 
 .lt-crumb-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   color: var(--lt-accent);
   text-decoration: none;
   font-weight: 600;
@@ -1057,7 +1124,7 @@ async function copyCmd(key: string, text: string) {
 
 .lt-overview-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
@@ -1141,6 +1208,13 @@ async function copyCmd(key: string, text: string) {
 }
 
 .lt-btn {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1203,9 +1277,15 @@ async function copyCmd(key: string, text: string) {
 }
 
 .lt-tab {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 120px;
   padding: 10px 16px;
   border-radius: 10px;
-  border: 1px solid var(--lt-border);
+  border: 1px solid var(--lt-border-strong);
   background: var(--lt-surface);
   color: var(--lt-text-secondary);
   font-size: 0.9rem;
@@ -1297,7 +1377,7 @@ async function copyCmd(key: string, text: string) {
 
 .lt-cmd-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   min-width: 0;
 }
@@ -1333,12 +1413,19 @@ async function copyCmd(key: string, text: string) {
 }
 
 .lt-cmd-label {
+  flex: 1 1 180px;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 0.84rem;
   font-weight: 700;
   color: #f8fafc;
 }
 
 .lt-copy-btn {
+  box-sizing: border-box;
+  min-width: 76px;
+  min-height: 44px;
+  margin-left: auto;
   padding: 5px 12px;
   border-radius: 8px;
   border: 1px solid #38bdf8;
@@ -1620,6 +1707,69 @@ async function copyCmd(key: string, text: string) {
   .lt-lightbox-nav {
     grid-row: 2;
     width: 100%;
+  }
+}
+
+.lt-copy-btn:focus-visible {
+  outline-color: #38bdf8;
+}
+
+.lt-pre:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: -3px;
+}
+
+.lt-panel:focus-visible {
+  outline: 2px solid var(--lt-accent);
+  outline-offset: -2px;
+  border-radius: 14px;
+}
+
+.lt-copy-error {
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--lt-code-head-bg);
+  border-top: 1px solid var(--lt-border);
+  color: #fca5a5;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.lt-page {
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 480px) {
+  .lt-title {
+    font-size: 1.35rem;
+  }
+  .lt-hero,
+  .lt-overview-card,
+  .lt-section-box {
+    padding: 16px 14px;
+  }
+  .lt-hero-actions,
+  .lt-link-row,
+  .lt-card-actions {
+    min-width: 0;
+    width: 100%;
+    flex-shrink: 1;
+    align-items: stretch;
+  }
+  .lt-hero-actions > *,
+  .lt-link-row > *,
+  .lt-card-actions > * {
+    flex: 1 1 auto;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .lt-tab {
+    flex: 1 1 100%;
+  }
+  .lt-cmd-head,
+  .lt-pre {
+    padding-left: 10px;
+    padding-right: 10px;
   }
 }
 

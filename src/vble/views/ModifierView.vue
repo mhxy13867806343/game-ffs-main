@@ -32,8 +32,8 @@
             GM内存热补丁工坊
           </n-button>
           <router-link custom to="/vble/local-tools" v-slot="{ href, navigate, isExactActive }">
-            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="primary" size="medium" round secondary class="shadow-md vble-nav-link">
-              <template #icon><span>📦</span></template>
+            <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="primary" size="medium" round secondary class="shadow-md vble-nav-link modifier-local-tools-link">
+              <template #icon><span aria-hidden="true">📦</span></template>
               本地源码与编译
             </n-button>
           </router-link>
@@ -2309,6 +2309,32 @@ const copyActiveGmCode = () => {
 </script>
 
 <style scoped>
+.modifier-page a.n-button.modifier-local-tools-link {
+  box-sizing: border-box;
+  height: auto;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  white-space: normal;
+}
+.modifier-page a.n-button.modifier-local-tools-link :deep(.n-button__content) {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.modifier-page a.n-button.modifier-local-tools-link:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+@media (prefers-color-scheme: light) {
+  .modifier-page a.n-button.modifier-local-tools-link:focus-visible {
+    outline-color: #1e40af;
+  }
+}
+
 /* 窄屏：顶部模式页签换行成两列，避免「金手指指令库」「GM控制台源码」被横向滚动隐藏 */
 @media (max-width: 640px) {
   .modifier-mode-tabs {
