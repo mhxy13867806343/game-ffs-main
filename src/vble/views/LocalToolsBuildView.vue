@@ -199,12 +199,18 @@ function onVersionShot(version: LocalToolVersion, index: number, ev: Event) {
 
 async function closeLightbox() {
   if (!lightboxOpen.value) return
+  const fromVersion = lightboxFromVersion
   lightboxOpen.value = false
-  if (!lightboxFromVersion) unlockScroll()
+  lightboxFromVersion = false
+  if (!fromVersion) unlockScroll()
   const t = lightboxTrigger
   lightboxTrigger = null
   await nextTick()
-  t?.focus()
+  if (t && t.isConnected) {
+    t.focus()
+  } else if (fromVersion) {
+    versionDialogRef.value?.focusClose()
+  }
 }
 
 onBeforeUnmount(() => {

@@ -33,8 +33,9 @@
           </button>
         </div>
 
-        <div class="lt-lightbox-stage" @click.self="requestClose">
+        <div class="lt-lightbox-stage" :class="{ 'is-single': !hasMultiple }" @click.self="requestClose">
           <button
+            v-if="hasMultiple"
             type="button"
             class="lt-lightbox-btn lt-lightbox-nav"
             aria-label="上一张截图"
@@ -50,6 +51,7 @@
             :height="currentShot.height"
           />
           <button
+            v-if="hasMultiple"
             type="button"
             class="lt-lightbox-btn lt-lightbox-nav"
             aria-label="下一张截图"
@@ -61,7 +63,7 @@
 
         <p :id="uid + '-desc'" class="lt-lightbox-desc">
           {{ currentShot.desc }}
-          <span class="lt-lightbox-keys">键盘 ← / → 切换，Esc 关闭</span>
+          <span class="lt-lightbox-keys">{{ hasMultiple ? '键盘 ← / → 切换，Esc 关闭' : '按 Esc 关闭' }}</span>
         </p>
       </div>
     </div>
@@ -89,6 +91,7 @@ const emit = defineEmits<{
 const dialogEl = ref<HTMLElement | null>(null)
 const closeBtn = ref<HTMLButtonElement | null>(null)
 const currentShot = computed(() => props.shots[props.index])
+const hasMultiple = computed(() => props.shots.length > 1)
 
 function requestClose() {
   emit('close')
@@ -96,7 +99,7 @@ function requestClose() {
 
 function step(delta: number) {
   const n = props.shots.length
-  if (!n) return
+  if (n <= 1) return
   emit('update:index', (props.index + delta + n) % n)
 }
 
@@ -105,10 +108,10 @@ function onKeydown(e: KeyboardEvent) {
     e.preventDefault()
     e.stopPropagation()
     requestClose()
-  } else if (e.key === 'ArrowLeft') {
+  } else if (e.key === 'ArrowLeft' && hasMultiple.value) {
     e.preventDefault()
     step(-1)
-  } else if (e.key === 'ArrowRight') {
+  } else if (e.key === 'ArrowRight' && hasMultiple.value) {
     e.preventDefault()
     step(1)
   } else if (e.key === 'Tab') {

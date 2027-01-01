@@ -198,6 +198,7 @@
     <div class="sr-only" aria-live="polite">{{ copyStatusAnnouncement }}</div>
 
     <LocalToolsVersionDialog
+      ref="versionDialogRef"
       uid="lt-versions-detail"
       :open="versionOpen"
       :tool="tool || null"
@@ -306,6 +307,7 @@ async function copyCmd(key: string, text: string) {
 }
 
 const versionOpen = ref(false)
+const versionDialogRef = ref<{ focusClose: () => void } | null>(null)
 let versionTrigger: HTMLElement | null = null
 
 const lightboxOpen = ref(false)
@@ -363,18 +365,33 @@ function onVersionShot(version: LocalToolVersion, index: number, ev: Event) {
 
 async function closeLightbox() {
   if (!lightboxOpen.value) return
+  const fromVersion = lightboxFromVersion
   lightboxOpen.value = false
-  if (!lightboxFromVersion) unlockScroll()
+  lightboxFromVersion = false
+  if (!fromVersion) unlockScroll()
   const t = lightboxTrigger
   lightboxTrigger = null
   await nextTick()
-  t?.focus()
+  if (t && t.isConnected) {
+    t.focus()
+  } else if (fromVersion) {
+    versionDialogRef.value?.focusClose()
+  }
 }
 
 watch(slug, () => {
+  copySequence++
+  if (copyTimer) {
+    clearTimeout(copyTimer)
+    copyTimer = null
+  }
+  copiedKey.value = ''
+  failedKey.value = ''
+  copyStatusAnnouncement.value = ''
   if (lightboxOpen.value || versionOpen.value) {
     lightboxOpen.value = false
     versionOpen.value = false
+    lightboxFromVersion = false
     unlockScroll()
   }
 })
@@ -382,8 +399,10 @@ watch(slug, () => {
 watch(
   tool,
   (t) => {
-    if (typeof document !== 'undefined' && t) {
-      document.title = t.name + ' 详情与编译指南 - 罪终幻想之太阳的毁灭'
+    if (typeof document !== 'undefined') {
+      document.title = t
+        ? t.name + ' 详情与编译指南 - 罪终幻想之太阳的毁灭'
+        : '未找到本地修改器工具 - 罪终幻想之太阳的毁灭'
     }
   },
   { immediate: true }
