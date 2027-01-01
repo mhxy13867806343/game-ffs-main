@@ -213,6 +213,10 @@ const filteredDocs = computed(() => normalizedQuery.value ? docList.filter(match
     min-width: 44px;
     min-height: 44px;
   }
+  .home-view :deep(footer .social-share-icon) {
+    min-width: 44px;
+    min-height: 44px;
+  }
   .home-view :deep(.home-portal-card p.line-clamp-1) {
     display: -webkit-box;
     -webkit-line-clamp: 2;
