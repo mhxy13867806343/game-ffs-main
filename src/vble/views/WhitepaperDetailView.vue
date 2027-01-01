@@ -2,60 +2,60 @@
   <div class="whitepaper-detail-page p-3 sm:p-6 max-w-7xl mx-auto space-y-6 text-slate-100">
     <!-- 顶部导航与面包屑 -->
     <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-slate-900/90 border border-slate-700 shadow-lg">
-      <div class="flex flex-wrap items-center gap-x-3 gap-y-2 min-w-0">
+      <nav class="flex flex-wrap items-center gap-x-3 gap-y-2 min-w-0 max-w-full" aria-label="面包屑导航">
         <router-link custom to="/vble/docs" v-slot="{ href, navigate, isExactActive }">
           <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="info" round secondary size="medium" class="vble-nav-link">
-            <template #icon><span>←</span></template>
+            <template #icon><span aria-hidden="true">←</span></template>
             返回白皮书索引
           </n-button>
         </router-link>
         <span class="detail-breadcrumb-middle inline-flex items-center gap-3 min-w-0 max-w-full">
-          <span class="text-slate-500 shrink-0">/</span>
+          <span class="text-slate-400 shrink-0" aria-hidden="true">/</span>
           <span class="text-sm font-bold text-cyan-300">技术白皮书独立阅览室</span>
         </span>
         <span class="detail-breadcrumb-tail inline-flex items-baseline gap-3 min-w-0 max-w-full">
-          <span class="text-slate-500 shrink-0">/</span>
-          <span class="text-sm font-mono text-amber-300 font-bold break-words detail-breadcrumb-current">
-          VOL.{{ String(doc?.volume || 0).padStart(2, '0') }} {{ doc?.title?.split('(')[0]?.trim() || docCode }}
+          <span class="text-slate-400 shrink-0" aria-hidden="true">/</span>
+          <span class="text-sm font-mono text-amber-300 font-bold break-words detail-breadcrumb-current" aria-current="page">
+          VOL.{{ String(doc?.volume ?? 0).padStart(2, '0') }} {{ doc?.title?.split('(')[0]?.trim() || docCode }}
         </span>
         </span>
-      </div>
-      <div class="wp-header-actions flex flex-wrap items-center gap-2 min-w-0 max-w-full">
+      </nav>
+      <div class="wp-header-actions flex flex-wrap items-center gap-2 min-w-0 max-w-full" role="group" aria-label="白皮书操作">
         <router-link custom v-if="doc?.relatedRoute" :to="doc.relatedRoute.path" v-slot="{ href, navigate, isExactActive }">
           <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" round secondary type="success" class="vble-nav-link">
-            <template #icon><span>{{ doc.relatedRoute.icon }}</span></template>
+            <template #icon><span aria-hidden="true">{{ doc.relatedRoute.icon }}</span></template>
             直达业务工坊: {{ doc.relatedRoute.label }}
           </n-button>
         </router-link>
         <n-button tag="a" v-for="e in docEntryLinks" :key="e.href" :href="e.href" class="wp-action-entry inline-flex vble-nav-link" size="small" round secondary type="info">
-            <template #icon><span>🔗</span></template>
+            <template #icon><span aria-hidden="true">🔗</span></template>
             文中入口: {{ e.shortLabel }}
           </n-button>
-        <n-button class="wp-action-copy" size="small" round secondary type="warning" @click="copyMarkdown">
-          <template #icon><span>📋</span></template>
+        <n-button class="wp-action-copy" :disabled="!rawMarkdownContent" size="small" round secondary type="warning" @click="copyMarkdown">
+          <template #icon><span aria-hidden="true">📋</span></template>
           复制全文 Markdown
         </n-button>
-        <n-button class="wp-action-export" size="small" round secondary type="primary" @click="downloadMarkdown">
-          <template #icon><span>💾</span></template>
+        <n-button class="wp-action-export" :disabled="!rawMarkdownContent || !doc" size="small" round secondary type="primary" @click="downloadMarkdown">
+          <template #icon><span aria-hidden="true">💾</span></template>
           导出 .md 文件
         </n-button>
       </div>
     </div>
 
     <!-- 未找到白皮书 -->
-    <div v-if="!doc" class="p-12 text-center rounded-2xl bg-slate-900/90 border border-red-500/30">
-      <div class="text-4xl mb-3">⚠️</div>
-      <h2 class="text-xl font-bold text-white mb-2">未找到指定白皮书卷册</h2>
+    <section v-if="!doc" class="wp-state p-8 sm:p-12 text-center rounded-2xl bg-slate-900/90 border border-red-500/30" aria-labelledby="whitepaper-missing-heading">
+      <div class="text-4xl mb-3" aria-hidden="true">⚠️</div>
+      <h1 id="whitepaper-missing-heading" class="text-xl font-bold text-white mb-2">未找到指定白皮书卷册</h1>
       <p class="text-sm text-slate-300 mb-4">该白皮书 ID 不在当前网页归档中，请从白皮书目录重新进入。</p>
       <router-link custom to="/vble/docs" v-slot="{ href, navigate, isExactActive }">
         <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="primary" round class="vble-nav-link">返回白皮书全景目录</n-button>
       </router-link>
-    </div>
+    </section>
 
     <template v-else>
       <!-- 主卷册名片头图卡片 -->
-      <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-slate-900 via-cyan-950/70 to-slate-900 border border-cyan-500/40 shadow-[0_0_30px_rgba(6,182,212,0.18)] relative overflow-hidden">
-        <div class="absolute -right-12 -top-12 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <header class="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-slate-900 via-cyan-950/70 to-slate-900 border border-cyan-500/40 shadow-[0_0_30px_rgba(6,182,212,0.18)] relative overflow-hidden" aria-labelledby="whitepaper-detail-heading">
+        <div class="absolute -right-12 -top-12 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
         <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="space-y-3 max-w-3xl min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2">
@@ -70,11 +70,11 @@
               </span>
             </div>
 
-            <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug break-words">
+            <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug break-words" id="whitepaper-detail-heading">
               <span>{{ doc.title }}</span>
             </h1>
 
-            <p class="text-sm sm:text-base text-cyan-200/90 leading-relaxed border-l-2 border-cyan-400 pl-3 py-0.5">
+            <p class="wp-summary text-sm sm:text-base text-cyan-200/90 leading-relaxed border-l-2 border-cyan-400 pl-3 py-0.5">
               {{ doc.summary }}
             </p>
 
@@ -83,7 +83,7 @@
               <span
                 v-for="feat in doc.keyFeatures"
                 :key="feat"
-                class="px-2 py-0.5 rounded text-[11px] bg-slate-950 text-cyan-300 border border-cyan-500/30 font-mono"
+                class="px-2 py-0.5 rounded text-xs bg-slate-950 text-cyan-300 border border-cyan-500/30 font-mono max-w-full break-words"
               >
                 {{ feat }}
               </span>
@@ -91,39 +91,40 @@
           </div>
 
           <!-- 右侧统计数据 -->
-          <div class="p-5 rounded-xl bg-slate-950/80 border border-slate-700 text-left lg:text-right space-y-3 w-full lg:w-auto lg:min-w-[200px] lg:max-w-[280px] shrink-0">
+          <dl class="wp-stats p-5 rounded-xl bg-slate-950/80 border border-slate-700 text-left lg:text-right space-y-3 w-full lg:w-auto lg:min-w-[200px] lg:max-w-[280px] shrink-0">
             <div>
-              <div class="text-xs text-slate-400">规范字数体量</div>
-              <div class="text-2xl font-mono font-black text-cyan-400 mt-0.5">{{ wordCount }} 字</div>
+              <dt class="text-xs text-slate-400">规范字数体量</dt>
+              <dd class="text-2xl font-mono font-black text-cyan-400 mt-0.5">{{ wordCount }} 字</dd>
             </div>
             <div class="border-t border-slate-800 pt-2">
-              <div class="text-xs text-slate-400">预估研读耗时</div>
-              <div class="text-sm font-mono text-amber-300 font-bold mt-0.5">约 {{ readingTimeMinutes }} 分钟</div>
+              <dt class="text-xs text-slate-400">预估研读耗时</dt>
+              <dd class="text-sm font-mono text-amber-300 font-bold mt-0.5">约 {{ readingTimeMinutes }} 分钟</dd>
             </div>
             <div class="border-t border-slate-800 pt-2">
-              <div class="text-xs text-slate-400">实机引擎规范对齐</div>
-              <div class="text-xs text-emerald-400 font-bold mt-0.5">Godot 4.6 LTS Verified</div>
+              <dt class="text-xs text-slate-400">实机引擎规范对齐</dt>
+              <dd class="text-xs text-emerald-400 font-bold mt-0.5">Godot 4.6 LTS Verified</dd>
             </div>
-          </div>
+          </dl>
         </div>
-      </div>
+      </header>
 
       <!-- 白皮书快捷翻阅导航 -->
-      <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-700 shadow-md">
-        <div class="flex items-center justify-between mb-2">
+      <nav class="p-4 rounded-xl bg-slate-900/90 border border-slate-700 shadow-md" aria-label="白皮书切卷导航">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
           <span class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
-            <span>📚</span> 已收录白皮书快速检索切卷（{{ whitepapersList.length }} 卷）
+            <span aria-hidden="true">📚</span> 已收录白皮书快速检索切卷（{{ whitepapersList.length }} 卷）
           </span>
-          <span class="text-[10px] text-cyan-400 font-mono">{{ whitepapersList.length }} 卷完整收录</span>
+          <span class="text-xs text-cyan-400 font-mono">{{ whitepapersList.length }} 卷完整收录</span>
         </div>
-        <div class="flex flex-wrap gap-1.5">
+        <div class="wp-volumes flex flex-wrap gap-1.5">
           <router-link
             v-for="w in whitepapersList"
             :key="w.code"
             :to="'/vble/docs/' + w.code"
             :title="'VOL.' + String(w.volume).padStart(2, '0') + ' ' + w.title"
             :aria-current="w.code === doc.code ? 'page' : undefined"
-            class="px-2.5 py-1 rounded text-xs transition-all font-mono"
+            class="wp-volume-link inline-flex items-center justify-center px-2.5 py-1 rounded text-xs transition-all font-mono"
+            :aria-label="'VOL.' + String(w.volume).padStart(2, '0') + ' ' + w.title"
             :class="w.code === doc.code
               ? 'bg-cyan-500 text-slate-950 font-bold shadow-md shadow-cyan-500/20'
               : 'bg-slate-950 text-slate-300 hover:bg-slate-800 hover:text-white border border-slate-800'"
@@ -131,16 +132,16 @@
             VOL.{{ String(w.volume).padStart(2, '0') }}
           </router-link>
         </div>
-      </div>
+      </nav>
 
       <!-- 章节大纲与速查附录锚点导航条 -->
-      <div v-if="tocHeadings.length > 0" class="p-4 rounded-xl bg-slate-900/90 border border-cyan-500/30 shadow-md space-y-3">
+      <nav v-if="tocHeadings.length > 0" class="p-4 rounded-xl bg-slate-900/90 border border-cyan-500/30 shadow-md space-y-3" aria-label="白皮书章节目录">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2 min-w-0">
             <span class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
-              <span>🧭</span> 卷内章节大纲与实机契约附录速查 ({{ filteredTocHeadings.length }}/{{ tocHeadings.length }} 节)
+              <span aria-hidden="true">🧭</span> 卷内章节大纲与实机契约附录速查 ({{ filteredTocHeadings.length }}/{{ tocHeadings.length }} 节)
             </span>
-            <span v-if="appendixCount > 0" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+            <span v-if="appendixCount > 0" class="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
               含 {{ appendixCount }} 节参数表/状态机/验收附录
             </span>
           </div>
@@ -148,7 +149,7 @@
             <button
               v-if="appendixCount > 0"
               type="button"
-              class="px-2.5 py-1 rounded text-xs font-mono transition-colors cursor-pointer border"
+              class="wp-control px-2.5 py-1 rounded text-xs font-mono transition-colors cursor-pointer border"
               :class="showOnlyAppendix
                 ? 'bg-amber-500 text-slate-950 font-bold border-amber-400'
                 : 'bg-slate-950 text-amber-300 border-amber-500/40 hover:bg-slate-800'"
@@ -156,16 +157,16 @@
               aria-controls="whitepaper-toc"
               @click="showOnlyAppendix = !showOnlyAppendix"
             >
-              {{ showOnlyAppendix ? '⚡ 显示全部章节' : '⚡ 仅看附录/门户对照/验收' }}
+              <span aria-hidden="true">⚡</span> {{ showOnlyAppendix ? '显示全部章节' : '仅看附录/门户对照/验收' }}
             </button>
             <button
               type="button"
-              class="px-2.5 py-1 rounded text-xs font-mono bg-slate-800 text-slate-300 hover:text-white transition-colors cursor-pointer"
+              class="wp-control wp-toc-toggle px-2.5 py-1 rounded text-xs font-mono bg-slate-800 text-slate-300 hover:text-white transition-colors cursor-pointer border border-slate-700"
               :aria-expanded="tocExpanded"
               aria-controls="whitepaper-toc"
               @click="tocExpanded = !tocExpanded"
             >
-              {{ tocExpanded ? '收起目录 ▲' : '展开全部 ▼' }}
+              {{ tocExpanded ? '收起目录' : '展开全部' }} <span aria-hidden="true">{{ tocExpanded ? '▲' : '▼' }}</span>
             </button>
           </div>
         </div>
@@ -179,7 +180,7 @@
             v-for="h in filteredTocHeadings"
             :key="h.id"
             type="button"
-            class="px-2.5 py-1 rounded text-xs transition-all text-left flex items-center gap-1.5 cursor-pointer border"
+            class="wp-toc-item px-2.5 py-1 rounded text-xs transition-all text-left flex items-center gap-1.5 cursor-pointer border"
             :class="[
               activeHeadingId === h.id
                 ? 'bg-cyan-500 text-slate-950 font-bold border-cyan-400 shadow-sm'
@@ -190,43 +191,48 @@
                     : 'bg-slate-950/60 text-slate-400 border-slate-800 hover:bg-slate-800 hover:text-slate-200 pl-3'
             ]"
             :aria-current="activeHeadingId === h.id ? 'location' : undefined"
+            :title="h.text"
             @click="scrollToHeading(h.id)"
           >
-            <span v-if="h.isAppendix" class="text-[10px]">📌</span>
-            <span v-else-if="h.level === 2" class="text-[10px] text-cyan-400">§</span>
-            <span class="truncate max-w-[260px]">{{ h.text }}</span>
+            <span v-if="h.isAppendix" class="text-[10px]" aria-hidden="true">📌</span>
+            <span v-else-if="h.level === 2" class="text-xs text-cyan-400" aria-hidden="true">§</span>
+            <span class="wp-toc-text truncate max-w-[260px]">{{ h.text }}</span>
           </button>
         </div>
-      </div>
+      </nav>
 
       <!-- Markdown 正文渲染视窗 -->
-      <div class="p-6 sm:p-10 rounded-2xl bg-slate-900/95 border border-slate-700 shadow-xl min-h-[500px]">
+      <section class="wp-reader p-6 sm:p-10 rounded-2xl bg-slate-900/95 border border-slate-700 shadow-xl min-h-[500px]" aria-label="白皮书正文与阅读工具" :aria-busy="loadingContent">
         <!-- 搜索与高亮过滤工具条 -->
         <div class="mb-6 pb-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2 min-w-0 flex-1">
             <n-input
-              v-model:value="searchKeyword"
-              :input-props="{ 'aria-label': '在当前白皮书内检索关键词' }"
+              :value="searchKeyword"
+              @update:value="searchKeyword = $event ?? ''"
+              @keydown.esc="searchKeyword = ''"
+              :input-props="{ 'aria-label': '在当前白皮书内检索关键词', 'aria-controls': 'whitepaper-article' }"
               placeholder="在当前白皮书内检索关键词 (如: 弱点、公式、掉落、机制)..."
               size="small"
               clearable
-              class="w-full sm:w-80"
+              class="wp-search w-full sm:w-80"
             >
-              <template #prefix><span>🔍</span></template>
+              <template #prefix><span aria-hidden="true">🔍</span></template>
             </n-input>
-            <span v-if="searchKeyword.trim() && matchCount > 0" class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono font-bold">
-              找到 {{ matchCount }} 处匹配
-            </span>
-            <span v-else-if="searchKeyword.trim()" class="text-xs text-slate-500">
-              无匹配项
+            <span class="wp-search-status" role="status" aria-live="polite" aria-atomic="true">
+              <span v-if="searchKeyword.trim() && matchCount > 0" class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono font-bold">
+                找到 {{ matchCount }} 处匹配
+              </span>
+              <span v-else-if="searchKeyword.trim()" class="text-xs text-slate-400">
+                无匹配项
+              </span>
             </span>
           </div>
 
-          <div class="flex items-center gap-2 text-xs text-slate-400">
-            <span>排版模式:</span>
+          <div class="wp-font-controls flex flex-wrap items-center gap-2 text-xs text-slate-400" role="group" aria-labelledby="whitepaper-font-label">
+            <span id="whitepaper-font-label">排版模式:</span>
             <button
               type="button"
-              class="px-2.5 py-1 rounded transition-colors"
+              class="wp-control wp-font-button px-2.5 py-1 rounded transition-colors cursor-pointer"
               :class="fontSizeLevel === 'small' ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'bg-slate-800 text-slate-400 hover:text-white'"
               :aria-pressed="fontSizeLevel === 'small'"
               @click="fontSizeLevel = 'small'"
@@ -235,7 +241,7 @@
             </button>
             <button
               type="button"
-              class="px-2.5 py-1 rounded transition-colors"
+              class="wp-control wp-font-button px-2.5 py-1 rounded transition-colors cursor-pointer"
               :class="fontSizeLevel === 'normal' ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'bg-slate-800 text-slate-400 hover:text-white'"
               :aria-pressed="fontSizeLevel === 'normal'"
               @click="fontSizeLevel = 'normal'"
@@ -244,7 +250,7 @@
             </button>
             <button
               type="button"
-              class="px-2.5 py-1 rounded transition-colors"
+              class="wp-control wp-font-button px-2.5 py-1 rounded transition-colors cursor-pointer"
               :class="fontSizeLevel === 'large' ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'bg-slate-800 text-slate-400 hover:text-white'"
               :aria-pressed="fontSizeLevel === 'large'"
               @click="fontSizeLevel = 'large'"
@@ -255,21 +261,25 @@
         </div>
 
         <!-- 加载中状态 -->
-        <div v-if="loadingContent" class="py-24 text-center space-y-3">
-          <n-spin size="large" />
+        <div v-if="loadingContent" class="py-24 text-center space-y-3" role="status" aria-live="polite">
+          <n-spin size="large" aria-hidden="true" />
           <p class="text-sm text-cyan-300 font-mono">正在检索与解析白皮书 Markdown 全文...</p>
         </div>
 
         <!-- 错误状态 -->
-        <div v-else-if="docError" class="p-8 text-center bg-red-950/20 border border-red-500/30 rounded-xl space-y-2">
-          <div class="text-2xl text-red-400">⚠️</div>
-          <h3 class="text-base font-bold text-white">白皮书读取受阻</h3>
+        <div v-else-if="docError" class="wp-state wp-error p-5 sm:p-8 text-center bg-red-950/20 border border-red-500/30 rounded-xl space-y-2" role="alert">
+          <div class="text-2xl text-red-400" aria-hidden="true">⚠️</div>
+          <h2 class="text-base font-bold text-white">白皮书读取受阻</h2>
           <p class="text-xs text-red-300">{{ docError }}</p>
           <n-button size="small" type="primary" secondary @click="fetchMarkdownContent">重新尝试加载</n-button>
         </div>
 
         <!-- 渲染正文 -->
-        <div
+        <p v-if="!loadingContent && !docError && !rawMarkdownContent.trim()" class="py-12 text-center text-sm text-slate-300" role="status">当前白皮书暂无正文内容</p>
+
+        <article
+          id="whitepaper-article"
+          aria-labelledby="whitepaper-detail-heading"
           class="whitepaper-article-content text-slate-200 space-y-6"
           :class="{
             'text-[0.88rem] leading-[1.65]': fontSizeLevel === 'small',
@@ -279,14 +289,14 @@
           @click="onArticleClick"
         >
           <div v-html="renderedMarkdown" class="markdown-body"></div>
-        </div>
+        </article>
 
         <!-- 底部翻卷导航 -->
-        <div class="wp-prev-next mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <nav class="wp-prev-next mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4" aria-label="上一卷与下一卷">
           <div>
             <router-link custom v-if="prevDoc" :to="'/vble/docs/' + prevDoc.code" v-slot="{ href, navigate, isExactActive }">
               <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" round secondary type="info" size="medium" class="vble-nav-link">
-                <template #icon><span>←</span></template>
+                <template #icon><span aria-hidden="true">←</span></template>
                 上一卷: VOL.{{ String(prevDoc.volume).padStart(2, '0') }} {{ prevDoc.title.split('(')[0].trim() }}
               </n-button>
             </router-link>
@@ -295,18 +305,18 @@
             <router-link custom v-if="nextDoc" :to="'/vble/docs/' + nextDoc.code" v-slot="{ href, navigate, isExactActive }">
               <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" round secondary type="primary" size="medium" class="vble-nav-link">
                 下一卷: VOL.{{ String(nextDoc.volume).padStart(2, '0') }} {{ nextDoc.title.split('(')[0].trim() }}
-                <template #icon><span>→</span></template>
+                <template #icon><span aria-hidden="true">→</span></template>
               </n-button>
             </router-link>
           </div>
-        </div>
-      </div>
+        </nav>
+      </section>
     </template>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, onMounted, nextTick } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
 import { useMessage } from 'naive-ui'
 import { marked } from 'marked'
@@ -329,7 +339,14 @@ const route = useRoute()
 const router = useRouter()
 const message = useMessage()
 
-const docCode = computed(() => (route.params.code as string) || '01_WORLD_BIBLE')
+let currentRouteCode = ''
+const docCode = computed(() => {
+  // 离开页面的过渡期间保留当前白皮书，避免误加载默认卷册。
+  if (route.name !== 'VbleWhitepaperDetail' && currentRouteCode) return currentRouteCode
+  const param = route.params.code
+  currentRouteCode = String((Array.isArray(param) ? param[0] : param) || '01_WORLD_BIBLE')
+  return currentRouteCode
+})
 
 const doc = computed<WhitepaperDoc | null>(() => {
   return whitepapersList.find(w => w.code === docCode.value || w.code.replace(/^\d+_/, '') === docCode.value) || null
@@ -424,6 +441,7 @@ const loadCrossDocIds = async (markdown: string) => {
       // Leave the cross-volume reference unchanged if the target cannot be read.
     }
   }))
+  if (disposed) return
   crossDocIds.value = { ...crossDocIds.value, ...next }
   crossPortalAfter.value = { ...crossPortalAfter.value, ...nextPortal }
   crossAppendixLetter.value = { ...crossAppendixLetter.value, ...nextApp }
@@ -459,11 +477,36 @@ const filteredTocHeadings = computed(() => {
   return tocHeadings.value
 })
 
+let disposed = false
+const timers = new Set<number>()
+const scheduleTimer = (callback: () => void, delay: number) => {
+  if (disposed) return
+  const timer = window.setTimeout(() => {
+    timers.delete(timer)
+    if (!disposed) callback()
+  }, delay)
+  timers.add(timer)
+}
+const clearTimers = () => {
+  for (const timer of timers) window.clearTimeout(timer)
+  timers.clear()
+}
+
+const scrollBehaviorPreference = (): ScrollBehavior =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+
+let suppressScrollSpyUntil = 0
 const scrollToHeading = (id: string) => {
   activeHeadingId.value = id
   const el = document.getElementById(id)
   if (el) {
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    sectionScrollToken++
+    clearTimers()
+    const behavior = scrollBehaviorPreference()
+    suppressScrollSpyUntil = Date.now() + (behavior === 'smooth' ? 1200 : 150)
+    el.scrollIntoView({ behavior, block: 'start' })
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1')
+    el.focus({ preventScroll: true })
   }
 }
 
@@ -477,6 +520,8 @@ const replaceSectionHash = (id: string) => {
 }
 
 const onArticleClick = (event: MouseEvent) => {
+  // 保留在新标签页或新窗口中打开链接的浏览器默认行为。
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
   const target = event.target as HTMLElement | null
   const docLink = target?.closest?.('a.wp-doc-link') as HTMLAnchorElement | null
   if (docLink) {
@@ -521,6 +566,8 @@ const renderedMarkdownResult = computed(() => {
     const cleaned = String(attrs).replace(/\s*id=(["']).*?\1/gi, '')
     return '<h' + level + cleaned + ' id="' + id + '" class="scroll-mt-24">'
   })
+  // 页面标题是唯一的 h1；正文一级标题降为二级，保留原有外观。
+  html = html.replace(/<h1((?:\s[^>]*)?)>([\s\S]*?)<\/h1>/gi, (_full, attrs, inner) => '<h2' + attrs + ' class="wp-markdown-title">' + inner + '</h2>')
   const code = doc.value?.code || docCode.value
   const slugMap = buildHeadingSlugIdMap(rawMarkdownContent.value)
   html = linkifySectionRefs(html, code, new Set(anchors.map((a) => a.id)), {
@@ -544,15 +591,43 @@ const renderedMarkdownResult = computed(() => {
     }
   })
   let count = 0
-  if (searchKeyword.value.trim()) {
-    const q = searchKeyword.value.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-    const reg = new RegExp('(?![^<]*>)(' + q + ')', 'gi')
-    html = html.replace(reg, (_m, matched) => {
-      count++
-      return '<mark class="bg-amber-400 text-slate-950 px-1 py-0.5 rounded font-bold shadow-sm">' + matched + '</mark>'
-    })
+  const keyword = (searchKeyword.value ?? '').trim()
+  if (keyword) {
+    const q = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    const reg = new RegExp(q, 'gi')
+    // 仅检索解码后的文本，避免破坏 HTML 实体或标签属性。
+    const parsed = new DOMParser().parseFromString(html, 'text/html')
+    const walker = parsed.createTreeWalker(parsed.body, NodeFilter.SHOW_TEXT)
+    const nodes: Text[] = []
+    while (walker.nextNode()) nodes.push(walker.currentNode as Text)
+    for (const node of nodes) {
+      const text = node.data
+      reg.lastIndex = 0
+      let match: RegExpExecArray | null
+      let last = 0
+      let fragment: DocumentFragment | null = null
+      while ((match = reg.exec(text)) !== null) {
+        if (!match[0].length) break
+        if (!fragment) fragment = parsed.createDocumentFragment()
+        fragment.appendChild(parsed.createTextNode(text.slice(last, match.index)))
+        const mark = parsed.createElement('mark')
+        mark.className = 'bg-amber-400 text-slate-950 px-1 py-0.5 rounded font-bold shadow-sm'
+        mark.textContent = match[0]
+        fragment.appendChild(mark)
+        count++
+        last = match.index + match[0].length
+      }
+      if (fragment) {
+        fragment.appendChild(parsed.createTextNode(text.slice(last)))
+        node.parentNode?.replaceChild(fragment, node)
+      }
+    }
+    html = parsed.body.innerHTML
   }
-  html = html.replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi, (m) => '<div class="wp-table-wrap" tabindex="0" role="region" aria-label="白皮书表格，可横向滚动">' + m + '</div>')
+  let tableIndex = 0
+  html = html.replace(/<table[^>]*>[\s\S]*?<\/table>/gi, (m) => '<div class="wp-table-wrap" tabindex="0" role="region" aria-label="白皮书表格 ' + (++tableIndex) + '，可横向滚动">' + m + '</div>')
+  let preIndex = 0
+  html = html.replace(/<pre>/gi, () => '<pre tabindex="0" role="region" aria-label="白皮书代码块 ' + (++preIndex) + '，可横向滚动">')
   return { html, count }
 })
 
@@ -582,7 +657,7 @@ const docEntryLinks = computed(() => {
 })
 
 const wordCount = computed(() => {
-  return rawMarkdownContent.value.length || 0
+  return rawMarkdownContent.value.length
 })
 
 const readingTimeMinutes = computed(() => {
@@ -596,7 +671,7 @@ const readingTimeMinutes = computed(() => {
  */
 let sectionScrollToken = 0
 const realignSectionAnchor = (section: string, token: number, rounds = 0) => {
-  window.setTimeout(() => {
+  scheduleTimer(() => {
     if (token !== sectionScrollToken) return
     if (extractWhitepaperSectionAnchorFromHash() !== section) return
     const el = document.getElementById(section)
@@ -612,29 +687,37 @@ const scrollToSectionAnchorFromHash = (attempts = 0) => {
   const section = extractWhitepaperSectionAnchorFromHash()
   if (!section) return
   if (loadingContent.value) {
-    if (attempts < 40) window.setTimeout(() => scrollToSectionAnchorFromHash(attempts + 1), 50)
+    if (attempts < 40) scheduleTimer(() => scrollToSectionAnchorFromHash(attempts + 1), 50)
     return
   }
   const el = document.getElementById(section)
   if (el) {
     activeHeadingId.value = section
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    suppressScrollSpyUntil = Date.now() + 1200
+    el.scrollIntoView({ behavior: scrollBehaviorPreference(), block: 'start' })
     const token = ++sectionScrollToken
     realignSectionAnchor(section, token)
     return
   }
   if (attempts < 30) {
-    window.setTimeout(() => scrollToSectionAnchorFromHash(attempts + 1), 80)
+    scheduleTimer(() => scrollToSectionAnchorFromHash(attempts + 1), 80)
   }
 }
 
 let contentRequestId = 0
+let contentAbort: AbortController | null = null
 
 // 快速切卷时只采用最新一次请求，避免旧卷内容覆盖当前白皮书。
 const fetchMarkdownContent = async () => {
+  if (disposed) return
   const requestId = ++contentRequestId
+  contentAbort?.abort()
+  contentAbort = new AbortController()
+  const signal = contentAbort.signal
   const currentDoc = doc.value
   sectionScrollToken++
+  clearTimers()
+  suppressScrollSpyUntil = 0
   loadingContent.value = false
   docError.value = ''
   rawMarkdownContent.value = ''
@@ -642,12 +725,12 @@ const fetchMarkdownContent = async () => {
   loadingContent.value = true
 
   try {
-    let res = await fetch(`./vble-docs/${currentDoc.code}.md`)
+    let res = await fetch(`./vble-docs/${currentDoc.code}.md`, { signal })
     if (requestId !== contentRequestId) return
     if (!res.ok) {
       // 尝试去除前缀数字后的文件名作为备用
       const fallbackName = currentDoc.code.replace(/^\d+_/, '')
-      res = await fetch(`./vble-docs/${fallbackName}.md`)
+      res = await fetch(`./vble-docs/${fallbackName}.md`, { signal })
       if (requestId !== contentRequestId) return
     }
     if (!res.ok) {
@@ -665,6 +748,7 @@ const fetchMarkdownContent = async () => {
     if (section) scrollToStudioAnchor(section)
   } catch (err: any) {
     if (requestId === contentRequestId) {
+      rawMarkdownContent.value = ''
       docError.value = err?.message || '读取白皮书文件异常，请检查网络或重试。'
     }
   } finally {
@@ -705,8 +789,58 @@ watch(docCode, () => {
   fetchMarkdownContent()
 })
 
+// 同步同一卷内由浏览器或外部链接触发的章节定位。
+watch(() => route.hash, (hash) => {
+  if (route.name !== 'VbleWhitepaperDetail' || !hash || loadingContent.value || !rawMarkdownContent.value) return
+  const section = extractWhitepaperSectionAnchorFromHash()
+  if (!section) return
+  const el = document.getElementById(section)
+  if (el && document.getElementById('whitepaper-article')?.contains(el)) {
+    activeHeadingId.value = section
+    suppressScrollSpyUntil = Date.now() + 1200
+  }
+})
+
+let scrollFrame = 0
+const updateActiveHeading = () => {
+  scrollFrame = 0
+  if (disposed || loadingContent.value || !rawMarkdownContent.value) return
+  if (Date.now() < suppressScrollSpyUntil) return
+  const article = document.getElementById('whitepaper-article')
+  if (!article) return
+  const headings = article.querySelectorAll<HTMLElement>('h2[id], h3[id]')
+  if (!headings.length) return
+  const offset = (parseFloat(getComputedStyle(headings[0]).scrollMarginTop || '0') || 96) + 8
+  let current = ''
+  for (const heading of headings) {
+    if (heading.getBoundingClientRect().top <= offset) current = heading.id
+    else break
+  }
+  if (!current) {
+    if (tocHeadings.value.some(h => h.id === activeHeadingId.value)) activeHeadingId.value = ''
+  } else if (tocHeadings.value.some(h => h.id === current)) {
+    activeHeadingId.value = current
+  }
+}
+const scheduleScrollSpy = () => {
+  if (!disposed && !scrollFrame) scrollFrame = window.requestAnimationFrame(updateActiveHeading)
+}
+
 onMounted(() => {
   fetchMarkdownContent()
+  window.addEventListener('scroll', scheduleScrollSpy, { passive: true })
+  window.addEventListener('resize', scheduleScrollSpy, { passive: true })
+})
+
+onBeforeUnmount(() => {
+  disposed = true
+  contentRequestId++
+  sectionScrollToken++
+  contentAbort?.abort()
+  clearTimers()
+  if (scrollFrame) window.cancelAnimationFrame(scrollFrame)
+  window.removeEventListener('scroll', scheduleScrollSpy)
+  window.removeEventListener('resize', scheduleScrollSpy)
 })
 </script>
 
@@ -997,6 +1131,431 @@ onMounted(() => {
   .wp-action-export.n-button,
   .wp-action-export.n-button :deep(.n-button__content) {
     color: #bfdbfe !important;
+  }
+}
+
+.whitepaper-detail-page {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.whitepaper-detail-page :is(div, section, header, article, nav, dl, dt, dd, h1, h2, h3, p) {
+  min-width: 0;
+  max-width: 100%;
+}
+.whitepaper-detail-page .wp-stats {
+  margin: 0;
+}
+.whitepaper-detail-page .wp-stats dd {
+  margin: 0.125rem 0 0;
+}
+.detail-breadcrumb-current {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* 正文中的原一级标题保留视觉层级，语义上从属于页面唯一的 h1 */
+:deep(.markdown-body h2.wp-markdown-title) {
+  color: #ffffff;
+  font-size: 1.75rem;
+  font-weight: 800;
+  border-bottom: 2px solid rgba(6, 182, 212, 0.4);
+  padding-bottom: 0.5rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+:deep(.markdown-body h4),
+:deep(.markdown-body h5),
+:deep(.markdown-body h6) {
+  color: #fde047;
+  font-size: 1.05em;
+  font-weight: 700;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+:deep(.markdown-body :is(h1, h2, h3, h4, h5, h6, a[id])) {
+  scroll-margin-top: 104px;
+}
+@media (min-width: 768px) {
+  :deep(.markdown-body :is(h1, h2, h3, h4, h5, h6, a[id])) {
+    scroll-margin-top: 128px;
+  }
+}
+:deep(.markdown-body a) {
+  color: #67e8f9;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+:deep(.markdown-body a:hover) {
+  color: #a5f3fc;
+}
+:deep(.markdown-body hr) {
+  border: 0;
+  border-top: 1px solid #64748b;
+  margin: 1.75rem 0;
+}
+:deep(.markdown-body img),
+:deep(.markdown-body svg) {
+  max-width: 100%;
+  height: auto;
+}
+:deep(.markdown-body pre) {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+  overflow-wrap: normal;
+  border-color: #64748b;
+  -webkit-overflow-scrolling: touch;
+}
+:deep(.markdown-body pre code) {
+  white-space: inherit;
+  overflow-wrap: normal;
+}
+:deep(.markdown-body blockquote) {
+  padding-right: 0.75rem;
+}
+:deep(.markdown-body blockquote p) {
+  color: #fde68a;
+}
+:deep(.markdown-body blockquote > :last-child) {
+  margin-bottom: 0;
+}
+:deep(.markdown-body li + li) {
+  margin-top: 0.25rem;
+}
+:deep(.markdown-body li > :is(ul, ol)) {
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+}
+:deep(.markdown-body th),
+:deep(.markdown-body td) {
+  max-width: 32rem;
+}
+:deep(.markdown-body :is(th, td) code) {
+  overflow-wrap: anywhere;
+}
+:deep(.markdown-body tr:hover > td) {
+  background-color: rgba(51, 65, 85, 0.35);
+}
+:deep(.markdown-body mark) {
+  background-color: #fbbf24;
+  color: #020617;
+}
+
+/* 目录与切卷控件 */
+.whitepaper-detail-page :is(.wp-volumes, #whitepaper-toc) {
+  padding: 3px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  align-content: flex-start;
+  scrollbar-width: thin;
+}
+.whitepaper-detail-page :is(.wp-toc-item, .wp-control) {
+  min-width: 0;
+  max-width: 100%;
+  flex-shrink: 0;
+  overflow-wrap: anywhere;
+}
+.whitepaper-detail-page .wp-toc-text {
+  min-width: 0;
+}
+.whitepaper-detail-page .wp-font-button {
+  border: 1px solid #64748b;
+}
+.whitepaper-detail-page :is(.wp-volume-link[aria-current="page"], .wp-toc-item[aria-current="location"]) {
+  border: 1px solid #06b6d4;
+  background-color: #22d3ee !important;
+  color: #020617 !important;
+  -webkit-text-fill-color: #020617 !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.whitepaper-detail-page .wp-toc-item[aria-current="location"] > span {
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+}
+
+.whitepaper-detail-page :deep(:is(a, button, [tabindex="0"]):focus-visible),
+.whitepaper-detail-page :is(a, button, [tabindex="0"]):focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 2px;
+}
+.whitepaper-detail-page #whitepaper-toc button:focus-visible,
+.whitepaper-detail-page :deep(.markdown-body :is(.wp-table-wrap, pre):focus-visible) {
+  outline-offset: -2px;
+}
+:deep(.markdown-body :is(h2, h3, a)[tabindex="-1"]:focus) {
+  outline: none;
+}
+:deep(.markdown-body :is(h2, h3, a)[tabindex="-1"]:focus-visible) {
+  outline: 2px solid #67e8f9;
+  outline-offset: 2px;
+}
+.whitepaper-detail-page :deep(.n-input__border) {
+  border-color: #64748b !important;
+}
+.whitepaper-detail-page :deep(.n-input--focus .n-input__state-border) {
+  border: 2px solid #67e8f9 !important;
+  box-shadow: none !important;
+}
+.whitepaper-detail-page :deep(.vble-nav-link) {
+  max-width: 100%;
+  white-space: normal;
+}
+.whitepaper-detail-page :deep(.vble-nav-link .n-button__content) {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-color-scheme: light) {
+  .whitepaper-detail-page :deep(:is(a, button, [tabindex="0"]):focus-visible),
+  .whitepaper-detail-page :is(a, button, [tabindex="0"]):focus-visible,
+  :deep(.markdown-body :is(h2, h3, a)[tabindex="-1"]:focus-visible) {
+    outline-color: #0369a1;
+  }
+  .whitepaper-detail-page :deep(.n-input--focus .n-input__state-border) {
+    border-color: #0369a1 !important;
+  }
+  .whitepaper-detail-page [class~="border-slate-700"],
+  .whitepaper-detail-page [class~="border-slate-800"]:is(a, button) {
+    border-color: #64748b !important;
+  }
+  .whitepaper-detail-page :is(.text-slate-300, .text-slate-400, .text-slate-500) {
+    color: #334155 !important;
+    -webkit-text-fill-color: #334155 !important;
+  }
+  .whitepaper-detail-page :is(.text-cyan-200\/90, .text-cyan-300, .text-cyan-400, .wp-summary) {
+    color: #155e75 !important;
+    -webkit-text-fill-color: #155e75 !important;
+  }
+  .whitepaper-detail-page .text-amber-300 {
+    color: #78350f !important;
+    -webkit-text-fill-color: #78350f !important;
+  }
+  .whitepaper-detail-page .text-emerald-400 {
+    color: #065f46 !important;
+  }
+  .whitepaper-detail-page [class~="bg-amber-500"]:is(button) {
+    color: #020617 !important;
+    -webkit-text-fill-color: #020617 !important;
+    border-color: #92400e !important;
+  }
+  .whitepaper-detail-page :is(.wp-toc-item, .wp-volume-link):not([aria-current]):hover,
+  .whitepaper-detail-page .wp-toc-toggle:hover,
+  .whitepaper-detail-page .wp-font-button[aria-pressed="false"]:hover {
+    background-color: #e2e8f0 !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+    border-color: #475569 !important;
+  }
+  .whitepaper-detail-page .wp-toc-item[class~="bg-amber-950/40"]:not([aria-current]):hover {
+    background-color: #fde68a !important;
+    color: #78350f !important;
+    -webkit-text-fill-color: #78350f !important;
+  }
+  .whitepaper-detail-page .wp-font-button[aria-pressed="true"] {
+    background-color: #cffafe !important;
+    border-color: #0e7490 !important;
+  }
+  .whitepaper-detail-page :deep(.n-input .n-input__placeholder) {
+    color: #475569 !important;
+    -webkit-text-fill-color: #475569 !important;
+  }
+  .whitepaper-detail-page :deep(.wp-header-actions .n-button--success-type),
+  .whitepaper-detail-page :deep(.wp-header-actions .n-button--success-type .n-button__content),
+  .whitepaper-detail-page :deep(.wp-header-actions .n-button--success-type .n-button__icon) {
+    color: #065f46 !important;
+    -webkit-text-fill-color: #065f46 !important;
+  }
+  .whitepaper-detail-page :deep(.n-button--info-type:not(.n-button--disabled)),
+  .whitepaper-detail-page :deep(.n-button--info-type:not(.n-button--disabled) .n-button__content),
+  .whitepaper-detail-page :deep(.n-button--info-type:not(.n-button--disabled) .n-button__icon) {
+    color: #075985 !important;
+    -webkit-text-fill-color: #075985 !important;
+  }
+  .whitepaper-detail-page .wp-error {
+    background-color: #fff1f2;
+    border-color: #be123c;
+  }
+  .whitepaper-detail-page .wp-error .text-red-300,
+  .whitepaper-detail-page .wp-error .text-red-400 {
+    color: #9f1239 !important;
+  }
+  :deep(.markdown-body h2.wp-markdown-title) {
+    color: #0f172a;
+    border-bottom-color: #0891b2;
+  }
+  :deep(.markdown-body h4),
+  :deep(.markdown-body h5),
+  :deep(.markdown-body h6),
+  :deep(.markdown-body blockquote p) {
+    color: #78350f !important;
+  }
+  :deep(.markdown-body a) {
+    color: #0369a1;
+  }
+  :deep(.markdown-body a:hover) {
+    color: #0c4a6e;
+  }
+  :deep(.markdown-body hr) {
+    border-top-color: #94a3b8;
+  }
+  :deep(.markdown-body th) {
+    border-color: #94a3b8;
+  }
+  :deep(.markdown-body td) {
+    border-color: #cbd5e1;
+  }
+  :deep(.markdown-body tr:hover > td) {
+    background-color: #eef6ff;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .whitepaper-detail-page [class~="border-slate-700"],
+  .whitepaper-detail-page [class~="border-slate-800"]:is(a, button) {
+    border-color: #64748b !important;
+  }
+  .whitepaper-detail-page .text-slate-400 {
+    color: #cbd5e1 !important;
+    -webkit-text-fill-color: #cbd5e1 !important;
+  }
+  .whitepaper-detail-page .wp-font-button[aria-pressed="true"] {
+    border-color: #22d3ee;
+  }
+  .whitepaper-detail-page .wp-error {
+    border-color: #fb7185;
+  }
+  .whitepaper-detail-page .wp-error :is(.text-red-300, .text-red-400) {
+    color: #fecdd3;
+  }
+  :deep(.markdown-body th),
+  :deep(.markdown-body td) {
+    border-color: #475569;
+  }
+  .whitepaper-detail-page :deep(.vble-nav-link.n-button--primary-type:active) {
+    background-color: #1e40af !important;
+  }
+  .whitepaper-detail-page :deep(.vble-nav-link.n-button--primary-type:active),
+  .whitepaper-detail-page :deep(.vble-nav-link.n-button--primary-type:active .n-button__content) {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .whitepaper-detail-page .wp-stats {
+    text-align: left;
+  }
+}
+
+@media (max-width: 900px) {
+  .wp-header-actions :deep(.n-button) {
+    height: auto;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    white-space: normal;
+  }
+  .wp-header-actions :deep(.n-button__icon) {
+    flex-shrink: 0;
+  }
+  .wp-header-actions :deep(.n-button__content),
+  .wp-prev-next :deep(.n-button__content) {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .whitepaper-detail-page :deep(.n-button) {
+    height: auto;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 12px;
+    line-height: 1.4;
+  }
+  .whitepaper-detail-page :is(.wp-volume-link, .wp-toc-item, .wp-control) {
+    min-height: 44px;
+    min-width: 44px;
+    align-items: center;
+  }
+  .whitepaper-detail-page :deep(.wp-search.n-input) {
+    min-height: 44px;
+  }
+  .whitepaper-detail-page :deep(.wp-search .n-input__input-el) {
+    height: 44px;
+    font-size: 16px;
+  }
+  .whitepaper-detail-page :deep(.wp-search .n-base-clear) {
+    min-width: 32px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .whitepaper-detail-page #whitepaper-toc:not(.max-h-80) {
+    max-height: 13rem;
+  }
+  .whitepaper-detail-page #whitepaper-toc.max-h-80 {
+    max-height: 24rem;
+  }
+  .whitepaper-detail-page .wp-toc-text {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 767px) {
+  .whitepaper-detail-page > div:first-child {
+    padding: 0.75rem;
+    gap: 0.75rem;
+  }
+  .whitepaper-detail-page > :is(header, nav, section) {
+    padding: 1rem;
+  }
+  .whitepaper-detail-page .wp-stats {
+    padding: 1rem;
+  }
+  .whitepaper-detail-page :is(.wp-volumes, #whitepaper-toc) {
+    gap: 0.5rem;
+  }
+  :deep(.markdown-body h2.wp-markdown-title) {
+    font-size: 1.4rem;
+  }
+  :deep(.markdown-body h2:not(.wp-markdown-title)) {
+    font-size: 1.25rem;
+  }
+  :deep(.markdown-body :is(ul, ol)) {
+    padding-left: 1.25rem;
+  }
+  :deep(.markdown-body pre) {
+    padding: 0.75rem;
+  }
+  :deep(.markdown-body th),
+  :deep(.markdown-body td) {
+    padding: 0.5rem 0.65rem;
+    max-width: 18rem;
+  }
+  .wp-prev-next :deep(.n-button) {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whitepaper-detail-page,
+  .whitepaper-detail-page :deep(*),
+  .whitepaper-detail-page :deep(*::before),
+  .whitepaper-detail-page :deep(*::after) {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
   }
 }
 </style>
