@@ -1110,7 +1110,7 @@ SlimeHitRate_physical = 0.01  若 Attacker.ATK &lt; Threshold_pierce(Slime)</pre
             <li>目标角色受到攻击且判定落空时，在受击点上方跳出醒目的 "MISS" 字符。</li>
             <li>字样风格：区别于红色的受伤数字与绿色的回复数字，采用银灰高亮带深色描边样式（例如 Color(0.88, 0.9, 0.95)，描边纯黑 4px），斜向抛物线上浮并渐隐淡出。</li>
             <li>专属音效调度 (Audio Cue)：</li>
-            <li>立即播放专用闪避音效 res://assets/audio/sfx/battle/attack_miss_evade.mp3，强化“身法躲闪/挥空划过”的打击节奏。</li>
+            <li style="overflow-wrap: anywhere;">立即播放专用闪避音效 res://assets/audio/sfx/battle/attack_miss_evade.mp3，强化“身法躲闪/挥空划过”的打击节奏。</li>
           </ul>
           <div class="font-bold text-sky-200 text-[11px]">§6.2 阵营站位与向后撤步身法算法</div>
           <div class="text-gray-300">当角色触发 MISS 闪避成功时，被攻击方角色身体迅速执行一段“后撤闪避动作”（迅速后撤一段距离，随后平滑弹回原位）。</div>
