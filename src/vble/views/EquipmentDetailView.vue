@@ -1,38 +1,38 @@
 <template>
   <div class="equipment-detail-page p-3 sm:p-6 max-w-6xl mx-auto space-y-6 text-slate-100">
     <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-slate-900/90 border border-slate-700 shadow-lg">
-      <div class="flex flex-wrap items-center gap-3 min-w-0">
+      <nav class="flex flex-wrap items-center gap-3 min-w-0" aria-label="面包屑导航">
         <router-link custom to="/vble/equipment" v-slot="{ href, navigate, isExactActive }">
           <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="info" round secondary size="medium" class="vble-nav-link">
-            <template #icon><span>←</span></template>
+            <template #icon><span aria-hidden="true">←</span></template>
             返回神兵装备矩阵
           </n-button>
         </router-link>
         <span class="detail-breadcrumb-middle inline-flex items-center gap-3 min-w-0 max-w-full">
-          <span class="text-slate-500 shrink-0">/</span>
+          <span class="text-slate-400 shrink-0" aria-hidden="true">/</span>
           <span class="text-sm font-bold text-amber-300">神装全息独立档案</span>
         </span>
         <span class="detail-breadcrumb-tail inline-flex items-center gap-3 min-w-0 max-w-full">
-          <span class="text-slate-500 shrink-0">/</span>
-          <span class="text-sm font-mono text-cyan-300 font-bold truncate detail-breadcrumb-current">{{ equip?.name || '未知神装' }}</span>
+          <span class="text-slate-400 shrink-0" aria-hidden="true">/</span>
+          <span class="text-sm font-mono text-cyan-300 font-bold break-words detail-breadcrumb-current" aria-current="page">{{ equip?.name || '未知神装' }}</span>
         </span>
-      </div>
+      </nav>
       <span class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 text-xs font-mono font-bold border border-amber-500/40">
         VBLE ARMORY ARCHIVE
       </span>
     </div>
 
-    <div v-if="!equip" class="p-12 text-center rounded-2xl bg-slate-900/90 border border-red-500/30">
+    <section v-if="!equip" class="p-8 sm:p-12 text-center rounded-2xl bg-slate-900/90 border border-red-500/30" aria-labelledby="equipment-missing-heading">
       <div class="text-4xl mb-3" aria-hidden="true">⚠️</div>
-      <h2 class="text-xl font-bold text-white mb-2">未找到指定神装档案</h2>
+      <h1 class="text-xl font-bold text-white mb-2" id="equipment-missing-heading">未找到指定神装档案</h1>
       <p class="text-sm text-slate-300 mb-4">该装备 ID 不在当前网页归档中，请从装备矩阵列表重新进入。</p>
       <router-link custom to="/vble/equipment" v-slot="{ href, navigate, isExactActive }">
         <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="primary" round class="vble-nav-link">返回神兵装备库</n-button>
       </router-link>
-    </div>
+    </section>
 
     <template v-else>
-      <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950/60 to-slate-900 border border-amber-500/40 shadow-[0_0_30px_rgba(245,158,11,0.15)] relative overflow-hidden">
+      <header class="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950/60 to-slate-900 border border-amber-500/40 shadow-[0_0_30px_rgba(245,158,11,0.15)] relative overflow-hidden">
         <div class="absolute -right-12 -top-12 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
         <div class="relative z-10 flex flex-col md:flex-row md:items-start justify-between gap-6">
           <div class="space-y-3 max-w-3xl min-w-0">
@@ -51,7 +51,7 @@
               </span>
             </div>
 
-            <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+            <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight" id="equipment-detail-heading">
               {{ equip.name }}
             </h1>
 
@@ -65,22 +65,22 @@
               <span v-if="equip.tailSource">兑换素材：<strong class="text-amber-300">{{ equip.tailSource }}</strong></span>
             </div>
 
-            <p class="text-[11px] text-slate-500 italic">
+            <p class="text-xs text-slate-300 italic leading-relaxed">
               本页仅展示图鉴/配装库已收录字段；未写入的精炼材料消耗、星纹百分比等细节以游戏实装为准。
             </p>
           </div>
 
-          <div class="p-5 rounded-xl bg-slate-950/80 border border-slate-700 space-y-2 min-w-[220px] shrink-0">
+          <div class="p-5 rounded-xl bg-slate-950/80 border border-slate-700 space-y-2 min-w-[220px] shrink-0" data-detail-summary>
             <div class="text-xs text-slate-400">属性面板（原文）</div>
             <div class="text-sm font-bold text-amber-300 leading-relaxed">
               {{ equip.statsText }}
             </div>
           </div>
         </div>
-      </div>
+      </header>
 
-      <div v-if="equip.numericStats.length" class="p-5 sm:p-6 rounded-2xl bg-slate-900/95 border border-slate-700 space-y-3">
-        <h2 class="text-base font-bold text-white border-b border-slate-800 pb-2">⚔️ 配装库数值字段</h2>
+      <section v-if="equip.numericStats.length" class="p-5 sm:p-6 rounded-2xl bg-slate-900/95 border border-slate-700 space-y-3" aria-labelledby="equipment-section-1-heading">
+        <h2 class="text-base font-bold text-white border-b border-slate-800 pb-2" id="equipment-section-1-heading"><span aria-hidden="true">⚔️</span> 配装库数值字段</h2>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
           <div
             v-for="stat in equip.numericStats"
@@ -103,11 +103,11 @@
             {{ passive }}
           </span>
         </div>
-      </div>
+      </section>
 
-      <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/95 border border-slate-700 space-y-3">
-        <h2 class="text-base font-bold text-white border-b border-slate-800 pb-2">🔗 相关入口</h2>
-        <div class="flex flex-wrap gap-2">
+      <section class="p-5 sm:p-6 rounded-2xl bg-slate-900/95 border border-slate-700 space-y-3" aria-labelledby="equipment-section-2-heading">
+        <h2 class="text-base font-bold text-white border-b border-slate-800 pb-2" id="equipment-section-2-heading"><span aria-hidden="true">🔗</span> 相关入口</h2>
+        <nav class="flex flex-wrap gap-2" aria-label="装备相关入口">
           <router-link custom to="/vble/equipment" v-slot="{ href, navigate, isExactActive }">
             <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" round secondary type="info" class="vble-nav-link">返回神兵图鉴</n-button>
           </router-link>
@@ -117,8 +117,8 @@
           <router-link custom to="/vble/armory" v-slot="{ href, navigate, isExactActive }">
             <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" round secondary type="warning" class="vble-nav-link">前往配装模拟器</n-button>
           </router-link>
-        </div>
-      </div>
+        </nav>
+      </section>
     </template>
   </div>
 </template>
@@ -251,5 +251,114 @@ const equip = computed<EquipmentDetailModel | null>(() => {
   min-width: 0;
   max-width: 100%;
   overflow-wrap: anywhere;
+}
+.equipment-detail-page {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.equipment-detail-page :is(div, section, header, nav, h1, h2, h3, h4, p, li, span) {
+  min-width: 0;
+  max-width: 100%;
+}
+.equipment-detail-page .detail-breadcrumb-current {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.equipment-detail-page :deep(a:focus-visible),
+.equipment-detail-page a:focus-visible,
+.equipment-detail-page [tabindex="0"]:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 2px;
+}
+.equipment-detail-page :deep(.vble-nav-link) {
+  max-width: 100%;
+  white-space: normal;
+}
+.equipment-detail-page :deep(.vble-nav-link .n-button__content) {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .equipment-detail-page [data-detail-summary] {
+    max-width: 38%;
+    flex: 0 1 auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .equipment-detail-page header,
+  .equipment-detail-page section,
+  .equipment-detail-page > nav {
+    padding: 1rem;
+  }
+  .equipment-detail-page > div:first-child {
+    padding: 0.75rem;
+    gap: 0.75rem;
+  }
+  .equipment-detail-page [data-detail-summary] {
+    width: 100%;
+    padding: 1rem;
+  }
+  .equipment-detail-page :deep(a) {
+    min-height: 44px;
+    min-width: 44px;
+    max-width: 100%;
+  }
+  .equipment-detail-page :deep(.vble-nav-link) {
+    height: auto;
+    min-height: 44px;
+    padding: 6px 12px;
+    line-height: 1.4;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .equipment-detail-page :deep(a:focus-visible),
+  .equipment-detail-page a:focus-visible,
+  .equipment-detail-page [tabindex="0"]:focus-visible {
+    outline-color: #0369a1;
+  }
+  .equipment-detail-page [class~="border-slate-700"],
+  .equipment-detail-page a[class~="border-slate-800"] {
+    border-color: #64748b !important;
+  }
+  .equipment-detail-page .text-slate-400 {
+    color: #334155 !important;
+    -webkit-text-fill-color: #334155 !important;
+  }
+  .equipment-detail-page :deep(.vble-nav-link.n-button--warning-type:is(:hover, :active, :focus-visible)),
+  .equipment-detail-page :deep(.vble-nav-link.n-button--warning-type:is(:hover, :active, :focus-visible) .n-button__content),
+  .equipment-detail-page :deep(.vble-nav-link.n-button--warning-type:is(:hover, :active, :focus-visible) .n-button__icon),
+  .equipment-detail-page :deep(.vble-nav-link.n-button--warning-type:is(:hover, :active, :focus-visible) .n-button__icon span) {
+    color: #78350f !important;
+    -webkit-text-fill-color: #78350f !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .equipment-detail-page [class~="border-slate-700"],
+  .equipment-detail-page a[class~="border-slate-800"] {
+    border-color: #64748b !important;
+  }
+  .equipment-detail-page .text-slate-400 {
+    color: #cbd5e1 !important;
+    -webkit-text-fill-color: #cbd5e1 !important;
+  }
+  .equipment-detail-page :deep(.vble-nav-link.n-button--primary-type:active) {
+    background-color: #1e40af !important;
+  }
+  .equipment-detail-page :deep(.vble-nav-link.n-button--primary-type:active),
+  .equipment-detail-page :deep(.vble-nav-link.n-button--primary-type:active .n-button__content) {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .equipment-detail-page :deep(*) {
+    transition: none !important;
+  }
 }
 </style>
