@@ -550,11 +550,16 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <n-card
           hoverable
+          role="button"
+          tabindex="0"
+          aria-label="全域空间地貌：查看地貌拓扑"
           class="feature-card border border-slate-700/60 bg-[#121626]/90 rounded-2xl cursor-pointer hover:border-cyan-400/50 transition-all hover:-translate-y-1"
           @click="router.push('/vble/dungeons')"
+          @keydown.enter.prevent="router.push('/vble/dungeons')"
+          @keydown.space.prevent="router.push('/vble/dungeons')"
         >
-          <div class="text-3xl mb-3">🏰</div>
-          <h4 class="text-base font-bold text-gray-100 mb-1">全域空间地貌</h4>
+          <div aria-hidden="true" class="text-3xl mb-3">🏰</div>
+          <h3 class="text-base font-bold text-gray-100 mb-1">全域空间地貌</h3>
           <p class="text-xs text-gray-400 leading-relaxed mb-3">
             已收录 {{ mapArchiveCount }} 处秘境地图，涵盖苍穹浮空城、深海海沟、地狱冥界与终焉虚无等已归档地貌。
           </p>
@@ -563,11 +568,16 @@
 
         <n-card
           hoverable
+          role="button"
+          tabindex="0"
+          aria-label="ATB 限回合决算：体验战斗模拟"
           class="feature-card border border-slate-700/60 bg-[#121626]/90 rounded-2xl cursor-pointer hover:border-cyan-400/50 transition-all hover:-translate-y-1"
           @click="router.push('/vble/battle-tactics')"
+          @keydown.enter.prevent="router.push('/vble/battle-tactics')"
+          @keydown.space.prevent="router.push('/vble/battle-tactics')"
         >
-          <div class="text-3xl mb-3">⏳</div>
-          <h4 class="text-base font-bold text-gray-100 mb-1">ATB 限回合决算</h4>
+          <div aria-hidden="true" class="text-3xl mb-3">⏳</div>
+          <h3 class="text-base font-bold text-gray-100 mb-1">ATB 限回合决算</h3>
           <p class="text-xs text-gray-400 leading-relaxed mb-3">
             宝箱首领越级动态衰减惩罚、生死猜拳破招 200% 暴击与史莱姆流体闪避。
           </p>
@@ -576,11 +586,16 @@
 
         <n-card
           hoverable
+          role="button"
+          tabindex="0"
+          aria-label="已收录召唤契约：探索召唤图鉴"
           class="feature-card border border-slate-700/60 bg-[#121626]/90 rounded-2xl cursor-pointer hover:border-cyan-400/50 transition-all hover:-translate-y-1"
           @click="router.push('/vble/summons')"
+          @keydown.enter.prevent="router.push('/vble/summons')"
+          @keydown.space.prevent="router.push('/vble/summons')"
         >
-          <div class="text-3xl mb-3">🐉</div>
-          <h4 class="text-base font-bold text-gray-100 mb-1">已收录召唤契约</h4>
+          <div aria-hidden="true" class="text-3xl mb-3">🐉</div>
+          <h3 class="text-base font-bold text-gray-100 mb-1">已收录召唤契约</h3>
           <p class="text-xs text-gray-400 leading-relaxed mb-3">
             图鉴已收录 {{ summonArchiveCount }} 柱召唤兽契约与必杀条目。
           </p>
@@ -589,11 +604,16 @@
 
         <n-card
           hoverable
+          role="button"
+          tabindex="0"
+          aria-label="宏观经济与调合：进入调合工坊"
           class="feature-card border border-slate-700/60 bg-[#121626]/90 rounded-2xl cursor-pointer hover:border-cyan-400/50 transition-all hover:-translate-y-1"
           @click="router.push('/vble/economy')"
+          @keydown.enter.prevent="router.push('/vble/economy')"
+          @keydown.space.prevent="router.push('/vble/economy')"
         >
-          <div class="text-3xl mb-3">⚗️</div>
-          <h4 class="text-base font-bold text-gray-100 mb-1">宏观经济与调合</h4>
+          <div aria-hidden="true" class="text-3xl mb-3">⚗️</div>
+          <h3 class="text-base font-bold text-gray-100 mb-1">宏观经济与调合</h3>
           <p class="text-xs text-gray-400 leading-relaxed mb-3">
             药剂师质变两两调合、隐士洞窟极罕尾巴兑换、{{ vol05ShopTiers.length }}阶城镇商店价格带。
           </p>
@@ -614,8 +634,13 @@
         <div
           v-for="guide in homeGuideShortcuts"
           :key="guide.title"
+          role="button"
+          tabindex="0"
+          :aria-label="'查看攻略：' + guide.title"
           class="p-4 bg-[#121626]/90 border border-slate-700/60 rounded-xl hover:border-amber-400/50 transition-all cursor-pointer group"
           @click="router.push(guide.link)"
+          @keydown.enter.prevent="router.push(guide.link)"
+          @keydown.space.prevent="router.push(guide.link)"
         >
           <div class="flex items-center justify-between mb-2">
             <span class="text-sm font-bold text-gray-200 group-hover:text-amber-300 transition-colors">{{ guide.title }}</span>
@@ -635,18 +660,23 @@
     <section class="portal-gallery-preview max-w-7xl mx-auto px-3 sm:px-4">
       <div class="section-header flex items-center justify-between mb-4">
         <div>
-          <h3 class="text-lg sm:text-xl font-bold text-gray-100">🖼️ 实机视效与沉浸画廊</h3>
+          <h2 class="text-lg sm:text-xl font-bold text-gray-100">🖼️ 实机视效与沉浸画廊</h2>
           <p class="text-xs text-gray-400">像素艺术融合次世代粒子渲染的光影世界</p>
         </div>
-        <router-link to="/vble/gallery" class="text-xs text-cyan-400 hover:text-cyan-300">查看完整画廊 &rarr;</router-link>
+        <router-link to="/vble/gallery" class="portal-inline-link text-xs text-cyan-400 hover:text-cyan-300 inline-flex items-center">查看完整画廊 &rarr;</router-link>
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
         <div
           v-for="img in galleryPreviews"
           :key="img.src"
+          role="button"
+          tabindex="0"
+          :aria-label="'查看画廊：' + img.name"
           class="rounded-xl overflow-hidden border border-slate-800 h-28 sm:h-36 relative group cursor-pointer"
           @click="router.push('/vble/gallery')"
+          @keydown.enter.prevent="router.push('/vble/gallery')"
+          @keydown.space.prevent="router.push('/vble/gallery')"
         >
           <img :src="img.src" :alt="img.name" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
           <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
@@ -690,15 +720,20 @@
         </div>
 
         <!-- 终极枢纽维度卡片 -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10" role="group" aria-label="终极枢纽维度预设">
           <div
             v-for="arch in nexusArchetypes"
             :key="arch.id"
+            role="button"
+            tabindex="0"
+            :aria-pressed="selectedNexusId === arch.id"
             class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden"
             :class="selectedNexusId === arch.id
-              ? 'bg-amber-950/50 border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.35)] ring-1 ring-amber-400/60'
+              ? 'portal-card-active-amber bg-amber-950/50 border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.35)] ring-1 ring-amber-400/60'
               : 'bg-slate-900/80 border-slate-800 hover:border-slate-700 hover:bg-slate-850'"
             @click="selectedNexusId = arch.id"
+            @keydown.enter.prevent="selectedNexusId = arch.id"
+            @keydown.space.prevent="selectedNexusId = arch.id"
           >
             <div class="flex items-center justify-between mb-2">
               <span class="text-2xl">{{ arch.icon }}</span>
@@ -989,7 +1024,7 @@
           </div>
 
           <div class="relative">
-            <pre class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-cyan-300 font-mono overflow-x-auto leading-relaxed max-h-96">{{ currentNexusScriptCode }}</pre>
+            <pre tabindex="0" aria-label="Godot 4.6 LTS 全域时空裂隙核心门户脚本源码" class="portal-code-pre p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-cyan-300 font-mono overflow-x-auto leading-relaxed max-h-96">{{ currentNexusScriptCode }}</pre>
             <button
               type="button"
               class="absolute top-3 right-3 px-2.5 py-1 rounded bg-slate-800/80 hover:bg-slate-700 text-[11px] text-gray-300 border border-slate-700 cursor-pointer transition-colors"
@@ -1029,8 +1064,13 @@
         <div
           v-for="sys in allSubsystems"
           :key="sys.path"
+          role="button"
+          tabindex="0"
+          :aria-label="'前往子系统：' + sys.title"
           class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/50 hover:bg-slate-900 transition-all cursor-pointer group flex flex-col justify-between space-y-2"
           @click="router.push(sys.path)"
+          @keydown.enter.prevent="router.push(sys.path)"
+          @keydown.space.prevent="router.push(sys.path)"
         >
           <div class="flex items-center justify-between">
             <span class="text-2xl group-hover:scale-110 transition-transform">{{ sys.icon }}</span>
@@ -1088,15 +1128,20 @@
         </div>
 
         <!-- 宇宙世界线态势预设卡片 -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10" role="group" aria-label="宇宙世界线态势预设">
           <div
             v-for="arch in worldlineArchetypes"
             :key="arch.id"
+            role="button"
+            tabindex="0"
+            :aria-pressed="selectedWorldlineId === arch.id"
             class="p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden flex flex-col justify-between"
             :class="selectedWorldlineId === arch.id
-              ? 'bg-indigo-950/50 border-indigo-400 shadow-[0_0_20px_rgba(99,102,241,0.35)] ring-1 ring-indigo-400/60'
+              ? 'portal-card-active-indigo bg-indigo-950/50 border-indigo-400 shadow-[0_0_20px_rgba(99,102,241,0.35)] ring-1 ring-indigo-400/60'
               : 'bg-slate-900/60 border-slate-800 hover:border-slate-700 hover:bg-slate-900/90'"
             @click="selectedWorldlineId = arch.id"
+            @keydown.enter.prevent="selectedWorldlineId = arch.id"
+            @keydown.space.prevent="selectedWorldlineId = arch.id"
           >
             <div class="space-y-1.5">
               <div class="flex items-center justify-between">
@@ -1311,7 +1356,7 @@
               </n-button>
             </div>
           </div>
-          <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-indigo-300 overflow-x-auto leading-relaxed max-h-[420px]">{{ currentCosmicCode }}</pre>
+          <pre tabindex="0" aria-label="Godot 4.6 LTS 宇宙世界线雷达源码" class="portal-code-pre bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-indigo-300 overflow-x-auto leading-relaxed max-h-[420px]">{{ currentCosmicCode }}</pre>
         </div>
       </div>
     </section>
@@ -1361,8 +1406,38 @@ import { vol03GilgameshBattles } from '../config/vol03GilgameshContractConfig'
 import { vol22AmazonCreatures } from '../config/amazonEcologyConfig'
 import { vol05ShopTiers } from '../config/vol05ShopTierConfig'
 
+import { onBeforeUnmount } from 'vue'
 import { useMessage } from 'naive-ui'
 const message = useMessage()
+
+const activeTimers = new Set<ReturnType<typeof setTimeout>>()
+let isViewUnmounted = false
+
+const scheduleSafeTimer = (fn: () => void, ms: number) => {
+  const id = setTimeout(() => {
+    activeTimers.delete(id)
+    if (!isViewUnmounted) {
+      fn()
+    }
+  }, ms)
+  activeTimers.add(id)
+  return id
+}
+
+const waitSafe = (ms: number) =>
+  new Promise<boolean>((resolve) => {
+    const id = setTimeout(() => {
+      activeTimers.delete(id)
+      resolve(!isViewUnmounted)
+    }, ms)
+    activeTimers.add(id)
+  })
+
+onBeforeUnmount(() => {
+  isViewUnmounted = true
+  activeTimers.forEach((id) => clearTimeout(id))
+  activeTimers.clear()
+})
 const router = useRouter()
 const mapArchiveCount = (GAME_DATABASE.maps || []).length
 const summonArchiveCount = (GAME_DATABASE.summons || []).length
@@ -1591,27 +1666,27 @@ const runNexusSimulation = async () => {
   }
 
   appendLog('[INIT] 启动全域时空裂隙核心门户 v2.2.300 里程碑大典推演...', 'text-amber-400 font-bold')
-  await new Promise(r => setTimeout(r, 400))
+  if (!(await waitSafe(400))) return
 
   // Step 1
   nexusSimulationStep.value = 1
   appendLog(`[STEP 1] 扫描全域核心门户视窗与发布记录，枢纽选定【${currentNexus.value.name}】。`, 'text-cyan-300')
-  await new Promise(r => setTimeout(r, 450))
+  if (!(await waitSafe(450))) return
 
   // Step 2
   nexusSimulationStep.value = 2
   appendLog(`[STEP 2] 激活因果律防坍缩护盾: ${omnipotentCausalityShield.value ? '已就绪' : '未开启'}；零停机热插拔锁: ${zeroDowntimeHotSwapLock.value ? '已锁定' : '未开启'}。`, 'text-purple-300')
-  await new Promise(r => setTimeout(r, 450))
+  if (!(await waitSafe(450))) return
 
   // Step 3
   nexusSimulationStep.value = 3
   appendLog(`[STEP 3] 启动 WorkerThreadPool 零拷贝微线程！并发吞吐达 ${calculatedThroughputOps.value.toLocaleString()} OPS，帧时延 ${latencyBudget.value.toFixed(1)} ms！`, 'text-rose-400 font-bold')
-  await new Promise(r => setTimeout(r, 500))
+  if (!(await waitSafe(500))) return
 
   // Step 4
   nexusSimulationStep.value = 4
   appendLog(`[STEP 4] 以太共鸣相干率 ${aetherResonanceIndex.value}%，破限神印解除所有数值枷锁，全域综合能效 ${calculatedNexusScore.value.toLocaleString()} 分！`, 'text-emerald-300')
-  await new Promise(r => setTimeout(r, 450))
+  if (!(await waitSafe(450))) return
 
   // Step 5
   nexusSimulationStep.value = 5
@@ -1729,9 +1804,16 @@ const currentNexusScriptCode = computed(() => {
   return nexusScriptCodes[activeNexusScriptTab.value]
 })
 
-const copyNexusScript = () => {
-  navigator.clipboard.writeText(currentNexusScriptCode.value)
-  message?.success('已复制 Godot 4.6 LTS 脚本源码到剪贴板！')
+const copyNexusScript = async () => {
+  try {
+    if (!navigator.clipboard?.writeText) {
+      throw new Error('Clipboard API unavailable')
+    }
+    await navigator.clipboard.writeText(currentNexusScriptCode.value)
+    message?.success('已复制 Godot 4.6 LTS 脚本源码到剪贴板！')
+  } catch {
+    message?.error('复制失败，请手动选中脚本源码复制')
+  }
 }
 
 // ==========================================
@@ -1867,7 +1949,7 @@ const runSimulatedCosmicWarp = () => {
     color: 'text-indigo-300'
   })
 
-  setTimeout(() => {
+  scheduleSafeTimer(() => {
     cosmicWarpStep.value = 2
     cosmicLogs.value.unshift({
       time: new Date().toLocaleTimeString(),
@@ -1876,7 +1958,7 @@ const runSimulatedCosmicWarp = () => {
     })
   }, 400)
 
-  setTimeout(() => {
+  scheduleSafeTimer(() => {
     cosmicWarpStep.value = 3
     cosmicLogs.value.unshift({
       time: new Date().toLocaleTimeString(),
@@ -1885,7 +1967,7 @@ const runSimulatedCosmicWarp = () => {
     })
   }, 800)
 
-  setTimeout(() => {
+  scheduleSafeTimer(() => {
     cosmicWarpStep.value = 4
     cosmicLogs.value.unshift({
       time: new Date().toLocaleTimeString(),
@@ -1894,7 +1976,7 @@ const runSimulatedCosmicWarp = () => {
     })
   }, 1200)
 
-  setTimeout(() => {
+  scheduleSafeTimer(() => {
     cosmicWarpStep.value = 5
     const hash = 'COSMIC-SHA256-' + Math.random().toString(16).substring(2, 10).toUpperCase() + Math.random().toString(16).substring(2, 6).toUpperCase()
     cosmicCertHash.value = hash
@@ -1939,10 +2021,14 @@ const exportCosmicCert = () => {
 - entropy_suppression_field_governor.gd
 ================================================================================`
 
+  if (!navigator.clipboard?.writeText) {
+    message?.error('当前环境不支持自动复制到剪贴板')
+    return
+  }
   navigator.clipboard.writeText(content).then(() => {
     message?.success('全景宇宙态势与折跃航行报告已复制到剪贴板！')
   }).catch(() => {
-    message?.info('报告已复制')
+    message?.error('复制报告失败，请检查剪贴板权限')
   })
 }
 
@@ -2060,10 +2146,14 @@ const currentCosmicCode = computed(() => {
 })
 
 const copyActiveCosmicCode = () => {
+  if (!navigator.clipboard?.writeText) {
+    message?.error('当前环境不支持自动复制到剪贴板')
+    return
+  }
   navigator.clipboard.writeText(currentCosmicCode.value).then(() => {
     message?.success(`${activeCosmicCodeTab.value}.gd 源码已复制到剪贴板！`)
   }).catch(() => {
-    message?.info('源码已复制')
+    message?.error('复制源码失败，请手动选中复制')
   })
 }
 
@@ -2193,5 +2283,85 @@ const filteredPortal27Volumes = computed(() => {
   .adventure-manual-entry-title { color: #854d0e; }
   .adventure-manual-entry-desc { color: #334155; }
   .adventure-manual-entry-action { color: #0e7490; }
+}
+
+.home-portal {
+  overflow-x: clip;
+}
+
+.home-portal :is(a, button, [role="button"], pre[tabindex="0"]):focus-visible,
+.home-portal :deep(:is(a, button, [role="button"]):focus-visible) {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .home-portal .portal-src-tabs > button,
+  .home-portal .studio-src-tabs :deep(button),
+  .home-portal .portal-inline-link,
+  .home-portal #portal-27vol-contract-hub button {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .home-portal :is(a, button, [role="button"], pre[tabindex="0"]):focus-visible,
+  .home-portal :deep(:is(a, button, [role="button"]):focus-visible) {
+    outline-color: #1d4ed8;
+  }
+
+  .home-portal .home-release-badge {
+    background-color: #dc2626 !important;
+    color: #ffffff !important;
+  }
+
+  .home-portal .portal-marquee {
+    background: linear-gradient(90deg, #fffbeb, #f5f3ff, #ecfeff) !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .home-portal .portal-code-pre {
+    background-color: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+
+  .home-portal .portal-card-active-amber {
+    background-color: #fffbeb !important;
+    border-color: #d97706 !important;
+    box-shadow: 0 4px 16px rgba(217, 119, 6, 0.16) !important;
+  }
+
+  .home-portal .portal-card-active-indigo {
+    background-color: #eef2ff !important;
+    border-color: #4f46e5 !important;
+    box-shadow: 0 4px 16px rgba(79, 70, 229, 0.16) !important;
+  }
+
+  .home-portal .text-amber-300,
+  .home-portal .text-amber-400 {
+    color: #b45309 !important;
+  }
+
+  .home-portal .text-cyan-200,
+  .home-portal .text-cyan-300,
+  .home-portal .text-cyan-400 {
+    color: #0e7490 !important;
+  }
+
+  .home-portal .text-indigo-300,
+  .home-portal .text-indigo-400 {
+    color: #4338ca !important;
+  }
+
+  .home-portal .text-emerald-300,
+  .home-portal .text-emerald-400 {
+    color: #047857 !important;
+  }
+
+  .home-portal .bg-cyan-500.text-slate-950 {
+    background-color: #0e7490 !important;
+    color: #ffffff !important;
+  }
 }
 </style>
