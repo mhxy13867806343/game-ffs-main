@@ -413,16 +413,6 @@
           @keydown.enter.prevent="triggerFileInput"
           @keydown.space.prevent="triggerFileInput"
         >
-          <input
-            ref="fileInputRef"
-            id="download-verifier-file"
-            name="download-verifier-file"
-            aria-label="选择待校验的安装包文件"
-            tabindex="-1"
-            type="file"
-            class="hidden"
-            @change="handleFileSelected"
-          />
           <div class="space-y-2">
             <span class="text-4xl block">📁</span>
             <div class="font-bold text-sm text-gray-200">
@@ -443,6 +433,16 @@
             </div>
           </div>
         </div>
+        <input
+          ref="fileInputRef"
+          id="download-verifier-file"
+          name="download-verifier-file"
+          aria-label="选择待校验的安装包文件"
+          tabindex="-1"
+          type="file"
+          class="hidden"
+          @change="handleFileSelected"
+        />
 
         <!-- 哈希比对面板 -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
