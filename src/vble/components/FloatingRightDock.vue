@@ -183,8 +183,10 @@ const scrollToTop = () => {
   outline-offset: -3px;
 }
 
-.vble-right-dock .dock-item.dock-item-active.text-sky-600 {
-  color: #075985 !important;
+@media (prefers-color-scheme: light) {
+  .vble-right-dock .dock-item.dock-item-active.text-sky-600 {
+    color: #075985 !important;
+  }
 }
 
 .vble-right-dock a[aria-current="page"] {
