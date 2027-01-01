@@ -16,12 +16,13 @@
           <span class="lt-badge lt-badge-amber">源码直供 · 本地自编译</span>
           <span class="lt-badge lt-badge-cyan">Windows / macOS 双平台</span>
           <span class="lt-badge lt-badge-green">支持一行命令自动下载并编译</span>
+          <span class="lt-badge lt-badge-cyan">含实机界面总览截图 · 可点击查看大图</span>
         </div>
         <h1 class="lt-title">本地修改器源码与自行编译指南</h1>
         <p class="lt-subtitle">
           官方同时提供两套可离线编译的本地修改器源码：纯 Python / PyQt5 的
           <strong>开发期数据工坊（dev_data_studio）</strong> 与 Go + Python 的
-          <strong>独立属性控制器（attribute_controller）</strong>。支持直接下载源码压缩包，或复制下方一行命令自动完成下载、环境配置与可执行文件编译。
+          <strong>独立属性控制器（attribute_controller）</strong>。支持直接下载源码压缩包，或复制下方一行命令自动完成下载、环境配置与可执行文件编译。每套工具的面板内均附有实机运行的界面总览截图，点击任意截图可打开大图预览并左右切换。
         </p>
       </div>
       <div class="lt-hero-actions">
@@ -236,6 +237,48 @@
         </div>
       </div>
 
+
+      <!-- 界面总览截图 -->
+      <div class="lt-section-box lt-gallery-box">
+        <div class="lt-section-header">
+          <div>
+            <h2 class="lt-section-title" id="lt-gallery-title-dev_data_studio">界面总览截图（开发期数据工坊）</h2>
+            <p class="lt-section-lead">
+              以下为开发期数据工坊实机运行的总览界面截图，共 {{ ddsShots.length }} 张。点击任意截图可查看高清大图，支持左右切换与键盘方向键浏览。
+            </p>
+          </div>
+        </div>
+        <ul class="lt-gallery" aria-labelledby="lt-gallery-title-dev_data_studio">
+          <li v-for="(shot, idx) in ddsShots" :key="shot.file" class="lt-shot-item">
+            <button
+              type="button"
+              class="lt-shot-btn"
+              :id="'lt-shot-dev_data_studio-' + idx"
+              :aria-label="'查看大图：' + shot.title + '（第 ' + (idx + 1) + ' / ' + ddsShots.length + ' 张）'"
+              aria-haspopup="dialog"
+              @click="openLightbox('dev_data_studio', idx, $event)"
+            >
+              <span class="lt-shot-thumb">
+                <img
+                  :src="shotSrc(shot.file)"
+                  :alt="shot.title"
+                  :width="shot.width"
+                  :height="shot.height"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span class="lt-shot-body">
+                <span class="lt-shot-index">截图 {{ idx + 1 }} / {{ ddsShots.length }}</span>
+                <span class="lt-shot-title">{{ shot.title }}</span>
+                <span class="lt-shot-desc">{{ shot.desc }}</span>
+                <span class="lt-shot-hint" aria-hidden="true">点击查看大图</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
       <div class="lt-section-box">
         <h2 class="lt-section-title">4. 运行说明与常见问题</h2>
         <ul class="lt-faq-list">
@@ -387,14 +430,126 @@
           <li><strong>Windows SmartScreen / macOS 权限</strong>：本地编译的二进制文件如遇系统拦截，Windows 选择“更多信息 → 仍要运行”，macOS 执行 <code>chmod +x AttributeController</code> 即可运行。</li>
         </ul>
       </div>
+
+      <!-- 界面总览截图 -->
+      <div class="lt-section-box lt-gallery-box">
+        <div class="lt-section-header">
+          <div>
+            <h2 class="lt-section-title" id="lt-gallery-title-attribute_controller">界面总览截图（独立属性控制器）</h2>
+            <p class="lt-section-lead">
+              以下为独立属性控制器实机运行的总览界面截图，共 {{ acShots.length }} 张。点击任意截图可查看高清大图，支持左右切换与键盘方向键浏览。
+            </p>
+          </div>
+        </div>
+        <ul class="lt-gallery" aria-labelledby="lt-gallery-title-attribute_controller">
+          <li v-for="(shot, idx) in acShots" :key="shot.file" class="lt-shot-item">
+            <button
+              type="button"
+              class="lt-shot-btn"
+              :id="'lt-shot-attribute_controller-' + idx"
+              :aria-label="'查看大图：' + shot.title + '（第 ' + (idx + 1) + ' / ' + acShots.length + ' 张）'"
+              aria-haspopup="dialog"
+              @click="openLightbox('attribute_controller', idx, $event)"
+            >
+              <span class="lt-shot-thumb">
+                <img
+                  :src="shotSrc(shot.file)"
+                  :alt="shot.title"
+                  :width="shot.width"
+                  :height="shot.height"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span class="lt-shot-body">
+                <span class="lt-shot-index">截图 {{ idx + 1 }} / {{ acShots.length }}</span>
+                <span class="lt-shot-title">{{ shot.title }}</span>
+                <span class="lt-shot-desc">{{ shot.desc }}</span>
+                <span class="lt-shot-hint" aria-hidden="true">点击查看大图</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
     </section>
 
     <div class="sr-only" aria-live="polite">{{ copyStatusAnnouncement }}</div>
+
+    <!-- 大图预览弹窗 -->
+    <Teleport to="body">
+      <div
+        v-if="lightboxOpen"
+        class="lt-lightbox"
+        @click.self="closeLightbox"
+        @keydown="onLightboxKeydown"
+      >
+        <div
+          ref="lightboxDialog"
+          class="lt-lightbox-dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="lt-lightbox-title"
+          aria-describedby="lt-lightbox-desc"
+          tabindex="-1"
+          @click.self="closeLightbox"
+        >
+          <div class="lt-lightbox-bar">
+            <div class="lt-lightbox-meta">
+              <span class="lt-lightbox-tool">{{ lightboxToolLabel }}</span>
+              <h2 id="lt-lightbox-title" class="lt-lightbox-title">{{ currentShot?.title }}</h2>
+            </div>
+            <div class="lt-lightbox-counter" aria-live="polite">{{ lightboxIndex + 1 }} / {{ lightboxShots.length }}</div>
+            <button
+              ref="lightboxCloseBtn"
+              type="button"
+              class="lt-lightbox-btn lt-lightbox-close"
+              aria-label="关闭大图预览"
+              @click="closeLightbox"
+            >
+              关闭 ✕
+            </button>
+          </div>
+
+          <div class="lt-lightbox-stage" @click.self="closeLightbox">
+            <button
+              type="button"
+              class="lt-lightbox-btn lt-lightbox-nav"
+              aria-label="上一张截图"
+              @click="stepLightbox(-1)"
+            >
+              ‹ 上一张
+            </button>
+            <img
+              v-if="currentShot"
+              class="lt-lightbox-img"
+              :src="shotSrc(currentShot.file)"
+              :alt="currentShot.title + '：' + currentShot.desc"
+              :width="currentShot.width"
+              :height="currentShot.height"
+            />
+            <button
+              type="button"
+              class="lt-lightbox-btn lt-lightbox-nav"
+              aria-label="下一张截图"
+              @click="stepLightbox(1)"
+            >
+              下一张 ›
+            </button>
+          </div>
+
+          <p id="lt-lightbox-desc" class="lt-lightbox-desc">
+            {{ currentShot?.desc }}
+            <span class="lt-lightbox-keys">键盘 ← / → 切换，Esc 关闭</span>
+          </p>
+        </div>
+      </div>
+    </Teleport>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 
 type ToolKey = 'dev_data_studio' | 'attribute_controller'
 
@@ -526,6 +681,154 @@ const cmds = {
 
   acMacRun: './AttributeController -data "$HOME/Library/Application Support/Godot/app_userdata/godot-2d-turn-based" -no-browser'
 }
+
+interface Shot {
+  file: string
+  title: string
+  desc: string
+  width: number
+  height: number
+}
+
+const ddsShots: Shot[] = [
+  {
+    file: 'dev-data-studio-01-equipment.webp',
+    title: '装备数据总览与表单编辑',
+    desc: '左侧分类与文件导航、中间装备表格、右侧表对象结构与属性表单，底部为联动计算公式编辑区。',
+    width: 1726,
+    height: 900
+  },
+  {
+    file: 'dev-data-studio-02-monsters.webp',
+    title: '怪物数据总览与贴图预览',
+    desc: 'monsters/normal_monsters.json 共 122 条怪物记录，右侧展示怪物贴图、基础属性与状态计算公式。',
+    width: 1726,
+    height: 900
+  },
+  {
+    file: 'dev-data-studio-03-story.webp',
+    title: '主线剧情编辑器视图',
+    desc: '按章节、幕与剧情节点逐级浏览 story.json，右侧可编辑节点标题、剧情描述与节点完整 JSON。',
+    width: 1726,
+    height: 900
+  },
+  {
+    file: 'dev-data-studio-04-job-matrix.webp',
+    title: '职业矩阵与六维雷达对比',
+    desc: '职业成长、习得魔法与六维雷达对比总览，可勾选多个职业并排比较成长速度与属性倾向。',
+    width: 1726,
+    height: 900
+  }
+]
+
+const acShots: Shot[] = [
+  {
+    file: 'attribute-controller-01-characters.webp',
+    title: '主控制台与角色属性配置总览',
+    desc: '「日常」配置标签下为纳哈特设置当前 HP 575、当前 MP 120、物攻 711，左侧设置组同步显示修改摘要。',
+    width: 1440,
+    height: 1063
+  },
+  {
+    file: 'attribute-controller-02-monsters.webp',
+    title: '怪物分类筛选与属性编辑视图',
+    desc: '切换到「单人」标签并选择怪物分类（共 8508 项，支持分页与搜索），可调整出战 HP、物攻、奖励经验等。',
+    width: 1440,
+    height: 1073
+  },
+  {
+    file: 'attribute-controller-03-equipment.webp',
+    title: '装备分类与「全队」配置标签',
+    desc: '「全队」标签下编辑装备「狙击者」，可修改售价、买价、物攻、魔攻等字段，留空即沿用游戏原值。',
+    width: 1440,
+    height: 960
+  },
+  {
+    file: 'attribute-controller-04-items.webp',
+    title: '道具分类与「指定多个」模式',
+    desc: '「自选」标签下以「指定多个」模式选择道具「恢复药」，可统一调整背包数量、买价、卖价与 HP 回复量。',
+    width: 1440,
+    height: 960
+  }
+]
+
+function shotSrc(file: string) {
+  return `${baseUrl}images/local-tools/${file}`
+}
+
+const lightboxOpen = ref(false)
+const lightboxTool = ref<ToolKey>('dev_data_studio')
+const lightboxIndex = ref(0)
+const lightboxDialog = ref<HTMLElement | null>(null)
+const lightboxCloseBtn = ref<HTMLButtonElement | null>(null)
+let lightboxTrigger: HTMLElement | null = null
+let previousBodyOverflow = ''
+
+const lightboxShots = computed<Shot[]>(() => (lightboxTool.value === 'dev_data_studio' ? ddsShots : acShots))
+const currentShot = computed<Shot | undefined>(() => lightboxShots.value[lightboxIndex.value])
+const lightboxToolLabel = computed(() =>
+  lightboxTool.value === 'dev_data_studio' ? '开发期数据工坊（dev_data_studio）' : '独立属性控制器（attribute_controller）'
+)
+
+async function openLightbox(tool: ToolKey, idx: number, ev: Event) {
+  lightboxTool.value = tool
+  lightboxIndex.value = idx
+  lightboxTrigger = (ev.currentTarget as HTMLElement) || null
+  previousBodyOverflow = document.body.style.overflow
+  document.body.style.overflow = 'hidden'
+  lightboxOpen.value = true
+  await nextTick()
+  lightboxCloseBtn.value?.focus()
+}
+
+async function closeLightbox() {
+  if (!lightboxOpen.value) return
+  lightboxOpen.value = false
+  document.body.style.overflow = previousBodyOverflow
+  const trigger = lightboxTrigger
+  lightboxTrigger = null
+  await nextTick()
+  trigger?.focus()
+}
+
+function stepLightbox(delta: number) {
+  const n = lightboxShots.value.length
+  if (!n) return
+  lightboxIndex.value = (lightboxIndex.value + delta + n) % n
+}
+
+function onLightboxKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape') {
+    e.preventDefault()
+    e.stopPropagation()
+    closeLightbox()
+  } else if (e.key === 'ArrowLeft') {
+    e.preventDefault()
+    stepLightbox(-1)
+  } else if (e.key === 'ArrowRight') {
+    e.preventDefault()
+    stepLightbox(1)
+  } else if (e.key === 'Tab') {
+    const root = lightboxDialog.value
+    if (!root) return
+    const focusables = [...root.querySelectorAll<HTMLElement>('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')]
+    if (!focusables.length) return
+    const first = focusables[0]
+    const last = focusables[focusables.length - 1]
+    const active = document.activeElement as HTMLElement | null
+    if (e.shiftKey && (active === first || active === root)) {
+      e.preventDefault()
+      last.focus()
+    } else if (!e.shiftKey && active === last) {
+      e.preventDefault()
+      first.focus()
+    }
+  }
+}
+
+onBeforeUnmount(() => {
+  if (lightboxOpen.value) document.body.style.overflow = previousBodyOverflow
+})
 
 function selectTool(tool: ToolKey) {
   activeTool.value = tool
@@ -1064,6 +1367,260 @@ async function copyCmd(key: string, text: string) {
   line-height: 1.55;
   white-space: pre;
   -webkit-overflow-scrolling: touch;
+}
+
+.lt-gallery {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .lt-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.lt-shot-item {
+  min-width: 0;
+  display: flex;
+}
+
+.lt-shot-btn {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  text-align: left;
+  border-radius: 12px;
+  border: 1px solid var(--lt-border-strong);
+  background: var(--lt-surface-2);
+  color: var(--lt-text);
+  cursor: zoom-in;
+  overflow: hidden;
+  font: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.lt-shot-btn:hover {
+  border-color: var(--lt-accent);
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.18);
+}
+
+.lt-shot-btn:focus-visible {
+  outline: 3px solid var(--lt-accent);
+  outline-offset: 3px;
+}
+
+.lt-shot-thumb {
+  display: block;
+  width: 100%;
+  background: #0b1220;
+  border-bottom: 1px solid var(--lt-border);
+}
+
+.lt-shot-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lt-shot-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px 14px;
+}
+
+.lt-shot-index {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--lt-text-muted);
+}
+
+.lt-shot-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--lt-text);
+}
+
+.lt-shot-desc {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--lt-text-secondary);
+}
+
+.lt-shot-hint {
+  margin-top: 4px;
+  align-self: flex-start;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--lt-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lt-lightbox {
+  --lt-lb-bg: rgba(2, 6, 23, 0.88);
+  --lt-lb-surface: #0f172a;
+  --lt-lb-border: #475569;
+  --lt-lb-text: #f8fafc;
+  --lt-lb-muted: #cbd5e1;
+  --lt-lb-accent: #38bdf8;
+  --lt-lb-btn-bg: #1e293b;
+  --lt-lb-btn-hover: #334155;
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  box-sizing: border-box;
+  background: var(--lt-lb-bg);
+}
+
+@media (prefers-color-scheme: light) {
+  .lt-lightbox {
+    --lt-lb-bg: rgba(15, 23, 42, 0.78);
+    --lt-lb-surface: #ffffff;
+    --lt-lb-border: #94a3b8;
+    --lt-lb-text: #0f172a;
+    --lt-lb-muted: #334155;
+    --lt-lb-accent: #0369a1;
+    --lt-lb-btn-bg: #f1f5f9;
+    --lt-lb-btn-hover: #e2e8f0;
+  }
+}
+
+.lt-lightbox-dialog {
+  width: min(1280px, 100%);
+  max-height: calc(100vh - 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  border: 1px solid var(--lt-lb-border);
+  background: var(--lt-lb-surface);
+  color: var(--lt-lb-text);
+  outline: none;
+  overflow: auto;
+}
+
+.lt-lightbox-dialog:focus-visible {
+  outline: 2px solid var(--lt-lb-accent);
+  outline-offset: 2px;
+}
+
+.lt-lightbox-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.lt-lightbox-meta {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.lt-lightbox-tool {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--lt-lb-muted);
+}
+
+.lt-lightbox-title {
+  margin: 2px 0 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--lt-lb-text);
+  line-height: 1.35;
+}
+
+.lt-lightbox-counter {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--lt-lb-text);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--lt-lb-border);
+}
+
+.lt-lightbox-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--lt-lb-border);
+  background: var(--lt-lb-btn-bg);
+  color: var(--lt-lb-text);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.lt-lightbox-btn:hover {
+  background: var(--lt-lb-btn-hover);
+}
+
+.lt-lightbox-btn:focus-visible {
+  outline: 3px solid var(--lt-lb-accent);
+  outline-offset: 2px;
+}
+
+.lt-lightbox-stage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 0;
+}
+
+.lt-lightbox-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 190px);
+  object-fit: contain;
+  border-radius: 8px;
+  background: #0b1220;
+}
+
+.lt-lightbox-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--lt-lb-muted);
+}
+
+.lt-lightbox-keys {
+  display: inline-block;
+  margin-left: 8px;
+  font-weight: 700;
+  color: var(--lt-lb-text);
+}
+
+@media (max-width: 640px) {
+  .lt-lightbox-stage {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lt-lightbox-img {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    max-height: calc(100vh - 260px);
+  }
+  .lt-lightbox-nav {
+    grid-row: 2;
+    width: 100%;
+  }
 }
 
 .sr-only {
