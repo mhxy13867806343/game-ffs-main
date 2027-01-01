@@ -270,9 +270,35 @@ const siblingScenes = computed(() => WORLD_SCENES)
 }
 
 @media (min-width: 768px) {
+  .scene-detail-page > header {
+    container-type: inline-size;
+    container-name: scene-hero;
+  }
+  .scene-detail-page header > .relative > div:first-child {
+    flex: 1 1 0%;
+  }
   .scene-detail-page [data-detail-summary] {
-    max-width: 38%;
-    flex: 0 1 auto;
+    flex: 0 0 auto;
+    flex-shrink: 0;
+    min-width: 200px;
+    max-width: none;
+  }
+  .scene-detail-page [data-detail-summary] > div > div {
+    white-space: nowrap;
+  }
+}
+
+/* 可用宽度不足时（如 768px 或带侧栏的平板），将概览面板堆叠到正文下方 */
+@container scene-hero (max-width: 700px) {
+  .scene-detail-page > header > .relative {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .scene-detail-page [data-detail-summary] {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    text-align: left;
   }
 }
 
@@ -288,6 +314,8 @@ const siblingScenes = computed(() => WORLD_SCENES)
   }
   .scene-detail-page [data-detail-summary] {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     padding: 1rem;
   }
   .scene-detail-page :deep(a) {

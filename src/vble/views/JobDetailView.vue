@@ -72,7 +72,7 @@
         </div>
       </header>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div class="grid grid-cols-1 lg:grid-cols-3 lg:items-start gap-5">
         <section class="lg:col-span-2 p-5 sm:p-6 rounded-2xl bg-slate-900/95 border border-slate-700 space-y-3" aria-labelledby="job-section-1-heading">
           <h2 class="text-base font-bold text-white border-b border-slate-800 pb-2" id="job-section-1-heading"><span aria-hidden="true">⚡</span> 标志性指令（原文）</h2>
           <div v-if="!job.signatureSkills.length" class="text-xs text-slate-400">未收录标志技能。</div>
