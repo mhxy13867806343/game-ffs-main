@@ -70,6 +70,8 @@
         ref="canvasRef"
         width="960"
         height="520"
+        role="img"
+        aria-label="裂空之羽赤霞港空战试玩画布"
         class="w-full h-full object-contain cursor-crosshair"
       ></canvas>
 
@@ -121,7 +123,7 @@
           🚀 立即出击起飞
         </button>
 
-        <div class="mt-4 text-xs text-gray-400 flex items-center gap-4">
+        <div class="mt-4 text-xs text-gray-400 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
           <span>⌨️ 键盘: <kbd class="px-1.5 py-0.5 bg-gray-800 rounded border border-gray-700">W/A/S/D</kbd> 或方向键移动</span>
           <span><kbd class="px-1.5 py-0.5 bg-gray-800 rounded border border-gray-700">J</kbd> 或 <kbd class="px-1.5 py-0.5 bg-gray-800 rounded border border-gray-700">Z</kbd> 射击</span>
           <span><kbd class="px-1.5 py-0.5 bg-gray-800 rounded border border-gray-700">K</kbd> 或 <kbd class="px-1.5 py-0.5 bg-gray-800 rounded border border-gray-700">空格</kbd> 超载爆发</span>
@@ -132,6 +134,8 @@
       <!-- Game Over Screen -->
       <div
         v-if="gameState === 'gameover'"
+        role="status"
+        aria-live="polite"
         class="absolute inset-0 bg-red-950/80 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-20"
       >
         <div class="text-5xl mb-2">💥</div>
@@ -153,6 +157,8 @@
       <!-- Victory Screen -->
       <div
         v-if="gameState === 'victory'"
+        role="status"
+        aria-live="polite"
         class="absolute inset-0 bg-gradient-to-b from-[#0a1f18]/90 to-[#07130f]/95 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-20"
       >
         <div class="text-5xl mb-2">🏆</div>
@@ -193,6 +199,8 @@
       <!-- Boss Warning Banner -->
       <div
         v-if="bossWarning"
+        role="alert"
+        aria-live="assertive"
         class="absolute top-16 left-0 right-0 bg-red-600/90 text-white font-black text-center py-2.5 tracking-[0.3em] uppercase text-sm animate-pulse z-10 border-y border-red-300 shadow-[0_0_20px_#ef4444]"
       >
         ⚠️ WARNING: 空天旗舰【赤鳍巨鲸】突入空域 ⚠️
@@ -1008,8 +1016,27 @@ function render() {
 }
 
 // Global Key Listeners
+const SCROLL_BLOCK_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'])
+
+function isEditableTarget(target: EventTarget | null): boolean {
+  const el = target as HTMLElement | null
+  if (!el) return false
+  const tag = el.tagName
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable
+}
+
+function resetKeys() {
+  for (const code of Object.keys(keys)) {
+    keys[code] = false
+  }
+}
+
 function handleKeyDown(e: KeyboardEvent) {
+  if (isEditableTarget(e.target)) return
   if (keys[e.code] !== undefined) {
+    if (gameState.value === 'playing' && SCROLL_BLOCK_KEYS.has(e.code)) {
+      e.preventDefault()
+    }
     keys[e.code] = true
   }
 }
@@ -1023,12 +1050,14 @@ function handleKeyUp(e: KeyboardEvent) {
 onMounted(() => {
   window.addEventListener('keydown', handleKeyDown)
   window.addEventListener('keyup', handleKeyUp)
+  window.addEventListener('blur', resetKeys)
   animationFrameId = requestAnimationFrame(gameLoop)
 })
 
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeyDown)
   window.removeEventListener('keyup', handleKeyUp)
+  window.removeEventListener('blur', resetKeys)
   if (animationFrameId) {
     cancelAnimationFrame(animationFrameId)
   }
@@ -1057,5 +1086,28 @@ html .feather-layout .feather-game button.from-red-600.to-amber-600 {
   background-image: none !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
+}
+.feather-game button:focus-visible,
+.feather-game a:focus-visible,
+.feather-game [role="button"]:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .feather-game button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feather-game .animate-bounce,
+  .feather-game .animate-pulse {
+    animation: none !important;
+  }
+  .feather-game button,
+  .feather-game a,
+  .feather-game [role="button"] {
+    transition-duration: 0.01ms !important;
+  }
 }
 </style>
