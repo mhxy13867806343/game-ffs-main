@@ -676,14 +676,19 @@ const TrackList = defineComponent({
   .music-range:focus-visible {
     outline-color: #0284c7;
   }
-  .pbtn-main {
-    background: #0284c7;
+  .music-panel button.pbtn.pbtn-main {
+    background: #e0f2fe;
     border-color: #0369a1;
-    color: #ffffff;
   }
-  .pbtn-main:hover {
-    background: #0369a1;
-    color: #ffffff;
+  .music-panel button.pbtn.pbtn-main:hover {
+    background: #bae6fd;
+    border-color: #075985;
+  }
+  .music-panel button.pbtn.pbtn-main,
+  .music-panel button.pbtn.pbtn-main:hover,
+  .music-panel button.pbtn.pbtn-main span {
+    color: #0c4a6e !important;
+    -webkit-text-fill-color: #0c4a6e !important;
   }
 }
 
