@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1280" width="1280" height="1280"><title>中央光之广场静态平面方案</title><style>text{font-family:system-ui,'PingFang SC',sans-serif;fill:#173349}.label{font-size:18px;text-anchor:middle}.small{font-size:15px;text-anchor:middle}</style><rect width="1280" height="1280" fill="#eef6fa"/><text x="48" y="48" font-size="28" font-weight="700">天空之城 · 中央光之广场</text><text x="48" y="80" font-size="18">静态平面设计 / 复用白金柱与原尺寸花坛 / 无入口、NPC或服务</text><g transform="translate(0,112)"><rect width="1280" height="960" fill="#d6e8f2"/>
+<rect x="320" y="256" width="640" height="448" fill="#f7edd9" stroke="#87949e" stroke-width="2"/>
+<rect x="544" y="128" width="192" height="128" fill="#f7edd9" stroke="#87949e" stroke-width="2"/>
+<rect x="544" y="704" width="192" height="192" fill="#f7edd9" stroke="#87949e" stroke-width="2"/>
+<rect x="128" y="384" width="192" height="192" fill="#f7edd9" stroke="#87949e" stroke-width="2"/>
+<rect x="960" y="384" width="192" height="192" fill="#f7edd9" stroke="#87949e" stroke-width="2"/>
+<rect x="544" y="128" width="192" height="768" fill="#d5eee6" opacity=".9"/>
+<rect x="128" y="384" width="1024" height="192" fill="#d5eee6" opacity=".9"/>
+<rect x="390" y="308" width="52" height="28" fill="#c7ad64" stroke="#657260"/>
+<text x="416" y="359" class="small">白金柱</text>
+<rect x="838" y="308" width="52" height="28" fill="#c7ad64" stroke="#657260"/>
+<text x="864" y="359" class="small">白金柱</text>
+<rect x="390" y="644" width="52" height="28" fill="#c7ad64" stroke="#657260"/>
+<text x="416" y="695" class="small">白金柱</text>
+<rect x="838" y="644" width="52" height="28" fill="#c7ad64" stroke="#657260"/>
+<text x="864" y="695" class="small">白金柱</text>
+<rect x="423" y="583" width="82" height="35" fill="#88b88b" stroke="#657260"/>
+<text x="464" y="647" class="small">1倍花坛</text>
+<rect x="775" y="583" width="82" height="35" fill="#88b88b" stroke="#657260"/>
+<text x="816" y="647" class="small">1倍花坛</text>
+<circle cx="640" cy="784" r="7" fill="#007f85"/>
+<text x="640" y="766" class="small">来自天空港的站位</text>
+<circle cx="640" cy="240" r="7" fill="#007f85"/>
+<text x="640" y="222" class="small">北向返回站位</text>
+<circle cx="272" cy="480" r="7" fill="#007f85"/>
+<text x="272" y="462" class="small">西向返回站位</text>
+<circle cx="1008" cy="480" r="7" fill="#007f85"/>
+<text x="1008" y="462" class="small">东向返回站位</text>
+<circle cx="640" cy="848" r="7" fill="#007f85"/>
+<text x="640" y="830" class="small">天空港方向</text>
+<circle cx="640" cy="176" r="7" fill="#007f85"/>
+<text x="640" y="158" class="small">北向城域</text>
+<circle cx="176" cy="480" r="7" fill="#007f85"/>
+<text x="176" y="462" class="small">西向城域</text>
+<circle cx="1104" cy="480" r="7" fill="#007f85"/>
+<text x="1104" y="462" class="small">东向城域</text>
+<text x="640" y="470" class="label">开敞中央中庭</text>
+<text x="640" y="502" class="small">四向通路均宽192</text>
+<text x="640" y="544" class="small">无新喷泉 / 机关 / 奖励</text>
+</g><text x="48" y="1110" font-size="18">图中矩形为地面和装饰脚底示意；不是运行截图。</text><text x="48" y="1148" font-size="18">真实世界接驳、暴风准入与其余目标场景保持未接。</text></svg>

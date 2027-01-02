@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1000" viewBox="0 0 1280 1000"><rect width="1280" height="960" fill="#6b6c68"/>
+<rect x="480" y="256" width="320" height="608" fill="#a9b1ac"/>
+<rect x="224" y="736" width="832" height="96" fill="#a9b1ac"/>
+<rect x="192" y="224" width="192" height="576" fill="#a9b1ac"/>
+<rect x="896" y="224" width="192" height="576" fill="#a9b1ac"/>
+<rect x="64" y="64" width="1152" height="64" fill="#303b42" stroke="#c5cecc"/>
+<rect x="64" y="920" width="1152" height="16" fill="#303b42" stroke="#c5cecc"/>
+<rect x="64" y="128" width="48" height="792" fill="#303b42" stroke="#c5cecc"/>
+<rect x="1168" y="128" width="48" height="792" fill="#303b42" stroke="#c5cecc"/>
+<rect x="480" y="192" width="320" height="64" fill="#303b42" stroke="#c5cecc"/>
+<rect x="292" y="292" width="56" height="28" fill="#80a4b3"/><text x="240" y="280" fill="white">FangPillar0</text>
+<rect x="932" y="292" width="56" height="28" fill="#80a4b3"/><text x="880" y="280" fill="white">FangPillar1</text>
+<rect x="292" y="484" width="56" height="28" fill="#80a4b3"/><text x="240" y="472" fill="white">FangPillar2</text>
+<rect x="932" y="484" width="56" height="28" fill="#80a4b3"/><text x="880" y="472" fill="white">FangPillar3</text>
+<rect x="292" y="676" width="56" height="28" fill="#80a4b3"/><text x="240" y="664" fill="white">FangPillar4</text>
+<rect x="932" y="676" width="56" height="28" fill="#80a4b3"/><text x="880" y="664" fill="white">FangPillar5</text>
+<circle cx="640" cy="880" r="10" fill="#e5c569"/><text x="532" y="836" fill="white" font-size="18">骨廊方向（未接）</text>
+<circle cx="640" cy="400" r="10" fill="#e5c569"/><text x="532" y="356" fill="white" font-size="18">牙厅前庭（未接推进）</text>
+<text x="32" y="985" fill="#20303b" font-size="20">牙厅静态布局示意 · 非运行画面 · 无怪物/头目/推进奖励</text></svg>

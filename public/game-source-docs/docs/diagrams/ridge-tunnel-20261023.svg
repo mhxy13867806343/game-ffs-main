@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1030" viewBox="0 0 1280 1030"><rect width="1280" height="960" fill="#bca57b"/>
+<rect x="544" y="352" width="192" height="544" fill="#d9c499"/>
+<rect x="320" y="448" width="896" height="160" fill="#d9c499"/>
+<rect x="480" y="192" width="320" height="192" fill="#d9c499"/>
+<rect x="64" y="128" width="416" height="224" fill="#75644e" stroke="#352d24" stroke-width="2"/>
+<rect x="64" y="288" width="416" height="64" fill="#594633"/>
+<rect x="800" y="128" width="416" height="224" fill="#75644e" stroke="#352d24" stroke-width="2"/>
+<rect x="800" y="288" width="416" height="64" fill="#594633"/>
+<rect x="64" y="352" width="256" height="224" fill="#75644e" stroke="#352d24" stroke-width="2"/>
+<rect x="64" y="512" width="256" height="64" fill="#594633"/>
+<rect x="64" y="640" width="416" height="256" fill="#75644e" stroke="#352d24" stroke-width="2"/>
+<rect x="64" y="832" width="416" height="64" fill="#594633"/>
+<rect x="800" y="640" width="416" height="256" fill="#75644e" stroke="#352d24" stroke-width="2"/>
+<rect x="800" y="832" width="416" height="64" fill="#594633"/>
+<circle cx="640" cy="880" r="10" fill="#eee1b0"/><text x="640" y="856" text-anchor="middle" font-family="sans-serif" font-size="20">西口方向（未接）</text>
+<circle cx="1080" cy="520" r="10" fill="#eee1b0"/><text x="1080" y="496" text-anchor="middle" font-family="sans-serif" font-size="20">通岭中腹方向（未接）</text>
+<rect y="960" width="1280" height="70" fill="#20262e"/><text x="32" y="990" fill="white" font-family="sans-serif" font-size="19">通岭洞西口 · 静态图纸示意（非运行截图/新增游戏美术）</text><text x="32" y="1018" fill="#cad2dd" font-family="sans-serif" font-size="17">5完整岩台＋4边界；2方向只文字；不接世界/明怪/战斗/剧情</text></svg>

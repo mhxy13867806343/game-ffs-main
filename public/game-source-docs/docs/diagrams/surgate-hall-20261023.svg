@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1000" viewBox="0 0 1280 1000"><rect width="1280" height="960" fill="#6b6c68"/>
+<rect x="544" y="128" width="192" height="768" fill="#a9b1ac"/>
+<rect x="192" y="448" width="896" height="128" fill="#a9b1ac"/>
+<rect x="224" y="704" width="832" height="128" fill="#a9b1ac"/>
+<rect x="64" y="64" width="1152" height="64" fill="#303b42" stroke="#c5cecc"/>
+<rect x="64" y="920" width="1152" height="16" fill="#303b42" stroke="#c5cecc"/>
+<rect x="64" y="128" width="48" height="792" fill="#303b42" stroke="#c5cecc"/>
+<rect x="1168" y="128" width="48" height="792" fill="#303b42" stroke="#c5cecc"/>
+<rect x="228" y="324" width="56" height="28" fill="#80a4b3"/><text x="176" y="312" fill="white">CouncilPillar0</text>
+<rect x="996" y="324" width="56" height="28" fill="#80a4b3"/><text x="944" y="312" fill="white">CouncilPillar1</text>
+<rect x="228" y="708" width="56" height="28" fill="#80a4b3"/><text x="176" y="696" fill="white">CouncilPillar2</text>
+<rect x="996" y="708" width="56" height="28" fill="#80a4b3"/><text x="944" y="696" fill="white">CouncilPillar3</text>
+<rect x="560" y="320" width="160" height="64" fill="#80a4b3"/><text x="560" y="344" fill="white">CouncilTable</text>
+<circle cx="640" cy="880" r="10" fill="#e5c569"/><text x="532" y="860" fill="white" font-size="18">萨给特城方向（未接）</text>
+<circle cx="640" cy="512" r="10" fill="#e5c569"/><text x="532" y="492" fill="white" font-size="18">萨给特议事厅</text>
+<text x="32" y="985" fill="#20303b" font-size="20">萨给特议事厅静态图纸 · 原室内桌台160×64完整脚底 · 无议事事件</text></svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1030" viewBox="0 0 1280 1030"><rect width="1280" height="960" fill="#b5aa96"/>
+<rect x="480" y="256" width="320" height="320" fill="#426eaa"/>
+<rect x="64" y="128" width="320" height="128" fill="#6b7581" stroke="#b4c7d7"/>
+<rect x="64" y="208" width="320" height="48" fill="#475565"/>
+<rect x="896" y="128" width="320" height="128" fill="#6b7581" stroke="#b4c7d7"/>
+<rect x="896" y="208" width="320" height="48" fill="#475565"/>
+<rect x="64" y="736" width="384" height="128" fill="#6b7581" stroke="#b4c7d7"/>
+<rect x="64" y="816" width="384" height="48" fill="#475565"/>
+<rect x="864" y="736" width="352" height="128" fill="#6b7581" stroke="#b4c7d7"/>
+<rect x="864" y="816" width="352" height="48" fill="#475565"/>
+<rect x="256" y="320" width="128" height="256" fill="#6b7581" stroke="#b4c7d7"/>
+<rect x="256" y="528" width="128" height="48" fill="#475565"/>
+<rect x="864" y="416" width="128" height="192" fill="#6b7581" stroke="#b4c7d7"/>
+<rect x="864" y="560" width="128" height="48" fill="#475565"/>
+<circle cx="640" cy="880" r="10" fill="#eee1b0"/><text x="640" y="856" text-anchor="middle" font-family="sans-serif" font-size="20">大陆方向（未接）</text>
+<circle cx="1080" cy="360" r="10" fill="#eee1b0"/><text x="1080" y="336" text-anchor="middle" font-family="sans-serif" font-size="20">潮沟方向（未接）</text>
+<rect y="960" width="1280" height="70" fill="#20262e"/><text x="32" y="990" fill="white" font-family="sans-serif" font-size="19">下水道口 · 静态图纸示意（非运行截图/新增游戏美术）</text><text x="32" y="1018" fill="#cad2dd" font-family="sans-serif" font-size="17">100水格/六完整岸体/四边界11实体；外部旧夹具，不恢复根测试/GUT或启用排水/剧情</text></svg>

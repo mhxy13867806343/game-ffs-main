@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="600" viewBox="0 0 1280 1000">
+<g transform="translate(0,0)"><rect width="1280" height="960" fill="#4f7951"/>
+<rect x="560" y="0" width="160" height="960" fill="#a9b1ac"/>
+<rect x="0" y="448" width="1280" height="96" fill="#a9b1ac"/>
+<rect x="224" y="288" width="64" height="192" fill="#a9b1ac"/>
+<rect x="1008" y="288" width="64" height="192" fill="#a9b1ac"/>
+<rect x="224" y="736" width="416" height="64" fill="#a9b1ac"/>
+<rect x="180" y="210" width="120" height="90" fill="#445568" stroke="white"/>
+<rect x="980" y="210" width="120" height="90" fill="#445568" stroke="white"/>
+<rect x="180" y="650" width="120" height="90" fill="#445568" stroke="white"/>
+<circle cx="640" cy="880" r="8" fill="#e5c569"/><text x="532" y="860" fill="white" font-size="20">大陆方向（未接）</text>
+<circle cx="640" cy="256" r="8" fill="#e5c569"/><text x="532" y="236" fill="white" font-size="20">绒耳窝</text>
+<text x="32" y="985" font-size="24">绒耳窝 · 同脚点缩屋75%实现约定 · 未验半像素呈现</text></g>
+</svg>

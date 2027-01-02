@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1000" viewBox="0 0 1280 1000"><rect width="1280" height="960" fill="#365a72"/>
+<rect x="224" y="160" width="832" height="688" fill="#b19a76"/>
+<rect x="560" y="848" width="160" height="88" fill="#b19a76"/>
+<rect x="320" y="420" width="160" height="80" fill="#303b42" stroke="#c5cecc"/>
+<rect x="832" y="540" width="128" height="64" fill="#303b42" stroke="#c5cecc"/>
+<circle cx="640" cy="880" r="10" fill="#e5c569"/><text x="532" y="860" fill="white" font-size="18">海标方向（未接）</text>
+<circle cx="640" cy="256" r="10" fill="#e5c569"/><text x="532" y="236" fill="white" font-size="18">沉舟滩</text>
+<text x="32" y="985" fill="#20303b" font-size="20">沉舟滩静态几何 · 原两断木完整身体 · 海面补集不可走</text></svg>

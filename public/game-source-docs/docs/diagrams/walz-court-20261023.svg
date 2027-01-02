@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1000" viewBox="0 0 1280 1000"><rect width="1280" height="960" fill="#6b6c68"/>
+<rect x="544" y="128" width="192" height="736" fill="#a9b1ac"/>
+<rect x="224" y="448" width="832" height="128" fill="#a9b1ac"/>
+<rect x="224" y="704" width="832" height="128" fill="#a9b1ac"/>
+<rect x="448" y="192" width="384" height="256" fill="#a9b1ac"/>
+<rect x="64" y="64" width="1152" height="64" fill="#303b42" stroke="#c5cecc"/>
+<rect x="64" y="920" width="1152" height="16" fill="#303b42" stroke="#c5cecc"/>
+<rect x="64" y="128" width="48" height="792" fill="#303b42" stroke="#c5cecc"/>
+<rect x="1168" y="128" width="48" height="792" fill="#303b42" stroke="#c5cecc"/>
+<rect x="512" y="576" width="256" height="64" fill="#303b42" stroke="#c5cecc"/>
+<rect x="326" y="324" width="52" height="28" fill="#80a4b3"/><text x="272" y="312" fill="white">CourtPillar0</text>
+<rect x="902" y="324" width="52" height="28" fill="#80a4b3"/><text x="848" y="312" fill="white">CourtPillar1</text>
+<rect x="326" y="676" width="52" height="28" fill="#80a4b3"/><text x="272" y="664" fill="white">CourtPillar2</text>
+<rect x="902" y="676" width="52" height="28" fill="#80a4b3"/><text x="848" y="664" fill="white">CourtPillar3</text>
+<rect x="592" y="308" width="96" height="76" fill="#80a4b3"/><text x="560" y="344" fill="white">CourtCrystal</text>
+<circle cx="640" cy="848" r="10" fill="#e5c569"/><text x="532" y="804" fill="white" font-size="18">二层方向（未接）</text>
+<circle cx="640" cy="512" r="10" fill="#e5c569"/><text x="532" y="468" fill="white" font-size="18">外坛（未接推进）</text>
+<text x="32" y="985" fill="#20303b" font-size="20">沃水塔顶静态外坛 · 非运行画面 · 无职业晶石/骚动事件/推进</text></svg>

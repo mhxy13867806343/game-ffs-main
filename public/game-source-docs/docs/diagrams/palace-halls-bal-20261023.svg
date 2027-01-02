@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1000" viewBox="0 0 1280 1000"><rect width="1280" height="960" fill="#6b6c68"/>
+<rect x="544" y="128" width="192" height="768" fill="#a9b1ac"/>
+<rect x="192" y="416" width="896" height="128" fill="#a9b1ac"/>
+<rect x="224" y="704" width="832" height="128" fill="#a9b1ac"/>
+<rect x="448" y="192" width="384" height="192" fill="#a9b1ac"/>
+<rect x="64" y="64" width="1152" height="64" fill="#303b42" stroke="#c5cecc"/>
+<rect x="64" y="920" width="1152" height="16" fill="#303b42" stroke="#c5cecc"/>
+<rect x="64" y="128" width="48" height="792" fill="#303b42" stroke="#c5cecc"/>
+<rect x="1168" y="128" width="48" height="792" fill="#303b42" stroke="#c5cecc"/>
+<rect x="352" y="448" width="192" height="64" fill="#303b42" stroke="#c5cecc"/>
+<rect x="736" y="448" width="192" height="64" fill="#303b42" stroke="#c5cecc"/>
+<rect x="326" y="324" width="52" height="28" fill="#80a4b3"/><text x="272" y="312" fill="white">BalHallPillar0</text>
+<rect x="902" y="324" width="52" height="28" fill="#80a4b3"/><text x="848" y="312" fill="white">BalHallPillar1</text>
+<rect x="326" y="676" width="52" height="28" fill="#80a4b3"/><text x="272" y="664" fill="white">BalHallPillar2</text>
+<rect x="902" y="676" width="52" height="28" fill="#80a4b3"/><text x="848" y="664" fill="white">BalHallPillar3</text>
+<circle cx="640" cy="880" r="10" fill="#e5c569"/><text x="532" y="860" fill="white" font-size="18">巴勒城方向（未接）</text>
+<circle cx="640" cy="280" r="10" fill="#e5c569"/><text x="532" y="260" fill="white" font-size="18">巴勒城厅</text>
+<text x="32" y="985" fill="#20303b" font-size="20">巴勒城厅静态图纸 · 原王宫地砖/地毯/52×28柱 · 支线暂停</text></svg>

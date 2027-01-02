@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1000" viewBox="0 0 1280 1000"><rect width="1280" height="960" fill="#6b6c68"/>
+<rect x="544" y="128" width="192" height="768" fill="#aaa99a"/>
+<rect x="160" y="448" width="960" height="160" fill="#aaa99a"/>
+<rect x="288" y="672" width="768" height="128" fill="#aaa99a"/>
+<rect x="64" y="64" width="1152" height="64" fill="#3e4649" stroke="#d1dbdb"/>
+<rect x="64" y="920" width="1152" height="16" fill="#3e4649" stroke="#d1dbdb"/>
+<rect x="64" y="128" width="48" height="792" fill="#3e4649" stroke="#d1dbdb"/>
+<rect x="1168" y="128" width="48" height="792" fill="#3e4649" stroke="#d1dbdb"/>
+<rect x="480" y="576" width="192" height="64" fill="#3e4649" stroke="#d1dbdb"/>
+<rect x="280" y="340" width="144" height="76" fill="#a3b9bc" stroke="#283236"/><text x="272" y="326" fill="white">WestMachinery</text>
+<rect x="856" y="628" width="144" height="76" fill="#a3b9bc" stroke="#283236"/><text x="848" y="614" fill="white">EastMachinery</text>
+<rect x="740" y="288" width="120" height="64" fill="#a3b9bc" stroke="#283236"/><text x="720" y="262" fill="white">PumpCabinet</text>
+<circle cx="640" cy="880" r="10" fill="#f0cc80"/><text x="532" y="836" fill="white" font-size="18">潮沟方向（未接）</text>
+<circle cx="1080" cy="360" r="10" fill="#f0cc80"/><text x="972" y="316" fill="white" font-size="18">浮出人鱼湾方向（未接）</text>
+<text x="32" y="985" fill="#20303b" font-size="20">泵房静态布局示意 · 无注册/操作/排水/浮出 · 非运行画面</text></svg>

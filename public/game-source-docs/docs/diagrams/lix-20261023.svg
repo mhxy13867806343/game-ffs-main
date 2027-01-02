@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1000" viewBox="0 0 1280 1000"><rect width="1280" height="960" fill="#4f7951"/>
+<rect x="560" y="0" width="160" height="960" fill="#a9b1ac"/>
+<rect x="0" y="448" width="1280" height="96" fill="#a9b1ac"/>
+<rect x="224" y="288" width="64" height="192" fill="#a9b1ac"/>
+<rect x="1008" y="288" width="64" height="192" fill="#a9b1ac"/>
+<rect x="224" y="736" width="416" height="64" fill="#a9b1ac"/>
+<rect x="160" y="180" width="160" height="120" fill="#80a4b3"/><text x="160" y="260" fill="white">TravelerCottage1</text>
+<rect x="960" y="180" width="160" height="120" fill="#80a4b3"/><text x="960" y="260" fill="white">TravelerCottage2</text>
+<rect x="160" y="620" width="160" height="120" fill="#80a4b3"/><text x="160" y="700" fill="white">TravelerCottage3</text>
+<circle cx="640" cy="880" r="10" fill="#e5c569"/><text x="532" y="860" fill="white" font-size="18">大陆方向（未接）</text>
+<circle cx="640" cy="256" r="10" fill="#e5c569"/><text x="532" y="236" fill="white" font-size="18">旅人乡</text>
+<text x="32" y="985" fill="#20303b" font-size="20">旅人乡三屋静态几何 · 原村屋160×120完整脚底 · 不接剧情服务</text></svg>

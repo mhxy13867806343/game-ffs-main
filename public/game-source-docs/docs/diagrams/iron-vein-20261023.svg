@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1000" viewBox="0 0 1280 1000"><rect width="1280" height="960" fill="#666c6f"/>
+<rect x="544" y="128" width="192" height="768" fill="#adb1a6"/>
+<rect x="160" y="608" width="384" height="128" fill="#adb1a6"/>
+<rect x="736" y="288" width="384" height="128" fill="#adb1a6"/>
+<rect x="64" y="64" width="1152" height="64" fill="#303b42" stroke="#c3c6bc"/>
+<rect x="64" y="920" width="1152" height="16" fill="#303b42" stroke="#c3c6bc"/>
+<rect x="64" y="128" width="48" height="792" fill="#303b42" stroke="#c3c6bc"/>
+<rect x="1168" y="128" width="48" height="792" fill="#303b42" stroke="#c3c6bc"/>
+<rect x="384" y="256" width="64" height="320" fill="#303b42" stroke="#c3c6bc"/>
+<rect x="768" y="448" width="64" height="320" fill="#303b42" stroke="#c3c6bc"/>
+<rect x="184" y="276" width="144" height="76" fill="#80a1aa"/><text x="176" y="262" fill="white">EntranceEngine</text>
+<rect x="952" y="644" width="144" height="76" fill="#80a1aa"/><text x="944" y="630" fill="white">StoredCargo</text>
+<circle cx="640" cy="880" r="10" fill="#eacd6a"/><text x="532" y="836" fill="white" font-size="20">大陆方向（未接）</text>
+<circle cx="1080" cy="360" r="10" fill="#eacd6a"/><text x="972" y="316" fill="white" font-size="20">锤厅方向（未接）</text>
+<text x="32" y="985" fill="#20303b" font-size="20">铁矿窟口静态图纸 · 非运行画面 · 无注册/采矿/升降/互连</text></svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1000" viewBox="0 0 1280 1000"><rect width="1280" height="960" fill="#6b6c68"/>
+<rect x="448" y="192" width="448" height="256" fill="#a9b1ac"/>
+<rect x="544" y="448" width="192" height="448" fill="#a9b1ac"/>
+<rect x="224" y="704" width="832" height="128" fill="#a9b1ac"/>
+<rect x="64" y="64" width="1152" height="64" fill="#303b42" stroke="#c5cecc"/>
+<rect x="64" y="920" width="1152" height="16" fill="#303b42" stroke="#c5cecc"/>
+<rect x="64" y="128" width="48" height="792" fill="#303b42" stroke="#c5cecc"/>
+<rect x="1168" y="128" width="48" height="792" fill="#303b42" stroke="#c5cecc"/>
+<rect x="406" y="324" width="52" height="28" fill="#80a4b3"/><text x="352" y="312" fill="white">ColiseumHallPillar0</text>
+<rect x="790" y="324" width="52" height="28" fill="#80a4b3"/><text x="736" y="312" fill="white">ColiseumHallPillar1</text>
+<rect x="260" y="644" width="120" height="60" fill="#80a4b3"/><text x="240" y="664" fill="white">EntryCounter0</text>
+<rect x="900" y="644" width="120" height="60" fill="#80a4b3"/><text x="880" y="664" fill="white">EntryCounter1</text>
+<circle cx="640" cy="880" r="10" fill="#e5c569"/><text x="532" y="860" fill="white" font-size="18">斗技场外方向（未接）</text>
+<circle cx="1080" cy="520" r="10" fill="#e5c569"/><text x="948" y="500" fill="white" font-size="18">场心方向（未接）</text>
+<text x="32" y="985" fill="#20303b" font-size="20">原斗技门厅静态图纸 · 场心方向仅文字 · 不接49层挑战/指定战</text></svg>
