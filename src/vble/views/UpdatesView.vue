@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-jan02-2101-exploration-trial',
+    version: 'game-2027-01-02',
+    date: '2027-01-02',
+    title: '一代 01-02 21:04：独立三地探索试炼推进到 4386517da，桌面另有未提交的音效与皮肤改动',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🛠️',
+    tagType: 'info',
+    description: '依据本地分支 codex/exploration-20270102 在 2027-01-02 20:55 至 21:04（上海时间）的 4 个提交，以及桌面目录 antigravity/starlight-academy-20261215 当时尚未提交的改动整理。该分支从已同步的 cab28a514 拉出，尖端为 4386517da「在三地试炼中显示主线条件和入口并同步键鼠焦点」。',
+    highlights: [
+      '20:55 提交 3f8f5d521「新增独立三地探索试炼与九关回归检查」：新增 docs/EXPLORATION_0102.md、tools/exploration_0102/challenge.gd 与 tools/exploration_0102/run.sh，并在 docs/PROJECT_SCHEDULE.md 增加一行。雪尺坪、灰釉窑、潮田各三关，从可行操作生成新目标，用正式规则判定。练习不读取存档，不发放正式奖励，正式游戏没有新增入口。文档记录 run.sh --check 在 Godot 4.6.3 无头通过九关、九次误提交、六次撤回、九次重试和最终结算，当时尚未窗口验收。',
+      '20:58 提交 10d14c433「支持三地试炼键盘解题、通关复练和小窗口布局检查」：方向键选雪格，1–3 调火或拨闸，E 提交，Z 撤回，R 重试。九关完成后可点数字或用 Shift 加 1–9 复练。文档记录无头输入回归通过，面板尺寸在 480×520 内，尚未验收实际窗口和中文字体。',
+      '21:01 提交 2873a5aa1：三类试炼采用蓝底金色标题和等宽操作区，选到旗位时保留旗名；未解题提交时按实际距离、轮数、收火、累计受热或缺水量反馈。文档记录 Godot 4.6.3 默认 Metal 窗口 480×520 复核第 1、5、9 关选关状态下的失败画面，中文与按钮完整；无头九关及三类复练通过。实窗为脚本驱动，尚未验证鼠标真实坐标命中。',
+      '桌面工作区仍停在 cab28a514，但有未提交修改：docs/PROJECT_SCHEDULE.md 已含上述 2027-01-02 排期行；gdscripts/scene/ui/cave_station_panel.gd 接入皮肤配色、打开时淡入，并在按钮确认、取消和悬停时播放菜单音效；djinn_panel.gd 的按钮描边改为读取全局皮肤色；dungeon_step_panel.gd 在方向、求助、重试等按键处理时补播确认音效；json/maps/exploration_audio.json 新增 40 个地图音频归类和 3 个主题映射。随后又改了 djinn_battle.gd、ai_tech_duel_panel.gd 与 dream_chapter.gd：精灵战斗按元素播放魔法音效，斗技面板在格挡、胜负时补音效并在防闪烁时降低受击色，梦境章节补菜单与场景音效，并在防闪烁时减弱闪光。21:04 提交 4386517da「在三地试炼中显示主线条件和入口并同步键鼠焦点」：坐标点击东旗后切到方向键时，焦点会停在旧格，这次同步了焦点。H 或「路线」可切换主线开放条件、大陆地点坐标和当地支线入口。文档写明仅展示，不读取存档。无头和 Metal 480×520 窗口均通过九关、坐标点击、路线切换和复练；坐标由 Godot 视口注入，未手动操作正式游戏。桌面随后又有未提交改动：bp_exchange_panel.gd 在打开、切换商品、兑换成败和关闭时补音效，并在退出时断开视口尺寸信号；team_equipment_panel.gd 为按钮确认和悬停、记录成功、应用成功或失败、预览失效补音效；snow_letter_panel.gd 按胜负和行动类型播放音效；journey_card_panel.gd 的背景改读皮肤色，返回和保存成败时播放音效。ai_tech_duel_panel.gd 使用了 ACCESSIBILITY.is_reduce_flash()，该文件内未见 ACCESSIBILITY 的声明或预加载。这些桌面改动核对时仍未提交。',
+      'configs/ 仍为 17 个文件，树校验和仍是 c8734524bee5e2ecb03d711315a06232ef43d985692ffd17915171ec83eaece9。json/static/scene/ui/player_manual.json 校验和仍是 576e4debf4764cb6976e4530be77bf5dcbbf47ae69c8dd83cc79746e26cb93dd。《冒险手册》源文件没有变化。codex/world-20261215 仍停在 857b766b6，二代分支 codex/hold-sequel-20261223 仍停在 4e31664db。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-dec31-0922-rewrite-cab28a514',
     version: 'game-2026-12-31',
     date: '2026-12-31',
