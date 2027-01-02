@@ -252,8 +252,7 @@
             </span>
           </div>
           <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 leading-snug">
-              <span>📐</span> {{ whitepapersList.length }} 卷核心架构白皮书依赖拓扑与规范校验沙盘
-            </h2>
+              <span>📐</span> <span class="heading-text min-w-0">{{ whitepapersList.length }} 卷核心架构白皮书依赖拓扑与规范校验沙盘</span></h2>
           <p class="text-xs text-gray-300 mt-1">
             对齐 Godot 引擎 whitepaper_registry.gd：全息推演单个核心卷册的上下游依赖链路、实机脚本映射与规范覆盖率评分。
           </p>
@@ -439,8 +438,7 @@
             <span class="text-xs text-gray-400 font-mono">v2.2.268 官方实机矩阵</span>
           </div>
           <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2 mt-1">
-            <span>⚡</span> 全域时空裂隙典籍、跨卷依赖拓扑与设计规范交互推演工坊
-          </h2>
+            <span>⚡</span> <span class="heading-text min-w-0">全域时空裂隙典籍、跨卷依赖拓扑与设计规范交互推演工坊</span></h2>
           <p class="text-xs text-gray-300 mt-1 max-w-3xl leading-relaxed">
             横跨叙事世界观、关卡地貌、动态 ATB 战斗、职业继承与系统底层等层级！实时演算全卷规范交叉依赖、GDScript 实机契约合规度与离线架构方案书一键导出。
           </p>
@@ -765,8 +763,7 @@
             </span>
           </div>
           <h2 class="text-xl sm:text-2xl font-black text-white mt-1 flex items-center gap-2">
-            <span>📚</span> 全域开发者文档全息检索、多维 API 交互演练与架构白皮书工坊
-          </h2>
+            <span>📚</span> <span class="heading-text min-w-0">全域开发者文档全息检索、多维 API 交互演练与架构白皮书工坊</span></h2>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl">
             深度集成 {{ whitepapersList.length }} 卷时空白皮书规范契约、实时 API 交互沙盒演练、离线 WebAssembly 倒排向量索引与 Godot 4.6 LTS 实机驱动无缝映射，为开发者提供工业级架构查验基座。
           </p>
@@ -986,8 +983,7 @@
             </span>
           </div>
           <h2 class="text-xl sm:text-2xl font-black text-white tracking-wide mt-2 flex items-center gap-2">
-            <span>🔬</span> 全域 {{ whitepapersList.length }} 卷技术白皮书语义溯源、规范契约强校验与架构演进工坊
-          </h2>
+            <span>🔬</span> <span class="heading-text min-w-0">全域 {{ whitepapersList.length }} 卷技术白皮书语义溯源、规范契约强校验与架构演进工坊</span></h2>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl leading-relaxed">
             打通已收录卷册全域 {{ whitepapersList.length }} 卷核心架构白皮书的有向无环语义溯源网络（DAG）。严格校验跨领域规范强类型调用契约，智能消除循环死锁，支持端到端自动化单元测试桩生成与 SHA-256 架构演进数字证书颁发。
           </p>
@@ -2877,6 +2873,37 @@ const copyActiveSpecCode = () => {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* 标题平衡换行，避免沙盘标题与徽标被挤压 */
+.docs-page h1,
+.docs-page h1 > .min-w-0,
+.docs-page h2,
+.docs-page h2 > .heading-text {
+  text-wrap: balance;
+}
+.docs-page h2 > span:first-child:not(.heading-text) {
+  flex-shrink: 0;
+}
+.docs-page div:has(> h1, > h2) {
+  min-width: 0;
+}
+.docs-page div.flex:has(+ h2) {
+  flex-wrap: wrap;
+}
+.docs-page div.flex:has(+ h2) > span[class*="rounded"] {
+  flex-shrink: 0;
+  max-width: 100%;
+}
+@media (max-width: 1279px) {
+  .docs-page div.border-b.justify-between:has(> div > h2) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .docs-page div.border-b.justify-between:has(> div > h2) > div:last-child {
+    flex-wrap: wrap;
+    max-width: 100%;
   }
 }
 </style>

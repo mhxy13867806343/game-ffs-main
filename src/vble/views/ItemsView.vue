@@ -560,12 +560,12 @@
 
       <!-- Godot 引擎底层调合系统源码 (item_mix_alchemy_system.gd) -->
       <div class="p-5 rounded-2xl bg-[#121626]/90 border border-slate-800 space-y-3">
-        <div class="gd-src-head flex items-center justify-between gap-2">
-          <div class="gd-src-title flex items-center gap-2">
+        <div class="gd-src-head flex flex-wrap items-center justify-between gap-2">
+          <div class="gd-src-title flex items-center gap-2 min-w-0 max-w-full">
             <span class="text-xl">⚙️</span>
-            <h3 class="text-base font-bold text-white font-mono">res://scripts/items/item_mix_alchemy_system.gd</h3>
+            <h3 class="text-base font-bold text-white font-mono min-w-0 break-all sm:break-words">res://scripts/items/item_mix_alchemy_system.gd</h3>
           </div>
-          <n-tag type="info" size="tiny" round>Godot 4.6 LTS Chemist Core</n-tag>
+          <n-tag class="shrink-0 max-w-full" type="info" size="tiny" round>Godot 4.6 LTS Chemist Core</n-tag>
         </div>
         <p class="text-xs text-gray-400">
           战斗背包调合扩展内核源码，负责双元材料哈希索引、合法性校验、状态倍率覆写与战斗飘字广播：
