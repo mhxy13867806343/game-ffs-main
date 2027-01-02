@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1040" viewBox="0 0 1280 1040">
+  <rect x="0" y="0" width="1280" height="1040" fill="#102638" />
+  <text x="40" y="35" fill="#eeeeee" font-family="sans-serif" font-size="20">回声厅 · 静态平面方案（非运行截图）</text>
+  <rect x="544" y="752" width="192" height="224" fill="#30596d" />
+  <rect x="352" y="368" width="576" height="416" fill="#30596d" />
+  <rect x="544" y="176" width="192" height="224" fill="#30596d" />
+  <rect x="928" y="240" width="288" height="256" fill="#30596d" />
+  <rect x="576" y="176" width="128" height="768" fill="#879091" />
+  <rect x="384" y="496" width="512" height="128" fill="#879091" />
+  <rect x="864" y="368" width="320" height="96" fill="#879091" />
+  <rect x="452" y="596" width="56" height="28" fill="#d38fa9" stroke="#fff" />
+  <text x="444" y="654" fill="#eeeeee" font-family="sans-serif" font-size="16">EchoPillar0</text>
+  <rect x="772" y="596" width="56" height="28" fill="#d38fa9" stroke="#fff" />
+  <text x="764" y="654" fill="#eeeeee" font-family="sans-serif" font-size="16">EchoPillar1</text>
+  <circle cx="640" cy="848" r="9" fill="#ffd858" />
+  <circle cx="1080" cy="408" r="9" fill="#ffd858" />
+  <text x="532" y="902" fill="#eeeeee" font-family="sans-serif" font-size="18">巨窟风门方向（未接）</text>
+  <text x="972" y="302" fill="#eeeeee" font-family="sans-serif" font-size="18">深渊台方向（未接）</text>
+  <text x="40" y="1032" fill="#eeeeee" font-family="sans-serif" font-size="18">四石台378格/虚空822格与59完整边界；双柱56×28，无剧情/深渊入口。</text>
+</svg>

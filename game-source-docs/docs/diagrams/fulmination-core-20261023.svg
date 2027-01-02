@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1040" viewBox="0 0 1280 1040">
+  <rect x="0" y="0" width="1280" height="1040" fill="#102638" />
+  <text x="40" y="35" fill="#eeeeee" font-family="sans-serif" font-size="20">雷核 · 静态平面方案（非运行截图）</text>
+  <rect x="0" y="48" width="1280" height="960" fill="#30596d" />
+  <rect x="544" y="176" width="192" height="768" fill="#879091" />
+  <rect x="384" y="272" width="512" height="128" fill="#879091" />
+  <rect x="256" y="592" width="768" height="128" fill="#879091" />
+  <rect x="64" y="112" width="1152" height="64" fill="#495762" stroke="#aebac1" />
+  <rect x="64" y="968" width="1152" height="16" fill="#495762" stroke="#aebac1" />
+  <rect x="64" y="176" width="48" height="792" fill="#495762" stroke="#aebac1" />
+  <rect x="1168" y="176" width="48" height="792" fill="#495762" stroke="#aebac1" />
+  <rect x="592" y="356" width="96" height="76" fill="#72c8fa" stroke="#fff" />
+  <text x="604" y="462" fill="#eeeeee" font-family="sans-serif" font-size="16">ThunderCoreCrystal</text>
+  <rect x="356" y="692" width="56" height="28" fill="#d38fa9" stroke="#fff" />
+  <text x="348" y="750" fill="#eeeeee" font-family="sans-serif" font-size="16">CorePillar0</text>
+  <rect x="868" y="692" width="56" height="28" fill="#d38fa9" stroke="#fff" />
+  <text x="860" y="750" fill="#eeeeee" font-family="sans-serif" font-size="16">CorePillar1</text>
+  <circle cx="640" cy="828" r="9" fill="#ffd858" />
+  <circle cx="640" cy="624" r="9" fill="#ffd858" />
+  <text x="532" y="902" fill="#eeeeee" font-family="sans-serif" font-size="18">鸣室方向（未接）</text>
+  <text x="532" y="522" fill="#eeeeee" font-family="sans-serif" font-size="18">雷核石台</text>
+  <text x="40" y="1032" fill="#eeeeee" font-family="sans-serif" font-size="18">原晶簇完整96×76/双原柱56×28；640/500只石台地名，无激活/雷抗/剧情。</text>
+</svg>

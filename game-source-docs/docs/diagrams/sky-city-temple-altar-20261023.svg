@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1280" viewBox="0 0 1280 1280"><style>text{font-family:system-ui,'PingFang SC',sans-serif;fill:#173349}.label{font-size:18px;text-anchor:middle}</style><rect width="1280" height="1280" fill="#eef6fa"/><text x="48" y="48" font-size="28" font-weight="700">天空之城 · 圣殿大祭坛</text><text x="48" y="80" font-size="18">复用晶簇台座与四白金柱 / 静态布局 / 无恢复、授予、机关或转场</text><g transform="translate(0,112)"><rect width="1280" height="960" fill="#d6e8f2"/>
+<rect x="320" y="192" width="640" height="576" fill="#f7efdc" stroke="#6b8194"/>
+<rect x="544" y="768" width="192" height="128" fill="#f7efdc" stroke="#6b8194"/>
+<rect x="544" y="128" width="192" height="64" fill="#f7efdc" stroke="#6b8194"/>
+<rect x="128" y="416" width="192" height="192" fill="#f7efdc" stroke="#6b8194"/>
+<rect x="960" y="416" width="192" height="192" fill="#f7efdc" stroke="#6b8194"/>
+<rect x="544" y="128" width="192" height="768" fill="#d5ece4" opacity=".85"/>
+<rect x="128" y="448" width="1024" height="192" fill="#d5ece4" opacity=".85"/>
+<rect x="568" y="354" width="142" height="76" fill="#a3c8dd" stroke="#6b8194"/>
+<text class="label" x="640" y="379">晶簇台座142×76</text>
+<rect x="358" y="308" width="52" height="28" fill="#d7b66e" stroke="#6b8194"/>
+<rect x="870" y="308" width="52" height="28" fill="#d7b66e" stroke="#6b8194"/>
+<rect x="358" y="676" width="52" height="28" fill="#d7b66e" stroke="#6b8194"/>
+<rect x="870" y="676" width="52" height="28" fill="#d7b66e" stroke="#6b8194"/>
+<circle cx="640" cy="784" r="6" fill="#008689"/><text class="label" x="640" y="762">前厅来向</text>
+<circle cx="640" cy="240" r="6" fill="#008689"/><text class="label" x="640" y="218">北侧来向</text>
+<circle cx="272" cy="480" r="6" fill="#008689"/><text class="label" x="272" y="458">西侧来向</text>
+<circle cx="1008" cy="480" r="6" fill="#008689"/><text class="label" x="1008" y="458">东侧来向</text>
+<circle cx="640" cy="848" r="6" fill="#008689"/><text class="label" x="640" y="826">前厅·未接</text>
+<circle cx="640" cy="176" r="6" fill="#008689"/><text class="label" x="640" y="154">北台·未接</text>
+<circle cx="176" cy="480" r="6" fill="#008689"/><text class="label" x="176" y="458">西台·未接</text>
+<circle cx="1104" cy="480" r="6" fill="#008689"/><text class="label" x="1104" y="458">东台·未接</text>
+<circle cx="640" cy="496" r="6" fill="#008689"/><text class="label" x="640" y="474">坛前静态点</text>
+<circle cx="496" cy="400" r="6" fill="#008689"/><text class="label" x="496" y="378">坛西侧</text>
+<circle cx="784" cy="400" r="6" fill="#008689"/><text class="label" x="784" y="378">坛东侧</text>
+<circle cx="640" cy="304" r="6" fill="#008689"/><text class="label" x="640" y="282">坛后侧</text>
+</g><text x="48" y="1120" font-size="18">晶簇原图2倍；新场景完整石座碰撞142×76，原地图较小身体/任何回调不改。</text><text x="48" y="1158" font-size="18">四方向均未接 / 图为设计示意，非运行截图、治疗服务或奖励授予</text></svg>

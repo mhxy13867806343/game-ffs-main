@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1030" viewBox="0 0 1280 1030"><rect width="1280" height="960" fill="#bca57b"/>
+<rect x="544" y="128" width="192" height="768" fill="#d9c499"/>
+<rect x="448" y="384" width="640" height="96" fill="#d9c499"/>
+<rect x="448" y="576" width="384" height="128" fill="#d9c499"/>
+<rect x="64" y="128" width="448" height="256" fill="#75644e" stroke="#352d24" stroke-width="2"/>
+<rect x="64" y="320" width="448" height="64" fill="#594633"/>
+<rect x="768" y="128" width="192" height="256" fill="#75644e" stroke="#352d24" stroke-width="2"/>
+<rect x="768" y="320" width="192" height="64" fill="#594633"/>
+<rect x="64" y="640" width="384" height="192" fill="#75644e" stroke="#352d24" stroke-width="2"/>
+<rect x="64" y="768" width="384" height="64" fill="#594633"/>
+<rect x="864" y="640" width="352" height="192" fill="#75644e" stroke="#352d24" stroke-width="2"/>
+<rect x="864" y="768" width="352" height="64" fill="#594633"/>
+<rect x="544" y="448" width="192" height="128" fill="#75644e" stroke="#352d24" stroke-width="2"/>
+<rect x="544" y="512" width="192" height="64" fill="#594633"/>
+<circle cx="640" cy="880" r="10" fill="#eee1b0"/><text x="640" y="856" text-anchor="middle" font-family="sans-serif" font-size="20">大陆方向（未接）</text>
+<circle cx="1080" cy="360" r="10" fill="#eee1b0"/><text x="1080" y="336" text-anchor="middle" font-family="sans-serif" font-size="20">回声厅方向（未接）</text>
+<rect y="960" width="1280" height="70" fill="#20262e"/><text x="32" y="990" fill="white" font-family="sans-serif" font-size="19">巨窟风门 · 静态图纸示意（非运行截图/新增游戏美术）</text><text x="32" y="1018" fill="#cad2dd" font-family="sans-serif" font-size="17">5完整岩台＋4边界；中岩体保留绕行；无大陆旗/风力规则/深层/剧情</text></svg>

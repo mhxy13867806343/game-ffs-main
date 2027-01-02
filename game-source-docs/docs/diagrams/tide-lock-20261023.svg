@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1040" viewBox="0 0 1280 1040">
+  <rect x="0" y="0" width="1280" height="1040" fill="#102638" />
+  <text x="40" y="35" fill="#eeeeee" font-family="sans-serif" font-size="20">潮闸厅 · 静态平面方案（非运行截图）</text>
+  <rect x="0" y="48" width="1280" height="960" fill="#30596d" />
+  <rect x="544" y="208" width="192" height="736" fill="#879091" />
+  <rect x="224" y="496" width="832" height="160" fill="#879091" />
+  <rect x="352" y="784" width="576" height="96" fill="#879091" />
+  <rect x="64" y="112" width="1152" height="64" fill="#495762" stroke="#aebac1" />
+  <rect x="64" y="968" width="1152" height="16" fill="#495762" stroke="#aebac1" />
+  <rect x="64" y="176" width="48" height="792" fill="#495762" stroke="#aebac1" />
+  <rect x="1168" y="176" width="48" height="792" fill="#495762" stroke="#aebac1" />
+  <rect x="420" y="420" width="56" height="28" fill="#d38fa9" stroke="#fff" />
+  <text x="412" y="478" fill="#eeeeee" font-family="sans-serif" font-size="16">LockPillar0</text>
+  <rect x="804" y="420" width="56" height="28" fill="#d38fa9" stroke="#fff" />
+  <text x="796" y="478" fill="#eeeeee" font-family="sans-serif" font-size="16">LockPillar1</text>
+  <rect x="420" y="740" width="56" height="28" fill="#d38fa9" stroke="#fff" />
+  <text x="412" y="798" fill="#eeeeee" font-family="sans-serif" font-size="16">LockPillar2</text>
+  <rect x="804" y="740" width="56" height="28" fill="#d38fa9" stroke="#fff" />
+  <text x="796" y="798" fill="#eeeeee" font-family="sans-serif" font-size="16">LockPillar3</text>
+  <rect x="212" y="660" width="56" height="28" fill="#d38fa9" stroke="#fff" />
+  <text x="204" y="718" fill="#eeeeee" font-family="sans-serif" font-size="16">LockCoral0</text>
+  <rect x="1012" y="660" width="56" height="28" fill="#d38fa9" stroke="#fff" />
+  <text x="1004" y="718" fill="#eeeeee" font-family="sans-serif" font-size="16">LockCoral1</text>
+  <circle cx="640" cy="848" r="9" fill="#ffd858" />
+  <circle cx="640" cy="624" r="9" fill="#ffd858" />
+  <text x="532" y="902" fill="#eeeeee" font-family="sans-serif" font-size="18">海贼藏方向（未接）</text>
+  <text x="532" y="522" fill="#eeeeee" font-family="sans-serif" font-size="18">潮闸厅</text>
+  <text x="40" y="1032" fill="#eeeeee" font-family="sans-serif" font-size="18">四原柱/双原珊瑚完整56×28；640/500仅厅名，无船钥匙/机关/推进。</text>
+</svg>

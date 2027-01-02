@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1000" viewBox="0 0 1280 1000"><rect width="1280" height="960" fill="#6b6c68"/>
+<rect x="544" y="128" width="192" height="768" fill="#a9b1ac"/>
+<rect x="224" y="448" width="832" height="128" fill="#a9b1ac"/>
+<rect x="224" y="704" width="832" height="128" fill="#a9b1ac"/>
+<rect x="224" y="192" width="832" height="128" fill="#a9b1ac"/>
+<rect x="64" y="64" width="1152" height="64" fill="#303b42" stroke="#c5cecc"/>
+<rect x="64" y="920" width="1152" height="16" fill="#303b42" stroke="#c5cecc"/>
+<rect x="64" y="128" width="48" height="792" fill="#303b42" stroke="#c5cecc"/>
+<rect x="1168" y="128" width="48" height="792" fill="#303b42" stroke="#c5cecc"/>
+<rect x="352" y="384" width="192" height="64" fill="#303b42" stroke="#c5cecc"/>
+<rect x="768" y="576" width="192" height="64" fill="#303b42" stroke="#c5cecc"/>
+<rect x="228" y="292" width="56" height="28" fill="#80a4b3"/><text x="176" y="280" fill="white">WestSandPillar</text>
+<rect x="996" y="324" width="56" height="28" fill="#80a4b3"/><text x="944" y="312" fill="white">EastSandPillar</text>
+<circle cx="640" cy="880" r="10" fill="#e5c569"/><text x="532" y="860" fill="white" font-size="18">大陆方向（未接）</text>
+<circle cx="640" cy="200" r="10" fill="#e5c569"/><text x="532" y="280" fill="white" font-size="18">中宫方向（未接）</text>
+<circle cx="1080" cy="520" r="10" fill="#e5c569"/><text x="972" y="448" fill="white" font-size="18">东阶方向（未接）</text>
+<rect x="592" y="152" width="96" height="96" fill="none" stroke="#e5c569"/>
+<rect x="1032" y="472" width="96" height="96" fill="none" stroke="#e5c569"/>
+<text x="32" y="985" fill="#20303b" font-size="20">沙脊一层静态图纸 · 三来源24通路 · 无正式互连/东阶第二旗</text></svg>

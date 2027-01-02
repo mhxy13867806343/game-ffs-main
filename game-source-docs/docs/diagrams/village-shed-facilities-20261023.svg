@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="600" viewBox="0 0 3840 1000">
+<g transform="translate(0,0)"><rect width="1280" height="960" fill="#4b6548"/>
+<rect x="560" y="0" width="160" height="960" fill="#a9b1ac"/>
+<rect x="0" y="448" width="1280" height="96" fill="#a9b1ac"/>
+<rect x="224" y="288" width="64" height="192" fill="#a9b1ac"/>
+<rect x="1008" y="288" width="64" height="192" fill="#a9b1ac"/>
+<rect x="224" y="736" width="416" height="64" fill="#a9b1ac"/>
+<rect x="160" y="180" width="160" height="120" fill="#445568" stroke="white"/>
+<rect x="960" y="180" width="160" height="120" fill="#445568" stroke="white"/>
+<rect x="130" y="676" width="220" height="64" fill="#445568" stroke="white"/>
+<circle cx="640" cy="880" r="8" fill="#e5c569"/><text x="532" y="860" fill="white" font-size="20">大陆方向（未接）</text>
+<circle cx="640" cy="256" r="8" fill="#e5c569"/><text x="532" y="236" fill="white" font-size="20">旅人乡</text>
+<text x="32" y="985" font-size="24">lix 原脚点/完整新棚/原屋树不动</text></g>
+<g transform="translate(1280,0)"><rect width="1280" height="960" fill="#4b6548"/>
+<rect x="560" y="0" width="160" height="960" fill="#a9b1ac"/>
+<rect x="0" y="448" width="1280" height="96" fill="#a9b1ac"/>
+<rect x="224" y="288" width="64" height="192" fill="#a9b1ac"/>
+<rect x="1008" y="288" width="64" height="192" fill="#a9b1ac"/>
+<rect x="224" y="736" width="416" height="64" fill="#a9b1ac"/>
+<rect x="160" y="180" width="160" height="120" fill="#445568" stroke="white"/>
+<rect x="960" y="180" width="160" height="120" fill="#445568" stroke="white"/>
+<rect x="130" y="676" width="220" height="64" fill="#445568" stroke="white"/>
+<rect x="620" y="320" width="40" height="28" fill="#445568" stroke="white"/>
+<rect x="1020" y="688" width="40" height="28" fill="#445568" stroke="white"/>
+<circle cx="640" cy="880" r="8" fill="#e5c569"/><text x="532" y="860" fill="white" font-size="20">大陆方向（未接）</text>
+<circle cx="640" cy="256" r="8" fill="#e5c569"/><text x="532" y="236" fill="white" font-size="20">姆阿村</text>
+<circle cx="640" cy="120" r="8" fill="#e5c569"/><text x="532" y="100" fill="white" font-size="20">迷雾林方向（未接）</text>
+<text x="32" y="985" font-size="24">moore_village 原脚点/完整新棚/原屋树不动</text></g>
+<g transform="translate(2560,0)"><rect width="1280" height="960" fill="#4b6548"/>
+<rect x="560" y="0" width="160" height="960" fill="#a9b1ac"/>
+<rect x="0" y="448" width="1280" height="96" fill="#a9b1ac"/>
+<rect x="224" y="288" width="64" height="192" fill="#a9b1ac"/>
+<rect x="1008" y="288" width="64" height="192" fill="#a9b1ac"/>
+<rect x="224" y="736" width="416" height="64" fill="#a9b1ac"/>
+<rect x="160" y="180" width="160" height="120" fill="#445568" stroke="white"/>
+<rect x="960" y="180" width="160" height="120" fill="#445568" stroke="white"/>
+<rect x="130" y="676" width="220" height="64" fill="#445568" stroke="white"/>
+<circle cx="640" cy="880" r="8" fill="#e5c569"/><text x="532" y="860" fill="white" font-size="20">大陆方向（未接）</text>
+<circle cx="640" cy="256" r="8" fill="#e5c569"/><text x="532" y="236" fill="white" font-size="20">伊水村</text>
+<circle cx="640" cy="120" r="8" fill="#e5c569"/><text x="532" y="100" fill="white" font-size="20">伊水飞瀑方向（未接）</text>
+<text x="32" y="985" font-size="24">istory 原脚点/完整新棚/原屋树不动</text></g>
+</svg>

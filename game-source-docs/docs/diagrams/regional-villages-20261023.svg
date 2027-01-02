@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="500" viewBox="0 0 3840 1000">
+<g transform="translate(0,0)"><rect width="1280" height="960" fill="#4f7951"/>
+<rect x="560" y="0" width="160" height="960" fill="#a9b1ac"/>
+<rect x="0" y="448" width="1280" height="96" fill="#a9b1ac"/>
+<rect x="224" y="288" width="64" height="192" fill="#a9b1ac"/>
+<rect x="1008" y="288" width="64" height="192" fill="#a9b1ac"/>
+<rect x="224" y="736" width="416" height="64" fill="#a9b1ac"/>
+<rect x="160" y="180" width="160" height="120" fill="#445568" stroke="white"/>
+<rect x="960" y="180" width="160" height="120" fill="#445568" stroke="white"/>
+<rect x="160" y="620" width="160" height="120" fill="#445568" stroke="white"/>
+<circle cx="640" cy="880" r="8" fill="#e5c569"/><text x="532" y="860" fill="white" font-size="20">大陆方向（未接）</text>
+<circle cx="640" cy="256" r="8" fill="#e5c569"/><text x="532" y="236" fill="white" font-size="20">伊水村</text>
+<circle cx="640" cy="120" r="8" fill="#e5c569"/><text x="532" y="100" fill="white" font-size="20">伊水飞瀑方向（未接）</text>
+<text x="32" y="985" font-size="24">istory · 独立静态几何 · 未注册世界入口</text></g>
+<g transform="translate(1280,0)"><rect width="1280" height="960" fill="#4f7951"/>
+<rect x="560" y="0" width="160" height="960" fill="#a9b1ac"/>
+<rect x="0" y="448" width="1280" height="96" fill="#a9b1ac"/>
+<rect x="992" y="288" width="64" height="192" fill="#a9b1ac"/>
+<rect x="208" y="288" width="64" height="192" fill="#a9b1ac"/>
+<rect x="640" y="736" width="416" height="64" fill="#a9b1ac"/>
+<rect x="960" y="180" width="160" height="120" fill="#445568" stroke="white"/>
+<rect x="160" y="180" width="160" height="120" fill="#445568" stroke="white"/>
+<rect x="960" y="620" width="160" height="120" fill="#445568" stroke="white"/>
+<circle cx="640" cy="880" r="8" fill="#e5c569"/><text x="532" y="860" fill="white" font-size="20">大陆方向（未接）</text>
+<circle cx="640" cy="256" r="8" fill="#e5c569"/><text x="532" y="236" fill="white" font-size="20">镜像村</text>
+<text x="32" y="985" font-size="24">mirror_village · 独立静态几何 · 未注册世界入口</text></g>
+<g transform="translate(2560,0)"><rect width="1280" height="960" fill="#4f7951"/>
+<rect x="560" y="0" width="160" height="960" fill="#a9b1ac"/>
+<rect x="0" y="448" width="1280" height="96" fill="#a9b1ac"/>
+<rect x="224" y="288" width="64" height="192" fill="#a9b1ac"/>
+<rect x="1008" y="288" width="64" height="192" fill="#a9b1ac"/>
+<rect x="224" y="736" width="416" height="64" fill="#a9b1ac"/>
+<rect x="160" y="180" width="160" height="120" fill="#445568" stroke="white"/>
+<rect x="960" y="180" width="160" height="120" fill="#445568" stroke="white"/>
+<rect x="160" y="620" width="160" height="120" fill="#445568" stroke="white"/>
+<rect x="620" y="320" width="40" height="28" fill="#445568" stroke="white"/>
+<rect x="1020" y="688" width="40" height="28" fill="#445568" stroke="white"/>
+<circle cx="640" cy="880" r="8" fill="#e5c569"/><text x="532" y="860" fill="white" font-size="20">大陆方向（未接）</text>
+<circle cx="640" cy="256" r="8" fill="#e5c569"/><text x="532" y="236" fill="white" font-size="20">姆阿村</text>
+<circle cx="640" cy="120" r="8" fill="#e5c569"/><text x="532" y="100" fill="white" font-size="20">迷雾林方向（未接）</text>
+<text x="32" y="985" font-size="24">moore_village · 独立静态几何 · 未注册世界入口</text></g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1280" viewBox="0 0 1280 1280"><style>text{font-family:system-ui,'PingFang SC',sans-serif;fill:#173349}.label{font-size:18px;text-anchor:middle}</style><rect width="1280" height="1280" fill="#eef6fa"/><text x="48" y="48" font-size="28" font-weight="700">天空之城 · 暴风回廊</text><text x="48" y="80" font-size="18">复用现有素材 / 独立静态组件 / 无NPC、服务、机关或世界转场</text><g transform="translate(0,112)"><rect width="1280" height="960" fill="#d6e8f2"/>
+<rect x="128" y="672" width="576" height="192" fill="#f7efdc" stroke="#6b8194"/>
+<rect x="512" y="352" width="192" height="320" fill="#f7efdc" stroke="#6b8194"/>
+<rect x="512" y="160" width="640" height="192" fill="#f7efdc" stroke="#6b8194"/>
+<rect x="128" y="704" width="544" height="128" fill="#d5ece4" opacity=".85"/>
+<rect x="544" y="224" width="128" height="512" fill="#d5ece4" opacity=".85"/>
+<rect x="544" y="192" width="608" height="128" fill="#d5ece4" opacity=".85"/>
+<rect x="128" y="672" width="384" height="32" fill="#839bb1"/>
+<rect x="128" y="832" width="576" height="32" fill="#839bb1"/>
+<rect x="512" y="352" width="32" height="320" fill="#839bb1"/>
+<rect x="672" y="352" width="32" height="320" fill="#839bb1"/>
+<rect x="512" y="160" width="640" height="32" fill="#839bb1"/>
+<rect x="704" y="320" width="448" height="32" fill="#839bb1"/>
+<rect x="512" y="192" width="32" height="160" fill="#839bb1"/>
+<rect x="358" y="676" width="52" height="28" fill="#a3c8dd" stroke="#6b8194"/>
+<text class="label" x="384" y="701">下廊壁柱 52×28</text>
+<rect x="1030" y="324" width="52" height="28" fill="#a3c8dd" stroke="#6b8194"/>
+<text class="label" x="1056" y="349">上廊壁柱 52×28</text>
+<circle cx="272" cy="752" r="6" fill="#008689"/><text class="label" x="272" y="730">西侧来向</text>
+<circle cx="1008" cy="240" r="6" fill="#008689"/><text class="label" x="1008" y="218">东侧来向</text>
+<circle cx="176" cy="752" r="6" fill="#008689"/><text class="label" x="176" y="730">西口·未接</text>
+<circle cx="1104" cy="240" r="6" fill="#008689"/><text class="label" x="1104" y="218">东口·未接</text>
+<circle cx="608" cy="752" r="6" fill="#008689"/><text class="label" x="608" y="730">下段转角</text>
+<circle cx="608" cy="528" r="6" fill="#008689"/><text class="label" x="608" y="506">中段回廊</text>
+<circle cx="608" cy="240" r="6" fill="#008689"/><text class="label" x="608" y="218">上段转角</text>
+</g><text x="48" y="1120" font-size="18">288格连续石台 / 52云界段 / 65真实矩形含原外围墙</text><text x="48" y="1158" font-size="18">文字均为未接方向或站位；图为设计示意，并非运行截图、自然进入或视觉验收</text></svg>

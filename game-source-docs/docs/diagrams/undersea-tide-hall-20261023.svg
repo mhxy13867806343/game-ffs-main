@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1040" viewBox="0 0 1280 1040">
+  <rect x="0" y="0" width="1280" height="1040" fill="#102638" />
+  <text x="40" y="35" fill="#eeeeee" font-family="sans-serif" font-size="20">潮柱厅 · 静态平面方案（非运行截图）</text>
+  <rect x="0" y="48" width="1280" height="960" fill="#30596d" />
+  <rect x="288" y="208" width="704" height="640" fill="#879091" />
+  <rect x="544" y="848" width="192" height="64" fill="#879091" />
+  <rect x="992" y="272" width="128" height="128" fill="#879091" />
+  <rect x="64" y="112" width="1152" height="64" fill="#495762" stroke="#aebac1" />
+  <rect x="64" y="944" width="1152" height="40" fill="#495762" stroke="#aebac1" />
+  <rect x="64" y="176" width="48" height="768" fill="#495762" stroke="#aebac1" />
+  <rect x="1168" y="176" width="48" height="768" fill="#495762" stroke="#aebac1" />
+  <rect x="324" y="340" width="56" height="28" fill="#c1b68e" stroke="#fff" />
+  <text x="316" y="398" fill="#eeeeee" font-family="sans-serif" font-size="16">TidePillar0</text>
+  <rect x="900" y="340" width="56" height="28" fill="#c1b68e" stroke="#fff" />
+  <text x="892" y="398" fill="#eeeeee" font-family="sans-serif" font-size="16">TidePillar1</text>
+  <rect x="324" y="532" width="56" height="28" fill="#c1b68e" stroke="#fff" />
+  <text x="316" y="590" fill="#eeeeee" font-family="sans-serif" font-size="16">TidePillar2</text>
+  <rect x="900" y="532" width="56" height="28" fill="#c1b68e" stroke="#fff" />
+  <text x="892" y="590" fill="#eeeeee" font-family="sans-serif" font-size="16">TidePillar3</text>
+  <rect x="324" y="724" width="56" height="28" fill="#c1b68e" stroke="#fff" />
+  <text x="316" y="782" fill="#eeeeee" font-family="sans-serif" font-size="16">TidePillar4</text>
+  <rect x="900" y="724" width="56" height="28" fill="#c1b68e" stroke="#fff" />
+  <text x="892" y="782" fill="#eeeeee" font-family="sans-serif" font-size="16">TidePillar5</text>
+  <rect x="180" y="436" width="56" height="28" fill="#d38fa9" stroke="#fff" />
+  <text x="172" y="494" fill="#eeeeee" font-family="sans-serif" font-size="16">Coral0</text>
+  <rect x="1044" y="676" width="56" height="28" fill="#d38fa9" stroke="#fff" />
+  <text x="1036" y="734" fill="#eeeeee" font-family="sans-serif" font-size="16">Coral1</text>
+  <circle cx="640" cy="848" r="9" fill="#ffd858" />
+  <circle cx="1008" cy="328" r="9" fill="#ffd858" />
+  <text x="532" y="870" fill="#eeeeee" font-family="sans-serif" font-size="18">外廊方向（未接）</text>
+  <text x="972" y="302" fill="#eeeeee" font-family="sans-serif" font-size="18">沉晶坛方向（未接）</text>
+  <text x="40" y="1032" fill="#eeeeee" font-family="sans-serif" font-size="18">六柱与双珊瑚沿原56×28脚底；方向不建Area，不接世界或主线。</text>
+</svg>

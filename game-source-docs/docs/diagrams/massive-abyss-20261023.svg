@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1040" viewBox="0 0 1280 1040">
+  <rect x="0" y="0" width="1280" height="1040" fill="#102638" />
+  <text x="40" y="35" fill="#eeeeee" font-family="sans-serif" font-size="20">深渊台 · 静态平面方案（非运行截图）</text>
+  <rect x="320" y="304" width="640" height="416" fill="#30596d" />
+  <rect x="544" y="688" width="192" height="288" fill="#30596d" />
+  <rect x="480" y="176" width="320" height="160" fill="#30596d" />
+  <rect x="160" y="464" width="192" height="192" fill="#30596d" />
+  <rect x="928" y="464" width="192" height="192" fill="#30596d" />
+  <rect x="576" y="176" width="128" height="768" fill="#879091" />
+  <rect x="192" y="496" width="896" height="128" fill="#879091" />
+  <rect x="480" y="304" width="320" height="96" fill="#879091" />
+  <rect x="592" y="388" width="96" height="76" fill="#72c8fa" stroke="#fff" />
+  <text x="604" y="494" fill="#eeeeee" font-family="sans-serif" font-size="16">AbyssCrystal</text>
+  <rect x="388" y="596" width="56" height="28" fill="#d38fa9" stroke="#fff" />
+  <text x="380" y="654" fill="#eeeeee" font-family="sans-serif" font-size="16">AbyssPillar0</text>
+  <rect x="836" y="596" width="56" height="28" fill="#d38fa9" stroke="#fff" />
+  <text x="828" y="654" fill="#eeeeee" font-family="sans-serif" font-size="16">AbyssPillar1</text>
+  <circle cx="640" cy="828" r="9" fill="#ffd858" />
+  <circle cx="640" cy="592" r="9" fill="#ffd858" />
+  <text x="532" y="902" fill="#eeeeee" font-family="sans-serif" font-size="18">回声厅方向（未接）</text>
+  <text x="532" y="522" fill="#eeeeee" font-family="sans-serif" font-size="18">深渊台</text>
+  <text x="40" y="1032" fill="#eeeeee" font-family="sans-serif" font-size="18">五石台408格/虚空792格与55边界；晶簇96×76/双柱56×28，无暗物质/推进。</text>
+</svg>
