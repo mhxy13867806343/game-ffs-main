@@ -1454,7 +1454,7 @@
 
             <!-- 控制面板 -->
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-              <div class="space-y-1">
+              <div class="space-y-1 min-w-0 md:col-span-2">
                 <div class="text-gray-400 text-[10px] font-bold">选择施法秘术 (Magic Spell):</div>
                 <n-select id="systems-mysidia-spell" name="systems-mysidia-spell" v-control-id v-control-label="'选择施法秘术'" aria-label="选择施法秘术" v-model:value="selectedMysidiaSpell" size="small" :options="mysidiaSpellOptions" />
               </div>
@@ -5300,13 +5300,17 @@ const vol25ConsistencyLedger = [
 .systems-page :deep(.hero-version-tag .n-tag__content),
 .systems-page :deep(.n-tag__content) { white-space: normal; overflow-wrap: anywhere; }
 
+/* 所有宽度下完整显示下拉框当前选中项 */
+.systems-page :deep(.n-select .n-base-selection-label) { height: auto; min-height: 28px; }
+.systems-page :deep(.n-select .n-base-selection-input) { overflow: visible; min-width: 0; }
+.systems-page :deep(.n-select .n-base-selection-input__content) {
+  white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere;
+}
+
+.systems-page :deep(#systems-mysidia-spell) { padding-top: 4px; padding-bottom: 4px; box-sizing: border-box; }
+
 @media (max-width: 767px) {
  .systems-page .systems-migration-row > :last-child { flex-basis: 100%; }
- .systems-page :deep(.n-select .n-base-selection-label) { height: auto; min-height: 28px; }
- .systems-page :deep(.n-select .n-base-selection-input) { overflow: visible; min-width: 0; }
- .systems-page :deep(.n-select .n-base-selection-input__content) {
-   white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere;
- }
  .systems-page h1 { font-size: 1.75rem; line-height: 1.3; }
 }
 @media (max-width: 480px) {
