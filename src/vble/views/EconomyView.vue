@@ -295,7 +295,7 @@
               <div class="font-mono" :class="ecoSellVerdict.ok ? 'text-emerald-300' : 'text-rose-300'">{{ ecoSellVerdict.msg }}</div>
               <Teleport to="body">
                 <div v-if="ecoSellConfirmOpen" class="eco-sell-overlay" @click.self="closeEcoSellConfirm">
-                  <div class="eco-sell-dialog p-4 sm:p-5 rounded-xl bg-slate-900 border border-amber-500/60 space-y-3 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="economy-sell-dialog-title" aria-describedby="economy-sell-dialog-description" @keydown="handleEcoSellKeydown">
+                  <div class="eco-sell-dialog p-4 sm:p-5 rounded-xl bg-slate-900 border border-amber-500/60 space-y-3 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="economy-sell-dialog-title" aria-describedby="economy-sell-dialog-description" tabindex="-1">
                     <div id="economy-sell-dialog-title" class="text-sm text-amber-200 font-bold">★4+ 二次确认弹窗（演示）</div>
                     <div id="economy-sell-dialog-description" class="text-xs text-gray-300">确认出售该稀有度道具？回购将按 floor(购入价 × 0.5)。</div>
                     <div class="flex flex-wrap justify-center gap-2">
@@ -1253,11 +1253,33 @@
             <span class="text-[11px] text-gray-400">一键装填槽位</span>
           </div>
 
-          <div class="space-y-2 text-xs overflow-y-auto max-h-56 pr-1">
+          <div class="space-y-2">
+            <label for="economy-recipe-search" class="text-[11px] text-gray-400 block">搜索配方名称、原料或效果</label>
+            <input
+              id="economy-recipe-search"
+              ref="recipeSearchRef"
+              v-model="recipeQuery"
+              type="search"
+              class="audit-search"
+              placeholder="搜索配方名称、原料或效果…"
+              @keydown.esc.stop="recipeQuery && resetRecipeSearch()"
+            />
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-400">
+              <span role="status" aria-live="polite" aria-atomic="true">共 {{ filteredMixRecipes.length }} / {{ mixRecipesList.length }} 个配方</span>
+              <button v-if="recipeQuery && filteredMixRecipes.length" type="button" class="audit-reset-btn" @click="resetRecipeSearch">清空搜索</button>
+            </div>
+          </div>
+
+          <div tabindex="0" role="region" aria-label="传奇调合公式列表" class="space-y-2 text-xs overflow-y-auto max-h-56 p-1">
+            <div v-if="!filteredMixRecipes.length" class="p-3 text-center text-gray-400 space-y-2">
+              <p>没有匹配的调合配方</p>
+              <button type="button" class="audit-reset-btn" @click="resetRecipeSearch">清空搜索</button>
+            </div>
             <div role="button" tabindex="0" :aria-pressed="selectedItemA === r.itemA && selectedItemB === r.itemB" @keydown.enter.self.prevent="applyRecipePreset(r)" @keydown.space.self.prevent="applyRecipePreset(r)"
-              v-for="r in mixRecipesList"
+              v-for="r in filteredMixRecipes"
               :key="r.name"
-              class="p-2.5 rounded bg-slate-950/70 border border-slate-800 hover:border-cyan-500/50 cursor-pointer transition-all keyboard-select-card"
+              class="eco-recipe-card p-2.5 rounded bg-slate-950/70 border border-slate-800 hover:border-cyan-500/50 cursor-pointer transition-all keyboard-select-card"
+              :class="{ 'eco-recipe-card--active': selectedItemA === r.itemA && selectedItemB === r.itemB }"
               @click="applyRecipePreset(r)"
             >
               <div class="flex items-center justify-between">
@@ -1437,6 +1459,7 @@
                 </button>
               </div>
 
+              <button v-if="auctionNotice" type="button" class="audit-reset-btn" @click="resetAuctionAndFocus">重置当前拍品</button>
               <div v-if="auctionNotice" role="status" aria-live="polite" class="text-[11px] text-center font-bold" :class="isAuctionWon ? 'text-emerald-400' : 'text-amber-300'">
                 {{ auctionNotice }}
               </div>
@@ -1485,6 +1508,7 @@
               </select>
             </div>
 
+            <button type="button" class="audit-reset-btn" @click="resetZeninage">重置金币镖参数</button>
             <!-- 金币与伤害转化比率卡片 -->
             <div class="p-2.5 rounded bg-slate-950/80 border border-slate-800 flex justify-between items-center">
               <span class="text-gray-400">金币伤害转换效率:</span>
@@ -1786,11 +1810,20 @@
                   v-model.number="swapAmount"
                   type="number"
                   min="1"
+                  step="1"
+                  :aria-invalid="swapAmountInvalid"
+                  :aria-describedby="swapAmountInvalid ? 'economy-swap-error' : undefined"
                   class="w-full bg-slate-900 border border-slate-700 text-xs text-amber-300 font-mono rounded p-1.5 focus:outline-none focus:border-amber-400"
                 />
               </div>
 
-              <div class="p-2 rounded bg-slate-900 border border-slate-800 flex justify-between items-center text-xs">
+              <p v-if="swapAmountInvalid" id="economy-swap-error" class="eco-input-error text-[11px]" role="status">请输入有效的正整数兑换数量（至少为 1）！</p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="audit-reset-btn" @click="reverseSwapCurrencies">互换源货币与目标货币</button>
+                <button type="button" class="audit-reset-btn" @click="resetSwapCalculator">重置兑换参数</button>
+              </div>
+
+              <div class="p-2 rounded bg-slate-900 border border-slate-800 flex flex-wrap justify-between items-center gap-1 text-xs">
                 <span class="text-gray-400">预计净获得:</span>
                 <span class="font-mono font-bold text-emerald-400">
                   {{ calculatedSwapResult.netYield.toLocaleString() }} {{ calculatedSwapResult.targetUnit }}
@@ -1801,6 +1834,7 @@
                 type="button"
                 class="w-full py-1.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition-all cursor-pointer shadow"
                 @click="executeCurrencySwap"
+              :aria-describedby="swapAmountInvalid ? 'economy-swap-error' : undefined"
               >
                 💱 确认兑换并注入金库
               </button>
@@ -2175,7 +2209,7 @@
             <span class="text-base">📜</span>
             <span class="font-mono text-sm font-bold text-amber-300">Godot 4.6 LTS 核心实机算法引擎</span>
           </div>
-          <div role="group" aria-label="核心实机算法源码" class="src-tabs-strip flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800 audit-tab-bar">
+          <div tabindex="0" role="group" aria-label="核心实机算法源码" class="src-tabs-strip flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800 audit-tab-bar">
             <button
               type="button"
               :aria-pressed="activeCodeTab === 'alchemy'"
@@ -2316,7 +2350,7 @@
           </div>
           <div class="font-bold text-sm text-gray-100">{{ archetype.name }}</div>
           <div class="text-[11px] text-amber-300/80 font-mono mt-0.5">{{ archetype.market }}</div>
-          <p class="text-xs text-gray-400 mt-2 line-clamp-2 leading-relaxed">{{ archetype.desc }}</p>
+          <p class="audit-full-text text-xs text-gray-400 mt-2 leading-relaxed">{{ archetype.desc }}</p>
           <div class="mt-3 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-gray-400 font-mono">
             <span>成交流水: {{ (archetype.baseTurnover / 10000).toFixed(0) }}万G</span>
             <span class="text-yellow-400">收益率: +{{ archetype.yieldPct }}%</span>
@@ -2482,7 +2516,7 @@
             <n-tag size="tiny" type="warning" round>RefCounted 零开销架构</n-tag>
           </div>
           <div class="src-tabs-row flex items-center gap-2">
-            <div role="group" aria-label="太古拍卖源码" class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800 audit-tab-bar">
+            <div tabindex="0" role="group" aria-label="太古拍卖源码" class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800 audit-tab-bar">
               <button
                 type="button"
                 :aria-pressed="activePrimalCodeTab === 'broker'"
@@ -2946,6 +2980,21 @@ const resetStudioParams = () => {
   hasPharmacology.value = true
   isTargetUndead.value = false
   message.info('药剂调合参数已恢复默认')
+}
+
+const recipeQuery = ref('')
+const recipeSearchRef = ref<HTMLInputElement | null>(null)
+const filteredMixRecipes = computed(() => {
+  const terms = recipeQuery.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  return mixRecipesList.value.filter(r => {
+    const text = [r.name, r.itemA, r.itemB, r.effect, r.tier].join(' ').toLowerCase()
+    return terms.every(term => text.includes(term))
+  })
+})
+const resetRecipeSearch = async () => {
+  recipeQuery.value = ''
+  await nextTick()
+  if (!pageDisposed) recipeSearchRef.value?.focus({ preventScroll: true })
 }
 
 const applyRecipePreset = (r: MixRecipe) => {
@@ -3722,6 +3771,11 @@ const resetAuctionLot = () => {
   auctionNotice.value = ''
 }
 
+const resetAuctionAndFocus = () => {
+  resetAuctionLot()
+  void nextTick(() => document.getElementById('economy-auction-lot')?.focus({ preventScroll: true }))
+}
+
 const bidAuction = (delta: number) => {
   if (isAuctionWon.value || isAuctionPending.value) return
   if (playerGil.value < currentBidPrice.value + delta) {
@@ -3759,6 +3813,12 @@ const calculatedZeninageDamage = computed(() => {
   const basePower = (samuraiLevel.value + 10) * (zeninageGil.value / 100) * 1.5
   return Math.round(basePower / targetCount.value)
 })
+
+const resetZeninage = () => {
+  samuraiLevel.value = 45
+  zeninageGil.value = 10000
+  targetCount.value = 1
+}
 
 const zeninageEfficiency = computed(() => {
   const eff = ((samuraiLevel.value + 10) * 1.5).toFixed(1)
@@ -3928,6 +3988,21 @@ const normalizedSwapAmount = computed(() => {
   const n = Number(swapAmount.value)
   return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0
 })
+
+const swapAmountInvalid = computed(() => {
+  const n = Number(swapAmount.value)
+  return !Number.isFinite(n) || n < 1 || !Number.isInteger(n)
+})
+const reverseSwapCurrencies = () => {
+  const source = swapSourceCurrency.value
+  swapSourceCurrency.value = swapTargetCurrency.value
+  swapTargetCurrency.value = source
+}
+const resetSwapCalculator = () => {
+  swapSourceCurrency.value = 'shard'
+  swapTargetCurrency.value = 'gil'
+  swapAmount.value = 10
+}
 
 const calculatedSwapResult = computed(() => {
   const amount = normalizedSwapAmount.value
@@ -5233,20 +5308,22 @@ watch(activeEquilibriumScriptTab, () => markCopyFeedback('equilibrium', false), 
 
 let ecoSellTrigger: HTMLElement | null = null
 const openEcoSellConfirm = async (event: MouseEvent) => {
+  if (ecoSellConfirmOpen.value) return
   ecoSellConfirmOpen.value = ecoSellVerdict.value.needsConfirm
   if (!ecoSellConfirmOpen.value) return
   ecoSellTrigger = event.currentTarget as HTMLElement
   await nextTick()
-  document.getElementById('economy-sell-cancel')?.focus()
+  if (!pageDisposed && ecoSellConfirmOpen.value) document.getElementById('economy-sell-cancel')?.focus()
 }
 const closeEcoSellConfirm = async () => {
   if (!ecoSellConfirmOpen.value) return
   ecoSellConfirmOpen.value = false
   await nextTick()
-  if (ecoSellTrigger?.isConnected) ecoSellTrigger.focus({ preventScroll: true })
+  if (!pageDisposed && ecoSellTrigger?.isConnected) ecoSellTrigger.focus({ preventScroll: true })
   ecoSellTrigger = null
 }
 const handleEcoSellKeydown = (event: KeyboardEvent) => {
+  if (!ecoSellConfirmOpen.value) return
   if (event.key === 'Escape') {
     event.preventDefault()
     event.stopPropagation()
@@ -5254,19 +5331,47 @@ const handleEcoSellKeydown = (event: KeyboardEvent) => {
     return
   }
   if (event.key !== 'Tab') return
-  const dialog = event.currentTarget as HTMLElement
+  const dialog = document.querySelector<HTMLElement>('.eco-sell-dialog')
+  if (!dialog) return
   const buttons = [...dialog.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')]
-  if (!buttons.length) return
+  if (!buttons.length) {
+    event.preventDefault()
+    dialog.focus()
+    return
+  }
   const first = buttons[0]
   const last = buttons[buttons.length - 1]
-  if (event.shiftKey && document.activeElement === first) {
+  const outside = !buttons.includes(document.activeElement as HTMLButtonElement)
+  if (event.shiftKey && (document.activeElement === first || outside)) {
     event.preventDefault()
     last.focus()
-  } else if (!event.shiftKey && document.activeElement === last) {
+  } else if (!event.shiftKey && (document.activeElement === last || outside)) {
     event.preventDefault()
     first.focus()
   }
 }
+const keepEcoSellFocus = (event: FocusEvent) => {
+  if (!ecoSellConfirmOpen.value) return
+  const dialog = document.querySelector<HTMLElement>('.eco-sell-dialog')
+  if (dialog && event.target instanceof Node && !dialog.contains(event.target)) {
+    document.getElementById('economy-sell-cancel')?.focus({ preventScroll: true })
+  }
+}
+const removeEcoSellListeners = () => {
+  document.removeEventListener('keydown', handleEcoSellKeydown, true)
+  document.removeEventListener('focusin', keepEcoSellFocus)
+}
+watch(ecoSellConfirmOpen, open => {
+  removeEcoSellListeners()
+  if (open && !pageDisposed) {
+    document.addEventListener('keydown', handleEcoSellKeydown, true)
+    document.addEventListener('focusin', keepEcoSellFocus)
+  }
+}, { flush: 'sync' })
+onBeforeUnmount(() => {
+  removeEcoSellListeners()
+  ecoSellTrigger = null
+})
 watch(ecoSellSample, () => { ecoSellConfirmOpen.value = false })
 </script>
 
@@ -5689,5 +5794,198 @@ watch(ecoSellSample, () => { ecoSellConfirmOpen.value = false })
 .economy-page .flex:has(> h2):has(> :nth-child(2)),
 .economy-page .flex:has(> h3):has(> :nth-child(2)) {
   flex-wrap: wrap;
+}
+
+/* 本轮审计：交互状态对比度、占位文字与键盘焦点 */
+.economy-page :deep(.n-button:not(.n-button--disabled):active:focus-visible),
+.economy-page :deep(a.n-button:focus-visible),
+.economy-page :deep(.n-base-clear__clear:focus-visible) {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+.economy-page .overflow-x-auto:focus-visible,
+.economy-page .overflow-y-auto:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: -2px;
+}
+
+@media (prefers-color-scheme: light) {
+  .economy-page :deep(.n-button.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active, :focus-within)),
+  .economy-page :deep(.n-button.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active, :focus-within) *) {
+    color: #451a03 !important;
+    -webkit-text-fill-color: #451a03 !important;
+  }
+  .economy-page :deep(.n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active, :focus-within)),
+  .economy-page :deep(.n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active, :focus-within) *) {
+    color: #4c0519 !important;
+    -webkit-text-fill-color: #4c0519 !important;
+  }
+  .economy-page .godot-notice-link:hover,
+  .economy-page .godot-notice-link:active {
+    background-color: #e2e8f0 !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+  }
+  .economy-page :deep(.n-input .n-input__placeholder),
+  .economy-page :deep(.n-base-selection .n-base-selection-placeholder) {
+    color: #475569 !important;
+    -webkit-text-fill-color: #475569 !important;
+    opacity: 1;
+  }
+  .economy-page input::placeholder,
+  .economy-page textarea::placeholder {
+    color: #475569 !important;
+    opacity: 1;
+  }
+  .economy-page :deep(.n-button:not(.n-button--disabled):active:focus-visible),
+  .economy-page :deep(a.n-button:focus-visible),
+  .economy-page :deep(.n-base-clear__clear:focus-visible),
+  .economy-page .overflow-x-auto:focus-visible,
+  .economy-page .overflow-y-auto:focus-visible {
+    outline-color: #1d4ed8;
+  }
+
+  .economy-page .audit-reset-btn {
+    background: #f1f5f9;
+    border-color: #64748b;
+    color: #075985;
+    -webkit-text-fill-color: #075985;
+  }
+  .economy-page .audit-reset-btn:hover,
+  .economy-page .audit-reset-btn:active {
+    background: #e0f2fe;
+    border-color: #0369a1;
+    color: #0c4a6e;
+    -webkit-text-fill-color: #0c4a6e;
+  }
+  .economy-page .audit-search {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: #64748b;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .economy-page :deep(.n-button.n-button--primary-type:not(.n-button--disabled):not(.n-button--secondary):not(.n-button--tertiary):active),
+  .economy-page :deep(.n-button.n-button--primary-type:not(.n-button--disabled):not(.n-button--secondary):not(.n-button--tertiary):active *) {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+  .economy-page :deep(.n-input .n-input__placeholder),
+  .economy-page :deep(.n-base-selection .n-base-selection-placeholder) {
+    color: #cbd5e1 !important;
+    -webkit-text-fill-color: #cbd5e1 !important;
+    opacity: 1;
+  }
+  .economy-page input::placeholder,
+  .economy-page textarea::placeholder {
+    color: #cbd5e1 !important;
+    opacity: 1;
+  }
+}
+
+.economy-page .audit-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid #94a3b8;
+  border-radius: 0.375rem;
+  background: #1e293b;
+  color: #a5f3fc;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 600;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.economy-page .audit-reset-btn:hover,
+.economy-page .audit-reset-btn:active {
+  background: #164e63;
+  color: #ecfeff;
+  border-color: #67e8f9;
+}
+.economy-page .audit-search {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid #94a3b8;
+  border-radius: 0.375rem;
+  background: #0f172a;
+  color: #f1f5f9;
+  font-size: 12px;
+}
+.economy-page .audit-full-text {
+  min-width: 0;
+  max-width: 100%;
+  display: block;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow-wrap: anywhere;
+}
+
+.economy-page .eco-full-name { overflow-wrap: anywhere; max-width: 100%; }
+.economy-page .eco-lot-name { white-space: normal; overflow: visible; text-overflow: clip; flex-wrap: wrap; }
+.economy-page .eco-recipe-card { overflow-wrap: anywhere; }
+.economy-page .eco-recipe-card--active { border-color: #22d3ee; }
+.economy-page .eco-input-error { color: #fda4af; }
+@media (max-width: 1023px) {
+ .economy-page .flex:has(> label[for^="economy-"]):not(.flex-wrap),
+ .economy-page div[class~="justify-between"]:has(> .n-switch) { flex-wrap: wrap; gap: 0.375rem; }
+}
+@media (prefers-color-scheme: light) {
+ .economy-page .eco-recipe-card--active { border-color: #0369a1; box-shadow: inset 0 0 0 1px #0369a1; }
+ .economy-page .eco-input-error { color: #9f1239 !important; -webkit-text-fill-color: #9f1239 !important; }
+ .economy-page button.hover\:bg-slate-700:hover:not(:disabled) {
+   background-color: #e2e8f0 !important;
+   color: #0f172a !important;
+   -webkit-text-fill-color: #0f172a !important;
+ }
+}
+@media (prefers-color-scheme: dark) {
+ .economy-page button.hover\:bg-slate-700:hover:not(:disabled) {
+   background-color: #334155 !important;
+   color: #ffffff !important;
+   -webkit-text-fill-color: #ffffff !important;
+ }
+}
+.eco-sell-dialog button:not(#economy-sell-cancel):hover,
+.eco-sell-dialog button:not(#economy-sell-cancel):active {
+ background-color: #6ee7b7 !important; color: #022c22 !important; -webkit-text-fill-color: #022c22 !important;
+}
+#economy-sell-cancel:hover, #economy-sell-cancel:active {
+ background-color: #334155 !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;
+}
+@media (prefers-color-scheme: light) {
+ #economy-sell-cancel:hover, #economy-sell-cancel:active {
+   background-color: #cbd5e1 !important; color: #0f172a !important; -webkit-text-fill-color: #0f172a !important;
+ }
+}
+
+
+@media (prefers-color-scheme: light) {
+  html .economy-page .audit-reset-btn {
+    background: #f1f5f9 !important;
+    border-color: #64748b !important;
+    color: #075985 !important;
+    -webkit-text-fill-color: #075985 !important;
+  }
+  html .economy-page .audit-reset-btn:hover,
+  html .economy-page .audit-reset-btn:active {
+    background: #e0f2fe !important;
+    border-color: #0369a1 !important;
+    color: #0c4a6e !important;
+    -webkit-text-fill-color: #0c4a6e !important;
+  }
+  html .economy-page .audit-search {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: #64748b;
+  }
 }
 </style>

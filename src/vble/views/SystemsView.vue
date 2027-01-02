@@ -75,13 +75,13 @@
             🏛️ VOL.08 存档迁移链 (v1→v5) / 通关 S 级计分器 &amp; VOL.25 五层架构裁决优先级与跨卷一致性总账
           </h2>
         </div>
-        <div role="tablist" aria-label="VOL.08 与 VOL.25 架构合同切换" class="flex flex-wrap gap-1.5 audit-tab-bar">
+        <div @keydown="onContractTabKeydown" role="tablist" aria-label="VOL.08 与 VOL.25 架构合同切换" class="flex flex-wrap gap-1.5 audit-tab-bar">
           <button
             id="systems-tab-vol08"
             type="button"
             role="tab"
             :aria-selected="vol08Vol25Tab === 'vol08'"
-            aria-controls="systems-panel-vol08"
+            aria-controls="systems-panel-vol08" :tabindex="vol08Vol25Tab === 'vol08' ? 0 : -1"
             class="systems-contract-tab px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
             :class="vol08Vol25Tab === 'vol08' ? 'systems-contract-tab--cyan bg-cyan-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
             @click="vol08Vol25Tab = 'vol08'"
@@ -93,7 +93,7 @@
             type="button"
             role="tab"
             :aria-selected="vol08Vol25Tab === 'vol25'"
-            aria-controls="systems-panel-vol25"
+            aria-controls="systems-panel-vol25" :tabindex="vol08Vol25Tab === 'vol25' ? 0 : -1"
             class="systems-contract-tab px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
             :class="vol08Vol25Tab === 'vol25' ? 'systems-contract-tab--amber bg-amber-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
             @click="vol08Vol25Tab = 'vol25'"
@@ -104,18 +104,18 @@
       </div>
 
       <!-- Tab 1: VOL.08 存档版本迁移链、错误码与通关评级计分器 -->
-      <div v-if="vol08Vol25Tab === 'vol08'" id="systems-panel-vol08" role="tabpanel" aria-labelledby="systems-tab-vol08" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+      <div v-if="vol08Vol25Tab === 'vol08'" id="systems-panel-vol08" tabindex="0" role="tabpanel" aria-labelledby="systems-tab-vol08" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-3">
           <div class="font-bold text-cyan-300 text-sm">💾 §5.1 存档版本逐级迁移链 (v1→v5) &amp; §7 SAVE-E01~05 错误码</div>
           <div class="space-y-1.5">
             <div
               v-for="step in vol08SaveMigrations"
               :key="step.step"
-              class="p-2 rounded bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-2 text-[11px]"
+              class="systems-migration-row p-2 rounded bg-slate-900/90 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px]"
             >
               <span class="font-mono font-bold text-cyan-300 shrink-0">{{ step.step }}</span>
-              <span class="text-white">{{ step.rule }}</span>
-              <span class="text-gray-400 text-[10px] shrink-0">{{ step.fallback }}</span>
+              <span class="min-w-0 text-white">{{ step.rule }}</span>
+              <span class="min-w-0 max-w-full text-gray-400 text-[10px] break-words">{{ step.fallback }}</span>
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
@@ -124,7 +124,7 @@
               :key="err.code"
               class="p-2 rounded bg-slate-900/80 border border-slate-800 text-[11px]"
             >
-              <div class="flex items-center justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-1">
                 <span class="font-mono font-bold text-rose-300">{{ err.code }}</span>
                 <span class="text-amber-300">{{ err.toast }}</span>
               </div>
@@ -153,19 +153,19 @@
           </div>
           <div class="mt-2 p-2.5 rounded-lg bg-slate-950/80 border border-cyan-500/25 space-y-2 text-[11px]">
             <div class="font-bold text-cyan-200">§5.2 Autosave Slot 0 · 30 秒节流 / 禁写态（SYS-AC-04 / 05）</div>
-            <div class="flex flex-wrap gap-1.5">
+            <div role="group" aria-label="自动存档场景" class="flex flex-wrap gap-1.5">
               <button type="button" class="px-2 py-1 rounded border text-[11px] cursor-pointer"
                 :class="autosaveContext === 'idle' ? 'bg-cyan-500 text-slate-950 border-cyan-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'"
-                @click="autosaveContext = 'idle'">可操作（空闲）</button>
+                :aria-pressed="autosaveContext === 'idle'" @click="autosaveContext = 'idle'">可操作（空闲）</button>
               <button type="button" class="px-2 py-1 rounded border text-[11px] cursor-pointer"
                 :class="autosaveContext === 'battle' ? 'bg-rose-500 text-slate-950 border-rose-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'"
-                @click="autosaveContext = 'battle'">战斗中</button>
+                :aria-pressed="autosaveContext === 'battle'" @click="autosaveContext = 'battle'">战斗中</button>
               <button type="button" class="px-2 py-1 rounded border text-[11px] cursor-pointer"
                 :class="autosaveContext === 'cutscene' ? 'bg-rose-500 text-slate-950 border-rose-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'"
-                @click="autosaveContext = 'cutscene'">过场中</button>
+                :aria-pressed="autosaveContext === 'cutscene'" @click="autosaveContext = 'cutscene'">过场中</button>
               <button type="button" class="px-2 py-1 rounded border text-[11px] cursor-pointer"
                 :class="autosaveContext === 'boarding' ? 'bg-rose-500 text-slate-950 border-rose-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'"
-                @click="autosaveContext = 'boarding'">Boarding</button>
+                :aria-pressed="autosaveContext === 'boarding'" @click="autosaveContext = 'boarding'">Boarding</button>
             </div>
             <div class="flex justify-between"><label for="systems-autosave-since-last" class="text-gray-400">距上次自动存档（秒）</label><span class="font-mono text-amber-300">{{ autosaveSinceLast }}s</span></div>
             <input id="systems-autosave-since-last" name="systems-autosave-since-last" aria-label="距上次自动存档（秒）" v-model.number="autosaveSinceLast" type="range" min="0" max="60" step="1" class="w-full accent-cyan-400 cursor-pointer" />
@@ -274,10 +274,10 @@
               <table class="m-scroll-table w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-rose-200 border-b border-slate-700">
-                    <th class="py-1 pr-2">错误码</th>
-                    <th class="py-1 pr-2">含义</th>
-                    <th class="py-1 pr-2">玩家可见提示</th>
-                    <th class="py-1">处理</th>
+                    <th scope="col" class="py-1 pr-2">错误码</th>
+                    <th scope="col" class="py-1 pr-2">含义</th>
+                    <th scope="col" class="py-1 pr-2">玩家可见提示</th>
+                    <th scope="col" class="py-1">处理</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -397,7 +397,7 @@
               <div class="font-bold text-cyan-100 text-[11px]">5.1 存档版本号与迁移链（原文照录）</div>
               <div class="text-gray-300">存档根节点新增 schema_version（整数，单调递增）。读档时按版本逐级迁移，禁止跨版本直接映射：</div>
               <div tabindex="0" role="region" aria-label="数据表格：5.1 存档版本号与迁移链" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-                <thead><tr class="text-sky-200 border-b border-slate-700"><th class="py-1 pr-2">迁移步骤</th><th class="py-1 pr-2">处理规则</th><th class="py-1 pr-2">失败策略</th></tr></thead>
+                <thead><tr class="text-sky-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">迁移步骤</th><th scope="col" class="py-1 pr-2">处理规则</th><th scope="col" class="py-1 pr-2">失败策略</th></tr></thead>
                 <tbody>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">v1 → v2</td><td class="py-1 pr-2">计算并补写 checksum</td><td class="py-1 pr-2">不可能失败</td></tr>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">v2 → v3</td><td class="py-1 pr-2">quest_progress 缺省为 {}</td><td class="py-1 pr-2">—</td></tr>
@@ -438,9 +438,9 @@
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-lime-200 border-b border-slate-700">
-                    <th class="py-1 pr-2">编号</th>
-                    <th class="py-1 pr-2">验收项</th>
-                    <th class="py-1 pr-2">判定方式</th>
+                    <th scope="col" class="py-1 pr-2">编号</th>
+                    <th scope="col" class="py-1 pr-2">验收项</th>
+                    <th scope="col" class="py-1 pr-2">判定方式</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -483,7 +483,7 @@
       </div>
 
       <!-- Tab 2: VOL.25 五层架构依赖 DAG、三级优先级裁决铁律与跨卷一致性总账 -->
-      <div v-else id="systems-panel-vol25" role="tabpanel" aria-labelledby="systems-tab-vol25" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+      <div v-else id="systems-panel-vol25" tabindex="0" role="tabpanel" aria-labelledby="systems-tab-vol25" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2.5">
           <div class="font-bold text-amber-300 text-sm">🏛️ VOL.25 §6 五层架构依赖有向无环图 (L0 → L4) &amp; 裁决铁律</div>
           <div class="space-y-1.5">
@@ -527,7 +527,7 @@
           <div class="font-bold text-cyan-300 text-sm">VOL.25 §7 全域跨卷一致性待裁定总账（原文照录）</div>
             <div class="text-gray-300">汇总本轮各卷审查发现的跨文档口径差异，供策划与主程统一裁定：</div>
             <div tabindex="0" role="region" aria-label="数据表格：VOL.25 §7 全域跨卷一致性待裁定总账" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">类别</th><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">所在卷</th><th class="py-1 pr-2">核心差异摘要</th><th class="py-1 pr-2">当前兜底规则</th></tr></thead>
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">类别</th><th scope="col" class="py-1 pr-2">编号</th><th scope="col" class="py-1 pr-2">所在卷</th><th scope="col" class="py-1 pr-2">核心差异摘要</th><th scope="col" class="py-1 pr-2">当前兜底规则</th></tr></thead>
               <tbody>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">叙事</td><td class="py-1 pr-2">WLD-C01</td><td class="py-1 pr-2">VOL.01 / VOL.10</td><td class="py-1 pr-2">12 章 96 节拍（FF5 致敬稿）vs 30 章编年（VOL.10）vs 实机 12 章 44 节拍（mainStoryBeatsConfig.ts）</td><td class="py-1 pr-2">实机节拍与门禁以 44 节拍为唯一真源</td></tr>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">叙事</td><td class="py-1 pr-2">WLD-C02</td><td class="py-1 pr-2">VOL.01 / VOL.05 / VOL.13</td><td class="py-1 pr-2">主角中英命名混用（Sol/黎川、Nacht/纳哈特、Sarah/塞拉/昼隐、Aigis/艾吉斯）</td><td class="py-1 pr-2">以内部角色 ID（nahart/serah/aigis）映射</td></tr>
@@ -554,7 +554,7 @@
           <div class="font-bold text-cyan-100 text-[11px]">3. 新世界主干白皮书矩阵与导航索引 (Master Whitepapers Index)</div>
           <div class="text-gray-300">为了彻底解决旧文档体系中 77 份 Markdown 文档存在的碎片化、同题割裂与标准不一问题，新世界架构体系（news-world/new-world/）全面重组为 12 大专业白皮书：</div>
           <div tabindex="0" role="region" aria-label="数据表格：新世界主干白皮书矩阵与导航索引" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">规范白皮书</th><th class="py-1 pr-2">核心涵盖主题</th><th class="py-1 pr-2">整合的旧世界文档源 (olds-world)</th></tr></thead>
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">规范白皮书</th><th scope="col" class="py-1 pr-2">核心涵盖主题</th><th scope="col" class="py-1 pr-2">整合的旧世界文档源 (olds-world)</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">01_WORLD_BIBLE_AND_NARRATIVE_DESIGN.md</td><td class="py-1 pr-2">双月宇宙观、光暗双线、世界三阶段演变、全 12 章 96 节拍主线大纲、全域 NPC 行为树与过场演出</td><td class="py-1 pr-2">FINAL_FANTASY_DIMENSIONS_DESIGN_DOCUMENT.md, STORY_PROGRESSION_AND_MAP_CATALOG.md, WORLD_MERGE_AND_LANDSCAPE_SPEC.md, WORLD_MAP_COLLISION_AND_TRAVEL_SPEC.md, NPC_GUIDE.md, DIALOGUE_SCRIPT_AND_CUTSCENE_SPEC.md</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">02_DUNGEON_TOPOLOGY_AND_GLOBAL_LOCATIONS.md</td><td class="py-1 pr-2">地下城拓扑导航（含后来增补的地狱/冥界层）、水下氧气倒计时、城堡 10 分钟脱出、双子分歧之塔两翼分队、熔岩陷阱。细则以 olds-world 专规为准，不能覆盖 30 章主线原稿</td><td class="py-1 pr-2">WIND_SHRINE_AND_TITAN_PASS_SPEC.md, TORNA_CANAL_AND_KARLABOS_SPEC.md, WALSE_TOWER_AND_WATER_CRYSTAL_SPEC.md, KARNAK_CASTLE_AND_FIRE_SHIP_SPEC.md, ANCIENT_LIBRARY_SEALED_VAULT_SPEC.md, RONKA_RUINS_AND_EARTH_CRYSTAL_SPEC.md, EXDEATH_CASTLE_AND_KELGER_SPEC.md, ELDER_TREE_AND_MOORE_FOREST_SPEC.md, FORK_TOWER_AND_SPLIT_PARTY_SPEC.md, GREAT_SEA_TRENCH_AND_DEEP_OCEAN_SPEC.md, SUNKEN_TOWER_AND_OXYGEN_SPEC.md, SUBMERSIBLE_TRENCH_AND_UNDERWATER_SPEC.md, FLYING_FORTRESS_AND_SKY_SANCTUARY_SPEC.md, LUNAR_SUBTERRANE_AND_TWIN_MOONS_SPEC.md, DIMENSIONAL_RIFT_AND_VOID_DUNGEON_SPEC.md, VOID_CORE_AND_FINAL_BOSS_SPEC.md, NETHERWORLD_AND_PANDEMONIUM_HELL_SPEC.md 等</td></tr>
@@ -572,7 +572,7 @@
           <div class="font-bold text-cyan-100 text-[11px]">5. 全域 27 卷白皮书完整编目矩阵（VOL.01 ~ VOL.27，对齐 docsConfig.ts）</div>
           <div class="text-gray-400 italic">随着专项实施合同（VOL.13~16）、跨界生态与深渊扩展（VOL.17~24）以及顶层研发规程（VOL.25~27）的纳入，白皮书大典由最初的 12 卷演进为 27 卷全量矩阵：</div>
           <div tabindex="0" role="region" aria-label="数据表格：全域 27 卷白皮书完整编目矩阵" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">卷号</th><th class="py-1 pr-2">规范代码 (code)</th><th class="py-1 pr-2">标题</th><th class="py-1 pr-2">架构分层</th><th class="py-1 pr-2">性质</th></tr></thead>
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">卷号</th><th scope="col" class="py-1 pr-2">规范代码 (code)</th><th scope="col" class="py-1 pr-2">标题</th><th scope="col" class="py-1 pr-2">架构分层</th><th scope="col" class="py-1 pr-2">性质</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">VOL.01</td><td class="py-1 pr-2">01_WORLD_BIBLE</td><td class="py-1 pr-2">世界圣经与叙事世界观</td><td class="py-1 pr-2">叙事编年层</td><td class="py-1 pr-2">主干设计</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">VOL.02</td><td class="py-1 pr-2">02_DUNGEON_TOPOLOGY</td><td class="py-1 pr-2">全域地貌拓扑与地下城导览</td><td class="py-1 pr-2">关卡地貌层</td><td class="py-1 pr-2">主干设计</td></tr>
@@ -687,7 +687,7 @@
           </ul>
           <div class="font-bold text-cyan-100 text-[11px]">10.1 已实现（官网推演）</div>
           <div tabindex="0" role="region" aria-label="数据表格：10.1 已实现（官网推演）" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">合同</th><th scope="col" class="py-1 pr-2">官网行为</th><th scope="col" class="py-1 pr-2">说明</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§5.1 四级迁移 v1→v2→v3→v4→v5</td><td class="py-1 pr-2">列出四步及补写字段：checksum、quest_progress = {}、vehicle_positions、mognet_letters_delivered = 0 / piano_tier = 0</td><td class="py-1 pr-2">与迁移表一致。这是静态说明，原没有载入 v1～v4 样本或写出 slot_N.v{old}.bak。现于版本闸门下方加逐级迁移推演：载入 v1～v4 样本，「迁移下一级」每次只升一级并按迁移表补字段，到 v5 显示字段齐全；首次迁移前显示复制出 slot_N.v{old}.bak 并保留最近 1 份。checksum 算法仍不写。仍不能当成已完成 SYS-AC-02</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">checksum 算法</td><td class="py-1 pr-2">步骤文案写「补写 SHA-256 checksum」</td><td class="py-1 pr-2">§3.1 / §5.1 只规定存在 checksum 字段并在 v1→v2 补写，<strong class="text-gray-100">未规定</strong>哈希算法。SHA-256 只是推演台措辞，不是新合同</td></tr>
@@ -701,7 +701,7 @@
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">10.2 未纳入或不得误读</div>
           <div tabindex="0" role="region" aria-label="数据表格：10.2 未纳入或不得误读" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">对象</th><th scope="col" class="py-1 pr-2">出处</th><th scope="col" class="py-1 pr-2">当前状态</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SAVE-E05（无效地图 / 道具 ID）</td><td class="py-1 pr-2">§7</td><td class="py-1 pr-2">推演台已列出 E05 与提示语「部分数据无法识别」；仍无真实读档丢弃交互，不能当成引擎已验收。现于自动存档推演下方加 SAVE-E05 推演：勾选「存档引用了不存在的地图 ID / 道具 ID」后点「读档」，有无效引用时提示「部分数据无法识别」，丢弃该引用并写日志，有效引用保留。引用只用泛称。仍不是真实读档</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">自动存档 Slot 0、30 秒节流、战斗/过场/Boarding 禁写</td><td class="py-1 pr-2">§5.2 / SYS-AC-04 / SYS-AC-05</td><td class="py-1 pr-2">现于容灾卡下方按 §5.1 / §5.2 原文加迁移链与 Slot 0 触发/节流说明；VOL.08 页签另有上下文按钮、距上次秒数滑杆与四类触发；仍非真实 I/O；现于 §5.1 迁移链说明卡内按 §5.1 原文照录存档版本迁移链流程图的 mermaid 源码</td></tr>
@@ -711,7 +711,7 @@
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">10.3 门户推演验收对照</div>
           <div tabindex="0" role="region" aria-label="数据表格：10.3 门户推演验收对照" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-            <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网系统页推演台）</th></tr></thead>
+            <thead><tr class="text-cyan-200 border-b border-slate-700"><th scope="col" class="py-1 pr-2">编号</th><th scope="col" class="py-1 pr-2">验收项</th><th scope="col" class="py-1 pr-2">判定方式（针对官网系统页推演台）</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SYS-PORTAL-06</td><td class="py-1 pr-2">SYS-AC-06 公式边界在计算器上成立</td><td class="py-1 pr-2">耗时 30h、宝箱与图鉴 100%、团灭 0 时，显示 100.0 分、评级 S</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SYS-PORTAL-07</td><td class="py-1 pr-2">默认值因 T 已封顶同为 S</td><td class="py-1 pr-2">默认 28h、全收集、0 团灭，同样是 100.0 / S</td></tr>
@@ -895,8 +895,8 @@
           </div>
 
           <!-- DSP 审计回响 -->
-          <div class="p-2 rounded bg-slate-900 border border-slate-800 text-[10px] font-mono text-gray-300 flex items-center justify-between">
-            <span class="truncate">🔊 {{ dspStatusEcho }}</span>
+          <div class="p-2 rounded bg-slate-900 border border-slate-800 text-[10px] font-mono text-gray-300 flex flex-wrap items-center justify-between gap-2">
+            <span class="systems-wrap-text flex-1">🔊 {{ dspStatusEcho }}</span>
             <n-tag size="tiny" :type="lowPassCutoff <= 1000 ? 'warning' : 'success'">
               {{ lowPassCutoff <= 1000 ? '800Hz 滤波激活' : '常规混音输出' }}
             </n-tag>
@@ -1141,7 +1141,7 @@
                 <span class="text-lg">🧪</span>
                 <span class="font-bold text-amber-300">酒馆情报购阅与手册会话阅读演练台 (Interactive Intel Reader)</span>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-2">
                 <n-button size="tiny" secondary type="warning" @click="simulateSwitchSave">
                   🔄 模拟换档 (切换 Owner)
                 </n-button>
@@ -1179,7 +1179,7 @@
 
               <div>
                 <label for="systems-intel-query" class="text-gray-400 text-[10px] block mb-1">快速关键词检索:</label>
-                <n-input ref="intelQueryInputRef" v-model:value="activeQuery" :input-props="{ id: 'systems-intel-query', name: 'systems-intel-query', 'aria-label': '快速关键词检索' }" size="tiny" placeholder="检索标题 / 地点..." clearable />
+                <n-input ref="intelQueryInputRef" v-model:value="activeQuery" :input-props="{ id: 'systems-intel-query', name: 'systems-intel-query', 'aria-label': '快速关键词检索', onKeydown: onIntelSearchKeydown }" size="tiny" placeholder="检索标题 / 地点..." clearable />
               </div>
             </div>
 
@@ -1187,10 +1187,16 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
               <!-- 左侧条目栏 -->
               <div class="p-2.5 rounded bg-slate-900 border border-slate-800 space-y-1.5">
-                <div class="text-[11px] font-bold text-gray-400 flex items-center justify-between">
-                  <span>已购情报清单 ({{ filteredIntelList.length }})</span>
+                <div class="text-[11px] font-bold text-gray-400 flex flex-wrap items-center justify-between gap-1">
+                  <span role="status" aria-live="polite" aria-atomic="true">已购情报清单 ({{ filteredIntelList.length }})</span>
                   <span class="text-[10px] text-amber-400 font-mono">MODEL.entries()</span>
                 </div>
+                <button
+                  v-if="filteredIntelList.length && (activeQuery || selectedLocation !== 'all' || selectedSection !== 'all')"
+                  type="button"
+                  class="systems-reset-btn px-2.5 py-1 rounded-md text-[11px] font-bold border border-slate-700 bg-slate-800 text-cyan-300 hover:border-cyan-400 cursor-pointer"
+                  @click="resetIntelFilters"
+                >重置筛选条件</button>
                 <div v-if="filteredIntelList.length === 0" class="text-center py-6 text-gray-400 text-xs space-y-2" role="status">
                   <div>{{ activeQuery || selectedLocation !== 'all' ? '当前筛选条件下无匹配情报' : '暂无已购情报，请勾选上方酒馆购买' }}</div>
                   <button
@@ -1204,7 +1210,7 @@
                   v-for="item in filteredIntelList"
                   :key="item.id"
                   type="button"
-                  :aria-pressed="selectedEntryId === item.id"
+                  :aria-pressed="activeIntelEntry?.id === item.id"
                   @click="selectedEntryId = item.id; selectedSection = 'all'"
                   class="w-full text-left p-2 rounded cursor-pointer transition-colors text-xs block"
                   :class="selectedEntryId === item.id ? 'bg-amber-950/60 border border-amber-500/50 text-amber-200' : 'bg-slate-950/60 border border-slate-800 text-gray-300 hover:border-slate-700'"
@@ -1221,9 +1227,9 @@
 
               <!-- 右侧正文与会话状态 -->
               <div class="md:col-span-2 p-3 rounded bg-slate-900 border border-slate-800 space-y-2">
-                <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-                  <div class="flex items-center gap-2">
-                    <span class="text-sm font-bold text-amber-300">{{ activeIntelEntry ? activeIntelEntry.title : '未选中情报' }}</span>
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+                  <div class="flex flex-wrap items-center gap-2 min-w-0">
+                    <span class="min-w-0 text-sm font-bold text-amber-300">{{ activeIntelEntry ? activeIntelEntry.title : '未选中情报' }}</span>
                     <n-tag v-if="activeIntelEntry" size="tiny" type="info">{{ activeIntelEntry.location }}</n-tag>
                   </div>
                   <div class="text-[10px] text-cyan-300 font-mono">
@@ -1238,7 +1244,7 @@
                 <!-- 会话日志 -->
                 <div class="p-2 rounded bg-black/40 border border-slate-800/60 text-[10px] font-mono space-y-0.5">
                   <div class="text-gray-500 font-bold">会话内存日志 (Session Lifecycle Trace):</div>
-                  <div v-for="(log, idx) in sessionLog" :key="idx" class="text-amber-400/90 truncate">
+                  <div v-for="(log, idx) in sessionLog" :key="idx" class="text-amber-400/90 systems-wrap-text">
                     &gt; {{ log }}
                   </div>
                 </div>
@@ -1382,7 +1388,7 @@
                   <span class="text-[10px] text-amber-400 font-mono">SOBER_STEPS = 30</span>
                 </div>
                 <div class="p-2 rounded bg-black/40 border border-slate-800/80 min-h-[96px] text-[10px] font-mono space-y-1">
-                  <div v-for="(log, idx) in buzzLog" :key="idx" class="text-amber-300/90 truncate">
+                  <div v-for="(log, idx) in buzzLog" :key="idx" class="text-amber-300/90 systems-wrap-text">
                     &gt; {{ log }}
                   </div>
                 </div>
@@ -1545,7 +1551,7 @@
               <!-- 审计追踪 -->
               <div class="p-2 rounded bg-black/40 border border-slate-800/80 text-[10px] font-mono space-y-1">
                 <div class="text-gray-500 font-bold">米西迪亚秘术生命周期审计 (Mysidia Magic Resolver Trace):</div>
-                <div v-for="(log, idx) in mysidiaTraceLogs" :key="idx" class="text-purple-300 truncate">
+                <div v-for="(log, idx) in mysidiaTraceLogs" :key="idx" class="text-purple-300 systems-wrap-text">
                   &gt; {{ log }}
                 </div>
               </div>
@@ -1692,7 +1698,7 @@
               <!-- 审计追踪 -->
               <div class="p-2 rounded bg-black/40 border border-slate-800/80 text-[10px] font-mono space-y-1">
                 <div class="text-gray-500 font-bold">多周目跃迁审计日志 (NewGamePlus Trace):</div>
-                <div v-for="(log, idx) in ngPlusTraceLogs" :key="idx" class="text-emerald-300 truncate">
+                <div v-for="(log, idx) in ngPlusTraceLogs" :key="idx" class="text-emerald-300 systems-wrap-text">
                   &gt; {{ log }}
                 </div>
               </div>
@@ -2722,7 +2728,7 @@
               <p class="text-xs text-gray-400">面向高吞吐低时延微秒调度内核的 RefCounted 独立类套件</p>
             </div>
           </div>
-          <div role="group" aria-label="零拷贝跨线程引擎源码切换" class="src-tabs-strip src-btn-tabs flex items-center gap-2">
+          <div tabindex="0" role="group" aria-label="零拷贝跨线程引擎源码切换" class="src-tabs-strip src-btn-tabs flex items-center gap-2">
             <n-button
               size="tiny"
               :type="activeEngineCodeTab === 'ring_buffer' ? 'primary' : 'default'"
@@ -2836,7 +2842,7 @@
           </div>
           <div class="font-bold text-sm text-gray-100">{{ archetype.name }}</div>
           <div class="text-[11px] text-cyan-300/80 font-mono mt-0.5">{{ archetype.arch }}</div>
-          <p class="text-xs text-gray-400 mt-2 line-clamp-2 leading-relaxed">{{ archetype.desc }}</p>
+          <p class="audit-full-text text-xs text-gray-400 mt-2 leading-relaxed">{{ archetype.desc }}</p>
           <div class="mt-3 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-gray-400 font-mono">
             <span>吞吐: {{ (archetype.throughput / 10000).toFixed(0) }}万/s</span>
             <span class="text-emerald-400">时延: {{ archetype.latencyUs }}μs</span>
@@ -3002,7 +3008,7 @@
             <n-tag size="tiny" type="warning" round>RefCounted 零开销架构</n-tag>
           </div>
           <div class="studio-src-tabs src-tabs-row flex items-center gap-2">
-            <div role="group" aria-label="ECS 实体与零拷贝总线源码切换" class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
+            <div tabindex="0" role="group" aria-label="ECS 实体与零拷贝总线源码切换" class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
               <button
                 type="button"
                 :aria-pressed="activeEcsCodeTab === 'kernel'"
@@ -3213,13 +3219,14 @@
 
       <!-- 五阶段沙盘推演进度条 -->
       <div v-if="isSimulatingMicroLoop" class="space-y-2 bg-slate-950/80 p-4 rounded-xl border border-cyan-500/30">
-        <div class="flex justify-between text-xs font-mono">
-          <span class="text-cyan-300 flex items-center gap-2">
+        <div class="flex flex-wrap justify-between gap-2 text-xs font-mono">
+          <span class="min-w-0 text-cyan-300 flex items-center gap-2">
             <span class="animate-spin">🔄</span> {{ microLoopStages[currentLoopSimStage] }}
           </span>
           <span class="text-gray-400">{{ (currentLoopSimStage + 1) * 20 }}%</span>
         </div>
-        <n-progress type="line" :percentage="(currentLoopSimStage + 1) * 20" :show-indicator="false" status="info" />
+        <n-progress type="line" :percentage="(currentLoopSimStage + 1) * 20" :show-indicator="false" status="info" aria-label="主循环推演进度" />
+        <button type="button" class="audit-reset-btn" @click="stopMicroLoopSimulation">停止并重置推演</button>
       </div>
 
       <!-- Godot 4.6 LTS 源码展台 -->
@@ -3230,7 +3237,7 @@
             <n-tag size="small" type="info" round>res://scripts/core/systems/</n-tag>
           </div>
           <div class="src-tabs-row flex items-center gap-2">
-            <n-radio-group class="src-tabs-strip" id="systems-microloop-script-tab" name="systems-microloop-script-tab" v-control-id aria-label="主循环与内存沙盒源码切换" v-model:value="activeMicroLoopScriptTab" size="small">
+            <n-radio-group tabindex="0" role="radiogroup" class="src-tabs-strip" id="systems-microloop-script-tab" name="systems-microloop-script-tab" v-control-id aria-label="主循环与内存沙盒源码切换" v-model:value="activeMicroLoopScriptTab" size="small">
               <n-radio-button value="fiber_scheduler">纤程调度器</n-radio-button>
               <n-radio-button value="slab_allocator">SLAB 内存池</n-radio-button>
               <n-radio-button value="crash_guard">段错误隔离器</n-radio-button>
@@ -3270,14 +3277,62 @@ const statusElementKeys = ['fire', 'ice', 'thunder', 'water', 'earth', 'wind', '
 const systemsGodotNotices = getGodotNoticesByListPath('/vble/systems')
 
 const message = useMessage()
+let systemsDisposed = false
+const systemsScrollBehavior = (): ScrollBehavior =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+
+const writeSystemsClipboard = async (text: string, success: string) => {
+  let ok = false
+  try {
+    if (navigator.clipboard) {
+      await navigator.clipboard.writeText(text)
+      ok = true
+    }
+  } catch {
+    // Continue with the legacy copy fallback.
+  }
+  if (systemsDisposed) return
+  if (!ok) {
+    const previousFocus = document.activeElement as HTMLElement | null
+    const ta = document.createElement('textarea')
+    try {
+      ta.value = text
+      ta.setAttribute('readonly', '')
+      ta.setAttribute('aria-hidden', 'true')
+      ta.tabIndex = -1
+      ta.style.position = 'fixed'
+      ta.style.opacity = '0'
+      document.body.appendChild(ta)
+      ta.select()
+      ok = document.execCommand('copy')
+    } catch {
+      ok = false
+    } finally {
+      ta.remove()
+      if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true })
+    }
+  }
+  if (systemsDisposed) return
+  if (ok) message.success(success)
+  else message.error('复制失败，请手动选取复制')
+}
+
 // ================= 冒险情报手册会话模拟器 (Adventure Intel Session & Reading Model) =================
 const intelQueryInputRef = ref<{ focus?: () => void } | null>(null)
 const resetIntelFilters = () => {
   activeQuery.value = ''
   selectedLocation.value = 'all'
+  selectedSection.value = 'all'
   void nextTick(() => {
-    intelQueryInputRef.value?.focus?.()
+    if (!systemsDisposed) intelQueryInputRef.value?.focus?.()
   })
+}
+const onIntelSearchKeydown = (event: KeyboardEvent) => {
+  if (event.key === 'Escape' && !event.isComposing && activeQuery.value) {
+    event.preventDefault()
+    event.stopPropagation()
+    activeQuery.value = ''
+  }
 }
 const intelFlags = reactive({
   tavern_ale_read: true,
@@ -3368,6 +3423,13 @@ const displayContent = computed(() => {
     return details[sec] || details['all']
   }
   return activeIntelEntry.value.detail
+})
+
+watch(availableLocations, locations => {
+  if (!locations.includes(selectedLocation.value)) selectedLocation.value = 'all'
+})
+watch(sectionOptions, options => {
+  if (!options.some((option: any) => option.id === selectedSection.value)) selectedSection.value = 'all'
 })
 
 const triggerInvalidation = (reason: string) => {
@@ -3908,7 +3970,7 @@ const calculatedConcurrencyHealth = computed(() => {
 function scrollToMultithreadStudio() {
   const el = document.getElementById('multithread-sandbox-studio')
   if (el) {
-    el.scrollIntoView({ behavior: 'smooth' })
+    el.scrollIntoView({ behavior: systemsScrollBehavior() })
   }
 }
 
@@ -4214,7 +4276,7 @@ const calculatedEngineArchTier = computed(() => {
 
 const scrollToEcsBusStudio = () => {
   const el = document.getElementById('ecs-bus-studio')
-  if (el) el.scrollIntoView({ behavior: 'smooth' })
+  if (el) el.scrollIntoView({ behavior: systemsScrollBehavior() })
 }
 
 const resetEcsBusParameters = () => {
@@ -4382,13 +4444,7 @@ const currentEcsBusCode = computed(() => {
 })
 
 const copyEcsBusCode = () => {
-  if (navigator && navigator.clipboard) {
-    navigator.clipboard.writeText(currentEcsBusCode.value).then(() => {
-      message.success('Godot 4.6 LTS 底层架构源码已复制至剪贴板！')
-    }).catch(() => {
-      message.error('复制失败，请手动选取复制')
-    })
-  }
+  void writeSystemsClipboard(currentEcsBusCode.value, 'Godot 4.6 LTS 底层架构源码已复制至剪贴板！')
 }
 
 // ==========================================
@@ -4397,7 +4453,7 @@ const copyEcsBusCode = () => {
 const scrollToMicrosecondMainLoopStudio = () => {
   const el = document.getElementById('microsecond-main-loop-memory-studio')
   if (el) {
-    el.scrollIntoView({ behavior: 'smooth' })
+    el.scrollIntoView({ behavior: systemsScrollBehavior() })
   }
 }
 
@@ -4505,6 +4561,15 @@ const clearMicroLoopInterval = () => {
   }
 }
 
+const stopMicroLoopSimulation = () => {
+  clearMicroLoopInterval()
+  isSimulatingMicroLoop.value = false
+  currentLoopSimStage.value = 0
+  void nextTick(() => {
+    if (!systemsDisposed) document.getElementById('microsecond-main-loop-memory-studio')?.querySelector<HTMLElement>('button')?.focus({ preventScroll: true })
+  })
+}
+
 const runMicroLoopSimulation = () => {
   if (isSimulatingMicroLoop.value) return
   clearMicroLoopInterval()
@@ -4539,10 +4604,7 @@ SLAB内存池: ${slabMemoryPoolCapacityMb.value} MB
 安全校验哈希: SHA-256:${hash}
 验证状态: 官方底层微秒调度与内存稳态引擎认证通过 (Godot 4.6 LTS Verified)
 =======================================================`
-  if (navigator && navigator.clipboard) {
-    navigator.clipboard.writeText(cert)
-    if (message) message.success('已导出底层核心架构防伪证书到剪贴板！')
-  }
+  void writeSystemsClipboard(cert, '已导出底层核心架构防伪证书到剪贴板！')
 }
 
 const activeMicroLoopScriptTab = ref<'fiber_scheduler' | 'slab_allocator' | 'crash_guard'>('fiber_scheduler')
@@ -4598,20 +4660,12 @@ const currentMicroLoopScriptCode = computed(() => {
 })
 
 const copyMicroLoopScript = () => {
-  if (navigator && navigator.clipboard) {
-    navigator.clipboard.writeText(currentMicroLoopScriptCode.value).then(() => {
-      if (message) message.success('已复制 Godot 4.6 LTS 底层架构源码到剪贴板！')
-    }).catch(() => {
-      if (message) message.error('复制失败，请手动选取复制')
-    })
-  } else if (message) {
-    message.error('当前环境不支持剪贴板 API，请手动选取复制')
-  }
+  void writeSystemsClipboard(currentMicroLoopScriptCode.value, '已复制 Godot 4.6 LTS 底层架构源码到剪贴板！')
 }
 
 // VOL.08 §5-§8 存档版本迁移链、通关评级计分器与 VOL.25 五层架构裁决总纲工坊 (v2.2.368)
 const scrollToVol08Vol25Studio = () => {
-  document.getElementById('vol08-vol25-contract-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  document.getElementById('vol08-vol25-contract-studio')?.scrollIntoView({ behavior: systemsScrollBehavior(), block: 'start' })
 }
 
 const mig08From = ref(0)
@@ -4664,7 +4718,24 @@ onMounted(() => {
   applyVol08Vol25StudioTab(extractStudioAnchorFromHash())
   window.addEventListener(STUDIO_TAB_EVENT, onVol08Vol25StudioTab)
 })
+const onContractTabKeydown = (event: KeyboardEvent) => {
+  const tabs: ('vol08' | 'vol25')[] = ['vol08', 'vol25']
+  const current = tabs.indexOf(vol08Vol25Tab.value)
+  let next: number
+  if (event.key === 'ArrowRight') next = (current + 1) % tabs.length
+  else if (event.key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length
+  else if (event.key === 'Home') next = 0
+  else if (event.key === 'End') next = tabs.length - 1
+  else return
+  event.preventDefault()
+  vol08Vol25Tab.value = tabs[next]
+  void nextTick(() => {
+    if (!systemsDisposed) document.getElementById('systems-tab-' + tabs[next])?.focus()
+  })
+}
+
 onUnmounted(() => {
+  systemsDisposed = true
   window.removeEventListener(STUDIO_TAB_EVENT, onVol08Vol25StudioTab)
   clearEngineSimTimers()
   clearEcsSimTimers()
@@ -5082,5 +5153,217 @@ const vol25ConsistencyLedger = [
 .systems-page .flex:has(> h2):has(> :nth-child(2)),
 .systems-page .flex:has(> h3):has(> :nth-child(2)) {
   flex-wrap: wrap;
+}
+
+/* 本轮审计：交互状态对比度、占位文字与键盘焦点 */
+.systems-page :deep(.n-button:not(.n-button--disabled):active:focus-visible),
+.systems-page :deep(a.n-button:focus-visible),
+.systems-page :deep(.n-base-clear__clear:focus-visible) {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+.systems-page .overflow-x-auto:focus-visible,
+.systems-page .overflow-y-auto:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: -2px;
+}
+
+@media (prefers-color-scheme: light) {
+  .systems-page :deep(.n-button.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active, :focus-within)),
+  .systems-page :deep(.n-button.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active, :focus-within) *) {
+    color: #451a03 !important;
+    -webkit-text-fill-color: #451a03 !important;
+  }
+  .systems-page :deep(.n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active, :focus-within)),
+  .systems-page :deep(.n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active, :focus-within) *) {
+    color: #4c0519 !important;
+    -webkit-text-fill-color: #4c0519 !important;
+  }
+  .systems-page .godot-notice-link:hover,
+  .systems-page .godot-notice-link:active {
+    background-color: #e2e8f0 !important;
+    color: #0f172a !important;
+  }
+  .systems-page :deep(.n-input .n-input__placeholder),
+  .systems-page :deep(.n-base-selection .n-base-selection-placeholder) {
+    color: #475569 !important;
+    -webkit-text-fill-color: #475569 !important;
+    opacity: 1;
+  }
+  .systems-page input::placeholder,
+  .systems-page textarea::placeholder {
+    color: #475569 !important;
+    opacity: 1;
+  }
+  .systems-page :deep(.n-button:not(.n-button--disabled):active:focus-visible),
+  .systems-page :deep(a.n-button:focus-visible),
+  .systems-page :deep(.n-base-clear__clear:focus-visible),
+  .systems-page .overflow-x-auto:focus-visible,
+  .systems-page .overflow-y-auto:focus-visible {
+    outline-color: #1d4ed8;
+  }
+
+  .systems-page .audit-reset-btn {
+    background: #f1f5f9;
+    border-color: #64748b;
+    color: #075985;
+    -webkit-text-fill-color: #075985;
+  }
+  .systems-page .audit-reset-btn:hover,
+  .systems-page .audit-reset-btn:active {
+    background: #e0f2fe;
+    border-color: #0369a1;
+    color: #0c4a6e;
+    -webkit-text-fill-color: #0c4a6e;
+  }
+  .systems-page .audit-search {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: #64748b;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .systems-page :deep(.n-button.n-button--primary-type:not(.n-button--disabled):not(.n-button--secondary):not(.n-button--tertiary):active),
+  .systems-page :deep(.n-button.n-button--primary-type:not(.n-button--disabled):not(.n-button--secondary):not(.n-button--tertiary):active *) {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+  .systems-page :deep(.n-input .n-input__placeholder),
+  .systems-page :deep(.n-base-selection .n-base-selection-placeholder) {
+    color: #cbd5e1 !important;
+    -webkit-text-fill-color: #cbd5e1 !important;
+    opacity: 1;
+  }
+  .systems-page input::placeholder,
+  .systems-page textarea::placeholder {
+    color: #cbd5e1 !important;
+    opacity: 1;
+  }
+}
+
+.systems-page .audit-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid #94a3b8;
+  border-radius: 0.375rem;
+  background: #1e293b;
+  color: #a5f3fc;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 600;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.systems-page .audit-reset-btn:hover,
+.systems-page .audit-reset-btn:active {
+  background: #164e63;
+  color: #ecfeff;
+  border-color: #67e8f9;
+}
+.systems-page .audit-search {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid #94a3b8;
+  border-radius: 0.375rem;
+  background: #0f172a;
+  color: #f1f5f9;
+  font-size: 12px;
+}
+.systems-page .audit-full-text {
+  min-width: 0;
+  max-width: 100%;
+  display: block;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow-wrap: anywhere;
+}
+
+.systems-page .systems-wrap-text {
+ min-width: 0; max-width: 100%; white-space: normal; overflow: visible;
+ text-overflow: clip; overflow-wrap: anywhere;
+}
+.systems-page .systems-migration-row > * { overflow-wrap: anywhere; }
+.systems-page .src-tabs-strip { max-width: 100%; }
+.systems-page .src-tabs-strip:focus-visible { outline: 2px solid #22d3ee; outline-offset: -2px; }
+.systems-page .systems-contract-tab,
+.systems-page .systems-code-tab { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
+.systems-page :deep(.hero-version-tag) { max-width: 100%; height: auto; min-height: 22px; }
+.systems-page :deep(.hero-version-tag .n-tag__content),
+.systems-page :deep(.n-tag__content) { white-space: normal; overflow-wrap: anywhere; }
+
+@media (max-width: 767px) {
+ .systems-page .systems-migration-row > :last-child { flex-basis: 100%; }
+ .systems-page :deep(.n-select .n-base-selection-label) { height: auto; min-height: 28px; }
+ .systems-page :deep(.n-select .n-base-selection-input) { overflow: visible; min-width: 0; }
+ .systems-page :deep(.n-select .n-base-selection-input__content) {
+   white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere;
+ }
+ .systems-page h1 { font-size: 1.75rem; line-height: 1.3; }
+}
+@media (max-width: 480px) {
+ .systems-page { padding: 0.75rem; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .systems-page .src-tabs-row, .systems-page .studio-src-head { flex-wrap: wrap; min-width: 0; }
+}
+@media (prefers-color-scheme: light) {
+ .systems-page .src-tabs-strip:focus-visible { outline-color: #1d4ed8; }
+ .systems-page .systems-contract-tab:hover { background-color: #e0f2fe !important; color: #0c4a6e !important; -webkit-text-fill-color: #0c4a6e !important; }
+ .systems-page .systems-contract-tab--cyan,
+ .systems-page .systems-contract-tab--cyan:hover,
+ .systems-page .systems-contract-tab--cyan:active {
+   background-color: #075985 !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;
+ }
+ .systems-page .systems-contract-tab--amber,
+ .systems-page .systems-contract-tab--amber:hover,
+ .systems-page .systems-contract-tab--amber:active {
+   background-color: #92400e !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;
+ }
+ .systems-page .systems-reset-btn:hover,
+ .systems-page .systems-reset-btn:active {
+   background-color: #e0f2fe !important; border-color: #0369a1 !important;
+   color: #0c4a6e !important; -webkit-text-fill-color: #0c4a6e !important;
+ }
+}
+@media (prefers-color-scheme: dark) {
+ .systems-page .systems-contract-tab:not(.systems-contract-tab--cyan):not(.systems-contract-tab--amber):hover,
+ .systems-page .systems-contract-tab:not(.systems-contract-tab--cyan):not(.systems-contract-tab--amber):active {
+   background-color: #334155; color: #ffffff; -webkit-text-fill-color: #ffffff;
+ }
+ .systems-page .systems-reset-btn:hover,
+ .systems-page .systems-reset-btn:active {
+   background-color: #164e63; border-color: #67e8f9; color: #ecfeff; -webkit-text-fill-color: #ecfeff;
+ }
+}
+
+
+@media (prefers-color-scheme: light) {
+  html .systems-page .audit-reset-btn {
+    background: #f1f5f9 !important;
+    border-color: #64748b !important;
+    color: #075985 !important;
+    -webkit-text-fill-color: #075985 !important;
+  }
+  html .systems-page .audit-reset-btn:hover,
+  html .systems-page .audit-reset-btn:active {
+    background: #e0f2fe !important;
+    border-color: #0369a1 !important;
+    color: #0c4a6e !important;
+    -webkit-text-fill-color: #0c4a6e !important;
+  }
+  html .systems-page .audit-search {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: #64748b;
+  }
 }
 </style>

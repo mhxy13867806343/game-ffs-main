@@ -638,14 +638,19 @@
 
         <n-input
           v-model:value="searchQuery"
-          :input-props="{ id: 'equipment-catalog-search', name: 'equipment-catalog-search', 'aria-label': '搜索神兵名称、特权或来源' }"
+          :input-props="{ id: 'equipment-catalog-search', name: 'equipment-catalog-search', 'aria-label': '搜索神兵名称、特权或来源', onKeydown: onEquipmentSearchKeydown }"
           placeholder="搜索神兵名称、特权或来源..."
           size="small"
           clearable
           class="equipment-catalog-search"
         >
-          <template #prefix>🔍</template>
+          <template #prefix><span aria-hidden="true">🔍</span></template>
         </n-input>
+      </div>
+
+      <div class="equipment-filter-summary flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400">
+        <span role="status" aria-live="polite" aria-atomic="true">共 {{ filteredEquipment.length }} / {{ equipment.length }} 件神兵</span>
+        <button v-if="(selectedCategory !== 'all' || searchQuery) && filteredEquipment.length" type="button" class="audit-reset-btn" @click="resetEquipmentFilters">重置筛选</button>
       </div>
 
       <!-- 武器卡片网格 -->
@@ -659,7 +664,7 @@
         >
           <template #header>
             <div class="flex items-center justify-between audit-wrap-row">
-              <div class="flex items-center gap-1.5 overflow-hidden">
+              <div class="flex flex-1 min-w-0 items-center gap-1.5">
                 <span v-if="eq.name.includes('诸神')" class="text-amber-400 text-sm">👑</span>
                 <span class="text-base font-bold text-amber-300 truncate equipment-card-name">{{ eq.name }}</span>
               </div>
@@ -687,8 +692,8 @@
           </div>
 
           <template #action>
-            <div class="flex items-center justify-between pt-1">
-              <span class="text-[11px] font-mono text-cyan-300 font-bold">ID: {{ eq.id }}</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span class="min-w-0 text-[11px] font-mono text-cyan-300 font-bold equipment-card-id">ID: {{ eq.id }}</span>
               <router-link custom :to="'/vble/equipment/' + eq.id" v-slot="{ href, navigate, isExactActive }">
                 <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="small" type="warning" round secondary class="shadow-sm vble-nav-link">
                   <template #icon><span>⚔️</span></template>
@@ -1295,7 +1300,7 @@
                 </span>
               </div>
               <div class="font-bold text-xs text-gray-200">{{ inscription.name }}</div>
-              <div class="text-[10px] text-gray-400 mt-0.5 line-clamp-1">{{ inscription.affixText }}</div>
+              <div class="audit-full-text text-[10px] text-gray-400 mt-0.5">{{ inscription.affixText }}</div>
             </div>
             <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px]">
               <span class="text-gray-400">符文能级:</span>
@@ -1377,7 +1382,7 @@
               </div>
               <div class="p-3 rounded-lg bg-slate-950/70 border border-slate-800">
                 <div class="text-[10px] text-gray-400">熔炼精炼评级</div>
-                <div class="font-mono text-purple-400 font-bold text-xs mt-0.5 truncate">{{ runeMetrics.rating }}</div>
+                <div class="audit-full-text font-mono text-purple-400 font-bold text-xs mt-0.5">{{ runeMetrics.rating }}</div>
                 <div class="text-[9px] text-gray-400 mt-0.5">太古封印铭刻</div>
               </div>
             </div>
@@ -1793,7 +1798,7 @@
               <span class="text-cyan-400 font-bold text-sm">💻 Godot 4.6 LTS 圣遗物灵髓注能实机脚本</span>
               <n-tag type="info" size="tiny" round>RefCounted 核心架构</n-tag>
             </div>
-            <div role="group" aria-label="灵髓注能源码" class="portal-src-tabs flex gap-2 audit-tab-bar">
+            <div tabindex="0" role="group" aria-label="灵髓注能源码" class="portal-src-tabs flex gap-2 audit-tab-bar equipment-src-scroll">
               <button :aria-pressed="activeEssenceScriptTab === st.key"
                 v-for="st in essenceScriptTabs"
                 :key="st.key"
@@ -1813,7 +1818,8 @@
             <pre tabindex="0" role="region" aria-label="圣遗物灵髓注能 Godot 源码" class="pt-10 p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-cyan-300 font-mono overflow-x-auto leading-relaxed max-h-96">{{ currentEssenceScriptCode }}</pre>
             <button
               type="button"
-              class="absolute top-3 right-3 px-2.5 py-1 rounded bg-slate-800/80 hover:bg-slate-700 text-[11px] text-gray-300 border border-slate-700 cursor-pointer transition-colors"
+              class="equipment-essence-copy absolute top-3 right-3 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-gray-300 border border-slate-700 cursor-pointer transition-colors"
+              aria-label="复制圣遗物灵髓注能源码"
               @click="copyEssenceScript"
             >
               {{ copiedActions.essence ? '✓ 已复制代码' : '📋 复制代码' }}
@@ -2005,7 +2011,7 @@
 
           <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
             <div class="text-[11px] text-gray-400">神兵契约认证评级</div>
-            <div class="text-sm sm:text-base font-black text-purple-400 font-mono mt-1 truncate">
+            <div class="audit-full-text text-sm sm:text-base font-black text-purple-400 font-mono mt-1">
               {{ relicTierBadge }}
             </div>
             <div class="text-[10px] text-gray-400 mt-0.5">太古封印神兵谱系</div>
@@ -3834,7 +3840,15 @@ const resetEquipmentFilters = async () => {
   selectedCategory.value = 'all'
   searchQuery.value = ''
   await nextTick()
-  document.getElementById('equipment-catalog-search')?.focus({ preventScroll: true })
+  if (!pageDisposed) document.getElementById('equipment-catalog-search')?.focus({ preventScroll: true })
+}
+const onEquipmentSearchKeydown = async (event: KeyboardEvent) => {
+  if (event.key !== 'Escape' || event.isComposing || !searchQuery.value) return
+  event.preventDefault()
+  event.stopPropagation()
+  searchQuery.value = ''
+  await nextTick()
+  if (!pageDisposed) document.getElementById('equipment-catalog-search')?.focus({ preventScroll: true })
 }
 </script>
 
@@ -4075,5 +4089,220 @@ const resetEquipmentFilters = async () => {
 .equipment-page .flex:has(> h2):has(> :nth-child(2)),
 .equipment-page .flex:has(> h3):has(> :nth-child(2)) {
   flex-wrap: wrap;
+}
+
+/* 本轮审计：交互状态对比度、占位文字与键盘焦点 */
+.equipment-page :deep(.n-button:not(.n-button--disabled):active:focus-visible),
+.equipment-page :deep(a.n-button:focus-visible),
+.equipment-page :deep(.n-base-clear__clear:focus-visible) {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+.equipment-page .overflow-x-auto:focus-visible,
+.equipment-page .overflow-y-auto:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: -2px;
+}
+
+@media (prefers-color-scheme: light) {
+  .equipment-page :deep(.n-button.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active, :focus-within)),
+  .equipment-page :deep(.n-button.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active, :focus-within) *) {
+    color: #451a03 !important;
+    -webkit-text-fill-color: #451a03 !important;
+  }
+  .equipment-page :deep(.n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active, :focus-within)),
+  .equipment-page :deep(.n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active, :focus-within) *) {
+    color: #4c0519 !important;
+    -webkit-text-fill-color: #4c0519 !important;
+  }
+  .equipment-page .godot-notice-link:hover,
+  .equipment-page .godot-notice-link:active {
+    background-color: #e2e8f0 !important;
+    color: #0f172a !important;
+  }
+  .equipment-page :deep(.n-input .n-input__placeholder),
+  .equipment-page :deep(.n-base-selection .n-base-selection-placeholder) {
+    color: #475569 !important;
+    -webkit-text-fill-color: #475569 !important;
+    opacity: 1;
+  }
+  .equipment-page input::placeholder,
+  .equipment-page textarea::placeholder {
+    color: #475569 !important;
+    opacity: 1;
+  }
+  .equipment-page :deep(.n-button:not(.n-button--disabled):active:focus-visible),
+  .equipment-page :deep(a.n-button:focus-visible),
+  .equipment-page :deep(.n-base-clear__clear:focus-visible),
+  .equipment-page .overflow-x-auto:focus-visible,
+  .equipment-page .overflow-y-auto:focus-visible {
+    outline-color: #1d4ed8;
+  }
+
+  .equipment-page .audit-reset-btn {
+    background: #f1f5f9;
+    border-color: #64748b;
+    color: #075985;
+    -webkit-text-fill-color: #075985;
+  }
+  .equipment-page .audit-reset-btn:hover,
+  .equipment-page .audit-reset-btn:active {
+    background: #e0f2fe;
+    border-color: #0369a1;
+    color: #0c4a6e;
+    -webkit-text-fill-color: #0c4a6e;
+  }
+  .equipment-page .audit-search {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: #64748b;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .equipment-page :deep(.n-button.n-button--primary-type:not(.n-button--disabled):not(.n-button--secondary):not(.n-button--tertiary):active),
+  .equipment-page :deep(.n-button.n-button--primary-type:not(.n-button--disabled):not(.n-button--secondary):not(.n-button--tertiary):active *) {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+  .equipment-page :deep(.n-input .n-input__placeholder),
+  .equipment-page :deep(.n-base-selection .n-base-selection-placeholder) {
+    color: #cbd5e1 !important;
+    -webkit-text-fill-color: #cbd5e1 !important;
+    opacity: 1;
+  }
+  .equipment-page input::placeholder,
+  .equipment-page textarea::placeholder {
+    color: #cbd5e1 !important;
+    opacity: 1;
+  }
+}
+
+.equipment-page .audit-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid #94a3b8;
+  border-radius: 0.375rem;
+  background: #1e293b;
+  color: #a5f3fc;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 600;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.equipment-page .audit-reset-btn:hover,
+.equipment-page .audit-reset-btn:active {
+  background: #164e63;
+  color: #ecfeff;
+  border-color: #67e8f9;
+}
+.equipment-page .audit-search {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid #94a3b8;
+  border-radius: 0.375rem;
+  background: #0f172a;
+  color: #f1f5f9;
+  font-size: 12px;
+}
+.equipment-page .audit-full-text {
+  min-width: 0;
+  max-width: 100%;
+  display: block;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow-wrap: anywhere;
+}
+
+.equipment-page .equipment-main-tabs > button { flex-shrink: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.equipment-page .equipment-card-id { overflow-wrap: anywhere; }
+.equipment-page .equipment-essence-copy {
+  z-index: 1;
+  max-width: calc(100% - 1.5rem);
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+  -webkit-text-fill-color: #f1f5f9 !important;
+}
+.equipment-page .equipment-essence-copy:hover,
+.equipment-page .equipment-essence-copy:active {
+  background-color: #164e63 !important;
+  border-color: #67e8f9;
+  color: #ecfeff !important;
+  -webkit-text-fill-color: #ecfeff !important;
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .equipment-page .n-input.equipment-catalog-search { width: 100%; }
+  .equipment-page .portal-src-head { flex-wrap: wrap; gap: 0.5rem; }
+  .equipment-page .portal-src-head > .portal-src-title { flex: 1 1 100%; flex-wrap: wrap; min-width: 0; }
+  .equipment-page .portal-src-head > .portal-src-tabs { flex: 1 1 100%; min-width: 0; max-width: 100%; }
+  .equipment-page .equipment-main-tabs > button { flex-shrink: 1; }
+}
+@media (max-width: 639px) {
+  .equipment-page .equipment-main-tabs > button { flex-shrink: 1; padding-left: 0.625rem; padding-right: 0.625rem; }
+}
+@media (prefers-color-scheme: light) {
+  .equipment-page .equipment-essence-copy {
+    background-color: #f1f5f9 !important;
+    border-color: #64748b;
+    color: #1e293b !important;
+    -webkit-text-fill-color: #1e293b !important;
+  }
+  .equipment-page .equipment-essence-copy:hover,
+  .equipment-page .equipment-essence-copy:active {
+    background-color: #e0f2fe !important;
+    border-color: #0369a1;
+    color: #0c4a6e !important;
+    -webkit-text-fill-color: #0c4a6e !important;
+  }
+  .equipment-page button:not(.n-button):is(.hover\:bg-slate-700, .hover\:bg-slate-800):hover:not(:disabled) {
+    background-color: #e2e8f0 !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+  }
+}
+@media (prefers-color-scheme: light) {
+ .equipment-page .equipment-main-tabs > button:is(.bg-slate-900):hover {
+   background-color: #e2e8f0 !important;
+   color: #0f172a !important;
+   -webkit-text-fill-color: #0f172a !important;
+ }
+}
+@media (prefers-color-scheme: dark) {
+ .equipment-page .equipment-main-tabs > button:not([aria-pressed="true"]):hover {
+   background-color: #334155;
+   color: #ffffff;
+   -webkit-text-fill-color: #ffffff;
+ }
+}
+
+
+@media (prefers-color-scheme: light) {
+  html .equipment-page .audit-reset-btn {
+    background: #f1f5f9 !important;
+    border-color: #64748b !important;
+    color: #075985 !important;
+    -webkit-text-fill-color: #075985 !important;
+  }
+  html .equipment-page .audit-reset-btn:hover,
+  html .equipment-page .audit-reset-btn:active {
+    background: #e0f2fe !important;
+    border-color: #0369a1 !important;
+    color: #0c4a6e !important;
+    -webkit-text-fill-color: #0c4a6e !important;
+  }
+  html .equipment-page .audit-search {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: #64748b;
+  }
 }
 </style>
