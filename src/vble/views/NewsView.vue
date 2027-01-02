@@ -3963,4 +3963,28 @@ button[role="tab"] span.news-mode-badge {
     -webkit-text-fill-color: #155e75 !important;
   }
 }
+
+/* 悬停与按下时保持按钮文字对比度 */
+@media (prefers-color-scheme: light) {
+  html .news-page.news-page :deep(.n-button.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)) {
+    background-color: #fef3c7 !important;
+    background-image: none !important;
+  }
+  html .news-page.news-page :deep(.n-button.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)),
+  html .news-page.news-page :deep(.n-button.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active) *) {
+    color: #78350f !important;
+    -webkit-text-fill-color: #78350f !important;
+  }
+}
+@media (prefers-color-scheme: light) {
+  html .news-page.news-page :deep(.n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)) {
+    background-color: #ffe4e6 !important;
+    background-image: none !important;
+  }
+  html .news-page.news-page :deep(.n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)),
+  html .news-page.news-page :deep(.n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active) *) {
+    color: #881337 !important;
+    -webkit-text-fill-color: #881337 !important;
+  }
+}
 </style>
