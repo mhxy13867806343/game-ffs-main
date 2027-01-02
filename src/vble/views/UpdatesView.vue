@@ -223,6 +223,29 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-jan02-2226-print-practice',
+    version: 'game-2027-01-02',
+    date: '2027-01-02',
+    title: '一代 01-02 22:38：拓叶庭至接字巷练习，桌面排期改记 Batch 1–32，未提交改动增至 151 个文件',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🛠️',
+    tagType: 'info',
+    description: '依据 codex/exploration-20270102 在 2027-01-02 22:38:17（上海时间）的提交 0729d7b1「在独立手札加入接字巷双路线练习和七处回访」整理。此前还有 22:35:27 的 8ed4549e「在独立手札加入叠蜡间试折与错折展开检查」。此前还有 22:23:08 的 f34bedf31、22:26:21 的 38d14d7b、22:29:01 的 4012f804 与 22:31:58 的 72d628c5。同时记录桌面 antigravity/starlight-academy-20261215 截至 22:40 尚未提交的 151 个已跟踪文件，以及 22:34:56 修订的 docs/PROJECT_SCHEDULE.md。',
+    highlights: [
+      '22:23 提交 f34bedf31（22:23:08）：四季地图选拓叶庭按 B，方向键选格，E 或左键刻墨，6 或右键打叉，7 试印，Z 撤回。复用正式画板，独立副本将 JSON 墨段数字转为整数，避免误判。四季五处均可练习。新增 tools/exploration_0102/print_practice.gd。文档记录无头和 Metal 480×520 验证空行、行对列错、撤回还原光标与叉号、25 格成图、成功锁定和重置，核对红叶截图，三地试炼 9/9。下一步写明核对《林间四事》的收露台、藏栎坡、叠蜡间和接字巷入口、接取与回访数据。',
+      '22:26 提交 38d14d7b（22:26:21）：新增林间分组，开放收露台、藏栎坡、叠蜡间、接字巷的点位、路线和结局预览。按正式 GATE 与 pages 标记接取，叠蜡间只有弥蜡的 start 有接取选项，和说明文档不同。接字巷八个点位支持 1–8，窄按钮避免木轮铺和灯架重叠。文档记录无头和 Metal 480×520 验证五组 21 地、27 个接取点、90 个点位、63 页路线、42 条结局、138 段回访及三地试炼 9/9，并核对四张新地图截图。下一步写明核对收露台弹叶架的风向、角度和浇花判定，加入独立练习。',
+      '22:29 提交 4012f804（22:29:01）：林间地图选收露台按 B，左右调力、上下调角，E 弹出，R 重来。复用正式弹叶架、三张花图和风势配置。飞行中锁定参数，离场或重来取消在途露珠。新增 tools/exploration_0102/dew_practice.gd。文档记录无头和 Metal 480×520 验证近远偏差、三种风势命中、飞行锁定、跨帧落地和取消，核对顺风飞行截图，三地试炼 9/9。下一步写明核对藏栎坡五窝木槽的播种方向、入仓和重试规则。',
+      '22:32 提交 72d628c5（22:31:58）：林间地图选藏栎坡按 B，点木窝或按 1–5 向右播果，Z 撤回整手，R 重来。复用正式播棋盘，标明窝号、颗数、上次取空与过满的木窝。新增 tools/exploration_0102/acorn_practice.gd。文档记录无头和 Metal 480×520 验证颗数不符不记手、第五窝过满、撤回还原仓数和上次标记、十一手入仓与重置，核对过满截图，三地试炼 9/9。下一步写明核对叠蜡间样板、试折方向及撤回判定。',
+      '22:35 提交 8ed4549e（22:35:27）：林间地图选叠蜡间按 B，方向键或点击选外边往里折，Z 展开，E 试合，R 重来。沿用正式折布规则，练习副本将蜡点转为整数，避免小数挤出圆点。新增 tools/exploration_0102/fold_practice.gd。文档记录无头和 Metal 480×520 验证横纵禁折、尺寸相同但点数不符、展开纠错、六折试合与重置。复核四格整数样板截图，三地试炼 9/9。下一步写明核对接字巷两条接字路径和中途换路条件。',
+      '22:38 提交 0729d7b1（22:38:17）：林间地图选接字巷按 B，按 1–7 或点选人物与招牌，E 确认，R 重来。沿用正式事件页，展示接词记录，途中可找雨禾换路。两条路线均能选两种结局并查看七处回访。新增 tools/exploration_0102/word_practice.gd。文档记录无头与 Metal 480×520 验证提前到灯架、四处换路、四种路线与结局组合、七处回访和重置。核对起始、接到灯、花灯回访截图。三地试炼 9/9。文档写明五份 wayside 数据合计 21 处已覆盖，下一步核对全表的入口、返程及接取提示与源数据是否一致。',
+      '桌面分支仍停在 cab28a514，已跟踪的未提交改动增至 151 个文件（972 行新增、48 行删除），另有未跟踪的 tools/audit_gen1_readiness.py。相对此前记录的 92 个文件，22:22:52 新增 airship_autopilot.gd、ash_roster_field.gd、bounty_tracking_hud.gd、cave_overview_page.gd、chapter_tablet.gd、clockwork_exchange.gd、clockwork_field.gd、dragon_herb_field.gd、fulmination_sites.gd、karnak_coast_connections_view.gd、lix_wayfinder.gd、lost_necklace_encounter.gd、northern_route_query_view.gd、oasis_spring_field.gd、old_knight_sword_field.gd、outer_sea_beacons.gd、resident_source_registry.gd 与 sea_bounty_field.gd；22:25:55 又新增 sq10_ancient_terminal_service.gd、tavern_ale_field.gd、tavern_ale_order.gd、tavern_bounty_a_board.gd、tavern_bounty_a_field.gd、tavern_bounty_b_board.gd、tavern_bounty_b_field.gd、tavern_bounty_board.gd、tavern_bounty_c_board.gd、tavern_bounty_c_field.gd、tavern_bounty_capacity_view.gd、tavern_bounty_field.gd、tavern_bounty_s_board.gd、tavern_bounty_s_field.gd、tavern_bounty_selector.gd、tavern_buzz_effect.gd、tavern_drink_selector.gd、tavern_monster_intel_browser.gd、tavern_stout_order.gd、tavern_vintage_order.gd、temple_manuscript_field.gd 与 wreck_shoal_sites.gd；22:28:52 又新增 equipment_preset_compare.gd、equipment_preset_panel.gd、puzzle_history_page.gd、rift_supply_budget.gd、shop_menu.gd 与 shop_page.gd；22:32:00 又新增 forgotten_archive.gd、forgotten_garden.gd、forgotten_harbor.gd、forgotten_mirror_slice.gd、forgotten_old_town.gd、forgotten_outer_gate.gd、istory_grove_weather.gd、story_map_scene.gd、equipment_page.gd、item_page.gd 与 party_menu.gd；22:32:42 又新增 twilight_environment.gd。这些脚本在退出时断开已连接的剧情、背包、金币或模式信号。twilight_environment.gd 把原先的局部刷新回调保存下来，退出时再断开。22:38:02 又新增 gdscripts/systems/sq10_ancient_seal_service.gd，在结束会话时断开剧情、模式和退出信号。这些改动尚未提交。22:34:56 桌面修订了未提交的 docs/PROJECT_SCHEDULE.md：2027-01-02 Antigravity 批量开发一行由 Batch 1–11 改为 Batch 1–32，并补记商店、亡灵之城、见闻面板音效，以及 story_map_scene、party_menu 等信号清理和 tools/audit_gen1_readiness.py。该文件校验和由 284e1b2a95582b8d7d3ccce63635fdaa0f58bf34330a9133615ba31faaac70c1 变为 a27e0cc7ebe46453c0fa9f5100ba94e6d205de5f931e374de370aba96f1be35f。configs/ 与 player_manual.json 无变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-jan02-2217-seed-practice',
     version: 'game-2027-01-02',
     date: '2027-01-02',
