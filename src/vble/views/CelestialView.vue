@@ -188,20 +188,24 @@
       </div>
 
       <!-- void23BossesList 首领参数网格 -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[420px] overflow-y-auto pr-1">
+      <div v-if="selectedVoid23Stage !== 'all' || void23Filter.trim()" class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-300">
+        <span role="status" aria-live="polite">匹配 {{ filteredVoid23Bosses.length }} / {{ void23BossesList.length }} 个首领</span>
+        <button v-if="filteredVoid23Bosses.length > 0" type="button" class="px-2.5 py-1 rounded-lg text-xs border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="resetVoid23Filters">重置筛选</button>
+      </div>
+      <div tabindex="0" role="region" aria-label="可滚动内容" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[420px] overflow-y-auto pr-1">
         <div
           v-for="b in filteredVoid23Bosses"
           :key="b.id"
           class="p-3.5 rounded-xl bg-slate-950/85 border transition-all space-y-2 text-xs"
           :class="b.stage === 'sol' ? 'border-amber-500/60 bg-amber-950/15' : 'border-slate-800 hover:border-purple-500/40'"
         >
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="font-bold text-sm" :class="b.stage === 'sol' ? 'text-amber-300' : 'text-white'">{{ b.name }}</span>
             <span class="px-2 py-0.5 rounded font-mono text-[10px] bg-purple-500/15 text-purple-300 border border-purple-500/30">
               {{ b.stageName }}
             </span>
           </div>
-          <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+          <div class="flex flex-wrap items-center justify-between gap-x-2 text-[11px] font-mono text-slate-400">
             <span>ID: {{ b.id }}</span>
             <span class="text-cyan-300">{{ b.ai }}</span>
           </div>
@@ -227,11 +231,15 @@
               <div class="font-bold text-purple-300">{{ b.spd }}</div>
             </div>
           </div>
-          <div class="flex items-center justify-between text-[11px] font-mono text-amber-300/90 pt-1 border-t border-slate-800/80">
+          <div class="flex flex-wrap items-center justify-between gap-x-2 text-[11px] font-mono text-amber-300/90 pt-1 border-t border-slate-800/80">
             <span>奖励 EXP/Gold/AP:</span>
             <span>{{ b.rewards }}</span>
           </div>
         </div>
+      </div>
+      <div v-if="filteredVoid23Bosses.length === 0" role="status" class="flex flex-wrap items-center justify-center gap-2 p-4 rounded-xl bg-slate-950/85 border border-slate-800 text-xs text-gray-300">
+        <span>没有匹配的虚空首领，请尝试更改阶段或清除搜索关键词。</span>
+        <button type="button" class="px-2.5 py-1 rounded-lg text-xs border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="resetVoid23Filters">重置筛选</button>
       </div>
 
       <!-- VOL.09 §2.2 虚空侵蚀 + §4.2 五行五体同台（门户展示，非战斗运行时） -->
@@ -297,7 +305,7 @@
              <button :aria-pressed="!fiveAlive[fiveSel]" type="button" class="px-2 py-0.5 rounded border border-rose-500/50 bg-rose-900/40 text-rose-100 cursor-pointer" @click="fiveToggleDown">切换所选守护在场 / 减员</button>
              <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="fiveReset">重置</button>
            </div>
-           <div v-if="fiveLog.length" class="font-mono text-gray-200 space-y-0.5 max-h-44 overflow-auto">
+           <div tabindex="0" role="region" aria-label="可滚动内容" v-if="fiveLog.length" class="font-mono text-gray-200 space-y-0.5 max-h-44 overflow-auto">
              <div v-for="(l, i) in fiveLog" :key="i">{{ l }}</div>
            </div>
            <div class="text-[10px] text-gray-500">相生循环：木 →(生命滋养) 火 → 土 → 金 → 水 → 木。木灵回复的固定百分比、火灵递增幅度、净化的间隔文档未给出数值，本台不补数字。展示台不是战斗 AI 运行时。</div>
@@ -346,7 +354,7 @@
           <div class="font-bold text-cyan-100 text-[11px]">VOL.09 §9.1 次元之隙四大前置阶层对照表导语（原文照录）</div>
           <div class="text-gray-300">在踏入上文所述“次元虚空城”核心四阶段（八大水晶 → 五行圣所 → 九大行星 → 终焉太阳）之前，门户配置 celestialConfig.ts 定义了次元之隙（Interdimensional Rift）四大外围前置阶层：</div>
         </div>
-        <div class="overflow-x-auto">
+        <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="border-b border-slate-800 text-gray-400">
@@ -399,7 +407,7 @@
           <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/CelestialView.vue（void23BossesList / filteredVoid23Bosses）</li>
         </ul>
         <div class="font-bold text-cyan-100 text-[11px]">10.1 已实现（官网展示）</div>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+        <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
           <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
           <tbody>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§9.2 二十三行数值</td><td class="py-1 pr-2">页签计数 8+5+9+1=23；23 个首领 ID、名称、HP / ATK / DEF / MDEF / SPD、EXP/Gold/AP 与 AI 标识均可对上本节总表</td><td class="py-1 pr-2"><strong class="text-gray-100">不在此重复总表</strong>。过滤框只按名称 / ID / 阶段名 / AI 做本地筛选，没有战斗推演</td></tr>
@@ -408,7 +416,7 @@
           </tbody>
         </table></div>
         <div class="font-bold text-cyan-100 text-[11px]">10.2 未纳入或不得误读</div>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+        <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
           <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
           <tbody>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">25 形态轮换、每回合 5 动、太阳镜拟态心控</td><td class="py-1 pr-2">§6.2 / §6.3、§8 第 4–5 项</td><td class="py-1 pr-2">已在 VOID-C02 说明下方加推演：01~25 形态按钮与「随机变换形态」，显示 §6.2 外观与专精；「太阳行动一次」按每回合 5 次计数；选 21~24 时所选主角 A（塞拉 / 索尔 / 纳哈特 / 格雷夫，§6.3 举例）进入 SOLAR_ENTHRALLED；万灵药 / 清醒剂不解、集火打破拟态后解除、其余未受控队友全部倒地判 Game Over。21~24 与具体主角的对应、破拟态阈值的具体数值文档未定，未取数。仍只是展示台，§8 验收不据此通过；现于 §5.1 九大行星路线图原文之后按 §8 原文加验收基准与测试验证要点清单，展示不代表已通过；现于 §1 流转总览原文卡内按 §1 mermaid 源码原文照录剧情衔接与关卡流转图</td></tr>
@@ -420,7 +428,7 @@
           </tbody>
         </table></div>
         <div class="font-bold text-cyan-100 text-[11px]">10.3 门户展示验收对照</div>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+        <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
           <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网 23 首领工坊，不是引擎，亦不关闭 VOID-C01 / C02）</th></tr></thead>
           <tbody>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">VOID-PORTAL-01</td><td class="py-1 pr-2">23 个 ID 与数值可对上 §9.2</td><td class="py-1 pr-2">四个阶段页签计数为 8 / 5 / 9 / 1，太阳卡数值与总表一致</td></tr>
@@ -729,7 +737,7 @@
       </ol>
       <div class="text-[10px] text-gray-500">按 VOL.09 §1 原文与流转图展示；各阶段数值与机制见本页对应展台。</div>
       <div class="font-bold text-gray-200 text-[11px]">§1 剧情衔接与关卡流转图（mermaid 源码照录）</div>
-      <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol09-phase-flow-graph>flowchart TD
+      <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol09-phase-flow-graph>flowchart TD
     EmperorDefeat["【剧情前置】帝国皇帝决战落幕&lt;br/&gt;(言昭肉身崩解 / 次元边界坍塌撕裂)"] --&gt; VoidCastleEntry["【第一阶段】坠入次元虚空城&lt;br/&gt;(超绝难度地宫 / 怪物全特技 / 1%~5%最大HP削减诅咒)"]
     VoidCastleEntry --&gt; EightCrystals["【第一阶段·核心探索】八大水晶封印破除&lt;br/&gt;(分散在虚空城各处 / 地图对话单挑 / 全特技技能库)"]
     EightCrystals --&gt; FiveElements["【第二阶段·阵眼决战】五行圣所&lt;br/&gt;(金木水火土同台群战 / 遭遇对话即战 / 相生相克)"]
@@ -770,7 +778,7 @@
         <div>§3.1 探索与交互：水晶以独立实体光华神像矗立于地图特定坐标；玩家移动至水晶前触发对话，确认后进入独立单体 Boss 战；8 场均为 1 对多（队伍对战单一水晶实体），击破后该区域虚空屏障消散。</div>
         <div>层区对照：一层潮汐回廊→水；二层熔岩炉心→火；三层地脉断层→土；四层森罗树界→木；五层极光神殿→光明；六层永夜深渊→黑暗；七层风暴断崖→风；八层鸣雷天顶→雷。</div>
       </div>
-      <div class="overflow-x-auto">
+      <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs">
           <thead>
             <tr class="text-fuchsia-200 border-b border-slate-700">
@@ -794,7 +802,7 @@
       </div>
       <div class="text-gray-300 text-xs">水晶全能技能机制：除专属元素招牌技外，8 个水晶共享“游戏全特技库”，在血量降低至 50% 与 20% 时会随机抽取包括各职业究极技能在内的全能技能轰炸战场。</div>
       <div class="font-bold text-gray-200 text-[11px]">§3 八层水晶分布图（原文照录）</div>
-      <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol09-crystal-floors-diagram>[虚空城一层·潮汐回廊] ──────&gt; 【水之水晶】(Water Crystal)
+      <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol09-crystal-floors-diagram>[虚空城一层·潮汐回廊] ──────&gt; 【水之水晶】(Water Crystal)
 [虚空城二层·熔岩炉心] ──────&gt; 【火之水晶】(Fire Crystal)
 [虚空城三层·地脉断层] ──────&gt; 【土之水晶】(Earth Crystal)
 [虚空城四层·森罗树界] ──────&gt; 【木之水晶】(Wood Crystal)
@@ -883,7 +891,7 @@
         <div class="text-[10px] text-gray-500">按 VOL.09 §4.2 五行守护条目原文照录；上方守护卡为摘录。</div>
       </div>
       <div class="font-bold text-gray-200 text-[11px]">§4.2 五行相生生克环示意图（原文照录）</div>
-      <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol09-five-elements-diagram>           [木灵 (Wood)] ──(生命滋养)──&gt; [火灵 (Fire)]
+      <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol09-five-elements-diagram>           [木灵 (Wood)] ──(生命滋养)──&gt; [火灵 (Fire)]
               ▲                               │
               │ (生)                          │ (生)
               │                               ▼
@@ -950,7 +958,7 @@
         <div class="text-[10px] text-gray-500">按 VOL.09 §6.1 与 §6.2 导语原文照录；25 形态表见上方形态卡。上方摘录不改写本条。</div>
       </div>
       <div class="font-bold text-gray-200 text-[11px]">§6 终焉神威：太阳概览图（原文照录）</div>
-      <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol09-solar-overview-diagram>              ┌──────────────────────────────────────────────┐
+      <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol09-solar-overview-diagram>              ┌──────────────────────────────────────────────┐
               │          终焉神威：太阳 (Sol Invictus)       │
               ├──────────────────────────────────────────────┤
               │ • 绝对行动频次：每回合固定 5 次行动          │
@@ -959,7 +967,7 @@
               │ • 镜映同调心控：长成主角时控心反噬队友      │
               └──────────────────────────────────────────────┘</pre>
       <div class="font-bold text-gray-200 text-[11px]">§6.3 太阳镜拟态心控流程图（原文照录）</div>
-      <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol09-solar-mimic-diagram>                ┌───────────────────────────────────┐
+      <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol09-solar-mimic-diagram>                ┌───────────────────────────────────┐
                 │ 太阳拟态变换：长成我方主角 A 外貌 │
                 └─────────────────┬─────────────────┘
                                   │
@@ -1040,7 +1048,7 @@
           <div class="text-amber-200">场景机制：{{ a.mech }}</div>
         </div>
       </div>
-      <div class="overflow-x-auto">
+      <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs">
           <thead>
             <tr class="text-indigo-200 border-b border-slate-700">
@@ -1061,7 +1069,7 @@
         </table>
       </div>
       <div class="font-bold text-gray-200 text-[11px]">§5.1 九大行星战场与太阳天座路线图（原文照录）</div>
-      <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol09-planets-diagram>  [行星 1: 水星] ──&gt; [行星 2: 金星] ──&gt; [行星 3: 地球]
+      <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol09-planets-diagram>  [行星 1: 水星] ──&gt; [行星 2: 金星] ──&gt; [行星 3: 地球]
          │                 │                 │
   [行星 4: 火星] ──&gt; [行星 5: 木星] ──&gt; [行星 6: 土星]
          │                 │                 │
@@ -1073,7 +1081,7 @@
       <div class="p-3 rounded-lg bg-slate-950/85 border border-sky-500/30 space-y-2 text-xs lg:col-span-2" data-vol09-engine-contract-original>
         <div class="font-bold text-sky-300 text-sm">🧩 VOL.09 §7 引擎实现与数据契约规范（原文照录）</div>
         <div class="font-bold text-sky-200 text-[11px]">7.1 数据库结构扩充设计 (<code>game_database.sql</code>)</div>
-        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">-- 1. 虚空城怪物与首领注册
+        <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">-- 1. 虚空城怪物与首领注册
 INSERT OR REPLACE INTO enemies (
     id, name, max_hp, attack, defense, magic_defense, speed, exp_reward, gold_reward, ap_reward, ai_script
 ) VALUES 
@@ -1094,7 +1102,7 @@ INSERT OR REPLACE INTO enemies (
 -- 终焉太阳
 ('boss_sol_invictus', '太阳·终焉神威', 360000, 260, 130, 130, 88, 50000, 99999, 100, 'ai_sol_invictus');</pre>
         <div class="font-bold text-sky-200 text-[11px]">7.2 核心战斗控制器逻辑参考 (<code>gdscripts/combat/sol_invictus_controller.gd</code>)</div>
-        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto"># 终焉太阳战役专用控制器
+        <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto"># 终焉太阳战役专用控制器
 class_name SolInvictusController
 extends RefCounted
 
@@ -1651,13 +1659,13 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
             <div class="flex items-start gap-3">
               <span class="text-3xl p-2 rounded-xl bg-slate-800/80 shrink-0 border border-slate-700">{{ mode.icon }}</span>
               <div class="min-w-0 flex-1">
-                <div class="flex items-center justify-between">
-                  <span class="font-bold text-sm text-white truncate">{{ mode.name }}</span>
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <span class="font-bold text-sm text-white min-w-0 break-words">{{ mode.name }}</span>
                   <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300">{{ mode.badge }}</span>
                 </div>
                 <div class="text-[11px] text-yellow-300 mt-0.5 font-medium">{{ mode.subtitle }}</div>
                 <p class="text-[11px] text-gray-400 mt-1 line-clamp-2 leading-relaxed">{{ mode.desc }}</p>
-                <div class="mt-2 flex items-center justify-between text-[10px] font-mono text-gray-400 border-t border-slate-800/80 pt-1.5">
+                <div class="mt-2 flex flex-wrap items-center justify-between gap-x-2 text-[10px] font-mono text-gray-400 border-t border-slate-800/80 pt-1.5">
                   <span>曲率: <strong class="text-purple-300">{{ mode.presetCurvature }} Gc</strong></span>
                   <span>视界: <strong class="text-cyan-400">{{ mode.presetRadius }} km</strong></span>
                 </div>
@@ -1864,7 +1872,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
             </span>
             <span class="text-gray-500 text-[11px]">最新 {{ tidalSimulationLogs.length }} 条记录</span>
           </div>
-          <div class="flex-1 bg-slate-900/90 p-3 rounded-lg border border-slate-800/80 font-mono text-[11px] space-y-1.5 max-h-48 overflow-y-auto">
+          <div tabindex="0" role="region" aria-label="可滚动内容" class="flex-1 bg-slate-900/90 p-3 rounded-lg border border-slate-800/80 font-mono text-[11px] space-y-1.5 max-h-48 overflow-y-auto">
             <div
               v-for="(log, idx) in tidalSimulationLogs"
               :key="idx"
@@ -2077,7 +2085,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
 
               <div class="p-3.5 rounded-xl bg-slate-950/80 border border-emerald-500/20">
                 <div class="text-[10px] text-gray-400">因果律时序防死锁状态</div>
-                <div class="text-xs sm:text-sm font-black text-emerald-400 font-mono mt-1 truncate">
+                <div class="text-xs sm:text-sm font-black text-emerald-400 font-mono mt-1 break-words">
                   {{ calculatedCausalityPreservation }}
                 </div>
                 <div class="celestial-telemetry-emerald text-[9px] text-emerald-500/80 mt-0.5">时序一致性监控</div>
@@ -2155,7 +2163,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
           </div>
         </div>
 
-        <div class="h-44 p-3 rounded-xl bg-black/90 border border-slate-900 font-mono text-xs overflow-y-auto space-y-1 text-gray-300">
+        <div tabindex="0" role="region" aria-label="可滚动内容" class="h-44 p-3 rounded-xl bg-black/90 border border-slate-900 font-mono text-xs overflow-y-auto space-y-1 text-gray-300">
           <div v-if="darkEnergyTerminalLogs.length === 0" class="text-gray-600 italic">
             [终端待命中] 点击“启动五阶段星系暗能量膨胀推演”以解算宇宙常数度规、快子负能量与卡拉比-丘超弦共振...
           </div>
@@ -2224,7 +2232,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
         </div>
       </div>
 
-      <pre class="p-4 rounded-xl bg-slate-950 text-xs font-mono text-emerald-300 overflow-x-auto leading-relaxed border border-slate-900 max-h-56 custom-scrollbar"><code v-if="activeCelestialGodotTab === 'gravity'">{{ godotCodeText }}</code><code v-else-if="activeCelestialGodotTab === 'singularity'">{{ godotSingularityCodeText }}</code><code v-else-if="activeCelestialGodotTab === 'tidal_inversion'">{{ godotTidalInversionCodeText }}</code><code v-else>{{ godotDarkEnergyCodeText }}</code></pre>
+      <pre tabindex="0" role="region" aria-label="图表或源码" class="p-4 rounded-xl bg-slate-950 text-xs font-mono text-emerald-300 overflow-x-auto leading-relaxed border border-slate-900 max-h-56 custom-scrollbar"><code v-if="activeCelestialGodotTab === 'gravity'">{{ godotCodeText }}</code><code v-else-if="activeCelestialGodotTab === 'singularity'">{{ godotSingularityCodeText }}</code><code v-else-if="activeCelestialGodotTab === 'tidal_inversion'">{{ godotTidalInversionCodeText }}</code><code v-else>{{ godotDarkEnergyCodeText }}</code></pre>
     </div>
 
     <!-- 太古天体黑洞奇点、以太引力波共鸣与终焉时空反应堆工坊 (v2.2.316 重磅实装) -->
@@ -2398,7 +2406,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
           border-radius="4px"
         />
 
-        <div class="h-32 bg-slate-900/90 rounded-lg p-3 font-mono text-xs overflow-y-auto space-y-1 text-gray-300 border border-slate-800/80">
+        <div tabindex="0" role="region" aria-label="可滚动内容" class="h-32 bg-slate-900/90 rounded-lg p-3 font-mono text-xs overflow-y-auto space-y-1 text-gray-300 border border-slate-800/80">
           <div v-for="(log, idx) in singularityLogs" :key="idx" class="flex items-start gap-2">
             <span class="text-gray-500 shrink-0">[{{ log.time }}]</span>
             <span :class="log.color">{{ log.text }}</span>
@@ -2419,9 +2427,9 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
 
       <!-- Godot 4.6 LTS 源码展台 (3 Tabs) -->
       <div class="space-y-3 bg-slate-950/70 p-4 sm:p-5 rounded-xl border border-slate-800">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+        <div class="celestial-astro-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
               <span class="text-[10px] font-mono bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded border border-purple-500/30">
                 GODOT 4.6 LTS ASTROPHYSICS
               </span>
@@ -2450,7 +2458,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
             </n-button>
           </div>
         </div>
-        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-purple-300 overflow-x-auto leading-relaxed max-h-[420px]">{{ currentSingularityCode }}</pre>
+        <pre tabindex="0" role="region" aria-label="图表或源码" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-purple-300 overflow-x-auto leading-relaxed max-h-[420px]">{{ currentSingularityCode }}</pre>
       </div>
     </div>
 
@@ -2654,7 +2662,7 @@ func check_party_defeat_under_control(party_status: Array[Dictionary]) -&gt; boo
           </div>
         </div>
 
-        <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
+        <div tabindex="0" role="region" aria-label="可滚动内容" class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
           <pre><code>{{ currentSlingshotScriptCode }}</code></pre>
         </div>
       </div>
@@ -2744,7 +2752,57 @@ function solBreakMimic() {
 function solReset() {
   solForm.value = 1; solTurn.value = 1; solActions.value = 0; solEnthralled.value = false; solOthersDown.value = false; solMimicMsg.value = ''; solLog.value = []
 }
-import { ref, computed, watch, onUnmounted } from 'vue'
+import { nextTick, ref, computed, watch, onUnmounted } from 'vue'
+
+let viewDisposed = false
+const viewTimeouts = new Set<ReturnType<typeof setTimeout>>()
+const viewIntervals = new Set<ReturnType<typeof setInterval>>()
+const scheduleViewTimeout = (fn: () => void, ms: number) => {
+  if (viewDisposed) return null
+  const id = setTimeout(() => {
+    viewTimeouts.delete(id)
+    if (!viewDisposed) fn()
+  }, ms)
+  viewTimeouts.add(id)
+  return id
+}
+const scheduleViewInterval = (fn: () => void, ms: number) => {
+  if (viewDisposed) return null
+  const id = setInterval(() => {
+    if (viewDisposed) {
+      clearInterval(id)
+      viewIntervals.delete(id)
+      return
+    }
+    fn()
+  }, ms)
+  viewIntervals.add(id)
+  return id
+}
+const clearViewInterval = (id: ReturnType<typeof setInterval> | null) => {
+  if (id !== null) {
+    clearInterval(id)
+    viewIntervals.delete(id)
+  }
+}
+let copyFeedbackTimer: ReturnType<typeof setTimeout> | null = null
+const resetCopyFeedbackLater = (fn: () => void) => {
+  if (copyFeedbackTimer !== null) {
+    clearTimeout(copyFeedbackTimer)
+    viewTimeouts.delete(copyFeedbackTimer)
+  }
+  copyFeedbackTimer = scheduleViewTimeout(() => {
+    copyFeedbackTimer = null
+    fn()
+  }, 3000)
+}
+onUnmounted(() => {
+  viewDisposed = true
+  viewTimeouts.forEach(id => clearTimeout(id))
+  viewTimeouts.clear()
+  viewIntervals.forEach(id => clearInterval(id))
+  viewIntervals.clear()
+})
 import { useMessage } from 'naive-ui'
 import { voidStages, solarPlanets, fiveElements, type VoidStage } from '../config/celestialConfig'
 import { voidCastleBossesList, voidCastleSolBoss } from '../config/voidCastleBossesConfig'
@@ -2995,9 +3053,7 @@ const copyGodotCode = async () => {
     await navigator.clipboard.writeText(textToCopy)
     copiedCode.value = true
     message.success(`已复制 ${fileName} 核心实机代码！`)
-    setTimeout(() => {
-      copiedCode.value = false
-    }, 3000)
+    resetCopyFeedbackLater(() => { copiedCode.value = false })
   } catch {
     message.error('复制失败，请手动选取复制')
   }
@@ -3780,25 +3836,25 @@ function runDarkEnergySimulation() {
   darkEnergySimStage.value = 1
   appendDarkEnergyLog('▶ 启动五阶段星系暗能量膨胀推演...', 'text-rose-400 font-bold')
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     darkEnergySimStage.value = 2
     appendDarkEnergyLog(`[阶段 1/5] 载入演化相【${currentCosmicRegimeObj.value.name}】，常数密度: ${cosmologicalConstantLambda.value.toFixed(2)} Λ，势能: ${tachyonFieldPotential.value} GeV`, 'text-cyan-300')
 
-    setTimeout(() => {
+    scheduleViewTimeout(() => {
       darkEnergySimStage.value = 3
       appendDarkEnergyLog(`[阶段 2/5] 校验 ${superstringDimensions.value} 维超弦紧致化，哈勃膨胀速率解算为: ${calculatedCosmicExpansionRate.value}`, 'text-amber-300')
 
-      setTimeout(() => {
+      scheduleViewTimeout(() => {
         darkEnergySimStage.value = 4
         const causalityText = causalityProtectionField.value ? '严格时序保护建立' : '未开启'
         const shieldText = higgsMetastabilityShield.value ? '希格斯锁相(+20% 安全)' : '常规'
         appendDarkEnergyLog(`[阶段 3/5] 因果保护[${causalityText}]，真空安全阻尼[${shieldText}]`, 'text-purple-300')
 
-        setTimeout(() => {
+        scheduleViewTimeout(() => {
           darkEnergySimStage.value = 5
           appendDarkEnergyLog(`[阶段 4/5] 快子负能量流密度: ${calculatedNegativeEnergyDensity.value}，真空相变安全度: ${calculatedQuantumVacuumSafety.value}`, 'text-emerald-300')
 
-          setTimeout(() => {
+          scheduleViewTimeout(() => {
             isDarkEnergySimulating.value = false
             darkEnergySimFinished.value = true
             appendDarkEnergyLog(`✓ [阶段 5/5] 暗能量膨胀解算圆满完成！因果状态: ${calculatedCausalityPreservation.value}，生成离线宇宙学凭据`, 'text-emerald-400 font-bold')
@@ -4023,7 +4079,7 @@ const runSingularitySimulation = () => {
     { time: new Date().toLocaleTimeString(), text: `[Curvature] 扭曲曲率半径锁定 ${curvatureRadius.value} AU，视界时间流速减缓生效`, color: 'text-purple-400' }
   ]
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     singularitySimStage.value = 2
     singularitySimProgress.value = 40
     singularitySimStageName.value = '奇点以太密度压缩与反物质对冲中和'
@@ -4034,7 +4090,7 @@ const runSingularitySimulation = () => {
     })
   }, 400)
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     singularitySimStage.value = 3
     singularitySimProgress.value = 65
     singularitySimStageName.value = '霍金辐射逆流汲取与能量过载输出'
@@ -4045,7 +4101,7 @@ const runSingularitySimulation = () => {
     })
   }, 800)
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     singularitySimStage.value = 4
     singularitySimProgress.value = 85
     singularitySimStageName.value = '引力波共振干涉检测与稳态封板'
@@ -4056,7 +4112,7 @@ const runSingularitySimulation = () => {
     })
   }, 1200)
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     singularitySimStage.value = 5
     singularitySimProgress.value = 100
     singularitySimStageName.value = '推演闭环完成，反应堆证书已签发'
@@ -4300,11 +4356,11 @@ const runSlingshotSimulation = () => {
   isSimulatingSlingshot.value = true
   currentSlingshotSimStage.value = 0
 
-  const interval = setInterval(() => {
+  const interval = scheduleViewInterval(() => {
     if (currentSlingshotSimStage.value < slingshotStages.length - 1) {
       currentSlingshotSimStage.value++
     } else {
-      clearInterval(interval)
+      clearViewInterval(interval)
       isSimulatingSlingshot.value = false
       if (message) {
         message.success(`【引力弹弓沙盘】推演成功！超光速折跃速度达：${calculatedSlingshotMetrics.value.warpVelocityC}`)
@@ -4469,6 +4525,13 @@ const filteredVoid23Bosses = computed(() => {
     )
   })
 })
+
+const resetVoid23Filters = async () => {
+  selectedVoid23Stage.value = 'all'
+  void23Filter.value = ''
+  await nextTick()
+  document.getElementById('celestial-void23-filter')?.focus()
+}
 
 </script>
 
@@ -4647,4 +4710,143 @@ input:focus-visible,
     outline-color: #1d4ed8;
   }
 }
+
+/* 统一键盘焦点环 */
+.celestial-page :is(a, button, [role="button"], [role="tab"], input, select, textarea, summary, [tabindex="0"]):focus-visible,
+.celestial-page :deep(.n-button:focus-visible) {
+  outline: 3px solid #22d3ee;
+  outline-offset: 2px;
+}
+.celestial-page :is(pre, [class~="overflow-x-auto"], [class~="overflow-y-auto"], [class~="overflow-auto"])[tabindex="0"]:focus-visible {
+  outline-offset: -3px;
+}
+@media (prefers-color-scheme: light) {
+  .celestial-page :is(a, button, [role="button"], [role="tab"], input, select, textarea, summary, [tabindex="0"]):focus-visible,
+  .celestial-page :deep(.n-button:focus-visible) {
+    outline-color: #1d4ed8;
+  }
+  .celestial-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover),
+  .celestial-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover :is(.n-button__content, .n-button__icon, .n-button__icon *)) {
+    color: #451a03 !important;
+    -webkit-text-fill-color: #451a03 !important;
+  }
+}
+
+/* 窄屏与平板：允许长文本折行、网格与弹性子项收缩，滚动限制在局部容器内 */
+@media (max-width: 1279px) {
+  .celestial-page :is(.grid, .flex) > :is(div, section, article, nav, p) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .celestial-page :is(h1, h2, h3, h4, p, td, th) {
+    overflow-wrap: anywhere;
+  }
+  .celestial-page :deep(.n-card) {
+    min-width: 0;
+  }
+  .celestial-page :deep(.n-card-header__main),
+  .celestial-page :deep(.n-card-content) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .celestial-page :deep(.n-tag) {
+    max-width: 100%;
+    height: auto;
+    min-height: 20px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    white-space: normal;
+  }
+  .celestial-page :deep(.n-tag.n-tag--round) {
+    border-radius: 12px;
+  }
+  .celestial-page :deep(.n-tag .n-tag__content) {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    overflow: visible;
+    line-height: 1.35;
+  }
+  .celestial-page :deep(.n-button) {
+    max-width: 100%;
+    height: auto;
+    min-height: 22px;
+  }
+  .celestial-page :deep(.n-button .n-button__content) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  .celestial-page :is([class~="overflow-x-auto"], [class~="overflow-y-auto"], [class~="overflow-auto"], pre) {
+    max-width: 100%;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+  }
+  .celestial-page :is(input, select, textarea) {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .celestial-page,
+  .celestial-page *,
+  .celestial-page *::before,
+  .celestial-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 移动端及窄桌面源码展台、奇点逆转操作区 */
+@media (max-width: 1279px) {
+  .celestial-page .celestial-inversion-actions {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .celestial-page .celestial-inversion-actions > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .celestial-page .celestial-src-head,
+  .celestial-page .celestial-astro-src-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .celestial-page .celestial-src-head > div,
+  .celestial-page .celestial-astro-src-head > div {
+    max-width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+  .celestial-page .src-tabs-strip {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+  }
+  .celestial-page .src-tabs-strip > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .celestial-page .src-tabs-strip:deep(.n-radio-button) {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+/* 暗色模式：半透明辅助文字提高可读性；不使用 !important 以保留亮色主题与既有专用样式 */
+@media (prefers-color-scheme: dark) {
+  .celestial-page [class~="text-amber-300/90"] {
+    color: #fde68a;
+  }
+  .celestial-page [class~="text-purple-300/80"],
+  .celestial-page [class~="text-purple-400/90"] {
+    color: #e9d5ff;
+  }
+}
+
 </style>

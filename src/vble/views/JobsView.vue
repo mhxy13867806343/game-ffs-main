@@ -212,7 +212,7 @@
             <div class="font-bold text-amber-200">VOL.04 §8 熟练度 (AP) 与职业等级表（原文照录）</div>
             <div class="text-gray-300">战斗胜利后，队伍中每名存活角色获得该场战斗的 AP，计入当前职业的熟练度。</div>
             <div class="font-bold text-cyan-100 text-[11px]">8.1 AP 获取规则</div>
-            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
               <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">来源</th><th class="py-1 pr-2">AP</th></tr></thead>
               <tbody>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">普通杂兵战</td><td class="py-1 pr-2">1 ~ 3（按区域档位）</td></tr>
@@ -222,7 +222,7 @@
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">战斗不能（K.O.）的角色</td><td class="py-1 pr-2">0</td></tr>
               </tbody></table></div>
             <div class="font-bold text-cyan-100 text-[11px]">8.2 职业等级阈值（标准职业）</div>
-            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
               <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">职业等级</th><th class="py-1 pr-2">累计 AP</th><th class="py-1 pr-2">本级解锁</th></tr></thead>
               <tbody>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">Lv 1</td><td class="py-1 pr-2">0</td><td class="py-1 pr-2">本职固定指令</td></tr>
@@ -342,7 +342,7 @@
           <div class="p-2.5 rounded-lg bg-slate-950/85 border border-fuchsia-500/30 space-y-1.5 text-[11px] lg:col-span-2" data-vol04-fusion>
             <div class="font-bold text-fuchsia-200">§3 跨职业融合技全谱系（原文展示）</div>
             <div class="text-gray-300">当特定职业达到指定等级并在战斗中同时触发特定技能时，将自动觉醒终极融合技：</div>
-            <div class="overflow-x-auto max-h-64 overflow-y-auto">
+            <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto max-h-64 overflow-y-auto">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-fuchsia-200 border-b border-slate-700 sticky top-0 bg-slate-950">
@@ -455,7 +455,7 @@
             <div class="text-amber-200/90 text-[10px]">口径差异待裁定：§1 标题「48 类」与站点 jobsConfig.ts 实际 21 职（注释「26 大」）未统一；本卡按站点表展示，UI 不出现「48 职业」字样。</div>
             <div class="text-amber-100/90 text-[11px]" data-vol04-job-count-note-original><strong>⚠️ 口径差异待裁定</strong>：本卷 §1 标题写「48 类职业」，门户站点数据源 src/vble/config/jobsConfig.ts 当前实际录入 <strong>21 个职业</strong>（文件头注释写「26 大」）。下表以站点数据源为准列出；§1 拓扑图中的圣骑士、暗黑骑士、吟游诗人、学者、回忆士等尚未进入数据源。在策划裁定统一口径前，UI 文案不得出现「48 职业」字样。</div>
             <div class="text-[10px] text-gray-500">上一行为 VOL.04 §7 口径差异说明原文照录；「48 对 21」仍待裁定，照录不表示已裁定。</div>
-            <div class="overflow-x-auto">
+            <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-indigo-200 border-b border-slate-700">
@@ -487,7 +487,7 @@
           </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs lg:col-span-2" data-vol04-acceptance>
             <div class="font-bold text-lime-300 text-sm">✅ VOL.04 §10 验收标准（原文展示）</div>
-            <div class="overflow-x-auto">
+            <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-lime-200 border-b border-slate-700">
@@ -573,7 +573,7 @@
             <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/JobsView.vue（vol04CrystalBatches / vol04ApThresholds / simJobLevelResult / simInheritedMaxBonus）</li>
           </ul>
           <div class="font-bold text-cyan-100 text-[11px]">14.1 已实现（官网推演）</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§7 六批 1+6+5+4+4+1=21 与站点 id</td><td class="py-1 pr-2">列出与 jobsConfig.ts / §7 相同的 21 个 id，并给出累计 1 / 7 / 12 / 16 / 20 / 21</td><td class="py-1 pr-2">静态对照表，没有「获得一块水晶后可选职业数递增」的逐步解锁操作，故不能当成已完成 JOB-AC-01 引擎验收。现于职业页按 §2 / §7 / §8.1 原文加槽位与终极特技、水晶批次 21 职表与 AP 获取档位说明；并现于批次页签下方加逐步解锁推演：按风、水、火、土依次「获得水晶」，可选职业数 1 → 7 → 12 → 16 → 20，本次递增 6 / 5 / 4 / 4；跳序或重复获得不解锁。模仿士为特殊批次，单独按钮，不计入四水晶递增。仍不能当成引擎验收</td></tr>
@@ -587,7 +587,7 @@
           </table></div>
           <div class="text-gray-300 leading-relaxed">同页还有更早的「三十职业」「二十八大职业」等其它工坊，<strong class="text-gray-100">不属于</strong>本条 §7 对照，也不得用来裁定职业总数。</div>
           <div class="font-bold text-cyan-100 text-[11px]">14.2 未纳入或不得误读</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">把 21 职写成已裁定的全量职业数</td><td class="py-1 pr-2">§7</td><td class="py-1 pr-2">禁止。文件头「26 大」、§1「48 类」与站点 21 职的差异仍待裁定；现于职业页 §1 职业进阶拓扑摘要卡内按 §1 原文照录职业进阶分支与转职拓扑图的 mermaid 源码，不裁定职业总数</td></tr>
@@ -596,7 +596,7 @@
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">14.3 门户推演验收对照</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网职业页推演台）</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">JOB-PORTAL-09</td><td class="py-1 pr-2">JOB-AC-02 四个测试点等级正确</td><td class="py-1 pr-2">累计 AP 为 9 / 10 / 399 / 400 时，分别显示 Lv 1 / 2 / 7 / 8（400 为 ★MASTER）</td></tr>
@@ -709,6 +709,11 @@
         </button>
       </div>
 
+      <div v-if="selectedCrystal !== 'all'" class="flex flex-wrap items-center justify-center gap-2 text-xs text-gray-300">
+        <span role="status" aria-live="polite">当前匹配 {{ filteredJobs.length }} / {{ jobsList.length }} 个职业</span>
+        <button type="button" class="px-2.5 py-1 rounded-lg text-xs border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="selectedCrystal = 'all'">清除水晶筛选</button>
+      </div>
+
       <!-- 职业网格卡片 -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <n-card
@@ -718,7 +723,7 @@
           class="border border-slate-700/60 bg-[#121626]/90 rounded-xl"
         >
           <template #header>
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-base font-bold text-amber-300">{{ job.name }}</span>
               <n-tag size="tiny" :type="getCrystalTag(job.crystal)">
                 {{ job.crystalName }}
@@ -767,7 +772,7 @@
             <div
               class="p-2.5 bg-amber-950/20 border border-amber-500/30 rounded text-amber-200 space-y-1"
             >
-              <div class="font-bold flex items-center justify-between text-[11px] text-amber-300">
+              <div class="font-bold flex flex-wrap items-center justify-between gap-1 text-[11px] text-amber-300">
                 <span class="flex items-center gap-1">
                   <span>🎯</span>
                   <span>峰值属性继承与精通预览 (JobMasteryPeak):</span>
@@ -881,6 +886,11 @@
             </div>
           </template>
         </n-card>
+      </div>
+
+      <div v-if="filteredJobs.length === 0" role="status" class="text-center py-8 rounded-xl border border-slate-800 bg-slate-900 text-sm text-gray-300 space-y-2">
+        <p>当前水晶分类下暂无匹配的职业。</p>
+        <button type="button" class="px-2.5 py-1 rounded-lg text-xs border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="selectedCrystal = 'all'">查看全部职业</button>
       </div>
 
       <!-- 列表分页导航 (响应式与每页尺寸调节) -->
@@ -1586,7 +1596,7 @@ static func resolve_battle_commands(hero: HeroData) -> Array[BattleAction]:
             <!-- 角色履历微调描述 -->
             <div class="p-2.5 bg-black/40 rounded border border-slate-800 text-xs text-gray-400 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
               <span>{{ currentMasterHero.name }}：{{ currentMasterHero.description }}</span>
-              <span class="font-mono text-[11px] text-cyan-400 shrink-0">
+              <span class="font-mono text-[11px] text-cyan-400 min-w-0 max-w-full break-words">
                 初始{{ freelancerPeakStatDefs.length }}维: {{ freelancerPeakStatDefs.map(s => s.short + currentMasterHero.baseStats[s.key]).join(' / ') }}
               </span>
             </div>
@@ -1781,7 +1791,7 @@ static func resolve_battle_commands(hero: HeroData) -> Array[BattleAction]:
             <div v-if="activeInheritedPassives.length === 0" class="p-6 text-center text-xs text-gray-500 bg-slate-950/50 rounded-lg border border-dashed border-slate-800">
               当前尚未精通具备固有被动特性的职业。请在上方面板勾选精通或直接点击【全职大满贯】。
             </div>
-            <div v-else class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto custom-scrollbar pr-1">
+            <div tabindex="0" role="region" aria-label="可滚动内容" v-else class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto custom-scrollbar pr-1">
               <div
                 v-for="p in activeInheritedPassives"
                 :key="p.name"
@@ -1896,7 +1906,7 @@ static func resolve_battle_commands(hero: HeroData) -> Array[BattleAction]:
               />
 
               <!-- 推演结果看板 -->
-              <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="jobs-farm-results grid grid-cols-3 gap-2 text-center">
                 <div class="p-2 rounded bg-slate-950 border border-slate-800">
                   <div class="text-[10px] text-gray-400">预估战斗总场次</div>
                   <div class="text-base font-bold font-mono text-cyan-400">
@@ -2059,7 +2069,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
               </div>
 
               <!-- 英雄选择 -->
-              <div role="group" aria-label="进阶转生英雄" class="grid grid-cols-4 gap-2">
+              <div role="group" aria-label="进阶转生英雄" class="jobs-hero-grid grid grid-cols-4 gap-2">
                 <button :aria-pressed="selectedTranscendenceHeroId === hero.id"
                   v-for="hero in transcendenceHeroesList"
                   :key="hero.id"
@@ -2138,8 +2148,8 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                   : 'bg-slate-950 border-slate-800 opacity-60 hover:opacity-90'"
                 @click="toggleNode(node.id)"
               >
-                <div class="flex items-center justify-between">
-                  <div class="flex items-center gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
                     <span class="text-base">{{ node.icon }}</span>
                     <div>
                       <div class="text-xs font-bold" :class="node.unlocked ? 'text-purple-300' : 'text-gray-400'">
@@ -2212,7 +2222,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
               </div>
 
               <!-- 演练输出战报 -->
-              <div class="p-2.5 rounded bg-slate-950/80 border border-slate-800 text-[10px] space-y-1 max-h-24 overflow-y-auto font-mono text-gray-300">
+              <div tabindex="0" role="region" aria-label="可滚动内容" class="p-2.5 rounded bg-slate-950/80 border border-slate-800 text-[10px] space-y-1 max-h-24 overflow-y-auto font-mono text-gray-300">
                 <div v-for="(log, idx) in secretArtLogs" :key="idx" class="flex items-start gap-1">
                   <span class="text-purple-400 shrink-0">•</span>
                   <span>{{ log }}</span>
@@ -2408,7 +2418,7 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
                 </span>
                 <span class="text-[10px] text-gray-500">拓扑状态: 同步完成</span>
               </div>
-              <div class="space-y-1 text-[11px] text-gray-300 max-h-28 overflow-y-auto custom-scrollbar">
+              <div tabindex="0" role="region" aria-label="可滚动内容" class="space-y-1 text-[11px] text-gray-300 max-h-28 overflow-y-auto custom-scrollbar">
                 <div v-for="(log, idx) in hyperSimLogs" :key="idx" class="flex items-start gap-1.5">
                   <span class="text-cyan-400 select-none">&gt;</span>
                   <span :class="log.includes('完成') || log.includes('成功') || log.includes('突破') ? 'text-emerald-400' : 'text-gray-300'">{{ log }}</span>
@@ -3038,7 +3048,57 @@ static func resolve_inherited_passives(mastered_jobs: Array[JobProfile]) -> Arra
 <script setup lang="ts">
 import { vControlId } from '@/vble/utils/controlId'
 import { vControlLabel } from '@/vble/utils/controlLabel'
-import { ref, computed } from 'vue'
+import { onUnmounted, ref, computed } from 'vue'
+
+let viewDisposed = false
+const viewTimeouts = new Set<ReturnType<typeof setTimeout>>()
+const viewIntervals = new Set<ReturnType<typeof setInterval>>()
+const scheduleViewTimeout = (fn: () => void, ms: number) => {
+  if (viewDisposed) return null
+  const id = setTimeout(() => {
+    viewTimeouts.delete(id)
+    if (!viewDisposed) fn()
+  }, ms)
+  viewTimeouts.add(id)
+  return id
+}
+const scheduleViewInterval = (fn: () => void, ms: number) => {
+  if (viewDisposed) return null
+  const id = setInterval(() => {
+    if (viewDisposed) {
+      clearInterval(id)
+      viewIntervals.delete(id)
+      return
+    }
+    fn()
+  }, ms)
+  viewIntervals.add(id)
+  return id
+}
+const clearViewInterval = (id: ReturnType<typeof setInterval> | null) => {
+  if (id !== null) {
+    clearInterval(id)
+    viewIntervals.delete(id)
+  }
+}
+let copyFeedbackTimer: ReturnType<typeof setTimeout> | null = null
+const resetCopyFeedbackLater = (fn: () => void) => {
+  if (copyFeedbackTimer !== null) {
+    clearTimeout(copyFeedbackTimer)
+    viewTimeouts.delete(copyFeedbackTimer)
+  }
+  copyFeedbackTimer = scheduleViewTimeout(() => {
+    copyFeedbackTimer = null
+    fn()
+  }, 3000)
+}
+onUnmounted(() => {
+  viewDisposed = true
+  viewTimeouts.forEach(id => clearTimeout(id))
+  viewTimeouts.clear()
+  viewIntervals.forEach(id => clearInterval(id))
+  viewIntervals.clear()
+})
 import type { Directive } from 'vue'
 import { useMessage } from 'naive-ui'
 import { jobsList } from '../config/jobsConfig'
@@ -4590,9 +4650,7 @@ const copyTranscendenceCode = async () => {
     await navigator.clipboard.writeText(godotTransCodeText)
     copiedTransCode.value = true
     message.success('job_transcendence_resolver.gd 源码已复制到剪贴板！')
-    setTimeout(() => {
-      copiedTransCode.value = false
-    }, 3000)
+    resetCopyFeedbackLater(() => { copiedTransCode.value = false })
   } catch {
     message.error('复制失败，请手动选取复制')
   }
@@ -4698,19 +4756,19 @@ const runHyperMasterySimulation = () => {
   isSimulatingHyperMastery.value = true
   hyperSimLogs.value = ['[0.00s] 调谐命座星核共鸣能级至 ' + astralEnergyLevel.value + ' AU...']
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     hyperSimLogs.value.unshift(`[0.45s] 解锁 ${unlockedNodes.value}/12 处命座星环节点，转化率 ${statConversionRatio.value}%`)
   }, 450)
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     hyperSimLogs.value.unshift(`[0.90s] ${destinyCapUnlock.value ? '解除 255 宿命属性封顶' : '保持常规属性封顶'}，觉醒属性总和突破至 ${calculatedTotalAwakenedStats.value.toLocaleString()}`)
   }, 900)
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     hyperSimLogs.value.unshift(`[1.35s] 激活双手互搏双持武器战技【${currentConstellation.value.secretArt}】，最终倍率 ${calculatedSkillMultiplier.value}x`)
   }, 1350)
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     hyperSimLogs.value.unshift(`[1.80s] 命座觉醒推演完成！极速冷却 -${calculatedCdrReduction.value}% CDR，综合星图评阶【${calculatedConstellationTier.value}】`)
     isSimulatingHyperMastery.value = false
     if (message) message.success('太古职业命座星图推演完成，潜能已全面觉醒！')
@@ -4992,22 +5050,22 @@ const runPioneerSimulation = () => {
   pioneerSimStep.value = 1
   pioneerSimCurrentLog.value = '阶段 1/5: 扫描已收录职业水晶烙印，解构初阶与进阶技能树...'
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     pioneerSimStep.value = 2
     pioneerSimCurrentLog.value = '阶段 2/5: 注入以太共鸣催化剂，构建光暗双轨觉醒分支拓扑...'
   }, 400)
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     pioneerSimStep.value = 3
     pioneerSimCurrentLog.value = '阶段 3/5: 加载天梯极意流转协议，挂载全被动无损贯通中介...'
   }, 800)
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     pioneerSimStep.value = 4
     pioneerSimCurrentLog.value = '阶段 4/5: 激活伤害天花板破限器，对齐 Godot 4.6 LTS 运行时帧率...'
   }, 1200)
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     pioneerSimStep.value = 5
     pioneerSimCurrentLog.value = '阶段 5/5: 生成万能先驱者觉醒方案证书，锁定实机运行时参数！'
     isSimulatingPioneer.value = false
@@ -5254,11 +5312,11 @@ const runCrystalRebirthSimulation = () => {
   isSimulatingCrystalRebirth.value = true
   currentRebirthSimStage.value = 0
 
-  const interval = setInterval(() => {
+  const interval = scheduleViewInterval(() => {
     if (currentRebirthSimStage.value < crystalRebirthStages.length - 1) {
       currentRebirthSimStage.value++
     } else {
-      clearInterval(interval)
+      clearViewInterval(interval)
       isSimulatingCrystalRebirth.value = false
       if (message) {
         message.success(`【水晶转生沙盘】推演成功！综合转生战力评级：${calculatedRebirthMetrics.value.compositeJobPowerRating}`)
@@ -5804,5 +5862,193 @@ pre {
 .jobs-page .jobs-transcendence-node.opacity-60 {
   opacity: 1;
 }
+
+/* 统一键盘焦点环 */
+.jobs-page :is(a, button, [role="button"], [role="tab"], input, select, textarea, summary, [tabindex="0"]):focus-visible,
+.jobs-page :deep(.n-button:focus-visible) {
+  outline: 3px solid #22d3ee;
+  outline-offset: 2px;
+}
+.jobs-page :is(pre, [class~="overflow-x-auto"], [class~="overflow-y-auto"], [class~="overflow-auto"])[tabindex="0"]:focus-visible {
+  outline-offset: -3px;
+}
+@media (prefers-color-scheme: light) {
+  .jobs-page :is(a, button, [role="button"], [role="tab"], input, select, textarea, summary, [tabindex="0"]):focus-visible,
+  .jobs-page :deep(.n-button:focus-visible) {
+    outline-color: #1d4ed8;
+  }
+  .jobs-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover),
+  .jobs-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover :is(.n-button__content, .n-button__icon, .n-button__icon *)) {
+    color: #451a03 !important;
+    -webkit-text-fill-color: #451a03 !important;
+  }
+}
+
+/* 窄屏与平板：允许长文本折行、网格与弹性子项收缩，滚动限制在局部容器内 */
+@media (max-width: 1279px) {
+  .jobs-page :is(.grid, .flex) > :is(div, section, article, nav, p) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .jobs-page :is(h1, h2, h3, h4, p, td, th) {
+    overflow-wrap: anywhere;
+  }
+  .jobs-page :deep(.n-card) {
+    min-width: 0;
+  }
+  .jobs-page :deep(.n-card-header__main),
+  .jobs-page :deep(.n-card-content) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .jobs-page :deep(.n-tag) {
+    max-width: 100%;
+    height: auto;
+    min-height: 20px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    white-space: normal;
+  }
+  .jobs-page :deep(.n-tag.n-tag--round) {
+    border-radius: 12px;
+  }
+  .jobs-page :deep(.n-tag .n-tag__content) {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    overflow: visible;
+    line-height: 1.35;
+  }
+  .jobs-page :deep(.n-button) {
+    max-width: 100%;
+    height: auto;
+    min-height: 22px;
+  }
+  .jobs-page :deep(.n-button .n-button__content) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  .jobs-page :is([class~="overflow-x-auto"], [class~="overflow-y-auto"], [class~="overflow-auto"], pre) {
+    max-width: 100%;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+  }
+  .jobs-page :is(input, select, textarea) {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jobs-page,
+  .jobs-page *,
+  .jobs-page *::before,
+  .jobs-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 职业页原先单行截断的说明改为完整折行显示 */
+.jobs-page [class~="truncate"] {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 639px) {
+  .jobs-page .jobs-hero-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jobs-hero-grid > button {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .jobs-page .jobs-farm-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jobs-farm-results > div:last-child:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 640px) and (max-width: 1279px) {
+  .jobs-freelancer-src-tabs {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+  }
+  .jobs-freelancer-src-tabs > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .jobs-rebirth-src-tabs {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .jobs-rebirth-src-strip {
+    display: inline-flex;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .jobs-page :deep(.n-pagination) {
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 4px;
+    row-gap: 6px;
+    max-width: 100%;
+  }
+  .jobs-page :deep(.n-pagination > *) {
+    margin-left: 0;
+    max-width: 100%;
+  }
+  .jobs-page :deep(.n-pagination > .n-pagination-prefix) {
+    flex: 1 0 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .jobs-page [class~="hover:text-gray-200"]:hover {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .jobs-pagination-control:focus-visible {
+    outline-color: #1d4ed8;
+  }
+}
+
+/* 暗色模式：半透明辅助文字提高可读性；不使用 !important 以保留亮色主题与既有专用样式 */
+@media (prefers-color-scheme: dark) {
+  .jobs-page [class~="text-amber-200/90"],
+  .jobs-page [class~="text-amber-400/80"],
+  .jobs-page [class~="text-amber-400/90"] {
+    color: #fde68a;
+  }
+  .jobs-page [class~="text-cyan-200/80"],
+  .jobs-page [class~="text-cyan-300/80"],
+  .jobs-page [class~="text-cyan-400/80"] {
+    color: #a5f3fc;
+  }
+  .jobs-page [class~="text-emerald-400/80"] {
+    color: #a7f3d0;
+  }
+  .jobs-page [class~="text-purple-300/90"],
+  .jobs-page [class~="text-purple-400/80"] {
+    color: #e9d5ff;
+  }
+}
+
 </style>
 
