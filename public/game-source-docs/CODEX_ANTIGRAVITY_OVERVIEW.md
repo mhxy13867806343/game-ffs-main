@@ -1,4 +1,4 @@
-# Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 21:13 上海时间）
+# Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 21:26 上海时间）
 
 本页根据用户 Mac 上的游戏仓库 `godot-2d-turn-based` 只读核对整理。所有分支名、提交号、文件名与数字均取自该仓库的 git 记录和文档原文；本页不补充原文没有的数值。原仓库未被修改。
 
@@ -16,9 +16,9 @@
 | 项目 | 记录 |
 |---|---|
 | 分支 | `codex/exploration-20270102`（独立工作树 `~/.codex/worktrees/explore-0102/godot-2d-turn-based`） |
-| 最新提交 | `c3bd599bc`，2027-01-02 21:13:20 +0800，「为灰釉窑练习计算最少撤回步数并覆盖全部合法调火序列」 |
+| 最新提交 | `7e4e184cc`，2027-01-02 21:25:36 +0800，「为独立方位图增加按需开启的六条支线回访预览」 |
 | 基线 | `cab28a514`（桌面当前分支 `antigravity/starlight-academy-20261215` 的顶端） |
-| 改动文件 | 新增 `docs/EXPLORATION_0102.md`、`tools/exploration_0102/challenge.gd`、`tools/exploration_0102/run.sh`、`tools/exploration_0102/site_map.gd`、`tools/exploration_0102/kiln_check.gd`；`docs/PROJECT_SCHEDULE.md` 末尾追加 1 行 |
+| 改动文件 | 新增 `docs/EXPLORATION_0102.md`、`tools/exploration_0102/challenge.gd`、`tools/exploration_0102/run.sh`、`tools/exploration_0102/site_map.gd`、`tools/exploration_0102/kiln_check.gd`、`tools/exploration_0102/survey_check.gd`、`tools/exploration_0102/water_check.gd`、`tools/exploration_0102/water_hint.gd`；`docs/PROJECT_SCHEDULE.md` 末尾追加 1 行 |
 | 约束 | 原文：「仅在 codex/exploration-20270102 工作，不合并、不推送。」「单线程每 3 分钟更新，上海时间 01-03 00:00 停止。」 |
 
 本分支 2027-01-02 晚间提交：
@@ -32,6 +32,10 @@
 | `852637a49` | 21:07:25 | 补全三地试炼现场与返程指引并验证翻页保留试算 |
 | `6f75b2307` | 21:10:33 | 为三地试炼增加可切换的现场方位图和点位查询 |
 | `c3bd599bc` | 21:13:20 | 为灰釉窑练习计算最少撤回步数并覆盖全部合法调火序列 |
+| `e40af5fdf` | 21:16:27 | 在潮田练习提交后预览相邻两畦水量并验证全部分水组合 |
+| `8102747c3` | 21:19:14 | 按两旗距离修正雪尺坪方向提示并逐格验证读数 |
+| `da94734d5` | 21:22:28 | 允许在首关独立查阅三地现场方位和往返路线 |
+| `7e4e184cc` | 21:25:36 | 为独立方位图增加按需开启的六条支线回访预览 |
 
 `docs/EXPLORATION_0102.md` 各轮记录摘要（原文见源文档库）：
 
@@ -42,6 +46,10 @@
 - **21:07** H 或按钮依次切换入口、现场、返程和操作。现场按委托人、搭档、操作台、回访排列。返程区分支线南口、原地点落脚点与返回大陆的位置。翻页保留试算读数与历史。临时副本模拟支线错配、缺失 WORLD_RETURN、坐标非数字，三项均报出对应地图并以 1 退出。下一步：增加可切换的现场方位图。
 - **21:10** M 或「地图」查看三地现场方位。按 1–4 或点击查看委托人、搭档、操作台、南口的名称、位置与用途。M、Esc 或返回按钮关闭，恢复原焦点和试算。按坐标等比缩放，示意图不代表通行路径。Godot 无头和 480×520 Metal 窗口通过三图 12 个点位、键鼠开关、试算隔离及九关回归，逐张核对三图渲染无重叠。
 - **21:13** 灰釉窑在无法同时满足收火与累计受热时立即提示最少撤回步数，只在副本上用正式规则试算，允许继续操作，恢复可行后清除提示，越界和满轮达标分别提示。独立枚举每关 243 种五步组合（三关分别有 2、1、2 种解），Godot 对照检查共 333 条合法操作序列，无头与 Metal 480×520 回归通过。下一步：检查潮田相邻水闸的联动提示。
+- **21:16** 潮田未达标提交后显示第一处偏差、对应闸门、下一拨两畦的实际水量变化。满闸会提示该闸下次全给右畦。用试算副本预览，不自动操作，拨闸或撤回后旧提示清除。三关共 192 个分水局面逐个检查，按提示均能在 9 拨以内达标。
+- **21:19** 旧雪尺坪提示只看西旗，三关候选方向中有 12 个越界、28 个使目标更远。现按两旗距离差与和选一步，提交未命中才提示方向和下一格的两旗读数。从 75 个起点按界面文字用方向键共走 240 步。可用 `tools/exploration_0102/run.sh --check-window` 直接复现 480×520 窗口回归。
+- **21:22** 从首关按 M 即可查阅全部三地，点地点标签或按左右方括号切换，H 查看所选地点的入口、现场与返程，再按一次回到点位。切换只替换地图，关卡及复练权限保持原样。无头与 Metal 480×520 通过首关查三地、九页路线、首尾循环、鼠标返回点位、焦点与关卡恢复、九关回归。
+- **21:25** 地图按 V 打开结局预览，按 1 或 2 查看对应的回访提示、两位人物及操作台变化。Esc / V 回地图，切换地点自动隐藏，M 返回练习。文档写明未调用剧情或存档系统。无头与 Metal 小窗口覆盖六条分支、18 段内容、关闭隐藏和九关回归。
 
 运行方式（原文）：在独立工作树根目录运行 `tools/exploration_0102/run.sh`，可通过 GODOT 指定 Godot 4.6.3。启动时临时复制正式试算规则和工作坊配置，退出后移除临时项目。鼠标点选，按各关目标提交。练习不读取存档，不发放正式奖励。
 
@@ -49,7 +57,10 @@
 
 - 桌面当前分支 `antigravity/starlight-academy-20261215`，顶端 `cab28a514`（2026-12-31 09:22:37 +0800）：「chore(sync): integrate 2026-12-30 Gen-1 code, Codex 00-32 fixes, QoL/i18n/UI polish, and docs (exclude heavy PNG blobs & test scripts)」。
 - 2026-12-30 的整合波次记录在 `docs/ANTIGRAVITY_TO_CODEX_HANDOFF_2026-12-30.md`：上午 Waves 1–16（UI 皮肤、F9/F12 改键、退出泄漏清理、三语对齐、无损 PNG 优化等），下午段 Waves 17–25（AF1–AF10，分支 `antigravity/afternoon-20261230`，工具单测、皮肤/防闪烁/信号清理）。交接台账记载下午段无损 PNG 压缩 62,103,085 字节（约 62.10 MB），全天累计 90,660,866 字节（约 90.66 MB）。
-- 截至 21:13 核对，桌面工作区共有 35 个尚未提交的改动文件（377 行新增、23 行删除），包括 10 个 UI/战斗脚本（`cave_station_panel.gd`、`djinn_panel.gd`、`dungeon_step_panel.gd`、`dream_chapter.gd`、`snow_letter_panel.gd`、`partyMenu/team_equipment_panel.gd`、`textScroll/journey_card_panel.gd`、`coliseum/ai_tech_duel_panel.gd`、`coliseum/bp_exchange_panel.gd`、`scene/battle/battleScene/djinn_battle.gd`，主要接入 UI 皮肤配色、菜单与战斗音效）、23 个 `gdscripts/scene/world/*.gd` 世界探索脚本（新增 `_exit_tree()` 断开 `StoryManager.story_changed` 等信号清理）、`json/maps/exploration_audio.json`（探索音频映射补充，+45 行）以及 `docs/PROJECT_SCHEDULE.md` 追加的 2027-01-02 Codex 世界探索独立开发一行。`docs/EXPLORATION_0102.md` 写明 cave_station_panel、djinn_panel、dungeon_step_panel 是「桌面正在改」的文件，Codex 侧避开它们。这些改动尚未提交，因此没有提交号。
+- 截至 21:26 核对，桌面工作区共有 56 个尚未提交的改动文件（496 行新增、40 行删除），包括 10 个 UI/战斗脚本（`cave_station_panel.gd`、`djinn_panel.gd`、`dungeon_step_panel.gd`、`dream_chapter.gd`、`snow_letter_panel.gd`、`partyMenu/team_equipment_panel.gd`、`textScroll/journey_card_panel.gd`、`coliseum/ai_tech_duel_panel.gd`、`coliseum/bp_exchange_panel.gd`、`scene/battle/battleScene/djinn_battle.gd`，主要接入 UI 皮肤配色、菜单与战斗音效）、23 个 `gdscripts/scene/world/*.gd` 世界探索脚本（新增 `_exit_tree()` 断开 `StoryManager.story_changed` 等信号清理）、`json/maps/exploration_audio.json`（探索音频映射补充，+45 行）以及 `docs/PROJECT_SCHEDULE.md` 追加的 2027-01-02 Codex 世界探索独立开发一行。`docs/EXPLORATION_0102.md` 写明 cave_station_panel、djinn_panel、dungeon_step_panel 是「桌面正在改」的文件，Codex 侧避开它们。这些改动尚未提交，因此没有提交号。
+
+
+- 21:13 之后桌面又有未提交改动。`gdscripts/autoload/audio_manager.gd`（21:17:09）为 `mix_`、`fusion_`、`tech_`、`blue_` 前缀分别分发炼金调合、合体技、职业特技和青魔法音效。`gdscripts/scene/battle/battleScene/battle_scene_actions.gd`（21:17:09）在合体领悟闪光时，非无头且存在 `play_level_up` 时播放升级音效；炼金调合成功且非无头时播放 `bubble_replenish.mp3`。`gdscripts/scene/ui/mini_bgm_capsule.gd`（21:20:38）复制独立音频副本后，对 MP3 或 Ogg 启用循环，播放音量由 -2.0 改为 -7.0，注释写明不改动导入共享资源，音量与探索 BGM 基准对齐。21:23:07 又改了 academy_ui_theme.gd、soundtrack_jukebox_panel.gd、qol_v1_fireworks_festival_panel.gd 和 qol_v1_soundtrack_mood_panel.gd：播放前复制独立音频副本，并对 MP3 或 Ogg 启用循环。21:26:08 又改了 abyss_trade_style.gd：金色描边、正文色，以及默认面板底色和边框色改为通过 UiSkinThemeSystem.resolve_color 读取皮肤色。这些改动尚未提交，也没有附带验证记录。
 
 ## 四、此前网站尚未收录的 Codex / Antigravity 文档
 
