@@ -27,7 +27,7 @@
 
     <!-- 队伍菜单顶栏 (Party Story Header - 章节与当前地点单行信息) -->
     <div class="bg-[#121626]/90 border border-slate-700/70 px-4 py-2.5 rounded-xl shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-2 min-w-0" :title="`${currentChapter} · ${currentLocation}`">
+      <div class="flex flex-wrap items-center gap-2 min-w-0" :title="`${currentChapter} · ${currentLocation}`">
         <span class="text-base text-amber-400">📜</span>
         <span class="text-gray-400 shrink-0 font-medium">当前物语节拍：</span>
         <span class="font-bold text-amber-300 truncate font-mono">{{ currentChapter }} · {{ currentLocation }}</span>
@@ -165,7 +165,7 @@
               <span class="text-amber-400 font-mono font-bold text-xs">级</span>
             </div>
           </div>
-          <n-slider v-model:value="activeHero.level" aria-label="角色等级滑杆 (Lv.1 ~ 255)" :min="1" :max="255" :step="1" />
+          <n-slider v-control-id id="armory-slider-active-hero-level" name="armory-slider-active-hero-level" v-model:value="activeHero.level" aria-label="角色等级滑杆 (Lv.1 ~ 255)" :min="1" :max="255" :step="1" />
         </div>
 
         <!-- 快捷操作按钮 -->
@@ -1443,7 +1443,7 @@
                 <span>神兵符文淬炼阶数 (Rune Refine Level)</span>
                 <span class="font-mono font-bold text-purple-400">+{{ runeRefineLevel }} 阶</span>
               </div>
-              <n-slider v-model:value="runeRefineLevel" aria-label="神兵符文淬炼阶数 (Rune Refine Level)" :min="1" :max="15" :step="1" />
+              <n-slider v-control-id id="armory-slider-rune-refine-level" name="armory-slider-rune-refine-level" v-model:value="runeRefineLevel" aria-label="神兵符文淬炼阶数 (Rune Refine Level)" :min="1" :max="15" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>+1 阶 (初阶启迪)</span>
                 <span>+8 阶 (宗师淬火)</span>
@@ -1456,7 +1456,7 @@
                 <span>词缀共鸣相干度 (Affix Synergy Ratio)</span>
                 <span class="font-mono font-bold text-cyan-400">{{ affixSynergyRatio }}%</span>
               </div>
-              <n-slider v-model:value="affixSynergyRatio" aria-label="词缀共鸣相干度 (Affix Synergy Ratio)" :min="50" :max="200" :step="5" />
+              <n-slider v-control-id id="armory-slider-affix-synergy-ratio" name="armory-slider-affix-synergy-ratio" v-model:value="affixSynergyRatio" aria-label="词缀共鸣相干度 (Affix Synergy Ratio)" :min="50" :max="200" :step="5" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>50% (散佚词缀)</span>
                 <span>125% (同契共振)</span>
@@ -1469,7 +1469,7 @@
                 <span>以太淬火纯净度 (Aether Purity Rating)</span>
                 <span class="font-mono font-bold text-emerald-400">{{ aetherPurityRating }}%</span>
               </div>
-              <n-slider v-model:value="aetherPurityRating" aria-label="以太淬火纯净度 (Aether Purity Rating)" :min="10" :max="100" :step="1" />
+              <n-slider v-control-id id="armory-slider-aether-purity-rating" name="armory-slider-aether-purity-rating" v-model:value="aetherPurityRating" aria-label="以太淬火纯净度 (Aether Purity Rating)" :min="10" :max="100" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>10% (杂质微量)</span>
                 <span>85% (高纯秘银以太)</span>
@@ -1482,7 +1482,7 @@
                 <span>多角色谐波同步率 (Resonance Harmonics)</span>
                 <span class="font-mono font-bold text-amber-400">{{ resonanceHarmonics.toFixed(1) }}x</span>
               </div>
-              <n-slider v-model:value="resonanceHarmonics" aria-label="多角色谐波同步率 (Resonance Harmonics)" :min="1.0" :max="4.0" :step="0.1" />
+              <n-slider v-control-id id="armory-slider-resonance-harmonics" name="armory-slider-resonance-harmonics" v-model:value="resonanceHarmonics" aria-label="多角色谐波同步率 (Resonance Harmonics)" :min="1.0" :max="4.0" :step="0.1" />
               <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
                 <span>1.0x (单兵配装)</span>
                 <span>2.2x (光暗双队谐波)</span>
@@ -1797,7 +1797,7 @@
                 <span class="text-gray-300 font-medium">四人队伍共鸣契合度 (Party Synergy Sync):</span>
                 <span class="font-mono text-amber-400 font-bold">{{ partySynergySync }}%</span>
               </div>
-              <n-slider v-model:value="partySynergySync" :min="10" :max="100" :step="5" />
+              <n-slider v-control-id id="armory-slider-party-synergy-sync" name="armory-slider-party-synergy-sync" v-model:value="partySynergySync" :min="10" :max="100" :step="5" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>微弱连携 (10%)</span>
                 <span>深度交织 (50%)</span>
@@ -1810,7 +1810,7 @@
                 <span class="text-gray-300 font-medium">武器灵髓附魔强化阶数 (Relic Refine Tier):</span>
                 <span class="font-mono text-cyan-400 font-bold">+{{ relicRefineTier }} 阶</span>
               </div>
-              <n-slider v-model:value="relicRefineTier" :min="1" :max="15" :step="1" />
+              <n-slider v-control-id id="armory-slider-relic-refine-tier" name="armory-slider-relic-refine-tier" v-model:value="relicRefineTier" :min="1" :max="15" :step="1" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>初阶附魔 (+1)</span>
                 <span>传世神工 (+10)</span>
@@ -1823,7 +1823,7 @@
                 <span class="text-gray-300 font-medium">破限伤害乘数放大率 (Damage Cap Multiplier):</span>
                 <span class="font-mono text-purple-400 font-bold">{{ damageCapMultiplier.toFixed(1) }}x</span>
               </div>
-              <n-slider v-model:value="damageCapMultiplier" :min="1.5" :max="5.0" :step="0.1" />
+              <n-slider v-control-id id="armory-slider-damage-cap-multiplier" name="armory-slider-damage-cap-multiplier" v-model:value="damageCapMultiplier" :min="1.5" :max="5.0" :step="0.1" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>基底解限 (1.5x)</span>
                 <span>超频过载 (3.5x)</span>
@@ -1836,7 +1836,7 @@
                 <span class="text-gray-300 font-medium">防具全抗性硬化覆盖率 (Armor Resistance Coverage):</span>
                 <span class="font-mono text-emerald-400 font-bold">{{ armorResistanceCoverage }}%</span>
               </div>
-              <n-slider v-model:value="armorResistanceCoverage" :min="50" :max="100" :step="5" />
+              <n-slider v-control-id id="armory-slider-armor-resistance-coverage" name="armory-slider-armor-resistance-coverage" v-model:value="armorResistanceCoverage" :min="50" :max="100" :step="5" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>基础重甲 (50%)</span>
                 <span>全元素硬化 (80%)</span>
@@ -2126,7 +2126,7 @@
 
           <!-- 卡片底部操作栏：查看立绘、装配给当前同伴、选人装配 -->
           <div class="border-t border-slate-800/80 pt-2.5 flex items-center justify-between gap-2 text-[11px]" @click.stop>
-            <div class="text-gray-500 truncate max-w-[120px] text-[10px]">
+            <div class="text-gray-500 truncate max-w-[120px] text-[10px] armory-item-origin">
               {{ item.origin }}
             </div>
 
@@ -2521,7 +2521,7 @@
               <span class="text-gray-300">全装备词缀平衡推演系数 (%)</span>
               <span class="text-amber-400 font-mono font-bold">{{ affixEquilibriumBalanceRatio }} %</span>
             </div>
-            <n-slider v-model:value="affixEquilibriumBalanceRatio" :min="50" :max="100" :step="1" />
+            <n-slider v-control-id id="armory-slider-affix-equilibrium-balance-ratio" name="armory-slider-affix-equilibrium-balance-ratio" v-model:value="affixEquilibriumBalanceRatio" :min="50" :max="100" :step="1" />
           </div>
 
           <div>
@@ -2529,7 +2529,7 @@
               <span class="text-gray-300">属性极值突破硬上限 (点数)</span>
               <span class="text-emerald-400 font-mono font-bold">{{ statExtremumThresholdCap }} 点</span>
             </div>
-            <n-slider v-model:value="statExtremumThresholdCap" :min="255" :max="999" :step="5" />
+            <n-slider v-control-id id="armory-slider-stat-extremum-threshold-cap" name="armory-slider-stat-extremum-threshold-cap" v-model:value="statExtremumThresholdCap" :min="255" :max="999" :step="5" />
           </div>
 
           <div>
@@ -2537,7 +2537,7 @@
               <span class="text-gray-300">八连乱击多段伤害穿透倍率 (倍)</span>
               <span class="text-cyan-400 font-mono font-bold">{{ rapidFireHitCountMultiplier.toFixed(1) }} x</span>
             </div>
-            <n-slider v-model:value="rapidFireHitCountMultiplier" :min="1.0" :max="8.0" :step="0.2" />
+            <n-slider v-control-id id="armory-slider-rapid-fire-hit-count-multiplier" name="armory-slider-rapid-fire-hit-count-multiplier" v-model:value="rapidFireHitCountMultiplier" :min="1.0" :max="8.0" :step="0.2" />
           </div>
 
           <div>
@@ -2545,7 +2545,7 @@
               <span class="text-gray-300">四人战队配装共鸣光环半径 (米)</span>
               <span class="text-purple-400 font-mono font-bold">{{ synergyResonanceAuraRadius.toFixed(1) }} m</span>
             </div>
-            <n-slider v-model:value="synergyResonanceAuraRadius" :min="5.0" :max="30.0" :step="0.5" />
+            <n-slider v-control-id id="armory-slider-synergy-resonance-aura-radius" name="armory-slider-synergy-resonance-aura-radius" v-model:value="synergyResonanceAuraRadius" :min="5.0" :max="30.0" :step="0.5" />
           </div>
         </div>
 
@@ -2668,23 +2668,23 @@
           <div class="grid grid-cols-2 gap-2 text-xs">
             <div class="space-y-1">
               <div class="text-gray-400">主手</div>
-              <select v-model="dwMainId" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono text-[11px]">
+              <select id="armory-dw-main-id" name="armory-dw-main-id" aria-label="双持主手武器" v-model="dwMainId" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono text-[11px]">
                 <option v-for="w in dualWieldWeaponPool" :key="w.id" :value="w.id">{{ w.label }}</option>
               </select>
             </div>
             <div class="space-y-1">
               <div class="text-gray-400">副手</div>
-              <select v-model="dwOffId" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono text-[11px]">
+              <select id="armory-dw-off-id" name="armory-dw-off-id" aria-label="双持副手武器" v-model="dwOffId" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono text-[11px]">
                 <option v-for="w in dualWieldWeaponPool" :key="w.id" :value="w.id">{{ w.label }}</option>
               </select>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2 text-xs">
             <label class="flex items-center gap-2 p-2 rounded bg-slate-900 border border-slate-800 cursor-pointer">
-              <input v-model="dwHasPassive" type="checkbox" class="accent-orange-400" /><span>已习得【二刀流】</span>
+              <input id="armory-dw-has-passive" name="armory-dw-has-passive" v-model="dwHasPassive" type="checkbox" class="accent-orange-400" /><span>已习得【二刀流】</span>
             </label>
             <label class="flex items-center gap-2 p-2 rounded bg-slate-900 border border-slate-800 cursor-pointer">
-              <input v-model="dwShieldEquipped" type="checkbox" class="accent-rose-400" /><span>盾槽已装备盾牌</span>
+              <input id="armory-dw-shield-equipped" name="armory-dw-shield-equipped" v-model="dwShieldEquipped" type="checkbox" class="accent-rose-400" /><span>盾槽已装备盾牌</span>
             </label>
           </div>
           <div class="space-y-1.5">
@@ -2711,27 +2711,27 @@
           <div class="grid grid-cols-2 gap-2 text-xs">
             <div class="space-y-1">
               <div class="text-gray-400">当前职业</div>
-              <select v-model="jsFromJob" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 text-[11px]">
+              <select id="armory-js-from-job" name="armory-js-from-job" aria-label="当前职业" v-model="jsFromJob" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 text-[11px]">
                 <option v-for="j in jobSwitchJobs" :key="j.key" :value="j.key">{{ j.label }}（HP上限 {{ j.maxHp }}）</option>
               </select>
             </div>
             <div class="space-y-1">
               <div class="text-gray-400">目标职业</div>
-              <select v-model="jsToJob" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 text-[11px]">
+              <select id="armory-js-to-job" name="armory-js-to-job" aria-label="目标职业" v-model="jsToJob" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 text-[11px]">
                 <option v-for="j in jobSwitchJobs" :key="j.key" :value="j.key">{{ j.label }}（HP上限 {{ j.maxHp }}）</option>
               </select>
             </div>
           </div>
           <div class="space-y-1 text-xs">
             <div class="flex justify-between"><span class="text-gray-400">当前 HP 比例</span><span class="font-mono text-teal-300">{{ jsHpPercent }}%</span></div>
-            <input v-model.number="jsHpPercent" type="range" min="1" max="100" step="1" class="w-full accent-teal-400 cursor-pointer" />
+            <input id="armory-js-hp-percent" name="armory-js-hp-percent" aria-label="当前 HP 比例" v-model.number="jsHpPercent" type="range" min="1" max="100" step="1" class="w-full accent-teal-400 cursor-pointer" />
           </div>
           <div class="grid grid-cols-2 gap-2 text-xs">
             <label class="flex items-center gap-2 p-2 rounded bg-slate-900 border border-slate-800 cursor-pointer">
-              <input v-model="jsInBattle" type="checkbox" class="accent-rose-400" /><span>处于战斗中</span>
+              <input id="armory-js-in-battle" name="armory-js-in-battle" v-model="jsInBattle" type="checkbox" class="accent-rose-400" /><span>处于战斗中</span>
             </label>
             <label class="flex items-center gap-2 p-2 rounded bg-slate-900 border border-slate-800 cursor-pointer">
-              <input v-model="jsStoryLocked" type="checkbox" class="accent-rose-400" /><span>剧情段落锁定职业</span>
+              <input id="armory-js-story-locked" name="armory-js-story-locked" v-model="jsStoryLocked" type="checkbox" class="accent-rose-400" /><span>剧情段落锁定职业</span>
             </label>
           </div>
           <div
@@ -2755,15 +2755,15 @@
             <div class="grid grid-cols-3 gap-2 text-[11px]">
               <div class="space-y-1">
                 <div class="flex justify-between"><span class="text-gray-400">当前 MP</span><span class="font-mono text-cyan-300">{{ jsMpCurrent }}</span></div>
-                <input v-model.number="jsMpCurrent" type="range" min="1" max="9999" step="1" class="w-full accent-cyan-400 cursor-pointer" />
+                <input id="armory-js-mp-current" name="armory-js-mp-current" aria-label="当前 MP" v-model.number="jsMpCurrent" type="range" min="1" max="9999" step="1" class="w-full accent-cyan-400 cursor-pointer" />
               </div>
               <div class="space-y-1">
                 <div class="flex justify-between"><span class="text-gray-400">旧上限</span><span class="font-mono text-gray-300">{{ jsMpOldMax }}</span></div>
-                <input v-model.number="jsMpOldMax" type="range" min="1" max="9999" step="1" class="w-full accent-slate-400 cursor-pointer" />
+                <input id="armory-js-mp-old-max" name="armory-js-mp-old-max" aria-label="MP 旧上限" v-model.number="jsMpOldMax" type="range" min="1" max="9999" step="1" class="w-full accent-slate-400 cursor-pointer" />
               </div>
               <div class="space-y-1">
                 <div class="flex justify-between"><span class="text-gray-400">新上限</span><span class="font-mono text-teal-300">{{ jsMpNewMax }}</span></div>
-                <input v-model.number="jsMpNewMax" type="range" min="1" max="9999" step="1" class="w-full accent-teal-400 cursor-pointer" />
+                <input id="armory-js-mp-new-max" name="armory-js-mp-new-max" aria-label="MP 新上限" v-model.number="jsMpNewMax" type="range" min="1" max="9999" step="1" class="w-full accent-teal-400 cursor-pointer" />
               </div>
             </div>
             <div class="font-mono text-[11px] text-gray-200">
@@ -2817,11 +2817,11 @@
         <h3 class="text-sm font-bold text-violet-300">🔒 VOL.15 A.2 副手封存态推演（存档含合法副手 · 缺二刀流严格 true 旗）</h3>
         <div class="flex flex-wrap gap-2 items-center">
           <span class="text-gray-400">存档副手</span>
-          <select v-model="sealOff" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono text-[11px]">
+          <select id="armory-seal-off" name="armory-seal-off" aria-label="存档副手" v-model="sealOff" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono text-[11px]">
             <option v-for="w in invIds" :key="w" :value="w">{{ w }}</option>
           </select>
-          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="sealFlag" class="accent-violet-400" /><span>该档二刀流严格 true</span></label>
-          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="sealBagFull" class="accent-rose-400" /><span>该武器背包堆叠已满 9999</span></label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input id="armory-seal-flag" name="armory-seal-flag" type="checkbox" v-model="sealFlag" class="accent-violet-400" /><span>该档二刀流严格 true</span></label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input id="armory-seal-bag-full" name="armory-seal-bag-full" type="checkbox" v-model="sealBagFull" class="accent-rose-400" /><span>该武器背包堆叠已满 9999</span></label>
           <button type="button" class="px-2 py-0.5 rounded border border-violet-500/50 bg-violet-900/40 text-violet-100 cursor-pointer" @click="sealLoad">加载存档</button>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-center">
@@ -2929,6 +2929,7 @@
 <script setup lang="ts">
 import '@/vble/styles/core-interactions.css'
 import { ref, computed, reactive, watch, onMounted, onBeforeUnmount } from 'vue'
+import { vControlId } from '@/vble/utils/controlId'
 import { useMessage } from 'naive-ui'
 import {
   ARMORY_ITEMS,
@@ -5707,5 +5708,53 @@ const jobSwitchResult = computed(() => {
     color: #14532d !important;
     -webkit-text-fill-color: #14532d !important;
   }
+}
+
+/* 完整显示下拉框当前选中项 */
+.armory-page :deep(.n-select .n-base-selection),
+.armory-page :deep(.n-select .n-base-selection-label) {
+  height: auto;
+  min-height: 28px;
+}
+.armory-page :deep(.n-select .n-base-selection-label) {
+  padding-top: 3px;
+  padding-bottom: 3px;
+  box-sizing: border-box;
+}
+.armory-page :deep(.n-select .n-base-selection-input) {
+  overflow: visible;
+  min-width: 0;
+  white-space: normal;
+}
+.armory-page :deep(.n-select .n-base-selection-input__content) {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+/* 长文本自动换行，完整显示内容 */
+.armory-page .truncate,
+.armory-page .line-clamp-1,
+.armory-page .line-clamp-2 {
+  display: block;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+/* 防止装饰容器被滚动后遮住顶部内容 */
+.armory-page .overflow-hidden {
+  overflow: clip;
+}
+
+.armory-page .armory-item-origin {
+  max-width: 100%;
+  min-width: 4em;
+  flex: 1 1 4em;
 }
 </style>

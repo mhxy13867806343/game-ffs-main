@@ -421,4 +421,12 @@ onBeforeUnmount(() => {
     outline-color: #1d4ed8;
   }
 }
+
+@media (prefers-color-scheme: dark) {
+  html .source-docs-view.source-docs-view :deep(.n-input__placeholder) {
+    color: #cbd5e1 !important;
+    -webkit-text-fill-color: #cbd5e1 !important;
+    opacity: 1;
+  }
+}
 </style>

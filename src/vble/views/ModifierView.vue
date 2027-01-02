@@ -2547,4 +2547,54 @@ const copyActiveGmCode = () => {
     -webkit-text-fill-color: #0f172a !important;
   }
 }
+
+/* 完整显示下拉框当前选中项 */
+.modifier-page :deep(.n-select .n-base-selection),
+.modifier-page :deep(.n-select .n-base-selection-label) {
+  height: auto;
+  min-height: 28px;
+}
+.modifier-page :deep(.n-select .n-base-selection-label) {
+  padding-top: 3px;
+  padding-bottom: 3px;
+  box-sizing: border-box;
+}
+.modifier-page :deep(.n-select .n-base-selection-input) {
+  overflow: visible;
+  min-width: 0;
+  white-space: normal;
+}
+.modifier-page :deep(.n-select .n-base-selection-input__content) {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+/* 长文本自动换行，完整显示内容 */
+.modifier-page .truncate,
+.modifier-page .line-clamp-1,
+.modifier-page .line-clamp-2 {
+  display: block;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+/* 防止装饰容器被滚动后遮住顶部内容 */
+.modifier-page .overflow-hidden {
+  overflow: clip;
+}
+
+html .modifier-page.modifier-page .modifier-mode-tabs > button > span.bg-red-600,
+html .modifier-page.modifier-page .modifier-mode-tabs > button:hover > span.bg-red-600 {
+  background-color: #991b1b !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1;
+}
 </style>
