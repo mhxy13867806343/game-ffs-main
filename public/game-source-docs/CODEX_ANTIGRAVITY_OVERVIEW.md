@@ -1,4 +1,4 @@
-# Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 23:02 上海时间）
+# Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 23:08 上海时间）
 
 本页根据用户 Mac 上的游戏仓库 `godot-2d-turn-based` 只读核对整理。所有分支名、提交号、文件名与数字均取自该仓库的 git 记录和文档原文；本页不补充原文没有的数值。原仓库未被修改。
 
@@ -16,7 +16,7 @@
 | 项目 | 记录 |
 |---|---|
 | 分支 | `codex/exploration-20270102`（独立工作树 `~/.codex/worktrees/explore-0102/godot-2d-turn-based`） |
-| 最新提交 | `fd550d5b8`，2027-01-02 23:02:19 +0800，「让独立手札键盘导航跳过禁用按钮并验证十八处练习」 |
+| 最新提交 | `d60486f7f`，2027-01-02 23:04:51 +0800，「让键鼠打开手札练习后的首次 Tab 进入操作区」 |
 | 基线 | `cab28a514`（桌面当前分支 `antigravity/starlight-academy-20261215` 的顶端） |
 | 改动文件 | 新增 `docs/EXPLORATION_0102.md`、`tools/exploration_0102/challenge.gd`、`tools/exploration_0102/run.sh`、`tools/exploration_0102/site_map.gd`、`tools/exploration_0102/kiln_check.gd`、`tools/exploration_0102/survey_check.gd`、`tools/exploration_0102/water_check.gd`、`tools/exploration_0102/water_hint.gd`、`tools/exploration_0102/barge_rehearsal.gd`、`tools/exploration_0102/seam_practice.gd`、`tools/exploration_0102/glass_practice.gd`、`tools/exploration_0102/frame_practice.gd`、`tools/exploration_0102/foal_practice.gd`、`tools/exploration_0102/umbrella_practice.gd`、`tools/exploration_0102/spotlight_practice.gd`、`tools/exploration_0102/boulder_practice.gd`、`tools/exploration_0102/token_practice.gd`、`tools/exploration_0102/gesture_practice.gd`、`tools/exploration_0102/slide_practice.gd`、`tools/exploration_0102/seed_practice.gd`、`tools/exploration_0102/fold_practice.gd`、`tools/exploration_0102/word_practice.gd`、`tools/exploration_0102/balance_practice.gd`、`tools/exploration_0102/print_practice.gd`、`tools/exploration_0102/dew_practice.gd`、`tools/exploration_0102/acorn_practice.gd`、`tools/exploration_0102/check_routes.py`、`tools/exploration_0102/chapter_index.gd`；`docs/PROJECT_SCHEDULE.md` 末尾追加 1 行 |
 | 约束 | 原文：「仅在 codex/exploration-20270102 工作，不合并、不推送。」「单线程每 3 分钟更新，上海时间 01-03 00:00 停止。」 |
@@ -68,6 +68,7 @@
 | `975a0af43` | 22:55:41 | 让章节目录的确认键响应当前焦点按钮 |
 | `e7fed396e` | 23:00:06 | 区分三处练习的画板与按钮确认并恢复右键标记焦点 |
 | `fd550d5b8` | 23:02:19 | 让独立手札键盘导航跳过禁用按钮并验证十八处练习 |
+| `d60486f7f` | 23:04:51 | 让键鼠打开手札练习后的首次 Tab 进入操作区 |
 
 `docs/EXPLORATION_0102.md` 各轮记录摘要（原文见源文档库）：
 
@@ -129,6 +130,8 @@
 - **22:55** 提交 `975a0af43`「让章节目录的确认键响应当前焦点按钮」。文档记录：复现 Shift+Tab 移到下一章后按回车误跳地点。移除目录对回车和空格的统一拦截，改由当前焦点按钮响应，保留方向键选行与翻章快捷键。无头与 Metal 480×520 通过完整按下和松开事件，覆盖 Shift+Tab 翻章、Tab 后空格返回地图、回车返回试炼与选中地点。原有章节跳转、三地试炼 9/9 通过。下一步写明检查拓叶庭、收露台、叠蜡间在操作按钮获得焦点后，确认键会否误触刻墨、发射或试合，保留 E 的玩法快捷键。
 - **23:00** 提交 `e7fed396e`「区分三处练习的画板与按钮确认并恢复右键标记焦点」。文档记录：复现聚焦试印后回车误刻墨。拓叶庭、收露台和叠蜡间的回车、空格现按当前焦点确认，方向键与 E 可切回画板。拓叶庭还会跳过禁用的撤回按钮，右键打叉后恢复画板焦点。无头和 Metal 480×520 验证 Tab 选择试印、减力、折上边及按键松开，右键标记和原画板操作均通过，三地试炼 9/9。下一步写明核对独立手札其余练习中禁用控件的 Tab 焦点，避免误停和重复操作。
 - **23:02** 提交 `fd550d5b8`「让独立手札键盘导航跳过禁用按钮并验证十八处练习」。文档记录：复现补伞院无记录时 Tab 仍会选中取下。按 Tab 或 Shift+Tab 时跳过连续禁用按钮，撤回或重置后按当前可用状态导航。无头和 Metal 480×520 通过全部 18 处练习的可见按钮双向循环、分伞撤回前后顺序、章节目录确认与三地试炼 9/9。下一步写明核对刚进入练习时首个 Tab 是否能直接到达练习操作区。
+- **23:05** 提交 `d60486f7f`「让键鼠打开手札练习后的首次 Tab 进入操作区」（2027-01-02 23:04:51 +0800）。文档 23:05 记录：复现接字巷按 B 进入后首次 Tab 落到地图导航。现在从练习区开始导航，保留船坞默认提议和三处画板的原始焦点。无头和 Metal 480×520 验证 18 处练习经 B 键和鼠标两种入口共 36 次首次 Tab，双向循环、确认键与三地试炼 9/9 均通过。下一步写明核对 18 处独立练习各自的成功条件，解决跨地点查看时分不清本次已练完哪些地点的问题。只在手札进程内标记，不写存档。
+- **23:08** 桌面 `antigravity/starlight-academy-20261215` 提交 `a7a364c62`「feat(gen1): complete 2027-01-02 audio/skin/reduce_flash polish, fix necropolis P0 parse error, eliminate 100+ signal leaks, and add readiness gate」（2027-01-02 23:08:45 +0800）。相对 `cab28a514` 共 182 个文件，1648 行新增、53 行删除，其中 28 个是新增的战斗或魔法 MP3 `.import`，并新增 `tools/audit_gen1_readiness.py`。`docs/PROJECT_SCHEDULE.md` 把原先 Batch 1–32 的排期行改为 Batch 1–43，校验和现为 `560fab9e99ec00794d8864fe660f2cbeb47984f1fdb55503dac9ab930726c77b`。提交之后仍有 `json/equipment/equipment.json` 与 `json/item/item.json` 未提交，只是部分行首空格改成制表符，解析后语义相同。`configs/` 与 `player_manual.json` 无变化。
 - 截至本次核对，桌面 `antigravity/starlight-academy-20261215` 的 HEAD 仍是 `cab28a514`。已跟踪未提交改动为 153 个文件（23:01 北京时间核对：979 行新增、53 行删除），加上未跟踪的 `tools/audit_gen1_readiness.py` 合计 154 项。相对此前 151 个已跟踪文件，新增 `gdscripts/core/ui/classic_window.gd`：非中性样式的上下渐变色和银边改为通过 `SKIN.resolve_color` 读取 `BG_PANEL_SELECTED`、`BG_PANEL_DARK` 与 `BORDER_GOLD`，并保留原来的默认色。随后 22:58:48 又修改 `gdscripts/scene/ui/mainMenu/main_menu_panels.gd`：退出确认卡片的底色和描边改为通过皮肤系统读取 `BG_PANEL_DARK` 与 `BORDER_GOLD`，并保留原来的默认色。`docs/PROJECT_SCHEDULE.md` 校验和仍为 `a27e0cc7ebe46453c0fa9f5100ba94e6d205de5f931e374de370aba96f1be35f`。`configs/` 与 `json/static/scene/ui/player_manual.json` 无变化。
 
 

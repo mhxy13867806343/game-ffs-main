@@ -223,6 +223,24 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-jan02-2305-practice-focus',
+    version: 'game-2027-01-02',
+    date: '2027-01-02',
+    title: '一代 01-02 23:08：手札练习首次 Tab 进入操作区，桌面提交音效与皮肤清理',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🛠️',
+    tagType: 'info',
+    description: '依据 codex/exploration-20270102 在 2027-01-02 23:04:51（上海时间）的提交 d60486f7f「让键鼠打开手札练习后的首次 Tab 进入操作区」整理。文档该节标题为 23:05。此前 23:02 的禁用按钮导航已写入进度页和源文档。桌面 antigravity/starlight-academy-20261215 随后在 23:08:45 提交 a7a364c62，并更新了排期。',
+    highlights: [
+      '23:05 提交 d60486f7f（23:04:51）：复现接字巷按 B 进入后首次 Tab 落到地图导航。现在从练习区开始导航，保留船坞默认提议和三处画板的原始焦点。文档记录无头和 Metal 480×520 验证 18 处练习经 B 键和鼠标两种入口共 36 次首次 Tab，双向循环、确认键与三地试炼 9/9 均通过。下一步写明核对 18 处独立练习各自的成功条件，解决跨地点查看时分不清本次已练完哪些地点的问题。只在手札进程内标记，不写存档。',
+      '桌面分支 antigravity/starlight-academy-20261215 在 23:08:45 提交 a7a364c62「feat(gen1): complete 2027-01-02 audio/skin/reduce_flash polish, fix necropolis P0 parse error, eliminate 100+ signal leaks, and add readiness gate」。相对 cab28a514 共 182 个文件，1648 行新增、53 行删除，其中 28 个是新增的战斗或魔法 MP3 .import，并新增 tools/audit_gen1_readiness.py。docs/PROJECT_SCHEDULE.md 把原先 Batch 1–32 的排期行改为 Batch 1–43，写明 23:07 按用户指令停止，并提交推送至阿里云 Codeup origin，未推 Gitee。提交之后仍有 json/equipment/equipment.json 与 json/item/item.json 未提交，只是部分行首空格改成制表符，解析后语义相同。随后核对时工作区还有未跟踪的 Godot .uid 2081 个和 .import 1305 个。configs/ 与 player_manual.json 无变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-jan02-2255-chapter-focus',
     version: 'game-2027-01-02',
     date: '2027-01-02',
