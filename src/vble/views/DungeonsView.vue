@@ -2221,7 +2221,7 @@
             </div>
 
             <!-- 队伍探查配置 -->
-            <div class="p-3 bg-slate-950 rounded-lg border border-slate-800 space-y-1.5 text-xs">
+            <div class="party-traits-card p-3 bg-slate-950 rounded-lg border border-slate-800 space-y-1.5 text-xs">
               <div class="text-gray-400 font-bold text-[11px] mb-1">探险先锋阵容特质感知：</div>
               <div class="party-traits-scroll overflow-x-auto max-w-full min-w-0" tabindex="0" role="region" aria-label="探险先锋阵容特质感知">
               <div class="party-traits-list space-y-1.5">
@@ -2267,7 +2267,7 @@
           <!-- 四联动机关拉杆控制排 -->
           <div class="space-y-2">
             <span class="text-[11px] text-gray-400 block">四联动机关拉杆交互控制 (目标序列: [上, 下, 上, 上]):</span>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div class="lever-grid grid grid-cols-2 sm:grid-cols-4 gap-2">
               <button :aria-pressed="lever"
                 v-for="(lever, idx) in levers"
                 :key="idx"
@@ -5593,10 +5593,27 @@ const reefTestCases = [
 .party-traits-list > div > span {
   white-space: nowrap;
 }
-@media (max-width: 639px) {
-  .party-traits-list {
-    min-width: 380px;
+/* 容器较窄时，角色名与特质分行显示，各文本保持单行且完整可见 */
+.party-traits-list > div {
+  flex-wrap: wrap;
+  row-gap: 0.125rem;
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .party-traits-card {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
   }
+}
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .lever-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.lever-grid > button {
+  min-width: 0;
+}
+.lever-grid > button > div {
+  white-space: nowrap;
 }
 .secret-passage-heading {
   text-wrap: balance;
