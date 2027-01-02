@@ -1,4 +1,4 @@
-# Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 22:08 上海时间）
+# Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 22:20 上海时间）
 
 本页根据用户 Mac 上的游戏仓库 `godot-2d-turn-based` 只读核对整理。所有分支名、提交号、文件名与数字均取自该仓库的 git 记录和文档原文；本页不补充原文没有的数值。原仓库未被修改。
 
@@ -16,7 +16,7 @@
 | 项目 | 记录 |
 |---|---|
 | 分支 | `codex/exploration-20270102`（独立工作树 `~/.codex/worktrees/explore-0102/godot-2d-turn-based`） |
-| 最新提交 | `ebe45aaee`，2027-01-02 22:07:42 +0800，「将手札地图按四组导航并收录五处四季见闻路线与回访」 |
+| 最新提交 | `f8cbd1b1e`，2027-01-02 22:19:57 +0800，「在独立手札加入秤心铺称糖练习并验证六种封包」 |
 | 基线 | `cab28a514`（桌面当前分支 `antigravity/starlight-academy-20261215` 的顶端） |
 | 改动文件 | 新增 `docs/EXPLORATION_0102.md`、`tools/exploration_0102/challenge.gd`、`tools/exploration_0102/run.sh`、`tools/exploration_0102/site_map.gd`、`tools/exploration_0102/kiln_check.gd`、`tools/exploration_0102/survey_check.gd`、`tools/exploration_0102/water_check.gd`、`tools/exploration_0102/water_hint.gd`、`tools/exploration_0102/barge_rehearsal.gd`、`tools/exploration_0102/seam_practice.gd`、`tools/exploration_0102/glass_practice.gd`、`tools/exploration_0102/frame_practice.gd`、`tools/exploration_0102/foal_practice.gd`、`tools/exploration_0102/umbrella_practice.gd`、`tools/exploration_0102/spotlight_practice.gd`、`tools/exploration_0102/boulder_practice.gd`、`tools/exploration_0102/token_practice.gd`；`docs/PROJECT_SCHEDULE.md` 末尾追加 1 行 |
 | 约束 | 原文：「仅在 codex/exploration-20270102 工作，不合并、不推送。」「单线程每 3 分钟更新，上海时间 01-03 00:00 停止。」 |
@@ -50,6 +50,10 @@
 | `e5562ce64` | 22:02:04 | 在独立手札加入涌泉坳推石练习和泉眼地形回退验证 |
 | `f60d2ab1a` | 22:04:48 | 加入轮休室取筹练习与双方记录并验证39条终局路径 |
 | `ebe45aaee` | 22:07:42 | 将手札地图按四组导航并收录五处四季见闻路线与回访 |
+| `a986b26aa` | 22:12:04 | 在听风棚加入两套手势试飞练习与纠错验证 |
+| `55007da25` | 22:14:02 | 在独立手札复用斜舱坪滑轨盘并验证收钉和交车 |
+| `3abf23286` | 22:17:08 | 加入种灯坡三段风轨接种练习并验证落地边界 |
+| `f8cbd1b1e` | 22:19:57 | 在独立手札加入秤心铺称糖练习并验证六种封包 |
 
 `docs/EXPLORATION_0102.md` 各轮记录摘要（原文见源文档库）：
 
@@ -80,6 +84,14 @@
 - **22:08** 独立手札新增四季见闻的听风棚、斜舱坪、种灯坡、秤心铺、拓叶庭，按正式 `GATE` 和 `pages` 核对入口与回访；地图上排选工坊、街巷、见闻、四季，下排选地点，左右方括号仍跨组循环，听风棚另列棚口，拓叶庭从旧版台开始，新增五地目前只开放查询和回访预览。无头与 Metal 480×520 通过四组 17 地、22 个接取点、70 个点位、51 页路线、34 个结局、106 段回访及原有练习，逐张检查五处新增地点截图，未修改正式地图或触发剧情。下一步：核对听风棚的两套起飞和回巢约定、试飞出错后的可恢复阶段，复用正式 `pages` 做独立手势练习。
 
 运行方式（原文）：在独立工作树根目录运行 `tools/exploration_0102/run.sh`，可通过 GODOT 指定 Godot 4.6.3。启动时临时复制正式试算规则和工作坊配置，退出后移除临时项目。鼠标点选，按各关目标提交。练习不读取存档，不发放正式奖励。
+
+- **22:12** 提交 `a986b26aa`「在听风棚加入两套手势试飞练习与纠错验证」。文档记录：四季地图选听风棚按 B 练习，按 1、2 或点击约定两种手势，起飞出错回蒲扣处核对，回巢出错重新试飞。R 重置，沿用正式对白与肖像，独立运行。无头和 Metal 480×520 检查通过两套约定、两类纠错、两个结局与重置，核对起始与回巢截图。三地试炼 9/9。
+- **22:14** 提交 `55007da25`「在独立手札复用斜舱坪滑轨盘并验证收钉和交车」。文档记录：四季地图选斜舱坪按 B，用方向键或点击推车，Z 撤回，R 重置。复用正式滑轨盘与车图，提前到站显示缺少的铁钉数，收齐后停在双框才完成练习。无头和 Metal 480×520 通过撞墙不计步、空车靠岸、撤回还钉、九步交车和重置，核对五步时画面，三地试炼 9/9。
+- **22:17** 提交 `3abf23286`「加入种灯坡三段风轨接种练习并验证落地边界」。文档记录：四季地图选种灯坡按 B，方向键或点击移动青点，R 重来。按正式配置模拟三段风轨、缩圈和落地判定，漏接在原处重试。练习用独立脚点，不连接剧情旗与存档。无头与 Metal 480×520 验证 74 单位边界成功、75 单位漏接、原地重试、键鼠移动、三次定时落地和重置，核对第二颗起飞截图，三地试炼 9/9。下一步写明核对秤心铺配重规则和可撤回操作。
+- 截至 22:17 核对，桌面 `antigravity/starlight-academy-20261215` 的 HEAD 仍是 `cab28a514`。已跟踪的未提交改动为 90 个文件（757 行新增、45 行删除），另有未跟踪的 `tools/audit_gen1_readiness.py`。此前 22:08 的记录写明已跟踪未提交改动为 81 个文件。相对那 81 个文件，22:14:14 新增 `earth_altar_visit.gd` 与 `isle_shrine_route.gd`，22:17:00 新增 `capital_sw_gate_visit.gd`、`capo_fisher_visit.gd`、`ember_spire_visit.gd`、`factory_west_gate_visit.gd`、`fuga_stage_visit.gd`、`gardenia_visit.gd` 与 `liene_gate_visit.gd`。这 9 个世界脚本都在 `_exit_tree()` 中断开已连接的 `StoryManager.story_changed`、`GameState.inventory_changed`、`GameState.mode_changed`、`SceneLoader.change_failed` 和场景树 `scene_changed`。81 个文件当时已包含 `fusion_awakening_flash.gd`、`battle_result.gd`、`battle_scene.gd`、`forgotten_epilogue.gd` 与 `wildway_hunt.gd`：合体觉醒闪光在减少闪烁开启时直接返回，其余四处在退出时断开各自登记的视口尺寸信号。这些改动尚未提交。
+
+- **22:20** 提交 `f8cbd1b1e`「在独立手札加入秤心铺称糖练习并验证六种封包」，新增 `tools/exploration_0102/balance_practice.gd`。文档记录：四季地图选秤心铺按 B，点击或按 1–6 轮换左右盘和桌面，7 称量。复用正式天平，保留两张秤单，证据唯一时才能选包。R 重新随机封包，不能撤销已记下的称量。无头和 Metal 480×520 逐一验证六个铜模位置、空秤不记单、证据不足、误选锁定、重新封包与鼠标点击。核对双秤单画面，三地试炼 9/9。下一步写明核对拓叶庭的版面、用色与落印判定。
+- 22:19:49 桌面又修改 `deist_village_route.gd` 与 `tide_lamp_route.gd`，同样在 `_exit_tree()` 中断开上述已连接信号。此时已跟踪的未提交改动为 92 个文件（781 行新增、45 行删除）。
 
 ## 三、Antigravity 最新进展
 

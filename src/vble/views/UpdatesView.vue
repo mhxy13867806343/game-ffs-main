@@ -223,6 +223,28 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-jan02-2217-seed-practice',
+    version: 'game-2027-01-02',
+    date: '2027-01-02',
+    title: '一代 01-02 22:20：四季见闻手札分组，听风棚至秤心铺练习，桌面未提交改动增至 92 个文件',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🛠️',
+    tagType: 'info',
+    description: '依据 codex/exploration-20270102 在 2027-01-02 22:19:57（上海时间）的提交 f8cbd1b1e「在独立手札加入秤心铺称糖练习并验证六种封包」整理。此前还有 22:07:42 的 ebe45aaee、22:12:04 的 a986b26aa、22:14:02 的 55007da25 与 22:17:08 的 3abf23286。同时记录桌面 antigravity/starlight-academy-20261215 截至 22:20 尚未提交的 92 个已跟踪文件。',
+    highlights: [
+      '22:08 提交 ebe45aaee（22:07:42）：独立手札新增四季见闻的听风棚、斜舱坪、种灯坡、秤心铺、拓叶庭。地图上排选工坊、街巷、见闻、四季，下排选地点。左右方括号仍跨组循环。新增五地目前只开放查询和回访预览。文档记录无头与 Metal 480×520 通过四组 17 地、22 个接取点、70 个点位、51 页路线、34 个结局、106 段回访及原有练习。',
+      '22:12 提交 a986b26aa（22:12:04）：四季地图选听风棚按 B 练习，按 1、2 或点击约定两种手势，起飞出错回蒲扣处核对，回巢出错重新试飞。R 重置，沿用正式对白与肖像，独立运行。文档记录无头和 Metal 480×520 检查通过两套约定、两类纠错、两个结局与重置。三地试炼 9/9。',
+      '22:14 提交 55007da25（22:14:02）：四季地图选斜舱坪按 B，用方向键或点击推车，Z 撤回，R 重置。复用正式滑轨盘与车图，提前到站显示缺少的铁钉数，收齐后停在双框才完成练习。文档记录无头和 Metal 480×520 通过撞墙不计步、空车靠岸、撤回还钉、九步交车和重置。三地试炼 9/9。',
+      '22:17 提交 3abf23286（22:17:08）：四季地图选种灯坡按 B，方向键或点击移动青点，R 重来。按正式配置模拟三段风轨、缩圈和落地判定，漏接在原处重试。练习用独立脚点，不连接剧情旗与存档。文档记录无头与 Metal 480×520 验证 74 单位边界成功、75 单位漏接、原地重试、键鼠移动、三次定时落地和重置。三地试炼 9/9。下一步写明核对秤心铺配重规则。',
+      '22:20 提交 f8cbd1b1e（22:19:57）：四季地图选秤心铺按 B，点击或按 1–6 轮换左右盘和桌面，7 称量。复用正式天平，保留两张秤单，证据唯一时才能选包。R 重新随机封包，不能撤销已记下的称量。文档记录无头和 Metal 480×520 逐一验证六个铜模位置、空秤不记单、证据不足、误选锁定、重新封包与鼠标点击。三地试炼 9/9。下一步写明核对拓叶庭。',
+      '桌面分支仍停在 cab28a514，已跟踪的未提交改动增至 92 个文件（781 行新增、45 行删除），另有未跟踪的 tools/audit_gen1_readiness.py。相对此前记录的 81 个文件，新增 earth_altar_visit.gd、isle_shrine_route.gd，以及 capital_sw_gate_visit.gd、capo_fisher_visit.gd、ember_spire_visit.gd、factory_west_gate_visit.gd、fuga_stage_visit.gd、gardenia_visit.gd、liene_gate_visit.gd，以及 22:19:49 的 deist_village_route.gd 与 tide_lamp_route.gd。这些脚本在退出时断开已连接的剧情、背包、模式、切图失败和场景切换信号。此前 81 个文件中的 fusion_awakening_flash.gd 在减少闪烁开启时跳过合体觉醒闪光；battle_result.gd、battle_scene.gd、forgotten_epilogue.gd 与 wildway_hunt.gd 在退出时断开视口尺寸信号。这些改动尚未提交。configs/ 与 player_manual.json 无变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-jan02-2159-spotlight-practice',
     version: 'game-2027-01-02',
     date: '2027-01-02',
