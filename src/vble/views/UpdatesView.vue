@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-jan02-2113-kiln-undo-hint',
+    version: 'game-2027-01-02',
+    date: '2027-01-02',
+    title: '一代 01-02 21:13：灰釉窑练习提示最少撤回步数，桌面继续补退出时的信号断开',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🛠️',
+    tagType: 'info',
+    description: '依据 codex/exploration-20270102 在 2027-01-02 21:13:20（上海时间）的提交 c3bd599bc「为灰釉窑练习计算最少撤回步数并覆盖全部合法调火序列」整理。该提交接在已记录的 6f75b2307 之后。',
+    highlights: [
+      '灰釉窑在无法同时满足收火与累计受热时立即提示最少撤回步数。只在副本上用正式规则试算，允许继续操作；恢复可行后清除提示。越界和满轮达标分别提示。',
+      '文档记录独立枚举每关 243 种五步组合，三关分别有 2、1、2 种解。Godot 对照检查共 333 条合法操作序列（含每关空序列），检查最少撤回步数和原试算未变。无头与 Metal 480×520 通过三关越界、死局、提前提交、撤回恢复、满轮及九关回归。',
+      '这次提交新增 tools/exploration_0102/kiln_check.gd，并更新 docs/EXPLORATION_0102.md、challenge.gd 与 run.sh。下一步写明检查潮田相邻水闸的联动提示。',
+      '桌面目录在已记录的未提交改动之外，又有多个界面脚本在退出时断开信号，包括 ash_rebuilding_panel.gd、abyss_trade_panel.gd、mognet_notice.gd、dragon_oath.gd、ending_page.gd、lufenia_archive_order.gd、mysidia_course_budget.gd、bounty_reward_preview.gd、field_workbench.gd、task_page.gd、roster_picker.gd、pilgrim_supply_plan.gd 和 queen_revival.gd。configs/ 与 player_manual.json 无变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-jan02-2107-exploration-return-guide',
     version: 'game-2027-01-02',
     date: '2027-01-02',
