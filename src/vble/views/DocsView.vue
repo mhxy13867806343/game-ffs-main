@@ -93,22 +93,22 @@
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">已收录白皮书</div>
         <div class="text-2xl font-black text-cyan-400 font-mono mt-1">{{ docsList.length }} 卷</div>
-        <div class="text-[10px] text-gray-500 mt-0.5">Vol.01 至 Vol.27 完备大典</div>
+        <div class="text-[10px] text-gray-300 mt-0.5">Vol.01 至 Vol.27 完备大典</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">涵盖技术领域</div>
         <div class="text-2xl font-black text-amber-400 font-mono mt-1">{{ categories.length - 1 }} 大领域</div>
-        <div class="text-[10px] text-gray-500 mt-0.5">总纲/底层/数值/叙事/关卡/规程</div>
+        <div class="text-[10px] text-gray-300 mt-0.5">总纲/底层/数值/叙事/关卡/规程</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">实机对齐覆盖度</div>
         <div class="text-2xl font-black text-emerald-400 font-mono mt-1">100%</div>
-        <div class="text-[10px] text-gray-500 mt-0.5">Godot 4.x 源码双向绑定</div>
+        <div class="text-[10px] text-gray-300 mt-0.5">Godot 4.x 源码双向绑定</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">规范注册核心</div>
         <div class="text-2xl font-black text-purple-400 font-mono mt-1">vble spec</div>
-        <div class="text-[10px] text-gray-500 mt-0.5">whitepaper_registry.gd</div>
+        <div class="text-[10px] text-gray-300 mt-0.5">whitepaper_registry.gd</div>
       </div>
     </div>
 
@@ -173,7 +173,7 @@
           <div class="p-3 bg-slate-900/90 rounded-lg border border-slate-800 space-y-2">
             <div class="text-xs text-amber-300 font-semibold flex items-center justify-between">
               <span>🔑 核心设计模块与规范:</span>
-              <span class="text-[10px] text-gray-500 font-mono">{{ doc.keyFeatures.length }} 项要点</span>
+              <span class="text-[10px] text-gray-300 font-mono">{{ doc.keyFeatures.length }} 项要点</span>
             </div>
             <div class="flex flex-wrap gap-1.5">
               <span
@@ -244,17 +244,17 @@
 
     <!-- 核心实机推演沙盘：白皮书架构依赖拓扑与规范校验工坊 -->
     <div id="spec-studio" class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#0c1322] via-[#10192e] to-[#0a0f1b] border border-cyan-500/40 shadow-[0_0_30px_rgba(6,182,212,0.18)] space-y-6">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="shrink-0 px-2 py-0.5 rounded text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
               SPEC DEPENDENCY TOPOLOGY STUDIO
             </span>
-            <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 leading-snug">
               <span>📐</span> {{ whitepapersList.length }} 卷核心架构白皮书依赖拓扑与规范校验沙盘
             </h2>
-          </div>
-          <p class="text-xs text-gray-400 mt-1">
+          <p class="text-xs text-gray-300 mt-1">
             对齐 Godot 引擎 whitepaper_registry.gd：全息推演单个核心卷册的上下游依赖链路、实机脚本映射与规范覆盖率评分。
           </p>
         </div>
@@ -345,7 +345,7 @@
                 <div class="text-3xl font-black font-mono mt-1 tracking-wider text-cyan-400">
                   {{ topologyResult.score }} Pt
                 </div>
-                <div class="text-[10px] text-gray-500 mt-1">
+                <div class="text-[10px] text-gray-300 mt-1">
                   {{ topologyResult.summary }}
                 </div>
               </div>
@@ -363,7 +363,7 @@
             </div>
           </div>
 
-          <div class="pt-2 text-[10px] text-gray-500 border-t border-slate-800 flex items-center justify-between">
+          <div class="pt-2 text-[10px] text-gray-300 border-t border-slate-800 flex items-center justify-between">
             <span>引擎算法: whitepaper_registry.gd</span>
             <span class="text-cyan-400">VBLE Spec Engine v2.2.242</span>
           </div>
@@ -668,7 +668,7 @@
         </div>
       </div>
 
-      <pre class="p-4 rounded-xl bg-slate-950 text-xs font-mono text-gray-300 overflow-x-auto leading-relaxed border border-slate-900 max-h-56 custom-scrollbar"><code v-if="activeDocGodotTab === 'registry'">{{ godotCodeText }}</code><code v-else>{{ godotOrchestratorCodeText }}</code></pre>
+      <pre tabindex="0" class="p-4 rounded-xl bg-slate-950 text-xs font-mono text-gray-300 overflow-x-auto leading-relaxed border border-slate-900 max-h-56 custom-scrollbar"><code v-if="activeDocGodotTab === 'registry'">{{ godotCodeText }}</code><code v-else>{{ godotOrchestratorCodeText }}</code></pre>
     </div>
 
     <!-- 全本白皮书阅读抽屉 (Drawer) -->
@@ -742,7 +742,7 @@
 
         <template #footer>
           <div class="flex justify-between items-center w-full">
-            <span class="text-xs text-gray-500 font-mono">
+            <span class="text-xs text-gray-300 font-mono">
               Godot 2D Turn-Based Engine Whitepapers · vble spec v2.2.242
             </span>
             <n-button size="small" secondary @click="isDrawerOpen = false">
@@ -920,7 +920,7 @@
 
         <div class="h-32 bg-slate-900/90 rounded-lg p-3 font-mono text-xs overflow-y-auto space-y-1 text-gray-300 border border-slate-800/80">
           <div v-for="(log, idx) in docLogs" :key="idx" class="flex items-start gap-2">
-            <span class="text-gray-500 shrink-0">[{{ log.time }}]</span>
+            <span class="text-gray-300 shrink-0">[{{ log.time }}]</span>
             <span :class="log.color">{{ log.text }}</span>
           </div>
         </div>
@@ -939,9 +939,9 @@
 
       <!-- Godot 4.6 LTS 源码展台 (3 Tabs) -->
       <div class="space-y-3 bg-slate-950/70 p-4 sm:p-5 rounded-xl border border-slate-800">
-        <div class="studio-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
-          <div>
-            <div class="flex items-center gap-2">
+        <div class="studio-src-head flex flex-col xl:flex-row xl:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="text-[10px] font-mono bg-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded border border-cyan-500/30">
                 GODOT 4.6 LTS CODEX RUNTIME
               </span>
@@ -951,7 +951,7 @@
               提供生产级 API 交互运行器、白皮书严格模式校验器与离线向量检索索引实机驱动。
             </p>
           </div>
-          <div class="studio-src-tabs src-tabs-row src-btn-tabs flex items-center gap-2">
+          <div class="studio-src-tabs src-tabs-row src-btn-tabs flex flex-wrap items-center gap-2 shrink-0">
             <n-button :aria-pressed="activeDocCodeTab === codeTab.id"
               v-for="codeTab in docCodeTabs"
               :key="codeTab.id"
@@ -969,7 +969,7 @@
             </n-button>
           </div>
         </div>
-        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-[420px]">{{ currentDocCode }}</pre>
+        <pre tabindex="0" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-[420px]">{{ currentDocCode }}</pre>
       </div>
     </div>
 
@@ -1056,7 +1056,7 @@
               <span class="font-mono text-teal-400 font-bold">{{ contractStrictness }}%</span>
             </div>
             <n-slider aria-label="契约校验严格级别 (Strictness) 滑杆" v-model:value="contractStrictness" :min="70" :max="100" :step="1" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <div class="flex justify-between text-[10px] text-gray-300">
               <span>70% 宽松模式</span>
               <span>85% 标准生产</span>
               <span>100% 航空级零容忍</span>
@@ -1069,7 +1069,7 @@
               <span class="font-mono text-teal-400 font-bold">{{ traceabilityDepth }} 级深度</span>
             </div>
             <n-slider aria-label="语义溯源穿透深度 (Trace Depth) 滑杆" v-model:value="traceabilityDepth" :min="1" :max="10" :step="1" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <div class="flex justify-between text-[10px] text-gray-300">
               <span>1 级 (单层直接依赖)</span>
               <span>5 级 (跨模块穿透)</span>
               <span>10 级 (全局宏观闭包)</span>
@@ -1082,7 +1082,7 @@
               <span class="font-mono text-teal-400 font-bold">{{ redundancyFilterRate }}%</span>
             </div>
             <n-slider aria-label="冗余依赖裁剪比率 (Redundancy Pruning) 滑杆" v-model:value="redundancyFilterRate" :min="50" :max="100" :step="1" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <div class="flex justify-between text-[10px] text-gray-300">
               <span>50% 保留弱引用</span>
               <span>75% 剪枝中间件</span>
               <span>100% 极小生成树</span>
@@ -1095,7 +1095,7 @@
               <span class="font-mono text-teal-400 font-bold">{{ crossRefBandwidth }} QPS</span>
             </div>
             <n-slider aria-label="跨卷交叉校验吞吐 (Cross-Ref Bandwidth) 滑杆" v-model:value="crossRefBandwidth" :min="100" :max="2000" :step="50" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <div class="flex justify-between text-[10px] text-gray-300">
               <span>100 QPS 低载轻量</span>
               <span>1000 QPS 稳态流水线</span>
               <span>2000 QPS 异步并发极速</span>
@@ -1112,7 +1112,7 @@
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-slate-800">
               <div>
                 <div class="text-xs font-bold text-gray-200">阻止环形依赖死锁</div>
-                <div class="text-[10px] text-gray-500">Tarjan 算法实时熔断循环引用环路</div>
+                <div class="text-[10px] text-gray-300">Tarjan 算法实时熔断循环引用环路</div>
               </div>
               <n-switch aria-label="阻止环形依赖死锁" v-model:value="enforceZeroCycle" size="small" />
             </div>
@@ -1120,7 +1120,7 @@
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-slate-800">
               <div>
                 <div class="text-xs font-bold text-gray-200">强制 GDScript 4.6 LTS 强类型</div>
-                <div class="text-[10px] text-gray-500">编译期强制所有形参和返回声明类型</div>
+                <div class="text-[10px] text-gray-300">编译期强制所有形参和返回声明类型</div>
               </div>
               <n-switch aria-label="强制 GDScript 4.6 LTS 强类型" v-model:value="strictTypeSignatures" size="small" />
             </div>
@@ -1128,7 +1128,7 @@
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-slate-800">
               <div>
                 <div class="text-xs font-bold text-gray-200">自动生成 GUT 单元测试代码</div>
-                <div class="text-[10px] text-gray-500">根据白皮书断言动态生成测试套件</div>
+                <div class="text-[10px] text-gray-300">根据白皮书断言动态生成测试套件</div>
               </div>
               <n-switch aria-label="自动生成 GUT 单元测试代码" v-model:value="autoGenerateTests" size="small" />
             </div>
@@ -1185,7 +1185,7 @@
 
         <div class="h-32 bg-slate-900/90 rounded-lg p-3 font-mono text-xs overflow-y-auto space-y-1 text-gray-300 border border-slate-800/80">
           <div v-for="(log, idx) in specAuditLogs" :key="idx" class="flex items-start gap-2">
-            <span class="text-gray-500 shrink-0">[{{ log.time }}]</span>
+            <span class="text-gray-300 shrink-0">[{{ log.time }}]</span>
             <span :class="log.color">{{ log.text }}</span>
           </div>
         </div>
@@ -1204,9 +1204,9 @@
 
       <!-- Godot 4.6 LTS 源码展台 (3 Tabs) -->
       <div class="space-y-3 bg-slate-950/70 p-4 sm:p-5 rounded-xl border border-slate-800">
-        <div class="studio-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
-          <div>
-            <div class="flex items-center gap-2">
+        <div class="studio-src-head flex flex-col xl:flex-row xl:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="text-[10px] font-mono bg-teal-500/20 text-teal-300 px-2 py-0.5 rounded border border-teal-500/30">
                 GODOT 4.6 LTS SPEC ENGINE
               </span>
@@ -1216,7 +1216,7 @@
               提供生产级白皮书接口契约静态与动态强类型校验器、跨卷依赖有向无环图与自动化 GUT 测试代码生成器。
             </p>
           </div>
-          <div class="studio-src-tabs src-tabs-row src-btn-tabs flex items-center gap-2">
+          <div class="studio-src-tabs src-tabs-row src-btn-tabs flex flex-wrap items-center gap-2 shrink-0">
             <n-button :aria-pressed="activeSpecCodeTab === codeTab.id"
               v-for="codeTab in specCodeTabs"
               :key="codeTab.id"
@@ -1234,14 +1234,29 @@
             </n-button>
           </div>
         </div>
-        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-teal-300 overflow-x-auto leading-relaxed max-h-[420px]">{{ currentSpecCode }}</pre>
+        <pre tabindex="0" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-teal-300 overflow-x-auto leading-relaxed max-h-[420px]">{{ currentSpecCode }}</pre>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onUnmounted } from 'vue'
+
+const pendingTimeouts = new Set<ReturnType<typeof setTimeout>>()
+const scheduleTimeout = (fn: () => void, ms: number) => {
+  const id = setTimeout(() => {
+    pendingTimeouts.delete(id)
+    fn()
+  }, ms)
+  pendingTimeouts.add(id)
+  return id
+}
+onUnmounted(() => {
+  pendingTimeouts.forEach(id => clearTimeout(id))
+  pendingTimeouts.clear()
+})
+
 import { marked } from 'marked'
 import { useMessage } from 'naive-ui'
 import SocialShareBar from '@/components/SocialShareBar.vue'
@@ -1966,7 +1981,7 @@ const copyGodotCode = async () => {
     await navigator.clipboard.writeText(textToCopy)
     copiedCode.value = true
     message.success(`已复制 ${fileName} 核心实机代码！`)
-    setTimeout(() => {
+    scheduleTimeout(() => {
       copiedCode.value = false
     }, 3000)
   } catch {
@@ -2131,7 +2146,7 @@ const runDocApiSimulation = () => {
     { time: new Date().toLocaleTimeString(), text: `[SpecGraph] 开始解析 ${whitepapersList.length} 部白皮书交叉契约图谱...`, color: 'text-cyan-400' }
   ]
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     docSimStage.value = 2
     docSimProgress.value = 40
     docSimStageName.value = '离线 WASM 倒排分词与高维语义向量加载'
@@ -2142,7 +2157,7 @@ const runDocApiSimulation = () => {
     })
   }, 400)
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     docSimStage.value = 3
     docSimProgress.value = 65
     docSimStageName.value = '多维 API 交互沙盒调用与超时防御演练'
@@ -2153,7 +2168,7 @@ const runDocApiSimulation = () => {
     })
   }, 800)
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     docSimStage.value = 4
     docSimProgress.value = 85
     docSimStageName.value = 'Godot 4.6 LTS 实机驱动契约双向热绑定'
@@ -2164,7 +2179,7 @@ const runDocApiSimulation = () => {
     })
   }, 1200)
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     docSimStage.value = 5
     docSimProgress.value = 100
     docSimStageName.value = '推演闭环完成，防伪证书已签发'
@@ -2514,7 +2529,7 @@ const runSimulatedSpecAudit = () => {
     color: 'text-teal-300'
   })
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     specAuditStep.value = 2
     specAuditLogs.value.unshift({
       time: new Date().toLocaleTimeString(),
@@ -2523,7 +2538,7 @@ const runSimulatedSpecAudit = () => {
     })
   }, 400)
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     specAuditStep.value = 3
     specAuditLogs.value.unshift({
       time: new Date().toLocaleTimeString(),
@@ -2532,7 +2547,7 @@ const runSimulatedSpecAudit = () => {
     })
   }, 800)
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     specAuditStep.value = 4
     specAuditLogs.value.unshift({
       time: new Date().toLocaleTimeString(),
@@ -2541,7 +2556,7 @@ const runSimulatedSpecAudit = () => {
     })
   }, 1200)
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     specAuditStep.value = 5
     const hash = 'SPEC-SHA256-' + Math.random().toString(16).substring(2, 10).toUpperCase() + Math.random().toString(16).substring(2, 6).toUpperCase()
     specCertHash.value = hash
@@ -2835,5 +2850,33 @@ const copyActiveSpecCode = () => {
 .docs-adventure-manual-link:hover { border-color: #8fe2e5; }
 @media (prefers-color-scheme: light) {
   .docs-adventure-manual-link { color: #0e7490; background: #f0fdfa; }
+}
+
+/* 统一键盘焦点环、亮色警示次级按钮悬停对比度与减少动态效果支持 */
+.docs-page :is(a, button, [role="button"], input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 3px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: light) {
+  .docs-page :is(a, button, [role="button"], input, select, textarea, [tabindex="0"]):focus-visible {
+    outline-color: #0284c7;
+  }
+  .docs-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover),
+  .docs-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover :is(.n-button__content, .n-button__icon, .n-button__icon *)) {
+    color: #451a03 !important;
+    -webkit-text-fill-color: #451a03 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-page *,
+  .docs-page *::before,
+  .docs-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 </style>
