@@ -1,4 +1,4 @@
-# Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 21:07 上海时间）
+# Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 21:13 上海时间）
 
 本页根据用户 Mac 上的游戏仓库 `godot-2d-turn-based` 只读核对整理。所有分支名、提交号、文件名与数字均取自该仓库的 git 记录和文档原文；本页不补充原文没有的数值。原仓库未被修改。
 
@@ -16,9 +16,9 @@
 | 项目 | 记录 |
 |---|---|
 | 分支 | `codex/exploration-20270102`（独立工作树 `~/.codex/worktrees/explore-0102/godot-2d-turn-based`） |
-| 最新提交 | `852637a49`，2027-01-02 21:07:25 +0800，「补全三地试炼现场与返程指引并验证翻页保留试算」 |
+| 最新提交 | `c3bd599bc`，2027-01-02 21:13:20 +0800，「为灰釉窑练习计算最少撤回步数并覆盖全部合法调火序列」 |
 | 基线 | `cab28a514`（桌面当前分支 `antigravity/starlight-academy-20261215` 的顶端） |
-| 改动文件 | 新增 `docs/EXPLORATION_0102.md`、`tools/exploration_0102/challenge.gd`、`tools/exploration_0102/run.sh`；`docs/PROJECT_SCHEDULE.md` 末尾追加 1 行 |
+| 改动文件 | 新增 `docs/EXPLORATION_0102.md`、`tools/exploration_0102/challenge.gd`、`tools/exploration_0102/run.sh`、`tools/exploration_0102/site_map.gd`、`tools/exploration_0102/kiln_check.gd`；`docs/PROJECT_SCHEDULE.md` 末尾追加 1 行 |
 | 约束 | 原文：「仅在 codex/exploration-20270102 工作，不合并、不推送。」「单线程每 3 分钟更新，上海时间 01-03 00:00 停止。」 |
 
 本分支 2027-01-02 晚间提交：
@@ -30,6 +30,8 @@
 | `2873a5aa1` | 21:01:35 | 保留选中旗名并按三地试炼实际偏差给出提示 |
 | `4386517da` | 21:04:38 | 在三地试炼中显示主线条件和入口并同步键鼠焦点 |
 | `852637a49` | 21:07:25 | 补全三地试炼现场与返程指引并验证翻页保留试算 |
+| `6f75b2307` | 21:10:33 | 为三地试炼增加可切换的现场方位图和点位查询 |
+| `c3bd599bc` | 21:13:20 | 为灰釉窑练习计算最少撤回步数并覆盖全部合法调火序列 |
 
 `docs/EXPLORATION_0102.md` 各轮记录摘要（原文见源文档库）：
 
@@ -38,6 +40,8 @@
 - **21:01** 三类试炼采用蓝底金色标题和等宽操作区。选到旗位保留旗名。未解题提交时按实际距离、轮数、收火、累计受热或缺水量反馈。Godot 4.6.3 默认 Metal 窗口 480×520 复核第 1、5、9 关，中文与按钮完整。
 - **21:04** 修复坐标点击东旗后切到方向键时焦点停留旧格的问题。H 或「路线」可切换主线开放条件、大陆地点坐标和当地支线入口，仅展示，不读取存档。
 - **21:07** H 或按钮依次切换入口、现场、返程和操作。现场按委托人、搭档、操作台、回访排列。返程区分支线南口、原地点落脚点与返回大陆的位置。翻页保留试算读数与历史。临时副本模拟支线错配、缺失 WORLD_RETURN、坐标非数字，三项均报出对应地图并以 1 退出。下一步：增加可切换的现场方位图。
+- **21:10** M 或「地图」查看三地现场方位。按 1–4 或点击查看委托人、搭档、操作台、南口的名称、位置与用途。M、Esc 或返回按钮关闭，恢复原焦点和试算。按坐标等比缩放，示意图不代表通行路径。Godot 无头和 480×520 Metal 窗口通过三图 12 个点位、键鼠开关、试算隔离及九关回归，逐张核对三图渲染无重叠。
+- **21:13** 灰釉窑在无法同时满足收火与累计受热时立即提示最少撤回步数，只在副本上用正式规则试算，允许继续操作，恢复可行后清除提示，越界和满轮达标分别提示。独立枚举每关 243 种五步组合（三关分别有 2、1、2 种解），Godot 对照检查共 333 条合法操作序列，无头与 Metal 480×520 回归通过。下一步：检查潮田相邻水闸的联动提示。
 
 运行方式（原文）：在独立工作树根目录运行 `tools/exploration_0102/run.sh`，可通过 GODOT 指定 Godot 4.6.3。启动时临时复制正式试算规则和工作坊配置，退出后移除临时项目。鼠标点选，按各关目标提交。练习不读取存档，不发放正式奖励。
 
@@ -45,7 +49,7 @@
 
 - 桌面当前分支 `antigravity/starlight-academy-20261215`，顶端 `cab28a514`（2026-12-31 09:22:37 +0800）：「chore(sync): integrate 2026-12-30 Gen-1 code, Codex 00-32 fixes, QoL/i18n/UI polish, and docs (exclude heavy PNG blobs & test scripts)」。
 - 2026-12-30 的整合波次记录在 `docs/ANTIGRAVITY_TO_CODEX_HANDOFF_2026-12-30.md`：上午 Waves 1–16（UI 皮肤、F9/F12 改键、退出泄漏清理、三语对齐、无损 PNG 优化等），下午段 Waves 17–25（AF1–AF10，分支 `antigravity/afternoon-20261230`，工具单测、皮肤/防闪烁/信号清理）。交接台账记载下午段无损 PNG 压缩 62,103,085 字节（约 62.10 MB），全天累计 90,660,866 字节（约 90.66 MB）。
-- 截至 21:07 核对，桌面工作区有 12 个尚未提交的改动文件（249 行新增、21 行删除），包括 `gdscripts/scene/ui/cave_station_panel.gd`、`djinn_panel.gd`、`dungeon_step_panel.gd`、`dream_chapter.gd`、`snow_letter_panel.gd`、`partyMenu/team_equipment_panel.gd`、`textScroll/journey_card_panel.gd`、`coliseum/ai_tech_duel_panel.gd`、`coliseum/bp_exchange_panel.gd`、`scene/battle/battleScene/djinn_battle.gd`、`json/maps/exploration_audio.json`，内容主要是面板接入 UI 皮肤配色、菜单确认/取消音效与战斗音效，以及探索音频映射补充；另有 `docs/PROJECT_SCHEDULE.md` 追加的 2027-01-02 Codex 世界探索独立开发一行。`docs/EXPLORATION_0102.md` 写明 cave_station_panel、djinn_panel、dungeon_step_panel 是「桌面正在改」的文件，Codex 侧避开它们。这些改动尚未提交，因此没有提交号。
+- 截至 21:13 核对，桌面工作区共有 35 个尚未提交的改动文件（377 行新增、23 行删除），包括 10 个 UI/战斗脚本（`cave_station_panel.gd`、`djinn_panel.gd`、`dungeon_step_panel.gd`、`dream_chapter.gd`、`snow_letter_panel.gd`、`partyMenu/team_equipment_panel.gd`、`textScroll/journey_card_panel.gd`、`coliseum/ai_tech_duel_panel.gd`、`coliseum/bp_exchange_panel.gd`、`scene/battle/battleScene/djinn_battle.gd`，主要接入 UI 皮肤配色、菜单与战斗音效）、23 个 `gdscripts/scene/world/*.gd` 世界探索脚本（新增 `_exit_tree()` 断开 `StoryManager.story_changed` 等信号清理）、`json/maps/exploration_audio.json`（探索音频映射补充，+45 行）以及 `docs/PROJECT_SCHEDULE.md` 追加的 2027-01-02 Codex 世界探索独立开发一行。`docs/EXPLORATION_0102.md` 写明 cave_station_panel、djinn_panel、dungeon_step_panel 是「桌面正在改」的文件，Codex 侧避开它们。这些改动尚未提交，因此没有提交号。
 
 ## 四、此前网站尚未收录的 Codex / Antigravity 文档
 
@@ -55,7 +59,7 @@
 |---|---|---|
 | `docs/DEVELOPMENT_2026-12-14.md` | 12 月 14 日游戏开发；11:12 起按用户要求与 Antigravity 分工 | 否 |
 | `docs/CODEX_2026-12-15.md` | Codex 12 月 15 日开发记录（世界探索、城镇与洞窟分批） | 否 |
-| `docs/CODEX_2026-12-16.md` | 12 月 16 日基础版开发 | 否 |
+| `docs/CODEX_2026-12-16.md` | Codex 12 月 16 日基础版开发 | 否 |
 | `docs/NECROPOLIS_2026-12-16.md` | 亡灵之城开发记录（分支 `codex/necropolis-20261216`） | 否 |
 | `docs/PLAYTHROUGH_2026-12-13.md` | 12 月 13 日可玩路线与验收记录 | 否 |
 | `docs/EXPLORATION_0102.md` | 旅途手札 · 三地试炼（2027-01-02 Codex） | 否 |
