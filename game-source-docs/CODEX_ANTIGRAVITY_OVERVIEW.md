@@ -1,4 +1,4 @@
-# Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 21:42 上海时间）
+# Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 21:53 上海时间）
 
 本页根据用户 Mac 上的游戏仓库 `godot-2d-turn-based` 只读核对整理。所有分支名、提交号、文件名与数字均取自该仓库的 git 记录和文档原文；本页不补充原文没有的数值。原仓库未被修改。
 
@@ -16,9 +16,9 @@
 | 项目 | 记录 |
 |---|---|
 | 分支 | `codex/exploration-20270102`（独立工作树 `~/.codex/worktrees/explore-0102/godot-2d-turn-based`） |
-| 最新提交 | `801147fc8`，2027-01-02 21:40:43 +0800，「在独立手札加入平底船坞船期协商预演和改选验证」 |
+| 最新提交 | `531984106`，2027-01-02 21:52:58 +0800，「在独立手札加入西风围场赶驹练习并验证围栏和进圈判定」 |
 | 基线 | `cab28a514`（桌面当前分支 `antigravity/starlight-academy-20261215` 的顶端） |
-| 改动文件 | 新增 `docs/EXPLORATION_0102.md`、`tools/exploration_0102/challenge.gd`、`tools/exploration_0102/run.sh`、`tools/exploration_0102/site_map.gd`、`tools/exploration_0102/kiln_check.gd`、`tools/exploration_0102/survey_check.gd`、`tools/exploration_0102/water_check.gd`、`tools/exploration_0102/water_hint.gd`、`tools/exploration_0102/barge_rehearsal.gd`；`docs/PROJECT_SCHEDULE.md` 末尾追加 1 行 |
+| 改动文件 | 新增 `docs/EXPLORATION_0102.md`、`tools/exploration_0102/challenge.gd`、`tools/exploration_0102/run.sh`、`tools/exploration_0102/site_map.gd`、`tools/exploration_0102/kiln_check.gd`、`tools/exploration_0102/survey_check.gd`、`tools/exploration_0102/water_check.gd`、`tools/exploration_0102/water_hint.gd`、`tools/exploration_0102/barge_rehearsal.gd`、`tools/exploration_0102/seam_practice.gd`、`tools/exploration_0102/glass_practice.gd`、`tools/exploration_0102/frame_practice.gd`、`tools/exploration_0102/foal_practice.gd`；`docs/PROJECT_SCHEDULE.md` 末尾追加 1 行 |
 | 约束 | 原文：「仅在 codex/exploration-20270102 工作，不合并、不推送。」「单线程每 3 分钟更新，上海时间 01-03 00:00 停止。」 |
 
 本分支 2027-01-02 晚间提交：
@@ -41,6 +41,10 @@
 | `8aa46d864` | 21:34:37 | 在七地方位图标注支线起点并区分不同交谈条件 |
 | `5a1b9a95a` | 21:38:03 | 在独立手札收录五处见闻并支持平底船坞多人回访 |
 | `801147fc8` | 21:40:43 | 在独立手札加入平底船坞船期协商预演和改选验证 |
+| `ac15121ea` | 21:43:51 | 在补翼棚独立练习中复用正式缝补画布并验证针孔命中 |
+| `05728a680` | 21:46:41 | 在存色室增加独立比色练习并验证全部样片排列 |
+| `ece3c0eef` | 21:49:45 | 为芦影汀增加独立取景练习并验证镜框像素边界 |
+| `531984106` | 21:52:58 | 在独立手札加入西风围场赶驹练习并验证围栏和进圈判定 |
 
 `docs/EXPLORATION_0102.md` 各轮记录摘要（原文见源文档库）：
 
@@ -76,6 +80,9 @@
 - 截至 21:33 核对，桌面工作区共有 57 个尚未提交的改动文件（516 行新增、40 行删除），涵盖：28 个 `gdscripts/scene/ui/**/*.gd` 界面脚本（皮肤配色、菜单音效、防闪烁、`_exit_tree()` 信号清理、5 处 BGM 复制独立音频副本并启用 `.loop = true`，以及 `save_diagnostics_panel.gd` 新增 `exploration_audio.json` 探针校验方案/专属地图/地貌覆盖数）、23 个 `gdscripts/scene/world/*.gd` 世界探索脚本（退出信号断开清理）、2 个战斗脚本（`djinn_battle.gd` 与 `battle_scene_actions.gd`）、`gdscripts/autoload/audio_manager.gd`（`mix_`/`fusion_`/`tech_`/`blue_` 前缀魔法音效分发）、`json/maps/exploration_audio.json`（新增 40 张专属地图与 `forest`/`house`/`stone` 3 类地貌）以及 `docs/PROJECT_SCHEDULE.md`。
 - 截至 21:42 核对，桌面工作区未提交改动增至 61 个文件（539 行新增、41 行删除，HEAD 仍为 `cab28a514`）：在 21:33 记录的 57 个文件基础上，21:34–21:38 新增 4 个界面脚本改动——`gdscripts/scene/ui/shop/sale_recovery.gd`（报价过期或兑换失败播不可用音效、赎回成功播存档点音效）、`gdscripts/scene/ui/shop/shop_order_review.gd`（清单失效播不可用音效、清空/撤销切换播确认音效）、`gdscripts/scene/ui/necropolis_camp.gd`（调排/选道具/恢复操作补确认、恢复或不可用音效）与 `gdscripts/scene/ui/necropolis_watch.gd`（`EFFECTS` 由 `const` 改为静态属性读取 `Undead.EFFECTS`）；此时 `gdscripts/scene/ui/**/*.gd` 合计 33 个、`gdscripts/scene/world/*.gd` 23 个、`gdscripts/scene/battle/**/*.gd` 2 个，其余 3 个为 `audio_manager.gd`、`exploration_audio.json` 与 `docs/PROJECT_SCHEDULE.md`。上述改动仍未提交。
 - `docs/PROJECT_SCHEDULE.md` 末尾已新增 2027-01-02 Antigravity 批量开发（Batch 1–11）与 Codex 世界探索独立开发两行排期记录。Antigravity 排期行记录已通过 `audit_exploration_audio_coverage.py`（`profiles=22 map_profiles=113 theme_profiles=47 loudness=219 errors=0`）、`audit_title_and_release_gates.gd`（`monsters=8433 missing_tex=0 missing_loc=0 qol_panels=7/7`）、全仓静态总检（634 `FLAG_KEY` 0 冲突、3,799 JSON 0 错、17,575 `res://` 0 游戏断链、三语 374/374/374 对齐）及多轮 Godot 4.6.3 无头编译验证；桌面改动尚未提交，待真机窗口试听与后续定时收尾。`docs/EXPLORATION_0102.md` 写明 `cave_station_panel`、`djinn_panel`、`dungeon_step_panel` 是「桌面正在改」的文件，Codex 侧避开它们。
+
+- 源文档 `docs/EXPLORATION_0102.md` 在上次收录时已包含 21:44 补翼棚缝补练习记录。对应提交是 `ac15121ea`（21:43:51）。其后提交 `05728a680`（21:46）在存色室增加独立比色练习，提交 `ece3c0eef`（21:49）为芦影汀增加独立取景练习，提交 `531984106`（21:52:58）在独立手札加入西风围场赶驹练习。芦影汀按 B 打开取景练习，方向键或按钮平移，5 变焦，6 / E 落笔，R 重来。练习完成不触发剧情。文档记录无头和 Metal 480×520 验证三档四向停边、木桩相切与侵入一个像素。十二地及九关回归通过。
+- 截至本次核对，桌面工作区未提交改动增至 69 个文件（590 行新增、43 行删除），HEAD 仍是 `cab28a514`。相对 21:42 记录的 61 个文件，新增 `carwen_lantern_panel.gd`、`necropolis_remedies.gd`、`necropolis_riddle.gd`、`fengdu_panel.gd`、`surgate_voice_case.gd`、`wayside_journeys_panel.gd`、`wayside_stories_panel.gd` 与 `wayside_workshop_panel.gd`。这些改动尚未提交。
 
 ## 四、此前网站尚未收录的 Codex / Antigravity 文档
 
