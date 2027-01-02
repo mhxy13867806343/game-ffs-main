@@ -1,4 +1,4 @@
-# Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 22:20 上海时间）
+# Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 22:32 上海时间）
 
 本页根据用户 Mac 上的游戏仓库 `godot-2d-turn-based` 只读核对整理。所有分支名、提交号、文件名与数字均取自该仓库的 git 记录和文档原文；本页不补充原文没有的数值。原仓库未被修改。
 
@@ -16,9 +16,9 @@
 | 项目 | 记录 |
 |---|---|
 | 分支 | `codex/exploration-20270102`（独立工作树 `~/.codex/worktrees/explore-0102/godot-2d-turn-based`） |
-| 最新提交 | `f8cbd1b1e`，2027-01-02 22:19:57 +0800，「在独立手札加入秤心铺称糖练习并验证六种封包」 |
+| 最新提交 | `72d628c5e`，2027-01-02 22:31:58 +0800，「在独立手札加入藏栎坡播果练习并验证整手撤回」 |
 | 基线 | `cab28a514`（桌面当前分支 `antigravity/starlight-academy-20261215` 的顶端） |
-| 改动文件 | 新增 `docs/EXPLORATION_0102.md`、`tools/exploration_0102/challenge.gd`、`tools/exploration_0102/run.sh`、`tools/exploration_0102/site_map.gd`、`tools/exploration_0102/kiln_check.gd`、`tools/exploration_0102/survey_check.gd`、`tools/exploration_0102/water_check.gd`、`tools/exploration_0102/water_hint.gd`、`tools/exploration_0102/barge_rehearsal.gd`、`tools/exploration_0102/seam_practice.gd`、`tools/exploration_0102/glass_practice.gd`、`tools/exploration_0102/frame_practice.gd`、`tools/exploration_0102/foal_practice.gd`、`tools/exploration_0102/umbrella_practice.gd`、`tools/exploration_0102/spotlight_practice.gd`、`tools/exploration_0102/boulder_practice.gd`、`tools/exploration_0102/token_practice.gd`、`tools/exploration_0102/gesture_practice.gd`、`tools/exploration_0102/slide_practice.gd`、`tools/exploration_0102/seed_practice.gd`；`docs/PROJECT_SCHEDULE.md` 末尾追加 1 行 |
+| 改动文件 | 新增 `docs/EXPLORATION_0102.md`、`tools/exploration_0102/challenge.gd`、`tools/exploration_0102/run.sh`、`tools/exploration_0102/site_map.gd`、`tools/exploration_0102/kiln_check.gd`、`tools/exploration_0102/survey_check.gd`、`tools/exploration_0102/water_check.gd`、`tools/exploration_0102/water_hint.gd`、`tools/exploration_0102/barge_rehearsal.gd`、`tools/exploration_0102/seam_practice.gd`、`tools/exploration_0102/glass_practice.gd`、`tools/exploration_0102/frame_practice.gd`、`tools/exploration_0102/foal_practice.gd`、`tools/exploration_0102/umbrella_practice.gd`、`tools/exploration_0102/spotlight_practice.gd`、`tools/exploration_0102/boulder_practice.gd`、`tools/exploration_0102/token_practice.gd`、`tools/exploration_0102/gesture_practice.gd`、`tools/exploration_0102/slide_practice.gd`、`tools/exploration_0102/seed_practice.gd`、`tools/exploration_0102/balance_practice.gd`、`tools/exploration_0102/print_practice.gd`、`tools/exploration_0102/dew_practice.gd`、`tools/exploration_0102/acorn_practice.gd`；`docs/PROJECT_SCHEDULE.md` 末尾追加 1 行 |
 | 约束 | 原文：「仅在 codex/exploration-20270102 工作，不合并、不推送。」「单线程每 3 分钟更新，上海时间 01-03 00:00 停止。」 |
 
 本分支 2027-01-02 晚间提交：
@@ -54,6 +54,10 @@
 | `55007da25` | 22:14:02 | 在独立手札复用斜舱坪滑轨盘并验证收钉和交车 |
 | `3abf23286` | 22:17:08 | 加入种灯坡三段风轨接种练习并验证落地边界 |
 | `f8cbd1b1e` | 22:19:57 | 在独立手札加入秤心铺称糖练习并验证六种封包 |
+| `f34bedf31` | 22:23:08 | 在独立手札加入拓叶庭红叶试印并验证行列纠错 |
+| `38d14d7b4` | 22:26:21 | 在独立手札加入林间四事路线与双结局回访 |
+| `4012f804b` | 22:29:01 | 在独立手札加入收露台弹叶架练习与在途取消检查 |
+| `72d628c5e` | 22:31:58 | 在独立手札加入藏栎坡播果练习并验证整手撤回 |
 
 `docs/EXPLORATION_0102.md` 各轮记录摘要（原文见源文档库）：
 
@@ -92,6 +96,11 @@
 
 - **22:20** 提交 `f8cbd1b1e`「在独立手札加入秤心铺称糖练习并验证六种封包」，新增 `tools/exploration_0102/balance_practice.gd`。文档记录：四季地图选秤心铺按 B，点击或按 1–6 轮换左右盘和桌面，7 称量。复用正式天平，保留两张秤单，证据唯一时才能选包。R 重新随机封包，不能撤销已记下的称量。无头和 Metal 480×520 逐一验证六个铜模位置、空秤不记单、证据不足、误选锁定、重新封包与鼠标点击。核对双秤单画面，三地试炼 9/9。下一步写明核对拓叶庭的版面、用色与落印判定。
 - 22:19:49 桌面又修改 `deist_village_route.gd` 与 `tide_lamp_route.gd`，同样在 `_exit_tree()` 中断开上述已连接信号。此时已跟踪的未提交改动为 92 个文件（781 行新增、45 行删除）。
+- **22:23** 提交 `f34bedf31`「在独立手札加入拓叶庭红叶试印并验证行列纠错」，新增 `tools/exploration_0102/print_practice.gd`。文档记录：四季地图选拓叶庭按 B，方向键选格，E 或左键刻墨，6 或右键打叉，7 试印，Z 撤回。复用正式画板，独立副本将 JSON 墨段数字转为整数，避免误判。四季五处均可练习。无头和 Metal 480×520 验证空行、行对列错、撤回还原光标与叉号、25 格成图、成功锁定和重置，核对红叶截图，三地试炼 9/9。下一步核对《林间四事》的收露台、藏栎坡、叠蜡间和接字巷入口、接取与回访数据。
+- **22:26** 提交 `38d14d7b4`「在独立手札加入林间四事路线与双结局回访」。文档记录：新增林间分组，开放收露台、藏栎坡、叠蜡间、接字巷的点位、路线和结局预览。按正式 GATE 与 pages 标记接取，叠蜡间只有弥蜡的 start 有接取选项，和说明文档不同。接字巷八个点位支持 1–8，窄按钮避免木轮铺和灯架重叠。无头和 Metal 480×520 验证五组 21 地、27 个接取点、90 个点位、63 页路线、42 条结局、138 段回访及三地试炼 9/9。核对四张新地图截图。下一步核对收露台弹叶架的风向、角度和浇花判定，加入独立练习。
+- **22:29** 提交 `4012f804b`「在独立手札加入收露台弹叶架练习与在途取消检查」，新增 `tools/exploration_0102/dew_practice.gd`。文档记录：林间地图选收露台按 B，左右调力、上下调角，E 弹出，R 重来。复用正式弹叶架、三张花图和风势配置。飞行中锁定参数，离场或重来取消在途露珠。无头和 Metal 480×520 验证近远偏差、三种风势命中、飞行锁定、跨帧落地和取消，核对顺风飞行截图，三地试炼 9/9。下一步核对藏栎坡五窝木槽的播种方向、入仓和重试规则。
+- **22:32** 提交 `72d628c5e`「在独立手札加入藏栎坡播果练习并验证整手撤回」，新增 `tools/exploration_0102/acorn_practice.gd`。文档记录：林间地图选藏栎坡按 B，点木窝或按 1–5 向右播果，Z 撤回整手，R 重来。复用正式播棋盘，标明窝号、颗数、上次取空与过满的木窝。无头和 Metal 480×520 验证颗数不符不记手、第五窝过满、撤回还原仓数和上次标记、十一手入仓与重置，核对过满截图，三地试炼 9/9。下一步核对叠蜡间样板、试折方向及撤回判定。
+- 截至 22:31 核对，桌面 `antigravity/starlight-academy-20261215` 的 HEAD 仍是 `cab28a514`，已跟踪未提交改动增至 138 个文件（902 行新增、45 行删除），另有未跟踪的 `tools/audit_gen1_readiness.py`（合计 139 项）。相对 22:20 的 92 个已跟踪文件，22:22:52 新增 18 个世界脚本（`airship_autopilot.gd`、`ash_roster_field.gd`、`bounty_tracking_hud.gd`、`cave_overview_page.gd`、`chapter_tablet.gd`、`clockwork_exchange.gd`、`clockwork_field.gd`、`dragon_herb_field.gd`、`fulmination_sites.gd`、`karnak_coast_connections_view.gd`、`lix_wayfinder.gd`、`lost_necklace_encounter.gd`、`northern_route_query_view.gd`、`oasis_spring_field.gd`、`old_knight_sword_field.gd`、`outer_sea_beacons.gd`、`resident_source_registry.gd`、`sea_bounty_field.gd`），22:25:55 新增 22 个世界脚本（`sq10_ancient_terminal_service.gd`、`temple_manuscript_field.gd`、`wreck_shoal_sites.gd` 与 19 个 `tavern_*.gd`），22:28:52 新增 6 个界面脚本（`shop/shop_page.gd`、`shop/shop_menu.gd`、`rift_supply_budget.gd`、`partyMenu/puzzle_history_page.gd`、`partyMenu/equipment_preset_panel.gd`、`partyMenu/equipment_preset_compare.gd`），均在 `_exit_tree()` 中补充全局信号（`StoryManager.story_changed`、`GameState.inventory_changed` / `mode_changed` / `gold_changed`）断开清理。这些改动尚未提交。
 
 ## 三、Antigravity 最新进展
 
