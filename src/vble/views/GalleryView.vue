@@ -176,13 +176,12 @@
     <div id="vfx-studio" class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#0c1322] via-[#10192e] to-[#0a0f1b] border border-cyan-500/40 shadow-[0_0_30px_rgba(6,182,212,0.18)] space-y-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
         <div>
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+          <div class="vfx-title-row flex flex-wrap items-center gap-2 mb-1">
+            <span class="shrink-0 px-2 py-0.5 rounded text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
               VFX SHADER STUDIO
             </span>
             <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-              <span>✨</span> 魔导粒子着色器与光影动态调优沙盘
-            </h2>
+              <span>✨</span> <span class="heading-text min-w-0">魔导粒子着色器与光影动态调优沙盘</span></h2>
           </div>
           <p class="text-xs text-gray-400 mt-1">
             动态对齐 Godot 引擎 vfx_particle_controller.gd：推演粒子发射密度、HDR 辉光 Bloom、空间折射率与显卡渲染帧率负载。
@@ -384,8 +383,7 @@
             </span>
           </div>
           <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 leading-snug">
-            <span>📺</span> 复古像素 CRT 显像管与色差滤镜仿真实验室
-          </h2>
+            <span>📺</span> <span class="heading-text min-w-0">复古像素 CRT 显像管与色差滤镜仿真实验室</span></h2>
           <p class="text-xs text-gray-400 mt-1">
             动态模拟 90 年代特丽珑 PVM 显像管扫描线 (Scanlines)、RGB 棱镜色差分离、球面失真与荧光粉余辉，一键唤醒纯正黄金复古视效。
           </p>
@@ -755,8 +753,7 @@
             <span class="text-xs text-gray-400">Forward+ / Clustered 体积光线步进内核</span>
           </div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            <span>🌫️</span> 全色调体积雾光影射线与魔导粒子光线步进渲染工坊
-          </h2>
+            <span>🌫️</span> <span class="heading-text min-w-0">全色调体积雾光影射线与魔导粒子光线步进渲染工坊</span></h2>
           <p class="text-xs text-gray-300 mt-1 max-w-2xl leading-relaxed">
             基于 Beer-Lambert 消光介质模型与 Henyey-Greenstein 各向异性散射相函数，实时模拟高动态晨曦天顶光束、虚空光子散射与 ACES 电影色调映射。
           </p>
@@ -1077,8 +1074,7 @@
             <span class="text-xs text-gray-400">全息薄膜色散 · 柯西双折射 · 黑体热核辐射光谱</span>
           </div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            <span>🌈</span> 全域超光速着色器管线、全息折射光栅与虚空全光谱渲染工坊
-          </h2>
+            <span>🌈</span> <span class="heading-text min-w-0">全域超光速着色器管线、全息折射光栅与虚空全光谱渲染工坊</span></h2>
           <p class="text-xs text-gray-300 mt-1 max-w-2xl leading-relaxed">
             对齐 Godot 4.6 LTS Compute Shader 光栅渲染与视觉管线规范：深度覆盖 {{ spectrumArchetypes.length }} 大光谱着色器流派、四维连续光栅渲染参数、三大光栅防护断路器、{{ spectrumStages.length }} 阶段光谱渲染推演与防伪证书导出。
           </p>
@@ -1420,8 +1416,7 @@
             </span>
           </div>
           <h2 class="text-xl sm:text-2xl font-black text-white mt-1 flex items-center gap-2">
-            <span>🖼️</span> 全景像素画廊、高维壁纸渲染与动态着色器工坊
-          </h2>
+            <span>🖼️</span> <span class="heading-text min-w-0">全景像素画廊、高维壁纸渲染与动态着色器工坊</span></h2>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl">
             提供太古次元裂隙、浮空圣城、库扎封印禁地与神龙之巢 {{ panoramicArchetypes.length }} 大全景视界，支持 4K 超分采样、动态视差陀螺仪与 Godot 4.6 LTS 实机着色器引擎。
           </p>
@@ -1676,8 +1671,7 @@
             <span class="text-xs text-gray-400">太古插画色彩渲染、广色域映射与世界线视觉防伪</span>
           </div>
           <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
-            <span>🌌</span> 全域原画全息展馆、太古插画色彩渲染与世界线视觉归档工坊
-          </h2>
+            <span>🌌</span> <span class="heading-text min-w-0">全域原画全息展馆、太古插画色彩渲染与世界线视觉归档工坊</span></h2>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-3xl leading-relaxed">
             融合 Rec.2020 广色域硬件级色调映射、GPU 零拷贝纹理流式驻留、AMD FSR 对比度自适应锐化 (CAS) 与时空水印哈希验真，为《光之战士：时空裂隙》构建端到端高保真原画全息视觉归档基建。
           </p>
@@ -1948,7 +1942,7 @@
       :title="activeModalItem?.title || '视觉资产大图检视'"
       style="max-width: 800px; background-color: #0b101d;"
     >
-      <div class="space-y-4">
+      <div class="gallery-inspect-content space-y-4">
         <div class="h-96 bg-black rounded-lg overflow-hidden flex items-center justify-center">
           <img
             v-if="activeModalItem"
@@ -3984,5 +3978,68 @@ const copyArchiveScript = () => {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* 标题平衡换行，避免沙盘标题与徽标被挤压 */
+.gallery-page h1,
+.gallery-page h1 > .min-w-0,
+.gallery-page h2,
+.gallery-page h2 > .heading-text {
+  text-wrap: balance;
+}
+.gallery-page h2 > span:first-child:not(.heading-text) {
+  flex-shrink: 0;
+}
+.gallery-page div:has(> h1, > h2) {
+  min-width: 0;
+}
+.gallery-page div.flex:has(+ h2) {
+  flex-wrap: wrap;
+}
+.gallery-page div.flex:has(+ h2) > span[class*="rounded"] {
+  flex-shrink: 0;
+  max-width: 100%;
+}
+@media (max-width: 1279px) {
+  .gallery-page div.border-b.justify-between:has(> div > h2) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .gallery-page div.border-b.justify-between:has(> div > h2) > div:last-child {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+}
+
+.gallery-page .vfx-title-row > h2 {
+  flex: 1 1 100%;
+}
+</style>
+
+<style>
+/* 大图检视弹窗传送至 body，单独保证深色弹窗文字对比度 */
+html .n-modal:has(.gallery-inspect-content) {
+  background-color: #0b101d !important;
+  color: #f8fafc !important;
+}
+html .n-modal:has(.gallery-inspect-content) .n-card-header__main {
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+}
+html .n-modal:has(.gallery-inspect-content) .gallery-inspect-content .text-gray-300 {
+  color: #e2e8f0 !important;
+  -webkit-text-fill-color: #e2e8f0 !important;
+}
+html .n-modal:has(.gallery-inspect-content) .gallery-inspect-content .text-gray-400,
+html .n-modal:has(.gallery-inspect-content) .gallery-inspect-content .text-gray-400 span {
+  color: #cbd5e1 !important;
+  -webkit-text-fill-color: #cbd5e1 !important;
+}
+html .n-modal:has(.gallery-inspect-content) .n-base-close {
+  color: #e2e8f0 !important;
+}
+html .n-modal:has(.gallery-inspect-content) .gallery-inspect-content > .border-t {
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 </style>
