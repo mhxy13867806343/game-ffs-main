@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-jan02-2149-frame-practice',
+    version: 'game-2027-01-02',
+    date: '2027-01-02',
+    title: '一代 01-02 21:53：西风围场加入赶驹练习，桌面未提交改动增至 69 个文件',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🛠️',
+    tagType: 'info',
+    description: '依据 codex/exploration-20270102 在 2027-01-02 21:52:58（上海时间）的提交 531984106「在独立手札加入西风围场赶驹练习并验证围栏和进圈判定」整理。此前还有 21:43 的 ac15121ea、21:46 的 05728a680 与 21:49 的 ece3c0eef。同时记录桌面 antigravity/starlight-academy-20261215 截至核对时尚未提交的 69 个文件。',
+    highlights: [
+      '21:44 提交 ac15121ea（21:43:51）：补翼棚地图按 B 打开缝补练习。原样复制正式 wayside_board.gd、wayside_folio.gd 到临时项目，用同一画布、针孔与判定。1–6 或点击穿针，Z 退针，R 重来，B / Esc 回地图。文档记录无头及 Metal 480×520 验证针孔命中、死端、撤回与重来。未修改正式脚本。',
+      '21:46 提交 05728a680：存色室地图按 B 进入比色练习，点击或 1–4 换片，5 / E 比色，R 重来。使用正式画册的判定和记录，临时项目直接读取四张原始 PNG，配上形状与颜色名称，保留最近四次结果。不写正式存档。文档记录独立按形状数量交集校验 256 种排列。无头及 Metal 480×520 回归通过。正式脚本与图片均未改动。',
+      '21:49 提交 ece3c0eef：芦影汀按 B 打开取景练习。正式画册与原有猫、兔、狗、木桩 PNG 在临时项目中显示，方向键或按钮平移，5 变焦，6 / E 落笔，R 重来。画面等比缩放，判定沿用原尺寸。练习完成不触发剧情。文档记录无头和 Metal 480×520 验证三档四向停边、木桩相切与侵入一个像素、猫脸和兔脸边缘、键鼠混合落笔、完成锁定与重置。十二地及九关回归通过。',
+      '21:53 提交 531984106（21:52:58）：西风围场按 B 练习赶驹。方向键或点击草地移动，R 重来，B / Esc 退出。沿用原翼驹 PNG、距离、速度、围栏与东圈判定。练习独立模拟，青点代表玩家，练习步速自定为 168，进圈不写档。文档记录无头和 Metal 480×520 验证赶驹、进圈与复位。十二地与九关回归通过。未验证正式地图的队长移动。文档写明五处见闻练习已覆盖。',
+      '桌面分支仍停在 cab28a514，工作区有 69 个尚未提交的改动文件（590 行新增、43 行删除）。相对已记录的 61 个文件，新增 carwen_lantern_panel.gd、necropolis_remedies.gd、necropolis_riddle.gd、fengdu_panel.gd、surgate_voice_case.gd、wayside_journeys_panel.gd、wayside_stories_panel.gd 与 wayside_workshop_panel.gd，为灯笼、亡灵用药、谜题、酆都问答、声纹案件和路边见闻补了确认、不可用、升级、增益、存档点或首领登场音效。这些改动尚未提交。configs/ 与 player_manual.json 无变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-jan02-2131-wayside-query',
     version: 'game-2027-01-02',
     date: '2027-01-02',
