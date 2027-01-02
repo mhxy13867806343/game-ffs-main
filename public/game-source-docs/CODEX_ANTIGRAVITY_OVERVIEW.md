@@ -1,4 +1,4 @@
-# Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 22:05 上海时间）
+# Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 22:08 上海时间）
 
 本页根据用户 Mac 上的游戏仓库 `godot-2d-turn-based` 只读核对整理。所有分支名、提交号、文件名与数字均取自该仓库的 git 记录和文档原文；本页不补充原文没有的数值。原仓库未被修改。
 
@@ -16,7 +16,7 @@
 | 项目 | 记录 |
 |---|---|
 | 分支 | `codex/exploration-20270102`（独立工作树 `~/.codex/worktrees/explore-0102/godot-2d-turn-based`） |
-| 最新提交 | `f60d2ab1a`，2027-01-02 22:04:48 +0800，「加入轮休室取筹练习与双方记录并验证39条终局路径」 |
+| 最新提交 | `ebe45aaee`，2027-01-02 22:07:42 +0800，「将手札地图按四组导航并收录五处四季见闻路线与回访」 |
 | 基线 | `cab28a514`（桌面当前分支 `antigravity/starlight-academy-20261215` 的顶端） |
 | 改动文件 | 新增 `docs/EXPLORATION_0102.md`、`tools/exploration_0102/challenge.gd`、`tools/exploration_0102/run.sh`、`tools/exploration_0102/site_map.gd`、`tools/exploration_0102/kiln_check.gd`、`tools/exploration_0102/survey_check.gd`、`tools/exploration_0102/water_check.gd`、`tools/exploration_0102/water_hint.gd`、`tools/exploration_0102/barge_rehearsal.gd`、`tools/exploration_0102/seam_practice.gd`、`tools/exploration_0102/glass_practice.gd`、`tools/exploration_0102/frame_practice.gd`、`tools/exploration_0102/foal_practice.gd`、`tools/exploration_0102/umbrella_practice.gd`、`tools/exploration_0102/spotlight_practice.gd`、`tools/exploration_0102/boulder_practice.gd`、`tools/exploration_0102/token_practice.gd`；`docs/PROJECT_SCHEDULE.md` 末尾追加 1 行 |
 | 约束 | 原文：「仅在 codex/exploration-20270102 工作，不合并、不推送。」「单线程每 3 分钟更新，上海时间 01-03 00:00 停止。」 |
@@ -49,6 +49,7 @@
 | `bfadae214` | 21:59:03 | 为影偶台加入三幕走灯练习及连续逐格时序验证 |
 | `e5562ce64` | 22:02:04 | 在独立手札加入涌泉坳推石练习和泉眼地形回退验证 |
 | `f60d2ab1a` | 22:04:48 | 加入轮休室取筹练习与双方记录并验证39条终局路径 |
+| `ebe45aaee` | 22:07:42 | 将手札地图按四组导航并收录五处四季见闻路线与回访 |
 
 `docs/EXPLORATION_0102.md` 各轮记录摘要（原文见源文档库）：
 
@@ -76,6 +77,7 @@
 - **21:59** 影偶台地图按 B 打开走灯练习（新增 `tools/exploration_0102/spotlight_practice.gd`）：1 / E 定影、2 切连续与逐格、3 前进、R 重来；使用原小鼠、纸狗贴图与正式 `tick` / `advance_lamp`，照空保留已演幕次、末幕停灯，不接正式剧情。无头与 Metal 480×520 验证三幕 0.46 / 0.37 / 0.31 秒间隔、折返、手动暂停、落空、末幕锁定、重来与大帧只进一格，实测真实帧自动走灯且返回地图后 0.55 秒灯位不变，十二地及九关回归通过。下一步：核对涌泉坳推石玩法。
 - **22:02** 涌泉坳按 B 进入推石练习（新增 `tools/exploration_0102/boulder_practice.gd`）：使用正式棋面与 `walk`、`covered`、`undo`，方向键或按钮移动、Z 退一步、R 重来；区分岩壁与连推阻挡，涉水、压稳分别标记，完成仍可撤回。无头与 Metal 480×520 通过墙面阻挡、禁止连推、石头移开后涉水与恢复泉眼、双泉覆盖、完成锁定与撤回，键鼠混合走通 11 步再逐步还原初始棋面，十二地及九关回归通过。下一步：核对轮休室取筹玩法。
 - **22:05** 轮休室按 B 练习取筹（新增 `tools/exploration_0102/token_practice.gd`）：数字 1–4 或点按钮取左一、左二、右一、右二，R 重新交班；直接复用正式 `take` 和 `remaining`，两盘显示筹数，逐回合列出双方拿法与剩余数量，玩家取末筹时明确标出铜勺未取。从左四右五独立枚举铜勺策略下的 39 条终局路径（3 条玩家胜、36 条负），无头和 Metal 480×520 对照验证路径数、非法取筹、应手数量、双方终局、重来和鼠标完成，十二地与九关回归通过，四处街巷练习已全部覆盖。下一步：对照 `docs/WAYSIDE_SEASONS.md` 和实际配置核对四季见闻五处路线及独立手札分组导航。
+- **22:08** 独立手札新增四季见闻的听风棚、斜舱坪、种灯坡、秤心铺、拓叶庭，按正式 `GATE` 和 `pages` 核对入口与回访；地图上排选工坊、街巷、见闻、四季，下排选地点，左右方括号仍跨组循环，听风棚另列棚口，拓叶庭从旧版台开始，新增五地目前只开放查询和回访预览。无头与 Metal 480×520 通过四组 17 地、22 个接取点、70 个点位、51 页路线、34 个结局、106 段回访及原有练习，逐张检查五处新增地点截图，未修改正式地图或触发剧情。下一步：核对听风棚的两套起飞和回巢约定、试飞出错后的可恢复阶段，复用正式 `pages` 做独立手势练习。
 
 运行方式（原文）：在独立工作树根目录运行 `tools/exploration_0102/run.sh`，可通过 GODOT 指定 Godot 4.6.3。启动时临时复制正式试算规则和工作坊配置，退出后移除临时项目。鼠标点选，按各关目标提交。练习不读取存档，不发放正式奖励。
 
