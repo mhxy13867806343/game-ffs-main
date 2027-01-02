@@ -138,7 +138,7 @@
 
       <!-- Tab 1: SQ-01~SQ-10 支线总表与 SQ-04 第18章截止状态机 -->
       <div v-if="vol07StudioTab === 'quests'" class="space-y-4 text-xs">
-        <div class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2 overflow-x-auto">
+        <div tabindex="0" class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2 overflow-x-auto">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="font-bold text-amber-300 text-sm">📜 §5 {{ vol07QuestSheet.length }} 大史诗支线数据总表 (SQ-01 ~ SQ-10)</span>
             <div class="flex flex-wrap items-center gap-2">
@@ -202,7 +202,7 @@
       </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol07-quest-table-original>
         <div class="font-bold text-amber-300 text-sm">VOL.07 §5 十大史诗支线数据总表（原文照录）</div>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+        <div tabindex="0" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
           <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">ID</th><th class="py-1 pr-2">支线</th><th class="py-1 pr-2">开放条件</th><th class="py-1 pr-2">推荐等级</th><th class="py-1 pr-2">关键步骤数</th><th class="py-1 pr-2">主奖励</th><th class="py-1 pr-2">可错过</th></tr></thead>
           <tbody>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SQ-01</td><td class="py-1 pr-2">海龙西尔多拉的长眠</td><td class="py-1 pr-2">进入第三世界 + 持有帆船</td><td class="py-1 pr-2">38</td><td class="py-1 pr-2">3</td><td class="py-1 pr-2">召唤兽「西尔多拉」</td><td class="py-1 pr-2">✘</td></tr>
@@ -216,14 +216,14 @@
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SQ-09</td><td class="py-1 pr-2">神龙封印的真相</td><td class="py-1 pr-2">飞空艇 + 天空圣所</td><td class="py-1 pr-2">50</td><td class="py-1 pr-2">2</td><td class="py-1 pr-2">水神项圈（水属性吸收）</td><td class="py-1 pr-2">✘</td></tr>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SQ-10</td><td class="py-1 pr-2">大图书馆禁断十四卷</td><td class="py-1 pr-2">学者职业解锁</td><td class="py-1 pr-2">48</td><td class="py-1 pr-2">14（每卷 1 战）</td><td class="py-1 pr-2">学者特技「深度解析」</td><td class="py-1 pr-2">✘</td></tr>
           </tbody></table></div>
-        <div class="text-[10px] text-gray-500">按 VOL.07 §5 表格原文照录；台上十行表的缩写措辞不改写本表。</div>
+        <div class="text-[10px] text-gray-300">按 VOL.07 §5 表格原文照录；台上十行表的缩写措辞不改写本表。</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol07-quest-notes-original>
         <div class="font-bold text-amber-300 text-sm">VOL.07 §5 十大史诗支线总表后说明（原文照录）</div>
         <div class="text-gray-400 italic">「可错过」=✔ 的支线必须在世界地图 UI 上以红色沙漏图标提示截止章节，避免玩家无感错过。</div>
         <div class="text-gray-400 italic">SQ-01 在官网召唤兽页有一张数据卡（非可玩支线），对照见本卷 §8。融合技推演同页宿主，合同在《04_JOB_SYSTEM.md》§12，此处不重复。</div>
         <div class="text-gray-400 italic">官网支线页对 §5 十行总表与 SQ-04 截止标签的对照见本卷 §9。那是章节滑杆上的状态标签，不是 §5.1 状态机，也不可接取。召唤兽页 SQ-01 只读卡仍见 §8，不要把两处写成同一张卡。</div>
-        <div class="text-[10px] text-gray-500">按 VOL.07 §5 表后三条说明原文照录；上方状态标签是章节滑杆上的展示。</div>
+        <div class="text-[10px] text-gray-300">按 VOL.07 §5 表后三条说明原文照录；上方状态标签是章节滑杆上的展示。</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs">
         <div class="font-bold text-violet-300 text-sm">🔁 §5.1 支线状态机推演：Locked → Available → Active → ReadyToTurnIn → Completed / Expired</div>
@@ -231,7 +231,7 @@
           <button :aria-pressed="sm07Id === q.id" v-for="q in vol07QuestSheet" :key="q.id" type="button" class="px-2 py-0.5 rounded border cursor-pointer font-mono" :class="sm07Id === q.id ? 'bg-violet-500 text-slate-950 border-violet-400 font-bold' : 'bg-slate-900 text-gray-300 border-slate-700'" @click="sm07Select(q.id)">{{ q.id }}</button>
         </div>
         <div class="font-mono text-gray-200">{{ sm07Quest.id }} {{ sm07Quest.name }} · 开放条件：{{ sm07Quest.unlock }} · total_steps {{ sm07Total }} · 主奖励：{{ sm07Quest.reward }} · {{ sm07Quest.missable ? '仅可错过支线（截止第 18 章前）' : '不可错过' }}</div>
-        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="sm07UnlockOk" class="accent-violet-400" @change="sm07Reset" /><span>开放条件全部满足</span></label>
+        <label class="flex items-center gap-2 cursor-pointer"><input id="sq-sm07-unlock-ok" name="sq-sm07-unlock-ok" type="checkbox" v-model="sm07UnlockOk" class="accent-violet-400" @change="sm07Reset" /><span>开放条件全部满足</span></label>
         <div class="flex flex-wrap gap-1">
           <span v-for="s in sm07States" :key="s" class="px-1.5 py-0.5 rounded border font-mono" :class="sm07State === s ? 'border-violet-400 bg-violet-500/30 text-violet-100' : 'border-slate-700 bg-slate-900 text-gray-400'">{{ s }}</span>
         </div>
@@ -248,7 +248,7 @@
           <div v-for="(l, i) in sm07Log" :key="i">{{ l }}</div>
         </div>
         <div class="font-bold text-violet-200 text-[11px]">§5.1 支线状态机（原文照录）</div>
-        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol07-quest-state-graph>stateDiagram-v2
+        <pre tabindex="0" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol07-quest-state-graph>stateDiagram-v2
     [*] --&gt; Locked
     Locked --&gt; Available: 开放条件全部满足
     Available --&gt; Active: 与发起 NPC 对话接取
@@ -259,8 +259,8 @@
     Active --&gt; Expired: 超过截止章节 (仅可错过支线)
     Completed --&gt; [*]
     Expired --&gt; [*]</pre>
-        <div class="text-[10px] text-gray-500">上方为 §5.1 状态机的 mermaid 源码照录；推演仍是展示台。</div>
-        <div class="text-[10px] text-gray-500">章节沿用上方章节滑杆；SQ-04 截止按表中「第 18 章前」，当前章节 ≥ 18 视为超过截止。各步具体内容文档未逐条列出，这里只推进 step。展示台不是支线运行时。</div>
+        <div class="text-[10px] text-gray-300">上方为 §5.1 状态机的 mermaid 源码照录；推演仍是展示台。</div>
+        <div class="text-[10px] text-gray-300">章节沿用上方章节滑杆；SQ-04 截止按表中「第 18 章前」，当前章节 ≥ 18 视为超过截止。各步具体内容文档未逐条列出，这里只推进 step。展示台不是支线运行时。</div>
       </div>
       </div>
 
@@ -303,14 +303,14 @@
               <div class="flex justify-between"><span class="text-gray-400">出战等级相对对手差距（负=低于对手）</span><span class="font-mono" :class="sqLevelDelta <= -15 ? 'text-rose-300' : 'text-gray-300'">{{ sqLevelDelta }}</span></div>
               <input aria-label="出战等级相对对手差距（负=低于对手）" id="sidequests-sqLevelDelta" name="sidequests-sqLevelDelta" v-model.number="sqLevelDelta" type="range" min="-30" max="10" step="1" class="w-full accent-rose-400 cursor-pointer" />
               <div v-if="sqLevelDelta <= -15" class="p-2 rounded bg-rose-950/50 border border-rose-500/50 text-rose-200 font-bold">红色警告：出战角色低于对手 15 级以上</div>
-              <div v-else class="text-gray-500">未触发低 15 级红色警告</div>
+              <div v-else class="text-gray-300">未触发低 15 级红色警告</div>
               <div v-if="sqBetConfirmOpen" class="p-2.5 rounded-lg bg-amber-950/40 border border-amber-500/40 space-y-1.5">                <div class="font-bold text-amber-200">下注二次确认框</div>                <div class="text-amber-100">失败将永久失去该道具。是否确认下注？</div>                <div class="flex flex-wrap gap-1.5">                  <button type="button" class="px-2 py-1 rounded border border-amber-500/50 bg-amber-900/40 text-amber-100 cursor-pointer" @click="sqBetConfirmYes">确认下注</button>                  <button type="button" class="px-2 py-1 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="sqBetCancel">取消</button>                </div>              </div>              <div v-if="sqBetMsg" class="font-mono text-gray-200">{{ sqBetMsg }}</div>
             </div>
             <div>• <strong>赌场代币兑换 (§6.3)：</strong>万灵药 = <code>500</code> 代币（无限） · 赌徒飞镖 = <code>3,000</code> 代币（限 1） · 猫耳帽 (魔防+500%) = <code>30,000</code> 代币（限 1）。</div>
             <div class="mt-2 p-2.5 rounded-lg bg-slate-900/90 border border-amber-500/30 space-y-1.5">
               <div class="font-bold text-amber-200">§6.3 赌场代币兑换柜台推演</div>
               <div class="flex justify-between"><span class="text-gray-400">持有代币（展示用输入，初始值非文档规定）</span><span class="font-mono text-amber-300" data-ex07-coins>{{ ex07Coins }}</span></div>
-              <input v-model.number="ex07Coins" type="range" aria-label="持有代币" min="0" max="40000" step="500" class="w-full accent-amber-400 cursor-pointer" />
+              <input id="sq-ex07-coins" name="sq-ex07-coins" v-model.number="ex07Coins" type="range" aria-label="持有代币" min="0" max="40000" step="500" class="w-full accent-amber-400 cursor-pointer" />
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
                 <div v-for="it in ex07Items" :key="it.name" class="p-1.5 rounded bg-slate-950 border border-slate-800 space-y-0.5">
                   <div class="text-gray-200">{{ it.name }}</div>
@@ -321,7 +321,7 @@
               </div>
               <div v-if="ex07Msg" class="font-mono text-amber-100" data-ex07-msg>{{ ex07Msg }}</div>
               <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="ex07Reset">重置兑换记录</button>
-              <div class="text-[10px] text-gray-500">§6.3：万灵药 500（无限）、赌徒飞镖 3,000（限 1）、猫耳帽 30,000（限 1）。代币不足或已达限购则不兑换。拖动余额滑杆不清除已兑记录。展示台不是兑换运行时，也不关闭 ECO-C04。</div>
+              <div class="text-[10px] text-gray-300">§6.3：万灵药 500（无限）、赌徒飞镖 3,000（限 1）、猫耳帽 30,000（限 1）。代币不足或已达限购则不兑换。拖动余额滑杆不清除已兑记录。展示台不是兑换运行时，也不关闭 ECO-C04。</div>
             </div>
           </div>
         </div>
@@ -399,7 +399,7 @@
             <div class="text-gray-300">全流程信件，串联起光暗两界莫古利一族的亲情羁绊。向邮差莫古领取信件与信差包，穿越大地图跨界送达边境莫古，拆信触发隐藏背景剧情对话并解锁信使成就徽章；奖励含盗贼极速斗篷 / 缎带护符。</div>
             <div class="text-gray-300">送达全部信件后，莫古利长老将亲自授予「传奇邮差徽章」（逃跑率提升 25%，迷宫中步数遇敌间隔翻倍）。</div>
             <div class="font-bold text-emerald-200 text-[11px]">§2 莫古利通信时序图（原文照录）</div>
-            <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol07-mognet-sequence>sequenceDiagram
+            <pre tabindex="0" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol07-mognet-sequence>sequenceDiagram
     participant Player as 玩家主角
     participant MogPost as 邮差莫古 (Postman Mog)
     participant RemoteMog as 边境莫古 (Target Mog)
@@ -411,8 +411,8 @@
     RemoteMog--&gt;&gt;Player: 拆信触发隐藏背景剧情对话
     RemoteMog-&gt;&gt;QuestReward: 解锁信使成就徽章
     QuestReward--&gt;&gt;Player: 奖励: 盗贼极速斗篷 / 缎带护符</pre>
-            <div class="text-[10px] text-gray-500">上方为 §2 时序图的 mermaid 源码照录。</div>
-            <div class="text-[10px] text-gray-500">按 VOL.07 §2 原文展示；上方送达计数仍是展示台。</div>
+            <div class="text-[10px] text-gray-300">上方为 §2 时序图的 mermaid 源码照录。</div>
+            <div class="text-[10px] text-gray-300">按 VOL.07 §2 原文展示；上方送达计数仍是展示台。</div>
           </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol07-piano>
             <div class="font-bold text-amber-300 text-sm">🎹 VOL.07 §3 全球城镇钢琴大师考级（原文展示）</div>
@@ -432,7 +432,7 @@
               <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800 text-gray-300">Tier 8（海盗密窟深处）：达到 Piano Master 最高境界！</div>
             </div>
             <div class="text-gray-300">大师回报：成为钢琴大师后，前往巴利亚城镇拜访隐退的吟游诗人，正式传授「英雄之歌」（Hero's Song，战斗中全员攻防精神与等级每轮持续自动递增）。</div>
-            <div class="text-[10px] text-gray-500">按 VOL.07 §3 原文展示；上方顺序考级仍是展示台。</div>
+            <div class="text-[10px] text-gray-300">按 VOL.07 §3 原文展示；上方顺序考级仍是展示台。</div>
             <div class="space-y-1 text-xs pt-1" data-vol07-piano-section-original>
               <div class="font-bold text-cyan-100 text-[11px]">VOL.07 §3 全球城镇钢琴大师考级（原文照录）</div>
     <div class="text-gray-300 leading-relaxed">在世界各大城镇的酒馆或民宅中，摆放着 8 架不同年代的名贵钢琴。主角每弹奏一架钢琴，钢琴造诣提升一阶：</div>
@@ -447,7 +447,7 @@
       <li><strong class="text-gray-100">Tier 8 (海盗密窟深处)</strong>：<strong class="text-gray-100">达到 Piano Master 最高境界！</strong></li>
     </ol>
     <div class="text-gray-300 leading-relaxed"><strong class="text-gray-100">大师回报</strong>：成为钢琴大师后，前往巴利亚城镇拜访隐退的吟游诗人，他将惊叹于你的琴艺，正式传授吟游诗人的最强绝技——<strong class="text-gray-100">“英雄之歌”（Hero's Song，战斗中全员攻防精神与等级每轮持续自动递增）</strong>。</div>
-              <div class="text-[10px] text-gray-500">原文照录 VOL.07 §3 导语、八阶考级与大师回报全文，含上方摘录省略的「他将惊叹于你的琴艺」与「吟游诗人的最强绝技」。上方卡片仍是顺序考级展示台。</div>
+              <div class="text-[10px] text-gray-300">原文照录 VOL.07 §3 导语、八阶考级与大师回报全文，含上方摘录省略的「他将惊叹于你的琴艺」与「吟游诗人的最强绝技」。上方卡片仍是顺序考级展示台。</div>
             </div>
           </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-rose-500/30 space-y-2 text-xs" data-vol07-coliseum-casino>
@@ -466,12 +466,12 @@
                 <div class="text-gray-300">独占奖品：赌场代币可在兑换处换取“猫耳帽（Cat-Ear Hood - 魔法防御 500% 提升）”、“赌徒飞镖”与“万灵药（Elixir）”。</div>
               </div>
             </div>
-            <div class="text-[10px] text-gray-500">按 VOL.07 §4.1 / §4.2 原文展示；不是下注或博彩运行时。</div>
+            <div class="text-[10px] text-gray-300">按 VOL.07 §4.1 / §4.2 原文展示；不是下注或博彩运行时。</div>
           </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol07-coliseum-original>
             <div class="font-bold text-amber-200 text-sm">VOL.07 §6.1 斗技场下注置换表（节选）与规则（原文照录）</div>
             <div class="font-bold text-amber-100 text-[11px]">6.1 斗技场下注置换表（节选）</div>
-            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <div tabindex="0" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
               <thead><tr class="text-amber-200 border-b border-slate-700"><th class="py-1 pr-2">下注道具</th><th class="py-1 pr-2">对手（AI 托管）</th><th class="py-1 pr-2">胜利置换</th><th class="py-1 pr-2">失败结果</th></tr></thead>
               <tbody>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">伪石中剑</td><td class="py-1 pr-2">吉尔伽美什（幻影）</td><td class="py-1 pr-2">圣剑</td><td class="py-1 pr-2">道具消失</td></tr>
@@ -486,7 +486,7 @@
               <li>稀有度 ★5 以上的唯一道具（全游戏仅 1 件）禁止下注，柜台直接拒收。</li>
               <li>出战角色等级低于对手 15 级以上时，柜台给出红色警告但不阻止。</li>
             </ol>
-            <div class="text-[10px] text-gray-500">按 VOL.07 §6.1 表格与三条规则原文照录；上方置换卡与禁注推演是展示台，展示不等于可下注。</div>
+            <div class="text-[10px] text-gray-300">按 VOL.07 §6.1 表格与三条规则原文照录；上方置换卡与禁注推演是展示台，展示不等于可下注。</div>
           </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-rose-500/30 space-y-2 text-xs" data-vol07-race-casino-original>
             <div class="font-bold text-rose-300 text-sm">VOL.07 §6.2 陆行鸟赛跑赔率公式与 §6.3 赌场代币兑换表（原文照录）</div>
@@ -499,7 +499,7 @@
               <li>单注上限 999 代币；每日（游戏内 24 小时）最多 20 场。</li>
             </ul>
             <div class="font-bold text-cyan-100 text-[11px]">6.3 赌场代币兑换表</div>
-            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <div tabindex="0" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
               <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">奖品</th><th class="py-1 pr-2">代币价格</th><th class="py-1 pr-2">限购</th></tr></thead>
               <tbody>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">万灵药</td><td class="py-1 pr-2">500</td><td class="py-1 pr-2">无限</td></tr>
@@ -507,11 +507,11 @@
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">猫耳帽（魔防 +500%）</td><td class="py-1 pr-2">30,000</td><td class="py-1 pr-2">1</td></tr>
               </tbody></table></div>
             <div class="text-gray-400 italic">官网斗技场节选、赌场兑换条文与赛鸟赔率计算器对照见本卷 §9。展示不等于可下注，也不等于 SQ-AC-05 / 06 已通过。本节同时列出万灵药斗技场 1→3 与赌场 500 代币，不关闭《05_EQUIPMENT_ECONOMY.md》ECO-C04。</div>
-            <div class="text-[10px] text-gray-500">按 VOL.07 §6.2 / §6.3 原文照录；公式改写为单行可读形式。ECO-C04 仍待裁定；展示不等于可下注。</div>
+            <div class="text-[10px] text-gray-300">按 VOL.07 §6.2 / §6.3 原文照录；公式改写为单行可读形式。ECO-C04 仍待裁定；展示不等于可下注。</div>
           </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol07-acceptance>
             <div class="font-bold text-lime-300 text-sm">✅ VOL.07 §7 验收标准（原文展示）</div>
-            <div class="overflow-x-auto">
+            <div tabindex="0" class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-lime-200 border-b border-slate-700">
@@ -555,11 +555,11 @@
               </table>
             </div>
             <div class="text-gray-400 italic">官网页签虽列出 SQ-AC-01～06，对照见 §9：多数验收项只是条文复述或四鸟公式演示，不能写成引擎或门户验收已通过。</div>
-            <div class="text-[10px] text-gray-500">按 VOL.07 §7 原文展示；SQ-AC-01～06 是验收清单，展示不代表引擎或门户验收已通过。</div>
+            <div class="text-[10px] text-gray-300">按 VOL.07 §7 原文展示；SQ-AC-01～06 是验收清单，展示不代表引擎或门户验收已通过。</div>
           </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs" data-vol07-save-fields>
             <div class="font-bold text-cyan-300 text-sm">💾 VOL.07 §5.2 存档字段约定（JSON 原文照录）</div>
-            <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">{
+            <pre tabindex="0" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">{
   "quests": {
     "SQ-04": { "state": "active", "step": 2, "total_steps": 3, "deadline_chapter": 18 },
     "SQ-10": { "state": "active", "step": 9, "total_steps": 14 }
@@ -567,7 +567,7 @@
   "mognet_letters_delivered": 11,
   "piano_tier": 6
 }</pre>
-            <div class="text-[10px] text-gray-500">按 VOL.07 §5.2 JSON 原文照录；不是存档运行时。</div>
+            <div class="text-[10px] text-gray-300">按 VOL.07 §5.2 JSON 原文照录；不是存档运行时。</div>
           </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol07-sq01-card-portal-original>
             <div class="font-bold text-cyan-100 text-[11px]">8. 门户站点对照：SQ-01 西尔多拉数据卡（非引擎运行时）</div>
@@ -579,7 +579,7 @@
               <li><strong class="text-gray-100">未纳入</strong>：3 个关键步骤的具体内容未列出；无 Locked → Available → Active → Completed 推演；SQ-01 为不可错过，故也无沙漏截止 UI；其余 SQ-02～SQ-10 没有对应数据卡。不得把此卡写成支线已在官网或引擎中可玩。</li>
             </ul>
             <div class="text-gray-400 italic">支线页 v2.2.367 工坊（十行总表、SQ-04 截止标签、斗技场/赔率）见本卷 <strong class="text-gray-100">§9</strong>，勿与本只读卡混为一谈。</div>
-            <div class="text-[10px] text-gray-500">按 VOL.07 §8 原文照录；门户对照说明，不是支线运行时。</div>
+            <div class="text-[10px] text-gray-300">按 VOL.07 §8 原文照录；门户对照说明，不是支线运行时。</div>
           </div>
           <div class="p-3 rounded-lg bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol07-portal-audit-original>
             <div class="font-bold text-cyan-100 text-[11px]">9. 门户站点对照：支线总表、截止标签与斗技场/赛鸟推演（非引擎运行时）</div>
@@ -589,7 +589,7 @@
               <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/SidequestsView.vue（vol07QuestSheet / vol07ColiseumBets / simChocoboRaceOdds）</li>
             </ul>
             <div class="font-bold text-cyan-100 text-[11px]">9.1 已实现（官网展示）</div>
-            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <div tabindex="0" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
               <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
               <tbody>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§5 十行总表</td><td class="py-1 pr-2">SQ-01～SQ-10 的名称、开放条件、推荐等级、步骤数、主奖励与「仅 SQ-04 可错过」一致</td><td class="py-1 pr-2">SQ-08 奖励缩写成「首领伤+15%」；步骤列把「1（限时）」「14（每卷 1 战）」写成「1 步 (限时)」「14 步 (每卷1战)」。这是台上措辞，不是改合同</td><td class="py-1 pr-2">§1.1 十条支线的剧情描述原先未在本工坊展示。现于十行总表下方按 §1.1 原文列出 SQ-01～SQ-10 的标题与描述。这是描述展示，不把 §1.1 的句子拆成各支线的关键步骤。</td></tr>
@@ -602,7 +602,7 @@
               </tbody>
             </table></div>
             <div class="font-bold text-cyan-100 text-[11px]">9.2 未纳入或不得误读</div>
-            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <div tabindex="0" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
               <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
               <tbody>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">十条支线从 Locked 走到 Completed</td><td class="py-1 pr-2">SQ-AC-01、§5.1</td><td class="py-1 pr-2">本工坊无状态机推演。现于 SQ-01～SQ-10 总表下方加状态机推演：选 SQ-01～SQ-10，「检查开放条件」在勾选全部满足时 Locked → Available，「与发起 NPC 对话接取」进入 Active，「完成一个步骤」step += 1，step == total_steps 进入 ReadyToTurnIn，「回报 NPC」发放该行主奖励并进入 Completed；「按当前章节检查截止」仅对 SQ-04 在章节 ≥ 18 时从 Available / Active 进入 Expired。现于状态机推演下方按 §5.1 原文照录支线状态机的 mermaid 源码</td></tr>
@@ -611,7 +611,7 @@
               </tbody>
             </table></div>
             <div class="font-bold text-cyan-100 text-[11px]">9.3 门户展示验收对照</div>
-            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+            <div tabindex="0" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
               <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网支线工坊，不是引擎，亦不关闭 ECO-C04 或 SQ-AC）</th></tr></thead>
               <tbody>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SQ-PORTAL-01</td><td class="py-1 pr-2">十行总表与 §5 一致</td><td class="py-1 pr-2">十个 ID 的名称、开放条件、等级、步骤、奖励可对上；只有 SQ-04 标为可错过</td></tr>
@@ -620,7 +620,7 @@
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SQ-PORTAL-04</td><td class="py-1 pr-2">赔率计算器按 §6.2 公式并钳制下限 1.2</td><td class="py-1 pr-2">默认 1 号 85 / 75 / 1.05 时，四鸟 Power 为 85.0 / 75.6 / 70.3 / 72.8，赔率 3.21 / 3.62 / 3.89 / 3.75，均 ≥ 1.2。1 号取满时赔率可低到 2.27，仍触发不到公式里的 1.2 下限。四鸟数值不是合同，也不是 1000 场模拟</td></tr>
               </tbody>
             </table></div>
-            <div class="text-[10px] text-gray-500">按 VOL.07 §9～§9.3 原文照录（含 SQ-PORTAL-01～04）；门户对照说明，展示不代表 SQ-AC 或 SQ-PORTAL 验收已通过，ECO-C04 仍待裁定。</div>
+            <div class="text-[10px] text-gray-300">按 VOL.07 §9～§9.3 原文照录（含 SQ-PORTAL-01～04）；门户对照说明，展示不代表 SQ-AC 或 SQ-PORTAL 验收已通过，ECO-C04 仍待裁定。</div>
           </div>
         </div>
       </div>
@@ -652,7 +652,7 @@
             <n-tag size="tiny" type="warning">Item 111</n-tag>
           </div>
           <div class="text-[11px] text-gray-400"><strong>目标：</strong>沼泽洞窟地下一层夺回失落王冠。</div>
-          <div class="text-[10px] text-gray-500">国王委托自然播完立项（accept=ff1_crown_accepted）。</div>
+          <div class="text-[10px] text-gray-300">国王委托自然播完立项（accept=ff1_crown_accepted）。</div>
         </div>
 
         <div class="p-2.5 rounded-lg bg-slate-950/80 border border-cyan-800/40 space-y-1">
@@ -661,7 +661,7 @@
             <n-tag size="tiny" type="info">Item 112</n-tag>
           </div>
           <div class="text-[11px] text-gray-400"><strong>目标：</strong>识破阿斯托斯伪装战胜获取水晶眼。</div>
-          <div class="text-[10px] text-gray-500">归还玛托雅女巫以激活古老药剂秘方。</div>
+          <div class="text-[10px] text-gray-300">归还玛托雅女巫以激活古老药剂秘方。</div>
         </div>
 
         <div class="p-2.5 rounded-lg bg-slate-950/80 border border-emerald-800/40 space-y-1">
@@ -670,7 +670,7 @@
             <n-tag size="tiny" type="success">Item 113</n-tag>
           </div>
           <div class="text-[11px] text-gray-400"><strong>目标：</strong>携带苏醒药前往精灵城堡谒见。</div>
-          <div class="text-[10px] text-gray-500">由医者唤醒沉睡数百年的精灵族储君。</div>
+          <div class="text-[10px] text-gray-300">由医者唤醒沉睡数百年的精灵族储君。</div>
         </div>
 
         <div class="p-2.5 rounded-lg bg-slate-950/80 border border-purple-800/40 space-y-1">
@@ -679,7 +679,7 @@
             <n-tag size="tiny" type="error">Item 114</n-tag>
           </div>
           <div class="text-[11px] text-gray-400"><strong>奖赏：</strong>获赠传承神秘钥匙（Key Item）。</div>
-          <div class="text-[10px] text-gray-500">解锁世界全域受封印王室藏宝库（complete=ff1_mystic_key）。</div>
+          <div class="text-[10px] text-gray-300">解锁世界全域受封印王室藏宝库（complete=ff1_mystic_key）。</div>
         </div>
       </div>
 
@@ -719,7 +719,7 @@
             <div class="text-amber-300 font-medium">守望者问答：“守护同伴应让谁得到照顾？”</div>
             <div class="text-gray-400">↳ 正确抉择：“所有同伴” (写入试炼完成标记)</div>
           </div>
-          <div class="text-[10px] text-gray-500">主线双世界合流（<code>worlds_merged_twilight</code>）后正式开放领取，单周目限领一次。</div>
+          <div class="text-[10px] text-gray-300">主线双世界合流（<code>worlds_merged_twilight</code>）后正式开放领取，单周目限领一次。</div>
         </div>
 
         <!-- 异常免疫边界明晰 -->
@@ -847,7 +847,7 @@
             <div class="font-bold text-amber-300 text-sm font-mono mt-0.5">
               #{{ activeCheckpoint.index }} · {{ activeCheckpoint.coords }}
             </div>
-            <div class="text-[10px] text-gray-500 mt-0.5">半径: 24.0px 光环</div>
+            <div class="text-[10px] text-gray-300 mt-0.5">半径: 24.0px 光环</div>
           </div>
 
           <div>
@@ -872,7 +872,7 @@
             v-for="cp in chocoboCheckpoints"
             :key="cp.index"
             class="keyboard-select-card p-1.5 rounded text-center cursor-pointer transition-all border text-[10px]"
-            :class="currentChocoboStep >= cp.index ? 'bg-amber-950/60 border-amber-500/60 text-amber-300' : 'bg-slate-900/40 border-slate-800 text-gray-500'"
+            :class="currentChocoboStep >= cp.index ? 'bg-amber-950/60 border-amber-500/60 text-amber-300' : 'bg-slate-900/40 border-slate-800 text-gray-300'"
             @click="currentChocoboStep = cp.index"
           >
             <div class="font-mono font-bold">#{{ cp.index }}</div>
@@ -976,7 +976,7 @@
                 NG+ 继承态
               </n-tag>
             </div>
-            <div class="text-[10px] text-gray-500 pt-0.5">
+            <div class="text-[10px] text-gray-300 pt-0.5">
               NPC: 侍童甲 (npc_t_acolyte_1)
             </div>
           </div>
@@ -988,7 +988,7 @@
               <n-tag size="tiny" :type="hasManuscriptPage[1] ? 'success' : 'error'">页2 (920,560)</n-tag>
               <n-tag size="tiny" :type="hasManuscriptPage[2] ? 'success' : 'error'">页3 (640,560)</n-tag>
             </div>
-            <div class="text-[10px] text-gray-500 pt-0.5">
+            <div class="text-[10px] text-gray-300 pt-0.5">
               持有: {{ collectedPagesCount }} / {{ hasManuscriptPage.length }} 页 · {{ isReadyToDeliver ? '满足交付条件！' : '尚未集齐' }}
             </div>
           </div>
@@ -1000,7 +1000,7 @@
                 {{ hasCuraMagic ? '✨ 中回复 (Cura) 已习得' : '🔒 中回复 未解锁' }}
               </n-tag>
             </div>
-            <div class="text-[10px] text-gray-500 pt-0.5">
+            <div class="text-[10px] text-gray-300 pt-0.5">
               白魔法 Lv2 · 消耗 9 MP · 全体中量恢复
             </div>
           </div>
@@ -1047,7 +1047,7 @@
 
         <!-- 任务审计追踪日志 -->
         <div class="p-2 rounded bg-black/40 border border-slate-800 text-[10px] font-mono space-y-1">
-          <div class="text-gray-500 font-bold">任务执行事务追踪 (TempleManuscript Trace):</div>
+          <div class="text-gray-300 font-bold">任务执行事务追踪 (TempleManuscript Trace):</div>
           <div v-for="(log, idx) in manuscriptLog" :key="idx" class="text-cyan-300/90 truncate">
             &gt; {{ log }}
           </div>
@@ -1135,19 +1135,19 @@
           <div class="text-[10px] text-gray-400 font-bold">远古石板收集状态 (Tablets Collection · {{ Object.keys(tabletObtained).length }} 块):</div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <label class="flex items-center gap-1.5 p-2 bg-slate-900/80 rounded border border-slate-800 text-xs text-gray-300 cursor-pointer">
-              <input type="checkbox" v-model="tabletObtained.pyramid" @change="recalculateCredits" />
+              <input id="sq-tablet-pyramid" name="sq-tablet-pyramid" type="checkbox" v-model="tabletObtained.pyramid" @change="recalculateCredits" />
               <span>金字塔石板 (+3)</span>
             </label>
             <label class="flex items-center gap-1.5 p-2 bg-slate-900/80 rounded border border-slate-800 text-xs text-gray-300 cursor-pointer">
-              <input type="checkbox" v-model="tabletObtained.island_shrine" @change="recalculateCredits" />
+              <input id="sq-tablet-island-shrine" name="sq-tablet-island-shrine" type="checkbox" v-model="tabletObtained.island_shrine" @change="recalculateCredits" />
               <span>孤岛神殿石板 (+3)</span>
             </label>
             <label class="flex items-center gap-1.5 p-2 bg-slate-900/80 rounded border border-slate-800 text-xs text-gray-300 cursor-pointer">
-              <input type="checkbox" v-model="tabletObtained.great_trench" @change="recalculateCredits" />
+              <input id="sq-tablet-great-trench" name="sq-tablet-great-trench" type="checkbox" v-model="tabletObtained.great_trench" @change="recalculateCredits" />
               <span>大壕沟石板 (+3)</span>
             </label>
             <label class="flex items-center gap-1.5 p-2 bg-slate-900/80 rounded border border-slate-800 text-xs text-gray-300 cursor-pointer">
-              <input type="checkbox" v-model="tabletObtained.istory_falls" @change="recalculateCredits" />
+              <input id="sq-tablet-istory-falls" name="sq-tablet-istory-falls" type="checkbox" v-model="tabletObtained.istory_falls" @change="recalculateCredits" />
               <span>瀑布石板 (+2)</span>
             </label>
           </div>
@@ -1211,7 +1211,7 @@
 
         <!-- 审计追踪 -->
         <div class="p-2 rounded bg-black/40 border border-slate-800 text-[10px] font-mono space-y-1">
-          <div class="text-gray-500 font-bold">传奇事务执行审计 (LegendaryTransaction Trace):</div>
+          <div class="text-gray-300 font-bold">传奇事务执行审计 (LegendaryTransaction Trace):</div>
           <div v-for="(log, idx) in legendaryLog" :key="idx" class="text-amber-300 truncate">
             &gt; {{ log }}
           </div>
@@ -1298,10 +1298,10 @@
           <div class="space-y-1">
             <div class="text-[10px] text-gray-400 font-bold">通关星标认证:</div>
             <label class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer mt-0.5">
-              <input type="checkbox" v-model="bountySHasClearStar" />
+              <input id="sq-bounty-s-clear-star" name="sq-bounty-s-clear-star" type="checkbox" v-model="bountySHasClearStar" />
               <span>本轮持有【通关星标】(clear_star)</span>
             </label>
-            <div class="text-[10px] text-gray-500">通关次数: {{ bountySClearCount }} 次</div>
+            <div class="text-[10px] text-gray-300">通关次数: {{ bountySClearCount }} 次</div>
           </div>
 
           <div class="space-y-1">
@@ -1326,7 +1326,7 @@
                 {{ bountySDelivered ? '👑 悬赏已圆满结清' : bountySDefeated ? '💀 首领已被讨伐' : bountySAccepted ? '⚔️ 悬赏进行中' : '未接取' }}
               </n-tag>
             </div>
-            <div class="text-[10px] text-gray-500">委托人: 酒馆神秘密探</div>
+            <div class="text-[10px] text-gray-300">委托人: 酒馆神秘密探</div>
           </div>
         </div>
 
@@ -1362,7 +1362,7 @@
 
         <!-- 审计日志 -->
         <div class="p-2 rounded bg-black/40 border border-slate-800 text-[10px] font-mono space-y-1">
-          <div class="text-gray-500 font-bold">S 级悬赏合同执行审计 (TavernBountyS Trace):</div>
+          <div class="text-gray-300 font-bold">S 级悬赏合同执行审计 (TavernBountyS Trace):</div>
           <div v-for="(log, idx) in bountySLog" :key="idx" class="text-rose-300 truncate">
             &gt; {{ log }}
           </div>
@@ -1600,7 +1600,7 @@
               <div class="flex items-center gap-1 font-mono text-xs">
                 <span class="text-gray-400">已解禁:</span>
                 <span class="text-amber-400 font-bold">{{ unlockedWeaponsCount }}</span>
-                <span class="text-gray-500">/ {{ legendaryWeapons.length }}</span>
+                <span class="text-gray-300">/ {{ legendaryWeapons.length }}</span>
               </div>
             </div>
 
@@ -1632,7 +1632,7 @@
                 class="keyboard-select-card p-2 rounded-lg border text-xs flex flex-col justify-between select-none cursor-pointer transition-all"
                 :class="weapon.unlocked
                   ? 'bg-amber-950/30 border-amber-500/60 text-amber-200 shadow-sm shadow-amber-900/20'
-                  : 'bg-slate-900/60 border-slate-800/80 text-gray-500 hover:border-slate-700'"
+                  : 'bg-slate-900/60 border-slate-800/80 text-gray-300 hover:border-slate-700'"
                 @click="toggleWeaponUnlock(weapon)"
               >
                 <div>
@@ -1645,7 +1645,7 @@
                   <div class="font-bold text-[11px] mt-1 truncate" :class="weapon.unlocked ? 'text-amber-300' : 'text-gray-400'">
                     {{ weapon.name }}
                   </div>
-                  <div class="text-[9px] text-gray-500 font-mono">{{ weapon.type }}</div>
+                  <div class="text-[9px] text-gray-300 font-mono">{{ weapon.type }}</div>
                 </div>
                 <div class="text-[9px] text-gray-400 mt-1 line-clamp-2 leading-tight">
                   {{ weapon.effect }}
@@ -1671,7 +1671,7 @@
           <span class="font-bold text-purple-300">工坊底层调度日志：</span>
           <span class="text-gray-200 font-mono">{{ riftAuditLog }}</span>
         </div>
-        <div class="text-[11px] text-gray-500 font-mono">
+        <div class="text-[11px] text-gray-300 font-mono">
           底层契约: rift_expedition_dispatcher.gd & legendary_seal_breaker.gd
         </div>
       </div>
@@ -1796,7 +1796,7 @@
                 <span class="font-mono font-bold text-amber-300">地下第 {{ excavationDepth }} 层 / 5 层</span>
               </div>
               <n-slider v-control-label="'密境纵深发掘层级'" v-model:value="excavationDepth" :min="1" :max="5" :step="1" :disabled="excavationState === 'excavating'" />
-              <div class="flex justify-between text-[10px] text-gray-500 font-mono">
+              <div class="flex justify-between text-[10px] text-gray-300 font-mono">
                 <span>1层 (外廊)</span>
                 <span>3层 (主墓室)</span>
                 <span>5层 (深渊极渊)</span>
@@ -1817,7 +1817,7 @@
                   @click="guardTactic = 'stealth'"
                 >
                   <div>🥷 潜行隐蔽绕行</div>
-                  <div class="text-[10px] text-gray-500 mt-0.5">零战损悄然开箱</div>
+                  <div class="text-[10px] text-gray-300 mt-0.5">零战损悄然开箱</div>
                 </button>
                 <button :aria-pressed="guardTactic === 'combat'"
                   type="button"
@@ -1829,7 +1829,7 @@
                   @click="guardTactic = 'combat'"
                 >
                   <div>⚔️ 正面强攻破盾</div>
-                  <div class="text-[10px] text-gray-500 mt-0.5">夺取守护兽额外战利品</div>
+                  <div class="text-[10px] text-gray-300 mt-0.5">夺取守护兽额外战利品</div>
                 </button>
                 <button :aria-pressed="guardTactic === 'charm'"
                   type="button"
@@ -1841,7 +1841,7 @@
                   @click="guardTactic = 'charm'"
                 >
                   <div>🎵 诗篇安抚催眠</div>
-                  <div class="text-[10px] text-gray-500 mt-0.5">古龙安睡无声退场</div>
+                  <div class="text-[10px] text-gray-300 mt-0.5">古龙安睡无声退场</div>
                 </button>
                 <button :aria-pressed="guardTactic === 'bribe'"
                   type="button"
@@ -1853,7 +1853,7 @@
                   @click="guardTactic = 'bribe'"
                 >
                   <div>💰 金币收买机关</div>
-                  <div class="text-[10px] text-gray-500 mt-0.5">黑市地精代开暗道</div>
+                  <div class="text-[10px] text-gray-300 mt-0.5">黑市地精代开暗道</div>
                 </button>
               </div>
             </div>
@@ -1921,7 +1921,7 @@
             />
 
             <!-- 五阶段时序指示器 -->
-            <div class="grid grid-cols-5 gap-1 text-center text-[10px] font-mono">
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1 text-center text-[10px] font-mono">
               <div
                 v-for="(pName, pIdx) in excavationPhaseNames"
                 :key="pIdx"
@@ -1930,7 +1930,7 @@
                   ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-800/40 font-bold'
                   : (excavationProgress >= pIdx * 20
                     ? 'bg-amber-950/60 text-amber-300 border border-amber-800/40 font-bold'
-                    : 'bg-slate-900/60 text-gray-500 border border-slate-800/60')"
+                    : 'bg-slate-900/60 text-gray-300 border border-slate-800/60')"
               >
                 {{ pIdx + 1 }}. {{ pName }}
               </div>
@@ -1952,19 +1952,19 @@
               <div class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800">
                 <div class="text-[10px] text-gray-400">带回金币 (Gold)</div>
                 <div class="text-base font-bold text-amber-400 font-mono mt-0.5">{{ excavatedSpoils.gold.toLocaleString() }} G</div>
-                <div class="text-[9px] text-gray-500">含专家倍率加成</div>
+                <div class="text-[9px] text-gray-300">含专家倍率加成</div>
               </div>
               <div class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800">
                 <div class="text-[10px] text-gray-400">职业点数 (ABP)</div>
                 <div class="text-base font-bold text-cyan-400 font-mono mt-0.5">+{{ excavatedSpoils.ap }} pts</div>
-                <div class="text-[9px] text-gray-500">探宝者全员共享</div>
+                <div class="text-[9px] text-gray-300">探宝者全员共享</div>
               </div>
               <div class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 col-span-2">
                 <div class="text-[10px] text-gray-400">发掘核心圣物/神兵</div>
                 <div class="text-xs font-bold text-emerald-300 truncate mt-1">
                   {{ excavatedSpoils.rareArtifact || '尚未完成勘探，等待开箱' }}
                 </div>
-                <div class="text-[9px] text-gray-500 truncate mt-0.5">
+                <div class="text-[9px] text-gray-300 truncate mt-0.5">
                   {{ excavatedSpoils.secretNote || '暂无发掘手记' }}
                 </div>
               </div>
@@ -1977,7 +1977,7 @@
               <span class="text-gray-400 flex items-center gap-1 font-mono">
                 <span>📜</span> 探宝实装调度日志 (Excavation Log):
               </span>
-              <span class="text-[10px] text-gray-500 font-mono">{{ excavationLog.length }} 条记录</span>
+              <span class="text-[10px] text-gray-300 font-mono">{{ excavationLog.length }} 条记录</span>
             </div>
             <div class="bg-black/40 rounded-lg p-2.5 h-36 overflow-y-auto space-y-1 text-xs font-mono scrollbar-thin">
               <div
@@ -1996,8 +1996,8 @@
       <!-- Godot 4.6 LTS 源码展台 -->
       <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <button :aria-pressed="activeTreasureGdTab === 'excavator'"
+          <div role="tablist" aria-label="寻宝与远征脚本切换" class="flex flex-wrap items-center gap-2">
+            <button role="tab" :aria-selected="activeTreasureGdTab === 'excavator'"
               type="button"
               class="px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all"
               :class="activeTreasureGdTab === 'excavator'
@@ -2007,7 +2007,7 @@
             >
               treasure_hunt_excavator.gd
             </button>
-            <button :aria-pressed="activeTreasureGdTab === 'dispatcher'"
+            <button role="tab" :aria-selected="activeTreasureGdTab === 'dispatcher'"
               type="button"
               class="px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all"
               :class="activeTreasureGdTab === 'dispatcher'
@@ -2023,7 +2023,7 @@
             复制代码
           </n-button>
         </div>
-        <pre class="bg-black/50 p-3 rounded-lg border border-slate-900 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-48 scrollbar-thin"><code v-if="activeTreasureGdTab === 'excavator'">{{ gdTreasureExcavatorCode }}</code><code v-else>{{ gdRiftDispatcherCode }}</code></pre>
+        <pre tabindex="0" class="bg-black/50 p-3 rounded-lg border border-slate-900 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-48 scrollbar-thin"><code v-if="activeTreasureGdTab === 'excavator'">{{ gdTreasureExcavatorCode }}</code><code v-else>{{ gdRiftDispatcherCode }}</code></pre>
       </div>
     </div>
 
@@ -2116,7 +2116,7 @@
               :step="1"
               :tooltip="false"
             />
-            <div class="flex justify-between text-[10px] text-gray-500 font-mono">
+            <div class="flex justify-between text-[10px] text-gray-300 font-mono">
               <span>1 星 (城镇清道)</span>
               <span>5 星 (古地宫精锐)</span>
               <span>10 星 (太古湮灭灭世级)</span>
@@ -2138,7 +2138,7 @@
               :step="100"
               :tooltip="false"
             />
-            <div class="flex justify-between text-[10px] text-gray-500 font-mono">
+            <div class="flex justify-between text-[10px] text-gray-300 font-mono">
               <span>100 Pt (初入游侠)</span>
               <span>2500 Pt (受勋骑士)</span>
               <span>5000 Pt (大公会尊主)</span>
@@ -2160,7 +2160,7 @@
               :step="5"
               :tooltip="false"
             />
-            <div class="flex justify-between text-[10px] text-gray-500 font-mono">
+            <div class="flex justify-between text-[10px] text-gray-300 font-mono">
               <span>50% (散兵协同)</span>
               <span>120% (完美连携)</span>
               <span>200% (光暗双队超极共振)</span>
@@ -2182,7 +2182,7 @@
               :step="0.1"
               :tooltip="false"
             />
-            <div class="flex justify-between text-[10px] text-gray-500 font-mono">
+            <div class="flex justify-between text-[10px] text-gray-300 font-mono">
               <span>1.0x (基准赏金)</span>
               <span>2.5x (高危附加险)</span>
               <span>4.0x (全域特权天价赏金)</span>
@@ -2310,7 +2310,7 @@
             class="p-2.5 rounded-lg border text-xs transition-all flex flex-col justify-between"
             :class="bountySimulationStep >= idx + 1
               ? 'bg-amber-950/40 border-amber-500/60 text-amber-300'
-              : 'bg-slate-900/60 border-slate-800/80 text-gray-500'"
+              : 'bg-slate-900/60 border-slate-800/80 text-gray-300'"
           >
             <div class="font-bold mb-1 flex items-center gap-1">
               <span>{{ bountySimulationStep >= idx + 1 ? '✅' : '⏳' }}</span>
@@ -2339,8 +2339,8 @@
             <span class="text-cyan-400 font-bold text-sm">💻 Godot 4.6 LTS 悬赏派遣与信赖状态机源码</span>
             <n-tag type="info" size="tiny" round>RefCounted 核心架构</n-tag>
           </div>
-          <div class="portal-src-tabs flex gap-2">
-            <button :aria-pressed="activeBountyScriptTab === st.key"
+          <div role="tablist" aria-label="悬赏委托脚本切换" class="portal-src-tabs flex gap-2">
+            <button role="tab" :aria-selected="activeBountyScriptTab === st.key"
               v-for="st in bountyScriptTabs"
               :key="st.key"
               type="button"
@@ -2356,7 +2356,7 @@
         </div>
 
         <div class="relative">
-          <pre class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-cyan-300 font-mono overflow-x-auto leading-relaxed max-h-96">{{ currentBountyScriptCode }}</pre>
+          <pre tabindex="0" class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-cyan-300 font-mono overflow-x-auto leading-relaxed max-h-96">{{ currentBountyScriptCode }}</pre>
           <button
             type="button"
             class="absolute top-3 right-3 px-2.5 py-1 rounded bg-slate-800/80 hover:bg-slate-700 text-[11px] text-gray-300 border border-slate-700 cursor-pointer transition-colors"
@@ -2545,7 +2545,7 @@
               <span class="text-amber-400 font-mono font-bold">第 {{ epochChainDepthStages }} 阶段 (宿命演进)</span>
             </div>
             <n-slider v-control-label="'跨纪元剧情任务链深度 (阶段)'" v-model:value="epochChainDepthStages" :min="1" :max="7" :step="1" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <div class="flex justify-between text-[10px] text-gray-300">
               <span>1 阶段 初识</span>
               <span>4 阶段 宿命转折</span>
               <span>7 阶段 终焉大团圆</span>
@@ -2558,7 +2558,7 @@
               <span class="text-cyan-400 font-mono font-bold">{{ epochNpcAffinityPoints }} 点 (深情共鸣)</span>
             </div>
             <n-slider v-control-label="'NPC 羁绊交互默契度 (点数)'" v-model:value="epochNpcAffinityPoints" :min="100" :max="1000" :step="50" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <div class="flex justify-between text-[10px] text-gray-300">
               <span>100 点 泛泛之交</span>
               <span>500 点 患难与共</span>
               <span>1000 点 永恒羁绊</span>
@@ -2571,7 +2571,7 @@
               <span class="text-purple-400 font-mono font-bold">{{ epochVaultQualityFactor.toFixed(1) }}x (太古秘宝)</span>
             </div>
             <n-slider v-control-label="'遗迹密室宝箱品质因数 (x)'" v-model:value="epochVaultQualityFactor" :min="1.0" :max="5.0" :step="0.2" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <div class="flex justify-between text-[10px] text-gray-300">
               <span>1.0x 普品</span>
               <span>3.0x 圣堂宝藏</span>
               <span>5.0x 诸神秘库</span>
@@ -2584,7 +2584,7 @@
               <span class="text-emerald-400 font-mono font-bold">{{ epochBranchEntanglementPct }}% (蝴蝶效应)</span>
             </div>
             <n-slider v-control-label="'跨时代分支抉择纠缠度 (%)'" v-model:value="epochBranchEntanglementPct" :min="10" :max="100" :step="5" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <div class="flex justify-between text-[10px] text-gray-300">
               <span>10% 轻微扰动</span>
               <span>50% 显著改变</span>
               <span>100% 彻底改写因果</span>
@@ -2627,7 +2627,7 @@
           <div class="text-xl sm:text-2xl font-black text-amber-400 font-mono mt-1">
             +{{ epochCompletionBonusPct }}%
           </div>
-          <div class="text-[10px] text-gray-500 mt-0.5">全局剧情探索收益</div>
+          <div class="text-[10px] text-gray-300 mt-0.5">全局剧情探索收益</div>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
@@ -2635,7 +2635,7 @@
           <div class="text-xl sm:text-2xl font-black text-cyan-400 font-mono mt-1">
             {{ epochAffinityEfficiencyPct }}%
           </div>
-          <div class="text-[10px] text-gray-500 mt-0.5">随舰好感度转换率</div>
+          <div class="text-[10px] text-gray-300 mt-0.5">随舰好感度转换率</div>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
@@ -2643,7 +2643,7 @@
           <div class="text-xl sm:text-2xl font-black text-emerald-400 font-mono mt-1">
             {{ epochVaultExpectedGil.toLocaleString() }} G
           </div>
-          <div class="text-[10px] text-gray-500 mt-0.5">含双倍防空箱加权</div>
+          <div class="text-[10px] text-gray-300 mt-0.5">含双倍防空箱加权</div>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
@@ -2651,7 +2651,7 @@
           <div class="text-sm sm:text-base font-black text-purple-400 font-mono mt-1 truncate">
             {{ epochQuestTierBadge }}
           </div>
-          <div class="text-[10px] text-gray-500 mt-0.5">跨纪元因果链规范</div>
+          <div class="text-[10px] text-gray-300 mt-0.5">跨纪元因果链规范</div>
         </div>
       </div>
 
@@ -2680,32 +2680,32 @@
 
       <!-- Godot 4.6 LTS 源码展台 (3 Tabs) -->
       <div class="p-5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs font-mono font-bold">GODOT 4.6 LTS</span>
-            <h3 class="text-sm font-bold text-white">跨纪元剧情任务链与好感度决策引擎源码展台</h3>
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <span class="shrink-0 whitespace-nowrap px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs font-mono font-bold">GODOT 4.6 LTS</span>
+            <h3 class="text-sm font-bold text-white min-w-0">跨纪元剧情任务链与好感度决策引擎源码展台</h3>
           </div>
-          <div class="flex items-center gap-2">
-            <div class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
-              <button :aria-pressed="activeEpochQuestScriptTab === 'director'"
+          <div class="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
+            <div tabindex="0" role="tablist" aria-label="跨纪元任务链脚本切换" class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-800 overflow-x-auto max-w-full min-w-0">
+              <button role="tab" :aria-selected="activeEpochQuestScriptTab === 'director'"
                 type="button"
-                class="px-2.5 py-1 rounded text-xs transition-colors"
+                class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeEpochQuestScriptTab === 'director' ? 'bg-amber-500/20 text-amber-300 font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeEpochQuestScriptTab = 'director'"
               >
                 任务链编排器
               </button>
-              <button :aria-pressed="activeEpochQuestScriptTab === 'dialogue'"
+              <button role="tab" :aria-selected="activeEpochQuestScriptTab === 'dialogue'"
                 type="button"
-                class="px-2.5 py-1 rounded text-xs transition-colors"
+                class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeEpochQuestScriptTab === 'dialogue' ? 'bg-amber-500/20 text-amber-300 font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeEpochQuestScriptTab = 'dialogue'"
               >
                 羁绊决策对白树
               </button>
-              <button :aria-pressed="activeEpochQuestScriptTab === 'loot_matrix'"
+              <button role="tab" :aria-selected="activeEpochQuestScriptTab === 'loot_matrix'"
                 type="button"
-                class="px-2.5 py-1 rounded text-xs transition-colors"
+                class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeEpochQuestScriptTab === 'loot_matrix' ? 'bg-amber-500/20 text-amber-300 font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeEpochQuestScriptTab = 'loot_matrix'"
               >
@@ -2718,7 +2718,7 @@
             </n-button>
           </div>
         </div>
-        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-amber-300 overflow-x-auto leading-relaxed max-h-[460px]">{{ currentEpochQuestScriptCode }}</pre>
+        <pre tabindex="0" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-amber-300 overflow-x-auto leading-relaxed max-h-[460px]">{{ currentEpochQuestScriptCode }}</pre>
       </div>
     </div>
 
@@ -2729,6 +2729,17 @@
 import { vControlLabel } from '@/vble/utils/controlLabel'
 import '@/vble/styles/core-interactions.css'
 import { ref, computed, onUnmounted } from 'vue'
+
+let isComponentUnmounted = false
+const trackedTimeouts = new Set<ReturnType<typeof setTimeout>>()
+const waitMs = (ms: number) => new Promise<boolean>((resolve) => {
+  const id = setTimeout(() => {
+    trackedTimeouts.delete(id)
+    resolve(!isComponentUnmounted)
+  }, ms)
+  trackedTimeouts.add(id)
+})
+let epochQuestInterval: ReturnType<typeof setInterval> | null = null
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
 import { sealedAltarWeaponIds } from '../config/legendaryWeaponIdsConfig'
@@ -3741,8 +3752,15 @@ const copyTreasureGdCode = () => {
 }
 
 onUnmounted(() => {
+  isComponentUnmounted = true
   if (expeditionInterval) clearInterval(expeditionInterval)
   if (excavationTimer) clearInterval(excavationTimer)
+  if (epochQuestInterval) {
+    clearInterval(epochQuestInterval)
+    epochQuestInterval = null
+  }
+  trackedTimeouts.forEach((id) => clearTimeout(id))
+  trackedTimeouts.clear()
 })
 
 // ==========================================
@@ -3904,27 +3922,27 @@ const runBountySimulation = async () => {
   }
 
   appendLog('[INIT] 启动全域悬赏委托派遣与信赖演化推演...', 'text-amber-400 font-bold')
-  await new Promise(r => setTimeout(r, 400))
+  if (!(await waitMs(400))) return
 
   // Step 1
   bountySimulationStep.value = 1
   appendLog(`[STEP 1] 扫描公会告示板：选定【${currentBounty.value.name}】，难度 ${bountyDifficulty.value} 星，信赖度 ${guildReputation.value} Pt。`, 'text-cyan-300')
-  await new Promise(r => setTimeout(r, 450))
+  if (!(await waitMs(450))) return
 
   // Step 2
   bountySimulationStep.value = 2
   appendLog(`[STEP 2] 激活履约保险契约: ${bountyInsuranceContract.value ? '已生效 (零碎裂保全)' : '未开启'}；紧急救援信标: ${emergencyDistressBeacon.value ? '在线' : '离线'}。`, 'text-purple-300')
-  await new Promise(r => setTimeout(r, 450))
+  if (!(await waitMs(450))) return
 
   // Step 3
   bountySimulationStep.value = 3
   appendLog(`[STEP 3] 探险队抵临目标险域！队伍羁绊共鸣 ${partyResonance.value}%，胜率期望 ${calculatedSuccessRate.value.toFixed(1)}%，击破目标守卫！`, 'text-rose-400 font-bold')
-  await new Promise(r => setTimeout(r, 500))
+  if (!(await waitMs(500))) return
 
   // Step 4
   bountySimulationStep.value = 4
   appendLog(`[STEP 4] 开启远古宝库！双倍锁相环生效: ${doubleDropPurityLock.value ? '已触发极品双宝箱' : '标准掉落'}，结算赏金 ${calculatedTotalGil.value.toLocaleString()} Gil！`, 'text-emerald-300')
-  await new Promise(r => setTimeout(r, 450))
+  if (!(await waitMs(450))) return
 
   // Step 5
   bountySimulationStep.value = 5
@@ -4171,14 +4189,18 @@ const runEpochQuestSimulation = () => {
   ]
 
   let idx = 0
-  const interval = setInterval(() => {
+  if (epochQuestInterval) clearInterval(epochQuestInterval)
+  epochQuestInterval = setInterval(() => {
     if (idx < steps.length) {
       epochQuestSimProgress.value = steps[idx].p
       epochQuestSimStep.value = steps[idx].step
       epochQuestLogs.value.push(steps[idx].log)
       idx++
     } else {
-      clearInterval(interval)
+      if (epochQuestInterval) {
+        clearInterval(epochQuestInterval)
+        epochQuestInterval = null
+      }
       isEpochQuestSimulating.value = false
       message?.success('跨纪元支线任务链沙盘推演圆满成功！')
     }
@@ -4537,4 +4559,32 @@ const simChocoboRaceOdds = computed(() => {
   }
 }
 
+
+/* 统一键盘焦点环、亮色警示次级按钮悬停对比度与减少动态效果支持 */
+.sidequests-page :is(a, button, [role="button"], [role="tab"], input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 3px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: light) {
+  .sidequests-page :is(a, button, [role="button"], [role="tab"], input, select, textarea, [tabindex="0"]):focus-visible {
+    outline-color: #0284c7;
+  }
+  .sidequests-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover),
+  .sidequests-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover :is(.n-button__content, .n-button__icon, .n-button__icon *)) {
+    color: #451a03 !important;
+    -webkit-text-fill-color: #451a03 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidequests-page *,
+  .sidequests-page *::before,
+  .sidequests-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 </style>

@@ -186,7 +186,7 @@
           </div>
         </div>
         <div class="font-bold text-sky-200 text-[11px]">§1 空间拓扑图（原文照录）</div>
-        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol02-topology-graph>graph TB
+        <pre tabindex="0" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol02-topology-graph>graph TB
     subgraph 苍穹与宇宙层 (Sky &amp; Space Tier)
         DF["天空要塞 浮游城&lt;br/&gt;(Flying Fortress)"]
         LM["月之地下溪谷 12层&lt;br/&gt;(Lunar Subterrane)"]
@@ -219,8 +219,8 @@
     end
 
     WS --&gt; TC --&gt; WT --&gt; KC --&gt; AL --&gt; RR --&gt; EC --&gt; MF --&gt; FT --&gt; GST --&gt; SWT --&gt; JP --&gt; PD --&gt; AV --&gt; DF --&gt; LM --&gt; DR --&gt; VC</pre>
-        <div class="text-[10px] text-gray-500">上方为 §1 拓扑图的 mermaid 源码照录。</div>
-        <div class="text-[10px] text-gray-500">按 VOL.02 §1 原文维度归类展示；18 座参数总表 / 32 节点仍按 §8.2 本工坊不展示。不裁定 DNG-C01/C02。</div>
+        <div class="text-[10px] text-gray-300">上方为 §1 拓扑图的 mermaid 源码照录。</div>
+        <div class="text-[10px] text-gray-300">按 VOL.02 §1 原文维度归类展示；18 座参数总表 / 32 节点仍按 §8.2 本工坊不展示。不裁定 DNG-C01/C02。</div>
       </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-3" data-vol02-landmarks>
           <div class="font-bold text-cyan-300 text-sm">📜 §2 其余标志性地宫机制原文展示（无 DNG-AC 编号；非验收）</div>
@@ -234,7 +234,7 @@
               <div v-for="(line, i) in card.lines" :key="card.sec + '-' + i" class="text-gray-300 leading-relaxed">{{ line }}</div>
             </div>
           </div>
-          <div class="text-[10px] text-gray-500">按 VOL.02 §2 原文展示；不是地宫运行时。§2.8「诸神之黄昏」地点口径见 §6 DNG-C02，本批不裁定。</div>
+          <div class="text-[10px] text-gray-300">按 VOL.02 §2 原文展示；不是地宫运行时。§2.8「诸神之黄昏」地点口径见 §6 DNG-C02，本批不裁定。</div>
           <div class="pt-2 space-y-3" data-vol02-nether>
             <div class="font-bold text-rose-300 text-sm">☠️ §2.9 地狱与冥界·万魔殿与奈落深渊（原文展示）</div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
@@ -259,7 +259,7 @@
               </li>
               <li class="nether-spec-reference">详见专规：NETHERWORLD_AND_PANDEMONIUM_HELL_SPEC.md（game/world 有同步副本）。</li>
             </ul>
-            <div class="text-[10px] text-gray-500">按 VOL.02 §2.9 原文照录；上方卡为台上摘录。专规文件名只作文字展示。</div>
+            <div class="text-[10px] text-gray-300">按 VOL.02 §2.9 原文照录；上方卡为台上摘录。专规文件名只作文字展示。</div>
           </div>
           <div class="pt-2 space-y-3" data-vol02-traps>
             <div class="font-bold text-amber-300 text-sm">⚙️ §3.1 三大核心机关题型（原文展示）</div>
@@ -272,7 +272,7 @@
           </div>
           <div class="pt-2 space-y-3" data-vol02-trap-matrix>
             <div class="font-bold text-lime-300 text-sm">🛡️ §3.2 陷阱与危害防护矩阵（原文展示）</div>
-            <div class="overflow-x-auto">
+            <div tabindex="0" class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr class="text-lime-200 border-b border-slate-700">
@@ -324,7 +324,7 @@
               <li>矮人王国：迷宫深处坐落着古矮人锻造所，可消耗远古矿石重铸矮人重斧。</li>
               <li>三巨头连战：三种族石板守护兽（Phobos, Nereid, Triton），拥有地、水、火三种属性吸收，且死后 3 回合未全灭会相互无限复活，必须使用全体多属性复合魔法同一回合集体清场。</li>
             </ul>
-            <div class="text-[10px] text-gray-500">按 VOL.02 §2.2 / §2.5 / §2.7 原文展示；分叉塔同步窗口仍未裁定，本卡只照录原文，不作裁定。</div>
+            <div class="text-[10px] text-gray-300">按 VOL.02 §2.2 / §2.5 / §2.7 原文展示；分叉塔同步窗口仍未裁定，本卡只照录原文，不作裁定。</div>
           </div>
           <div class="pt-2 space-y-2 text-xs" data-vol02-sunken-gogo>
             <div class="font-bold text-sky-300 text-sm">🌊 §2.6 沉没沃鲁斯塔水下 7 分钟闭气与模仿师试炼 (Sunken Walse Tower)（原文展示）</div>
@@ -333,12 +333,12 @@
             <div class="pl-3 text-gray-300">核心机制：绝对不动（Do Nothing）。</div>
             <div class="pl-3 text-gray-300">战斗开始后，高托会声明“你能模仿我的一切吗？”。若玩家攻击、施法、甚至喝药，高托会以双倍圣光、流星群反击灭队。</div>
             <div class="pl-3 text-gray-300">破解方案：全员静置等待 2 分钟不进行任何操作，高托会感叹“真乃高深的模仿之道”，主动退让并赠予最终终极职业——模仿师（Mime）水晶。</div>
-            <div class="text-[10px] text-gray-500">按 VOL.02 §2.6 原文展示；上方沉没沃鲁斯塔说明卡的台上措辞差异仍按 §8.1 对照，本卡不改写。</div>
+            <div class="text-[10px] text-gray-300">按 VOL.02 §2.6 原文展示；上方沉没沃鲁斯塔说明卡的台上措辞差异仍按 §8.1 对照，本卡不改写。</div>
           </div>
           <div class="pt-2 space-y-2 text-xs" data-vol02-consistency-acceptance>
             <div class="font-bold text-amber-300 text-sm">⚖️ VOL.02 §6 跨卷一致性说明与 §7 验收标准（原文展示）</div>
             <div class="font-bold text-amber-200 text-[11px]">§6 跨卷一致性说明</div>
-            <div class="overflow-x-auto">
+            <div tabindex="0" class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-amber-200 border-b border-slate-700">
@@ -362,7 +362,7 @@
               </table>
             </div>
             <div class="font-bold text-amber-200 text-[11px]">§7 验收标准 (Acceptance Criteria)</div>
-            <div class="overflow-x-auto">
+            <div tabindex="0" class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-amber-200 border-b border-slate-700">
@@ -406,14 +406,14 @@
               </table>
             </div>
             <div class="text-gray-400 italic">官网页签虽列出 DNG-AC-01～06，对照见 §8：五张卡片是条文展示，若干口径与本节或 §2 / §5 并不相同，不能写成验收已通过。</div>
-            <div class="text-[10px] text-gray-500">按 VOL.02 §6 / §7 原文展示；DNG-C01 / DNG-C02 仍待裁定，本表只陈列差异；DNG-AC-01～06 是验收清单，展示不代表已通过。</div>
+            <div class="text-[10px] text-gray-300">按 VOL.02 §6 / §7 原文展示；DNG-C01 / DNG-C02 仍待裁定，本表只陈列差异；DNG-AC-01～06 是验收清单，展示不代表已通过。</div>
           </div>
           <div class="pt-2 space-y-2 text-xs" data-vol02-section4-notes-original>
             <div class="font-bold text-sky-300 text-sm">📜 VOL.02 §4 / §4.1 站点拓扑数据源对照说明（原文照录）</div>
             <div class="text-gray-400 italic">门户站点 src/vble/config/dungeonProgression.ts 共收录 32 个节点（含 18 座主战地宫与 14 处安全观览 / 研习子区），按四大世界阶段（T1~T4）编排：</div>
             <div class="text-gray-400 italic">站点未收录的 2 座隐藏地宫：§1 拓扑图中的 鬼子岛 八岐神殿 (Oni Isle Yamata) 与 封印神殿 EX (Sealed Temple EX) 尚未写入 dungeonProgression.ts；反之，站点中的 14 处安全观览 / 研习子区（如 longqi-inner 飞龙巢内巢、mermaid-trench 珊瑚海沟、mysidia-* 米西迪亚四区等）无随机遇敌与首领战，不计入 18 座战斗地宫。</div>
             <div class="text-gray-400 italic">官网特殊机制工坊见本卷 §8，不包含本表 18 座参数，也不改写上述 2 座隐藏地宫尚未入库的差异。</div>
-            <div class="text-[10px] text-gray-500">按 VOL.02 §4 引言与 §4.1 表后两条说明原文照录；§4.1 的 18 座参数总表按文档说明不在本工坊展示；DNG-C01 / DNG-C02 仍待裁定。</div>
+            <div class="text-[10px] text-gray-300">按 VOL.02 §4 引言与 §4.1 表后两条说明原文照录；§4.1 的 18 座参数总表按文档说明不在本工坊展示；DNG-C01 / DNG-C02 仍待裁定。</div>
           </div>
         </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2">
@@ -431,7 +431,7 @@
           </div>
           <div class="font-mono text-gray-200">已走 {{ trenchSteps }} 步 · 每步扣 {{ trenchLightStep || trenchFloat ? 0 : 50 }} HP · 累计扣除 {{ trenchLost }} HP · 当前 HP {{ trenchHp }}</div>
           <div v-if="trenchMsg" class="font-mono text-orange-100">{{ trenchMsg }}</div>
-          <div class="text-[10px] text-gray-500">DNG-AC-05：无浮空 / 轻步时每步 50 HP，有被动走 10 步扣 0 HP；无被动走 10 步扣 500 HP。HP 扣到 0 以下时的处理文档未写「最低保留 1 HP」，本台不采用该说法，只显示扣后数值并不低于 0。展示台不是地宫运行时。</div>
+          <div class="text-[10px] text-gray-300">DNG-AC-05：无浮空 / 轻步时每步 50 HP，有被动走 10 步扣 0 HP；无被动走 10 步扣 500 HP。HP 扣到 0 以下时的处理文档未写「最低保留 1 HP」，本台不采用该说法，只显示扣后数值并不低于 0。展示台不是地宫运行时。</div>
         </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2">
           <div class="font-bold text-amber-300 text-sm">⏱️ 卡尔纳克 600 秒倒计时推演（DNG-AC-01 / 02）</div>
@@ -447,9 +447,9 @@
           </div>
           <div class="font-mono text-gray-200" data-karnak-state>状态：{{ karnakState }} · 剩余 {{ karnakT }} 秒</div>
           <div v-if="karnakMsg" class="font-mono text-amber-100" data-karnak-msg>{{ karnakMsg }}</div>
-          <div class="text-[10px] text-gray-500">§5.1：击败液态火焰后 t = 600 秒；移动、开菜单、战斗中持续递减；仅过场对白演出期间暂停；抵达城门且 t &gt; 0 进入军曹铁爪战，击败后脱出；t ≤ 0 城堡引爆 Game Over。按钮按秒数手动推进，不是真实时钟。展示台不是地宫运行时。</div>
+          <div class="text-[10px] text-gray-300">§5.1：击败液态火焰后 t = 600 秒；移动、开菜单、战斗中持续递减；仅过场对白演出期间暂停；抵达城门且 t &gt; 0 进入军曹铁爪战，击败后脱出；t ≤ 0 城堡引爆 Game Over。按钮按秒数手动推进，不是真实时钟。展示台不是地宫运行时。</div>
           <div class="font-bold text-amber-200 text-[11px]">§5.1 卡尔纳克 10 分钟限时脱出状态图（原文照录）</div>
-          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol02-karnak-state-graph>stateDiagram-v2
+          <pre tabindex="0" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol02-karnak-state-graph>stateDiagram-v2
     state "卡尔纳克 10 分钟限时脱出" as Karnak {
         [*] --&gt; TimerRunning: 击败液态火焰 (t = 600.0s)
         TimerRunning --&gt; TimerRunning: 移动 / 开菜单 / 战斗中持续递减
@@ -458,11 +458,11 @@
         TimerRunning --&gt; GameOver: t &lt;= 0 (城堡引爆)
         BossGate --&gt; GameOver: 战斗中 t &lt;= 0
     }</pre>
-          <div class="text-[10px] text-gray-500">上方为 §5.1 状态图的 mermaid 源码照录；上方倒计时仍是展示台。</div>
+          <div class="text-[10px] text-gray-300">上方为 §5.1 状态图的 mermaid 源码照录；上方倒计时仍是展示台。</div>
         </div>
           <div class="pt-2 space-y-2 text-xs" data-vol02-special-rules-table>
             <div class="font-bold text-lime-200 text-[11px]">§5.1 特殊地宫机制规则表（原文展示）</div>
-            <div class="overflow-x-auto">
+            <div tabindex="0" class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-lime-200 border-b border-slate-700">
@@ -494,7 +494,7 @@
                 </tbody>
               </table>
             </div>
-            <div class="text-[10px] text-gray-500">按 VOL.02 §5.1 原文展示；双子分歧之塔同步窗口仍未裁定，本表只照录原文，不作裁定。</div>
+            <div class="text-[10px] text-gray-300">按 VOL.02 §5.1 原文展示；双子分歧之塔同步窗口仍未裁定，本表只照录原文，不作裁定。</div>
           <div class="text-gray-400 italic">官网地宫页对 §5 / §7 的卡片对照见本卷 §8。那是静态说明卡，不是倒计时或步损运行时；卡片上的「✅ 验收」不能写成 DNG-AC-01～06 已通过。DNG-C01 / C02 仍待裁定。</div>
           </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-sky-500/30 space-y-2">
@@ -509,7 +509,7 @@
           </div>
           <div class="font-mono text-gray-200" data-gogo-state>氧气剩余 {{ gogoO2 }} 秒 · 静置 {{ gogoIdleSec }} / 120 秒 · {{ gogoState }}</div>
           <div v-if="gogoMsg" class="font-mono text-sky-100" data-gogo-msg>{{ gogoMsg }}</div>
-          <div class="text-[10px] text-gray-500">§2.6 / §5.1 / DNG-AC-04：氧气量表 420 秒，耗尽触发团灭；进入高托战后启动 120 秒静置计时，全员静置满 120 秒战斗直接胜利并获得模仿师水晶；攻击、魔法、特技、道具、防御、换排均视为破戒，清零静置计时并招致双倍反击。反击的具体伤害与氧气在战斗中是否递减文档未给出数值或口径，此处不写。按钮手动推进，不是真实时钟。</div>
+          <div class="text-[10px] text-gray-300">§2.6 / §5.1 / DNG-AC-04：氧气量表 420 秒，耗尽触发团灭；进入高托战后启动 120 秒静置计时，全员静置满 120 秒战斗直接胜利并获得模仿师水晶；攻击、魔法、特技、道具、防御、换排均视为破戒，清零静置计时并招致双倍反击。反击的具体伤害与氧气在战斗中是否递减文档未给出数值或口径，此处不写。按钮手动推进，不是真实时钟。</div>
         </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-purple-500/30 space-y-2">
           <div class="font-bold text-purple-300 text-sm">👻 奈落地狱亡灵魂火超度推演（DNG-AC-06）</div>
@@ -522,7 +522,7 @@
           </div>
           <div class="font-mono text-gray-200" data-soul-state>状态：{{ soul02State }}<span v-if="soul02State === 'Soulfire'"> · 魂火倒计时剩余 {{ soul02Left }} 回合 · 不可被普攻选中</span></div>
           <div v-if="soul02Msg" class="font-mono text-purple-100" data-soul-msg>{{ soul02Msg }}</div>
-          <div class="text-[10px] text-gray-500">§5.1 / DNG-AC-06：亡灵系敌人 HP 归零时进入 Soulfire 倒计时状态（3 回合，不可被普攻选中）；期间对其施放 Life / Arise / Holy 则彻底消灭，否则 3 回合后以 50% HP 复活。台上卡片把凤凰尾写成超度手段，§5.1 没有，故不设凤凰尾按钮。展示台不是战斗运行时。</div>
+          <div class="text-[10px] text-gray-300">§5.1 / DNG-AC-06：亡灵系敌人 HP 归零时进入 Soulfire 倒计时状态（3 回合，不可被普攻选中）；期间对其施放 Life / Arise / Holy 则彻底消灭，否则 3 回合后以 50% HP 复活。台上卡片把凤凰尾写成超度手段，§5.1 没有，故不设凤凰尾按钮。展示台不是战斗运行时。</div>
         </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-fuchsia-500/30 space-y-2">
           <div class="font-bold text-fuchsia-300 text-sm">🗼 双子分歧之塔禁令推演（DNG-AC-03）</div>
@@ -535,7 +535,7 @@
             <button type="button" class="px-2 py-0.5 rounded border border-fuchsia-500/50 bg-fuchsia-900/30 text-fuchsia-100 cursor-pointer" @click="fork02Act('white', '攻击')">白之塔：攻击</button>
           </div>
           <div v-if="fork02Msg" class="font-mono text-fuchsia-100" data-fork-msg>{{ fork02Msg }}</div>
-          <div class="text-[10px] text-gray-500">§5.1 / DNG-AC-03：黑之塔（魔之塔）执行 Attack 或物理战技，立即触发全塔警报扣除施放者 9999 HP（无视护盾）；白之塔（力之塔）执行任何魔法或消耗 MP 指令，立即触发反圣光即死。另一侧指令是否违规、以及两塔同步窗口（§2.5「同一步骤」、§5.1「3 回合」、台上「10 秒」）文档口径尚未同一，此处不判定。展示台不是战斗运行时。</div>
+          <div class="text-[10px] text-gray-300">§5.1 / DNG-AC-03：黑之塔（魔之塔）执行 Attack 或物理战技，立即触发全塔警报扣除施放者 9999 HP（无视护盾）；白之塔（力之塔）执行任何魔法或消耗 MP 指令，立即触发反圣光即死。另一侧指令是否违规、以及两塔同步窗口（§2.5「同一步骤」、§5.1「3 回合」、台上「10 秒」）文档口径尚未同一，此处不判定。展示台不是战斗运行时。</div>
         </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol02-portal-section8-original>
           <div class="font-bold text-cyan-100 text-[11px]">8. 门户站点对照：特殊地宫机制卡片（非引擎运行时）</div>
@@ -545,7 +545,7 @@
             <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/DungeonsView.vue（vol02SpecialDungeonRules）</li>
           </ul>
           <div class="font-bold text-cyan-100 text-[11px]">8.1 已实现（官网展示）与不得误读的口径</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">卡片（台上编号）</th><th class="py-1 pr-2">与白皮书可对上的部分</th><th class="py-1 pr-2">台上自拟或偏离处（不得写成合同修订）</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">卡尔纳克（DNG-AC-01 / 02）</td><td class="py-1 pr-2">10 分钟 / 600 秒；战斗中倒计时不暂停；归零 Game Over</td><td class="py-1 pr-2">触发写成「火之水晶碎裂」，未写清须先击败液态火焰。宝箱写成「12 个上锁箱强制 Sergeant + 3 IronClaw」，§2.2 是 15 处隐藏箱与 Gigantoad / Sorcerer。出口写成 LiquidFlame / IronClaw，§2.2 / §5.1 出口首领只有军曹铁爪。额外写了禁用 Teleport、回滚到水晶房前自动存档，本节与 §7 都没有。现已按 §2 / §2.2 / §5.1 改写该卡：触发写明须先击败液态火焰，宝箱写 15 处隐藏箱与 Gigantoad / Sorcerer，出口首领写军曹铁爪，并去掉本节与 §7 没有的禁用 Teleport 与回滚存档点</td></tr>
@@ -556,7 +556,7 @@
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">8.2 未纳入或不得误读</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">18 座战斗地宫参数总表、32 节点、2 座隐藏地宫未入库</td><td class="py-1 pr-2">§4</td><td class="py-1 pr-2">本工坊不展示；差异不在本批重开。另：§2.1 / §2.3 / §2.4 / §2.8 原先未进五张 DNG-AC 卡。现于五卡下方按 §2 原文加四张标志性地宫说明卡（沃鲁斯塔、古代大图书馆、朗卡浮空遗迹、月之地下溪谷）；并按 §2.9 原文加翡翠冥河 / 万魔魔宫 / 奈落深渊三卡与超度法则，按 §3.1 原文加重力踏板 / 镜面折射 / 时钟齿轮三大机关卡，按 §3.2 原文加隐形落穴 / 熔岩毒沼 / 尖刺翻板 / 传送魔方防护矩阵。不印「✅ 验收」，不入库两座隐藏地宫，也不裁定 DNG-C02。现于地宫工坊按 §1 原文加六大维度归类展示（非 18 座参数总表）；现于六大维度卡内按 §1 原文照录空间拓扑图的 mermaid 源码，并在卡尔纳克倒计时推演下方按 §5.1 原文照录卡尔纳克 10 分钟限时脱出状态图的 mermaid 源码；现于 §2.6 原文卡之后按 §6 / §7 原文加 DNG-C01 / DNG-C02 跨卷一致性说明表与 DNG-AC-01～06 验收标准表，只陈列，不裁定也不代表验收通过</td></tr>
@@ -565,14 +565,14 @@
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">8.3 门户展示验收对照</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网地宫工坊 VOL.02 页签，不是引擎，亦不关闭 DNG 清单）</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">DNG-PORTAL-01</td><td class="py-1 pr-2">五张卡覆盖 Karnak 蒸汽城、分叉塔、沉没沃尔斯塔、大海沟、冥界主题</td><td class="py-1 pr-2">可见标题「Karnak 蒸汽城 10 分钟自毁逃脱」「分叉塔 (Fork Tower) 双队物理/魔法硬隔离」「沉没沃尔斯塔 420s 氧气与 Gogo 无为试炼」「大海沟 (Great Trench) 熔岩地形与正宗封印」「冥界 (Netherworld) 魂火不死再生契约」及对应 DNG-AC 编号；不得因印有「✅ 验收」视为 AC 通过；不以标题用词改写 §2 / §5 / §7 原文合同</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">DNG-PORTAL-02</td><td class="py-1 pr-2">本页签没有可跑的状态机</td><td class="py-1 pr-2">看不到 600 秒/120 秒计时或熔岩步数滑杆；上述偏离口径仍按 §2 / §5 / §7 原文，不以卡片为准</td></tr>
             </tbody>
           </table></div>
-        <div class="text-[10px] text-gray-500">按 VOL.02 §8～§8.3 原文照录；门户对照说明，展示不代表 DNG-AC 或 DNG-PORTAL 验收已通过。DNG-C01 / C02 与分叉塔同步窗口仍待裁定；§4.1 的 18 座地宫参数总表按文档口径不在此展示。</div>
+        <div class="text-[10px] text-gray-300">按 VOL.02 §8～§8.3 原文照录；门户对照说明，展示不代表 DNG-AC 或 DNG-PORTAL 验收已通过。DNG-C01 / C02 与分叉塔同步窗口仍待裁定；§4.1 的 18 座地宫参数总表按文档口径不在此展示。</div>
       </div>
       </div>
 
@@ -583,7 +583,7 @@
           <div class="text-gray-300 leading-relaxed">状态：真人已选择候选①，并明确答复“按方案实施（推荐）”，本首版设计已获准实施。批准时尚未生成图片或修改运行代码。</div>
           <div class="font-bold text-cyan-100 text-[11px]">目标与来源</div>
           <div class="text-gray-300 leading-relaxed">新增能实际进入、步行调查、保存恢复并返回海域的坠星礁。真人本次选择包含本区域配套图片；这不解除其它区域、人物、音频或战斗资产的原限制。</div>
-          <div class="text-[10px] text-gray-500">按 VOL.23 文首状态句与「目标与来源」首段原文照录。</div>
+          <div class="text-[10px] text-gray-300">按 VOL.23 文首状态句与「目标与来源」首段原文照录。</div>
         </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-3">
           <div class="flex items-center justify-between">
@@ -639,7 +639,7 @@
         </div>
          <div class="p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs lg:col-span-2" data-vol23-appendix-c-original>
            <div class="font-bold text-lime-300 text-sm">📋 VOL.23 附录 C：测试用例清单（原文展示）</div>
-           <div class="overflow-x-auto">
+           <div tabindex="0" class="overflow-x-auto">
              <table class="w-full text-left border-collapse text-[11px]">
                <thead>
                  <tr class="text-lime-200 border-b border-slate-700">
@@ -708,7 +708,7 @@
              </table>
            </div>
            <div class="text-gray-400 italic">官网也列出名为 RMR-T01～T09 的清单，对照见 附录 D：台上标题与期望与本表不是同一套，尤其不得用台上的遇敌/奖励条覆盖正文「无战斗、无奖励」。</div>
-           <div class="text-[10px] text-gray-500">按 VOL.23 附录 C 原文展示；上方台上 RMR-T01～T09 列表与本表不是同一套，以本表原文为准；展示不代表用例已通过。</div>
+           <div class="text-[10px] text-gray-300">按 VOL.23 附录 C 原文展示；上方台上 RMR-T01～T09 列表与本表不是同一套，以本表原文为准；展示不代表用例已通过。</div>
          </div>
          <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol23-appendix-d-intro-original>
            <div class="font-bold text-cyan-100 text-[11px]">附录 D：门户站点对照：登礁／返海模拟器（非引擎运行时）</div>
@@ -718,7 +718,7 @@
              <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/DungeonsView.vue（reefVehicleMode / reefBoardingResult / reefTestCases）</li>
            </ul>
            <div class="font-bold text-cyan-100 text-[11px]">D.1 已实现（官网展示）</div>
-           <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+           <div tabindex="0" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
              <tbody>
                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">附录 B：仅船态可登礁</td><td class="py-1 pr-2">下拉为「航海船态 / 徒步或黄鸟 / 飞空艇或黑鸟」；仅 ship 显示允许，另外两项拒绝</td><td class="py-1 pr-2">与「徒步/黄鸟、飞空艇/黑鸟无交互」方向一致。拒绝理由写成「深水 Tile」「星陨磁暴」以及「先在海盗洞窟/托尔纳运河解锁船」，正文只要求无交互、不能借此入口绕过原规则。这些路径与场面描写是台上措辞。现于附录 A 原文卡之后按正文原文加目标与来源、采用方式与取舍、玩家流程、视觉交付、返回存档与隔离、改动边界、验收与只读可实现性审阅，并按附录 B 原文照录登礁 / 返海流程图源码与拒绝场景表</td></tr>
@@ -726,25 +726,25 @@
                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">不新加登礁等级硬门</td><td class="py-1 pr-2">默认 Lv.38，等级滑杆 1–60 步进 1；Lv &lt; 22 时显示「弹出低等级高危警告但允许进入」，Lv &gt;= 22 时显示「满足推荐等级区间」</td><td class="py-1 pr-2"><strong class="text-gray-100">22 级警告线只存在于推演台</strong>，源码可复现 Lv.22/21/1 判定。正文明确不新加 Lv13 登礁门，新登礁仍走原地区 policy。本模拟器在船态下 Lv.1 也显示允许，并没有复现原海区入场 policy。徒步/飞空艇分支拒绝文案不读取等级；现于 VOL.23 页签末尾按附录 A.1～A.3 原文加区域分区表、三处调查点表与示例文本、调查数据 JSON 草案（坐标均为建议值）</td></tr>
              </tbody>
            </table></div>
-           <div class="text-[10px] text-gray-500">按 VOL.23 附录 D 开头与 D.1 原文照录；门户对照说明，不是登礁运行时。</div>
+           <div class="text-[10px] text-gray-300">按 VOL.23 附录 D 开头与 D.1 原文照录；门户对照说明，不是登礁运行时。</div>
          </div>
          <div class="p-4 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol23-d2-original>
            <div class="font-bold text-amber-300 text-sm">VOL.23 附录 D.2 台上 RMR-T01～T09 不得当作附录 C（原文照录）</div>
            <div class="text-gray-300">附录 C 原文是：正常登礁返海、三处调查、碰撞阻挡、礁内冷读、非法坐标回退登岸点、低等级合法船档返海免二次检查、错误载具无交互、离开触发圈后才能再登、无关状态隔离。 现于台上用例列表下方按附录 C 原文加测试用例清单表（编号、场景、步骤、期望），展示不代表用例已通过。</div>
            <div class="text-gray-300">台上同名编号被改写，例如：T02 写成「非船态拦截」（更接近原文 T07），T03 写成「软等级门槛」，T04 写成「三段动态遇敌」，T05 写成「星核遗物一次性拾取并发放奖励」，T07 写成 Teleport 回锚点，T08 写成「礁内全灭回滚」。其中 T04 / T05 / T08 与正文「场内为无战斗探索区、调查无物品奖励」直接冲突，本批不把它们写成合同修订或验收通过。</div>
            <div class="text-gray-300">调查点、碰撞、冷读回退、owner/cycle 拒绝、中途取消、rearm_distance 防自动往返、无关字段隔离，本页签都没有做成交互。现于载具模拟器下方加推演：三处调查按钮显示 A.2 示例文本并可取消；A.1 五个分区按钮显示可行走或被阻挡；T04/T05 冷读；过期 owner/cycle 回调、中途取消、登礁/返海加载失败回滚；返海后按 rearm_distance 80 的距离滑杆决定能否再次登礁。RMR-T09 无关字段隔离仍未演示。现于其下方加 RMR-T09 推演：「船态近身 → 登礁」「礁内调查一次」「走到返回点 → 返海」后「对比登礁前与返海后存档」，并列显示登礁前、当前、返海后的位置与地图上下文，并标明无关游戏状态（原档 / seed 等）未改动；文档未逐项列出无关字段名，不另起字段名。同页后续裂隙工坊不属于本契约工坊。</div>
-           <div class="text-[10px] text-gray-500">按 VOL.23 附录 D.2 原文照录；台上改写与正文的冲突照原文记录，本页不据此改写合同。</div>
+           <div class="text-[10px] text-gray-300">按 VOL.23 附录 D.2 原文照录；台上改写与正文的冲突照原文记录，本页不据此改写合同。</div>
          </div>
          <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol23-appendix-d3-original>
            <div class="font-bold text-cyan-100 text-[11px]">D.3 门户展示验收对照</div>
-           <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+           <div tabindex="0" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网地宫工坊 VOL.23 页签，不是引擎，亦不改写本卷用例）</th></tr></thead>
              <tbody>
                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">RMR-PORTAL-01</td><td class="py-1 pr-2">船态允许、徒步/飞空艇拒绝、默认Lv.38/滑杆1-60步进1、Lv&lt;22警告&gt;=22推荐</td><td class="py-1 pr-2">三种载具切换后，仅航海船态显示允许登礁；等级滑杆默认38、范围1-60步进1可拖动；Lv&lt;22显示「弹出低等级高危警告但允许进入」、Lv&gt;=22显示「满足推荐等级区间」，源码可复现Lv.22/21/1判定边界；22级警告线只存在于推演台，不是正文合同门槛</td></tr>
                <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">RMR-PORTAL-02</td><td class="py-1 pr-2">用例列表不得覆盖附录 C</td><td class="py-1 pr-2">可见 T01～T09 九条，但须按 D.2 对照原文；不得把遇敌或遗物奖励当成已批准范围</td></tr>
              </tbody>
            </table></div>
-           <div class="text-[10px] text-gray-500">按 VOL.23 附录 D.3 原文照录；门户展示验收对照，展示不代表验收已通过。</div>
+           <div class="text-[10px] text-gray-300">按 VOL.23 附录 D.3 原文照录；门户展示验收对照，展示不代表验收已通过。</div>
          </div>
 
         <!-- VOL.23 附录 A/B/C 调查、碰撞、冷读、回调拒绝、取消、防自动往返推演 -->
@@ -799,7 +799,7 @@
               <input id="dungeons-reef-dist" name="dungeons-reef-dist" v-model.number="reefDist" type="range" min="0" max="160" step="4" aria-label="距登礁触发点距离（像素）" class="w-full accent-cyan-400 cursor-pointer" @input="reefMove" />
               <div class="font-mono" :class="reefArmed ? 'text-emerald-300' : 'text-rose-300'">{{ reefArmed ? '已重新允许触发登礁' : '尚未离开触发圈：不可再次登礁' }}</div>
               <div v-if="reefRearmMsg" class="font-mono text-gray-300">{{ reefRearmMsg }}</div>
-              <div class="text-[10px] text-gray-500">A.3：离开返回点 80 像素后才重新允许触发。滑杆范围 0～160 只是展示范围。坐标均为附录建议值。调查不写入奖励、任务或计数字段。RMR-T09 无关字段隔离见下方。展示台不是切图或存档运行时。</div>
+              <div class="text-[10px] text-gray-300">A.3：离开返回点 80 像素后才重新允许触发。滑杆范围 0～160 只是展示范围。坐标均为附录建议值。调查不写入奖励、任务或计数字段。RMR-T09 无关字段隔离见下方。展示台不是切图或存档运行时。</div>
             </div>
             <div class="md:col-span-2 p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
               <div class="font-bold text-amber-200">RMR-T09 无关状态隔离（登礁返海前后对比存档）</div>
@@ -816,7 +816,7 @@
                 <div class="p-2 rounded bg-slate-950 border border-slate-800"><div class="text-gray-400">返海后存档</div><div class="text-gray-200">{{ isoReturned ? '位置：(2428,320) 船态' : '尚未返海' }}</div><div class="text-gray-200">{{ isoReturned ? '地图上下文：世界船态 ship' : '' }}</div><div class="text-gray-200">{{ isoReturned ? '无关游戏状态：原档 / seed 等' : '' }}</div></div>
               </div>
               <div v-if="isoMsg" class="font-mono text-gray-200">{{ isoMsg }}</div>
-              <div class="text-[10px] text-gray-500">期望：除位置与地图上下文外无字段变化。文档只写「原档 / seed 及无关游戏状态」，未逐项列出字段名，这里不另起字段名。坐标取自附录建议值。展示台不是存档运行时。</div>
+              <div class="text-[10px] text-gray-300">期望：除位置与地图上下文外无字段变化。文档只写「原档 / seed 及无关游戏状态」，未逐项列出字段名，这里不另起字段名。坐标取自附录建议值。展示台不是存档运行时。</div>
             </div>
             <div class="md:col-span-2 p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2">
               <div class="font-bold text-amber-200">RMR-T06 低等级合法船档返海：不再做第二次入场等级检查</div>
@@ -829,7 +829,7 @@
               </div>
               <div class="font-mono text-gray-200" data-t06-state>位置：{{ t06Pos }}</div>
               <div v-if="t06Msg" class="font-mono text-cyan-100" data-t06-msg>{{ t06Msg }}</div>
-              <div class="text-[10px] text-gray-500">RMR-T06：Lv13 以下合法船档登礁后返海，不被二次等级检查困住。原世界海区入场策略为 Lv13–16；返海只恢复已验证停泊上下文，不再执行第二次新地区入场等级检查，并回到 (2428,320) 恢复航海船乘骑态。对照行只说明若再做第二次检查会困在礁内，不是实际执行。文档写明不新加 Lv13 登礁门。展示台不是切图运行时。</div>
+              <div class="text-[10px] text-gray-300">RMR-T06：Lv13 以下合法船档登礁后返海，不被二次等级检查困住。原世界海区入场策略为 Lv13–16；返海只恢复已验证停泊上下文，不再执行第二次新地区入场等级检查，并回到 (2428,320) 恢复航海船乘骑态。对照行只说明若再做第二次检查会困在礁内，不是实际执行。文档写明不新加 Lv13 登礁门。展示台不是切图运行时。</div>
             </div>
           </div>
         </div>
@@ -837,7 +837,7 @@
           <div class="font-bold text-orange-300 text-sm">☄️ VOL.23 附录 A 礁内布局与调查点数据草案（原文展示）</div>
           <div class="text-gray-300">本附录只把上文已批准的范围细化为可实施的数据结构。所有坐标均为 1280×960 子地图内的建议值，须在真实生成图与完整碰撞冻结后复核；不新增奖励、战斗、人物、音乐或主线信息。</div>
           <div class="font-bold text-orange-200 text-[11px]">A.1 区域分区（建议值）</div>
-          <div class="overflow-x-auto">
+          <div tabindex="0" class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-[11px]">
               <thead>
                 <tr class="text-orange-200 border-b border-slate-700">
@@ -888,7 +888,7 @@
             </table>
           </div>
           <div class="font-bold text-orange-200 text-[11px]">A.2 三处调查点</div>
-          <div class="overflow-x-auto">
+          <div tabindex="0" class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-[11px]">
               <thead>
                 <tr class="text-orange-200 border-b border-slate-700">
@@ -933,7 +933,7 @@
           <div class="pl-3 text-gray-300">碎石：「坑缘散落着边角锐利的黑色碎石，越靠近坑口越密集。」</div>
           <div class="pl-3 text-gray-300">残骸：「坑底中央躺着一块表面焦黑、布满气孔的巨大岩块。」</div>
           <div class="font-bold text-orange-200 text-[11px]">A.3 调查数据 JSON 草案</div>
-          <pre class="p-2.5 rounded bg-slate-900/90 border border-slate-800 font-mono text-[10px] text-gray-300 overflow-x-auto">{
+          <pre tabindex="0" class="p-2.5 rounded bg-slate-900/90 border border-slate-800 font-mono text-[10px] text-gray-300 overflow-x-auto">{
   "map_id": "loc_ruin_meteor",
   "world_unlock": "ship",
   "world_exit_position": [2428, 320],
@@ -947,7 +947,7 @@
 }</pre>
           <div class="text-gray-300">调查不写入任何奖励、任务或计数字段；text_key 走现有 i18n 字典。</div>
           <div class="text-gray-300">rearm_distance：离开返回点 80 像素后才重新允许触发，对应正文「离开入口圈后才能再次触发」。</div>
-          <div class="text-[10px] text-gray-500">按 VOL.23 附录 A.1～A.3 原文展示；坐标均为建议值，上方推演仍是展示台。</div>
+          <div class="text-[10px] text-gray-300">按 VOL.23 附录 A.1～A.3 原文展示；坐标均为建议值，上方推演仍是展示台。</div>
         </div>
         <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-2 text-xs" data-vol23-plan-flow>
           <div class="font-bold text-cyan-300 text-sm">☄️ VOL.23 坠星礁探索区域首版方案：目标与来源、采用方式、玩家流程、视觉交付、返回存档与隔离、改动边界、验收、审阅与附录 B（原文展示）</div>
@@ -991,7 +991,7 @@
           <div class="font-bold text-cyan-200 text-[11px]">只读可实现性审阅</div>
           <div class="text-gray-300">独立审阅未发现需要新增产品规则的架构阻断，已补明确返海坐标和礁内落点解析两项。当前岸线在 y=320 附近约为 x=2391，东侧候选点为静态几何建议；没有执行完整船体/海路/引擎或素材视觉验证，不能将审阅作为运行验收。</div>
           <div class="font-bold text-cyan-200 text-[11px]">附录 B 登礁 / 返海流程与拒绝条件</div>
-          <pre data-vol23-appendix-b-flow class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+          <pre tabindex="0" data-vol23-appendix-b-flow class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
     A["船态靠近 (2428,320)"] --&gt; B{"真实大陆宿主 + 船态 + has_ship() + 完整身体近身?"}
     B -- 否 --&gt; R1["不显示登礁交互"]
     B -- 是 --&gt; C["玩家按交互键"]
@@ -1006,7 +1006,7 @@
     I --&gt; J{"加载成功?"}
     J -- 否 --&gt; R4["回滚: 保留礁内现场"]
     J -- 是 --&gt; K["回到海面船态"]</pre>
-          <div class="overflow-x-auto">
+          <div tabindex="0" class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-[11px]">
               <thead>
                 <tr class="text-cyan-200 border-b border-slate-700">
@@ -1035,8 +1035,8 @@
             </table>
           </div>
           <div class="text-gray-400 italic">官网登礁/返海模拟器对照见 附录 D。那是载具下拉与等级滑杆上的文案，不是切图或存档运行时；附录 C 用例仍以本卷原文为准。</div>
-          <div class="text-[10px] text-gray-500">上方为附录 B 流程图的 mermaid 源码照录。</div>
-          <div class="text-[10px] text-gray-500">按 VOL.23 正文与附录 B 原文展示；(2428,320) 等偏移为方案建议值，附录 C 用例与台上 RMR-T01～T09 的差异仍按附录 D.2 对照。</div>
+          <div class="text-[10px] text-gray-300">上方为附录 B 流程图的 mermaid 源码照录。</div>
+          <div class="text-[10px] text-gray-300">按 VOL.23 正文与附录 B 原文展示；(2428,320) 等偏移为方案建议值，附录 C 用例与台上 RMR-T01～T09 的差异仍按附录 D.2 对照。</div>
         </div>
       </div>
     </div>
@@ -1260,7 +1260,7 @@
                 >
                   <!-- 战争迷雾状态 -->
                   <template v-if="!tile.revealed && !revealedAll">
-                    <span class="text-slate-600 text-lg opacity-80 animate-pulse">🌫️</span>
+                    <span class="text-gray-300 text-lg opacity-80 animate-pulse">🌫️</span>
                   </template>
 
                   <!-- 玩家在场图标 -->
@@ -1347,7 +1347,7 @@
                 </button>
               </div>
             </div>
-            <div class="text-[11px] text-gray-500 mt-2 text-center">
+            <div class="text-[11px] text-gray-300 mt-2 text-center">
               💡 提示：支持点击邻近揭示地块或点击方向舵箭头步进探索；键盘方向键亦可操作！
             </div>
           </div>
@@ -1428,7 +1428,7 @@
                 </span>
                 <button
                   type="button"
-                  class="text-[10px] text-gray-500 hover:text-gray-300 cursor-pointer"
+                  class="text-[10px] text-gray-300 hover:text-gray-300 cursor-pointer"
                   @click="dungeonLogs = []"
                 >
                   清空日志
@@ -1441,10 +1441,10 @@
                   class="p-1.5 rounded leading-relaxed border-l-2"
                   :class="getLogClass(log.type)"
                 >
-                  <span class="text-gray-500 text-[10px]">[{{ log.time }}]</span>
+                  <span class="text-gray-300 text-[10px]">[{{ log.time }}]</span>
                   <span class="ml-1 text-gray-200">{{ log.text }}</span>
                 </div>
-                <div v-if="dungeonLogs.length === 0" class="text-gray-500 text-center py-8">
+                <div v-if="dungeonLogs.length === 0" class="text-gray-300 text-center py-8">
                   探险队就绪，请在迷宫中迈出探索的第一步...
                 </div>
               </div>
@@ -1455,8 +1455,8 @@
         <!-- 引擎底层工程实现说明与 Godot 4.6 源码架构对齐 -->
         <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-3">
           <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-800 pb-2">
-            <div class="src-tabs-strip flex items-center gap-2">
-              <button :aria-pressed="activeDungeonGdTab === 'generator'"
+            <div role="tablist" aria-label="地宫生成与机关脚本切换" class="src-tabs-strip flex items-center gap-2">
+              <button role="tab" :aria-selected="activeDungeonGdTab === 'generator'"
                 type="button"
                 class="px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all"
                 :class="activeDungeonGdTab === 'generator'
@@ -1466,7 +1466,7 @@
               >
                 dungeon_maze_generator.gd
               </button>
-              <button :aria-pressed="activeDungeonGdTab === 'resolver'"
+              <button role="tab" :aria-selected="activeDungeonGdTab === 'resolver'"
                 type="button"
                 class="px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all"
                 :class="activeDungeonGdTab === 'resolver'
@@ -1476,7 +1476,7 @@
               >
                 procedural_labyrinth_resolver.gd
               </button>
-              <button :aria-pressed="activeDungeonGdTab === 'puzzle'"
+              <button role="tab" :aria-selected="activeDungeonGdTab === 'puzzle'"
                 type="button"
                 class="px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all"
                 :class="activeDungeonGdTab === 'puzzle'
@@ -1498,8 +1498,8 @@
           <p class="text-xs text-gray-400 leading-relaxed">
             游戏实机地宫完全遵循 <code>DungeonMazeGenerator</code> 与 <code>DungeonSecretPuzzleMechanisms</code> 声明式网格驱动。采用双层 TileMapLayer 分离地形与动态战争迷雾遮罩，通过曼哈顿距离 <code>_update_fog_of_war()</code> 实时更新着色器 Alpha 渐变，并在切图转场期间依托 <code>GameStateSave</code> 进行完整迷雾位图压缩持久化。
           </p>
-          <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 font-mono text-[11px] text-emerald-300 overflow-x-auto max-h-56 custom-scrollbar">
-            <pre><code v-if="activeDungeonGdTab === 'generator'">{{ gdDungeonGeneratorCode }}</code><code v-else-if="activeDungeonGdTab === 'resolver'">{{ gdDungeonResolverCode }}</code><code v-else>{{ gdDungeonPuzzleCode }}</code></pre>
+          <div tabindex="0" class="p-3 rounded-lg bg-slate-900 border border-slate-800 font-mono text-[11px] text-emerald-300 overflow-x-auto max-h-56 custom-scrollbar">
+            <pre tabindex="0"><code v-if="activeDungeonGdTab === 'generator'">{{ gdDungeonGeneratorCode }}</code><code v-else-if="activeDungeonGdTab === 'resolver'">{{ gdDungeonResolverCode }}</code><code v-else>{{ gdDungeonPuzzleCode }}</code></pre>
           </div>
         </div>
       </div>
@@ -1802,22 +1802,22 @@
           <div class="p-2.5 rounded-lg bg-slate-950/80 border border-amber-900/40 space-y-1">
             <span class="text-[10px] text-gray-400 block">大地图入口坐标</span>
             <div class="text-xs font-mono font-bold text-amber-300">(2040, 1240)</div>
-            <div class="text-[10px] text-gray-500">首层独占大陆标记 loc_vein_cave</div>
+            <div class="text-[10px] text-gray-300">首层独占大陆标记 loc_vein_cave</div>
           </div>
           <div class="p-2.5 rounded-lg bg-slate-950/80 border border-amber-900/40 space-y-1">
             <span class="text-[10px] text-gray-400 block">西侧陆地返程坐标 (WORLD_RETURN)</span>
             <div class="text-xs font-mono font-bold text-emerald-300">(1952, 1240)</div>
-            <div class="text-[10px] text-gray-500">西移 88px，精准避开内湾与普拉博卡碰撞</div>
+            <div class="text-[10px] text-gray-300">西移 88px，精准避开内湾与普拉博卡碰撞</div>
           </div>
           <div class="p-2.5 rounded-lg bg-slate-950/80 border border-amber-900/40 space-y-1">
             <span class="text-[10px] text-gray-400 block">层间传送门半径</span>
             <div class="text-xs font-mono font-bold text-cyan-300">RADIUS = 32.0 px</div>
-            <div class="text-[10px] text-gray-500">落点置于门圈外，杜绝进出循环回弹</div>
+            <div class="text-[10px] text-gray-300">落点置于门圈外，杜绝进出循环回弹</div>
           </div>
           <div class="p-2.5 rounded-lg bg-slate-950/80 border border-amber-900/40 space-y-1">
             <span class="text-[10px] text-gray-400 block">安全探索状态</span>
             <div class="text-xs font-mono font-bold text-purple-300">safe_zone: true</div>
-            <div class="text-[10px] text-gray-500">HUD 提示：安全探索 · WASD移动 / 点击调查</div>
+            <div class="text-[10px] text-gray-300">HUD 提示：安全探索 · WASD移动 / 点击调查</div>
           </div>
         </div>
 
@@ -1892,22 +1892,22 @@
           <div class="p-2.5 rounded-lg bg-slate-950/80 border border-cyan-900/40 space-y-1">
             <span class="text-[10px] text-gray-400 block">大地图入口坐标</span>
             <div class="text-xs font-mono font-bold text-cyan-300">(300, 1180)</div>
-            <div class="text-[10px] text-gray-500">西岸浅滩大陆标记 loc_tide_cave</div>
+            <div class="text-[10px] text-gray-300">西岸浅滩大陆标记 loc_tide_cave</div>
           </div>
           <div class="p-2.5 rounded-lg bg-slate-950/80 border border-cyan-900/40 space-y-1">
             <span class="text-[10px] text-gray-400 block">西岸出口安全返点</span>
             <div class="text-xs font-mono font-bold text-emerald-300">西岸平整陆地</div>
-            <div class="text-[10px] text-gray-500">南口直通大陆西岸，零海面死锁风险</div>
+            <div class="text-[10px] text-gray-300">南口直通大陆西岸，零海面死锁风险</div>
           </div>
           <div class="p-2.5 rounded-lg bg-slate-950/80 border border-cyan-900/40 space-y-1">
             <span class="text-[10px] text-gray-400 block">传送门光标与色彩</span>
             <div class="text-xs font-mono font-bold text-sky-300">RGBA(0.45, 0.75, 1, 0.85)</div>
-            <div class="text-[10px] text-gray-500">蔚蓝海潮光标，离开原32px触发圈</div>
+            <div class="text-[10px] text-gray-300">蔚蓝海潮光标，离开原32px触发圈</div>
           </div>
           <div class="p-2.5 rounded-lg bg-slate-950/80 border border-cyan-900/40 space-y-1">
             <span class="text-[10px] text-gray-400 block">安全探索状态</span>
             <div class="text-xs font-mono font-bold text-teal-300">safe_zone: true</div>
-            <div class="text-[10px] text-gray-500">纯探索布景，无怪物刷新扰动</div>
+            <div class="text-[10px] text-gray-300">纯探索布景，无怪物刷新扰动</div>
           </div>
         </div>
 
@@ -2088,7 +2088,7 @@
 
     <!-- 陷阱与防御对策表 -->
     <n-card title="⚠️ 环境陷阱与全队生存防护矩阵" class="mb-4 bg-slate-900/80 border-slate-800">
-      <div class="trap-matrix-scroll overflow-x-auto">
+      <div tabindex="0" class="trap-matrix-scroll overflow-x-auto">
       <n-table striped size="small">
         <thead>
           <tr>
@@ -2263,13 +2263,13 @@
           <!-- 四联动机关拉杆控制排 -->
           <div class="space-y-2">
             <span class="text-[11px] text-gray-400 block">四联动机关拉杆交互控制 (目标序列: [上, 下, 上, 上]):</span>
-            <div class="grid grid-cols-4 gap-2">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <button :aria-pressed="lever"
                 v-for="(lever, idx) in levers"
                 :key="idx"
                 type="button"
                 class="p-3 rounded-lg border text-center transition-all cursor-pointer font-mono"
-                :class="lever ? 'bg-amber-500/20 border-amber-500/50 text-amber-300 shadow-md' : 'bg-slate-950 border-slate-800 text-gray-500 hover:text-gray-300'"
+                :class="lever ? 'bg-amber-500/20 border-amber-500/50 text-amber-300 shadow-md' : 'bg-slate-950 border-slate-800 text-gray-300 hover:text-gray-300'"
                 @click="toggleLever(idx)"
               >
                 <div class="text-lg">{{ lever ? '⬆️' : '⬇️' }}</div>
@@ -2314,7 +2314,7 @@
             </div>
             <div class="flex justify-between items-center">
               <span class="text-gray-400">暗墙隐藏通道感知率:</span>
-              <span class="font-mono font-bold" :class="isSecretEyeActive ? 'text-amber-300' : 'text-gray-500'">
+              <span class="font-mono font-bold" :class="isSecretEyeActive ? 'text-amber-300' : 'text-gray-300'">
                 {{ isSecretEyeActive ? '100% 全息高亮显化' : '20% 仅凭盲碰概率' }}
               </span>
             </div>
@@ -2524,22 +2524,22 @@
             <div class="p-3 rounded-lg bg-slate-950/70 border border-slate-800">
               <div class="text-[10px] text-gray-400">陷阱瞬时撕裂伤害</div>
               <div class="font-mono text-rose-400 font-bold text-sm mt-0.5">{{ calculatedTrapDamage.toLocaleString() }}</div>
-              <div class="text-[9px] text-gray-500 mt-0.5">{{ negativeEnergyShield ? '负能盾削减 50%' : '未受护盾防护' }}</div>
+              <div class="text-[9px] text-gray-300 mt-0.5">{{ negativeEnergyShield ? '负能盾削减 50%' : '未受护盾防护' }}</div>
             </div>
             <div class="p-3 rounded-lg bg-slate-950/70 border border-slate-800">
               <div class="text-[10px] text-gray-400">奇点逃逸综合率</div>
               <div class="font-mono text-emerald-400 font-bold text-sm mt-0.5">{{ calculatedEscapeProbability }}%</div>
-              <div class="text-[9px] text-gray-500 mt-0.5">量子态干涉补偿</div>
+              <div class="text-[9px] text-gray-300 mt-0.5">量子态干涉补偿</div>
             </div>
             <div class="p-3 rounded-lg bg-slate-950/70 border border-slate-800">
               <div class="text-[10px] text-gray-400">空间畸变张量</div>
               <div class="font-mono text-indigo-400 font-bold text-sm mt-0.5">{{ calculatedDistortionStress }} MPa</div>
-              <div class="text-[9px] text-gray-500 mt-0.5">测地线剪切度规</div>
+              <div class="text-[9px] text-gray-300 mt-0.5">测地线剪切度规</div>
             </div>
             <div class="p-3 rounded-lg bg-slate-950/70 border border-slate-800">
               <div class="text-[10px] text-gray-400">视界生存时限</div>
               <div class="font-mono text-amber-400 font-bold text-sm mt-0.5">{{ calculatedSurvivalTime }}s</div>
-              <div class="text-[9px] text-gray-500 mt-0.5">{{ chronoRewindLoop ? '时空回溯回路激活' : '常规线性时流' }}</div>
+              <div class="text-[9px] text-gray-300 mt-0.5">{{ chronoRewindLoop ? '时空回溯回路激活' : '常规线性时流' }}</div>
             </div>
           </div>
 
@@ -2549,7 +2549,7 @@
               <span class="flex items-center gap-1.5 text-indigo-300 font-bold">
                 <span>💻</span> 裂隙拓扑推演与逃逸日志 (Geodesic Terminal)
               </span>
-              <span class="text-[10px] text-gray-500">度规张量: 实时同步</span>
+              <span class="text-[10px] text-gray-300">度规张量: 实时同步</span>
             </div>
             <div class="space-y-1 text-[11px] text-gray-300 max-h-28 overflow-y-auto custom-scrollbar">
               <div v-for="(log, idx) in dimensionSimLogs" :key="idx" class="flex items-start gap-1.5">
@@ -2582,7 +2582,7 @@
               <span class="font-mono text-indigo-400 font-bold">{{ riftDepth }} 层</span>
             </div>
             <n-slider id="dungeons-rift-depth" name="dungeons-rift-depth" v-control-id v-control-label="'裂隙探索深度 (Rift Depth)'" v-model:value="riftDepth" :min="1" :max="100" :step="1" />
-            <div class="flex justify-between text-[9px] text-gray-500">
+            <div class="flex justify-between text-[9px] text-gray-300">
               <span>1F 浅层裂隙</span>
               <span>50F 虚空过渡带</span>
               <span>100F 终焉奇点</span>
@@ -2652,8 +2652,8 @@
           </div>
 
           <div class="studio-src-tabs src-tabs-row flex items-center gap-2">
-            <div class="src-tabs-strip flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs font-mono">
-              <button :aria-pressed="activeDimensionCodeTab === 'resolver'"
+            <div role="tablist" aria-label="高维裂隙脚本切换" class="src-tabs-strip flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs font-mono">
+              <button role="tab" :aria-selected="activeDimensionCodeTab === 'resolver'"
                 type="button"
                 class="px-2.5 py-1 rounded transition cursor-pointer"
                 :class="activeDimensionCodeTab === 'resolver' ? 'bg-indigo-600 text-white font-bold' : 'text-gray-400 hover:text-gray-200'"
@@ -2661,7 +2661,7 @@
               >
                 topology_resolver.gd
               </button>
-              <button :aria-pressed="activeDimensionCodeTab === 'engine'"
+              <button role="tab" :aria-selected="activeDimensionCodeTab === 'engine'"
                 type="button"
                 class="px-2.5 py-1 rounded transition cursor-pointer"
                 :class="activeDimensionCodeTab === 'engine' ? 'bg-indigo-600 text-white font-bold' : 'text-gray-400 hover:text-gray-200'"
@@ -2669,7 +2669,7 @@
               >
                 spatial_collapse_engine.gd
               </button>
-              <button :aria-pressed="activeDimensionCodeTab === 'shader'"
+              <button role="tab" :aria-selected="activeDimensionCodeTab === 'shader'"
                 type="button"
                 class="px-2.5 py-1 rounded transition cursor-pointer"
                 :class="activeDimensionCodeTab === 'shader' ? 'bg-indigo-600 text-white font-bold' : 'text-gray-400 hover:text-gray-200'"
@@ -2691,8 +2691,8 @@
           </div>
         </div>
 
-        <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
-          <pre><code>{{ currentDimensionCode }}</code></pre>
+        <div tabindex="0" class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
+          <pre tabindex="0"><code>{{ currentDimensionCode }}</code></pre>
         </div>
       </div>
     </div>
@@ -2790,7 +2790,7 @@
               :step="20"
               :tooltip="false"
             />
-            <div class="flex justify-between text-[10px] text-gray-500 font-mono">
+            <div class="flex justify-between text-[10px] text-gray-300 font-mono">
               <span>100% (常规常态)</span>
               <span>280% (狂怒狂暴)</span>
               <span>500% (极灭真神降临)</span>
@@ -2812,7 +2812,7 @@
               :step="5"
               :tooltip="false"
             />
-            <div class="flex justify-between text-[10px] text-gray-500 font-mono">
+            <div class="flex justify-between text-[10px] text-gray-300 font-mono">
               <span>10 个 (简易地牢)</span>
               <span>45 个 (密布机关阵)</span>
               <span>100 个 (致死刀阵迷窟)</span>
@@ -2834,7 +2834,7 @@
               :step="0.5"
               :tooltip="false"
             />
-            <div class="flex justify-between text-[10px] text-gray-500 font-mono">
+            <div class="flex justify-between text-[10px] text-gray-300 font-mono">
               <span>1.0 GW (平稳共振)</span>
               <span>5.5 GW (脉冲过载)</span>
               <span>10.0 GW (超临界聚变)</span>
@@ -2856,7 +2856,7 @@
               :step="10"
               :tooltip="false"
             />
-            <div class="flex justify-between text-[10px] text-gray-500 font-mono">
+            <div class="flex justify-between text-[10px] text-gray-300 font-mono">
               <span>50% (基础攻坚)</span>
               <span>150% (神兵破甲)</span>
               <span>250% (绝对真实破韧)</span>
@@ -2984,7 +2984,7 @@
             class="p-2.5 rounded-lg border text-xs transition-all flex flex-col justify-between"
             :class="guardianSimulationStep >= idx + 1
               ? 'bg-rose-950/40 border-rose-500/60 text-rose-300'
-              : 'bg-slate-900/60 border-slate-800/80 text-gray-500'"
+              : 'bg-slate-900/60 border-slate-800/80 text-gray-300'"
           >
             <div class="font-bold mb-1 flex items-center gap-1">
               <span>{{ guardianSimulationStep >= idx + 1 ? '✅' : '⏳' }}</span>
@@ -3000,7 +3000,7 @@
             <span class="text-rose-400 select-none">›</span>
             <span :class="log.color || 'text-gray-300'">{{ log.text }}</span>
           </div>
-          <div v-if="guardianLogs.length === 0" class="text-gray-500 italic">
+          <div v-if="guardianLogs.length === 0" class="text-gray-300 italic">
             等待启动推演... 点击上方【启动全流程地宫攻坚推演】按键开始推演。
           </div>
         </div>
@@ -3013,8 +3013,8 @@
             <span class="text-cyan-400 font-bold text-sm">💻 Godot 4.6 LTS 地宫守门狂暴破限实机脚本</span>
             <n-tag type="info" size="tiny" round>RefCounted 核心架构</n-tag>
           </div>
-          <div class="portal-src-tabs flex gap-2">
-            <button :aria-pressed="activeGuardianScriptTab === st.key"
+          <div role="tablist" aria-label="地宫守卫脚本切换" class="portal-src-tabs flex gap-2">
+            <button role="tab" :aria-selected="activeGuardianScriptTab === st.key"
               v-for="st in guardianScriptTabs"
               :key="st.key"
               type="button"
@@ -3030,7 +3030,7 @@
         </div>
 
         <div class="relative">
-          <pre class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-cyan-300 font-mono overflow-x-auto leading-relaxed max-h-96">{{ currentGuardianScriptCode }}</pre>
+          <pre tabindex="0" class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-cyan-300 font-mono overflow-x-auto leading-relaxed max-h-96">{{ currentGuardianScriptCode }}</pre>
           <button
             type="button"
             class="absolute top-3 right-3 px-2.5 py-1 rounded bg-slate-800/80 hover:bg-slate-700 text-[11px] text-gray-300 border border-slate-700 cursor-pointer transition-colors"
@@ -3120,7 +3120,7 @@
               <span class="text-purple-400 font-mono font-bold">{{ secretChainDepthLayers }} 层 (纵深迷宫)</span>
             </div>
             <n-slider id="dungeons-secret-chain-depth-layers" name="dungeons-secret-chain-depth-layers" v-control-id v-control-label="'迷宫拓扑深度层级 (层)'" v-model:value="secretChainDepthLayers" :min="3" :max="18" :step="1" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <div class="flex justify-between text-[10px] text-gray-300">
               <span>3 层 入门洞窟</span>
               <span>9 层 经典圣殿</span>
               <span>18 层 终焉无尽深渊</span>
@@ -3133,7 +3133,7 @@
               <span class="text-cyan-400 font-mono font-bold">{{ secretPuzzleToleranceSec }} 秒 (窗口期)</span>
             </div>
             <n-slider id="dungeons-secret-puzzle-tolerance-sec" name="dungeons-secret-puzzle-tolerance-sec" v-control-id v-control-label="'密室机关解密容错时间 (秒)'" v-model:value="secretPuzzleToleranceSec" :min="5" :max="60" :step="5" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <div class="flex justify-between text-[10px] text-gray-300">
               <span>5s 极速竞速</span>
               <span>25s 沉着破解</span>
               <span>60s 充分容错</span>
@@ -3146,7 +3146,7 @@
               <span class="text-amber-400 font-mono font-bold">{{ secretTrapMitigationFactor.toFixed(2) }} (伤害缓冲)</span>
             </div>
             <n-slider id="dungeons-secret-trap-mitigation-factor" name="dungeons-secret-trap-mitigation-factor" v-control-id v-control-label="'陷阱致死率对冲阻尼系数'" v-model:value="secretTrapMitigationFactor" :min="0.20" :max="0.95" :step="0.05" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <div class="flex justify-between text-[10px] text-gray-300">
               <span>0.20 严苛伤害</span>
               <span>0.75 圣盾吸收</span>
               <span>0.95 濒死无敌</span>
@@ -3159,7 +3159,7 @@
               <span class="text-emerald-400 font-mono font-bold">{{ secretDetectSensitivity }}% (盗贼感知)</span>
             </div>
             <n-slider id="dungeons-secret-detect-sensitivity" name="dungeons-secret-detect-sensitivity" v-control-id v-control-label="'空间隐秘密道侦测灵敏度 (%)'" v-model:value="secretDetectSensitivity" :min="50" :max="100" :step="5" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <div class="flex justify-between text-[10px] text-gray-300">
               <span>50% 基础直觉</span>
               <span>88% 探宝高手</span>
               <span>100% 洞察万象</span>
@@ -3202,7 +3202,7 @@
           <div class="text-xl sm:text-2xl font-black text-purple-400 font-mono mt-1">
             {{ secretEscapeSuccessPct }}%
           </div>
-          <div class="text-[10px] text-gray-500 mt-0.5">拓扑测地线安全率</div>
+          <div class="text-[10px] text-gray-300 mt-0.5">拓扑测地线安全率</div>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
@@ -3210,7 +3210,7 @@
           <div class="text-xl sm:text-2xl font-black text-cyan-400 font-mono mt-1">
             {{ trapImmunityPct }}%
           </div>
-          <div class="text-[10px] text-gray-500 mt-0.5">断路回溯防护</div>
+          <div class="text-[10px] text-gray-300 mt-0.5">断路回溯防护</div>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
@@ -3218,7 +3218,7 @@
           <div class="text-xl sm:text-2xl font-black text-emerald-400 font-mono mt-1">
             {{ secretChestDiscoveryPct }}%
           </div>
-          <div class="text-[10px] text-gray-500 mt-0.5">全域密室探索度</div>
+          <div class="text-[10px] text-gray-300 mt-0.5">全域密室探索度</div>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
@@ -3226,7 +3226,7 @@
           <div class="text-sm sm:text-base font-black text-amber-400 font-mono mt-1 truncate">
             {{ secretChainTierBadge }}
           </div>
-          <div class="text-[10px] text-gray-500 mt-0.5">太古空间拓扑</div>
+          <div class="text-[10px] text-gray-300 mt-0.5">太古空间拓扑</div>
         </div>
       </div>
 
@@ -3255,32 +3255,32 @@
 
       <!-- Godot 4.6 LTS 源码展台 (3 Tabs) -->
       <div class="p-5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-xs font-mono font-bold">GODOT 4.6 LTS</span>
-            <h3 class="text-sm font-bold text-white">地宫多维空间拓扑与机关连锁解析引擎源码展台</h3>
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <span class="shrink-0 whitespace-nowrap px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-xs font-mono font-bold">GODOT 4.6 LTS</span>
+            <h3 class="text-sm font-bold text-white min-w-0">地宫多维空间拓扑与机关连锁解析引擎源码展台</h3>
           </div>
-          <div class="flex items-center gap-2">
-            <div class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
-              <button :aria-pressed="activeSecretChainScriptTab === 'solver'"
+          <div class="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
+            <div tabindex="0" role="tablist" aria-label="密室机关脚本切换" class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-800 overflow-x-auto max-w-full min-w-0">
+              <button role="tab" :aria-selected="activeSecretChainScriptTab === 'solver'"
                 type="button"
-                class="px-2.5 py-1 rounded text-xs transition-colors"
+                class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeSecretChainScriptTab === 'solver' ? 'bg-purple-500/20 text-purple-300 font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeSecretChainScriptTab = 'solver'"
               >
                 拓扑锁链解析器
               </button>
-              <button :aria-pressed="activeSecretChainScriptTab === 'puzzle'"
+              <button role="tab" :aria-selected="activeSecretChainScriptTab === 'puzzle'"
                 type="button"
-                class="px-2.5 py-1 rounded text-xs transition-colors"
+                class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeSecretChainScriptTab === 'puzzle' ? 'bg-purple-500/20 text-purple-300 font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeSecretChainScriptTab = 'puzzle'"
               >
                 符文重力石板
               </button>
-              <button :aria-pressed="activeSecretChainScriptTab === 'rewind'"
+              <button role="tab" :aria-selected="activeSecretChainScriptTab === 'rewind'"
                 type="button"
-                class="px-2.5 py-1 rounded text-xs transition-colors"
+                class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeSecretChainScriptTab === 'rewind' ? 'bg-purple-500/20 text-purple-300 font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeSecretChainScriptTab = 'rewind'"
               >
@@ -3293,7 +3293,7 @@
             </n-button>
           </div>
         </div>
-        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-purple-300 overflow-x-auto leading-relaxed max-h-[460px]">{{ currentSecretChainScriptCode }}</pre>
+        <pre tabindex="0" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-purple-300 overflow-x-auto leading-relaxed max-h-[460px]">{{ currentSecretChainScriptCode }}</pre>
       </div>
     </div>
   </div>
@@ -3303,6 +3303,25 @@
 import { vControlLabel } from '@/vble/utils/controlLabel'
 import { vControlId } from '@/vble/utils/controlId'
 import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue'
+
+let isComponentUnmounted = false
+const trackedTimeouts = new Set<ReturnType<typeof setTimeout>>()
+const scheduleTimeout = (fn: () => void, ms: number) => {
+  const id = setTimeout(() => {
+    trackedTimeouts.delete(id)
+    if (!isComponentUnmounted) fn()
+  }, ms)
+  trackedTimeouts.add(id)
+  return id
+}
+const waitMs = (ms: number) => new Promise<boolean>((resolve) => {
+  const id = setTimeout(() => {
+    trackedTimeouts.delete(id)
+    resolve(!isComponentUnmounted)
+  }, ms)
+  trackedTimeouts.add(id)
+})
+let secretChainInterval: ReturnType<typeof setInterval> | null = null
 import { extractStudioAnchorFromHash, STUDIO_TAB_EVENT } from '../utils/studioAnchor'
 import { useMessage, type InputInst } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
@@ -3877,7 +3896,14 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  isComponentUnmounted = true
   window.removeEventListener('keydown', handleKeydown)
+  if (secretChainInterval) {
+    clearInterval(secretChainInterval)
+    secretChainInterval = null
+  }
+  trackedTimeouts.forEach((id) => clearTimeout(id))
+  trackedTimeouts.clear()
 })
 
 const activeDungeonGdTab = ref<'generator' | 'resolver' | 'puzzle'>('puzzle')
@@ -4409,19 +4435,19 @@ const runDimensionSimulation = () => {
   isSimulatingDimension.value = true
   dimensionSimLogs.value = ['[0.00s] 开始探测当前深度 ' + riftDepth.value + 'F 空间流形曲率张量...']
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     dimensionSimLogs.value.unshift(`[0.42s] 注入引力梯度 ${gravityGradient.value}G，激活负能量坍缩偏转盾（伤害削减 50%）`)
   }, 400)
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     dimensionSimLogs.value.unshift(`[0.85s] 解算非欧测地线方程，空间剪切度规张量 ${calculatedDistortionStress.value} MPa 稳定收敛`)
   }, 800)
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     dimensionSimLogs.value.unshift(`[1.30s] 激发量子叠加回响门，消除 ${Math.round(escapeEntropy.value * 4)} 处虚空死胡同节点`)
   }, 1300)
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     dimensionSimLogs.value.unshift(`[1.75s] 测地线逃逸通道铺设完成！综合逃生率 ${calculatedEscapeProbability.value}%，视界剩余时限 ${calculatedSurvivalTime.value}s`)
     isSimulatingDimension.value = false
     if (message) message.success('高维裂隙拓扑测地线推演完成，逃逸路线已生成！')
@@ -4750,27 +4776,27 @@ const runGuardianSimulation = async () => {
   }
 
   appendLog('[INIT] 启动全域高难地宫狂暴攻坚与机关破限推演...', 'text-rose-400 font-bold')
-  await new Promise(r => setTimeout(r, 400))
+  if (!(await waitMs(400))) return
 
   // Step 1
   guardianSimulationStep.value = 1
   appendLog(`[STEP 1] 锁定守门领主【${currentGuardian.value.name}】，狂暴烈度 ${overdriveIntensity.value}%，陷阱密度 ${trapDensity.value} 个/层。`, 'text-cyan-300')
-  await new Promise(r => setTimeout(r, 450))
+  if (!(await waitMs(450))) return
 
   // Step 2
   guardianSimulationStep.value = 2
   appendLog(`[STEP 2] 激活时空回溯钟: ${temporalRewindChronometer.value ? '已就绪' : '未开启'}；全队伤害破限符: ${damageCapBreakerTalisman.value ? '已解禁 999,999' : '99,999 限制'}。`, 'text-purple-300')
-  await new Promise(r => setTimeout(r, 450))
+  if (!(await waitMs(450))) return
 
   // Step 3
   guardianSimulationStep.value = 3
   appendLog(`[STEP 3] 拆解地宫机关，陷阱安全拆除胜率 ${calculatedTrapDisarmRate.value.toFixed(1)}%，零伤亡直抵晶核大殿！`, 'text-amber-300')
-  await new Promise(r => setTimeout(r, 450))
+  if (!(await waitMs(450))) return
 
   // Step 4
   guardianSimulationStep.value = 4
   appendLog(`[STEP 4] 破韧削能效率 ${breakStaggerEfficiency.value}%！打断领主狂暴超频，硬直瘫痪率 ${calculatedStaggerRate.value.toFixed(1)}%！`, 'text-rose-400 font-bold')
-  await new Promise(r => setTimeout(r, 500))
+  if (!(await waitMs(500))) return
 
   // Step 5
   guardianSimulationStep.value = 5
@@ -5025,14 +5051,18 @@ const runSecretChainSimulation = () => {
   ]
 
   let idx = 0
-  const interval = setInterval(() => {
+  if (secretChainInterval) clearInterval(secretChainInterval)
+  secretChainInterval = setInterval(() => {
     if (idx < steps.length) {
       secretChainSimProgress.value = steps[idx].p
       secretChainSimStep.value = steps[idx].step
       secretChainLogs.value.push(steps[idx].log)
       idx++
     } else {
-      clearInterval(interval)
+      if (secretChainInterval) {
+        clearInterval(secretChainInterval)
+        secretChainInterval = null
+      }
       isSecretChainSimulating.value = false
       message?.success('地宫密室机关拓扑沙盘推演圆满成功！')
     }
@@ -5899,4 +5929,32 @@ button:not(.n-button) {
   min-width: 0;
 }
 
+
+/* 统一键盘焦点环、亮色警示次级按钮悬停对比度与减少动态效果支持 */
+.dungeons-view :is(a, button, [role="button"], [role="tab"], input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 3px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: light) {
+  .dungeons-view :is(a, button, [role="button"], [role="tab"], input, select, textarea, [tabindex="0"]):focus-visible {
+    outline-color: #0284c7;
+  }
+  .dungeons-view :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover),
+  .dungeons-view :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover :is(.n-button__content, .n-button__icon, .n-button__icon *)) {
+    color: #451a03 !important;
+    -webkit-text-fill-color: #451a03 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dungeons-view *,
+  .dungeons-view *::before,
+  .dungeons-view *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 </style>

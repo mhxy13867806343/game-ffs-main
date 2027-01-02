@@ -89,22 +89,22 @@
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">已收录神兽</div>
         <div class="text-2xl font-black text-cyan-400 font-mono mt-1">{{ summonsList.length }} 柱</div>
-        <div class="text-[10px] text-gray-500 mt-0.5">太古神明契约</div>
+        <div class="text-[10px] text-gray-300 mt-0.5">太古神明契约</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">涵盖属性系别</div>
         <div class="text-2xl font-black text-amber-400 font-mono mt-1">7 大类</div>
-        <div class="text-[10px] text-gray-500 mt-0.5">无/水/火/冰/雷/地/圣</div>
+        <div class="text-[10px] text-gray-300 mt-0.5">无/水/火/冰/雷/地/圣</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">职业隐藏融合技</div>
         <div class="text-2xl font-black text-purple-400 font-mono mt-1">{{ fusionArtes.length }} 项</div>
-        <div class="text-[10px] text-gray-500 mt-0.5">跨职业羁绊奥义</div>
+        <div class="text-[10px] text-gray-300 mt-0.5">跨职业羁绊奥义</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">实机计算引擎</div>
         <div class="text-2xl font-black text-emerald-400 font-mono mt-1">Godot 4.x</div>
-        <div class="text-[10px] text-gray-500 mt-0.5">summon_system.gd</div>
+        <div class="text-[10px] text-gray-300 mt-0.5">summon_system.gd</div>
       </div>
     </div>
 
@@ -169,7 +169,7 @@
           <div class="p-3 bg-slate-900/90 rounded-lg border border-slate-800/80 space-y-1">
             <div class="text-xs text-amber-400 font-bold flex items-center justify-between">
               <span>⚡ 必杀神技: {{ s.skill_name }}</span>
-              <span class="text-[10px] text-gray-500 font-mono">基底威力系数: {{ getBasePower(s.id) }}</span>
+              <span class="text-[10px] text-gray-300 font-mono">基底威力系数: {{ getBasePower(s.id) }}</span>
             </div>
             <p class="text-xs text-gray-300 leading-relaxed">{{ s.skill_desc }}</p>
           </div>
@@ -372,7 +372,7 @@
                 <div class="text-3xl font-black font-mono mt-1 tracking-wider" :class="calcResult.damageColorClass">
                   {{ calcResult.damageDisplay }}
                 </div>
-                <div class="text-[10px] text-gray-500 mt-1">
+                <div class="text-[10px] text-gray-300 mt-1">
                   {{ calcResult.damageNotes }}
                 </div>
               </div>
@@ -402,7 +402,7 @@
             </div>
           </div>
 
-          <div class="pt-2 text-[10px] text-gray-500 border-t border-slate-800 flex items-center justify-between">
+          <div class="pt-2 text-[10px] text-gray-300 border-t border-slate-800 flex items-center justify-between">
             <span>引擎算法: summon_system.gd</span>
             <span class="text-cyan-400">VBLE Summoning & Resonance Matrix v2.2.247</span>
           </div>
@@ -697,7 +697,7 @@
               <div v-for="(log, idx) in odinBattleLogs" :key="idx" class="text-gray-300 text-[11px]">
                 {{ log }}
               </div>
-              <div v-if="odinBattleLogs.length === 0" class="text-gray-600 text-[11px] italic">
+              <div v-if="odinBattleLogs.length === 0" class="text-gray-300 text-[11px] italic">
                 点击“开启 60 秒试炼”开始推演...
               </div>
             </div>
@@ -879,7 +879,7 @@
                 step="5"
                 class="w-full accent-cyan-400 cursor-pointer"
               />
-              <div class="flex justify-between text-[10px] text-gray-500 font-mono">
+              <div class="flex justify-between text-[10px] text-gray-300 font-mono">
                 <span>50% (泛用灵流)</span>
                 <span>80% (纯净以太)</span>
                 <span>100% (神明同调)</span>
@@ -1102,22 +1102,22 @@
             <div class="p-3 rounded-lg bg-slate-950/70 border border-slate-800">
               <div class="text-[10px] text-gray-400">阵列谐振功率</div>
               <div class="font-mono text-cyan-400 font-bold text-sm mt-0.5">{{ transcendenceMetrics.powerMW }} MW</div>
-              <div class="text-[9px] text-gray-500 mt-0.5">以太能级聚合</div>
+              <div class="text-[9px] text-gray-300 mt-0.5">以太能级聚合</div>
             </div>
             <div class="p-3 rounded-lg bg-slate-950/70 border border-slate-800">
               <div class="text-[10px] text-gray-400">超绝穿透极伤</div>
               <div class="font-mono text-rose-400 font-bold text-sm mt-0.5">{{ transcendenceMetrics.damageText }}</div>
-              <div class="text-[9px] text-gray-500 mt-0.5">全属性真实创伤</div>
+              <div class="text-[9px] text-gray-300 mt-0.5">全属性真实创伤</div>
             </div>
             <div class="p-3 rounded-lg bg-slate-950/70 border border-slate-800">
               <div class="text-[10px] text-gray-400">以太反冲负荷</div>
               <div class="font-mono text-amber-400 font-bold text-sm mt-0.5">{{ transcendenceMetrics.strainPct }}%</div>
-              <div class="text-[9px] text-gray-500 mt-0.5">精神耐压抗性</div>
+              <div class="text-[9px] text-gray-300 mt-0.5">精神耐压抗性</div>
             </div>
             <div class="p-3 rounded-lg bg-slate-950/70 border border-slate-800">
               <div class="text-[10px] text-gray-400">综合阵列品级</div>
               <div class="font-mono text-purple-400 font-bold text-xs mt-0.5 truncate">{{ transcendenceMetrics.rating }}</div>
-              <div class="text-[9px] text-gray-500 mt-0.5">太古神格共鸣</div>
+              <div class="text-[9px] text-gray-300 mt-0.5">太古神格共鸣</div>
             </div>
           </div>
 
@@ -1127,7 +1127,7 @@
               <span class="flex items-center gap-1.5 text-purple-300 font-bold">
                 <span>💻</span> 超绝召来阵列执行终端 (Evocation Execution Terminal)
               </span>
-              <span class="text-[10px] text-gray-500">时钟自锁: 实时同步</span>
+              <span class="text-[10px] text-gray-300">时钟自锁: 实时同步</span>
             </div>
             <div class="space-y-1 text-[11px] text-gray-300 max-h-28 overflow-y-auto custom-scrollbar">
               <div v-for="(log, idx) in transcendenceSimulationLogs" :key="idx" class="flex items-start gap-1.5">
@@ -1160,7 +1160,7 @@
               <span class="font-mono text-purple-400 font-bold">{{ resonanceFrequency }} Hz</span>
             </div>
             <n-slider v-control-label="'以太结界共鸣频度 (Resonance Frequency)'" v-model:value="resonanceFrequency" :min="100" :max="999" :step="5" />
-            <div class="flex justify-between text-[9px] text-gray-500">
+            <div class="flex justify-between text-[9px] text-gray-300">
               <span>100Hz 泛灵波动</span>
               <span>528Hz 黄金奇迹</span>
               <span>999Hz 创世神音</span>
@@ -1225,8 +1225,8 @@
             <span class="text-base">📜</span>
             <span class="font-mono text-sm font-bold text-cyan-300">Godot 4.6 LTS 核心实机算法引擎展台</span>
           </div>
-          <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800 flex-wrap max-w-full min-w-0">
-            <button :aria-pressed="activeCodeTab === 'transcendence'"
+          <div role="tablist" aria-label="召唤兽实机脚本切换" class="flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800 flex-wrap max-w-full min-w-0">
+            <button role="tab" :aria-selected="activeCodeTab === 'transcendence'"
               type="button"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer max-w-full break-all text-left"
               :class="activeCodeTab === 'transcendence' ? 'bg-purple-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -1234,7 +1234,7 @@
             >
               celestial_transcendence_evocation_engine.gd
             </button>
-            <button :aria-pressed="activeCodeTab === 'descent'"
+            <button role="tab" :aria-selected="activeCodeTab === 'descent'"
               type="button"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer max-w-full break-all text-left"
               :class="activeCodeTab === 'descent' ? 'bg-indigo-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -1242,7 +1242,7 @@
             >
               celestial_descent_engine.gd
             </button>
-            <button :aria-pressed="activeCodeTab === 'odin'"
+            <button role="tab" :aria-selected="activeCodeTab === 'odin'"
               type="button"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer max-w-full break-all text-left"
               :class="activeCodeTab === 'odin' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -1250,7 +1250,7 @@
             >
               odin_trial_engine.gd
             </button>
-            <button :aria-pressed="activeCodeTab === 'summon'"
+            <button role="tab" :aria-selected="activeCodeTab === 'summon'"
               type="button"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer max-w-full break-all text-left"
               :class="activeCodeTab === 'summon' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -1265,7 +1265,7 @@
         </n-button>
       </div>
 
-      <pre class="p-4 rounded-xl bg-slate-950 text-xs font-mono text-gray-300 overflow-x-auto leading-relaxed border border-slate-900 max-h-56 custom-scrollbar"><code>{{ currentDisplayCode }}</code></pre>
+      <pre tabindex="0" class="p-4 rounded-xl bg-slate-950 text-xs font-mono text-gray-300 overflow-x-auto leading-relaxed border border-slate-900 max-h-56 custom-scrollbar"><code>{{ currentDisplayCode }}</code></pre>
     </div>
 
     <!-- 🐉 工坊 4: 全域太古 {{ summonsList.length }} 柱幻兽高维召唤契约、以太逆流祈愿与神威降临工坊 (High-Dimensional Summons & Aetheric Prayer Studio v2.2.305) -->
@@ -1370,7 +1370,7 @@
                 <span class="font-mono text-blue-400 font-bold">{{ aetherBackflowDepth }}%</span>
               </div>
               <n-slider v-control-label="'以太逆流注能深度 (Aether Backflow Depth)'" v-model:value="aetherBackflowDepth" :min="10" :max="100" :step="5" />
-              <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
+              <div class="flex justify-between text-[10px] text-gray-300 font-mono mt-0.5">
                 <span>微光流注 (10%)</span>
                 <span>环境充能 (50%)</span>
                 <span>深渊以太逆流 (100%)</span>
@@ -1383,7 +1383,7 @@
                 <span class="font-mono text-amber-400 font-bold">{{ prayerResonanceHz }} Hz</span>
               </div>
               <n-slider v-control-label="'祈愿神威共鸣赫兹 (Prayer Resonance Frequency)'" v-model:value="prayerResonanceHz" :min="100" :max="999" :step="10" />
-              <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
+              <div class="flex justify-between text-[10px] text-gray-300 font-mono mt-0.5">
                 <span>低频泛音 (100Hz)</span>
                 <span>528Hz 奇迹频率</span>
                 <span>太古极频 (999Hz)</span>
@@ -1396,7 +1396,7 @@
                 <span class="font-mono text-emerald-400 font-bold">{{ summonerSoulHarmony }}%</span>
               </div>
               <n-slider v-control-label="'召唤师魂印调和度 (Summoner Soul Harmony)'" v-model:value="summonerSoulHarmony" :min="50" :max="200" :step="5" />
-              <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
+              <div class="flex justify-between text-[10px] text-gray-300 font-mono mt-0.5">
                 <span>基底同调 (50%)</span>
                 <span>超灵契合 (140%)</span>
                 <span>人神合一 (200%)</span>
@@ -1409,7 +1409,7 @@
                 <span class="font-mono text-purple-400 font-bold">{{ realmCurvature.toFixed(1) }} G</span>
               </div>
               <n-slider v-control-label="'幻兽界域时空穿梭曲率 (Realm Curvature Scale)'" v-model:value="realmCurvature" :min="1.0" :max="5.0" :step="0.1" />
-              <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
+              <div class="flex justify-between text-[10px] text-gray-300 font-mono mt-0.5">
                 <span>平坦空间 (1.0G)</span>
                 <span>高维折叠 (3.2G)</span>
                 <span>虚空引力坍缩 (5.0G)</span>
@@ -1510,8 +1510,8 @@
             <n-tag size="tiny" type="warning" round>RefCounted 零开销架构</n-tag>
           </div>
           <div class="studio-src-tabs src-tabs-row flex items-center gap-2">
-            <div class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
-              <button :aria-pressed="activeHighDimCodeTab === 'contract'"
+            <div role="tablist" aria-label="高维召唤脚本切换" class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
+              <button role="tab" :aria-selected="activeHighDimCodeTab === 'contract'"
                 type="button"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activeHighDimCodeTab === 'contract' ? 'bg-blue-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
@@ -1519,7 +1519,7 @@
               >
                 high_dim_summon.gd
               </button>
-              <button :aria-pressed="activeHighDimCodeTab === 'prayer'"
+              <button role="tab" :aria-selected="activeHighDimCodeTab === 'prayer'"
                 type="button"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activeHighDimCodeTab === 'prayer' ? 'bg-blue-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
@@ -1527,7 +1527,7 @@
               >
                 aether_prayer_engine.gd
               </button>
-              <button :aria-pressed="activeHighDimCodeTab === 'synergy'"
+              <button role="tab" :aria-selected="activeHighDimCodeTab === 'synergy'"
                 type="button"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activeHighDimCodeTab === 'synergy' ? 'bg-blue-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
@@ -1542,8 +1542,8 @@
           </div>
         </div>
 
-        <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
-          <pre><code>{{ currentHighDimCode }}</code></pre>
+        <div tabindex="0" class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
+          <pre tabindex="0"><code>{{ currentHighDimCode }}</code></pre>
         </div>
       </div>
     </div>
@@ -1743,8 +1743,8 @@
           </div>
         </div>
 
-        <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
-          <pre><code>{{ currentAncientPactScriptCode }}</code></pre>
+        <div tabindex="0" class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
+          <pre tabindex="0"><code>{{ currentAncientPactScriptCode }}</code></pre>
         </div>
       </div>
     </div>
@@ -1800,11 +1800,11 @@
         <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-3">
           <h3 class="text-sm font-bold text-violet-300">⚙️ 觉醒条件判定：{{ currentFusion.name }}</h3>
           <label class="flex items-center gap-2 p-2.5 rounded bg-slate-900 border border-slate-800 cursor-pointer text-xs">
-            <input v-model="fusionCondA" type="checkbox" class="accent-violet-400" />
+            <input id="summons-fusion-cond-a" name="summons-fusion-cond-a" v-model="fusionCondA" type="checkbox" class="accent-violet-400" />
             <span>前置 A：{{ currentFusion.prereqA }}</span>
           </label>
           <label class="flex items-center gap-2 p-2.5 rounded bg-slate-900 border border-slate-800 cursor-pointer text-xs">
-            <input v-model="fusionCondB" type="checkbox" class="accent-violet-400" />
+            <input id="summons-fusion-cond-b" name="summons-fusion-cond-b" v-model="fusionCondB" type="checkbox" class="accent-violet-400" />
             <span>前置 B：{{ currentFusion.prereqB }}（同场战斗触发）</span>
           </label>
           <div v-if="currentFusion.mpCost !== null" class="space-y-1 text-xs">
@@ -1815,7 +1815,7 @@
             <input aria-label="施放者当前 MP" id="summons-fusionCurrentMp" name="summons-fusionCurrentMp" v-model.number="fusionCurrentMp" type="range" min="0" max="120" step="1" class="w-full accent-sky-400 cursor-pointer" />
           </div>
           <label v-else class="flex items-center gap-2 p-2.5 rounded bg-slate-900 border border-slate-800 cursor-pointer text-xs">
-            <input v-model="fusionHasItems" type="checkbox" class="accent-amber-400" />
+            <input id="summons-fusion-has-items" name="summons-fusion-has-items" v-model="fusionHasItems" type="checkbox" class="accent-amber-400" />
             <span>背包持有 圣水 ×1 + 龙牙 ×1</span>
           </label>
           <div
@@ -1839,7 +1839,7 @@
             <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 text-center">
               <div class="text-[11px] text-gray-400">{{ currentFusion.name }} · {{ currentFusion.multiplier }}x</div>
               <div class="text-2xl font-black font-mono text-sky-300 mt-1">{{ Math.round(fusionBaseDamage * currentFusion.multiplier).toLocaleString() }}</div>
-              <div class="text-[10px] text-gray-500 mt-1">推演值 = 基准伤害 × 白皮书倍率；未计入防御、属性抗性与伤害上限</div>
+              <div class="text-[10px] text-gray-300 mt-1">推演值 = 基准伤害 × 白皮书倍率；未计入防御、属性抗性与伤害上限</div>
             </div>
           </template>
           <div v-else class="p-3 rounded-lg bg-slate-900 border border-slate-800 text-xs text-gray-400 leading-relaxed">
@@ -1851,8 +1851,8 @@
       <div class="p-4 rounded-xl bg-slate-950/85 border border-fuchsia-500/30 space-y-3 text-xs">
         <h3 class="text-sm font-bold text-fuchsia-300">⚔️ §3 战斗时序推演：{{ currentFusion.name }}（同时触发 → 自动觉醒 → 扣除消耗 → 结算效果）</h3>
         <div class="flex flex-wrap gap-3">
-          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="fusSeqHighDef" class="accent-fuchsia-400" /><span>目标有高额防御</span></label>
-          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="fusSeqUndeadImmune" class="accent-fuchsia-400" /><span>目标为不死免疫者（即死免疫）</span></label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input id="summons-fus-seq-high-def" name="summons-fus-seq-high-def" type="checkbox" v-model="fusSeqHighDef" class="accent-fuchsia-400" /><span>目标有高额防御</span></label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input id="summons-fus-seq-undead-immune" name="summons-fus-seq-undead-immune" type="checkbox" v-model="fusSeqUndeadImmune" class="accent-fuchsia-400" /><span>目标为不死免疫者（即死免疫）</span></label>
         </div>
         <div class="flex flex-wrap gap-1.5">
           <button type="button" class="px-2 py-0.5 rounded border border-fuchsia-500/50 bg-fuchsia-900/40 text-fuchsia-100 cursor-pointer" @click="fusSeqRun">在战斗中结算一次</button>
@@ -1861,7 +1861,7 @@
         <div v-if="fusSeqLog.length" class="font-mono text-gray-200 space-y-0.5">
           <div v-for="(l, i) in fusSeqLog" :key="i">{{ l }}</div>
         </div>
-        <div class="text-[10px] text-gray-500">沿用上方所选融合技、前置勾选、MP 滑杆与道具勾选。前置 A 的职业等级按 §3 表原文。70% 即死只做概率判定说明，不掷随机、不给结果。防御与抗性的具体减免数值文档未给出，只对写明「无视防御」或「真伤」的融合技说明不受影响。展示台不是战斗运行时。</div>
+        <div class="text-[10px] text-gray-300">沿用上方所选融合技、前置勾选、MP 滑杆与道具勾选。前置 A 的职业等级按 §3 表原文。70% 即死只做概率判定说明，不掷随机、不给结果。防御与抗性的具体减免数值文档未给出，只对写明「无视防御」或「真伤」的融合技说明不受影响。展示台不是战斗运行时。</div>
       </div>
       <!-- SQ-01 -->
       <div class="p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30">
@@ -1875,7 +1875,7 @@
           </div>
           <div class="sq01-grid grid grid-cols-2 sm:grid-cols-5 gap-2 text-center min-w-0 w-full lg:w-auto lg:shrink-0">
             <div v-for="cell in sq01Sheet" :key="cell.label" class="sq01-cell px-2.5 py-1.5 rounded bg-slate-900 border border-slate-800">
-              <div class="text-[10px] text-gray-500">{{ cell.label }}</div>
+              <div class="text-[10px] text-gray-300">{{ cell.label }}</div>
               <div class="text-[11px] font-mono font-bold text-cyan-200">{{ cell.value }}</div>
             </div>
           </div>
@@ -1890,7 +1890,7 @@
             <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/SummonsView.vue（vol04FusionAbilities / fusionVerdict）</li>
           </ul>
           <div class="text-gray-300 leading-relaxed">六式名称、前置、消耗与效果文案与 §3 表一致。觉醒判定为：前置 A、前置 B（界面标明「同场战斗触发」）均勾选，且资源足够。</div>
-          <div class="overflow-x-auto"><table class="m-scroll-table w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" class="overflow-x-auto"><table class="m-scroll-table w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">融合技</th><th class="py-1 pr-2">资源检查（源码）</th><th class="py-1 pr-2">倍率伤害推演</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">FUS-01</td><td class="py-1 pr-2">魔法剑·核爆乱打</td><td class="py-1 pr-2">当前 MP ≥ 40（滑杆 0～120，默认 80）</td><td class="py-1 pr-2"><strong class="text-gray-100">有</strong>：round(基准 × 8.0)。基准滑杆 100～9,999，步进 100，默认 2,000 → 显示 16,000</td></tr>
@@ -1920,7 +1920,7 @@
           </ul>
           <div class="text-gray-300 leading-relaxed">界面把「装备学习」与「亲身命中」分成两个开关，是推演拆分，不是把 §4.1 改写成四条合同。</div>
           <div class="text-gray-300 leading-relaxed">等级链推演（默认初始 Lv.62、龙之力 1 次、黑之冲击 1 次）：</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">项目</th><th class="py-1 pr-2">源码行为</th><th class="py-1 pr-2">说明</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">初始等级</td><td class="py-1 pr-2">滑杆 10～99，默认 62</td><td class="py-1 pr-2">仅用于本推演，不是敌人官方等级表</td></tr>
@@ -1932,7 +1932,7 @@
           </table></div>
           <div class="text-gray-300 leading-relaxed">§4.2 并未规定「先加 20 再减半」或相反顺序是战斗合同；不得把上述源码顺序写成已裁定的引擎规则。</div>
           <div class="font-bold text-cyan-100 text-[11px]">12.3 未纳入本批推演台（勿当成官网已可玩或已裁定）</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">条款或对象</th><th class="py-1 pr-2">权威出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">战斗中「同时触发技能即自动觉醒」、真实 MP/道具扣除、防御与抗性、即死概率、HP 上限永久翻倍至 99999 等运行时</td><td class="py-1 pr-2">§3</td><td class="py-1 pr-2">官网只做条件勾选与倍率乘法，无战斗时序。现于职业页按 §3 原文加六式融合技表；并现于倍率推演下方加战斗时序推演：「在战斗中结算一次」按前置是否同时触发决定是否自动觉醒；觉醒后扣除对应 MP 或 1 圣水 + 1 龙牙并显示扣后余量，再按 §3 表结算效果。FUS-01 写明无视防御；FUS-04 可勾选不死免疫者，改为受 9999 物理贯穿伤，否则只说明 70% 概率即死判定、不掷随机；FUS-06 显示 HP 上限永久翻倍至 99999。防御与抗性的减免数值文档未给出</td></tr>
@@ -1942,7 +1942,7 @@
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">12.4 门户推演验收对照</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网推演台，而非引擎）</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">FUS-PORTAL-01</td><td class="py-1 pr-2">六式名称、前置与消耗与 §3 一致</td><td class="py-1 pr-2">六张卡片可对上 §3 表，含 40 / 64 / 50 / 0 / 75 MP 与「1 圣水 + 1 龙牙」</td></tr>
@@ -1953,7 +1953,7 @@
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">BLUE-PORTAL-03</td><td class="py-1 pr-2">默认等级链按源码顺序计算</td><td class="py-1 pr-2">默认 62、+20 一次、减半一次，轨迹为 62→82→41，判定为尚未命中 5 的倍数</td></tr>
             </tbody>
           </table></div>
-        <div class="text-[10px] text-gray-500">按 VOL.04 §12 原文照录；门户对照说明，展示不代表验收已通过。</div>
+        <div class="text-[10px] text-gray-300">按 VOL.04 §12 原文照录；门户对照说明，展示不代表验收已通过。</div>
       </div>
     </div>
 
@@ -1963,6 +1963,17 @@
 <script setup lang="ts">
 import { vControlLabel } from '@/vble/utils/controlLabel'
 import { ref, computed, onUnmounted } from 'vue'
+
+const trackedTimeouts = new Set<ReturnType<typeof setTimeout>>()
+const scheduleTimeout = (fn: () => void, ms: number) => {
+  const id = setTimeout(() => {
+    trackedTimeouts.delete(id)
+    fn()
+  }, ms)
+  trackedTimeouts.add(id)
+  return id
+}
+let ancientPactInterval: ReturnType<typeof setInterval> | null = null
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
 import '@/vble/styles/core-interactions.css'
@@ -2399,7 +2410,7 @@ const copyGodotCode = async () => {
     await navigator.clipboard.writeText(code)
     copiedCode.value = true
     message.success(`已复制 ${filename} 核心实机代码！`)
-    setTimeout(() => {
+    scheduleTimeout(() => {
       copiedCode.value = false
     }, 3000)
   } catch {
@@ -3171,7 +3182,7 @@ const simulateTranscendenceEvocation = () => {
     `[${ts}] ✨ 召来演算完成！造成 ${transcendenceMetrics.value.damageText} 点穿透创伤，展开 ${transcendenceMetrics.value.shieldHP} HP 神圣结界！`
   ]
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     isSimulatingTranscendence.value = false
     message.success(`⚡ 超绝召来演算完成！极伤输出 ${transcendenceMetrics.value.damageText} 点`)
   }, 600)
@@ -3403,22 +3414,22 @@ const runHighDimensionalSimulation = () => {
   highDimSimStep.value = 1
   highDimSimCurrentLog.value = '阶段 1/5: 展开高维法阵，测算环境游离以太通量与逆流谐振...'
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     highDimSimStep.value = 2
     highDimSimCurrentLog.value = '阶段 2/5: 注入召唤师灵魂烙印，校准 528 Hz 神圣共鸣天体弦...'
   }, 400)
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     highDimSimStep.value = 3
     highDimSimCurrentLog.value = '阶段 3/5: 加载双重幻兽同契协议，挂载 0 MP 逆流祈愿回路...'
   }, 800)
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     highDimSimStep.value = 4
     highDimSimCurrentLog.value = '阶段 4/5: 激活神格解放符印，解除 Godot 4.6 LTS 伤害上限天花板...'
   }, 1200)
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     highDimSimStep.value = 5
     highDimSimCurrentLog.value = '阶段 5/5: 生成高维召唤方案证书，锁定实机运行时神兽降临参数！'
     isSimulatingHighDimensional.value = false
@@ -3567,6 +3578,12 @@ onUnmounted(() => {
     clearInterval(descentTimer)
     descentTimer = null
   }
+  if (ancientPactInterval) {
+    clearInterval(ancientPactInterval)
+    ancientPactInterval = null
+  }
+  trackedTimeouts.forEach((id) => clearTimeout(id))
+  trackedTimeouts.clear()
 })
 
 // ==========================================
@@ -3682,11 +3699,15 @@ const runAncientPactSimulation = () => {
   isSimulatingAncientPact.value = true
   currentPactSimStage.value = 0
 
-  const interval = setInterval(() => {
+  if (ancientPactInterval) clearInterval(ancientPactInterval)
+  ancientPactInterval = setInterval(() => {
     if (currentPactSimStage.value < ancientPactStages.length - 1) {
       currentPactSimStage.value++
     } else {
-      clearInterval(interval)
+      if (ancientPactInterval) {
+        clearInterval(ancientPactInterval)
+        ancientPactInterval = null
+      }
       isSimulatingAncientPact.value = false
       if (message) {
         message.success(`【神威契约沙盘】推演成功！神威奥义爆发真伤：${calculatedPactMetrics.value.divineBurstDamage}`)
@@ -4047,5 +4068,33 @@ const sq01Sheet = [
   }
 }
 
+
+/* 统一键盘焦点环、亮色警示次级按钮悬停对比度与减少动态效果支持 */
+.summons-page :is(a, button, [role="button"], [role="tab"], input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 3px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: light) {
+  .summons-page :is(a, button, [role="button"], [role="tab"], input, select, textarea, [tabindex="0"]):focus-visible {
+    outline-color: #0284c7;
+  }
+  .summons-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover),
+  .summons-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover :is(.n-button__content, .n-button__icon, .n-button__icon *)) {
+    color: #451a03 !important;
+    -webkit-text-fill-color: #451a03 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .summons-page *,
+  .summons-page *::before,
+  .summons-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 </style>
 
