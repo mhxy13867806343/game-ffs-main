@@ -1,10 +1,10 @@
 <template>
   <div class="boss-tactics-page p-3 sm:p-6 max-w-7xl mx-auto space-y-8 text-gray-200">
     <!-- 头部横幅 -->
-    <div class="header-card p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-red-950/80 via-slate-900/90 to-purple-950/80 border border-red-500/30 shadow-[0_0_35px_rgba(239,68,68,0.15)] relative overflow-hidden">
-      <div class="absolute -right-16 -top-16 w-56 h-56 bg-red-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-        <div class="min-w-0 flex-1">
+    <header class="header-card p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-red-950/80 via-slate-900/90 to-purple-950/80 border border-red-500/30 shadow-[0_0_35px_rgba(239,68,68,0.15)] relative overflow-hidden">
+      <div class="absolute -right-16 -top-16 w-56 h-56 bg-red-500/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+      <div class="boss-hero-layout relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <div class="boss-hero-content min-w-0 flex-1">
           <div class="flex flex-wrap items-center gap-2 mb-2">
             <span class="px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-300 font-mono font-bold text-xs border border-red-500/30 max-w-full break-words leading-snug">
               VBLE World Bosses, VOL.03 Boss Sheet &amp;VOL.18/19 Reaper Studio v2.2.371
@@ -12,14 +12,14 @@
             <span class="text-xs text-gray-400 leading-snug">首领攻坚全鉴、复利削减契约、冥界死神殉爆与终焉首领破限处决</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-start gap-2 leading-snug">
-            <span class="shrink-0">👹</span>
+            <span class="shrink-0" aria-hidden="true">👹</span>
             <span class="min-w-0">{{ bossTacticsList.length }} 柱世界首领 AI 状态机、多阶段转相机制与狂暴绝境断路工坊</span>
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-2xl leading-relaxed">
             收录风之神殿翼手龙、卡尔纳克液态火焰、大桥死斗，乃至神龙大海啸、欧米茄与终焉虚空首领破限处决工坊。全息实装狂暴破盾、连携机制与针对克制沙盘。
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-2 self-start xl:self-auto xl:max-w-[460px] xl:justify-end">
+        <div class="boss-hero-actions flex flex-wrap items-center gap-2 self-start xl:self-auto xl:max-w-[460px] xl:justify-end">
           <n-button
             type="info"
             size="medium"
@@ -120,7 +120,7 @@
           </router-link>
         </div>
       </div>
-    </div>
+    </header>
 
     <!-- 核心统计概览卡片 -->
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
@@ -165,22 +165,20 @@
             🛡️ VOL.03 全域 {{ bossList.length }} 大首领数值总表、死神判官天平裁决 (`ΔHP/MP > 30%`) 与吉尔伽美什 {{ vol03GilgameshBattles.length }} 战源氏偷盗矩阵
           </h2>
         </div>
-        <div class="flex flex-wrap gap-1.5">
+        <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="VOL.03 首领总表与机制" @keydown="handleBossTabKeydown">
           <button
             type="button"
-            :aria-pressed="vol03StudioTab === 'sheet'"
             class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
             :class="vol03StudioTab === 'sheet' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
-            @click="vol03StudioTab = 'sheet'"
+            @click="vol03StudioTab = 'sheet'" id="boss-vol03-tab-sheet" role="tab" :aria-selected="vol03StudioTab === 'sheet'" :tabindex="vol03StudioTab === 'sheet' ? 0 : -1" aria-controls="boss-vol03-panel"
           >
             📋 全域 {{ bossList.length }} 大首领参数总表 (§7)
           </button>
           <button
             type="button"
-            :aria-pressed="vol03StudioTab === 'mechanics'"
             class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
             :class="vol03StudioTab === 'mechanics' ? 'bg-amber-500 text-slate-950' : 'bg-slate-900 text-gray-300 border border-slate-700'"
-            @click="vol03StudioTab = 'mechanics'"
+            @click="vol03StudioTab = 'mechanics'" id="boss-vol03-tab-mechanics" role="tab" :aria-selected="vol03StudioTab === 'mechanics'" :tabindex="vol03StudioTab === 'mechanics' ? 0 : -1" aria-controls="boss-vol03-panel-2 boss-vol03-panel-3"
           >
             ⚖️ 天平断头台 / 3层反击熔断 / 源氏偷盗 (§8-§10)
           </button>
@@ -188,18 +186,18 @@
       </div>
 
       <!-- Tab 1: 全域 bossList 首领数值总表 -->
-      <div v-if="vol03StudioTab === 'sheet'" class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 overflow-x-auto text-xs">
+      <div v-if="vol03StudioTab === 'sheet'" class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 overflow-x-auto text-xs" id="boss-vol03-panel" role="tabpanel" tabindex="0" aria-labelledby="boss-vol03-tab-sheet">
         <table class="w-full text-left border-collapse text-[11px]">
           <thead>
             <tr class="border-b border-slate-800 text-gray-400">
-              <th class="py-1.5 pr-2">阶位</th>
-              <th class="py-1.5 px-2">站点 ID</th>
-              <th class="py-1.5 px-2">首领名称</th>
-              <th class="py-1.5 px-2">遭遇地点</th>
-              <th class="py-1.5 px-2">标称 HP</th>
-              <th class="py-1.5 px-2">阶段数</th>
-              <th class="py-1.5 px-2">弱点 / 吸收</th>
-              <th class="py-1.5 pl-2">核心掉落 / 偷盗</th>
+              <th class="py-1.5 pr-2" scope="col">阶位</th>
+              <th class="py-1.5 px-2" scope="col">站点 ID</th>
+              <th class="py-1.5 px-2" scope="col">首领名称</th>
+              <th class="py-1.5 px-2" scope="col">遭遇地点</th>
+              <th class="py-1.5 px-2" scope="col">标称 HP</th>
+              <th class="py-1.5 px-2" scope="col">阶段数</th>
+              <th class="py-1.5 px-2" scope="col">弱点 / 吸收</th>
+              <th class="py-1.5 pl-2" scope="col">核心掉落 / 偷盗</th>
             </tr>
           </thead>
           <tbody>
@@ -221,8 +219,8 @@
         </div>
         <div class="p-3 rounded-lg bg-slate-950/85 border border-orange-500/30 space-y-2 text-xs" data-vol03-boss-sheet-original>
           <div class="font-bold text-orange-300 text-sm">VOL.03 §7 全域首领数值总表（原文照录）</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-            <thead><tr class="text-orange-200 border-b border-slate-700"><th class="py-1 pr-2">阶位</th><th class="py-1 pr-2">站点 ID</th><th class="py-1 pr-2">首领名称</th><th class="py-1 pr-2">遭遇地点</th><th class="py-1 pr-2">标称 HP</th><th class="py-1 pr-2">阶段数</th><th class="py-1 pr-2">弱点 / 吸收</th><th class="py-1 pr-2">核心掉落 / 偷盗</th></tr></thead>
+          <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：VOL.03 §7 全域首领数值总表（原文照录）"><table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="text-orange-200 border-b border-slate-700"><th class="py-1 pr-2" scope="col">阶位</th><th class="py-1 pr-2" scope="col">站点 ID</th><th class="py-1 pr-2" scope="col">首领名称</th><th class="py-1 pr-2" scope="col">遭遇地点</th><th class="py-1 pr-2" scope="col">标称 HP</th><th class="py-1 pr-2" scope="col">阶段数</th><th class="py-1 pr-2" scope="col">弱点 / 吸收</th><th class="py-1 pr-2" scope="col">核心掉落 / 偷盗</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">T1</td><td class="py-1 pr-2">wing-raptor</td><td class="py-1 pr-2">翼手龙 (Wing Raptor)</td><td class="py-1 pr-2">风之神殿 顶部祭坛</td><td class="py-1 pr-2">250</td><td class="py-1 pr-2">2</td><td class="py-1 pr-2">弱雷 / 闭翼拒攻</td><td class="py-1 pr-2">不死鸟之尾、风之水晶残片</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">T1</td><td class="py-1 pr-2">siren</td><td class="py-1 pr-2">塞壬 (Siren)</td><td class="py-1 pr-2">船之坟场 沉船甲板</td><td class="py-1 pr-2">900</td><td class="py-1 pr-2">2</td><td class="py-1 pr-2">生体弱火 / 亡灵弱圣与回复药</td><td class="py-1 pr-2">青铜盾、静默之杖</td></tr>
@@ -252,9 +250,9 @@
       </div>
 
       <!-- Tab 2: 死神判官天平断头台、3层反击熔断与吉尔伽美什 6 战偷盗矩阵 -->
-      <div v-else class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+      <div v-else class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs" id="boss-vol03-panel-2" role="tabpanel" tabindex="0" aria-labelledby="boss-vol03-tab-mechanics">
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-3">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
             <span class="font-bold text-cyan-300 text-sm">⚖️ §8.1 深渊死神判官：第 5 回合天平断头台 (`ΔHP/MP > 30%`)</span>
             <span
               class="px-2 py-0.5 rounded font-mono text-[11px] font-bold"
@@ -269,14 +267,14 @@
                 <span class="text-gray-400">全队存活 HP% 最大差值 (ΔHP):</span>
                 <span class="font-mono font-bold text-rose-300">{{ simDeltaHpPct }}%</span>
               </div>
-              <n-slider aria-label="全队存活 HP% 最大差值 (ΔHP) 滑杆" v-model:value="simDeltaHpPct" :min="0" :max="95" :step="5" />
+              <n-slider aria-label="全队存活 HP% 最大差值 (ΔHP) 滑杆" v-model:value="simDeltaHpPct" :min="0" :max="95" :step="5" v-control-label="'全队存活 HP% 最大差值 (ΔHP) 滑杆'" />
             </div>
             <div>
               <div class="flex justify-between mb-1">
                 <span class="text-gray-400">全队存活 MP% 最大差值 (ΔMP):</span>
                 <span class="font-mono font-bold text-cyan-300">{{ simDeltaMpPct }}%</span>
               </div>
-              <n-slider aria-label="全队存活 MP% 最大差值 (ΔMP) 滑杆" v-model:value="simDeltaMpPct" :min="0" :max="95" :step="5" />
+              <n-slider aria-label="全队存活 MP% 最大差值 (ΔMP) 滑杆" v-model:value="simDeltaMpPct" :min="0" :max="95" :step="5" v-control-label="'全队存活 MP% 最大差值 (ΔMP) 滑杆'" />
             </div>
           </div>
           <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1 text-[11px] text-gray-300">
@@ -322,13 +320,13 @@
               :key="enc.battle"
               class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[11px] space-y-0.5"
             >
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
                 <span class="font-bold text-white">{{ enc.battle }} · {{ enc.place }}</span>
                 <span class="font-mono text-rose-300">{{ enc.hp }}</span>
               </div>
               <div class="font-mono text-emerald-300">🎁 {{ enc.battle === '第 4 战' ? '掉落' : '偷盗' }}: {{ enc.steal }}</div>
-              <div v-if="bosGenjiBattles.includes(enc.battle)" class="flex items-center gap-2 pt-1">
-                <button type="button" class="px-2 py-0.5 rounded border border-emerald-500/50 bg-emerald-900/40 text-emerald-100 cursor-pointer" @click="bosSteal(enc.battle)">100% 偷盗测试</button>
+              <div v-if="bosGenjiBattles.includes(enc.battle)" class="flex items-center gap-2 pt-1 flex-wrap">
+                <button type="button" class="px-2 py-0.5 rounded border border-emerald-500/50 bg-emerald-900/40 text-emerald-100 cursor-pointer" @click="bosSteal(enc.battle)" :aria-label="'100% 偷盗测试：' + enc.battle + ' · ' + enc.place">100% 偷盗测试</button>
                 <span class="font-mono text-[10px]" :class="bosStolen[enc.battle] ? 'text-emerald-300' : 'text-gray-500'">{{ bosStealMsg[enc.battle] || '未偷盗' }}</span>
               </div>
             </div>
@@ -336,7 +334,7 @@
           <div class="text-[10px] text-gray-500">BOS-AC-06：第 1/3/5/6 战各执行 100% 偷盗测试，每场限偷 1 次。展示台不是偷盗运行时。</div>
         </div>
       </div>
-      <div v-if="vol03StudioTab === 'mechanics'" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+      <div v-if="vol03StudioTab === 'mechanics'" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs" id="boss-vol03-panel-3" role="tabpanel" tabindex="0" aria-labelledby="boss-vol03-tab-mechanics">
         <div class="p-4 rounded-xl bg-slate-950/85 border border-sky-500/25 space-y-2">
           <div class="font-bold text-sky-200 text-sm">🪽 BOS-AC-01 翼手龙：闭翼受击 100% 爪击反击</div>
           <div class="flex flex-wrap gap-1.5 items-center">
@@ -417,7 +415,7 @@
               <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="phsReset">重置</button>
             </div>
             <div class="font-mono text-gray-200">已结算阶段：{{ phsPhase }} · 回合限制计数器：{{ phsTurn }} · 首领短期控制：{{ phsActiveStatus }}</div>
-            <div v-if="phsLog.length" class="font-mono text-gray-200 space-y-0.5 max-h-40 overflow-auto">
+            <div v-if="phsLog.length" class="font-mono text-gray-200 space-y-0.5 max-h-40 overflow-auto" tabindex="0" role="region" aria-label="推演记录：生命阈值阶段切换">
               <div v-for="(l, i) in phsLog" :key="i">{{ l }}</div>
             </div>
             <div class="text-[10px] text-gray-500">阈值只取 §8.1 举例的 70% / 40%。阶段转换后的首领行为文档未在此给出，不补写。展示台不是战斗运行时。</div>
@@ -431,7 +429,7 @@
               <button type="button" class="px-2 py-0.5 rounded border border-slate-600 bg-slate-900 text-gray-200 cursor-pointer" @click="adReset">重置</button>
             </div>
             <div class="font-mono text-gray-200">{{ adPool === 'first' ? '前四形态总 HP：' + adHp.toLocaleString() + ' / 6,400' : 'Form 5 独立 HP 池：' + adHp.toLocaleString() + ' / 2,500' }} · 不死系标签：{{ adPool === 'first' ? '未生效' : '生效' }}</div>
-            <div v-if="adLog.length" class="font-mono text-gray-200 space-y-0.5 max-h-40 overflow-auto">
+            <div v-if="adLog.length" class="font-mono text-gray-200 space-y-0.5 max-h-40 overflow-auto" tabindex="0" role="region" aria-label="推演记录：行动伤害">
               <div v-for="(l, i) in adLog" :key="i">{{ l }}</div>
             </div>
             <div class="text-[10px] text-gray-500">前四形态总 HP 6,400 与 Form 5 独立 HP 池 2,500 取自 §8.1 第 2 条。展示台不是战斗运行时。</div>
@@ -447,8 +445,8 @@
           <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/BossTacticsView.vue（vol03BossSheet / simReaperJudgeTriggered / vol03GilgameshBattles）</li>
         </ul>
         <div class="font-bold text-cyan-100 text-[11px]">11.1 已实现（官网展示）</div>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：11.1 已实现（官网展示）"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2" scope="col">合同</th><th class="py-1 pr-2" scope="col">官网行为</th><th class="py-1 pr-2" scope="col">说明</th></tr></thead>
           <tbody>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§7 十六行总表</td><td class="py-1 pr-2">16 个站点 ID、阶位、名称、地点、标称 HP、阶段数与本表一致</td><td class="py-1 pr-2"><strong class="text-gray-100">不在此重复整表</strong>。弱点列常加验收或冲突编号，例如翼手龙写成「闭翼100%反击 (BOS-AC-01)」、克拉肯写成「(BOS-C03)」。这些是标注，不是 AC 已通过，也不关闭 C03。死神判官弱点写成「每5回合天平裁决」，本表原文是「弱物理贯穿、弱时空逆流」；天平规则在 §8.1，不能用它替换弱点列。吉尔伽美什掉落顺序写成护手/盔/盾/铠（对应该偷盗场次），本表是盾/铠/兜/护手。现已把总表死神判官弱点列改回本表原文「弱物理贯穿、弱时空逆流」，吉尔伽美什掉落列改回本表「源氏盾/铠/兜/护手、伪石中剑」</td></tr>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">BOS-C02 翼手龙弱点</td><td class="py-1 pr-2">总表与 bossTactics.ts 一样写「弱雷」</td><td class="py-1 pr-2">§1.1 仍是「弱点火魔法」。台上跟随总表，<strong class="text-gray-100">不是</strong>已裁定</td></tr>
@@ -459,8 +457,8 @@
           </tbody>
         </table></div>
         <div class="font-bold text-cyan-100 text-[11px]">11.2 未纳入或不得误读</div>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：11.2 未纳入或不得误读"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2" scope="col">对象</th><th class="py-1 pr-2" scope="col">出处</th><th class="py-1 pr-2" scope="col">当前状态</th></tr></thead>
           <tbody>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">闭翼反击、液态火焰切形态、始祖龙第 5 形态、神龙开局大海啸</td><td class="py-1 pr-2">BOS-AC-01 / 02 / 03 / 05</td><td class="py-1 pr-2">只在总表弱点列加了编号，没有对应推演 。现于机制页签按 §1.1～§1.6 原文加翼龙幼龙 / 卡鲁拉博斯 / 液态火焰 / 原型防卫者 / 艾克斯德斯 / 新艾克斯德斯说明卡；并按 §2 / §3 原文加吉尔伽美什六场战役表与欧米茄 / 神龙 / 八岐大蛇说明卡；并按 §4～§6 原文加 AI 反击堆栈、限回合/宝箱怪三回合与战斗突发事件说明；并按 §8 原文加阶段切换优先级与反击熔断堆栈说明；并现于机制页签下方加四组推演：翼手龙选开翼 / 闭翼，单次普攻或「闭翼期执行普攻 20 次」计数爪击反击，闭翼 20 次反击 20 次；液态火焰三形态按钮与物理 / 冰属性 / 火属性 / 其他攻击，人形受物理攻击的变身概率文档未给出，不自动切换，手掌形受击变龙卷形，龙卷形受击必反击「吸血」或全体火炎风暴，受冰属性攻击必定切回人形，火属性伤害被吸收；始祖龙 Form 1～5 按钮与「当前形态 HP 归零」，Form 4 归零不进胜利结算，锁血 1 并切换至独立 HP 池 2,500 HP、不死系标签生效；神龙「入场 · 开局」按敏捷 9999 与正宗先攻特权勾选给出行动先后，4 名队员各自勾选珊瑚之戒，佩戴者吸收为治疗。仍只是展示台</td></tr>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">阶段阈值 70% / 40%、始祖龙锁血切池</td><td class="py-1 pr-2">§8.1 第 1～2 条</td><td class="py-1 pr-2">本工坊无阶段切换演示。现于机制页签四组推演下方加两组演示：首领 HP 百分比滑杆与睡眠 / 麻痹 / 沉默勾选，「执行一次行动并完全结算」后若跨过 70% / 40% 则插入阶段转换演出、清除短期控制、回合限制计数器不重置；始祖龙前四形态总 HP 6,400，「对当前形态造成伤害」归零时不进入胜利结算，锁血 1 并切换至独立 HP 池 2,500，不死系标签生效</td></tr>
@@ -468,8 +466,8 @@
           </tbody>
         </table></div>
         <div class="font-bold text-cyan-100 text-[11px]">11.3 门户展示验收对照</div>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网首领工坊，不是引擎，亦不关闭 §9）</th></tr></thead>
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：11.3 门户展示验收对照"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2" scope="col">编号</th><th class="py-1 pr-2" scope="col">验收项</th><th class="py-1 pr-2" scope="col">判定方式（针对官网首领工坊，不是引擎，亦不关闭 §9）</th></tr></thead>
           <tbody>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">BOS-PORTAL-01</td><td class="py-1 pr-2">16 行 ID 与关键列可对上 §7</td><td class="py-1 pr-2">16 个站点 ID 均在；不以本页复制或替代总表，也不因弱点列标注而关闭 BOS-C01～03</td></tr>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">BOS-PORTAL-02</td><td class="py-1 pr-2">天平阈值按 max(ΔHP, ΔMP) &gt; 30 显示</td><td class="py-1 pr-2">默认 35 / 20 显示触发；调到均 ≤ 30 显示安全。回合滑杆仅在 5 / 10 / 15 / 20 时给出裁决结果</td></tr>
@@ -508,7 +506,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- 左栏：VOL.18 BattleAttributeDrain 复利衰减模拟器 -->
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-4">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
             <span class="text-sm font-bold text-rose-300 flex items-center gap-1.5">
               <span>🩸</span> VOL.18 【削减 (ATTR_DRAIN)】复利衰减推演器
             </span>
@@ -560,19 +558,19 @@
                 <span class="text-gray-400">目标当前属性值 (V_cur):</span>
                 <span class="font-mono font-bold text-cyan-300">{{ drainInitialValue.toLocaleString() }}</span>
               </div>
-              <n-slider aria-label="目标当前属性值 (V_cur) 滑杆" v-model:value="drainInitialValue" :min="1" :max="120000" :step="100" />
+              <n-slider aria-label="目标当前属性值 (V_cur) 滑杆" v-model:value="drainInitialValue" :min="1" :max="120000" :step="100" v-control-label="'目标当前属性值 (V_cur) 滑杆'" />
             </div>
             <div>
               <div class="flex justify-between mb-1">
                 <span class="text-gray-400">连续施放次数 (Cast Count):</span>
                 <span class="font-mono font-bold text-rose-300">{{ drainCastCount }} 次</span>
               </div>
-              <n-slider aria-label="连续施放次数 (Cast Count) 滑杆" v-model:value="drainCastCount" :min="1" :max="10" :step="1" />
+              <n-slider aria-label="连续施放次数 (Cast Count) 滑杆" v-model:value="drainCastCount" :min="1" :max="10" :step="1" v-control-label="'连续施放次数 (Cast Count) 滑杆'" />
             </div>
           </div>
 
           <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-2 text-xs">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
               <span class="text-gray-400">复利衰减序列 (V_next = max(1, floor(V_cur * (1 - r)))):</span>
               <span class="font-mono font-bold text-emerald-400">最终剩余: {{ drainSequence[drainSequence.length - 1]?.toLocaleString() }}</span>
             </div>
@@ -621,7 +619,7 @@
 
         <!-- 右栏：VOL.19 冥界骨王与死神亡语殉爆 & 三向抉择结算器 -->
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-4">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
             <span class="text-sm font-bold text-amber-300 flex items-center gap-1.5">
               <span>⚖️</span> VOL.19 死神亡语临界殉爆与战中三向抉择推演器
             </span>
@@ -634,14 +632,14 @@
                 <span class="text-gray-400">我方英雄最大生命 (Hero.MaxHP):</span>
                 <span class="font-mono font-bold text-emerald-300">{{ reaperHeroMaxHp }}</span>
               </div>
-              <n-slider aria-label="我方英雄最大生命 (Hero.MaxHP) 滑杆" v-model:value="reaperHeroMaxHp" :min="1500" :max="9999" :step="100" />
+              <n-slider aria-label="我方英雄最大生命 (Hero.MaxHP) 滑杆" v-model:value="reaperHeroMaxHp" :min="1500" :max="9999" :step="100" v-control-label="'我方英雄最大生命 (Hero.MaxHP) 滑杆'" />
             </div>
             <div>
               <div class="flex justify-between mb-1">
                 <span class="text-gray-400">死神魔攻面板 (Boss.MATK):</span>
                 <span class="font-mono font-bold text-purple-300">{{ reaperBossMatk }}</span>
               </div>
-              <n-slider aria-label="死神魔攻面板 (Boss.MATK) 滑杆" v-model:value="reaperBossMatk" :min="400" :max="3500" :step="50" />
+              <n-slider aria-label="死神魔攻面板 (Boss.MATK) 滑杆" v-model:value="reaperBossMatk" :min="400" :max="3500" :step="50" v-control-label="'死神魔攻面板 (Boss.MATK) 滑杆'" />
             </div>
             <div>
               <span id="boss-reaper-choice-label" class="text-gray-400 block mb-1">HP&lt;20% 战中三向抉择分支:</span>
@@ -821,7 +819,7 @@
               <li>BM--&gt;&gt;Player: 同归于尽, 战斗失败 Game Over!</li>
               <li>（结束）</li>
             </ol>
-            <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto whitespace-pre" data-vol19-lifecycle-source>sequenceDiagram
+            <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto whitespace-pre" data-vol19-lifecycle-source tabindex="0" role="region" aria-label="首领机制原文：§12.1 完整生命周期时序（含随机形态、召唤、魔法、自爆、动态五匙与点数结算 · 原文展示）">sequenceDiagram
     autonumber
     actor Player as 玩家队伍
     participant BM as BattleManager (战斗调度)
@@ -879,14 +877,14 @@
           </div>
           <div class="p-3 rounded-lg bg-slate-900/90 border border-amber-500/40 space-y-2 lg:col-span-2" data-vol19-formula-matrix>
             <div class="font-bold text-amber-200">§15.1 八大核心战斗/结算子系统公式速查表 &amp; §15.2 验收标准（原文展示）</div>
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：§15.1 八大核心战斗/结算子系统公式速查表 &amp; §15.2 验收标准（原文展示）">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-amber-200 border-b border-slate-700">
-                    <th class="py-1 pr-2">子系统模块</th>
-                    <th class="py-1 pr-2">触发条件 / 阶段阈值</th>
-                    <th class="py-1 pr-2">核心数学公式与数值常量</th>
-                    <th class="py-1 pr-2">护栏与边界约束</th>
+                    <th class="py-1 pr-2" scope="col">子系统模块</th>
+                    <th class="py-1 pr-2" scope="col">触发条件 / 阶段阈值</th>
+                    <th class="py-1 pr-2" scope="col">核心数学公式与数值常量</th>
+                    <th class="py-1 pr-2" scope="col">护栏与边界约束</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -952,13 +950,13 @@
             <div class="text-gray-400 italic">门户对照短指针（非本卷重复正文）：官网 #drain-reaper-studio 右栏对亡语公式与三向奖励的展示对照，写在《18_MULTI_PHASE_BOSS_SKILLS.md》§9（DRS-PORTAL-01–02）。那是单人承伤与奖励数字预览，不是战役运行时，也不能写成 SKR-AC 已通过。§9.2「自爆伤害削减 60%」与 §15.1「伤害减半」仍并存，本批不裁定。本工坊不是 VOL.03 天平裁决。六形态、分身、五匙不在该工坊。</div>
             <div class="text-gray-400 italic" data-vol19-closing-original>本文档由策划与系统工程组联合归档，技术细节修改须经主程与主策会签。</div>
             <div class="font-bold text-amber-200 text-[11px]">§14 实施规划与落地路线（Roadmap）</div>
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：§14 实施规划与落地路线（Roadmap）">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-amber-200 border-b border-slate-700">
-                    <th class="py-1 pr-2">阶段</th>
-                    <th class="py-1 pr-2">周期目标</th>
-                    <th class="py-1 pr-2">交付物与检验标准</th>
+                    <th class="py-1 pr-2" scope="col">阶段</th>
+                    <th class="py-1 pr-2" scope="col">周期目标</th>
+                    <th class="py-1 pr-2" scope="col">交付物与检验标准</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1006,7 +1004,7 @@
             <div class="font-bold text-sky-300">十三、GDScript 数据契约与核心系统草案（原文照录）</div>
             <div class="text-gray-300 text-[11px]">以下代码遵循项目现有 QFramework、companion 脚本架构及中文注释规范。</div>
             <div class="font-bold text-sky-200 text-[11px]">13.1 六大形态数据定义与随机流转调度器 (<code>boss_form_controller.gd</code>)</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">class_name BossFormController
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：13.1 六大形态数据定义与随机流转调度器 (boss_form_controller.gd)">class_name BossFormController
 extends Node
 ## 管理骷髅与死神的形态属性流变、随机切换与克制加价计算
 
@@ -1055,7 +1053,7 @@ func apply_form(new_form: FormType) -&gt; void:
 		boss_actor.set_element_multipliers(tax_table)
 		boss_actor.play_form_shift_vfx(current_form)</pre>
             <div class="font-bold text-sky-200 text-[11px]">13.2 召唤与分身调度器 (<code>boss_summon_and_clone_manager.gd</code>)</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">class_name BossSummonAndCloneManager
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：13.2 召唤与分身调度器 (boss_summon_and_clone_manager.gd)">class_name BossSummonAndCloneManager
 extends Node
 ## 管理从者召唤、全图鉴魔物、往昔 Boss 亡魂及分身体型容积与伤害隔离
 
@@ -1119,7 +1117,7 @@ func _apply_damage_to_original(boss_actor: Node, damage: int, damage_type: Strin
 	boss_actor.hp = maxi(boss_actor.hp - damage, 0)
 	boss_actor.show_damage_number(damage, "CRITICAL_BOSS_HIT")</pre>
             <div class="font-bold text-sky-200 text-[11px]">13.3 临界亡语自爆控制器 (<code>boss_death_detonation.gd</code>)</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">class_name BossDeathDetonation
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：13.3 临界亡语自爆控制器 (boss_death_detonation.gd)">class_name BossDeathDetonation
 extends Node
 ## 处理 Boss 死亡时的临界全屏殉爆机制，波及全员存活主角
 
@@ -1160,7 +1158,7 @@ func execute_death_throes_explosion(boss_actor: Node, party_members: Array[Node]
 	else:
 		survived_explosion.emit()</pre>
             <div class="font-bold text-sky-200 text-[11px]">13.4 动态随机「五匙洗牌」解谜处理器 (<code>five_keys_mystery_resolver.gd</code>)</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">class_name FiveKeysMysteryResolver
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：13.4 动态随机「五匙洗牌」解谜处理器 (five_keys_mystery_resolver.gd)">class_name FiveKeysMysteryResolver
 extends Node
 ## 调度骷髅与死神的战利品结算、点数结算与完全随机五匙洗牌算法
 
@@ -1275,13 +1273,13 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
           <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-500/40 space-y-2 lg:col-span-2" data-vol19-dual-identity>
             <div class="font-bold text-slate-200">§2 双重身份设计：NPC 探索与 Boss 战役（原文展示）</div>
             <div class="text-gray-300 text-[11px]">骷髅与死神在游戏内具备完整的生命周期与身份转换逻辑：</div>
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：骷髅与死神在游戏内具备完整的生命周期与身份转换逻辑：">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-slate-200 border-b border-slate-700">
-                    <th class="py-1 pr-2">维度</th>
-                    <th class="py-1 pr-2">骷髅 (Skeleton / 亡骨战灵 / 骸骨统帅)</th>
-                    <th class="py-1 pr-2">死神 (Reaper / 幽冥死神 / 冥界引渡者)</th>
+                    <th class="py-1 pr-2" scope="col">维度</th>
+                    <th class="py-1 pr-2" scope="col">骷髅 (Skeleton / 亡骨战灵 / 骸骨统帅)</th>
+                    <th class="py-1 pr-2" scope="col">死神 (Reaper / 幽冥死神 / 冥界引渡者)</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1338,16 +1336,16 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
             <div class="font-bold text-fuchsia-200 text-[11px]">§3.3 克制惩罚机制（“弱点加价”公式）</div>
             <div class="text-gray-300 text-[11px]">当骷髅或死神随机切换到某一特化形态时，必须承担对应的法则代价（即“加价机制”）：</div>
             <div class="font-mono text-fuchsia-100 text-[11px]">FinalDamage = BaseDamage × FormResistanceMultiplier × WeaknessPenaltySurcharge</div>
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：当骷髅或死神随机切换到某一特化形态时，必须承担对应的法则代价（即“加价机制”）：">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-fuchsia-200 border-b border-slate-700">
-                    <th class="py-1 pr-2">当前随机形态</th>
-                    <th class="py-1 pr-2">增益属性与强化方向</th>
-                    <th class="py-1 pr-2">提升幅度</th>
-                    <th class="py-1 pr-2">对应受罚（加价）属性</th>
-                    <th class="py-1 pr-2">加价受伤倍率</th>
-                    <th class="py-1">战术克制弱点提示</th>
+                    <th class="py-1 pr-2" scope="col">当前随机形态</th>
+                    <th class="py-1 pr-2" scope="col">增益属性与强化方向</th>
+                    <th class="py-1 pr-2" scope="col">提升幅度</th>
+                    <th class="py-1 pr-2" scope="col">对应受罚（加价）属性</th>
+                    <th class="py-1 pr-2" scope="col">加价受伤倍率</th>
+                    <th class="py-1" scope="col">战术克制弱点提示</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1366,7 +1364,7 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
             <div class="font-bold text-purple-200">VOL.19 §三 六大形态随机流变系统（原文照录）</div>
             <div class="text-gray-300">骷髅与死神均掌握古老的原质塑形秘术，在战斗中拥有 6 大形态（1 个初始默认平衡形态 + 5 个元素/战术特化形态）。</div>
             <div class="font-bold text-cyan-100 text-[11px]">3.1 默认形态与 5 大元素特化形态定义</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：3.1 默认形态与 5 大元素特化形态定义">flowchart TD
     Default["【形态 0：默认形态（均质平衡态）】&lt;br/&gt;全属性均等 · 无明显短板亦无额外属性偏向"] 
     Default &lt;--&gt; Form1["【形态 1：火之形态 (Pyre Form)】&lt;br/&gt;烈焰骸骨 / 狱火镰刃"]
     Default &lt;--&gt; Form2["【形态 2：水之形态 (Abyssal Form)】&lt;br/&gt;冥水幽骨 / 霜渊死神"]
@@ -1407,7 +1405,7 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
             </ol>
             <div class="font-bold text-cyan-100 text-[11px]">3.2 战斗内全随机变相机制与属性流转算法</div>
             <div class="text-gray-300">为了避免固定脚本循环导致的“套路化背板打法”，Boss 的形态切换引入动态随机抽取机制：</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart LR
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：为了避免固定脚本循环导致的“套路化背板打法”，Boss 的形态切换引入动态随机抽取机制：">flowchart LR
     TriggerCheck{变相触发契机} --&gt;|开战初始/行动轮次/受击阈值| RollPhase[🎲 随机形态抽取器: roll_random_form]
     RollPhase --&gt; ExcludeCurrent[从 6 大形态候选池中排除当前形态]
     ExcludeCurrent --&gt; PickRandom[等概率均匀随机抽取新形态 (1/5)]
@@ -1430,8 +1428,8 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
             <div class="font-bold text-cyan-100 text-[11px]">3.3 克制惩罚机制（“弱点加价”公式）</div>
             <div class="text-gray-300">当骷髅或死神随机切换到某一特化形态时，必须承担对应的法则代价（即“加价机制”）：</div>
             <div class="font-mono text-amber-100">FinalDamage = BaseDamage × FormResistanceMultiplier × WeaknessPenaltySurcharge</div>
-            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">当前随机形态</th><th class="py-1 pr-2">增益属性与强化方向</th><th class="py-1 pr-2">提升幅度</th><th class="py-1 pr-2">对应受罚（加价）属性</th><th class="py-1 pr-2">加价受伤倍率</th><th class="py-1 pr-2">战术克制弱点提示</th></tr></thead>
+            <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：当骷髅或死神随机切换到某一特化形态时，必须承担对应的法则代价（即“加价机制”）： (10)"><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2" scope="col">当前随机形态</th><th class="py-1 pr-2" scope="col">增益属性与强化方向</th><th class="py-1 pr-2" scope="col">提升幅度</th><th class="py-1 pr-2" scope="col">对应受罚（加价）属性</th><th class="py-1 pr-2" scope="col">加价受伤倍率</th><th class="py-1 pr-2" scope="col">战术克制弱点提示</th></tr></thead>
               <tbody>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">0. 默认形态</td><td class="py-1 pr-2">各属性绝对平均分布</td><td class="py-1 pr-2">基准 100%</td><td class="py-1 pr-2">无加价（平衡）</td><td class="py-1 pr-2">1.0x</td><td class="py-1 pr-2">无明显弱点，稳扎稳打</td></tr>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">1. 火形态</td><td class="py-1 pr-2">火防、火伤、单体近战物理攻击</td><td class="py-1 pr-2">+40% 攻 / 80% 火抗</td><td class="py-1 pr-2">水属性 (Water)</td><td class="py-1 pr-2">2.5x</td><td class="py-1 pr-2">切换水系魔法/珊瑚剑实施爆发打击</td></tr>
@@ -1467,7 +1465,7 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
             <div class="text-gray-300">除了分身（自身复制）之外，骷髅与死神还掌握着冥界招徕的终极权柄——【万象唤灵与往昔因果召徕】。</div>
             <div class="font-bold text-cyan-100 text-[11px]">4.1 深渊召徕范围：从者自身、常规魔物与既往 Boss 亡魂</div>
             <div class="text-gray-300">Boss 在战斗中可通过特技《冥门大开》、《唤骨集众》或《因果回响》从以下三大池库中进行召唤：</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：Boss 在战斗中可通过特技《冥门大开》、《唤骨集众》或《因果回响》从以下三大池库中进行召唤：">flowchart TD
     SummonSkill["【召徕权柄】&lt;br/&gt;冥门大开 / 因果回响"] --&gt; PoolA["【从者自身池 (Self &amp; Minions)】&lt;br/&gt;骷髅刀客、白骨护卫、暗影镰灵、飞颅幽火"]
     SummonSkill --&gt; PoolB["【全图鉴常规魔物池 (Normal Bestiary)】&lt;br/&gt;徘徊黑铁骷髅、荒野毒狼、石化蜥蜴、深海鱼人、帝国斥候等"]
     SummonSkill --&gt; PoolC["【往昔英灵/既往 Boss 亡魂池 (Defeated Bosses)】&lt;br/&gt;加兰 (Garland)、阿斯托斯 (Astos)、海盗船长、熔岩巨兽等往昔宿敌"]</pre>
@@ -1512,13 +1510,13 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
           <div class="p-3 rounded-lg bg-slate-900/90 border border-lime-500/40 space-y-2 lg:col-span-2" data-vol19-shop-magic>
             <div class="font-bold text-lime-200">§5 商店可购魔法技能库与形态协同施法（原文展示）</div>
             <div class="text-gray-300 text-[11px]">魔法池涵盖城镇商店可购全系法术（文档举例城镇：晨辉王都、火矶城、沙月城、精灵城 Elfheim、米希迪亚）。</div>
-            <div class="overflow-x-auto max-h-56 overflow-y-auto">
+            <div class="overflow-x-auto max-h-56 overflow-y-auto" tabindex="0" role="region" aria-label="首领数据表格：魔法池涵盖城镇商店可购全系法术（文档举例城镇：晨辉王都、火矶城、沙月城、精灵城 Elfheim、米希迪亚）。">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-lime-200 border-b border-slate-700 sticky top-0 bg-slate-950">
-                    <th class="py-1 pr-2">魔法分类</th>
-                    <th class="py-1 pr-2">商店可购对应法术</th>
-                    <th class="py-1">Boss 施法行为与战术意图</th>
+                    <th class="py-1 pr-2" scope="col">魔法分类</th>
+                    <th class="py-1 pr-2" scope="col">商店可购对应法术</th>
+                    <th class="py-1" scope="col">Boss 施法行为与战术意图</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1545,8 +1543,8 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
             <div class="text-gray-300">骷髅与死神作为存活了千百年的古老施法大师，对人类城邦贩售的所有法术了如指掌。</div>
             <div class="font-bold text-cyan-100 text-[11px]">5.1 全城镇商店可购魔法解析与映射</div>
             <div class="text-gray-300">Boss 的魔法技能池不仅涵盖其专属大招，还完整配置了玩家在各大城镇（如晨辉王都、火矶城、沙月城、精灵城 Elfheim、米希迪亚）道具与魔法商店中可买到的全系魔法：</div>
-            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">魔法分类</th><th class="py-1 pr-2">商店可购对应法术名（代码标识）</th><th class="py-1 pr-2">Boss 施法行为与战术意图</th></tr></thead>
+            <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：5.1 全城镇商店可购魔法解析与映射"><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2" scope="col">魔法分类</th><th class="py-1 pr-2" scope="col">商店可购对应法术名（代码标识）</th><th class="py-1 pr-2" scope="col">Boss 施法行为与战术意图</th></tr></thead>
               <tbody>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">黑魔法·火系</td><td class="py-1 pr-2">fire, fira, firaga (火炎 / 中火 / 大火)</td><td class="py-1 pr-2">单体高伤或全屏灼烧，用于压制我方轻甲与植物/弱火角色</td></tr>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">黑魔法·冰水系</td><td class="py-1 pr-2">blizzard, blizzara, blizzaga (冰冻 / 中冰 / 暴风雪)</td><td class="py-1 pr-2">单体穿透与降速，施加迟缓 Debuff</td></tr>
@@ -1597,7 +1595,7 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
             <div class="font-bold text-rose-200">VOL.19 §八 亡语绝杀机制：临界自爆（原文照录）</div>
             <div class="text-gray-300">骷髅与死神的肉身/灵体在战败瞬间不会平静溃散，而是引爆毕生积攒的怨念与死寂之力。</div>
             <div class="font-bold text-cyan-100 text-[11px]">8.1 自爆触发条件与结算规则</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：8.1 自爆触发条件与结算规则">flowchart TD
     BossDying[Boss HP 归零 / 触发致命一击] --&gt; CheckChoice{是否为和解抉择【是】?}
     CheckChoice --&gt;|是| PeacefulEnd[和平化解: 魂火熄灭, 不触发自爆!]
     CheckChoice --&gt;|否: 武力击杀/选项【否】| TriggerExplode[💥 触发亡语绝杀: 临界殉爆!]
@@ -1662,14 +1660,14 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
                 </li>
               </ul>
             </div>
-            <div class="overflow-x-auto max-h-64 overflow-y-auto">
+            <div class="overflow-x-auto max-h-64 overflow-y-auto" tabindex="0" role="region" aria-label="首领数据表格：触发：默认 HP&lt;20% 绝境爆发后的第 1 个回合；ATB 挂起；classic_window 浮现三选项。">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-yellow-200 border-b border-slate-700 sticky top-0 bg-slate-950">
-                    <th class="py-1 pr-2">抉择</th>
-                    <th class="py-1 pr-2">核心语义</th>
-                    <th class="py-1 pr-2">战局变化</th>
-                    <th class="py-1">自爆与战利品</th>
+                    <th class="py-1 pr-2" scope="col">抉择</th>
+                    <th class="py-1 pr-2" scope="col">核心语义</th>
+                    <th class="py-1 pr-2" scope="col">战局变化</th>
+                    <th class="py-1" scope="col">自爆与战利品</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1704,14 +1702,14 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
             <div class="text-gray-300 text-[11px]">§10.2 随机性保障：即使同一玩家读档或在多周目重战 Boss，真钥匙的位置（Index 0~4）与外观载体全部重新随机生成，无法通过死记硬背通关。</div>
             <div class="text-gray-300 text-[11px]">§10.2 暗号动态依附：真钥匙的核心判定特征（“触感冰凉彻骨，正面刻有双蛇衔尾骨纹”）始终动态且唯一地绑定在被随机选中的真钥匙实例上。</div>
             <div class="text-gray-300 text-[11px]">§10.3 所有钥匙在背包中均命名为古钥匙，但在详细检查（Inspect）与文本暗号中暗藏玄机：</div>
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：§10.3 所有钥匙在背包中均命名为古钥匙，但在详细检查（Inspect）与文本暗号中暗藏玄机：">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-teal-200 border-b border-slate-700">
-                    <th class="py-1 pr-2">动态分配属性</th>
-                    <th class="py-1 pr-2">随机生成特征名称</th>
-                    <th class="py-1 pr-2">物品详情暗语与材质特征（动态绑定）</th>
-                    <th class="py-1 pr-2">鉴别破绽点</th>
+                    <th class="py-1 pr-2" scope="col">动态分配属性</th>
+                    <th class="py-1 pr-2" scope="col">随机生成特征名称</th>
+                    <th class="py-1 pr-2" scope="col">物品详情暗语与材质特征（动态绑定）</th>
+                    <th class="py-1 pr-2" scope="col">鉴别破绽点</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1770,7 +1768,7 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
             <div class="font-bold text-teal-200">VOL.19 §十 战利品掉落与动态随机「五匙辨真」解谜机制（原文照录）</div>
             <div class="text-gray-300">战斗胜利（或和解成功）结算时，骷髅与死神将提供极其丰厚但暗藏凶险的战利品池。</div>
             <div class="font-bold text-cyan-100 text-[11px]">10.1 三大掉落类别：剧情道具、高阶材料与五匙之谜</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart LR
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：10.1 三大掉落类别：剧情道具、高阶材料与五匙之谜">flowchart LR
     VictoryLoot[Boss 战利品结算] --&gt; CatA[【第一类：剧情信物】&lt;br/&gt;死生引渡灵石 / 不朽圣骨 / 冥界路标]
     VictoryLoot --&gt; CatB[【第二类：高阶锻造材料】&lt;br/&gt;幽冥骨尘 / 死神灵魄残片 / 深渊秘银 / 虚无结晶]
     VictoryLoot --&gt; CatC[【第三类：动态五匙之谜】&lt;br/&gt;获得 5 把古墓钥匙&lt;br/&gt;🎲 4 假 1 真完全随机决定!]</pre>
@@ -1795,7 +1793,7 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
             </ol>
             <div class="font-bold text-cyan-100 text-[11px]">10.2 动态随机洗牌算法（4 假 1 真完全随机分配）</div>
             <div class="text-gray-300">为了杜绝固定攻略背板，掉落生成器采用伪随机洗牌模型：</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：为了杜绝固定攻略背板，掉落生成器采用伪随机洗牌模型：">flowchart TD
     StartGen[触发掉落生成] --&gt; SlotPool["准备 5 个钥匙槽位 [Slot 0, 1, 2, 3, 4]"]
     SlotPool --&gt; RandomPick["🎲 随机抽取真钥匙槽位: true_index = randi() % 5"]
     RandomPick --&gt; AssignTrue["将 Slot[true_index] 标记为【真钥匙】&lt;br/&gt;动态注入: 双蛇衔尾骨纹与冰凉彻骨暗语"]
@@ -1807,8 +1805,8 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
             </ul>
             <div class="font-bold text-cyan-100 text-[11px]">10.3 五把钥匙暗喻线索与动态真伪破绽特征</div>
             <div class="text-gray-300">所有钥匙在背包中均命名为古钥匙，但在详细检查（Inspect）与文本暗号中暗藏玄机：</div>
-            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">动态分配属性</th><th class="py-1 pr-2">随机生成特征名称</th><th class="py-1 pr-2">物品详情暗语与材质特征（动态绑定）</th><th class="py-1 pr-2">鉴别破绽点</th></tr></thead>
+            <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：所有钥匙在背包中均命名为古钥匙，但在详细检查（Inspect）与文本暗号中暗藏玄机："><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2" scope="col">动态分配属性</th><th class="py-1 pr-2" scope="col">随机生成特征名称</th><th class="py-1 pr-2" scope="col">物品详情暗语与材质特征（动态绑定）</th><th class="py-1 pr-2" scope="col">鉴别破绽点</th></tr></thead>
               <tbody>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">随机假钥匙 A</td><td class="py-1 pr-2">镀金铅铸钥</td><td class="py-1 pr-2">“表面泛着璀璨的金芒，但掂在手心却异常轻浮，隐约能闻到硫磺与铅矿的气味。”</td><td class="py-1 pr-2">重量轻、镀层接缝有铅斑</td></tr>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">随机假钥匙 B</td><td class="py-1 pr-2">血沁脆骨钥</td><td class="py-1 pr-2">“通体布满干涸血渍，齿痕参差不齐，握住时掌心发烫，仿佛有怨灵微弱嘶嚎。”</td><td class="py-1 pr-2">齿槽过脆、温度异常发烫</td></tr>
@@ -1818,7 +1816,7 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
               </tbody></table></div>
             <div class="font-bold text-cyan-100 text-[11px]">10.4 假钥匙误用惩罚与开锁陷阱</div>
             <div class="text-gray-300">若玩家未仔细鉴别，贸然使用假钥匙去尝试开启【远古幽冥原质宝库】或场景大门，将触发严苛的陷阱反制：</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：若玩家未仔细鉴别，贸然使用假钥匙去尝试开启【远古幽冥原质宝库】或场景大门，将触发严苛的陷阱反制：">flowchart TD
     PlayerUnlock[玩家在古墓主门选择消耗 1 把钥匙] --&gt; CheckAuthenticity{该钥匙是否为当前随机生成的真钥匙?}
     CheckAuthenticity --&gt;|是: 真钥匙| SuccessUnlock[✨ 机关顺畅转动! 宝库主门缓缓开启, 获得传世神兵与秘宝]
     CheckAuthenticity --&gt;|否: 假钥匙| TriggerTrap[⚠️ 锁芯卡死! 触发古墓自卫防爆陷阱]
@@ -1866,16 +1864,16 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
           <div class="p-3 rounded-lg bg-slate-900/90 border border-indigo-500/40 space-y-2 lg:col-span-2" data-vol19-spp-matrix>
             <div class="font-bold text-indigo-200">§11 养成资源结算：SPP / AP / EXP / 金币（原文展示）</div>
             <div class="text-gray-300 text-[11px]">SPP：专属剧情六技（克隆/预判/削减/重载/阵线交接/战意共鸣）Lv.0→3，升级消耗 10 / 45 / 105。AP：底层 ap 字段（经典 JP），职业 1～20 级与被动树。EXP / 金币：基础等级与购买力。</div>
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：§11 养成资源结算：SPP / AP / EXP / 金币（原文展示）">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-indigo-200 border-b border-slate-700">
-                    <th class="py-1 pr-2">抉择路线</th>
-                    <th class="py-1 pr-2">SPP</th>
-                    <th class="py-1 pr-2">AP</th>
-                    <th class="py-1 pr-2">EXP</th>
-                    <th class="py-1 pr-2">金币</th>
-                    <th class="py-1">养成倾斜</th>
+                    <th class="py-1 pr-2" scope="col">抉择路线</th>
+                    <th class="py-1 pr-2" scope="col">SPP</th>
+                    <th class="py-1 pr-2" scope="col">AP</th>
+                    <th class="py-1 pr-2" scope="col">EXP</th>
+                    <th class="py-1 pr-2" scope="col">金币</th>
+                    <th class="py-1" scope="col">养成倾斜</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1898,7 +1896,7 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
             <div class="text-gray-300">骷髅与死神战役是全游戏最重要的养成资源爆发点之一。</div>
             <div class="font-bold text-cyan-100 text-[11px]">11.1 核心概念对齐：SPP、AP (JP)、EXP 与金币定义</div>
             <div class="text-gray-300">为了与现有系统契约保持绝对统一，对本战涉及的四项核心点数进行明确对齐：</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart LR
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：为了与现有系统契约保持绝对统一，对本战涉及的四项核心点数进行明确对齐：">flowchart LR
     BossClear[Boss 结算与宝库开启] --&gt; SPP["【SPP (Story Skill Point) 剧情技能点】&lt;br/&gt;用于解锁和升级 6 大剧情技能 (克隆/预判/削减等)&lt;br/&gt;专属于高阶 Boss 战与史诗抉择的战略点数"]
     BossClear --&gt; AP["【AP (Ability Point) / 经典 JP 职业点数】&lt;br/&gt;底层的 ap 字段 (即经典 JRPG/FF 的 Job Points)&lt;br/&gt;全队职业升级 (1~20级) 及被动特技树学习货币"]
     BossClear --&gt; EXP["【EXP 经验值】&lt;br/&gt;提升角色基础等级 (Base Level 1~170+)"]
@@ -1923,8 +1921,8 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
             </ol>
             <div class="font-bold text-cyan-100 text-[11px]">11.2 三大抉择路线的点数产出倾斜矩阵表</div>
             <div class="text-gray-300">玩家在战中作出的 3 个剧情抉择不仅改变战斗走向与自爆风险，还将决定养成资源的倾斜分配模式：</div>
-            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">抉择路线</th><th class="py-1 pr-2">战后结算 SPP (剧情点)</th><th class="py-1 pr-2">战后结算 AP (即 JP 职业点)</th><th class="py-1 pr-2">战后结算 EXP</th><th class="py-1 pr-2">战后结算金币 (G)</th><th class="py-1 pr-2">养成倾斜与战术定位</th></tr></thead>
+            <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：玩家在战中作出的 3 个剧情抉择不仅改变战斗走向与自爆风险，还将决定养成资源的倾斜分配模式："><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2" scope="col">抉择路线</th><th class="py-1 pr-2" scope="col">战后结算 SPP (剧情点)</th><th class="py-1 pr-2" scope="col">战后结算 AP (即 JP 职业点)</th><th class="py-1 pr-2" scope="col">战后结算 EXP</th><th class="py-1 pr-2" scope="col">战后结算金币 (G)</th><th class="py-1 pr-2" scope="col">养成倾斜与战术定位</th></tr></thead>
               <tbody>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">路线 1：【是】(和平和解 / 免除自爆)</td><td class="py-1 pr-2">+40 点 (极高)</td><td class="py-1 pr-2">+80 点 (稳健)</td><td class="py-1 pr-2">12,000</td><td class="py-1 pr-2">5,000 G</td><td class="py-1 pr-2">剧情神技导向：规避了危险的自爆死伤，直接获取巨额 SPP，可立即将某项剧情技能连升两阶。</td></tr>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">路线 2：【否】(死战歼灭 / 迎战自爆)</td><td class="py-1 pr-2">+20 点 (基础)</td><td class="py-1 pr-2">+160 点 (超巨额 JP)</td><td class="py-1 pr-2">30,000</td><td class="py-1 pr-2">15,000 G</td><td class="py-1 pr-2">职业战力导向：承受了 5 倍暴走与全员殉爆自爆的高风险回报，全员 AP 瞬间暴涨，推动职业极速升至满级。</td></tr>
@@ -1964,16 +1962,16 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
           <div class="p-3 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs lg:col-span-2" data-vol19-clones>
             <div class="font-bold text-amber-300 text-sm">📖 VOL.19 §7 体型制约分身与伤害隔离（原文展示）</div>
             <div class="text-gray-300">当 Boss 进入 HP &lt; 20% 绝境爆发阶段时，会立刻激活【禁忌分身秘术】。MaxClones = BODY_SIZE_VISUAL_LIMITS[body_size] − 1。</div>
-            <div class="overflow-x-auto max-h-56 overflow-y-auto">
+            <div class="overflow-x-auto max-h-56 overflow-y-auto" tabindex="0" role="region" aria-label="首领数据表格：📖 VOL.19 §7 体型制约分身与伤害隔离（原文展示）">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-amber-200 border-b border-slate-700 sticky top-0 bg-slate-950">
-                    <th class="py-1 pr-2">角色阶段 / 变种</th>
-                    <th class="py-1 pr-2">body_size</th>
-                    <th class="py-1 pr-2">高度基准</th>
-                    <th class="py-1 pr-2">战场最大容纳</th>
-                    <th class="py-1 pr-2">最多分身</th>
-                    <th class="py-1">战术分布</th>
+                    <th class="py-1 pr-2" scope="col">角色阶段 / 变种</th>
+                    <th class="py-1 pr-2" scope="col">body_size</th>
+                    <th class="py-1 pr-2" scope="col">高度基准</th>
+                    <th class="py-1 pr-2" scope="col">战场最大容纳</th>
+                    <th class="py-1 pr-2" scope="col">最多分身</th>
+                    <th class="py-1" scope="col">战术分布</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1993,7 +1991,7 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
             <div class="font-bold text-orange-200">VOL.19 §六 生命阈值双阶段狂暴机制 与 §七 体型制约分身机制（原文照录）</div>
             <div class="font-bold text-orange-100 text-[11px]">六、生命阈值双阶段狂暴机制</div>
             <div class="text-gray-300">骷髅与死神的生命值变化将触发不可逆的深度暴走狂暴，形成阶梯式的战力爆发：</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart LR
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：骷髅与死神的生命值变化将触发不可逆的深度暴走狂暴，形成阶梯式的战力爆发：">flowchart LR
     Phase1["阶段 1：常态交锋&lt;br/&gt;HP: 100% ~ 50%&lt;br/&gt;自由随机流转 6 大形态 · 试探与博弈"] --&gt;|HP 跌破 50%| Phase2["阶段 2：狂骨/死印觉醒&lt;br/&gt;HP: 50% ~ 20%&lt;br/&gt;全属性提升 30%~50% · 召唤与中阶魔法"]
     Phase2 --&gt;|HP 跌破 20%| Phase3["阶段 3：终末绝境超载&lt;br/&gt;HP &lt; 20%&lt;br/&gt;所有属性提升 5 倍 (500%)！&lt;br/&gt;体型限制分身大阵激活 · 战斗抉择弹窗开启"]</pre>
             <div class="font-bold text-cyan-100 text-[11px]">6.1 HP &lt; 50%：属性强化觉醒</div>
@@ -2025,8 +2023,8 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
             <div class="font-bold text-cyan-100 text-[11px]">7.1 体型规格（Body Size）与分身上限算法</div>
             <div class="text-gray-300">分身制造并非无止境的画面堆叠，必须严格依循实体模型体型（Body Size）与战场排布网格的物理容量进行限制。本项目沿用底层已有的 BODY_SIZE_VISUAL_LIMITS 约束契约：</div>
             <div class="font-mono text-amber-100">MaxClones = BODY_SIZE_VISUAL_LIMITS[body_size] - 1</div>
-            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">角色阶段 / 变种</th><th class="py-1 pr-2">设定体型类别 (body_size)</th><th class="py-1 pr-2">单体视觉高度基准</th><th class="py-1 pr-2">战场最大容纳总数</th><th class="py-1 pr-2">最多可制造分身数</th><th class="py-1 pr-2">战术分布形态说明</th></tr></thead>
+            <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：MaxClones = BODY_SIZE_VISUAL_LIMITS[body_size] - 1"><table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2" scope="col">角色阶段 / 变种</th><th class="py-1 pr-2" scope="col">设定体型类别 (body_size)</th><th class="py-1 pr-2" scope="col">单体视觉高度基准</th><th class="py-1 pr-2" scope="col">战场最大容纳总数</th><th class="py-1 pr-2" scope="col">最多可制造分身数</th><th class="py-1 pr-2" scope="col">战术分布形态说明</th></tr></thead>
               <tbody>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">游荡小骷髅 / 骷髅影卫</td><td class="py-1 pr-2">small</td><td class="py-1 pr-2">88.0 px</td><td class="py-1 pr-2">10</td><td class="py-1 pr-2">9 个分身</td><td class="py-1 pr-2">漫山遍野的密集白骨阵，极难快速找出真身</td></tr>
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">标准战灵骷髅 / 敏捷死神</td><td class="py-1 pr-2">medium</td><td class="py-1 pr-2">124.0 px</td><td class="py-1 pr-2">6</td><td class="py-1 pr-2">5 个分身</td><td class="py-1 pr-2">呈前后交错六芒星阵列站位，均衡护卫本体</td></tr>
@@ -2035,7 +2033,7 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
                 <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">终极史诗形态（主线关底）</td><td class="py-1 pr-2">boss</td><td class="py-1 pr-2">260.0 px</td><td class="py-1 pr-2">2</td><td class="py-1 pr-2">1 个分身</td><td class="py-1 pr-2">双生死神镜像，彼此对称施法，压迫感极致</td></tr>
               </tbody></table></div>
             <div class="font-bold text-cyan-100 text-[11px]">7.2 分身与主分身（本体）伤害隔离法则</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：7.2 分身与主分身（本体）伤害隔离法则">flowchart TD
     PlayerAtk[主角团队发起攻击] --&gt; TargetCheck{攻击目标判定}
     TargetCheck --&gt;|目标为: 分身 (Clone)| CloneHit[命中分身]
     TargetCheck --&gt;|目标为: 主分身/本体 (Original)| BodyHit[命中本体]
@@ -2080,7 +2078,7 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
           <div class="p-3 rounded-lg bg-slate-900/90 border border-cyan-500/40 space-y-2 lg:col-span-2" data-vol19-diagrams>
             <div class="font-bold text-cyan-200">VOL.19 各节示意图与流程图（原文照录）</div>
             <div class="font-bold text-cyan-100 text-[11px]">§3.1 六大形态关系图</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：§3.1 六大形态关系图">flowchart TD
     Default["【形态 0：默认形态（均质平衡态）】&lt;br/&gt;全属性均等 · 无明显短板亦无额外属性偏向"] 
     Default &lt;--&gt; Form1["【形态 1：火之形态 (Pyre Form)】&lt;br/&gt;烈焰骸骨 / 狱火镰刃"]
     Default &lt;--&gt; Form2["【形态 2：水之形态 (Abyssal Form)】&lt;br/&gt;冥水幽骨 / 霜渊死神"]
@@ -2088,23 +2086,23 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
     Default &lt;--&gt; Form4["【形态 4：大地形态 (Geode Form)】&lt;br/&gt;坚岩骨盾 / 重力死神"]
     Default &lt;--&gt; Form5["【形态 5：幽暗形态 (Erebus Form)】&lt;br/&gt;暗影骨刺 / 虚无死神"]</pre>
             <div class="font-bold text-cyan-100 text-[11px]">§3.2 随机变相流转图</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart LR
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：§3.2 随机变相流转图">flowchart LR
     TriggerCheck{变相触发契机} --&gt;|开战初始/行动轮次/受击阈值| RollPhase[🎲 随机形态抽取器: roll_random_form]
     RollPhase --&gt; ExcludeCurrent[从 6 大形态候选池中排除当前形态]
     ExcludeCurrent --&gt; PickRandom[等概率均匀随机抽取新形态 (1/5)]
     PickRandom --&gt; ApplyShift[更新立绘滤镜/粒子特效/属性增益]
     ApplyShift --&gt; RefreshTax[即刻刷新对应属性防御与弱点加价]</pre>
             <div class="font-bold text-cyan-100 text-[11px]">§4.1 深渊召徕池关系图</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：§4.1 深渊召徕池关系图">flowchart TD
     SummonSkill["【召徕权柄】&lt;br/&gt;冥门大开 / 因果回响"] --&gt; PoolA["【从者自身池 (Self &amp; Minions)】&lt;br/&gt;骷髅刀客、白骨护卫、暗影镰灵、飞颅幽火"]
     SummonSkill --&gt; PoolB["【全图鉴常规魔物池 (Normal Bestiary)】&lt;br/&gt;徘徊黑铁骷髅、荒野毒狼、石化蜥蜴、深海鱼人、帝国斥候等"]
     SummonSkill --&gt; PoolC["【往昔英灵/既往 Boss 亡魂池 (Defeated Bosses)】&lt;br/&gt;加兰 (Garland)、阿斯托斯 (Astos)、海盗船长、熔岩巨兽等往昔宿敌"]</pre>
             <div class="font-bold text-cyan-100 text-[11px]">§六 生命阈值双阶段狂暴图</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart LR
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：§六 生命阈值双阶段狂暴图">flowchart LR
     Phase1["阶段 1：常态交锋&lt;br/&gt;HP: 100% ~ 50%&lt;br/&gt;自由随机流转 6 大形态 · 试探与博弈"] --&gt;|HP 跌破 50%| Phase2["阶段 2：狂骨/死印觉醒&lt;br/&gt;HP: 50% ~ 20%&lt;br/&gt;全属性提升 30%~50% · 召唤与中阶魔法"]
     Phase2 --&gt;|HP 跌破 20%| Phase3["阶段 3：终末绝境超载&lt;br/&gt;HP &lt; 20%&lt;br/&gt;所有属性提升 5 倍 (500%)！&lt;br/&gt;体型限制分身大阵激活 · 战斗抉择弹窗开启"]</pre>
             <div class="font-bold text-cyan-100 text-[11px]">§7.2 分身与本体伤害隔离流程图</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：§7.2 分身与本体伤害隔离流程图">flowchart TD
     PlayerAtk[主角团队发起攻击] --&gt; TargetCheck{攻击目标判定}
     TargetCheck --&gt;|目标为: 分身 (Clone)| CloneHit[命中分身]
     TargetCheck --&gt;|目标为: 主分身/本体 (Original)| BodyHit[命中本体]
@@ -2119,7 +2117,7 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
     DmgBody --&gt; BossDefeatCheck{Boss HP &lt;= 0?}
     BossDefeatCheck --&gt;|是| Victory[Boss 彻底被击溃 进入自爆阶段]</pre>
             <div class="font-bold text-cyan-100 text-[11px]">§8.1 自爆触发与结算流程图</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：§8.1 自爆触发与结算流程图">flowchart TD
     BossDying[Boss HP 归零 / 触发致命一击] --&gt; CheckChoice{是否为和解抉择【是】?}
     CheckChoice --&gt;|是| PeacefulEnd[和平化解: 魂火熄灭, 不触发自爆!]
     CheckChoice --&gt;|否: 武力击杀/选项【否】| TriggerExplode[💥 触发亡语绝杀: 临界殉爆!]
@@ -2133,7 +2131,7 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
     WipeCheck --&gt;|是: 团灭| Defeat[⚠️ 同归于尽! 战斗判定战败 Game Over]
     WipeCheck --&gt;|否: 仍有人存活| FinalVictory[🎉 险胜! 进入胜利结算与战利品发放]</pre>
             <div class="font-bold text-cyan-100 text-[11px]">§9.2 三项决策分支示意图</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">+--------------------------------------------------------------------------+
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：§9.2 三项决策分支示意图">+--------------------------------------------------------------------------+
 |  【幽冥契约之问】                                                         |
 |  骷髅/死神：“生者啊……跨越万千骸骨至此，你所追求的终点，究竟是拯救还是毁灭？  |
 |  吾之骨刃已碎，魂火将熄。现在，立下你的抉择：”                             |
@@ -2143,19 +2141,19 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
 |   [ 选项 C：【特殊/置之不理】 以魂为镜，封入魂晶化为战力（第三方收服/封印）]   |
 +--------------------------------------------------------------------------+</pre>
             <div class="font-bold text-cyan-100 text-[11px]">§10.1 三大掉落类别关系图</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart LR
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：§10.1 三大掉落类别关系图">flowchart LR
     VictoryLoot[Boss 战利品结算] --&gt; CatA[【第一类：剧情信物】&lt;br/&gt;死生引渡灵石 / 不朽圣骨 / 冥界路标]
     VictoryLoot --&gt; CatB[【第二类：高阶锻造材料】&lt;br/&gt;幽冥骨尘 / 死神灵魄残片 / 深渊秘银 / 虚无结晶]
     VictoryLoot --&gt; CatC[【第三类：动态五匙之谜】&lt;br/&gt;获得 5 把古墓钥匙&lt;br/&gt;🎲 4 假 1 真完全随机决定!]</pre>
             <div class="font-bold text-cyan-100 text-[11px]">§10.2 五匙随机洗牌流程图</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：§10.2 五匙随机洗牌流程图">flowchart TD
     StartGen[触发掉落生成] --&gt; SlotPool["准备 5 个钥匙槽位 [Slot 0, 1, 2, 3, 4]"]
     SlotPool --&gt; RandomPick["🎲 随机抽取真钥匙槽位: true_index = randi() % 5"]
     RandomPick --&gt; AssignTrue["将 Slot[true_index] 标记为【真钥匙】&lt;br/&gt;动态注入: 双蛇衔尾骨纹与冰凉彻骨暗语"]
     RandomPick --&gt; AssignFakes["将其余 4 个 Slot 标记为【假钥匙】&lt;br/&gt;动态随机赋予: 镀金轻浮/血腥发烫/微雕符文/虚无幻影陷阱特征"]
     AssignTrue &amp; AssignFakes --&gt; PackItems[打包发放进玩家背包]</pre>
             <div class="font-bold text-cyan-100 text-[11px]">§10.4 假钥匙误用惩罚流程图</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：§10.4 假钥匙误用惩罚流程图">flowchart TD
     PlayerUnlock[玩家在古墓主门选择消耗 1 把钥匙] --&gt; CheckAuthenticity{该钥匙是否为当前随机生成的真钥匙?}
     CheckAuthenticity --&gt;|是: 真钥匙| SuccessUnlock[✨ 机关顺畅转动! 宝库主门缓缓开启, 获得传世神兵与秘宝]
     CheckAuthenticity --&gt;|否: 假钥匙| TriggerTrap[⚠️ 锁芯卡死! 触发古墓自卫防爆陷阱]
@@ -2164,7 +2162,7 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
     TriggerTrap --&gt; TrapResult2[2. 唤醒伏兵: 墓穴两侧跳出 2 具精英黑铁骷髅展开突袭战]
     TriggerTrap --&gt; TrapResult3[3. 道具损坏: 该假钥匙当场折断碎裂, 化为废品骨渣]</pre>
             <div class="font-bold text-cyan-100 text-[11px]">§11.1 养成资源结算关系图</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart LR
+            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：§11.1 养成资源结算关系图">flowchart LR
     BossClear[Boss 结算与宝库开启] --&gt; SPP["【SPP (Story Skill Point) 剧情技能点】&lt;br/&gt;用于解锁和升级 6 大剧情技能 (克隆/预判/削减等)&lt;br/&gt;专属于高阶 Boss 战与史诗抉择的战略点数"]
     BossClear --&gt; AP["【AP (Ability Point) / 经典 JP 职业点数】&lt;br/&gt;底层的 ap 字段 (即经典 JRPG/FF 的 Job Points)&lt;br/&gt;全队职业升级 (1~20级) 及被动特技树学习货币"]
     BossClear --&gt; EXP["【EXP 经验值】&lt;br/&gt;提升角色基础等级 (Base Level 1~170+)"]
@@ -2174,14 +2172,14 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
           <div class="p-3 rounded-lg bg-slate-900/90 border border-lime-500/40 space-y-2 lg:col-span-2" data-vol19-choice-matrices-original>
             <div class="font-bold text-lime-200">VOL.19 §九 三项分支结算矩阵表与 §11.2 三大抉择路线点数产出倾斜矩阵表（原文展示）</div>
             <div class="font-bold text-lime-100 text-[11px]">三项分支结算矩阵表</div>
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：三项分支结算矩阵表">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-lime-200 border-b border-slate-700">
-                    <th class="py-1 pr-2">抉择分支</th>
-                    <th class="py-1 pr-2">核心语义</th>
-                    <th class="py-1 pr-2">战斗内即时收益与战局变化</th>
-                    <th class="py-1 pr-2">自爆结算与战利品</th>
+                    <th class="py-1 pr-2" scope="col">抉择分支</th>
+                    <th class="py-1 pr-2" scope="col">核心语义</th>
+                    <th class="py-1 pr-2" scope="col">战斗内即时收益与战局变化</th>
+                    <th class="py-1 pr-2" scope="col">自爆结算与战利品</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -2207,16 +2205,16 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
               </table>
             </div>
             <div class="font-bold text-lime-100 text-[11px]">§11.2 三大抉择路线的点数产出倾斜矩阵表</div>
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：§11.2 三大抉择路线的点数产出倾斜矩阵表">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-lime-200 border-b border-slate-700">
-                    <th class="py-1 pr-2">抉择路线</th>
-                    <th class="py-1 pr-2">战后结算 SPP (剧情点)</th>
-                    <th class="py-1 pr-2">战后结算 AP (即 JP 职业点)</th>
-                    <th class="py-1 pr-2">战后结算 EXP</th>
-                    <th class="py-1 pr-2">战后结算金币 (G)</th>
-                    <th class="py-1 pr-2">养成倾斜与战术定位</th>
+                    <th class="py-1 pr-2" scope="col">抉择路线</th>
+                    <th class="py-1 pr-2" scope="col">战后结算 SPP (剧情点)</th>
+                    <th class="py-1 pr-2" scope="col">战后结算 AP (即 JP 职业点)</th>
+                    <th class="py-1 pr-2" scope="col">战后结算 EXP</th>
+                    <th class="py-1 pr-2" scope="col">战后结算金币 (G)</th>
+                    <th class="py-1 pr-2" scope="col">养成倾斜与战术定位</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -2376,14 +2374,14 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
       <div class="p-3 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol03-gilgamesh>
         <div class="font-bold text-amber-300 text-sm">⚔️ VOL.03 §2 吉尔伽美什宿命战役全录（原文展示）</div>
         <div class="text-gray-300">传奇武人吉尔伽美什是横跨全流程的关键战术宿命对手，贯穿 8 次战役：</div>
-        <div class="overflow-x-auto max-h-72 overflow-y-auto">
+        <div class="overflow-x-auto max-h-72 overflow-y-auto" tabindex="0" role="region" aria-label="首领数据表格：传奇武人吉尔伽美什是横跨全流程的关键战术宿命对手，贯穿 8 次战役：">
           <table class="w-full text-left border-collapse text-[11px]">
             <thead>
               <tr class="text-amber-200 border-b border-slate-700 sticky top-0 bg-slate-950">
-                <th class="py-1 pr-2">战役场次</th>
-                <th class="py-1 pr-2">遭遇地点</th>
-                <th class="py-1 pr-2">核心机制与台词演出</th>
-                <th class="py-1">关键掉落与偷盗秘宝</th>
+                <th class="py-1 pr-2" scope="col">战役场次</th>
+                <th class="py-1 pr-2" scope="col">遭遇地点</th>
+                <th class="py-1 pr-2" scope="col">核心机制与台词演出</th>
+                <th class="py-1" scope="col">关键掉落与偷盗秘宝</th>
               </tr>
             </thead>
             <tbody>
@@ -2483,7 +2481,7 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
         <div class="text-gray-300">回合开始：若停止/麻痹/睡眠则跳过并衰减状态；否则生命值 &lt; 20% 时施展专属狂暴终极技，正常时按仇恨选目标——前排标准物理高伤，后排贯穿魔法或全体化法术。</div>
         <div class="text-gray-300">反击反应熔断堆栈：单回合反击堆栈上限为 3 深度，超过 3 层直接熔断当前序列，防止反击死循环。</div>
         <div class="font-bold text-slate-200 text-[11px]">§4 怪物 AI 决策树（原文照录）</div>
-        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol03-ai-graph>graph TD
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol03-ai-graph tabindex="0" role="region" aria-label="首领机制原文：§4 怪物 AI 决策树（原文照录）">graph TD
     Start["怪物回合开始"] --&gt; CheckCC{"是否处于停止/麻痹/睡眠?"}
     CheckCC --&gt;|是| Skip["跳过行动，维持状态量表衰减"]
     CheckCC --&gt;|否| CheckHP{"生命值 &lt; 20%?"}
@@ -2585,15 +2583,15 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
       <div class="p-3 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol03-cross-acceptance>
         <div class="font-bold text-amber-300 text-sm">⚖️ VOL.03 §9 跨卷一致性待裁定事项与 §10 验收标准（原文展示）</div>
         <div class="font-bold text-amber-200 text-[11px]">§9 跨卷一致性待裁定事项</div>
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：§9 跨卷一致性待裁定事项">
           <table class="w-full text-left border-collapse text-[11px]">
             <thead>
               <tr class="text-amber-200 border-b border-slate-700">
-                <th class="py-1 pr-2">编号</th>
-                <th class="py-1 pr-2">差异点</th>
-                <th class="py-1 pr-2">位置 A</th>
-                <th class="py-1 pr-2">位置 B</th>
-                <th class="py-1 pr-2">说明与建议</th>
+                <th class="py-1 pr-2" scope="col">编号</th>
+                <th class="py-1 pr-2" scope="col">差异点</th>
+                <th class="py-1 pr-2" scope="col">位置 A</th>
+                <th class="py-1 pr-2" scope="col">位置 B</th>
+                <th class="py-1 pr-2" scope="col">说明与建议</th>
               </tr>
             </thead>
             <tbody>
@@ -2623,13 +2621,13 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
         </div>
         <div class="text-gray-400 italic">官网总表把克拉肯标为「远期」并写上 BOS-C03，对照见 §11。这只是把本节待裁定项陈列出来，不是已关闭。BOS-C01 / C02 同样仍待裁定。</div>
         <div class="font-bold text-amber-200 text-[11px]">§10 验收标准 (Acceptance Criteria)</div>
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：§10 验收标准 (Acceptance Criteria)">
           <table class="w-full text-left border-collapse text-[11px]">
             <thead>
               <tr class="text-amber-200 border-b border-slate-700">
-                <th class="py-1 pr-2">编号</th>
-                <th class="py-1 pr-2">验收项</th>
-                <th class="py-1 pr-2">判定方式</th>
+                <th class="py-1 pr-2" scope="col">编号</th>
+                <th class="py-1 pr-2" scope="col">验收项</th>
+                <th class="py-1 pr-2" scope="col">判定方式</th>
               </tr>
             </thead>
             <tbody>
@@ -2727,14 +2725,14 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
           <div class="text-[10px] text-gray-500">按 VOL.18 §3.1 原文照录；下方 §3.1 一行是摘录。</div>
         </div>
         <div class="text-gray-300">§3.1 不可售卖。获取：主线史诗事件解锁；远古遗迹壁画领悟；隐藏剧情高道德/高难度抉择奖励；击败特定 170+ 多形态 Boss 阶段掉落专属技能秘典。</div>
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：VOL.18 §4.1 升级消耗表导语（原文照录）所有剧情技能初始均为 Lv.0（未激活/未领悟）。">
           <table class="w-full text-left border-collapse text-[11px]">
             <thead>
               <tr class="text-violet-200 border-b border-slate-700">
-                <th class="py-1 pr-2">阶段转换</th>
-                <th class="py-1 pr-2">所需 SPP</th>
-                <th class="py-1 pr-2">累计消耗</th>
-                <th class="py-1">达标体验</th>
+                <th class="py-1 pr-2" scope="col">阶段转换</th>
+                <th class="py-1 pr-2" scope="col">所需 SPP</th>
+                <th class="py-1 pr-2" scope="col">累计消耗</th>
+                <th class="py-1" scope="col">达标体验</th>
               </tr>
             </thead>
             <tbody>
@@ -2804,7 +2802,7 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
           <li>首发出战选择：开战前弹出战术编组面板，玩家可自由挑选由哪一支小队担任首发。</li>
         </ul>
         <div class="font-bold text-cyan-100 text-[11px]">2.4 队伍轮换、阶段整顿与团灭接力机制</div>
-        <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">flowchart TD
+        <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：2.4 队伍轮换、阶段整顿与团灭接力机制">flowchart TD
     Start([Boss 开战: 选定首发队伍]) --&gt; Combat[当前形态战斗中]
     Combat --&gt;|当前小队全灭| WipeCheck{是否还有待命队伍?}
     WipeCheck --&gt;|是: 团灭接力| ForceSwap[待命队伍立刻进场接力&lt;br/&gt;Boss 保持当前形态残血]
@@ -2846,16 +2844,16 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
       <div class="p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-3 text-xs" data-vol18-phase-relay>
         <div class="font-bold text-cyan-300 text-sm">⚔️ §8.2 多形态 Boss 阶段数与小队接力 · MPB-AC-04 阶段锁血（原文展示）</div>
         <div class="text-gray-300">根据第三章规则，当 BossEncounterData.total_phases &gt; 5 时，BattleManager 自动激活 3 小队 15 人车轮战接力模式（enable_multi_party_relay = true）。</div>
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：⚔️ §8.2 多形态 Boss 阶段数与小队接力 · MPB-AC-04 阶段锁血（原文展示）">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="text-cyan-200 border-b border-slate-700">
-                <th class="py-1.5 pr-2 font-semibold">首领类别</th>
-                <th class="py-1.5 pr-2 font-semibold">代表首领 ID / 名称</th>
-                <th class="py-1.5 pr-2 font-semibold">阶段数</th>
-                <th class="py-1.5 pr-2 font-semibold">小队编制上限</th>
-                <th class="py-1.5 pr-2 font-semibold">阶段转换无敌锁血</th>
-                <th class="py-1.5 font-semibold">团灭接力规则</th>
+                <th class="py-1.5 pr-2 font-semibold" scope="col">首领类别</th>
+                <th class="py-1.5 pr-2 font-semibold" scope="col">代表首领 ID / 名称</th>
+                <th class="py-1.5 pr-2 font-semibold" scope="col">阶段数</th>
+                <th class="py-1.5 pr-2 font-semibold" scope="col">小队编制上限</th>
+                <th class="py-1.5 pr-2 font-semibold" scope="col">阶段转换无敌锁血</th>
+                <th class="py-1.5 font-semibold" scope="col">团灭接力规则</th>
               </tr>
             </thead>
             <tbody>
@@ -2900,11 +2898,11 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
                 <span class="text-[10px] text-gray-400 block">Boss 当前阶段剩余 HP</span>
                 <input id="boss-tactics-vol18-ac05-boss-hp" name="boss-tactics-vol18-ac05-boss-hp" aria-label="Boss 当前阶段剩余 HP" type="number" v-model.number="vol18Ac05BossHp" min="1" class="w-28 px-2 py-1 rounded bg-slate-950 border border-slate-700 text-gray-100 font-mono" />
               </label>
-              <button type="button" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold" @click="vol18Ac05ClearPhase">击破当前阶段 · 打开战区整顿</button>
+              <button type="button" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold" @click="vol18Ac05ClearPhase" :aria-expanded="vol18Ac05PanelOpen" aria-controls="boss-vol18-team-order">击破当前阶段 · 打开战区整顿</button>
               <button type="button" class="px-3 py-1.5 rounded-lg bg-rose-800 hover:bg-rose-700 text-white text-xs font-semibold" @click="vol18Ac05WipeTeam">当前出战小队团灭</button>
               <button type="button" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-gray-100 text-xs" @click="resetVol18Ac05">复位 Team A→B→C</button>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="boss-vol18-team-order">
               <div v-for="(t, idx) in vol18Ac05Order" :key="t.id" class="p-2 rounded border space-y-1" :class="t.wiped ? 'border-slate-700 bg-slate-950/50 opacity-60' : (idx === vol18Ac05Active ? 'border-emerald-400 bg-emerald-950/40' : 'border-slate-700 bg-slate-950/80')">
                 <div class="flex items-center justify-between gap-1">
                   <span class="font-bold text-white">{{ t.id }}</span>
@@ -2912,8 +2910,8 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
                 </div>
                 <div class="text-[10px] text-gray-400">5 人编制（3 队共 15 人）</div>
                 <div v-if="vol18Ac05PanelOpen && !t.wiped" class="flex gap-1">
-                  <button type="button" class="px-2 py-0.5 rounded bg-slate-800 text-[10px] text-gray-200" :disabled="idx === 0" @click="vol18Ac05Move(idx, -1)">上移</button>
-                  <button type="button" class="px-2 py-0.5 rounded bg-slate-800 text-[10px] text-gray-200" :disabled="idx === vol18Ac05Order.length - 1" @click="vol18Ac05Move(idx, 1)">下移</button>
+                  <button type="button" class="px-2 py-0.5 rounded bg-slate-800 text-[10px] text-gray-200" :disabled="idx === 0" @click="vol18Ac05Move(idx, -1)" :aria-label="'上移 ' + t.id">上移</button>
+                  <button type="button" class="px-2 py-0.5 rounded bg-slate-800 text-[10px] text-gray-200" :disabled="idx === vol18Ac05Order.length - 1" @click="vol18Ac05Move(idx, 1)" :aria-label="'下移 ' + t.id">下移</button>
                 </div>
               </div>
             </div>
@@ -2924,7 +2922,7 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
         </div>
         <div class="text-[10px] text-gray-500">按 VOL.18 §8.2 / MPB-AC-04 / MPB-AC-05 原文展示；不是战斗运行时，也不把 MPB-AC 写成已通过。</div>
         <div class="font-bold text-gray-200 text-[11px]">§2.4 队伍轮换、阶段整顿与团灭接力流程图（mermaid 源码照录）</div>
-        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol18-relay-graph>flowchart TD
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol18-relay-graph tabindex="0" role="region" aria-label="首领机制原文：§2.4 队伍轮换、阶段整顿与团灭接力流程图（mermaid 源码照录）">flowchart TD
     Start([Boss 开战: 选定首发队伍]) --&gt; Combat[当前形态战斗中]
     Combat --&gt;|当前小队全灭| WipeCheck{是否还有待命队伍?}
     WipeCheck --&gt;|是: 团灭接力| ForceSwap[待命队伍立刻进场接力&lt;br/&gt;Boss 保持当前形态残血]
@@ -2979,7 +2977,7 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
           <li>2. 剧情专属技能系统：提供具有极高战术价值（克隆、重载、预判、削减、阵线交接、战意共鸣）的特殊能力，并配套专属剧情技能点（Story Skill Point），实现剧情探索度直接转化为战斗战术维度的正向反馈。</li>
         </ol>
         <div class="font-bold text-fuchsia-200 text-[11px]">§五 多形态多小队战斗时序图</div>
-        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto whitespace-pre" data-vol18-sequence-source>sequenceDiagram
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto whitespace-pre" data-vol18-sequence-source tabindex="0" role="region" aria-label="首领机制原文：§五 多形态多小队战斗时序图">sequenceDiagram
     autonumber
     actor Player as 玩家
     participant BM as BattleManager(战斗核心)
@@ -3064,16 +3062,16 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
       </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs" data-vol18-drain-level-table>
         <div class="font-bold text-lime-300 text-sm">🩸 VOL.18 §8.1 削减等级、累计消耗与 StatusPage 表现表（原文展示）</div>
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：🩸 VOL.18 §8.1 削减等级、累计消耗与 StatusPage 表现表（原文展示）">
           <table class="w-full text-left border-collapse text-[11px]">
             <thead>
               <tr class="text-lime-200 border-b border-slate-700">
-                <th class="py-1 pr-2">等级 (current_level)</th>
-                <th class="py-1 pr-2">累计升级消耗 (SPP)</th>
-                <th class="py-1 pr-2">普通敌人单次削减比例 r_normal</th>
-                <th class="py-1 pr-2">Boss 单次削减比例 r_boss</th>
-                <th class="py-1 pr-2">Lv.3 专属附加效果</th>
-                <th class="py-1 pr-2">StatusPage 说明面板表现（节点高度 230）</th>
+                <th class="py-1 pr-2" scope="col">等级 (current_level)</th>
+                <th class="py-1 pr-2" scope="col">累计升级消耗 (SPP)</th>
+                <th class="py-1 pr-2" scope="col">普通敌人单次削减比例 r_normal</th>
+                <th class="py-1 pr-2" scope="col">Boss 单次削减比例 r_boss</th>
+                <th class="py-1 pr-2" scope="col">Lv.3 专属附加效果</th>
+                <th class="py-1 pr-2" scope="col">StatusPage 说明面板表现（节点高度 230）</th>
               </tr>
             </thead>
             <tbody>
@@ -3121,8 +3119,8 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
         <div class="font-bold text-cyan-100 text-[11px]">复利衰减计算公式</div>
         <div class="text-gray-300">每次对目标单一指定属性（HP / MP / 攻击 / 防御 / 魔力 / 精神 / 速度）施放【削减】时，嚴格基于目标当前剩余值 V_cur（而非基础上限 V_max）执行向下取整衰减，并强制保留正值下限 1（绝不直接因削减归零致死）：</div>
         <div class="font-mono text-amber-100">V_next = max(1, ⌊ V_cur × (1 - r_level, target) ⌋)</div>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">等级 (current_level)</th><th class="py-1 pr-2">累计升级消耗 (SPP)</th><th class="py-1 pr-2">普通敌人单次削减比例 r_normal</th><th class="py-1 pr-2">Boss 单次削减比例 r_boss</th><th class="py-1 pr-2">Lv.3 专属附加效果</th><th class="py-1 pr-2">StatusPage 说明面板表现（节点高度 230）</th></tr></thead>
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：V_next = max(1, ⌊ V_cur × (1 - r_level, target) ⌋)"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2" scope="col">等级 (current_level)</th><th class="py-1 pr-2" scope="col">累计升级消耗 (SPP)</th><th class="py-1 pr-2" scope="col">普通敌人单次削减比例 r_normal</th><th class="py-1 pr-2" scope="col">Boss 单次削减比例 r_boss</th><th class="py-1 pr-2" scope="col">Lv.3 专属附加效果</th><th class="py-1 pr-2" scope="col">StatusPage 说明面板表现（节点高度 230）</th></tr></thead>
           <tbody>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">Lv.0（未取得）</td><td class="py-1 pr-2">0</td><td class="py-1 pr-2">—</td><td class="py-1 pr-2">—</td><td class="py-1 pr-2">—</td><td class="py-1 pr-2">显示“未取得”状态及 Lv.1（未取得） 下级效果预览</td></tr>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">Lv.1</td><td class="py-1 pr-2">10</td><td class="py-1 pr-2">25%</td><td class="py-1 pr-2">5%</td><td class="py-1 pr-2">无</td><td class="py-1 pr-2">显示当前 Lv.1 正式比例，并标明 Lv.2（未取得） 下级预览</td></tr>
@@ -3134,7 +3132,7 @@ func try_unlock_vault_gate(selected_key_slot: int, party_members: Array[Node]) -
     <div class="p-4 rounded-xl bg-slate-950/85 border border-sky-500/30 space-y-2 text-xs" data-vol18-data-contract-original>
         <div class="font-bold text-sky-300 text-sm">🧩 VOL.18 §六 数据契约与数据结构草案 (GDScript)（原文照录）</div>
         <div class="font-bold text-sky-200 text-[11px]">1. Boss 多形态数据定义 (<code>boss_phase_data.gd</code>)</div>
-        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">class_name BossPhaseData
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：1. Boss 多形态数据定义 (boss_phase_data.gd)">class_name BossPhaseData
 extends Resource
 
 @export var phase_index: int = 1
@@ -3147,7 +3145,7 @@ extends Resource
 @export var phase_transition_anim: String = "transform_p1_to_p2"
 @export var background_music: AudioStream</pre>
         <div class="font-bold text-sky-200 text-[11px]">2. 剧情技能数据结构 (<code>story_skill_data.gd</code>)</div>
-        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">class_name StorySkillData
+        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" tabindex="0" role="region" aria-label="首领机制原文：2. 剧情技能数据结构 (story_skill_data.gd)">class_name StorySkillData
 extends Resource
 
 enum SkillType {
@@ -3192,8 +3190,8 @@ func get_next_upgrade_cost() -&gt; int:
           <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/BossTacticsView.vue（drainSequence / reaperExplosionDamage / reaperChoiceOptions）</li>
         </ul>
         <div class="font-bold text-cyan-100 text-[11px]">9.1 已实现（官网展示）</div>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：9.1 已实现（官网展示）"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2" scope="col">合同</th><th class="py-1 pr-2" scope="col">官网行为</th><th class="py-1 pr-2" scope="col">说明</th></tr></thead>
           <tbody>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§8.1 复利公式与比例</td><td class="py-1 pr-2">默认 Lv.3、首领目标、初值 50,000、连放 5 次；V_next = max(1, floor(V_cur * (1 - r)))；Lv.1/2/3 普通 25%/35%/50%，首领 5%/8%/12%；累计 SPP 显示 10 / 55 / 160</td><td class="py-1 pr-2">与本节常量和公式一致，可演示保底 1（例如初值 3、Lv.3 普通）。滑杆 1～120,000 与 1～10 次是台上范围。没有属性下拉，不能演示「指定 HP 才破甲」。现于序列下方增加指定削减属性按钮（HP / MP / 攻击 / 防御 / 魔力 / 精神 / 速度）与「施放【削减】」：仅 Lv.3 且指定 HP 时显示破甲 20% 生效；「目标有效行动」计 1 次，第 2 次后移除；「眩晕/麻痹跳过回合」不计。再次施放是否刷新持续期文档未写，台上重新从 0 计。仍只是展示台</td></tr>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§8.1 StatusPage / Lv.3 破甲说明</td><td class="py-1 pr-2">Lv.1–2 旁注写显示当前比例及下一级「未取得」预览；Lv.3 写指定 HP 时附加 20% 破甲、持续目标自身 2 次有效行动，且不显示虚构 Lv.4</td><td class="py-1 pr-2">只是文案。没有 StatusPage 四档节点，也没有 Lv.0。现于破甲推演上方加 StatusPage 四档切换（Lv.0 ~ Lv.3）：Lv.0 显示未取得与 Lv.1（未取得）预览，Lv.1 / Lv.2 显示当前比例与下一级（未取得）预览，Lv.3 不显示 Lv.4，并附 §8.1 表中的比例与累计 SPP。§3.2 曾写破甲「持续 2 回合」，本节写「2 次有效行动」；台上跟随本节，两处口径未在此抹平</td></tr>
@@ -3201,8 +3199,8 @@ func get_next_upgrade_cost() -&gt; int:
           </tbody>
         </table></div>
         <div class="font-bold text-cyan-100 text-[11px]">9.2 未纳入或不得误读</div>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：9.2 未纳入或不得误读"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2" scope="col">对象</th><th class="py-1 pr-2" scope="col">出处</th><th class="py-1 pr-2" scope="col">当前状态</th></tr></thead>
           <tbody>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">其余五项剧情技能、多形态小队接力与阶段锁血</td><td class="py-1 pr-2">本卷 §8.1 声明、§8.2、MPB-AC-04/05</td><td class="py-1 pr-2">不在本工坊。现于削减 / 亡语工坊末尾按 §3.2 原文加 CLONE / PREDICTION / RELOAD / TACTICAL_SWITCH / SOUL_RESONANCE 五张说明卡（定位、机制、Lv.1～3），并写明按 §8 保持未开放养成。现于阶段表上方按 §2.1～§2.4 原文加 170+ 形态门槛、车轮战继承、15 人三队与整顿/团灭接力规则展示；并按 §3.1 / §4.1 / §4.2 原文加获取途径与 SPP 升级消耗/产出展示。现于五项说明卡之后按 §8.2 原文加四类首领阶段/小队接力总表，并按 MPB-AC-04 验收例加阶段锁血与伤害溢出隔离推演（默认 9999 / 500 → 归零、拦截 9499、下一阶段 100% 满血）。现于同区按 MPB-AC-05 加三队接力推演：total_phases 2/4/6/7 切换（仅 &gt;5 开启 3 队 15 人），击破阶段打开【战区整顿面板】可上移/下移调换 Team A/B/C 出战顺序，当前出战小队团灭时切入下一存活队并保留 Boss 当前阶段剩余 HP，三队全灭判定 DEFEAT；并在削减 / 亡语工坊末尾按 §一 原文加系统概述、按 §五 原文逐行照录多形态多小队战斗时序、按 §七 原文加四阶段实施分期、按 §8.3 原文加 MPB-AC-01～05 验收清单；现于 §8.2 阶段接力卡末尾按 §2.4 原文照录队伍轮换、阶段整顿与团灭接力流程图的 mermaid 源码；现于 VOL.18 §一 / §五 / §七 / §8.3 原文卡之后按 §8.1 原文加削减等级、累计消耗与 StatusPage 表现表；§2 摘录卡之后按 VOL.18 §二 原文照录多形态战斗机制（§2.1～§2.4，含 §2.4 mermaid 源码）</td></tr>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">六形态弱点加价、HP&amp;lt;20% 的 500% 超载、分身隔离、五匙洗牌</td><td class="py-1 pr-2">VOL.19 文首页眉、§6 / §7 / §10、SKR-AC-01/02/05</td><td class="py-1 pr-2">现于体型推演上方按 VOL.19 §7.1～§7.3 原文加分身上限表与隔离/真假识别说明；已在本工坊两栏下方加推演：形态 0～5 按钮与「随机变相」，显示 §3.2 加价属性与倍率；现于该推演上方按 VOL.19 §3.1 原文加六形态定义与外观/加价条文展示；并按 VOL.19 §4.1 / §4.2 原文加三大召徕池与容量/冷却规则展示；并按 VOL.19 §5.1 / §5.2 原文加商店可购魔法表与形态共鸣加成展示；并按 VOL.19 §6 / §8.1 原文加双阶段狂暴阈值与临界自爆结算条文展示；并按 VOL.19 §9.1 / §9.2 / §10.1 原文加三项剧情抉择矩阵与三大掉落/五匙之谜展示；并按 VOL.19 §11.1～§11.3 原文加 SPP/AP/EXP/金币倾斜矩阵与真钥匙宝库二次爆发展示；HP 百分比滑杆，&lt; 20% 显示 500% 超载与分身大阵；体型 small～boss 显示 §7.1 分身上限，攻击分身 / 本体 / 群体攻击按 §7.2 隔离；五匙 Slot 0～4 每次洗牌随机真钥匙。仍只是展示台；并按 VOL.19 §2 原文加双重身份对照表，按 §10.2～§10.5、§11.4 原文加五匙洗牌规则、暗喻线索表、误用惩罚、鉴别途径与结算资格说明；并在三项剧情抉择卡之后按 VOL.19 §9.3 原文加剧情标志位与章节场景联动说明，不建立好感度关系值；并在 §3.1 六形态卡之后按 VOL.19 §3.2 / §3.3 原文加随机变相触发契机、抽取规则与弱点加价表展示，不执行随机抽取；并在双重身份表之前按 VOL.19 §1 原文加系统概述十条、§12.1 完整生命周期时序逐行照录，以及 §15.1 八子系统公式速查表、§15.2 SKR-AC-01～05 与 §14 七阶段实施路线；并在 §8.1 亡语卡之后按 VOL.19 §8.2 原文加全员波及逻辑与战术博弈应对（同归于尽风险与三条破局战术指引）；并在 §7.1～§7.3 分身卡之后按 VOL.19 §3.1、§3.2、§4.1、§六、§7.2、§8.1、§9.2、§10.1、§10.2、§10.4、§11.1 原文照录各节示意图与流程图源码；现于 VOL.19 示意图原文卡之后按 §九 三项分支结算矩阵表与 §11.2 原文加两张抉择矩阵表（上方抉择表与点数表为台上摘录）；现于 §4 召唤体系摘录卡之后按 VOL.19 §四 原文照录全图鉴怪物与既往 Boss 召唤体系（含 §4.1 mermaid 源码）；分身卡之后按 VOL.19 §六 / §七 原文照录双阶段狂暴与体型制约分身机制；§3.2 / §3.3 卡之后按 VOL.19 §三 原文照录六大形态随机流变系统（§3.1～§3.3，含 mermaid 源码与弱点加价表）；§10.2～§10.5 卡之后按 VOL.19 §十 原文照录战利品掉落与五匙辨真（§10.1～§10.5，含 mermaid 源码与钥匙特征表）；§11 卡之后按 VOL.19 §十一 原文照录养成资源结算与点数获取体系（§11.1～§11.4）；§5 卡之后按 VOL.19 §五 原文照录商店可购魔法与形态协同施法（§5.1 / §5.2）</td></tr>
@@ -3211,8 +3209,8 @@ func get_next_upgrade_cost() -&gt; int:
           </tbody>
         </table></div>
         <div class="font-bold text-cyan-100 text-[11px]">9.3 门户展示验收对照</div>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
-          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对本联合推演工坊，不是引擎，亦不关闭条文冲突）</th></tr></thead>
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="首领数据表格：9.3 门户展示验收对照"><table class="w-full text-left border-collapse text-[11px]">
+          <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2" scope="col">编号</th><th class="py-1 pr-2" scope="col">验收项</th><th class="py-1 pr-2" scope="col">判定方式（针对本联合推演工坊，不是引擎，亦不关闭条文冲突）</th></tr></thead>
           <tbody>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">DRS-PORTAL-01</td><td class="py-1 pr-2">削减比例、累计 SPP 与保底 1 的公式可对上 §8.1</td><td class="py-1 pr-2">默认 Lv.3 / 首领 / 初值 50,000 / 连放 5 次：比例 12%、SPP 160，序列为 44,000 → 38,720 → 34,073 → 29,984 → 26,385。初值 3、Lv.3 普通连续两次均为 1。不能把旁注写成 StatusPage 或 MPB-AC 已通过</td></tr>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">DRS-PORTAL-02</td><td class="py-1 pr-2">亡语承伤与三向奖励可对上 VOL.19 §15.1 / §11.2</td><td class="py-1 pr-2">默认 MaxHP 4,500、MATK 1,200、护盾开、死战时承伤 1,944；和解为 0；切到封印为 972（先 ×0.60 再 ×0.50）。三向奖励数字与 §11.2 一致。§9.2「削减 60%」仍以 VOL.19 正文并存，本批不裁定</td></tr>
@@ -3246,9 +3244,9 @@ func get_next_upgrade_cost() -&gt; int:
           placeholder="搜索首领、杀招、弱点、秘境..."
           size="small"
           clearable
-          class="w-full md:w-64"
+          class="w-full xl:w-64"
         >
-          <template #prefix>🔍</template>
+          <template #prefix><span aria-hidden="true">🔍</span></template>
         </n-input>
       </div>
     </div>
@@ -3266,8 +3264,8 @@ func get_next_upgrade_cost() -&gt; int:
           <div class="flex items-start justify-between gap-2">
             <div>
               <div class="flex items-center gap-2">
-                <span class="text-2xl">{{ getBossIcon(boss.tier) }}</span>
-                <h3 class="font-bold text-base text-rose-400">{{ boss.name }}</h3>
+                <span class="text-2xl" aria-hidden="true">{{ getBossIcon(boss.tier) }}</span>
+                <h2 class="font-bold text-base text-rose-400">{{ boss.name }}</h2>
               </div>
               <div class="text-xs text-gray-400 mt-0.5">「{{ boss.title }}」</div>
             </div>
@@ -3315,7 +3313,7 @@ func get_next_upgrade_cost() -&gt; int:
           <span class="text-[11px] font-mono text-cyan-300 font-bold">阶段: {{ boss.phases }} 阶转相</span>
           <div class="boss-card-actions flex items-center gap-2">
             <router-link custom :to="'/vble/boss-tactics/' + boss.id" v-slot="{ href, navigate, isExactActive }">
-              <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="error" size="small" round secondary class="shadow-sm vble-nav-link">
+              <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" type="error" size="small" round secondary class="shadow-sm vble-nav-link" :aria-label="'查看独立战术详单 → ' + boss.name">
                 <template #icon><span>📑</span></template>
                 查看独立战术详单 →
               </n-button>
@@ -3324,7 +3322,7 @@ func get_next_upgrade_cost() -&gt; int:
               type="button"
               class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1"
               :class="selectedBossId === boss.id ? 'bg-rose-500 text-white font-bold shadow-md' : 'bg-slate-800 text-rose-300 hover:bg-slate-700 border border-slate-700'"
-              @click="selectForSimulation(boss.id)"
+              @click="selectForSimulation(boss.id)" :aria-label="(selectedBossId === boss.id ? '正在推演：' : '载入沙盘：') + boss.name"
             >
               <span>{{ selectedBossId === boss.id ? '✓ 正在推演' : '⚔️ 载入沙盘' }}</span>
             </button>
@@ -3338,7 +3336,7 @@ func get_next_upgrade_cost() -&gt; int:
       <p class="text-xs text-gray-400">可尝试重置难度筛选或清除搜索关键词</p>
       <n-button size="small" type="primary" secondary @click="resetBossSearch">重置筛选</n-button>
     </div>
-    <div v-else-if="activeTier !== 'all' || searchKeyword.trim()" class="flex flex-wrap items-center justify-between gap-2">
+    <div v-else-if="activeTier !== 'all' || String(searchKeyword ?? '').trim()" class="flex flex-wrap items-center justify-between gap-2">
       <span class="text-xs text-gray-300" role="status">匹配 {{ filteredBosses.length }} / {{ bossList.length }} 位首领</span>
       <n-button size="small" quaternary @click="resetBossSearch">重置筛选</n-button>
     </div>
@@ -3347,7 +3345,7 @@ func get_next_upgrade_cost() -&gt; int:
     <div id="raid-studio" class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#120e17] via-[#171220] to-[#0d0a14] border border-rose-500/40 shadow-[0_0_30px_rgba(244,63,94,0.15)] space-y-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
         <div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
               RAID SIMULATION STUDIO
             </span>
@@ -3384,7 +3382,7 @@ func get_next_upgrade_cost() -&gt; int:
               <n-select aria-label="选定攻坚首领 (Target Boss)" aria-labelledby="boss-tactics-selected-boss-id-label"
                 v-model:value="selectedBossId"
                 :options="bossSelectOptions"
-                size="small"
+                size="small" v-control-label="'选定攻坚首领 (Target Boss)'"
               />
             </div>
 
@@ -3393,7 +3391,7 @@ func get_next_upgrade_cost() -&gt; int:
                 <span>首领当前生命值百分比 (HP %):</span>
                 <span class="font-mono text-rose-400 font-bold text-sm">{{ bossHpPercent }}%</span>
               </div>
-              <n-slider aria-label="首领当前生命值百分比 (HP %) 滑杆" v-model:value="bossHpPercent" :min="1" :max="100" :step="1" />
+              <n-slider aria-label="首领当前生命值百分比 (HP %) 滑杆" v-model:value="bossHpPercent" :min="1" :max="100" :step="1" v-control-label="'首领当前生命值百分比 (HP %) 滑杆'" />
             </div>
 
             <div>
@@ -3401,7 +3399,7 @@ func get_next_upgrade_cost() -&gt; int:
                 <span>奥丁斩铁倒计时 (若适用):</span>
                 <span class="font-mono text-amber-400 font-bold">{{ odinCountdown }} 秒 / 60 秒</span>
               </div>
-              <n-slider aria-label="奥丁斩铁倒计时 (若适用) 滑杆" v-model:value="odinCountdown" :min="0" :max="60" :step="5" />
+              <n-slider aria-label="奥丁斩铁倒计时 (若适用) 滑杆" v-model:value="odinCountdown" :min="0" :max="60" :step="5" v-control-label="'奥丁斩铁倒计时 (若适用) 滑杆'" />
             </div>
 
             <div class="pt-2 border-t border-slate-800 space-y-2">
@@ -3429,7 +3427,7 @@ func get_next_upgrade_cost() -&gt; int:
               <n-select aria-label="主力核心输出战术 (Primary DPS Strategy)" aria-labelledby="boss-tactics-active-dps-strategy-label"
                 v-model:value="activeDpsStrategy"
                 :options="dpsStrategyOptions"
-                size="small"
+                size="small" v-control-label="'主力核心输出战术 (Primary DPS Strategy)'"
               />
             </div>
 
@@ -3478,7 +3476,7 @@ func get_next_upgrade_cost() -&gt; int:
 
               <!-- 当前阶段与致死灭团技 -->
               <div class="p-2.5 rounded bg-slate-900/80 border border-slate-800 space-y-1 text-xs">
-                <div class="text-amber-400 font-bold flex items-center justify-between">
+                <div class="text-amber-400 font-bold flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
                   <span>当前转阶段杀招:</span>
                   <span class="text-rose-400 font-mono font-bold">{{ raidResult.currentPhaseName }}</span>
                 </div>
@@ -3497,7 +3495,7 @@ func get_next_upgrade_cost() -&gt; int:
             </div>
           </div>
 
-          <div class="pt-2 text-[10px] text-gray-500 border-t border-slate-800 flex items-center justify-between">
+          <div class="pt-2 text-[10px] text-gray-500 border-t border-slate-800 flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
             <span>引擎算法: boss_tactics_battle.gd</span>
             <span class="text-rose-400">VBLE Raid Engine v2.2.209</span>
           </div>
@@ -3509,7 +3507,7 @@ func get_next_upgrade_cost() -&gt; int:
     <div class="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
       <div class="flex items-center gap-2">
         <span class="text-xl">💎</span>
-        <h3 class="text-lg font-bold text-white">针对性神装克制法则 (Hard Counter Matrix)</h3>
+        <h2 class="text-lg font-bold text-white">针对性神装克制法则 (Hard Counter Matrix)</h2>
       </div>
       <p class="text-xs text-gray-400">
         面对顶级首领的不可抗毁灭机制，携带指定关键装备或职业技能即可瞬间化解必死杀招。
@@ -3521,7 +3519,7 @@ func get_next_upgrade_cost() -&gt; int:
           :key="hc.bossName"
           class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/90 space-y-2 hover:border-rose-500/40 transition-all"
         >
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
             <span class="font-bold text-rose-300 text-sm flex items-center gap-1.5">
               <span>{{ hc.icon }}</span>
               <span>{{ hc.bossName }}</span>
@@ -3540,9 +3538,9 @@ func get_next_upgrade_cost() -&gt; int:
     <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#1a0f1d] via-[#150d18] to-[#0c0812] border border-rose-500/40 shadow-2xl space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
         <div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <span class="text-2xl">⏱️</span>
-            <h3 class="text-lg sm:text-xl font-black text-white text-glow-amber">首领多阶段机制轴与狂暴倒计时推演工坊 (Boss Timeline Studio)</h3>
+            <h2 class="text-lg sm:text-xl font-black text-white text-glow-amber">首领多阶段机制轴与狂暴倒计时推演工坊 (Boss Timeline Studio)</h2>
           </div>
           <p class="text-xs text-gray-400 mt-1">
             可视化复盘新·埃克斯迪斯、神龙、欧米茄与吉尔伽美什的秒级出招轴，演练大爆炸判定帧、开局海啸吸收帧与狂暴软灭团应对窗口。
@@ -3582,7 +3580,7 @@ func get_next_upgrade_cost() -&gt; int:
                 <span class="text-gray-400">战斗流逝时间 (Timeline Elapsed):</span>
                 <span class="font-mono text-rose-400 font-bold text-sm">{{ currentTimelineSec.toFixed(1) }}s / 80.0s</span>
               </div>
-              <n-slider aria-label="战斗流逝时间 (Timeline Elapsed) 滑杆" v-model:value="currentTimelineSec" :min="0" :max="80" :step="0.5" />
+              <n-slider aria-label="战斗流逝时间 (Timeline Elapsed) 滑杆" v-model:value="currentTimelineSec" :min="0" :max="80" :step="0.5" v-control-label="'战斗流逝时间 (Timeline Elapsed) 滑杆'" />
             </div>
 
             <div class="flex gap-2 pt-2">
@@ -3603,7 +3601,7 @@ func get_next_upgrade_cost() -&gt; int:
         <!-- 栏 2: 当前时刻机制高亮与战术对策解算 -->
         <div class="p-5 rounded-xl bg-gradient-to-b from-slate-950 to-slate-900 border border-rose-500/30 flex flex-col justify-between space-y-3">
           <div class="space-y-3">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
               <span class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
                 <span>🎯</span>
                 <span>当前时刻致命机制 (Active Attack)</span>
@@ -3638,17 +3636,17 @@ func get_next_upgrade_cost() -&gt; int:
         <div class="p-5 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between space-y-3">
           <div class="space-y-2">
             <span class="text-xs font-bold text-gray-300 block">战役关键杀招时序表 (Key Event Nodes):</span>
-            <div class="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+            <div class="space-y-1.5 max-h-48 overflow-y-auto pr-1" tabindex="0" role="region" aria-label="战役关键杀招时序表 (Key Event Nodes)">
               <div role="button" tabindex="0" :aria-pressed="currentTimelineSec >= node.timeSec && currentTimelineSec < node.timeSec + 8" @keydown.enter.self.prevent="currentTimelineSec = node.timeSec" @keydown.space.self.prevent @keyup.space.self.prevent="currentTimelineSec = node.timeSec"
                 v-for="node in currentTimelineNodes"
                 :key="node.name + node.timeSec"
-                class="p-2 rounded text-xs transition-all border flex items-center justify-between cursor-pointer"
+                class="p-2 rounded text-xs transition-all border flex items-center justify-between cursor-pointer flex-wrap gap-x-2 gap-y-1"
                 :class="currentTimelineSec >= node.timeSec && currentTimelineSec < node.timeSec + 8 ? 'bg-rose-950/80 border-rose-400 text-white font-bold shadow-[0_0_8px_rgba(244,63,94,0.4)]' : 'bg-slate-950/60 border-slate-800/80 text-gray-400 hover:text-gray-200'"
                 @click="currentTimelineSec = node.timeSec"
               >
-                <div class="flex items-center gap-1.5 truncate">
-                  <span class="text-sm">{{ node.icon }}</span>
-                  <span class="truncate">{{ node.name }}</span>
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="text-sm shrink-0" aria-hidden="true">{{ node.icon }}</span>
+                  <span class="min-w-0">{{ node.name }}</span>
                 </div>
                 <span class="font-mono text-[11px] text-amber-400 shrink-0">{{ node.timeSec }}s</span>
               </div>
@@ -3710,7 +3708,7 @@ func get_next_upgrade_cost() -&gt; int:
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-xl bg-slate-900/80 border border-slate-800">
         <!-- 靶标首领切换 -->
         <div class="space-y-1.5">
-          <label for="boss-tactics-selected-stagger-boss-id" class="text-xs font-bold text-gray-300 flex items-center justify-between">
+          <label for="boss-tactics-selected-stagger-boss-id" class="text-xs font-bold text-gray-300 flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
             <span>👹 破盾靶标首领:</span>
             <span class="text-[10px] text-amber-400 font-mono">{{ currentStaggerBoss.weakness }}</span>
           </label>
@@ -3726,7 +3724,7 @@ func get_next_upgrade_cost() -&gt; int:
 
         <!-- 狂暴读条倒计时滑块 -->
         <div class="space-y-1.5">
-          <div class="flex justify-between items-center text-xs">
+          <div class="flex justify-between items-center text-xs flex-wrap gap-x-2 gap-y-1">
             <span class="font-bold text-rose-400">灭团读条倒计时 (Cast Time):</span>
             <span class="font-mono font-bold text-amber-300">{{ staggerCastTimeSec }} 秒</span>
           </div>
@@ -3747,17 +3745,17 @@ func get_next_upgrade_cost() -&gt; int:
 
         <!-- 护盾弱点乘区状态 -->
         <div class="space-y-1 p-2.5 rounded-lg bg-slate-950 border border-slate-800 text-xs">
-          <div class="text-gray-400 flex items-center justify-between">
+          <div class="text-gray-400 flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
             <span>核心致命弱点:</span>
             <span class="text-cyan-300 font-bold font-mono">{{ currentStaggerBoss.weaknessTag }}</span>
           </div>
-          <div class="text-gray-400 flex items-center justify-between">
+          <div class="text-gray-400 flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
             <span>破防弱点倍率:</span>
             <span class="text-emerald-400 font-bold font-mono">+{{ currentStaggerBoss.weaknessBonus }}% 伤害加成</span>
           </div>
-          <div class="text-gray-400 flex items-center justify-between">
+          <div class="text-gray-400 flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
             <span>狂暴灭团绝技:</span>
-            <span class="text-rose-400 font-bold truncate" :title="currentStaggerBoss.wipeSkill">{{ currentStaggerBoss.wipeSkill }}</span>
+            <span class="text-rose-400 font-bold min-w-0" :title="currentStaggerBoss.wipeSkill">{{ currentStaggerBoss.wipeSkill }}</span>
           </div>
         </div>
       </div>
@@ -3766,7 +3764,7 @@ func get_next_upgrade_cost() -&gt; int:
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- 左侧：主角动作指令选择器 -->
         <div class="lg:col-span-7 p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-3">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
             <div class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
               <span>👥</span> {{ squadCounterLoadout.length }} 大契约英雄攻坚指令编排 (Hero Commands):
             </div>
@@ -3919,7 +3917,7 @@ func get_next_upgrade_cost() -&gt; int:
     <div id="dual-raid-studio" class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#240a0a] via-[#160c18] to-[#0a0d18] border border-rose-500/40 shadow-[0_0_35px_rgba(244,63,94,0.22)] space-y-6">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-rose-950 pb-5">
         <div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
               DUAL VOID SUPERBOSSES RAID STUDIO
             </span>
@@ -3951,7 +3949,7 @@ func get_next_upgrade_cost() -&gt; int:
         <!-- 栏 1: 双核首领态势与护盾共鸣 -->
         <div class="p-5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-4 flex flex-col justify-between">
           <div class="space-y-3">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
               <span class="text-xs font-bold text-rose-300 flex items-center gap-1.5">
                 <span>🐉🤖</span>
                 <span>深渊双神实时协同态势</span>
@@ -3974,7 +3972,7 @@ func get_next_upgrade_cost() -&gt; int:
 
             <!-- 态势描述卡片 -->
             <div class="p-3 bg-slate-950 rounded-lg border border-rose-500/30 space-y-2 text-xs">
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
                 <span class="font-bold text-white flex items-center gap-1.5 text-sm">
                   <span>{{ currentDualStance.icon }}</span>
                   <span>{{ currentDualStance.name }}</span>
@@ -3983,7 +3981,7 @@ func get_next_upgrade_cost() -&gt; int:
               </div>
               <p class="text-[11px] text-gray-300 leading-relaxed">{{ currentDualStance.description }}</p>
               <div class="p-2 rounded bg-rose-950/40 border border-rose-900/50 text-[11px] space-y-1">
-                <div class="text-amber-300 font-bold flex items-center gap-1">
+                <div class="text-amber-300 font-bold flex items-center gap-1 flex-wrap">
                   <span>⚡ 灭团机制:</span>
                   <span>{{ currentDualStance.wipeGimmick }}</span>
                 </div>
@@ -3993,22 +3991,22 @@ func get_next_upgrade_cost() -&gt; int:
 
             <!-- 双神血线与总共鸣盾 -->
             <div class="p-3 bg-slate-950 rounded-lg border border-slate-800 space-y-2 text-xs">
-              <div class="flex justify-between items-center">
+              <div class="flex justify-between items-center flex-wrap gap-x-2 gap-y-1">
                 <span class="text-gray-400">🐉 神龙剩余血量:</span>
                 <span class="font-mono font-bold text-cyan-400">{{ shinryuHp.toLocaleString() }} / 55,000 HP</span>
               </div>
-              <div class="flex justify-between items-center">
+              <div class="flex justify-between items-center flex-wrap gap-x-2 gap-y-1">
                 <span class="text-gray-400">🤖 欧米茄剩余血量:</span>
                 <span class="font-mono font-bold text-amber-400">{{ omegaHp.toLocaleString() }} / 55,000 HP</span>
               </div>
-              <div class="flex justify-between items-center pt-1 border-t border-slate-800">
+              <div class="flex justify-between items-center pt-1 border-t border-slate-800 flex-wrap gap-x-2 gap-y-1">
                 <span class="text-gray-400">🛡️ 双核共鸣护盾值:</span>
                 <span class="font-mono font-bold text-rose-400">{{ combinedAegisShield.toLocaleString() }} 盾值</span>
               </div>
             </div>
           </div>
 
-          <div class="pt-2 border-t border-slate-800 flex justify-between items-center text-xs text-gray-400">
+          <div class="pt-2 border-t border-slate-800 flex justify-between items-center text-xs text-gray-400 flex-wrap gap-x-2 gap-y-1">
             <span>试炼阶段:</span>
             <span class="font-mono font-bold text-emerald-400">Phase {{ dualRaidPhase }} / 5 ({{ dualRaidPhaseTitle }})</span>
           </div>
@@ -4085,7 +4083,7 @@ func get_next_upgrade_cost() -&gt; int:
             </div>
 
             <!-- 实时战况输出流 -->
-            <div class="p-2.5 rounded bg-slate-950 border border-slate-800 text-[10px] space-y-1 max-h-24 overflow-y-auto font-mono text-gray-300">
+            <div class="p-2.5 rounded bg-slate-950 border border-slate-800 text-[10px] space-y-1 max-h-24 overflow-y-auto font-mono text-gray-300" tabindex="0" role="region" aria-label="推演记录：实时战况输出流">
               <div v-for="(log, idx) in dualRaidLogs" :key="idx" class="flex items-start gap-1">
                 <span class="text-rose-400 shrink-0">•</span>
                 <span>{{ log }}</span>
@@ -4119,31 +4117,28 @@ func get_next_upgrade_cost() -&gt; int:
         </div>
         <div class="src-tabs-row flex items-center gap-2">
           <!-- 三 Tab 切换 -->
-          <div class="src-tabs-strip inline-flex p-0.5 bg-slate-900 rounded-lg border border-slate-800">
+          <div class="src-tabs-strip inline-flex p-0.5 bg-slate-900 rounded-lg border border-slate-800" role="tablist" aria-label="史诗首领机制源码" @keydown="handleBossTabKeydown">
             <button
               type="button"
-              :aria-pressed="activeBossGodotTab === 'tactics'"
               class="px-2.5 py-1 text-xs rounded-md transition cursor-pointer"
               :class="activeBossGodotTab === 'tactics' ? 'bg-rose-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
-              @click="activeBossGodotTab = 'tactics'"
+              @click="activeBossGodotTab = 'tactics'" id="boss-godot-tab-tactics" role="tab" :aria-selected="activeBossGodotTab === 'tactics'" :tabindex="activeBossGodotTab === 'tactics' ? 0 : -1" aria-controls="boss-godot-panel"
             >
               📄 boss_tactics_battle.gd
             </button>
             <button
               type="button"
-              :aria-pressed="activeBossGodotTab === 'stagger'"
               class="px-2.5 py-1 text-xs rounded-md transition cursor-pointer"
               :class="activeBossGodotTab === 'stagger' ? 'bg-rose-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
-              @click="activeBossGodotTab = 'stagger'"
+              @click="activeBossGodotTab = 'stagger'" id="boss-godot-tab-stagger" role="tab" :aria-selected="activeBossGodotTab === 'stagger'" :tabindex="activeBossGodotTab === 'stagger' ? 0 : -1" aria-controls="boss-godot-panel"
             >
               📄 boss_stagger_enrage_resolver.gd
             </button>
             <button
               type="button"
-              :aria-pressed="activeBossGodotTab === 'dual_raid'"
               class="px-2.5 py-1 text-xs rounded-md transition cursor-pointer"
               :class="activeBossGodotTab === 'dual_raid' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
-              @click="activeBossGodotTab = 'dual_raid'"
+              @click="activeBossGodotTab = 'dual_raid'" id="boss-godot-tab-dual-raid" role="tab" :aria-selected="activeBossGodotTab === 'dual_raid'" :tabindex="activeBossGodotTab === 'dual_raid' ? 0 : -1" aria-controls="boss-godot-panel"
             >
               📄 void_dual_superboss_raid_engine.gd
             </button>
@@ -4154,7 +4149,7 @@ func get_next_upgrade_cost() -&gt; int:
         </div>
       </div>
 
-      <pre class="p-4 rounded-xl bg-slate-950 text-xs font-mono text-emerald-300 overflow-x-auto leading-relaxed border border-slate-900 max-h-56 custom-scrollbar"><code v-if="activeBossGodotTab === 'tactics'">{{ godotCodeText }}</code><code v-else-if="activeBossGodotTab === 'stagger'">{{ godotStaggerCodeText }}</code><code v-else>{{ godotDualRaidCodeText }}</code></pre>
+      <pre class="p-4 rounded-xl bg-slate-950 text-xs font-mono text-emerald-300 overflow-x-auto leading-relaxed border border-slate-900 max-h-56 custom-scrollbar" id="boss-godot-panel" role="tabpanel" tabindex="0" :aria-labelledby="'boss-godot-tab-' + activeBossGodotTab.replace('_', '-')"><code v-if="activeBossGodotTab === 'tactics'">{{ godotCodeText }}</code><code v-else-if="activeBossGodotTab === 'stagger'">{{ godotStaggerCodeText }}</code><code v-else>{{ godotDualRaidCodeText }}</code></pre>
     </div>
 
     <!-- 工坊 7: 终焉深渊虚空首领狂暴破盾与破限处决工坊 -->
@@ -4162,12 +4157,12 @@ func get_next_upgrade_cost() -&gt; int:
       id="void-execution-studio"
       class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-rose-950/70 border border-rose-500/30 shadow-[0_0_35px_rgba(244,63,94,0.2)] space-y-6 relative overflow-hidden"
     >
-      <div class="absolute -right-20 -top-20 w-72 h-72 bg-rose-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -right-20 -top-20 w-72 h-72 bg-rose-500/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
 
       <!-- 头部标章与导出 -->
       <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
         <div>
-          <div class="flex items-center gap-2 mb-1.5">
+          <div class="flex items-center gap-2 mb-1.5 flex-wrap">
             <span class="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-rose-500/20 text-rose-300 border border-rose-500/40">
               v2.2.283 重磅实装
             </span>
@@ -4227,7 +4222,7 @@ func get_next_upgrade_cost() -&gt; int:
             <div class="font-bold text-xs text-gray-200">{{ stance.name }}</div>
             <div class="text-[10px] text-gray-400 mt-0.5 line-clamp-2 leading-relaxed">{{ stance.desc }}</div>
           </div>
-          <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px]">
+          <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px] flex-wrap gap-x-2 gap-y-1">
             <span class="text-gray-400">处决战术:</span>
             <span class="font-mono font-bold text-rose-300">{{ stance.tactics }}</span>
           </div>
@@ -4239,17 +4234,17 @@ func get_next_upgrade_cost() -&gt; int:
         <!-- 左侧：全息处决雷达视窗与指标卡片 -->
         <div class="lg:col-span-7 space-y-4">
           <!-- 全息处决雷达视窗 -->
-          <div class="relative h-64 sm:h-72 rounded-xl bg-slate-950 border border-slate-800 overflow-hidden flex flex-col justify-between p-4 shadow-inner">
-            <div class="absolute inset-0 pointer-events-none overflow-hidden flex items-center justify-center">
+          <div class="relative min-h-64 sm:min-h-72 gap-4 rounded-xl bg-slate-950 border border-slate-800 overflow-hidden flex flex-col justify-between p-4 shadow-inner">
+            <div class="absolute inset-0 pointer-events-none overflow-hidden flex items-center justify-center" aria-hidden="true">
               <div
                 class="absolute w-80 h-80 rounded-full blur-3xl transition-all duration-700 pointer-events-none"
                 :style="{
                   background: currentExecutionStance.gradient,
                   opacity: (executionEnergy / 1000 * 0.75 + 0.15).toFixed(2),
                   transform: `scale(${1 + staggerVulnerability / 500})`
-                }"
+                }" aria-hidden="true"
               ></div>
-              <svg class="w-64 h-64 opacity-50 animate-[spin_45s_linear_infinite]" viewBox="0 0 200 200">
+              <svg class="w-64 h-64 opacity-50 animate-[spin_45s_linear_infinite]" viewBox="0 0 200 200" aria-hidden="true">
                 <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(244,63,94,0.4)" stroke-width="1.5" stroke-dasharray="4 4" />
                 <polygon points="100,20 180,100 100,180 20,100" fill="none" stroke="rgba(244,63,94,0.5)" stroke-width="1.2" />
                 <circle cx="100" cy="100" r="38" fill="none" stroke="rgba(245,158,11,0.5)" stroke-width="1" stroke-dasharray="2 2" />
@@ -4260,8 +4255,8 @@ func get_next_upgrade_cost() -&gt; int:
             </div>
 
             <!-- 顶部状态指示灯 -->
-            <div class="relative z-10 flex items-center justify-between text-xs">
-              <div class="flex items-center gap-2">
+            <div class="relative z-10 flex items-center justify-between text-xs flex-wrap gap-x-2 gap-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
                 <span class="w-2.5 h-2.5 rounded-full bg-rose-400 animate-pulse"></span>
                 <span class="font-mono text-rose-300 font-bold">VOID EXECUTION TARGETED</span>
                 <span class="text-gray-400 font-mono text-[10px]">| 狂暴 {{ enrageCountdown }}s 倒计时</span>
@@ -4282,7 +4277,7 @@ func get_next_upgrade_cost() -&gt; int:
             </div>
 
             <!-- 底部性能微视窗 -->
-            <div class="relative z-10 flex items-center justify-between pt-2 border-t border-slate-800/80 text-[11px] font-mono text-gray-400">
+            <div class="relative z-10 flex items-center justify-between pt-2 border-t border-slate-800/80 text-[11px] font-mono text-gray-400 flex-wrap gap-x-2 gap-y-1">
               <span>破盾所需最少动作: {{ calculatedRequiredActions }} 次连击</span>
               <span class="text-emerald-400 font-bold">
                 击破易伤: {{ staggerVulnerability }}%
@@ -4316,13 +4311,13 @@ func get_next_upgrade_cost() -&gt; int:
 
           <!-- 实时推演日志终端 -->
           <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 font-mono">
-            <div class="flex items-center justify-between text-xs text-gray-400 pb-1.5 border-b border-slate-800">
+            <div class="flex items-center justify-between text-xs text-gray-400 pb-1.5 border-b border-slate-800 flex-wrap gap-x-2 gap-y-1">
               <span class="flex items-center gap-1.5 text-rose-300 font-bold">
                 <span>💻</span> 首领破盾处决演练日志 (Execution Terminal)
               </span>
               <span class="text-[10px] text-gray-500">时序精度: 微秒级</span>
             </div>
-            <div class="space-y-1 text-[11px] text-gray-300 max-h-28 overflow-y-auto custom-scrollbar">
+            <div class="space-y-1 text-[11px] text-gray-300 max-h-28 overflow-y-auto custom-scrollbar" tabindex="0" role="region" aria-label="推演记录：💻 首领破盾处决演练日志 (Execution Terminal) 时序精度: 微秒级">
               <div v-for="(log, idx) in executionSimLogs" :key="idx" class="flex items-start gap-1.5">
                 <span class="text-rose-400 select-none">&gt;</span>
                 <span :class="log.includes('完成') || log.includes('成功') || log.includes('击破') ? 'text-emerald-400' : 'text-gray-300'">{{ log }}</span>
@@ -4352,7 +4347,7 @@ func get_next_upgrade_cost() -&gt; int:
               <span>首领绝对护盾值 (Boss Shield HP):</span>
               <span class="font-mono text-rose-400 font-bold">{{ (bossShieldHp / 1000).toFixed(0) }}k HP</span>
             </div>
-            <n-slider aria-label="首领绝对护盾值 (Boss Shield HP) 滑杆" v-model:value="bossShieldHp" :min="50000" :max="500000" :step="10000" />
+            <n-slider aria-label="首领绝对护盾值 (Boss Shield HP) 滑杆" v-model:value="bossShieldHp" :min="50000" :max="500000" :step="10000" v-control-label="'首领绝对护盾值 (Boss Shield HP) 滑杆'" />
             <div class="flex justify-between text-[9px] text-gray-500">
               <span>50k 弱质护盾</span>
               <span>200k 史诗屏障</span>
@@ -4366,7 +4361,7 @@ func get_next_upgrade_cost() -&gt; int:
               <span>狂暴灭团倒计时 (Enrage Timer):</span>
               <span class="font-mono text-amber-400 font-bold">{{ enrageCountdown }} 秒</span>
             </div>
-            <n-slider aria-label="狂暴灭团倒计时 (Enrage Timer) 滑杆" v-model:value="enrageCountdown" :min="10" :max="120" :step="1" />
+            <n-slider aria-label="狂暴灭团倒计时 (Enrage Timer) 滑杆" v-model:value="enrageCountdown" :min="10" :max="120" :step="1" v-control-label="'狂暴灭团倒计时 (Enrage Timer) 滑杆'" />
           </div>
 
           <!-- 弱点暴露击破易伤率 -->
@@ -4375,7 +4370,7 @@ func get_next_upgrade_cost() -&gt; int:
               <span>弱点暴露击破易伤 (Stagger Vulnerability):</span>
               <span class="font-mono text-cyan-400 font-bold">{{ staggerVulnerability }} %</span>
             </div>
-            <n-slider aria-label="弱点暴露击破易伤 (Stagger Vulnerability) 滑杆" v-model:value="staggerVulnerability" :min="100" :max="400" :step="10" />
+            <n-slider aria-label="弱点暴露击破易伤 (Stagger Vulnerability) 滑杆" v-model:value="staggerVulnerability" :min="100" :max="400" :step="10" v-control-label="'弱点暴露击破易伤 (Stagger Vulnerability) 滑杆'" />
           </div>
 
           <!-- 处决共鸣能量池 -->
@@ -4384,7 +4379,7 @@ func get_next_upgrade_cost() -&gt; int:
               <span>处决共鸣能量池 (Execution Energy):</span>
               <span class="font-mono text-purple-400 font-bold">{{ executionEnergy }} EP</span>
             </div>
-            <n-slider aria-label="处决共鸣能量池 (Execution Energy) 滑杆" v-model:value="executionEnergy" :min="100" :max="999" :step="1" />
+            <n-slider aria-label="处决共鸣能量池 (Execution Energy) 滑杆" v-model:value="executionEnergy" :min="100" :max="999" :step="1" v-control-label="'处决共鸣能量池 (Execution Energy) 滑杆'" />
           </div>
 
           <!-- 3 项处决开关 -->
@@ -4423,31 +4418,28 @@ func get_next_upgrade_cost() -&gt; int:
           </div>
 
           <div class="studio-src-tabs src-tabs-row flex items-center gap-2">
-            <div class="src-tabs-strip flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs font-mono">
+            <div class="src-tabs-strip flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs font-mono" role="tablist" aria-label="破限处决源码" @keydown="handleBossTabKeydown">
               <button
                 type="button"
-                :aria-pressed="activeExecutionCodeTab === 'resolver'"
                 class="px-2.5 py-1 rounded transition cursor-pointer"
                 :class="activeExecutionCodeTab === 'resolver' ? 'bg-rose-600 text-white font-bold' : 'text-gray-400 hover:text-gray-200'"
-                @click="activeExecutionCodeTab = 'resolver'"
+                @click="activeExecutionCodeTab = 'resolver'" id="boss-execution-tab-resolver" role="tab" :aria-selected="activeExecutionCodeTab === 'resolver'" :tabindex="activeExecutionCodeTab === 'resolver' ? 0 : -1" aria-controls="boss-execution-panel"
               >
                 execution_resolver.gd
               </button>
               <button
                 type="button"
-                :aria-pressed="activeExecutionCodeTab === 'stagger'"
                 class="px-2.5 py-1 rounded transition cursor-pointer"
                 :class="activeExecutionCodeTab === 'stagger' ? 'bg-rose-600 text-white font-bold' : 'text-gray-400 hover:text-gray-200'"
-                @click="activeExecutionCodeTab = 'stagger'"
+                @click="activeExecutionCodeTab = 'stagger'" id="boss-execution-tab-stagger" role="tab" :aria-selected="activeExecutionCodeTab === 'stagger'" :tabindex="activeExecutionCodeTab === 'stagger' ? 0 : -1" aria-controls="boss-execution-panel"
               >
                 stagger_stasis_engine.gd
               </button>
               <button
                 type="button"
-                :aria-pressed="activeExecutionCodeTab === 'ward'"
                 class="px-2.5 py-1 rounded transition cursor-pointer"
                 :class="activeExecutionCodeTab === 'ward' ? 'bg-rose-600 text-white font-bold' : 'text-gray-400 hover:text-gray-200'"
-                @click="activeExecutionCodeTab = 'ward'"
+                @click="activeExecutionCodeTab = 'ward'" id="boss-execution-tab-ward" role="tab" :aria-selected="activeExecutionCodeTab === 'ward'" :tabindex="activeExecutionCodeTab === 'ward' ? 0 : -1" aria-controls="boss-execution-panel"
               >
                 counter_ward_controller.gd
               </button>
@@ -4464,7 +4456,7 @@ func get_next_upgrade_cost() -&gt; int:
           </div>
         </div>
 
-        <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
+        <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar" id="boss-execution-panel" role="tabpanel" tabindex="0" :aria-labelledby="'boss-execution-tab-' + activeExecutionCodeTab.replace('_', '-')">
           <pre><code>{{ currentExecutionCode }}</code></pre>
         </div>
       </div>
@@ -4475,8 +4467,8 @@ func get_next_upgrade_cost() -&gt; int:
       id="world-boss-ai-studio"
       class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-red-950/80 via-slate-900/90 to-purple-950/80 border border-red-500/40 shadow-[0_0_40px_rgba(239,68,68,0.22)] space-y-6 relative overflow-hidden"
     >
-      <div class="absolute -right-20 -top-20 w-72 h-72 bg-red-600/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -left-20 -bottom-20 w-72 h-72 bg-purple-600/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -right-20 -top-20 w-72 h-72 bg-red-600/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute -left-20 -bottom-20 w-72 h-72 bg-purple-600/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
 
       <!-- 头部与操作区 -->
       <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-red-900/60 pb-5">
@@ -4547,7 +4539,7 @@ func get_next_upgrade_cost() -&gt; int:
           <div class="font-bold text-sm text-gray-100">{{ archetype.name }}</div>
           <div class="text-[11px] text-red-300/80 font-mono mt-0.5">{{ archetype.phases }}</div>
           <p class="text-xs text-gray-400 mt-2 line-clamp-2 leading-relaxed">{{ archetype.desc }}</p>
-          <div class="mt-3 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-gray-400 font-mono">
+          <div class="mt-3 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-gray-400 font-mono flex-wrap gap-x-2 gap-y-1">
             <span>生命值: {{ (archetype.baseHp / 10000).toFixed(0) }}万</span>
             <span class="text-red-400">狂暴秒伤: {{ archetype.rageDmg.toLocaleString() }}</span>
           </div>
@@ -4558,7 +4550,7 @@ func get_next_upgrade_cost() -&gt; int:
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 relative z-10">
         <!-- 左侧参数微调面板 -->
         <div class="lg:col-span-7 bg-slate-900/70 p-4 sm:p-5 rounded-xl border border-slate-800 space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2 flex-wrap gap-x-2 gap-y-1">
             <span class="text-xs font-bold text-gray-300 flex items-center gap-1.5">
               <span>⚙️</span> 首领阶段转移与狂暴倒计时微调
             </span>
@@ -4571,7 +4563,7 @@ func get_next_upgrade_cost() -&gt; int:
                 <span class="text-gray-300 font-medium">阶段转相血线阈值 (Phase Transition HP):</span>
                 <span class="font-mono text-red-400 font-bold">{{ phaseTransitionHp }}%</span>
               </div>
-              <n-slider aria-label="阶段转相血线阈值 (Phase Transition HP) 滑杆" v-model:value="phaseTransitionHp" :min="10" :max="50" :step="5" />
+              <n-slider aria-label="阶段转相血线阈值 (Phase Transition HP) 滑杆" v-model:value="phaseTransitionHp" :min="10" :max="50" :step="5" v-control-label="'阶段转相血线阈值 (Phase Transition HP) 滑杆'" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>濒死强袭 (10%)</span>
                 <span>标准转相 (25%)</span>
@@ -4584,7 +4576,7 @@ func get_next_upgrade_cost() -&gt; int:
                 <span class="text-gray-300 font-medium">狂暴超时倒计时 (Rage Timer Limit):</span>
                 <span class="font-mono text-amber-400 font-bold">{{ rageTimerLimitSec }} 秒</span>
               </div>
-              <n-slider aria-label="狂暴超时倒计时 (Rage Timer Limit) 滑杆" v-model:value="rageTimerLimitSec" :min="60" :max="300" :step="15" />
+              <n-slider aria-label="狂暴超时倒计时 (Rage Timer Limit) 滑杆" v-model:value="rageTimerLimitSec" :min="60" :max="300" :step="15" v-control-label="'狂暴超时倒计时 (Rage Timer Limit) 滑杆'" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>极限竞速 (60s)</span>
                 <span>标准攻坚 (180s)</span>
@@ -4597,7 +4589,7 @@ func get_next_upgrade_cost() -&gt; int:
                 <span class="text-gray-300 font-medium">绝境破防易伤乘数 (Despair Stagger Multiplier):</span>
                 <span class="font-mono text-cyan-400 font-bold">{{ despairStaggerMultiplier.toFixed(1) }}x</span>
               </div>
-              <n-slider aria-label="绝境破防易伤乘数 (Despair Stagger Multiplier) 滑杆" v-model:value="despairStaggerMultiplier" :min="1.5" :max="4.5" :step="0.1" />
+              <n-slider aria-label="绝境破防易伤乘数 (Despair Stagger Multiplier) 滑杆" v-model:value="despairStaggerMultiplier" :min="1.5" :max="4.5" :step="0.1" v-control-label="'绝境破防易伤乘数 (Despair Stagger Multiplier) 滑杆'" />
               <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
                 <span>常规破防 (1.5x)</span>
                 <span>绝境易伤 (3.0x)</span>
@@ -4610,8 +4602,8 @@ func get_next_upgrade_cost() -&gt; int:
                 <span class="text-gray-300 font-medium">全屏歼灭技蓄力前摇 (Annihilation Cast Window):</span>
                 <span class="font-mono text-purple-400 font-bold">{{ annihilationCastWindowMs }} ms</span>
               </div>
-              <n-slider aria-label="全屏歼灭技蓄力前摇 (Annihilation Cast Window) 滑杆" v-model:value="annihilationCastWindowMs" :min="800" :max="4000" :step="200" />
-              <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
+              <n-slider aria-label="全屏歼灭技蓄力前摇 (Annihilation Cast Window) 滑杆" v-model:value="annihilationCastWindowMs" :min="800" :max="4000" :step="200" v-control-label="'全屏歼灭技蓄力前摇 (Annihilation Cast Window) 滑杆'" />
+              <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5 flex-wrap gap-x-2 gap-y-1">
                 <span>瞬时致命 (800ms)</span>
                 <span>标准读条 (2200ms)</span>
                 <span>蓄力终结 (4000ms)</span>
@@ -4707,36 +4699,33 @@ func get_next_upgrade_cost() -&gt; int:
       <!-- Godot 4.6 LTS 实机驱动源码展台 -->
       <div class="bg-slate-900/80 p-4 sm:p-5 rounded-xl border border-slate-800 space-y-3 relative z-10">
         <div class="studio-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2">
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <span class="text-sm font-bold text-gray-200">Godot 4.6 LTS 实机引擎源码架构展台</span>
             <n-tag size="tiny" type="warning" round>RefCounted 零开销架构</n-tag>
           </div>
           <div class="studio-src-tabs src-tabs-row flex items-center gap-2">
-            <div class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
+            <div class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800" role="tablist" aria-label="世界首领 AI 源码" @keydown="handleBossTabKeydown">
               <button
                 type="button"
-                :aria-pressed="activeWorldBossCodeTab === 'fsm'"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activeWorldBossCodeTab === 'fsm' ? 'bg-red-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
-                @click="activeWorldBossCodeTab = 'fsm'"
+                @click="activeWorldBossCodeTab = 'fsm'" id="boss-world-tab-fsm" role="tab" :aria-selected="activeWorldBossCodeTab === 'fsm'" :tabindex="activeWorldBossCodeTab === 'fsm' ? 0 : -1" aria-controls="boss-world-panel"
               >
                 boss_fsm_engine.gd
               </button>
               <button
                 type="button"
-                :aria-pressed="activeWorldBossCodeTab === 'piercer'"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activeWorldBossCodeTab === 'piercer' ? 'bg-red-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
-                @click="activeWorldBossCodeTab = 'piercer'"
+                @click="activeWorldBossCodeTab = 'piercer'" id="boss-world-tab-piercer" role="tab" :aria-selected="activeWorldBossCodeTab === 'piercer'" :tabindex="activeWorldBossCodeTab === 'piercer' ? 0 : -1" aria-controls="boss-world-panel"
               >
                 phase_invincible_piercer.gd
               </button>
               <button
                 type="button"
-                :aria-pressed="activeWorldBossCodeTab === 'breaker'"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activeWorldBossCodeTab === 'breaker' ? 'bg-red-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
-                @click="activeWorldBossCodeTab = 'breaker'"
+                @click="activeWorldBossCodeTab = 'breaker'" id="boss-world-tab-breaker" role="tab" :aria-selected="activeWorldBossCodeTab === 'breaker'" :tabindex="activeWorldBossCodeTab === 'breaker' ? 0 : -1" aria-controls="boss-world-panel"
               >
                 rage_wipe_breaker.gd
               </button>
@@ -4747,7 +4736,7 @@ func get_next_upgrade_cost() -&gt; int:
           </div>
         </div>
 
-        <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
+        <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar" id="boss-world-panel" role="tabpanel" tabindex="0" :aria-labelledby="'boss-world-tab-' + activeWorldBossCodeTab.replace('_', '-')">
           <pre><code>{{ currentWorldBossCode }}</code></pre>
         </div>
       </div>
@@ -4760,7 +4749,7 @@ func get_next_upgrade_cost() -&gt; int:
     >
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-rose-500/20 pb-5">
         <div>
-          <div class="flex items-center gap-2 mb-1.5">
+          <div class="flex items-center gap-2 mb-1.5 flex-wrap">
             <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-mono font-bold text-xs border border-rose-500/30">
               DAWN STAGGER &amp; COUNTDOWN MATRIX v2.2.329
             </span>
@@ -4836,7 +4825,7 @@ func get_next_upgrade_cost() -&gt; int:
               <span class="text-gray-300">破晓极意破防虚弱窗口 (秒)</span>
               <span class="text-rose-400 font-mono font-bold">{{ dawnStaggerVulnerabilityWindow.toFixed(1) }} s</span>
             </div>
-            <n-slider aria-label="破晓极意破防虚弱窗口 (秒) 滑杆" v-model:value="dawnStaggerVulnerabilityWindow" :min="3.0" :max="15.0" :step="0.5" />
+            <n-slider aria-label="破晓极意破防虚弱窗口 (秒) 滑杆" v-model:value="dawnStaggerVulnerabilityWindow" :min="3.0" :max="15.0" :step="0.5" v-control-label="'破晓极意破防虚弱窗口 (秒) 滑杆'" />
           </div>
 
           <div>
@@ -4844,7 +4833,7 @@ func get_next_upgrade_cost() -&gt; int:
               <span class="text-gray-300">首领狂暴倒计时阈值预警 (秒)</span>
               <span class="text-amber-400 font-mono font-bold">{{ dawnEnrageCountdownWarningSec }} s</span>
             </div>
-            <n-slider aria-label="首领狂暴倒计时阈值预警 (秒) 滑杆" v-model:value="dawnEnrageCountdownWarningSec" :min="10" :max="120" :step="5" />
+            <n-slider aria-label="首领狂暴倒计时阈值预警 (秒) 滑杆" v-model:value="dawnEnrageCountdownWarningSec" :min="10" :max="120" :step="5" v-control-label="'首领狂暴倒计时阈值预警 (秒) 滑杆'" />
           </div>
 
           <div>
@@ -4852,7 +4841,7 @@ func get_next_upgrade_cost() -&gt; int:
               <span class="text-gray-300">多段连携破甲穿透率 (%)</span>
               <span class="text-cyan-400 font-mono font-bold">{{ dawnMultiHitArmorBreakRatio }} %</span>
             </div>
-            <n-slider aria-label="多段连携破甲穿透率 (%) 滑杆" v-model:value="dawnMultiHitArmorBreakRatio" :min="30" :max="95" :step="1" />
+            <n-slider aria-label="多段连携破甲穿透率 (%) 滑杆" v-model:value="dawnMultiHitArmorBreakRatio" :min="30" :max="95" :step="1" v-control-label="'多段连携破甲穿透率 (%) 滑杆'" />
           </div>
 
           <div>
@@ -4860,7 +4849,7 @@ func get_next_upgrade_cost() -&gt; int:
               <span class="text-gray-300">全队爆发聚能增幅 (%)</span>
               <span class="text-emerald-400 font-mono font-bold">{{ dawnPartyStaggerFocusBurstPct }} %</span>
             </div>
-            <n-slider aria-label="全队爆发聚能增幅 (%) 滑杆" v-model:value="dawnPartyStaggerFocusBurstPct" :min="100" :max="500" :step="10" />
+            <n-slider aria-label="全队爆发聚能增幅 (%) 滑杆" v-model:value="dawnPartyStaggerFocusBurstPct" :min="100" :max="500" :step="10" v-control-label="'全队爆发聚能增幅 (%) 滑杆'" />
           </div>
         </div>
 
@@ -4920,7 +4909,7 @@ func get_next_upgrade_cost() -&gt; int:
 
       <!-- 五阶段沙盘推演进度条 -->
       <div v-if="isSimulatingDawnStagger" class="space-y-2 bg-slate-950/80 p-4 rounded-xl border border-rose-500/30">
-        <div class="flex justify-between text-xs font-mono">
+        <div class="flex justify-between text-xs font-mono flex-wrap gap-x-2 gap-y-1">
           <span class="text-rose-300 flex items-center gap-2">
             <span class="animate-spin">🔄</span> {{ dawnSimulationStages[currentDawnSimStage] }}
           </span>
@@ -4937,18 +4926,16 @@ func get_next_upgrade_cost() -&gt; int:
             <n-tag size="small" type="error" round>res://scripts/combat/boss/</n-tag>
           </div>
           <div class="src-tabs-row flex items-center gap-2">
-            <n-radio-group aria-label="韧性破防源码页签" class="src-tabs-strip" v-model:value="activeDawnScriptTab" size="small">
-              <n-radio-button value="stagger_gauge">韧性破防器</n-radio-button>
-              <n-radio-button value="countdown_timer">机制倒计时</n-radio-button>
-              <n-radio-button value="burst_coordinator">团队爆发协同</n-radio-button>
-            </n-radio-group>
+            <div role="tablist" aria-label="韧性破防源码页签" class="src-tabs-strip flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs" @keydown="handleBossTabKeydown">
+                <button v-for="tab in dawnScriptTabs" :id="'boss-dawn-tab-' + tab.value" :key="tab.value" type="button" role="tab" :aria-selected="activeDawnScriptTab === tab.value" :tabindex="activeDawnScriptTab === tab.value ? 0 : -1" aria-controls="boss-dawn-panel" class="px-2.5 py-1 rounded transition cursor-pointer" :class="activeDawnScriptTab === tab.value ? 'bg-rose-600 text-white font-bold' : 'text-gray-400 hover:text-white'" @click="activeDawnScriptTab = tab.value">{{ tab.label }}</button>
+              </div>
             <n-button type="info" size="tiny" secondary round @click="copyDawnScript">
               复制当前脚本
             </n-button>
           </div>
         </div>
 
-        <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
+        <div id="boss-dawn-panel" role="tabpanel" tabindex="0" :aria-labelledby="'boss-dawn-tab-' + activeDawnScriptTab" class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
           <pre><code>{{ currentDawnScriptCode }}</code></pre>
         </div>
       </div>
@@ -4959,12 +4946,73 @@ func get_next_upgrade_cost() -&gt; int:
 <script setup lang="ts">
 import '@/vble/styles/core-interactions.css'
 import { ref, computed, onUnmounted } from 'vue'
+import { vControlLabel } from '@/vble/utils/controlLabel'
 import { useMessage } from 'naive-ui'
 import { bossTacticsList, type BossTacticItem } from '../config/bossTactics'
 import { ribbonImmunityStatuses } from '../config/ribbonImmunityConfig'
 import { vol03GilgameshBattles, vol03GenjiSetItems } from '../config/vol03GilgameshContractConfig'
 
 const message = useMessage()
+
+const bossPendingTimeouts = new Set<ReturnType<typeof setTimeout>>()
+let bossDawnInterval: ReturnType<typeof setInterval> | null = null
+let bossCopyTimeout: ReturnType<typeof setTimeout> | null = null
+let bossViewUnmounted = false
+
+const scheduleBossTimeout = (callback: () => void, delay: number) => {
+  if (bossViewUnmounted) return undefined
+  const id = setTimeout(() => {
+    bossPendingTimeouts.delete(id)
+    if (!bossViewUnmounted) callback()
+  }, delay)
+  bossPendingTimeouts.add(id)
+  return id
+}
+
+const bossScrollBehavior = (): ScrollBehavior =>
+  typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ? 'auto'
+    : 'smooth'
+
+const dawnScriptTabs = [
+  { value: 'stagger_gauge', label: '韧性破防器' },
+  { value: 'countdown_timer', label: '机制倒计时' },
+  { value: 'burst_coordinator', label: '团队爆发协同' }
+] as const
+
+const handleBossTabKeydown = (event: KeyboardEvent) => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+  const list = event.currentTarget as HTMLElement | null
+  const target = event.target as HTMLElement | null
+  if (!list || !target) return
+  const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>('[role="tab"]:not(:disabled)'))
+  const current = target.closest<HTMLButtonElement>('[role="tab"]')
+  if (!current) return
+  const index = tabs.indexOf(current)
+  if (index < 0 || tabs.length === 0) return
+  let next: number
+  switch (event.key) {
+    case 'ArrowRight': next = (index + 1) % tabs.length; break
+    case 'ArrowLeft': next = (index - 1 + tabs.length) % tabs.length; break
+    case 'Home': next = 0; break
+    case 'End': next = tabs.length - 1; break
+    default: return
+  }
+  event.preventDefault()
+  tabs[next].click()
+  tabs[next].focus()
+}
+
+onUnmounted(() => {
+  bossViewUnmounted = true
+  bossPendingTimeouts.forEach(id => clearTimeout(id))
+  bossPendingTimeouts.clear()
+  if (bossDawnInterval) {
+    clearInterval(bossDawnInterval)
+    bossDawnInterval = null
+  }
+})
+
 
 const activeTier = ref('all')
 const searchKeyword = ref('')
@@ -5019,8 +5067,9 @@ const filteredBosses = computed(() => {
     }
 
     // 搜索关键字匹配
-    if (searchKeyword.value.trim()) {
-      const q = searchKeyword.value.trim().toLowerCase()
+    const keyword = String(searchKeyword.value ?? '').trim()
+    if (keyword) {
+      const q = keyword.toLowerCase()
       const match =
         b.name.toLowerCase().includes(q) ||
         b.title.toLowerCase().includes(q) ||
@@ -5064,7 +5113,7 @@ const selectForSimulation = (id: string) => {
 const scrollToStudio = () => {
   const el = document.getElementById('raid-studio')
   if (el) {
-    el.scrollIntoView({ behavior: 'smooth' })
+    el.scrollIntoView({ behavior: bossScrollBehavior() })
   }
 }
 
@@ -5297,11 +5346,17 @@ const copyGodotCode = async () => {
         ? 'boss_stagger_enrage_resolver.gd' 
         : 'void_dual_superboss_raid_engine.gd'
     await navigator.clipboard.writeText(textToCopy)
+    if (bossViewUnmounted) return
     copiedCode.value = true
     message.success(`已复制 ${fileName} 核心实机代码！`)
-    setTimeout(() => {
+    if (bossCopyTimeout) {
+      clearTimeout(bossCopyTimeout)
+      bossPendingTimeouts.delete(bossCopyTimeout)
+    }
+    bossCopyTimeout = scheduleBossTimeout(() => {
       copiedCode.value = false
-    }, 3000)
+      bossCopyTimeout = null
+    }, 3000) || null
   } catch {
     message.error('复制失败，请手动选取复制')
   }
@@ -5677,7 +5732,7 @@ static func resolve_party_stagger_burst(boss_shield: float, actions_damage: Arra
 const scrollToExecutionStudio = () => {
   const el = document.getElementById('void-execution-studio')
   if (el) {
-    el.scrollIntoView({ behavior: 'smooth' })
+    el.scrollIntoView({ behavior: bossScrollBehavior() })
   }
 }
 
@@ -5685,7 +5740,7 @@ const scrollToExecutionStudio = () => {
 const scrollToDualRaidStudio = () => {
   const el = document.getElementById('dual-raid-studio')
   if (el) {
-    el.scrollIntoView({ behavior: 'smooth' })
+    el.scrollIntoView({ behavior: bossScrollBehavior() })
   }
 }
 
@@ -6081,19 +6136,19 @@ const runExecutionSimulation = () => {
   isSimulatingExecution.value = true
   executionSimLogs.value = ['[0.00s] 锁定目标首领，探测绝对护盾值 ' + (bossShieldHp.value / 1000).toFixed(0) + 'k HP，狂暴倒计时 ' + enrageCountdown.value + 's...']
 
-  setTimeout(() => {
+  scheduleBossTimeout(() => {
     executionSimLogs.value.unshift(`[0.40s] 弱点部位暴露，击破易伤提升至 ${staggerVulnerability.value}%，注入处决能量 ${executionEnergy.value} EP`)
   }, 400)
 
-  setTimeout(() => {
+  scheduleBossTimeout(() => {
     executionSimLogs.value.unshift(`[0.85s] ${counterImmunityAura.value ? '虚空反击死斗规避光环激活（免疫首领自爆反噬）' : '未开启反击免疫，需防范首领濒死灭团技'}`)
   }, 850)
 
-  setTimeout(() => {
+  scheduleBossTimeout(() => {
     executionSimLogs.value.unshift(`[1.30s] ${damageCapBreakerPermit.value ? '解除 99,999 伤害天花板，破限处决阈值提升至 500,000' : '维持常规伤害封顶'}，战技击发！`)
   }, 1300)
 
-  setTimeout(() => {
+  scheduleBossTimeout(() => {
     executionSimLogs.value.unshift(`[1.75s] 处决爆发达成！理论总伤 ${calculatedExecutionDamage.value.toLocaleString()} HP，击杀率 ${calculatedClearChance.value}%，破盾用时 ${calculatedRequiredActions.value} 次连击`)
     isSimulatingExecution.value = false
     if (message) message.success('虚空首领破限处决演练完成，斩杀战术已锁定！')
@@ -6253,6 +6308,8 @@ const copyExecutionCode = () => {
     }).catch(() => {
       if (message) message.error('复制失败，请手动选取复制')
     })
+  } else if (message) {
+    message.error('复制失败，请手动选取复制')
   }
 }
 
@@ -6366,7 +6423,7 @@ const calculatedRaidDifficultyTier = computed(() => {
 
 const scrollToWorldBossAiStudio = () => {
   const el = document.getElementById('world-boss-ai-studio')
-  if (el) el.scrollIntoView({ behavior: 'smooth' })
+  if (el) el.scrollIntoView({ behavior: bossScrollBehavior() })
 }
 
 const resetWorldBossAiParameters = () => {
@@ -6387,22 +6444,22 @@ const runWorldBossAiSimulation = () => {
   worldBossAiSimStep.value = 1
   worldBossAiSimCurrentLog.value = `阶段 1/5: 扫描 ${bossTacticsList.length} 柱世界首领 AI 决策树，构建阶段状态转移方程...`
 
-  setTimeout(() => {
+  scheduleBossTimeout(() => {
     worldBossAiSimStep.value = 2
     worldBossAiSimCurrentLog.value = '阶段 2/5: 注入以太阶段转相血线信号，测算狂暴前摇读条断路器...'
   }, 400)
 
-  setTimeout(() => {
+  scheduleBossTimeout(() => {
     worldBossAiSimStep.value = 3
     worldBossAiSimCurrentLog.value = '阶段 3/5: 加载绝境易伤倍率模型，激活转相无敌膜真伤穿透符印...'
   }, 800)
 
-  setTimeout(() => {
+  scheduleBossTimeout(() => {
     worldBossAiSimStep.value = 4
     worldBossAiSimCurrentLog.value = '阶段 4/5: 挂载防猝死锁血断路器，校准 Godot 4.6 LTS 状态机时钟...'
   }, 1200)
 
-  setTimeout(() => {
+  scheduleBossTimeout(() => {
     worldBossAiSimStep.value = 5
     worldBossAiSimCurrentLog.value = '阶段 5/5: 生成首领攻坚方案证书，锁定实机运行时物理逻辑参数！'
     isSimulatingWorldBossAi.value = false
@@ -6539,6 +6596,8 @@ const copyWorldBossAiCode = () => {
     }).catch(() => {
       if (message) message.error('复制失败，请手动选取复制')
     })
+  } else if (message) {
+    message.error('复制失败，请手动选取复制')
   }
 }
 
@@ -6548,7 +6607,7 @@ const copyWorldBossAiCode = () => {
 const scrollToDawnStaggerStudio = () => {
   const el = document.getElementById('dawn-stagger-countdown-studio')
   if (el) {
-    el.scrollIntoView({ behavior: 'smooth' })
+    el.scrollIntoView({ behavior: bossScrollBehavior() })
   }
 }
 
@@ -6665,12 +6724,14 @@ const runDawnStaggerSimulation = () => {
       currentDawnSimStage.value++
     } else {
       clearInterval(interval)
+      bossDawnInterval = null
       isSimulatingDawnStagger.value = false
       if (message) {
         message.success(`【破晓极意沙盘】推演成功！首领狂暴成功化解，斩杀倍率：${dawnCalculatedMetrics.value.burstMultiplier}`)
       }
     }
   }, 400)
+  bossDawnInterval = interval
 }
 
 const exportDawnStaggerCertificate = () => {
@@ -6689,8 +6750,13 @@ const exportDawnStaggerCertificate = () => {
 验证状态: 官方攻坚沙盘校验认证通过 (Godot 4.6 LTS Verified)
 ===================================================`
   if (navigator && navigator.clipboard) {
-    navigator.clipboard.writeText(cert)
-    if (message) message.success('已导出首领攻坚方案防伪证书到剪贴板！')
+    navigator.clipboard.writeText(cert).then(() => {
+      if (message && !bossViewUnmounted) message.success('已导出首领攻坚方案防伪证书到剪贴板！')
+    }).catch(() => {
+      if (message && !bossViewUnmounted) message.error('复制失败，请手动选取复制')
+    })
+  } else if (message) {
+    message.error('复制失败，请手动选取复制')
   }
 }
 
@@ -6764,19 +6830,24 @@ static func calculate_stagger_burst(base_dps: float, burst_pct: float, uncap_act
 }
 
 const currentDawnScriptCode = computed(() => {
-  return dawnScriptCodes[activeDawnScriptTab.value]
+  return dawnScriptCodes[activeDawnScriptTab.value] || dawnScriptCodes.stagger_gauge
 })
 
 const copyDawnScript = () => {
   if (navigator && navigator.clipboard) {
-    navigator.clipboard.writeText(currentDawnScriptCode.value)
-    if (message) message.success('已复制 Godot 4.6 LTS 首领攻坚源码到剪贴板！')
+    navigator.clipboard.writeText(currentDawnScriptCode.value || '').then(() => {
+      if (message && !bossViewUnmounted) message.success('已复制 Godot 4.6 LTS 首领攻坚源码到剪贴板！')
+    }).catch(() => {
+      if (message && !bossViewUnmounted) message.error('复制失败，请手动选取复制')
+    })
+  } else if (message) {
+    message.error('复制失败，请手动选取复制')
   }
 }
 
 const scrollToDrainReaperStudio = () => {
   const el = document.getElementById('drain-reaper-studio')
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  if (el) el.scrollIntoView({ behavior: bossScrollBehavior(), block: 'start' })
 }
 
 const vol18Ac05Phases = ref(6)
@@ -7186,7 +7257,7 @@ const reaperExplosionDamage = computed(() => {
 
 // VOL.03 §7-§10 全域首领参数总表、天平断头台与吉尔伽美什源氏四件套偷盗工坊 (v2.2.371)
 const scrollToVol03BossContractStudio = () => {
-  document.getElementById('vol03-boss-contract-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  document.getElementById('vol03-boss-contract-studio')?.scrollIntoView({ behavior: bossScrollBehavior(), block: 'start' })
 }
 
 const vol03StudioTab = ref<'sheet' | 'mechanics'>('sheet')
@@ -7574,4 +7645,298 @@ function bosAcShStart() {
     white-space: nowrap;
   }
 }
+
+/* 文本、代码与布局容器 */
+.boss-tactics-page {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.boss-tactics-page > *,
+.boss-tactics-page :deep(.grid > *),
+.boss-tactics-page :deep(.flex > *:not(.shrink-0)) {
+  min-width: 0;
+  max-width: 100%;
+}
+.boss-tactics-page :deep(:is(p, li, h1, h2, h3, h4, span, div, dd, dt, label)) {
+  overflow-wrap: anywhere;
+}
+.boss-tactics-page :deep(pre) {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.boss-tactics-page :deep(pre code) {
+  overflow-wrap: normal;
+}
+.boss-tactics-page :deep(:is(p, li, span, div) > code) {
+  overflow-wrap: anywhere;
+}
+.boss-tactics-page :deep(:is(.overflow-x-auto, .overflow-y-auto, .overflow-auto, pre)) {
+  max-width: 100%;
+  scroll-padding: 4px;
+}
+.boss-tactics-page :deep(select),
+.boss-tactics-page :deep(input) {
+  max-width: 100%;
+}
+.boss-tactics-page :deep(.n-button) {
+  max-width: 100%;
+  height: auto;
+  min-height: var(--n-height);
+  white-space: normal;
+}
+.boss-tactics-page :deep(.n-button__content) {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.boss-tactics-page :deep(button:not(.n-button)) {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.boss-tactics-page :deep(.src-tabs-row) {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.boss-tactics-page :deep([role="tablist"]) {
+  max-width: 100%;
+  scroll-padding: 4px;
+}
+.boss-tactics-page :deep(.n-switch),
+.boss-tactics-page :deep(.n-tag) {
+  flex-shrink: 0;
+}
+.boss-tactics-page :deep([id$="-studio"]) {
+  scroll-margin-top: 1rem;
+}
+
+/* 键盘焦点 */
+.boss-tactics-page :deep(:is(a, button, input, select, textarea, [tabindex], [role="button"], [role="switch"], [role="slider"], [role="tab"], .n-base-selection-label):focus-visible) {
+  outline: 3px solid #67e8f9 !important;
+  outline-offset: 2px;
+}
+.boss-tactics-page :deep(:is(pre, [role="region"], [role="tab"], .overflow-x-auto *, .overflow-y-auto *, .overflow-auto *):focus-visible) {
+  outline-offset: -3px;
+}
+.boss-tactics-page :deep(.n-input:focus-within) {
+  outline: 3px solid #67e8f9 !important;
+  outline-offset: 2px;
+}
+
+/* 表单控件边界 */
+.boss-tactics-page :deep(select),
+.boss-tactics-page :deep(input:not([type="checkbox"]):not([type="range"]):not(.n-input__input-el)) {
+  border-color: #94a3b8;
+}
+
+@media (prefers-color-scheme: light) {
+  .boss-tactics-page :deep(:is(a, button, input, select, textarea, [tabindex], [role="button"], [role="switch"], [role="slider"], [role="tab"], .n-base-selection-label):focus-visible),
+  .boss-tactics-page :deep(.n-input:focus-within) {
+    outline-color: #1d4ed8 !important;
+  }
+  .boss-tactics-page :deep(select),
+  .boss-tactics-page :deep(input:not([type="checkbox"]):not([type="range"]):not(.n-input__input-el)) {
+    border-color: #64748b !important;
+  }
+  .boss-tactics-page :deep([class~="hover:bg-slate-700"]:hover),
+  .boss-tactics-page :deep([class~="hover:bg-slate-600"]:hover) {
+    background-color: #cbd5e1 !important;
+  }
+  .boss-tactics-page :deep(.n-switch:not(.n-switch--active) .n-switch__rail) {
+    box-shadow: inset 0 0 0 1px #64748b !important;
+  }
+  .boss-tactics-page :deep(.text-glow-amber) {
+    text-shadow: none;
+    filter: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .boss-tactics-page :deep(:is(.text-red-400, [class~="text-red-400/80"], [class~="text-red-300/80"])) {
+    color: #fca5a5 !important;
+  }
+  .boss-tactics-page :deep(:is(.text-rose-400, [class~="text-rose-200/80"])) {
+    color: #fda4af !important;
+  }
+  .boss-tactics-page :deep(:is(.text-purple-400, [class~="text-purple-400/80"])) {
+    color: #d8b4fe !important;
+  }
+  .boss-tactics-page :deep([class~="text-amber-400/80"]) { color: #fcd34d !important; }
+  .boss-tactics-page :deep([class~="text-cyan-400/80"]) { color: #a5f3fc !important; }
+
+  .boss-tactics-page :deep(.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary)),
+  .boss-tactics-page :deep(.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary) :is(.n-button__content, .n-button__icon)) {
+    color: #fda4af !important;
+    -webkit-text-fill-color: #fda4af !important;
+  }
+  .boss-tactics-page :deep(.n-button--info-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary)),
+  .boss-tactics-page :deep(.n-button--info-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary) :is(.n-button__content, .n-button__icon)) {
+    color: #7dd3fc !important;
+    -webkit-text-fill-color: #7dd3fc !important;
+  }
+  .boss-tactics-page :deep(.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary)),
+  .boss-tactics-page :deep(.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary) :is(.n-button__content, .n-button__icon)) {
+    color: #fcd34d !important;
+    -webkit-text-fill-color: #fcd34d !important;
+  }
+}
+
+@media (max-width: 639px) {
+  .boss-tactics-page > :is(div, header):is([class~="p-5"], [class~="p-6"]) {
+    padding: 1rem;
+  }
+  .boss-tactics-page :deep(.boss-reaper-choices > button),
+  .boss-tactics-page :deep(.boss-card-actions > button) {
+    white-space: normal;
+  }
+  .boss-tactics-page :deep(:is(.drop-src-title, .spec-src-title, .boss-core-src-title) .n-tag) {
+    height: auto;
+    min-height: var(--n-height);
+  }
+  .boss-tactics-page :deep(:is(.drop-src-title, .spec-src-title, .boss-core-src-title) .n-tag .n-tag__content),
+  .boss-tactics-page :deep(.spec-src-title > span) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .boss-tactics-page :deep(a[href]),
+  .boss-tactics-page :deep(button),
+  .boss-tactics-page :deep([role="button"]),
+  .boss-tactics-page :deep(select),
+  .boss-tactics-page :deep(input:not([type="checkbox"]):not(.n-input__input-el):not([type="radio"])) {
+    min-height: 44px;
+    min-width: 44px;
+    box-sizing: border-box;
+  }
+  .boss-tactics-page :deep(button:not(.n-button)) {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  .boss-tactics-page :deep(.n-button) {
+    justify-content: center;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .boss-tactics-page :deep(label:has(input[type="checkbox"])),
+  .boss-tactics-page :deep(label:has(input[type="range"])) {
+    min-height: 44px;
+  }
+  .boss-tactics-page :deep(input[type="checkbox"]) {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+  .boss-tactics-page :deep(.n-switch) {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+  .boss-tactics-page :deep(.n-switch) {
+    align-items: center;
+  }
+  .boss-tactics-page :deep(.n-slider) {
+    min-height: 44px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    box-sizing: border-box;
+  }
+  .boss-tactics-page :deep(.n-input),
+  .boss-tactics-page :deep(.n-base-selection) {
+    --n-height: 44px !important;
+    align-items: stretch;
+  }
+  .boss-tactics-page :deep(.n-input),
+  .boss-tactics-page :deep(.n-base-selection-label),
+  .boss-tactics-page :deep(.n-input__input-el) {
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+  .boss-tactics-page :deep(.n-input .n-base-clear) {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* 顶部横幅：恢复右侧操作区宽度限制，保证标题区占据主要宽度 */
+.boss-tactics-page > .header-card > .boss-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.boss-tactics-page > .header-card > .boss-hero-layout > .boss-hero-content,
+.boss-tactics-page > .header-card > .boss-hero-layout > .boss-hero-actions {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.boss-tactics-page > .header-card .boss-hero-content h1 {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.boss-tactics-page > .header-card .boss-hero-content h1 > span:not(.shrink-0) {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+@media (min-width: 1280px) {
+  .boss-tactics-page > .header-card > .boss-hero-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+    gap: 1.5rem;
+  }
+}
+
+/* 原生滑块：html 的深色色彩方案会让浅色模式下的剩余轨道变黑，这里按主题显式设置 */
+.boss-tactics-page :deep(input[type="range"]) {
+  --boss-range-accent: #fda4af;
+  color-scheme: dark;
+  accent-color: var(--boss-range-accent);
+  background: transparent;
+}
+.boss-tactics-page :deep(input[type="range"].accent-rose-400) { --boss-range-accent: #fda4af; }
+.boss-tactics-page :deep(input[type="range"].accent-emerald-400) { --boss-range-accent: #6ee7b7; }
+.boss-tactics-page :deep(input[type="range"].accent-lime-400) { --boss-range-accent: #bef264; }
+.boss-tactics-page :deep(input[type="range"].accent-purple-400) { --boss-range-accent: #d8b4fe; }
+.boss-tactics-page :deep(input[type="range"].accent-cyan-400) { --boss-range-accent: #67e8f9; }
+
+@media (prefers-color-scheme: light) {
+  .boss-tactics-page :deep(input[type="range"]) {
+    color-scheme: light;
+    background: transparent;
+  }
+  .boss-tactics-page :deep(input[type="range"]),
+  .boss-tactics-page :deep(input[type="range"].accent-rose-400) { --boss-range-accent: #be123c; }
+  .boss-tactics-page :deep(input[type="range"].accent-emerald-400) { --boss-range-accent: #047857; }
+  .boss-tactics-page :deep(input[type="range"].accent-lime-400) { --boss-range-accent: #4d7c0f; }
+  .boss-tactics-page :deep(input[type="range"].accent-purple-400) { --boss-range-accent: #7e22ce; }
+  .boss-tactics-page :deep(input[type="range"].accent-cyan-400) { --boss-range-accent: #0e7490; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boss-tactics-page,
+  .boss-tactics-page :deep(*),
+  .boss-tactics-page :deep(*::before),
+  .boss-tactics-page :deep(*::after) {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (prefers-color-scheme: light) {
+  .boss-tactics-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover),
+  .boss-tactics-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover :is(.n-button__content, .n-button__icon, .n-button__icon *)) {
+    color: #451a03 !important;
+    -webkit-text-fill-color: #451a03 !important;
+  }
+}
+
 </style>
