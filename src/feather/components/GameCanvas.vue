@@ -271,7 +271,7 @@
         </button>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="feather-action-buttons flex items-center gap-2">
         <button
           type="button"
           aria-label="持续开火射击"
@@ -289,7 +289,7 @@
           type="button"
           @click="triggerOverload"
           :disabled="overloadGauge < 100"
-          class="px-4 py-2 rounded-lg font-bold shadow transition-all flex items-center gap-1"
+          class="feather-action-overload px-4 py-2 rounded-lg font-bold shadow transition-all flex items-center gap-1"
           :class="overloadGauge >= 100
             ? 'bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-gray-950 animate-bounce shadow-[0_0_15px_#f59e0b]'
             : 'bg-gray-800 text-gray-500 cursor-not-allowed'"
@@ -1140,5 +1140,28 @@ html .feather-layout .feather-game button.from-red-600.to-amber-600 {
   background-color: #b91c1c !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
+}
+/* 窄屏（<640px）：底部「开火」「超载爆发」「精准模式」三个按钮原先被挤在同一行，文字折成两行且「精准模式」从词中间断开；改为整行两列网格，开火与精准模式各占第一行一列，「超载爆发」独占第二行，按钮文字保持单行；640px 及以上保持原桌面布局 */
+@media (max-width: 639px) {
+  .feather-game .feather-action-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .feather-game .feather-action-buttons > button {
+    white-space: nowrap;
+    justify-content: center;
+    min-width: 0;
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .feather-game .feather-action-buttons > button:last-child {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .feather-game .feather-action-buttons > .feather-action-overload {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
 }
 </style>
