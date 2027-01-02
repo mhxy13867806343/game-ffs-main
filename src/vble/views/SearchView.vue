@@ -110,7 +110,7 @@
         </button>
       </div>
 
-      <div class="text-xs text-gray-400 font-mono">
+      <div role="status" aria-live="polite" class="text-xs text-gray-400 font-mono">
         全景匹配 <strong class="text-cyan-400 font-bold text-sm">{{ filteredResults.length }}</strong> 条档案
         <span v-if="filteredResults.length > pageSize" class="ml-1 text-gray-500">
           （当前显示第 {{ pageStartIndex }}–{{ pageEndIndex }} 条）
@@ -151,7 +151,7 @@
             </template>
           </p>
 
-          <div v-if="res.extra" class="p-2 rounded bg-slate-950/70 border border-slate-850 text-amber-300/90 font-mono text-xs truncate">
+          <div v-if="res.extra" class="p-2 rounded bg-slate-950/70 border border-slate-850 text-amber-300/90 font-mono text-xs break-words">
             {{ res.extra }}
           </div>
         </div>
@@ -859,7 +859,7 @@
 
 <script setup lang="ts">
 import { vControlLabel } from '@/vble/utils/controlLabel'
-import { ref, computed, watch, nextTick, type Directive } from 'vue'
+import { ref, computed, watch, nextTick, onUnmounted, type Directive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
@@ -875,6 +875,23 @@ import { GODOT_NOTICES } from '../config/godotNoticesConfig'
 const route = useRoute()
 const message = useMessage()
 const gameStore = useGameStore()
+
+// 离开页面时统一清理所有定时器，避免卸载后继续写入状态或弹出提示
+const searchTimers = new Set<ReturnType<typeof setTimeout>>()
+let searchDisposed = false
+function searchTimeout(callback: () => void, delay: number) {
+  const id = setTimeout(() => {
+    searchTimers.delete(id)
+    if (!searchDisposed) callback()
+  }, delay)
+  searchTimers.add(id)
+  return id
+}
+onUnmounted(() => {
+  searchDisposed = true
+  searchTimers.forEach((id) => clearTimeout(id))
+  searchTimers.clear()
+})
 
 const keyword = ref((route.query.q as string) || '')
 const selectedCategory = ref('all')
@@ -1560,7 +1577,7 @@ const copyGodotCode = async () => {
     await navigator.clipboard.writeText(godotCodeText)
     copiedCode.value = true
     message.success('已复制 omni_database_search.gd 核心实机代码！')
-    setTimeout(() => {
+    searchTimeout(() => {
       copiedCode.value = false
     }, 3000)
   } catch {
@@ -1725,7 +1742,7 @@ const runOmniRecallSimulation = () => {
     { time: new Date().toLocaleTimeString(), text: '[MemoryPrewarm] 载入魔物/装备/职业全字典，内存预热完成，消除磁盘 IO', color: 'text-cyan-400' }
   ]
 
-  setTimeout(() => {
+  searchTimeout(() => {
     searchSimStage.value = 2
     searchSimProgress.value = 40
     searchSimStageName.value = 'N-Gram 分词滑动窗口与编辑距离容错对齐'
@@ -1736,7 +1753,7 @@ const runOmniRecallSimulation = () => {
     })
   }, 400)
 
-  setTimeout(() => {
+  searchTimeout(() => {
     searchSimStage.value = 3
     searchSimProgress.value = 65
     searchSimStageName.value = 'BM25 权重点积与热词动态重排'
@@ -1747,7 +1764,7 @@ const runOmniRecallSimulation = () => {
     })
   }, 800)
 
-  setTimeout(() => {
+  searchTimeout(() => {
     searchSimStage.value = 4
     searchSimProgress.value = 85
     searchSimStageName.value = '知识图谱多跳 BFS 羁绊推理封板'
@@ -1758,7 +1775,7 @@ const runOmniRecallSimulation = () => {
     })
   }, 1200)
 
-  setTimeout(() => {
+  searchTimeout(() => {
     searchSimStage.value = 5
     searchSimProgress.value = 100
     searchSimStageName.value = '推演闭环完成，防伪证书已签名'
@@ -2051,7 +2068,7 @@ const runSimulatedWarpSearch = () => {
     color: 'text-teal-300'
   })
 
-  setTimeout(() => {
+  searchTimeout(() => {
     warpSearchStep.value = 2
     warpSearchLogs.value.unshift({
       time: new Date().toLocaleTimeString(),
@@ -2060,7 +2077,7 @@ const runSimulatedWarpSearch = () => {
     })
   }, 400)
 
-  setTimeout(() => {
+  searchTimeout(() => {
     warpSearchStep.value = 3
     warpSearchLogs.value.unshift({
       time: new Date().toLocaleTimeString(),
@@ -2069,7 +2086,7 @@ const runSimulatedWarpSearch = () => {
     })
   }, 800)
 
-  setTimeout(() => {
+  searchTimeout(() => {
     warpSearchStep.value = 4
     warpSearchLogs.value.unshift({
       time: new Date().toLocaleTimeString(),
@@ -2078,7 +2095,7 @@ const runSimulatedWarpSearch = () => {
     })
   }, 1200)
 
-  setTimeout(() => {
+  searchTimeout(() => {
     warpSearchStep.value = 5
     const hash = 'SEARCH-SHA256-' + Math.random().toString(16).substring(2, 10).toUpperCase() + Math.random().toString(16).substring(2, 6).toUpperCase()
     semanticCertHash.value = hash
@@ -2312,6 +2329,10 @@ const copyActiveSemanticCode = () => {
   text-shadow: 0 0 12px rgba(6, 182, 212, 0.4);
 }
 
+.search-page h1 {
+  text-wrap: balance;
+}
+
 /* 移动端：源码页签条与「复制源码」按钮在卡片内换行/横向滚动，避免被 overflow-hidden 卡片裁掉 */
 @media (max-width: 640px) {
   .src-tabs-row {
@@ -2393,6 +2414,26 @@ a[href]:focus-visible,
     background-color: #fef08a;
     color: #0f172a;
     -webkit-text-fill-color: #0f172a;
+  }
+
+  .search-page .search-chip-btn:hover {
+    color: #0e7490 !important;
+    border-color: #0284c7 !important;
+    background-color: #e0f2fe !important;
+  }
+
+  .search-page .search-cat-btn[aria-pressed="false"]:hover {
+    color: #0f172a !important;
+    background-color: #e2e8f0 !important;
+  }
+
+  .search-page .group:hover h3 {
+    color: #0e7490 !important;
+  }
+
+  .search-page a[class*="hover:text-cyan-200"]:hover {
+    color: #0e7490 !important;
+    background-color: rgba(14, 116, 144, 0.1) !important;
   }
 }
 
