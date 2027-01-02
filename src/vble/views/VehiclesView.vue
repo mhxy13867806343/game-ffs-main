@@ -2094,7 +2094,7 @@
             <span class="text-base">📜</span>
             <span class="font-mono text-sm font-bold text-amber-300">Godot 4.6 LTS 核心实机算法引擎</span>
           </div>
-          <div role="tablist" aria-label="载具导航与巡航脚本切换" class="src-tabs-strip flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800">
+          <div tabindex="0" role="tablist" aria-label="载具导航与巡航脚本切换" class="src-tabs-strip flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800">
             <button role="tab" :aria-selected="activeCodeTab === 'nav'"
               type="button"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
@@ -5193,7 +5193,7 @@ const vol06AcceptanceList = [
 }
 
 /* 平板/窄桌面：「Godot 4.6 LTS 核心实机算法引擎」展台的 5 个源码页签与「复制代码」在 768/1024px 等宽度下超出卡片右侧；允许标题组收缩、页签条在卡片内横向滚动 */
-@media (min-width: 641px) and (max-width: 1439px) {
+@media (min-width: 640px) and (max-width: 1439px) {
   .vehicle-engine-head {
     flex-wrap: wrap;
   }
