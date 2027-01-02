@@ -1,5 +1,5 @@
 <template>
-  <div class="v1-progress-view max-w-6xl mx-auto space-y-8 px-3 sm:px-6 py-4">
+  <div ref="progressRoot" class="v1-progress-view max-w-6xl mx-auto space-y-8 px-3 sm:px-6 py-4">
     <!-- 顶部横幅 -->
     <div class="header-card p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-blue-950/60 via-slate-900/80 to-emerald-950/60 border border-emerald-500/30 shadow-[0_0_30px_rgba(16,185,129,0.15)] relative overflow-hidden">
       <div class="absolute -right-12 -top-12 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -45,8 +45,39 @@
       </div>
     </div>
 
+    <!-- 本页检索与目录 -->
+    <nav class="v1-finder p-4 sm:p-5 rounded-2xl space-y-3" aria-label="一代开发进度检索与目录">
+      <div role="search" aria-label="检索一代开发进度" class="space-y-2">
+        <label for="v1-progress-search" class="page-search-label block">搜索本页开发进度</label>
+        <div class="flex items-center gap-2 min-w-0">
+          <input id="v1-progress-search" ref="searchInput" v-model="query" name="v1-progress-search" type="text" class="page-search-input" placeholder="搜索关键词、提交 SHA 或文件路径…" aria-describedby="v1-progress-search-count" @keydown="onSearchKeydown" />
+          <button v-if="query" type="button" class="v1-finder-button shrink-0" aria-label="清空开发进度搜索" @click="clearSearch">清空</button>
+        </div>
+        <p id="v1-progress-search-count" class="page-search-count" aria-live="polite" aria-atomic="true">
+          <template v-if="searching">匹配 {{ visibleSectionCount }} / {{ index.length }} 个章节，显示 {{ visibleEntryCount }} 条内容</template>
+          <template v-else>显示全部 {{ index.length || 13 }} 个章节</template>
+        </p>
+      </div>
+      <details class="v1-directory" open>
+        <summary class="v1-directory-summary cursor-pointer">章节目录</summary>
+        <div v-if="visibleSectionCount" class="v1-directory-scroll" tabindex="0" role="region" aria-label="一代开发进度章节目录">
+          <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            <template v-for="section in index" :key="section.id">
+              <li v-if="section.visible">
+                <button type="button" class="v1-finder-button w-full text-left" :aria-controls="section.id" @click="jumpToSection(section.id)">{{ section.title }}</button>
+              </li>
+            </template>
+          </ul>
+        </div>
+      </details>
+      <div v-if="searching && visibleSectionCount === 0" class="v1-finder-empty p-4 text-center space-y-3" role="status">
+        <p>未找到匹配的开发进度，请尝试更换关键词。</p>
+        <button type="button" class="v1-finder-button" @click="clearSearch">重置搜索并显示全部章节</button>
+      </div>
+    </nav>
+
     <!-- 一代收口 -->
-    <section aria-labelledby="v1-progress-heading-1" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+    <section id="v1-progress-section-1" aria-labelledby="v1-progress-heading-1" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
       <h2 id="v1-progress-heading-1" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">🏁</span> 一代收口：范围与终点</h2>
       <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
         2026-12-23 的《一代瘦身裁切与二代〈星海方舟〉交接架构报告》明确：一代主线推进至第 30 章，击败最终 Boss（皇帝言昭 → 混沌言昭）、救出双子、复原世界并播放尾声后正式结束，不再继续扩编周边支线与微工坊。已合入一代的功能与存档键不删除，保持旧档兼容，通过「功能冻结 + 入口收束 + 资产移交二代」完成瘦身。
@@ -74,7 +105,7 @@
     </section>
 
     <!-- 最近进展 -->
-    <section aria-labelledby="v1-progress-heading-2" class="space-y-4">
+    <section id="v1-progress-section-2" aria-labelledby="v1-progress-heading-2" class="space-y-4">
       <h2 id="v1-progress-heading-2" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">🗓️</span> 最近进展（2026-12-21 ～ 12-22）</h2>
       <div v-for="d in recentDays" :key="d.date" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
         <div class="flex items-center gap-2 flex-wrap border-b border-slate-800/80 pb-2">
@@ -90,7 +121,7 @@
     </section>
 
     <!-- 今天 -->
-    <section aria-labelledby="v1-progress-heading-3" class="space-y-4">
+    <section id="v1-progress-section-3" aria-labelledby="v1-progress-heading-3" class="space-y-4">
       <h2 id="v1-progress-heading-3" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">📌</span> 12-23 白天的进展</h2>
 
       <div class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
@@ -156,7 +187,7 @@
     </section>
 
     <!-- 12-23 晚间与 12-24 上午 -->
-    <section aria-labelledby="v1-progress-heading-4" class="space-y-4">
+    <section id="v1-progress-section-4" aria-labelledby="v1-progress-heading-4" class="space-y-4">
       <h2 id="v1-progress-heading-4" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">🌙</span> 12-23 晚间与 12-24 上午的进展</h2>
       <p class="text-xs text-gray-400">依据 <code>codex/world-20261215</code> 分支提交记录、<code>docs/PROJECT_SCHEDULE.md</code>、<code>docs/CODEX_2026-12-23.md</code> 与 <code>docs/CODEX_2026-12-24.md</code> 整理。晚间增量保留在本地 Codex 分支；验证均为隔离无窗口测试，尚未做窗口目测。</p>
 
@@ -365,7 +396,7 @@
 
 
     <!-- 12-25 回归 -->
-    <section aria-labelledby="v1-progress-heading-5" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+    <section id="v1-progress-section-5" aria-labelledby="v1-progress-heading-5" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
       <h2 id="v1-progress-heading-5" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">🧪</span> 12-25 一代桌面回归</h2>
       <p class="text-xs text-gray-400">依据 <code>codex/world-20261215</code> 提交 <code>a63f815a0</code>、<code>b187d19d9</code>、<code>8d0ce1b90</code>、<code>17600d8ab</code>、<code>324c37841</code>、<code>090b615f7</code>、<code>f96cae2d5</code>、<code>a8a4431ae</code>、<code>e8d10a25c</code>、<code>71b9b2dd5</code>、<code>d0d03238c</code>、<code>9a7be245b</code>、<code>2f876c1e1</code>、<code>fcd6de230</code>、<code>2030366f8</code>、<code>7b898b1dd</code>、<code>6908cc5f6</code>、<code>2bc01b29c</code>、<code>426b6a64f</code>、<code>aa5eaf31f</code>、<code>29d27f2b7</code>、<code>d98104ec1</code>、<code>7c5a793d1</code>、<code>c8d180dce</code>、<code>f7b132a02</code>、<code>a1aec2ceb</code>、<code>21a708c98</code>、<code>8fa28b5b6</code>、<code>c2fb57c0a</code>、<code>c85575fc4</code>、<code>2cb61e604</code>、<code>bf06ccdbc</code>、<code>2f082c9e4</code>、<code>8a4ad6885</code>、<code>95d0be2d7</code>、<code>0b4aa2c77</code>、<code>ca8d289a1</code> 与 <code>docs/CODEX_2026-12-25.md</code>、<code>docs/PROJECT_SCHEDULE.md</code> 整理。前几条提交只登记回归记录和排期；<code>a8a4431ae</code> 修改了烬堡东市棚屋和药商的创建时机。</p>
       <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
@@ -420,7 +451,7 @@
     </section>
 
     <!-- 12-26 回归 -->
-    <section aria-labelledby="v1-progress-heading-6" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+    <section id="v1-progress-section-6" aria-labelledby="v1-progress-heading-6" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
       <h2 id="v1-progress-heading-6" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">🧪</span> 12-26 一代桌面回归接续</h2>
       <p class="text-xs text-gray-400">依据 <code>codex/world-20261215</code> 提交 <code>0c7501089</code>、<code>da83efa91</code>、<code>de58af394</code> 与 <code>docs/CODEX_2026-12-26.md</code>、<code>docs/PROJECT_SCHEDULE.md</code> 整理。三条提交只改文档，无游戏代码变更。</p>
       <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
@@ -432,7 +463,7 @@
     </section>
 
     <!-- 12-26 功能提交 -->
-    <section aria-labelledby="v1-progress-heading-7" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+    <section id="v1-progress-section-7" aria-labelledby="v1-progress-heading-7" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
       <h2 id="v1-progress-heading-7" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">🪨</span> 12-26 山洞岩壁、轻甲突击与菜单修复</h2>
       <p class="text-xs text-gray-400">依据 <code>antigravity/starlight-academy-20261215</code> 本地提交 <code>d587a9209</code>、<code>2433c93cb</code>、<code>a8d8b10bb</code>、<code>1939e88e5</code> 的代码差异，以及 <code>docs/PROJECT_SCHEDULE.md</code> 未提交的新增排期整理。同步时四条提交尚未推送到远端，提交说明未附验收记录。</p>
       <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
@@ -633,7 +664,7 @@
     </section>
 
     <!-- 12-27 本地提交 -->
-    <section aria-labelledby="v1-progress-heading-8" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+    <section id="v1-progress-section-8" aria-labelledby="v1-progress-heading-8" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
       <h2 id="v1-progress-heading-8" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">📌</span> 12-27 一代本地提交</h2>
       <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">00:03</span><span><strong class="text-white">12-27 00:03 此前未提交的内容已在本地提交</strong>：<code>antigravity/starlight-academy-20261215</code> 在 2026-12-27 00:03:37（上海时间）新增本地提交 <code>feb40e8a1</code>「完善帧率与网络显示、战斗补给和转场，补充剧情引导与控制器验证」，相对 <code>d6a00e68f</code> 涉及 41 个文件。此前文档记为尚未提交的桌面分支内容，现已包含在这次本地提交中。<code>codex/world-20261215</code> 在 2026-12-27 00:03:38（上海时间）新增本地提交 <code>080484e14</code>「同步 12 月 26 日项目排期与第 30 批回归记录」，只改 <code>docs/CODEX_2026-12-26.md</code> 和 <code>docs/PROJECT_SCHEDULE.md</code>。此前文档记为尚未提交的第 30 批回归记录和项目排期，现已包含在这次本地提交中。已核对的文件内容与此前作为未提交内容同步到文档时一致，没有再改。截至 2026-12-27 00:06（上海时间），两次提交都没有推送到各自的 <code>origin</code>：<code>antigravity/starlight-academy-20261215</code> 领先其 <code>origin</code> 103 个提交，<code>codex/world-20261215</code> 领先其 <code>origin</code> 15 个提交。以上 12-26 条目中的「未提交」是当时记录的状态。</span></li>
@@ -732,7 +763,7 @@
     </section>
 
     <!-- 12-28 本地提交 -->
-    <section aria-labelledby="v1-progress-heading-9" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+    <section id="v1-progress-section-9" aria-labelledby="v1-progress-heading-9" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
       <h2 id="v1-progress-heading-9" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">📌</span> 12-28 一代本地提交</h2>
       <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">13:10</span><span><strong class="text-white">按当前出战队伍平均等级限制剧情 Boss 开场与挑战</strong>：<code>antigravity/starlight-academy-20261215</code> 在 2026-12-28 13:10:24 +0800（上海时间）提交 <code>ca469eafa</code>「按当前出战队伍平均等级限制剧情 Boss 开场与挑战」，涉及 6 个文件（M 6），共新增 41 行、删除 1 行。上次同步记到该分支的 <code>74cb4b56a</code>。文档变动：<code>M docs/PROJECT_SCHEDULE.md</code>。<code>codex/world-20261215</code> 仍停在 <code>857b766b6</code>。<code>codex/hold-sequel-20261223</code> 仍停在 <code>4e31664db</code>，<code>codex/necropolis-20261216</code> 仍停在 <code>fb343a6c5</code>。截至 2026-12-28 13:15（上海时间）的核对，桌面分支领先其 <code>origin</code> 75 个提交，这次提交尚未推送；世界分支仍领先其 <code>origin</code> 3 个提交。桌面工作区没有未提交改动。<code>configs/</code> 仍是 17 个文件，目录校验和仍是 <code>c8734524bee5e2ecb03d711315a06232ef43d985692ffd17915171ec83eaece9</code>。<code>json/static/scene/ui/player_manual.json</code> 的校验和仍是 <code>576e4debf4764cb6976e4530be77bf5dcbbf47ae69c8dd83cc79746e26cb93dd</code>，没有变化。</span></li>
@@ -839,7 +870,7 @@
     </section>
 
     <!-- 12-29 本地提交 -->
-    <section aria-labelledby="v1-progress-heading-10" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+    <section id="v1-progress-section-10" aria-labelledby="v1-progress-heading-10" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
       <h2 id="v1-progress-heading-10" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">📌</span> 12-29 一代本地提交</h2>
       <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:17</span><span><strong class="text-white">野外工坊追踪仅查询缺料，入库即时更新缺口与制作提示</strong>：<code>antigravity/starlight-academy-20261215</code> 在 2026-12-29 09:17:18（上海时间）提交 <code>51bde7c30</code>「野外工坊追踪仅查询缺料，入库即时更新缺口与制作提示」，涉及 2 个文件，新增 33 行、删除 10 行。上次同步记到该分支的 <code>918ebf093</code>。<code>gdscripts/scene/ui/partyMenu/field_workbench.gd</code> 在构建控件时连接 <code>GameState.inventory_changed</code>。库存变化时，若面板未在制作、仍有效、且配方与批次都已选中，并且当前计划与预览不同，才刷新面板；注释写明只在当前配方库存改变时刷新，避免无关掉落冲掉地点提示或制作回执。当前配方已追踪时，提示区显示追踪行。追踪文字改由共享函数 <code>_tracking_line</code> 生成，分队和合成页共用缺口与成品容量判断。材料仍缺时显示「缺 …」。材料已齐时，若本次份数大于成品堆叠上限减去现有数量，显示「成品空间不足，请减少份数。」，否则显示「材料已齐，可在合成页确认制作。」。<code>json/static/scene/ui/partyMenu/field_workbench.json</code> 的 <code>ready</code> 由「材料已齐」改为「材料已齐，可在合成页确认制作。」。主动查询材料出没地点时，若当前配方正在追踪，只查询仍缺的材料；若已经不缺，则刷新面板并返回，不再列出全部材料地点。</span></li>
@@ -957,7 +988,7 @@
       </ul>
     </section>
 
-    <section aria-labelledby="v1-progress-heading-11" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+    <section id="v1-progress-section-11" aria-labelledby="v1-progress-heading-11" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
       <h2 id="v1-progress-heading-11" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">📌</span> 12-30 一代本地提交（<code>63057f124..58b679889</code>，共 118 个提交）</h2>
       <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:27–11:04</span><span><strong class="text-white">12-30 整合 Waves 1–16（UI 皮肤、改键、防泄漏、三语对齐、门禁与首批无损压图）</strong>：<code>antigravity/starlight-academy-20261215</code> 从 <code>3c035c71a</code> 到 <code>f32128cf4</code> 推进 Antigravity 12-30 整合波次，并新建交接台账 <code>docs/ANTIGRAVITY_TO_CODEX_HANDOFF_2026-12-30.md</code>。Wave 1–3（<code>3c035c71a</code>、<code>6e608db3f</code>、<code>5b6d45efc</code>、<code>3529542a8</code>、<code>e8dea07b5</code>、<code>f5dadde41</code>）修复开发期 <code>quick_assist</code> 齿轮在探索右上角与菜单/帮助按钮重叠，接入 <code>F9</code>（随身听）/<code>F12</code>（快捷截图）改键与动态按键提示，<code>TitleGrandAtlasPanel</code>/<code>MiniBgmCapsule</code>/<code>RuntimeInspectorHud</code> 接入 <code>UiSkinThemeSystem</code> 动态皮肤，<code>DialogueBlipSystem</code> 将 34 名一代角色映射至 15 套声线，新增 <code>tools/audit_qol_and_save_gates.py</code> 并扩展 <code>tools/audit_title_and_release_gates.gd</code> 校验 7 个新增面板。Wave 4–8（<code>804767dbd</code>..<code>d6557e1ea</code>）为世界地图、亡灵之城与世界/战斗特效补齐 <code>_exit_tree()</code> 清理，对齐公会/研习院 ESC 栈与焦点恢复，<code>story_special_coin_economy_system.gd</code> 补齐 <code>SAVED_FIELDS</code> 归一化，<code>SaveDiagnosticsPanel</code> 新增 6 项 QoL 只读探针，新增 <code>tools/audit_1230_integration_smoke.gd</code> 无头冒烟。Wave 9–16（<code>b840e1356</code>..<code>f32128cf4</code>）新增 <code>tools/optimize_ui_pngs.py</code> 并对 <code>assets/ui/</code> 与 <code>assets/maps/</code>（353 张 &gt;500 KB）执行无损 RGBA 压图，离线 HTML 百科同步接入 650 条跨世界图鉴（<code>cross_world_650_catalog.json</code>），全怪物图鉴、体验中心、公会/研习院旗舰大厅、配装/攻略/整备与特效面板补齐皮肤、焦点恢复、<code>reduce_flash</code> 与三语 <code>UI.t()</code>（<code>localization/ui_systems.{zh,en,ja}.po</code> 对齐至 374 键），并扩展 <code>exploration_audio.json</code> 117 处音频交叉校验。</span></li>
@@ -967,7 +998,7 @@
       </ul>
     </section>
 
-    <section aria-labelledby="v1-progress-heading-12" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+    <section id="v1-progress-section-12" aria-labelledby="v1-progress-heading-12" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
       <h2 id="v1-progress-heading-12" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">📌</span> 12-31 一代分支重写提交（<code>cab28a514</code>）</h2>
       <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-mono font-bold shrink-0">09:22</span><span><strong class="text-white">本地分支重置后，把 12-30 已同步内容收成一个提交，并排除无损压图结果与 3 个测试脚本</strong>：<code>antigravity/starlight-academy-20261215</code> 在 2026-12-31 09:22:18（上海时间）从已同步尖端 <code>58b679889</code> 建立备份分支 <code>backup/20261230-full-with-pngs</code>。09:22:35 该分支重置到 <code>origin/antigravity/starlight-academy-20261215</code> 的 <code>63057f124</code>。09:22:37 提交 <code>cab28a514</code>「chore(sync): integrate 2026-12-30 Gen-1 code, Codex 00-32 fixes, QoL/i18n/UI polish, and docs (exclude heavy PNG blobs &amp; test scripts)」，父提交为 <code>63057f124</code>。相对 <code>63057f124</code>，这次提交改了 162 个文件，新增 4294 行、删除 1158 行。相对备份尖端 <code>58b679889</code>，<code>docs/PROJECT_SCHEDULE.md</code>、<code>docs/GEN1_1231_PROGRESS.md</code> 与 <code>docs/ANTIGRAVITY_TO_CODEX_HANDOFF_2026-12-30.md</code> 内容相同，校验和仍分别是 <code>4c90284d770e06a7a1ae2e3f10030738bda1768aa78d9b17736a8db0d2321dbb</code>、<code>55e6c5aa0ed4e3e73011fe7ccbe8bf7f86221eef966d1c3453f0965c5db3f419</code>、<code>1ee64adbedeef2294e2970d13ed548835e612a15e7f2bafc719e887ab21f4ffb</code>。非 PNG 差异只有删除 3 个文件：<code>tools/audit_1230_integration_smoke.gd</code>、<code>tools/audit_qol_and_save_gates.py</code>、<code>tools/test_qol_and_asset_tools.py</code>。另有 1222 个 PNG 与备份尖端不同，并与父提交 <code>63057f124</code> 一致。<code>tools/optimize_ui_pngs.py</code> 仍在当前尖端。核对时 <code>origin/antigravity/starlight-academy-20261215</code> 已指向 <code>cab28a514</code>，工作区干净。<code>configs/</code> 树校验和仍是 <code>c8734524bee5e2ecb03d711315a06232ef43d985692ffd17915171ec83eaece9</code>，<code>json/static/scene/ui/player_manual.json</code> 校验和仍是 <code>576e4debf4764cb6976e4530be77bf5dcbbf47ae69c8dd83cc79746e26cb93dd</code>。<code>codex/world-20261215</code> 仍停在 <code>857b766b6</code>，二代分支 <code>codex/hold-sequel-20261223</code> 仍停在 <code>4e31664db</code>。</span></li>
@@ -975,7 +1006,7 @@
     </section>
 
     <!-- 后续安排 -->
-    <section aria-labelledby="v1-progress-heading-13" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
+    <section id="v1-progress-section-13" aria-labelledby="v1-progress-heading-13" class="p-5 sm:p-6 rounded-2xl bg-[#111628]/90 border border-slate-800/80 shadow-lg space-y-3">
       <h2 id="v1-progress-heading-13" class="text-lg font-bold text-white flex items-center gap-2"><span aria-hidden="true">🧭</span> 后续安排（摘自交接报告）</h2>
       <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
         <li class="flex items-start gap-2"><span class="text-cyan-400 font-bold shrink-0" aria-hidden="true">•</span><span>阶段 B · 2027-01-01 至 01-20：从标题页开新档，不改档、不跳关，实走第 1–30 章直至通关并导出传承档。</span></li>
@@ -1000,6 +1031,134 @@
 
 <script setup lang="ts">
 import '@/vble/styles/core-interactions.css'
+import { nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
+
+interface ProgressSection {
+  id: string
+  title: string
+  section: HTMLElement
+  heading: HTMLElement
+  text: string
+  headingText: string
+  entries: { el: HTMLElement; text: string }[]
+  containers: { el: HTMLElement; entries: HTMLElement[] }[]
+  visible: boolean
+}
+
+const progressRoot = ref<HTMLElement | null>(null)
+const searchInput = ref<HTMLInputElement | null>(null)
+const query = ref('')
+const searching = ref(false)
+const index = shallowRef<ProgressSection[]>([])
+const visibleSectionCount = ref(13)
+const visibleEntryCount = ref(0)
+let disposed = false
+let highlightTimer: ReturnType<typeof setTimeout> | undefined
+let highlighted: HTMLElement | null = null
+
+const clean = (text: string | null) => (text || '').replace(/\s+/g, ' ').trim()
+
+function applySearch() {
+  if (disposed) return
+  const terms = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  const matches = (text: string) => terms.every(term => text.includes(term))
+  let sections = 0
+  let entries = 0
+  searching.value = terms.length > 0
+  const next = index.value.map(item => {
+    const sectionMatch = !terms.length || matches(item.text)
+    const wholeSection = !terms.length || matches(item.headingText)
+    const visibleEntries = new Set<HTMLElement>()
+    for (const entry of item.entries) {
+      if (sectionMatch && (wholeSection || matches(entry.text))) visibleEntries.add(entry.el)
+    }
+    // 多个关键词分散在同一章节的不同条目中时，保留该章节以便阅读上下文
+    if (sectionMatch && terms.length && !visibleEntries.size) {
+      for (const entry of item.entries) visibleEntries.add(entry.el)
+    }
+    for (const entry of item.entries) entry.el.classList.toggle('v1-search-hidden', !visibleEntries.has(entry.el))
+    for (const container of item.containers) {
+      container.el.classList.toggle('v1-search-hidden', !!terms.length && !container.entries.some(el => visibleEntries.has(el)))
+    }
+    item.section.classList.toggle('v1-search-hidden', !sectionMatch)
+    if (sectionMatch) sections++
+    entries += visibleEntries.size
+    return { ...item, visible: sectionMatch }
+  })
+  index.value = next
+  visibleSectionCount.value = sections
+  visibleEntryCount.value = entries
+}
+
+onMounted(() => {
+  const root = progressRoot.value
+  if (!root) return
+  index.value = Array.from(root.querySelectorAll<HTMLElement>(':scope > section[id^="v1-progress-section-"]')).map(section => {
+    const heading = section.querySelector<HTMLElement>('h2')!
+    const clone = heading.cloneNode(true) as HTMLElement
+    clone.querySelectorAll('[aria-hidden="true"]').forEach(el => el.remove())
+    heading.tabIndex = -1
+    const candidates = Array.from(section.querySelectorAll<HTMLElement>('li, tbody tr, p'))
+    const entryElements = candidates.filter(el => !candidates.some(other => other !== el && other.contains(el)))
+    const entrySet = new Set(entryElements)
+    const containers = Array.from(section.querySelectorAll<HTMLElement>('div, ul, ol, table'))
+      .filter(el => !entryElements.some(entry => entry.contains(el)))
+      .map(el => ({ el, entries: Array.from(el.querySelectorAll<HTMLElement>('li, tbody tr, p')).filter(child => entrySet.has(child)) }))
+      .filter(container => container.entries.length > 0)
+    return {
+      id: section.id,
+      title: clean(clone.textContent),
+      section,
+      heading,
+      text: clean(section.textContent).toLowerCase(),
+      headingText: clean(clone.textContent).toLowerCase(),
+      entries: entryElements.map(el => ({ el, text: clean(el.textContent).toLowerCase() })),
+      containers,
+      visible: true
+    }
+  })
+  applySearch()
+})
+
+watch(query, applySearch)
+
+function clearSearch() {
+  query.value = ''
+  void nextTick(() => {
+    if (!disposed) searchInput.value?.focus({ preventScroll: true })
+  })
+}
+function onSearchKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape' && !event.isComposing && query.value) {
+    event.preventDefault()
+    event.stopPropagation()
+    clearSearch()
+  }
+}
+function jumpToSection(id: string) {
+  const item = index.value.find(section => section.id === id)
+  if (!item || !item.visible) return
+  const nav = document.querySelector<HTMLElement>('header.sticky')
+  if (nav) item.heading.style.scrollMarginTop = (nav.getBoundingClientRect().height + 16) + 'px'
+  item.heading.scrollIntoView({
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    block: 'start'
+  })
+  item.heading.focus({ preventScroll: true })
+  if (highlightTimer) clearTimeout(highlightTimer)
+  highlighted?.classList.remove('v1-heading-highlight')
+  highlighted = item.heading
+  highlighted.classList.add('v1-heading-highlight')
+  highlightTimer = setTimeout(() => {
+    highlighted?.classList.remove('v1-heading-highlight')
+    highlighted = null
+    highlightTimer = undefined
+  }, 1800)
+}
+onBeforeUnmount(() => {
+  disposed = true
+  if (highlightTimer) clearTimeout(highlightTimer)
+})
 
 const summaryCards = [
   { label: '一代状态', value: '基本完成', note: '进入收尾打磨与验收', color: 'text-emerald-400' },
@@ -1280,6 +1439,128 @@ const todayWaves = [
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+.v1-progress-view .page-search-input {
+  display: block; width: 100%; min-width: 0; min-height: 38px;
+  padding: 8px 12px; border: 1px solid #94a3b8; border-radius: 8px;
+  background-color: #0f172a; color: #f8fafc;
+  -webkit-text-fill-color: #f8fafc; font-size: 14px;
+}
+.v1-progress-view .page-search-label, .v1-progress-view .page-search-count {
+  color: #e2e8f0; -webkit-text-fill-color: #e2e8f0; font-size: 12px;
+}
+.v1-progress-view .page-search-label { font-weight: 700; }
+.v1-progress-view :is(input, textarea)::placeholder,
+.v1-progress-view :deep(.n-input__placeholder) {
+  color: #cbd5e1 !important; -webkit-text-fill-color: #cbd5e1 !important; opacity: 1;
+}
+.v1-progress-view :is(button:not(:disabled):not(.n-button--disabled), [role="button"]):hover {
+  outline: 1px dashed #67e8f9; outline-offset: -3px;
+}
+.v1-progress-view :is(button:not(:disabled):not(.n-button--disabled), [role="button"]):active {
+  outline: 2px solid #fcd34d; outline-offset: -3px;
+}
+.v1-progress-view :is(button, a[href], input, select, textarea, summary, [tabindex="0"], [role="button"]):focus-visible,
+.v1-progress-view :deep(.n-button:focus-visible) {
+  outline: 2px solid #67e8f9; outline-offset: 2px;
+}
+.v1-progress-view :is([role="region"], [role="tab"], [role="tabpanel"]):focus-visible { outline-offset: -2px; }
+.v1-progress-view .n-button--disabled:hover { outline: none; }
+.v1-progress-view a[href]:not(.n-button):hover { text-decoration: underline; text-underline-offset: 3px; }
+.v1-progress-view :is(h1, h2, h3, h4) { overflow-wrap: anywhere; }
+.v1-progress-view select { max-width: 100%; min-width: 0; box-sizing: border-box; }
+.v1-progress-view pre.page-inner-pre { overflow: visible; max-width: 100%; }
+@media (prefers-color-scheme: light) {
+  .v1-progress-view .page-search-input {
+    background-color: #ffffff; border-color: #475569;
+    color: #0f172a !important; -webkit-text-fill-color: #0f172a !important;
+  }
+  .v1-progress-view .page-search-label, .v1-progress-view .page-search-count {
+    color: #1e293b !important; -webkit-text-fill-color: #1e293b !important;
+  }
+  .v1-progress-view :is(input, textarea)::placeholder,
+  .v1-progress-view :deep(.n-input__placeholder) {
+    color: #475569 !important; -webkit-text-fill-color: #475569 !important;
+  }
+  .v1-progress-view :is(button:not(:disabled):not(.n-button--disabled), [role="button"]):hover { outline-color: #1d4ed8; }
+  .v1-progress-view :is(button:not(:disabled):not(.n-button--disabled), [role="button"]):active { outline-color: #9a3412; }
+  .v1-progress-view :is(button, a[href], input, select, textarea, summary, [tabindex="0"], [role="button"]):focus-visible,
+  .v1-progress-view :deep(.n-button:focus-visible) { outline-color: #1d4ed8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v1-progress-view, .v1-progress-view *, .v1-progress-view :deep(*) {
+    animation: none !important; transition: none !important; scroll-behavior: auto !important;
+  }
+}
+
+.v1-progress-view .v1-finder {
+  --v1-finder-bg: #111827;
+  --v1-finder-button: #1e293b;
+  --v1-finder-hover: #164e63;
+  --v1-finder-active: #155e75;
+  background-color: var(--v1-finder-bg);
+  border: 1px solid var(--v1-border);
+}
+.v1-progress-view .v1-finder-button {
+  min-height: 36px;
+  max-width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--v1-border);
+  border-radius: 8px;
+  background-color: var(--v1-finder-button);
+  color: var(--v1-text) !important;
+  -webkit-text-fill-color: var(--v1-text) !important;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.v1-progress-view .v1-finder-button:hover {
+  background-color: var(--v1-finder-hover);
+  border-color: var(--v1-focus);
+}
+.v1-progress-view .v1-finder-button:active {
+  background-color: var(--v1-finder-active);
+}
+.v1-progress-view .v1-directory-summary {
+  color: var(--v1-text);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 4px 0;
+}
+.v1-progress-view .v1-directory-scroll {
+  margin-top: 8px;
+  max-height: 16rem;
+  overflow-y: auto;
+  padding: 4px;
+}
+.v1-progress-view .v1-finder-empty {
+  border: 1px dashed var(--v1-border);
+  border-radius: 10px;
+  color: var(--v1-text);
+}
+.v1-progress-view .v1-search-hidden {
+  display: none !important;
+}
+.v1-progress-view h2 {
+  scroll-margin-top: 120px;
+}
+.v1-progress-view h2.v1-heading-highlight {
+  border-radius: 6px;
+  background-color: var(--v1-code-bg);
+  box-shadow: 0 0 0 4px var(--v1-code-bg);
+}
+.v1-progress-view .v1-table-scroll tbody tr:hover {
+  background-color: var(--v1-code-bg);
+}
+@media (prefers-color-scheme: light) {
+  .v1-progress-view .v1-finder {
+    --v1-finder-bg: #ffffff;
+    --v1-finder-button: #f1f5f9;
+    --v1-finder-hover: #e0f2fe;
+    --v1-finder-active: #bae6fd;
   }
 }
 </style>

@@ -177,8 +177,8 @@
             <span class="font-bold text-teal-300 text-sm">🗡️ 真双持首版 {{ ninjaAllowedDaggers.length }} 匕首白名单逐手独立结算模拟器</span>
             <span class="font-mono text-[11px] text-amber-300">与盾槽严格互斥 · 绝不两手相加打两次</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <div>
+          <div class="teachings-ninja-controls grid gap-2.5">
+            <div class="min-w-0">
               <span id="ninja-base-label" class="text-gray-400 block mb-1">共同裸基础+非武攻击:</span>
               <n-slider id="teachings-ninja-base-non-weapon-atk" name="teachings-ninja-base-non-weapon-atk" v-control-id v-control-label="'共同裸基础+非武攻击'" v-model:value="ninjaBaseNonWeaponAtk" :min="20" :max="200" :step="5" />
               <div class="font-mono text-cyan-300 mt-0.5">{{ ninjaBaseNonWeaponAtk }} ATK</div>
@@ -280,13 +280,13 @@
             <div
               v-for="art in ninjaFivePermanentArts"
               :key="art.id"
-              class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 flex items-center justify-between"
+              class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 flex flex-wrap items-center justify-between gap-2 min-w-0"
             >
               <div>
                 <div class="font-bold text-white">{{ art.name }} <span class="text-teal-300 font-mono text-[10px]">({{ art.element }})</span></div>
                 <div class="font-mono text-[10px] text-gray-400">{{ art.id }}</div>
               </div>
-              <span class="px-2 py-0.5 rounded bg-teal-500/15 text-teal-300 font-mono text-[10px] border border-teal-500/30">
+              <span class="px-2 py-0.5 rounded bg-teal-500/15 text-teal-300 font-mono text-[10px] border border-teal-500/30 max-w-full break-all">
                 {{ art.flag }}
               </span>
             </div>
@@ -534,8 +534,8 @@
           <div class="font-bold text-purple-200 text-sm">🧾 §4 / A.2 / A.3 教材购买事务 · 跨渠道共享已购 · SAVEPOINT 回滚（展示台）</div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div class="space-y-1.5">
-              <div class="flex items-center gap-2"><label for="teachings-mys-course" class="text-gray-400">教材</label>
-                <select id="teachings-mys-course" name="teachings-mys-course" aria-label="密西迪亚授课教材" v-model="mysCourse" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono cursor-pointer">
+              <div class="flex flex-wrap items-center gap-2"><label for="teachings-mys-course" class="text-gray-400 shrink-0">教材</label>
+                <select id="teachings-mys-course" name="teachings-mys-course" aria-label="密西迪亚授课教材" v-model="mysCourse" class="flex-1 max-w-full min-w-0 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono cursor-pointer">
                   <option v-for="c in mysCourses" :key="c.id" :value="c.id">{{ c.id }}（{{ c.name }}）{{ c.price.toLocaleString() }} G</option>
                 </select>
               </div>
@@ -1021,8 +1021,20 @@
         </n-button>
       </div>
 
+      <div class="space-y-2" role="search" aria-label="检索秘传绝技">
+        <label for="teachings-catalog-search" class="page-search-label block">搜索秘传绝技</label>
+        <div class="flex items-center gap-2 min-w-0">
+          <input id="teachings-catalog-search" name="teachings-catalog-search" v-model="teachingQuery" type="text" class="page-search-input" placeholder="搜索名称、导师、元素或效果…" aria-describedby="teachings-catalog-count" @keydown="onTeachingSearchKeydown" />
+          <button v-if="teachingQuery" type="button" class="audit-reset shrink-0 px-3 py-2 rounded-lg border cursor-pointer" aria-label="清空秘传绝技搜索" @click="teachingQuery = ''; focusTeachingSearch()">清空</button>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="teachings-catalog-count" class="page-search-count" aria-live="polite" aria-atomic="true">共 {{ filteredTeachings.length }} / {{ teachingsList.length }} 项秘传绝技</span>
+          <button v-if="(teachingQuery || activeCategory !== 'all') && filteredTeachings.length" type="button" class="audit-reset px-3 py-1 rounded-lg border cursor-pointer" @click="resetTeachingSearch">重置筛选</button>
+        </div>
+      </div>
+
       <!-- 技能卡片列表 -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div v-show="filteredTeachings.length" class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <n-card
           v-for="tech in filteredTeachings"
           :key="tech.id"
@@ -1092,8 +1104,8 @@
         </n-card>
       </div>
       <div v-if="!filteredTeachings.length" class="audit-empty p-6 text-center rounded-xl border border-slate-700 text-sm space-y-3" role="status">
-        <p>该分类下暂无秘传绝技</p>
-        <button type="button" class="audit-reset px-3 py-1.5 rounded-lg border cursor-pointer" @click="resetTeachingCategory">显示全部秘传绝技</button>
+        <p>{{ teachingQuery ? '未找到匹配的秘传绝技，请尝试更换关键词或重置筛选。' : '该分类下暂无秘传绝技' }}</p>
+        <button type="button" class="audit-reset px-3 py-1.5 rounded-lg border cursor-pointer" @click="teachingQuery ? resetTeachingSearch() : resetTeachingCategory()">显示全部秘传绝技</button>
       </div>
     </div>
 
@@ -1565,12 +1577,12 @@
               <div class="flex items-start gap-3">
                 <span class="text-3xl p-2 rounded-xl bg-slate-800/80 shrink-0 border border-slate-700">{{ mentor.avatar }}</span>
                 <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between">
-                    <span class="font-bold text-sm text-white truncate">{{ mentor.name }}</span>
+                  <div class="flex flex-wrap items-center justify-between gap-1">
+                    <span class="font-bold text-sm text-white min-w-0 break-words">{{ mentor.name }}</span>
                     <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300">{{ mentor.school }}</span>
                   </div>
                   <div class="text-[11px] text-amber-300 mt-0.5 font-medium">{{ mentor.title }}</div>
-                  <p class="text-[11px] text-gray-400 mt-1 line-clamp-2 leading-relaxed">{{ mentor.desc }}</p>
+                  <p class="text-[11px] text-gray-400 mt-1 leading-relaxed break-words">{{ mentor.desc }}</p>
                   <div class="mt-2 flex items-center justify-between text-[10px] font-mono text-gray-400 border-t border-slate-800/80 pt-1.5">
                     <span>共鸣增幅: <strong class="text-cyan-300">{{ mentor.baseResonance }}x</strong></span>
                     <span>反噬豁免: <strong class="text-emerald-400">+{{ mentor.backfireResist }}%</strong></span>
@@ -1721,12 +1733,12 @@
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div class="p-4 rounded-xl bg-slate-900/90 border border-cyan-500/40 relative overflow-hidden">
             <div class="text-[11px] text-cyan-400 font-mono mb-1">🔮 派生太古禁术奥义</div>
-            <div class="text-lg font-black text-white truncate">{{ derivedSpell.name }}</div>
-            <div class="text-[11px] text-amber-300 mt-1 font-mono flex items-center gap-1.5">
+            <div class="text-lg font-black text-white break-words">{{ derivedSpell.name }}</div>
+            <div class="text-[11px] text-amber-300 mt-1 font-mono flex flex-wrap items-center gap-1.5">
               <span class="px-1.5 py-0.2 rounded bg-amber-500/20 border border-amber-500/40">{{ derivedSpell.tier }}</span>
               <span>{{ derivedSpell.nature }}</span>
             </div>
-            <div class="text-[11px] text-gray-400 mt-2 line-clamp-2">{{ derivedSpell.summary }}</div>
+            <div class="text-[11px] text-gray-400 mt-2 break-words leading-relaxed">{{ derivedSpell.summary }}</div>
           </div>
 
           <div class="p-4 rounded-xl bg-slate-900/90 border border-purple-500/40">
@@ -2556,7 +2568,7 @@
             <n-tag size="small" type="info" round>res://scripts/combat/teachings/</n-tag>
           </div>
           <div class="src-tabs-row flex items-center gap-2">
-            <n-radio-group id="teachings-arcana-script-tab" name="teachings-arcana-script-tab" v-control-id aria-label="奥术法典源码切换" class="src-tabs-strip" v-model:value="activeArcanaScriptTab" size="small">
+            <n-radio-group id="teachings-arcana-script-tab" name="teachings-arcana-script-tab" v-control-id aria-label="奥术法典源码切换" role="radiogroup" class="src-tabs-strip" v-model:value="activeArcanaScriptTab" size="small">
               <n-radio-button value="codex_engine">奥术法典引擎</n-radio-button>
               <n-radio-button value="overload_reactor">超载聚能堆</n-radio-button>
               <n-radio-button value="reaction_bus">元素反应总线</n-radio-button>
@@ -2568,7 +2580,7 @@
         </div>
 
         <div role="region" tabindex="0" aria-label="奥术法典引擎源码" class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
-          <pre><code>{{ currentArcanaScriptCode }}</code></pre>
+          <pre class="page-inner-pre"><code>{{ currentArcanaScriptCode }}</code></pre>
         </div>
       </div>
     </div>
@@ -2628,9 +2640,76 @@ function onViewTabKeydown(event: KeyboardEvent) {
   void auditNextTick(() => tabs[next].focus())
 }
 const categoryFilterRef = ref<HTMLElement | null>(null)
+const teachingQuery = ref('')
+function focusTeachingSearch() {
+  void auditNextTick(() => {
+    if (!viewDisposed) document.getElementById('teachings-catalog-search')?.focus({ preventScroll: true })
+  })
+}
 function resetTeachingCategory() {
   activeCategory.value = 'all'
-  void auditNextTick(() => categoryFilterRef.value?.querySelector<HTMLElement>('button')?.focus())
+  void auditNextTick(() => {
+    if (!viewDisposed) categoryFilterRef.value?.querySelector<HTMLElement>('button')?.focus()
+  })
+}
+function resetTeachingSearch() {
+  teachingQuery.value = ''
+  activeCategory.value = 'all'
+  focusTeachingSearch()
+}
+function onTeachingSearchKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape' && !event.isComposing && teachingQuery.value) {
+    event.preventDefault()
+    event.stopPropagation()
+    teachingQuery.value = ''
+  }
+}
+
+
+async function writePageClipboard(text: string): Promise<boolean> {
+  if (viewDisposed) return false
+  const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text)
+      return true
+    }
+  } catch {
+    // 继续尝试备用复制
+  }
+  if (viewDisposed) return false
+  const currentFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+  let ta: HTMLTextAreaElement | null = null
+  try {
+    ta = document.createElement('textarea')
+    ta.value = text
+    ta.setAttribute('readonly', '')
+    ta.setAttribute('aria-hidden', 'true')
+    ta.tabIndex = -1
+    ta.style.position = 'fixed'
+    ta.style.opacity = '0'
+    ta.style.pointerEvents = 'none'
+    document.body.appendChild(ta)
+    ta.select()
+    return document.execCommand('copy')
+  } catch {
+    return false
+  } finally {
+    ta?.remove()
+    const restore = currentFocus && currentFocus !== document.body && currentFocus.isConnected ? currentFocus : previousFocus
+    if (!viewDisposed && restore?.isConnected) restore.focus({ preventScroll: true })
+  }
+}
+function copyPageText(text: string, success: string, onSuccess?: () => void) {
+  void writePageClipboard(text).then((ok) => {
+    if (viewDisposed) return
+    if (ok) {
+      onSuccess?.()
+      message.success(success)
+    } else {
+      message.error('复制失败，请手动选取复制')
+    }
+  })
 }
 
 import '@/vble/styles/core-interactions.css'
@@ -2706,8 +2785,13 @@ const teachingSchoolCount = computed(() => categories.value.filter(c => c.id !==
 
 
 const filteredTeachings = computed(() => {
-  if (activeCategory.value === 'all') return teachingsList
-  return teachingsList.filter(t => t.category === activeCategory.value)
+  const terms = teachingQuery.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  return teachingsList.filter(t => {
+    if (activeCategory.value !== 'all' && t.category !== activeCategory.value) return false
+    if (!terms.length) return true
+    const text = [t.id, t.name, t.categoryName, t.mentor, t.element, t.effect, t.formula, t.tactics, t.lore].join(' ').toLowerCase()
+    return terms.every(term => text.includes(term))
+  })
 })
 
 const getTagType = (category: string) => {
@@ -3231,11 +3315,7 @@ const currentActiveGdScriptCode = computed(() => {
 const copyActiveGdScript = () => {
   const code = currentActiveGdScriptCode.value
   const name = activeTeachingGodotTab.value === 'mysidia_fusion' ? 'mysidia_dualcast_fusion_engine.gd' : activeTeachingGodotTab.value === 'mentor_trial' ? 'mentor_trial_inheritance_system.gd' : 'blue_magic_learning_system.gd'
-  navigator.clipboard.writeText(code).then(() => {
-    message.success(`${name} 源码已复制到剪贴板！`)
-  }).catch(() => {
-    message.info('源码已复制')
-  })
+  copyPageText(code, `${name} 源码已复制到剪贴板！`)
 }
 
 // ==========================================
@@ -4265,11 +4345,7 @@ const currentMentorshipCode = computed(() => {
 })
 
 const copyActiveMentorshipCode = () => {
-  navigator.clipboard.writeText(currentMentorshipCode.value).then(() => {
-    message.success(`${activeMentorshipCodeTab.value}.gd 源码已复制到剪贴板！`)
-  }).catch(() => {
-    message.info('源码已复制')
-  })
+  copyPageText(currentMentorshipCode.value, `${activeMentorshipCodeTab.value}.gd 源码已复制到剪贴板！`)
 }
 
 
@@ -4417,10 +4493,7 @@ const exportArcanaCodexCertificate = () => {
 安全校验哈希: SHA-256:${hash}
 验证状态: 官方奥术导师法典与元素反应总线认证通过 (Godot 4.6 LTS Verified)
 =======================================================`
-  if (navigator && navigator.clipboard) {
-    navigator.clipboard.writeText(cert)
-    if (message) message.success('已导出奥术法典方案防伪证书到剪贴板！')
-  }
+  copyPageText(cert, '已导出奥术法典方案防伪证书到剪贴板！')
 }
 
 const activeArcanaScriptTab = ref<'codex_engine' | 'overload_reactor' | 'reaction_bus'>('codex_engine')
@@ -4479,10 +4552,7 @@ const currentArcanaScriptCode = computed(() => {
 })
 
 const copyArcanaScript = () => {
-  if (navigator && navigator.clipboard) {
-    navigator.clipboard.writeText(currentArcanaScriptCode.value)
-    if (message) message.success('已复制 Godot 4.6 LTS 奥术法典源码到剪贴板！')
-  }
+  copyPageText(currentArcanaScriptCode.value, '已复制 Godot 4.6 LTS 奥术法典源码到剪贴板！')
 }
 
 const scrollToVol13To15ContractStudio = () => {
@@ -4966,5 +5036,148 @@ const mysidiaFourCourses = [
 .teachings-page .audit-main-tabs {
   padding: 2px;
   scroll-padding-inline: 4px;
+}
+
+.teachings-page .page-search-input {
+  display: block; width: 100%; min-width: 0; min-height: 38px;
+  padding: 8px 12px; border: 1px solid #94a3b8; border-radius: 8px;
+  background-color: #0f172a; color: #f8fafc;
+  -webkit-text-fill-color: #f8fafc; font-size: 14px;
+}
+.teachings-page .page-search-label, .teachings-page .page-search-count {
+  color: #e2e8f0; -webkit-text-fill-color: #e2e8f0; font-size: 12px;
+}
+.teachings-page .page-search-label { font-weight: 700; }
+.teachings-page :is(input, textarea)::placeholder,
+.teachings-page :deep(.n-input__placeholder) {
+  color: #cbd5e1 !important; -webkit-text-fill-color: #cbd5e1 !important; opacity: 1;
+}
+.teachings-page :is(button:not(:disabled):not(.n-button--disabled), [role="button"]):hover {
+  outline: 1px dashed #67e8f9; outline-offset: -3px;
+}
+.teachings-page :is(button:not(:disabled):not(.n-button--disabled), [role="button"]):active {
+  outline: 2px solid #fcd34d; outline-offset: -3px;
+}
+.teachings-page :is(button, a[href], input, select, textarea, summary, [tabindex="0"], [role="button"]):focus-visible,
+.teachings-page :deep(.n-button:focus-visible) {
+  outline: 2px solid #67e8f9; outline-offset: 2px;
+}
+.teachings-page :is([role="region"], [role="tab"], [role="tabpanel"]):focus-visible { outline-offset: -2px; }
+.teachings-page .n-button--disabled:hover { outline: none; }
+.teachings-page a[href]:not(.n-button):hover { text-decoration: underline; text-underline-offset: 3px; }
+.teachings-page :is(h1, h2, h3, h4) { overflow-wrap: anywhere; }
+.teachings-page select { max-width: 100%; min-width: 0; box-sizing: border-box; }
+.teachings-page pre.page-inner-pre { overflow: visible; max-width: 100%; }
+@media (prefers-color-scheme: light) {
+  .teachings-page .page-search-input {
+    background-color: #ffffff; border-color: #475569;
+    color: #0f172a !important; -webkit-text-fill-color: #0f172a !important;
+  }
+  .teachings-page .page-search-label, .teachings-page .page-search-count {
+    color: #1e293b !important; -webkit-text-fill-color: #1e293b !important;
+  }
+  .teachings-page :is(input, textarea)::placeholder,
+  .teachings-page :deep(.n-input__placeholder) {
+    color: #475569 !important; -webkit-text-fill-color: #475569 !important;
+  }
+  .teachings-page :is(button:not(:disabled):not(.n-button--disabled), [role="button"]):hover { outline-color: #1d4ed8; }
+  .teachings-page :is(button:not(:disabled):not(.n-button--disabled), [role="button"]):active { outline-color: #9a3412; }
+  .teachings-page :is(button, a[href], input, select, textarea, summary, [tabindex="0"], [role="button"]):focus-visible,
+  .teachings-page :deep(.n-button:focus-visible) { outline-color: #1d4ed8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .teachings-page, .teachings-page *, .teachings-page :deep(*) {
+    animation: none !important; transition: none !important; scroll-behavior: auto !important;
+  }
+}
+
+.teachings-page #vol13-15-teaching-contract-studio [role="tabpanel"] {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.teachings-page #vol13-15-teaching-contract-studio [role="tabpanel"] > * {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (min-width: 900px) {
+  .teachings-page #vol13-15-teaching-contract-studio #teachings-contract-panel-vol13 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .teachings-page #vol13-15-teaching-contract-studio #teachings-contract-panel-vol15 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1200px) {
+  .teachings-page #vol13-15-teaching-contract-studio #teachings-contract-panel-vol14 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.teachings-page .teachings-ninja-controls {
+  grid-template-columns: minmax(0, 1fr);
+}
+.teachings-page .teachings-ninja-controls > div {
+  min-width: 0;
+}
+@media (min-width: 640px) {
+  .teachings-page .teachings-ninja-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .teachings-page .teachings-ninja-controls > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1600px) {
+  .teachings-page .teachings-ninja-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1.3fr);
+  }
+  .teachings-page .teachings-ninja-controls > div:first-child {
+    grid-column: auto;
+  }
+}
+.teachings-page #teachings-ninja-main-hand,
+.teachings-page #teachings-ninja-off-hand {
+  min-height: 36px;
+}
+.teachings-page #vol13-15-teaching-contract-studio code {
+  overflow-wrap: anywhere;
+}
+.teachings-page #vol13-15-teaching-contract-studio pre code {
+  overflow-wrap: normal;
+}
+.teachings-page .novice-mentorship-studio > .flex:first-child > div {
+  min-width: 0;
+  max-width: 100%;
+}
+.teachings-page .novice-mentorship-studio > .flex:first-child > .flex {
+  flex-wrap: wrap;
+}
+@media (max-width: 1023px) {
+  .teachings-page .novice-mentorship-studio > .flex:first-child {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* 单列时取消子卡片原有的跨列设置，避免生成额外的隐式网格列 */
+@media (max-width: 1023px) {
+  .teachings-page #vol13-15-teaching-contract-studio #teachings-contract-panel-vol15 > * {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 899px) {
+  .teachings-page #vol13-15-teaching-contract-studio #teachings-contract-panel-vol13 > * {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 1199px) {
+  .teachings-page #vol13-15-teaching-contract-studio #teachings-contract-panel-vol14 > * {
+    grid-column: 1 / -1;
+  }
+}
+.teachings-page #teachings-mys-course {
+  flex: 1 1 14rem;
+  width: auto;
 }
 </style>
