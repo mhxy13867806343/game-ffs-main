@@ -1648,7 +1648,7 @@
     </div>
 
     <!-- 主模式切换标签页 -->
-    <div role="group" aria-label="剧情浏览模式" class="story-mode-nav flex items-center gap-2 border-b border-slate-800 pb-2 overflow-x-auto scrollbar-none">
+    <div role="group" aria-label="剧情浏览模式" tabindex="0" class="story-mode-nav flex items-center gap-2 border-b border-slate-800 pb-2 overflow-x-auto scrollbar-none">
       <button
         v-for="mode in navModes"
         :key="mode.key"
