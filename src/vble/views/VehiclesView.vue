@@ -153,7 +153,7 @@
 
       <!-- Tab 1: 载具参数总表与 9×7 地形通行矩阵 -->
       <div v-if="vol06StudioTab === 'matrix'" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
-        <div class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2 overflow-x-auto">
+        <div tabindex="0" class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2 overflow-x-auto">
           <div class="font-bold text-amber-300 text-sm">📊 §5 载具数值参数总表 (基准步行速度 = 1.0x / 4格每秒)</div>
           <table class="w-full text-left border-collapse text-[11px]">
             <thead>
@@ -181,7 +181,7 @@
           </table>
         </div>
 
-        <div class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2 overflow-x-auto">
+        <div tabindex="0" class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2 overflow-x-auto">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="font-bold text-cyan-300 text-sm">🧭 §5.1 9×7 地形通行矩阵</span>
             <span class="text-[11px] font-mono text-gray-400">● 可停靠 · ○ 仅穿越 · ✘ 禁行</span>
@@ -250,7 +250,7 @@
             </div>
             <div class="font-mono text-gray-200">下车后经过：{{ nestSec }} 秒 · 原坐标载具：{{ nestAtSpot }}</div>
             <div v-if="nestMsg" class="font-mono text-amber-100">{{ nestMsg }}</div>
-            <div class="text-[10px] text-gray-500">沿用上方载具与地形选择。「推进 1 秒」是手动步进，不是真实时钟。展示台不读写存档。</div>
+            <div class="text-[10px] text-gray-300">沿用上方载具与地形选择。「推进 1 秒」是手动步进，不是真实时钟。展示台不读写存档。</div>
           </div>
         </div>
 
@@ -276,7 +276,7 @@
         </div>
         <div class="lg:col-span-2 p-3 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol06-acceptance-original>
           <div class="font-bold text-amber-300 text-sm">VOL.06 §7 验收标准（原文照录）</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-amber-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">VH-01</td><td class="py-1 pr-2">骑乘陆行鸟 / 飞空艇期间 0 次随机遇敌</td><td class="py-1 pr-2">连续移动 2000 步，遇敌计数 = 0</td></tr>
@@ -286,7 +286,7 @@
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">VH-05</td><td class="py-1 pr-2">剧情强制下车后载具可找回</td><td class="py-1 pr-2">剧情结束后世界地图图标存在且可交互</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">VH-06</td><td class="py-1 pr-2">陆行鸟下车后返巢</td><td class="py-1 pr-2">3 秒后原坐标无载具，森林中可重新捕捉</td></tr>
             </tbody></table></div>
-          <div class="text-[10px] text-gray-500">按 VOL.06 §7 验收表原文照录；上方验收清单的台上措辞不改写本表。展示不等于引擎验收已通过。</div>
+          <div class="text-[10px] text-gray-300">按 VOL.06 §7 验收表原文照录；上方验收清单的台上措辞不改写本表。展示不等于引擎验收已通过。</div>
         </div>
         <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-3 text-xs">
           <div class="font-bold text-lime-300 text-sm">🧪 §7 VH-01 / VH-02 / VH-04 / VH-05 验收推演</div>
@@ -304,7 +304,7 @@
               </div>
               <div class="font-mono text-gray-200" data-vh01>已移动 {{ vh01Steps }} 步 · 遇敌计数 {{ vh01Enc }} · §5 遇敌率 {{ vh01Rate }}</div>
               <div v-if="vh01Msg" class="font-mono text-lime-100">{{ vh01Msg }}</div>
-              <div class="text-[10px] text-gray-500">VH-01：骑乘陆行鸟 / 飞空艇期间 0 次随机遇敌；连续移动 2000 步，遇敌计数 = 0。§5 中黄色陆行鸟、黑色陆行鸟、魔导飞空艇、双月星际飞空艇遇敌率均为 0%，故只列这四种。步数手动推进。</div>
+              <div class="text-[10px] text-gray-300">VH-01：骑乘陆行鸟 / 飞空艇期间 0 次随机遇敌；连续移动 2000 步，遇敌计数 = 0。§5 中黄色陆行鸟、黑色陆行鸟、魔导飞空艇、双月星际飞空艇遇敌率均为 0%，故只列这四种。步数手动推进。</div>
             </div>
             <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1.5">
               <div class="font-bold text-lime-200">VH-02 黑色陆行鸟只能在密林降落</div>
@@ -313,7 +313,7 @@
               </div>
               <div class="font-mono text-gray-200" data-vh02>已尝试 {{ vh02Tried.length }} / 9 类地形 · 非密林被拒绝 {{ vh02Rejected }} / 8</div>
               <div v-if="vh02Msg" class="font-mono text-lime-100">{{ vh02Msg }}</div>
-              <div class="text-[10px] text-gray-500">VH-02：在其他 8 类地形尝试下车，全部被拒绝。按 §5.1 矩阵：密林为 ●，○ 禁止停靠并保持 Riding，✘ 不可通行。</div>
+              <div class="text-[10px] text-gray-300">VH-02：在其他 8 类地形尝试下车，全部被拒绝。按 §5.1 矩阵：密林为 ●，○ 禁止停靠并保持 Riding，✘ 不可通行。</div>
             </div>
             <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1.5">
               <div class="font-bold text-lime-200">VH-04 存档 / 读档后载具位置一致</div>
@@ -325,7 +325,7 @@
               <div class="font-mono text-gray-200" data-vh04>当前：{{ vh04Text(vh04Now) }}</div>
               <div class="font-mono text-gray-300">存档：{{ vh04Saved ? vh04Text(vh04Saved) : '尚未存档' }}</div>
               <div v-if="vh04Msg" class="font-mono text-lime-100">{{ vh04Msg }}</div>
-              <div class="text-[10px] text-gray-500">VH-04：存档 / 读档后载具位置一致，坐标误差 = 0 格。位置取 §6.2 示例 vehicle_positions：ship world_1 (128, 64)，airship world_2 (40, 211)。展示台不读写真实存档。</div>
+              <div class="text-[10px] text-gray-300">VH-04：存档 / 读档后载具位置一致，坐标误差 = 0 格。位置取 §6.2 示例 vehicle_positions：ship world_1 (128, 64)，airship world_2 (40, 211)。展示台不读写真实存档。</div>
             </div>
             <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1.5">
               <div class="font-bold text-lime-200">VH-05 剧情强制下车后载具可找回</div>
@@ -336,7 +336,7 @@
               </div>
               <div class="font-mono text-gray-200" data-vh05>状态：{{ vh05State }}</div>
               <div v-if="vh05Msg" class="font-mono text-lime-100">{{ vh05Msg }}</div>
-              <div class="text-[10px] text-gray-500">§6.1：剧情强制下车时载具坐标写入存档 vehicle_positions 字典，剧情结束后按原坐标恢复。VH-05：剧情结束后世界地图图标存在且可交互。示例坐标同上，不另造位置。</div>
+              <div class="text-[10px] text-gray-300">§6.1：剧情强制下车时载具坐标写入存档 vehicle_positions 字典，剧情结束后按原坐标恢复。VH-05：剧情结束后世界地图图标存在且可交互。示例坐标同上，不另造位置。</div>
             </div>
             <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1.5">
               <div class="font-bold text-lime-200">VH-03 飞空艇无法飞越高山禁飞区</div>
@@ -345,7 +345,7 @@
                 <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/30 text-lime-100 cursor-pointer" @click="vh03Try('双月星际艇')">双月星际艇飞向高山禁飞区</button>
               </div>
               <div v-if="vh03Msg" class="font-mono text-lime-100" data-vh03>{{ vh03Msg }}</div>
-              <div class="text-[10px] text-gray-500">VH-03：飞空艇无法飞越高山禁飞区，碰撞后停在边缘，不穿模。§5.1 矩阵中高山禁飞区对魔导飞空艇为 ✘，对双月星际艇为 ○（可通行但不可停靠）。碰撞边缘的具体坐标文档未给出，不写坐标。</div>
+              <div class="text-[10px] text-gray-300">VH-03：飞空艇无法飞越高山禁飞区，碰撞后停在边缘，不穿模。§5.1 矩阵中高山禁飞区对魔导飞空艇为 ✘，对双月星际艇为 ○（可通行但不可停靠）。碰撞边缘的具体坐标文档未给出，不写坐标。</div>
             </div>
           </div>
         </div>
@@ -364,7 +364,7 @@
             </template>
           </div>
           <div class="font-bold text-gray-200 text-[11px]">§1 全维立体交通跃迁图（mermaid 源码照录）</div>
-          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol06-transport-graph>graph TD
+          <pre tabindex="0" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol06-transport-graph>graph TD
     Feet["双腿徒步探索 (步行/平原)"] --&gt; YChocobo["黄色平原陆行鸟&lt;br/&gt;(无遇敌高速巡航，平原河流限制)"]
     YChocobo --&gt; Ship["龙首帆船 / 蒸汽火力船&lt;br/&gt;(外海航行，沿岸浅滩停靠)"]
     Ship --&gt; BChocobo["黑色飞行陆行鸟&lt;br/&gt;(越过山脉与密林，仅可降落于森林)"]
@@ -404,7 +404,7 @@
             <label for="vehicles-dc06-total-secret" class="space-y-0.5"><span class="text-gray-400">Total Secret Rooms</span><input id="vehicles-dc06-total-secret" name="vehicles-dc06-total-secret" v-model.number="dc06TotalSecret" type="number" min="0" aria-label="Total Secret Rooms" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200" /></label>
           </div>
           <div class="font-mono text-amber-200" data-dc06-result>{{ dc06Result }}</div>
-          <div class="text-[10px] text-gray-500">按 VOL.06 §3.2 公式计算；四个输入为展示用输入，初始 0 非文档规定。总数为 0 或输入不是有效数字时不计算。§3.2 写「两项统计值」但只给出这一条完成度公式，另一项文档未给出，不补写。展示台不是罗盘运行时。</div>
+          <div class="text-[10px] text-gray-300">按 VOL.06 §3.2 公式计算；四个输入为展示用输入，初始 0 非文档规定。总数为 0 或输入不是有效数字时不计算。§3.2 写「两项统计值」但只给出这一条完成度公式，另一项文档未给出，不补写。展示台不是罗盘运行时。</div>
         </div>
         <div class="font-bold text-emerald-300 text-sm pt-2">🛏️ §4 休息与恢复系统（Rest &amp; Recovery System）（原文）</div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
@@ -427,7 +427,7 @@
         <div class="p-3 rounded-lg bg-slate-950/85 border border-amber-500/30 space-y-2 text-xs" data-vol06-params>
           <div class="font-bold text-amber-300 text-sm">🚗 §5 载具数值参数总表（原文展示）</div>
           <div class="text-gray-400 text-[10px]">速度以主角步行速度 = 1.0x（4 格/秒）为基准；遇敌率以步行基准遇敌步数 = 100% 为基准。</div>
-          <div class="overflow-x-auto max-h-64 overflow-y-auto">
+          <div tabindex="0" class="overflow-x-auto max-h-64 overflow-y-auto">
             <table class="w-full text-left border-collapse text-[11px]">
               <thead>
                 <tr class="text-amber-200 border-b border-slate-700 sticky top-0 bg-slate-950">
@@ -452,7 +452,7 @@
             </table>
           </div>
           <div class="text-gray-300">§5.1 地形通行矩阵：● 可通行并可停靠，○ 可通行但不可停靠，✘ 不可通行。九类地形（平原/草地、沙漠、密林、低山、高山禁飞区、河流、浅滩、外海、深海海沟）× 七载具对照见下方推演台矩阵；本卡不重复整表以免与推演台双源漂移。</div>
-          <div class="text-[10px] text-gray-500">按 VOL.06 §5 原文展示；9×7 矩阵以推演台 / §5.1 为准。</div>
+          <div class="text-[10px] text-gray-300">按 VOL.06 §5 原文展示；9×7 矩阵以推演台 / §5.1 为准。</div>
           <div class="text-gray-400 italic">官网载具推演对照见本卷 §8。参数表与 9×7 矩阵以本节原文为准；也不能代替 §7 的引擎验收。</div>
         </div>
         <div class="p-3 rounded-lg bg-slate-950/85 border border-sky-500/30 space-y-2 text-xs" data-vol06-boarding>
@@ -479,7 +479,7 @@
             </ol>
           </div>
           <div class="font-bold text-gray-200 text-[11px]">§6 乘降状态机（mermaid 源码照录）</div>
-          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol06-boarding-graph>stateDiagram-v2
+          <pre tabindex="0" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol06-boarding-graph>stateDiagram-v2
     [*] --&gt; OnFoot
     OnFoot --&gt; Boarding: 与载具交互 (确认键)
     Boarding --&gt; Riding: 过场淡入 0.4s 完成
@@ -489,9 +489,9 @@
     Disembark --&gt; OnFoot: 主角落地, 载具留在原地或返巢
     Riding --&gt; Cutscene: 进入剧情触发区
     Cutscene --&gt; OnFoot: 剧情强制下车</pre>
-          <div class="text-[10px] text-gray-500">按 VOL.06 §6.1 原文展示；§6.2 存档字段示例见白皮书，本卡不另造字段。</div>
+          <div class="text-[10px] text-gray-300">按 VOL.06 §6.1 原文展示；§6.2 存档字段示例见白皮书，本卡不另造字段。</div>
           <div class="font-bold text-gray-200 text-[11px]">§6.2 存档字段约定（JSON 原文照录）</div>
-          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol06-save-fields>{
+          <pre tabindex="0" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol06-save-fields>{
   "vehicle_unlocks": ["chocobo_yellow", "ship", "chocobo_black", "submarine", "airship"],
   "vehicle_positions": {
     "ship": { "map": "world_1", "x": 128, "y": 64 },
@@ -500,7 +500,7 @@
   "current_vehicle": "airship"
 }</pre>
         </div>
-        <div class="text-[10px] text-gray-500">以上为 §1～§6 原文展示，不是骑乘、雷达或休息的运行时。</div>
+        <div class="text-[10px] text-gray-300">以上为 §1～§6 原文展示，不是骑乘、雷达或休息的运行时。</div>
       </div>
     <div class="p-4 rounded-xl bg-slate-950/85 border border-violet-500/30 space-y-2 text-xs" data-vol06-portal-section8-original>
         <div class="font-bold text-cyan-100 text-[11px]">8. 门户站点对照：载具参数、9×7 停靠矩阵与乘降推演（非引擎运行时）</div>
@@ -510,7 +510,7 @@
           <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/VehiclesView.vue（vol06VehicleSheet / vol06TerrainMatrix / simLandingResult / vol06AcceptanceList）</li>
         </ul>
         <div class="font-bold text-cyan-100 text-[11px]">8.1 已实现（官网推演）</div>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+        <div tabindex="0" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
           <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
           <tbody>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§5 七行参数（含徒步）</td><td class="py-1 pr-2">展示解锁章节、速度、遇敌率、可停靠地形、可跨越地形、舱内存档</td><td class="py-1 pr-2">速度与遇敌率与 §5 一致（1.0x / 2.0x / 2.5x / 3.0x / 2.0x / 4.0x / 5.0x；黄鸟与飞空艇、星际艇遇敌 0%）</td></tr>
@@ -524,7 +524,7 @@
         </table></div>
         <div class="text-gray-300 leading-relaxed">推演台状态机文案把 0.4 秒淡出写在 <strong class="text-gray-100">Disembark</strong> 一侧；§6.1 第 1 条与图把 0.4 秒淡入写在 <strong class="text-gray-100">Boarding</strong>。下车触发在图里是「下车键」，推演台写「确认键」。以上只是推演台措辞，不是对 §6 的改写。现已把该流转文案改为「按下下车键触发 LandingCheck … == ● -&gt; Disembark（主角落地） -&gt; OnFoot。」，下车触发改用图中的「下车键」，并去掉 §6 没有写在 Disembark 一侧的「0.4s 淡出」；0.4 秒淡入仍只属于 Boarding。</div>
         <div class="font-bold text-cyan-100 text-[11px]">8.2 未纳入或不得误读</div>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+        <div tabindex="0" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
           <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
           <tbody>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">把 VH-01～VH-06 写成「官网或引擎已全部通过」</td><td class="py-1 pr-2">§7</td><td class="py-1 pr-2">禁止。推演台未执行那些判定步骤</td></tr>
@@ -534,7 +534,7 @@
           </tbody>
         </table></div>
         <div class="font-bold text-cyan-100 text-[11px]">8.3 门户推演验收对照</div>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+        <div tabindex="0" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
           <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网推演台）</th></tr></thead>
           <tbody>
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">VEH-PORTAL-01</td><td class="py-1 pr-2">9×7 矩阵与 §5.1 一致</td><td class="py-1 pr-2">九行地形、七列载具的 ● / ○ / ✘ 与本卷表格相同（外海×潜艇在台上为无批注的 ●）</td></tr>
@@ -542,7 +542,7 @@
             <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">VEH-PORTAL-03</td><td class="py-1 pr-2">黑鸟在非密林不可停靠或不可进入</td><td class="py-1 pr-2">改选平原等 ○ 地形时禁止停靠并保持 Riding；改选高山禁飞区或外海等 ✘ 地形时为不可通行。这是对 VH-02 的查表演示，不是已完成 §7 实地验收</td></tr>
           </tbody>
         </table></div>
-      <div class="text-[10px] text-gray-500">按 VOL.06 §8～§8.3 原文照录；门户对照说明，展示不代表 VH-01～VH-06 或 VEH-PORTAL 验收已通过。</div>
+      <div class="text-[10px] text-gray-300">按 VOL.06 §8～§8.3 原文照录；门户对照说明，展示不代表 VH-01～VH-06 或 VEH-PORTAL 验收已通过。</div>
     </div>
     </div>
 
@@ -551,22 +551,22 @@
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">实装载具总数</div>
         <div class="text-2xl font-black text-amber-400 font-mono mt-1">{{ vehiclesList.length }} 种</div>
-        <div class="text-[10px] text-gray-500 mt-0.5">海陆空星全域覆蔽</div>
+        <div class="text-[10px] text-gray-300 mt-0.5">海陆空星全域覆蔽</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">空间维度层级</div>
         <div class="text-2xl font-black text-cyan-400 font-mono mt-1">{{ dimensionMatrix.length }} 级维度</div>
-        <div class="text-[10px] text-gray-500 mt-0.5">地表 · 深海 · 月轨星隙</div>
+        <div class="text-[10px] text-gray-300 mt-0.5">地表 · 深海 · 月轨星隙</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">最高巡航极速</div>
         <div class="text-2xl font-black text-rose-400 font-mono mt-1">瞬发跃迁</div>
-        <div class="text-[10px] text-gray-500 mt-0.5">双月星际改造飞空艇</div>
+        <div class="text-[10px] text-gray-300 mt-0.5">双月星际改造飞空艇</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">遇敌屏蔽机制</div>
         <div class="text-2xl font-black text-emerald-400 font-mono mt-1">0% 绝对隐匿</div>
-        <div class="text-[10px] text-gray-500 mt-0.5">黄陆行鸟 / 飞空艇特权</div>
+        <div class="text-[10px] text-gray-300 mt-0.5">黄陆行鸟 / 飞空艇特权</div>
       </div>
     </div>
 
@@ -632,7 +632,7 @@
 
         <!-- 底部快捷载入按钮 -->
         <div class="pt-4 mt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 flex-wrap">
-          <span class="text-[11px] text-gray-500">分类: {{ veh.category }}</span>
+          <span class="text-[11px] text-gray-300">分类: {{ veh.category }}</span>
           <div class="flex flex-wrap items-center gap-2">
             <router-link custom :to="'/vble/vehicles/' + veh.id" v-slot="{ href, navigate, isExactActive }">
               <n-button tag="a" :href="href" @click="navigate" :aria-current="isExactActive ? 'page' : undefined" size="tiny" round secondary type="info" class="vble-nav-link" :aria-label="'打开载具档案：' + veh.name">
@@ -796,7 +796,7 @@
                 <div class="text-3xl font-black font-mono mt-1 tracking-wider text-amber-400">
                   {{ navResult.effectiveSpeedText }}
                 </div>
-                <div class="text-[10px] text-gray-500 mt-1">
+                <div class="text-[10px] text-gray-300 mt-1">
                   {{ navResult.speedNotes }}
                 </div>
               </div>
@@ -830,7 +830,7 @@
             </div>
           </div>
 
-          <div class="pt-2 text-[10px] text-gray-500 border-t border-slate-800 flex items-center justify-between">
+          <div class="pt-2 text-[10px] text-gray-300 border-t border-slate-800 flex items-center justify-between">
             <span>引擎算法: vehicle_navigation_system.gd</span>
             <span class="text-amber-400">VBLE Navigation & Breeding Matrix v2.2.246</span>
           </div>
@@ -917,7 +917,7 @@
             <div class="text-[10px] text-gray-400">{{ cb.maxSpeed }} km/h 巡航</div>
           </div>
           <div class="pt-2 mt-2 border-t border-slate-800 flex items-center justify-between text-[10px]">
-            <span class="text-gray-500">牧场保有:</span>
+            <span class="text-gray-300">牧场保有:</span>
             <span class="font-mono font-bold text-amber-300">×{{ chocoboStash[cb.id] || 0 }}</span>
           </div>
         </div>
@@ -1056,13 +1056,13 @@
             <div class="space-y-1.5 text-xs">
               <div class="flex justify-between p-2 rounded bg-slate-900/60 border border-slate-800">
                 <span class="text-gray-400">深海与浅滩通过性:</span>
-                <span class="font-mono font-bold" :class="predictedOffspring.canSwim ? 'text-cyan-400' : 'text-gray-500'">
+                <span class="font-mono font-bold" :class="predictedOffspring.canSwim ? 'text-cyan-400' : 'text-gray-300'">
                   {{ predictedOffspring.canSwim ? '准予航行' : '遇水阻滞' }}
                 </span>
               </div>
               <div class="flex justify-between p-2 rounded bg-slate-900/60 border border-slate-800">
                 <span class="text-gray-400">绝壁山脉翻越力:</span>
-                <span class="font-mono font-bold" :class="predictedOffspring.canFlyMountain ? 'text-amber-400' : 'text-gray-500'">
+                <span class="font-mono font-bold" :class="predictedOffspring.canFlyMountain ? 'text-amber-400' : 'text-gray-300'">
                   {{ predictedOffspring.canFlyMountain ? '破空翻越' : '山脉阻隔' }}
                 </span>
               </div>
@@ -1332,7 +1332,7 @@
                 step="0.1"
                 class="w-full accent-amber-400 cursor-pointer"
               />
-              <div class="flex justify-between text-[10px] text-gray-500 mt-0.5 font-mono">
+              <div class="flex justify-between text-[10px] text-gray-300 mt-0.5 font-mono">
                 <span>Warp 1.0 (次光速临界)</span>
                 <span>Warp 9.9 (超弦极限)</span>
               </div>
@@ -1354,7 +1354,7 @@
                 step="5"
                 class="w-full accent-cyan-400 cursor-pointer"
               />
-              <div class="flex justify-between text-[10px] text-gray-500 mt-0.5 font-mono">
+              <div class="flex justify-between text-[10px] text-gray-300 mt-0.5 font-mono">
                 <span>0° (正向中和)</span>
                 <span>目标推荐: {{ currentWarpDest.recommendedPolarization }}°</span>
                 <span>360° (全相位闭环)</span>
@@ -1377,7 +1377,7 @@
                 step="5"
                 class="w-full accent-rose-400 cursor-pointer"
               />
-              <div class="flex justify-between text-[10px] text-gray-500 mt-0.5 font-mono">
+              <div class="flex justify-between text-[10px] text-gray-300 mt-0.5 font-mono">
                 <span>10% (低能待机)</span>
                 <span>75% (标准跃迁)</span>
                 <span>100% (满载过载)</span>
@@ -1597,7 +1597,7 @@
             step="5"
             class="w-full accent-amber-400 cursor-pointer"
           />
-          <div class="flex justify-between text-[10px] text-gray-500">
+          <div class="flex justify-between text-[10px] text-gray-300">
             <span>20% 低功耗</span>
             <span>200% 极限制超频</span>
           </div>
@@ -1622,7 +1622,7 @@
             step="2"
             class="w-full accent-cyan-400 cursor-pointer"
           />
-          <div class="flex justify-between text-[10px] text-gray-500">
+          <div class="flex justify-between text-[10px] text-gray-300">
             <span>40% 喷散损失</span>
             <span>100% 完美准直</span>
           </div>
@@ -1647,7 +1647,7 @@
             step="2"
             class="w-full accent-emerald-400 cursor-pointer"
           />
-          <div class="flex justify-between text-[10px] text-gray-500">
+          <div class="flex justify-between text-[10px] text-gray-300">
             <span>10% 笨重着地</span>
             <span>100% 零阻力漂浮</span>
           </div>
@@ -1672,7 +1672,7 @@
             step="0.5"
             class="w-full accent-rose-400 cursor-pointer"
           />
-          <div class="flex justify-between text-[10px] text-gray-500">
+          <div class="flex justify-between text-[10px] text-gray-300">
             <span>1.0 G 乘员舒适</span>
             <span>15.0 G 极境耐压</span>
           </div>
@@ -1786,7 +1786,7 @@
             <span class="font-bold text-yellow-300 flex items-center gap-1.5">
               <span>📜</span> 推进系统试车动态战报
             </span>
-            <span class="text-gray-500 text-[11px]">最新 {{ overdriveSimulationLogs.length }} 条记录</span>
+            <span class="text-gray-300 text-[11px]">最新 {{ overdriveSimulationLogs.length }} 条记录</span>
           </div>
           <div class="flex-1 bg-slate-900/90 p-3 rounded-lg border border-slate-800/80 font-mono text-[11px] space-y-1.5 max-h-48 overflow-y-auto">
             <div
@@ -1878,7 +1878,7 @@
                 <span class="font-mono font-bold text-purple-400">{{ orbitalAltitudeKm.toLocaleString() }} km</span>
               </div>
               <n-slider id="vehicles-orbital-altitude-km" name="vehicles-orbital-altitude-km" v-control-id v-control-label="'近拱点轨道高度 (Periapsis Altitude)'" v-model:value="orbitalAltitudeKm" :min="200" :max="50000" :step="200" />
-              <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
+              <div class="flex justify-between text-[10px] text-gray-300 mt-0.5">
                 <span>200 km (低轨掠日)</span>
                 <span>3,800 km (标准弹弓)</span>
                 <span>50,000 km (远拱星外)</span>
@@ -1891,7 +1891,7 @@
                 <span class="font-mono font-bold text-amber-400">{{ gravityWellIntensity.toFixed(1) }} G</span>
               </div>
               <n-slider id="vehicles-gravity-well-intensity" name="vehicles-gravity-well-intensity" v-control-id v-control-label="'天体引力井常数 (Gravity Well Intensity)'" v-model:value="gravityWellIntensity" :min="0.5" :max="10.0" :step="0.1" />
-              <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
+              <div class="flex justify-between text-[10px] text-gray-300 mt-0.5">
                 <span>0.5 G (微小行星)</span>
                 <span>2.8 G (红月气态巨星)</span>
                 <span>10.0 G (黑洞事件视界)</span>
@@ -1904,7 +1904,7 @@
                 <span class="font-mono font-bold text-cyan-400">{{ slingshotBoostFactor.toFixed(1) }}x</span>
               </div>
               <n-slider id="vehicles-slingshot-boost-factor" name="vehicles-slingshot-boost-factor" v-control-id v-control-label="'重力弹弓加速乘数 (Slingshot Boost Factor)'" v-model:value="slingshotBoostFactor" :min="1.0" :max="5.0" :step="0.1" />
-              <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
+              <div class="flex justify-between text-[10px] text-gray-300 mt-0.5">
                 <span>1.0x (无辅助滑行)</span>
                 <span>2.4x (双曲进动加速)</span>
                 <span>5.0x (相对论近光速喷射)</span>
@@ -1917,7 +1917,7 @@
                 <span class="font-mono font-bold text-emerald-400">{{ relativisticDilationAngle }}°</span>
               </div>
               <n-slider id="vehicles-relativistic-dilation-angle" name="vehicles-relativistic-dilation-angle" v-control-id v-control-label="'相对论进动角偏移 (Relativistic Precession)'" v-model:value="relativisticDilationAngle" :min="0" :max="90" :step="1" />
-              <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
+              <div class="flex justify-between text-[10px] text-gray-300 mt-0.5">
                 <span>0° (牛顿平直轨道)</span>
                 <span>28° (时空曲率偏折)</span>
                 <span>90° (引力透镜闭合极境)</span>
@@ -2015,13 +2015,13 @@
               </div>
               <div class="flex items-center justify-between text-gray-400">
                 <span>潮汐阻尼器:</span>
-                <span class="font-mono" :class="tidalForceDamperActive ? 'text-emerald-400' : 'text-gray-500'">
+                <span class="font-mono" :class="tidalForceDamperActive ? 'text-emerald-400' : 'text-gray-300'">
                   {{ tidalForceDamperActive ? '有效阻尼 (-35% 应变)' : '未启用' }}
                 </span>
               </div>
               <div class="flex items-center justify-between text-gray-400">
                 <span>暗物质加速:</span>
-                <span class="font-mono" :class="darkMatterThrusterBoost ? 'text-cyan-400' : 'text-gray-500'">
+                <span class="font-mono" :class="darkMatterThrusterBoost ? 'text-cyan-400' : 'text-gray-300'">
                   {{ darkMatterThrusterBoost ? '已注入 (+40% 极速)' : '常规动力' }}
                 </span>
               </div>
@@ -2079,7 +2079,7 @@
             [终端待命中] 点击“启动五阶段星海轨道弹弓推演”以解算天体引力井、双曲逃逸弹道与潮汐应力...
           </div>
           <div v-for="(log, idx) in orbitalTerminalLogs" :key="idx" class="leading-relaxed">
-            <span class="text-gray-500">[{{ log.time }}]</span>
+            <span class="text-gray-300">[{{ log.time }}]</span>
             <span :class="log.color"> {{ log.message }}</span>
           </div>
         </div>
@@ -2094,8 +2094,8 @@
             <span class="text-base">📜</span>
             <span class="font-mono text-sm font-bold text-amber-300">Godot 4.6 LTS 核心实机算法引擎</span>
           </div>
-          <div class="src-tabs-strip flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800">
-            <button :aria-pressed="activeCodeTab === 'nav'"
+          <div role="tablist" aria-label="载具导航与巡航脚本切换" class="src-tabs-strip flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800">
+            <button role="tab" :aria-selected="activeCodeTab === 'nav'"
               type="button"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
               :class="activeCodeTab === 'nav' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -2103,7 +2103,7 @@
             >
               vehicle_navigation_system.gd
             </button>
-            <button :aria-pressed="activeCodeTab === 'breeding'"
+            <button role="tab" :aria-selected="activeCodeTab === 'breeding'"
               type="button"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
               :class="activeCodeTab === 'breeding' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -2111,7 +2111,7 @@
             >
               chocobo_breeding_system.gd
             </button>
-            <button :aria-pressed="activeCodeTab === 'warp'"
+            <button role="tab" :aria-selected="activeCodeTab === 'warp'"
               type="button"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
               :class="activeCodeTab === 'warp' ? 'bg-purple-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -2119,7 +2119,7 @@
             >
               starship_warp_navigator.gd
             </button>
-            <button :aria-pressed="activeCodeTab === 'overdrive'"
+            <button role="tab" :aria-selected="activeCodeTab === 'overdrive'"
               type="button"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
               :class="activeCodeTab === 'overdrive' ? 'bg-rose-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -2127,7 +2127,7 @@
             >
               vehicle_hyper_overdrive_engine.gd
             </button>
-            <button :aria-pressed="activeCodeTab === 'orbital'"
+            <button role="tab" :aria-selected="activeCodeTab === 'orbital'"
               type="button"
               class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
               :class="activeCodeTab === 'orbital' ? 'bg-purple-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
@@ -2142,7 +2142,7 @@
         </n-button>
       </div>
 
-      <pre class="p-4 rounded-xl bg-slate-950 text-xs font-mono text-gray-300 overflow-x-auto leading-relaxed border border-slate-900 max-h-96">{{ currentGodotCodeSnippet }}</pre>
+      <pre tabindex="0" class="p-4 rounded-xl bg-slate-950 text-xs font-mono text-gray-300 overflow-x-auto leading-relaxed border border-slate-900 max-h-96">{{ currentGodotCodeSnippet }}</pre>
     </div>
 
     <!-- 🛸 工坊 5: 全地形神话载具、动力拓扑引擎与空天巡航工坊 (Mythic Vehicles, Planetary Cruise & Topology Studio v2.2.307) -->
@@ -2247,7 +2247,7 @@
                 <span class="font-mono text-amber-400 font-bold">{{ magneticConstraintRatio }}%</span>
               </div>
               <n-slider id="vehicles-magnetic-constraint-ratio" name="vehicles-magnetic-constraint-ratio" v-control-id v-control-label="'推进器磁场约束度 (Magnetic Constraint Ratio)'" v-model:value="magneticConstraintRatio" :min="10" :max="100" :step="5" />
-              <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
+              <div class="flex justify-between text-[10px] text-gray-300 font-mono mt-0.5">
                 <span>微弱导流 (10%)</span>
                 <span>标准磁控 (50%)</span>
                 <span>超导绝对约束 (100%)</span>
@@ -2260,7 +2260,7 @@
                 <span class="font-mono text-cyan-400 font-bold">{{ warpBubbleExpansion.toFixed(1) }}x</span>
               </div>
               <n-slider id="vehicles-warp-bubble-expansion" name="vehicles-warp-bubble-expansion" v-control-id v-control-label="'亚光速曲率泡膨胀比 (Warp Bubble Expansion)'" v-model:value="warpBubbleExpansion" :min="1.0" :max="8.0" :step="0.2" />
-              <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
+              <div class="flex justify-between text-[10px] text-gray-300 font-mono mt-0.5">
                 <span>平坦空间 (1.0x)</span>
                 <span>曲率折叠 (4.2x)</span>
                 <span>超光速跃迁 (8.0x)</span>
@@ -2273,7 +2273,7 @@
                 <span class="font-mono text-emerald-400 font-bold">{{ gravityDampingFactor.toFixed(1) }} G</span>
               </div>
               <n-slider id="vehicles-gravity-damping-factor" name="vehicles-gravity-damping-factor" v-control-id v-control-label="'全地形重力阻尼系数 (Gravity Damping Factor)'" v-model:value="gravityDampingFactor" :min="0.1" :max="2.0" :step="0.1" />
-              <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
+              <div class="flex justify-between text-[10px] text-gray-300 font-mono mt-0.5">
                 <span>微重力漂浮 (0.1G)</span>
                 <span>标准地球 (1.0G)</span>
                 <span>高重力强压 (2.0G)</span>
@@ -2286,7 +2286,7 @@
                 <span class="font-mono text-purple-400 font-bold">{{ shieldRechargeRate }} kW</span>
               </div>
               <n-slider id="vehicles-shield-recharge-rate" name="vehicles-shield-recharge-rate" v-control-id v-control-label="'舰载护盾能量回充速率 (Shield Recharge Velocity)'" v-model:value="shieldRechargeRate" :min="100" :max="5000" :step="100" />
-              <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-0.5">
+              <div class="flex justify-between text-[10px] text-gray-300 font-mono mt-0.5">
                 <span>应急维护 (100kW)</span>
                 <span>标准回充 (2400kW)</span>
                 <span>太古超充 (5000kW)</span>
@@ -2382,13 +2382,13 @@
       <!-- Godot 4.6 LTS 实机驱动源码展台 -->
       <div class="bg-slate-900/80 p-4 sm:p-5 rounded-xl border border-slate-800 space-y-3 relative z-10">
         <div class="studio-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2">
-          <div class="flex items-center gap-2">
-            <span class="text-sm font-bold text-gray-200">Godot 4.6 LTS 实机引擎源码架构展台</span>
-            <n-tag size="tiny" type="warning" round>RefCounted 零开销架构</n-tag>
+          <div class="mythic-src-title flex flex-col items-start sm:flex-row sm:flex-wrap sm:items-center gap-2 min-w-0 max-w-full">
+            <span class="vehicle-source-heading text-sm font-bold text-gray-200 min-w-0 max-w-full">Godot 4.6 LTS 实机引擎源码架构展台</span>
+            <n-tag size="tiny" type="warning" round class="mythic-src-badge">RefCounted 零开销架构</n-tag>
           </div>
           <div class="studio-src-tabs src-tabs-row flex items-center gap-2">
-            <div class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
-              <button :aria-pressed="activeMythicCodeTab === 'propulsion'"
+            <div role="tablist" aria-label="神话载具推进脚本切换" class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
+              <button role="tab" :aria-selected="activeMythicCodeTab === 'propulsion'"
                 type="button"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activeMythicCodeTab === 'propulsion' ? 'bg-amber-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
@@ -2396,7 +2396,7 @@
               >
                 mythic_propulsion.gd
               </button>
-              <button :aria-pressed="activeMythicCodeTab === 'topology'"
+              <button role="tab" :aria-selected="activeMythicCodeTab === 'topology'"
                 type="button"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activeMythicCodeTab === 'topology' ? 'bg-amber-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
@@ -2404,7 +2404,7 @@
               >
                 planetary_topology.gd
               </button>
-              <button :aria-pressed="activeMythicCodeTab === 'breaker'"
+              <button role="tab" :aria-selected="activeMythicCodeTab === 'breaker'"
                 type="button"
                 class="px-2.5 py-1 text-xs rounded transition-all"
                 :class="activeMythicCodeTab === 'breaker' ? 'bg-amber-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
@@ -2419,8 +2419,8 @@
           </div>
         </div>
 
-        <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
-          <pre><code>{{ currentMythicCruiseCode }}</code></pre>
+        <div tabindex="0" class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
+          <pre tabindex="0"><code>{{ currentMythicCruiseCode }}</code></pre>
         </div>
       </div>
     </div>
@@ -2503,7 +2503,7 @@
               <span class="text-cyan-400 font-mono font-bold">{{ warpSpeedFactorMach.toFixed(1) }} 马赫 (极速破音障)</span>
             </div>
             <n-slider id="vehicles-warp-speed-factor-mach" name="vehicles-warp-speed-factor-mach" v-control-id v-control-label="'曲率引擎折跃巡航速度 (Mach)'" v-model:value="warpSpeedFactorMach" :min="1.0" :max="50.0" :step="0.5" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <div class="flex justify-between text-[10px] text-gray-300">
               <span>1.0 马赫 亚音速</span>
               <span>18.5 马赫 典型星舰</span>
               <span>50.0 马赫 超光速跃迁</span>
@@ -2516,7 +2516,7 @@
               <span class="text-amber-400 font-mono font-bold">{{ aetherSuperchargeRatio }}% (高能等离子)</span>
             </div>
             <n-slider id="vehicles-aether-supercharge-ratio" name="vehicles-aether-supercharge-ratio" v-control-id v-control-label="'以太燃料增压充能比 (%)'" v-model:value="aetherSuperchargeRatio" :min="50" :max="100" :step="1" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <div class="flex justify-between text-[10px] text-gray-300">
               <span>50% 经济续航</span>
               <span>88% 战术满充</span>
               <span>100% 极限过载</span>
@@ -2529,7 +2529,7 @@
               <span class="text-purple-400 font-mono font-bold">{{ inertialDampingRatio.toFixed(2) }} (重力泡阻尼)</span>
             </div>
             <n-slider id="vehicles-inertial-damping-ratio" name="vehicles-inertial-damping-ratio" v-control-id v-control-label="'惯性阻尼力场缓冲系数'" v-model:value="inertialDampingRatio" :min="0.50" :max="0.99" :step="0.01" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <div class="flex justify-between text-[10px] text-gray-300">
               <span>0.50 剧烈过载</span>
               <span>0.95 稳固滤震</span>
               <span>0.99 绝对静止感</span>
@@ -2542,7 +2542,7 @@
               <span class="text-emerald-400 font-mono font-bold">{{ autoNavObstacleAvoidHz }} Hz (激光雷达)</span>
             </div>
             <n-slider id="vehicles-auto-nav-obstacle-avoid-hz" name="vehicles-auto-nav-obstacle-avoid-hz" v-control-id v-control-label="'全息自动寻路避障频段 (Hz)'" v-model:value="autoNavObstacleAvoidHz" :min="50" :max="500" :step="10" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <div class="flex justify-between text-[10px] text-gray-300">
               <span>50 Hz 低频</span>
               <span>240 Hz 毫秒响应</span>
               <span>500 Hz 微秒避障</span>
@@ -2585,7 +2585,7 @@
           <div class="text-xl sm:text-2xl font-black text-cyan-400 font-mono mt-1">
             {{ transitReadyTimeSec }} s
           </div>
-          <div class="text-[10px] text-gray-500 mt-0.5">极速微秒启航</div>
+          <div class="text-[10px] text-gray-300 mt-0.5">极速微秒启航</div>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
@@ -2593,7 +2593,7 @@
           <div class="text-xl sm:text-2xl font-black text-amber-400 font-mono mt-1">
             {{ cruiseMaxVelocityKmh.toLocaleString() }} km/h
           </div>
-          <div class="text-[10px] text-gray-500 mt-0.5">对应 {{ warpSpeedFactorMach.toFixed(1) }} 马赫</div>
+          <div class="text-[10px] text-gray-300 mt-0.5">对应 {{ warpSpeedFactorMach.toFixed(1) }} 马赫</div>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
@@ -2601,15 +2601,15 @@
           <div class="text-xl sm:text-2xl font-black text-emerald-400 font-mono mt-1">
             {{ hullGForceStabilityPct }}%
           </div>
-          <div class="text-[10px] text-gray-500 mt-0.5">重力泡稳定度</div>
+          <div class="text-[10px] text-gray-300 mt-0.5">重力泡稳定度</div>
         </div>
 
-        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
+        <div class="min-w-0 p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
           <div class="text-[11px] text-gray-400">星舰航行家认证评级</div>
-          <div class="text-sm sm:text-base font-black text-purple-400 font-mono mt-1 truncate">
+          <div class="certification-label text-sm sm:text-base font-black text-purple-400 font-mono mt-1">
             {{ warpDriveTierBadge }}
           </div>
-          <div class="text-[10px] text-gray-500 mt-0.5">全域星舰动力标准</div>
+          <div class="text-[10px] text-gray-300 mt-0.5">全域星舰动力标准</div>
         </div>
       </div>
 
@@ -2638,32 +2638,32 @@
 
       <!-- Godot 4.6 LTS 源码展台 (3 Tabs) -->
       <div class="p-5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-4">
-        <div class="sub-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
-          <div class="sub-src-title flex items-center gap-2">
+        <div class="sub-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3 min-w-0">
+          <div class="sub-src-title flex flex-col items-start sm:flex-row sm:items-center gap-2 min-w-0 max-w-full">
             <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-xs font-mono font-bold">GODOT 4.6 LTS</span>
-            <h3 class="text-sm font-bold text-white">时空曲率跃迁驱动与巡航引擎源码展台</h3>
+            <h3 class="vehicle-source-heading text-sm font-bold text-white min-w-0 max-w-full">时空曲率跃迁驱动与巡航引擎源码展台</h3>
           </div>
-          <div class="flex items-center gap-2">
-            <div class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
-              <button :aria-pressed="activeWarpDriveScriptTab === 'drive_core'"
+          <div class="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
+            <div tabindex="0" role="tablist" aria-label="时空跃迁驱动脚本切换" class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-800 overflow-x-auto max-w-full min-w-0">
+              <button role="tab" :aria-selected="activeWarpDriveScriptTab === 'drive_core'"
                 type="button"
-                class="px-2.5 py-1 rounded text-xs transition-colors"
+                class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeWarpDriveScriptTab === 'drive_core' ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeWarpDriveScriptTab = 'drive_core'"
               >
                 曲率驱动核心
               </button>
-              <button :aria-pressed="activeWarpDriveScriptTab === 'damping'"
+              <button role="tab" :aria-selected="activeWarpDriveScriptTab === 'damping'"
                 type="button"
-                class="px-2.5 py-1 rounded text-xs transition-colors"
+                class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeWarpDriveScriptTab === 'damping' ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeWarpDriveScriptTab = 'damping'"
               >
                 惯性阻尼力场
               </button>
-              <button :aria-pressed="activeWarpDriveScriptTab === 'stealth_nav'"
+              <button role="tab" :aria-selected="activeWarpDriveScriptTab === 'stealth_nav'"
                 type="button"
-                class="px-2.5 py-1 rounded text-xs transition-colors"
+                class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded text-xs transition-colors"
                 :class="activeWarpDriveScriptTab === 'stealth_nav' ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'text-gray-400 hover:text-white'"
                 @click="activeWarpDriveScriptTab = 'stealth_nav'"
               >
@@ -2676,7 +2676,7 @@
             </n-button>
           </div>
         </div>
-        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-[460px]">{{ currentWarpDriveScriptCode }}</pre>
+        <pre tabindex="0" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-[460px]">{{ currentWarpDriveScriptCode }}</pre>
       </div>
     </div>
 
@@ -2702,6 +2702,17 @@ const dc06Result = computed(() => {
   return `Dungeon Completion = (${dc06Opened.value} + ${dc06Secret.value}) / (${dc06TotalChests.value} + ${dc06TotalSecret.value}) × 100% = ${pct.toFixed(2)}%`
 })
 import { ref, computed, onUnmounted } from 'vue'
+
+const trackedTimeouts = new Set<ReturnType<typeof setTimeout>>()
+const scheduleTimeout = (fn: () => void, ms: number) => {
+  const id = setTimeout(() => {
+    trackedTimeouts.delete(id)
+    fn()
+  }, ms)
+  trackedTimeouts.add(id)
+  return id
+}
+let warpDriveInterval: ReturnType<typeof setInterval> | null = null
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
 
@@ -3331,7 +3342,7 @@ const copyGodotCode = async () => {
     await navigator.clipboard.writeText(code)
     copiedCode.value = true
     message.success(`已复制 ${filename} 核心实机代码！`)
-    setTimeout(() => {
+    scheduleTimeout(() => {
       copiedCode.value = false
     }, 3000)
   } catch {
@@ -4132,6 +4143,12 @@ onUnmounted(() => {
     clearInterval(warpTimer)
     warpTimer = null
   }
+  if (warpDriveInterval) {
+    clearInterval(warpDriveInterval)
+    warpDriveInterval = null
+  }
+  trackedTimeouts.forEach((id) => clearTimeout(id))
+  trackedTimeouts.clear()
 })
 
 // ==========================================
@@ -4261,25 +4278,25 @@ function runOrbitalWarpSimulation() {
   orbitalSimStage.value = 1
   appendOrbitalLog('▶ 启动五阶段星海轨道弹弓推演...', 'text-purple-400 font-bold')
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     orbitalSimStage.value = 2
     appendOrbitalLog(`[阶段 1/5] 载入机动【${currentOrbitalManeuverObj.value.name}】，近拱点高度: ${orbitalAltitudeKm.value.toLocaleString()} km，引力井常数: ${gravityWellIntensity.value.toFixed(1)} G`, 'text-cyan-300')
 
-    setTimeout(() => {
+    scheduleTimeout(() => {
       orbitalSimStage.value = 3
       appendOrbitalLog(`[阶段 2/5] 计算双曲进动弹道，相对论进动角: ${relativisticDilationAngle.value}°，逃逸动能: ${calculatedEscapeEnergyGJ.value}`, 'text-amber-300')
 
-      setTimeout(() => {
+      scheduleTimeout(() => {
         orbitalSimStage.value = 4
         const damperText = tidalForceDamperActive.value ? '已展开 (-35% 应变)' : '未启用'
         const aegisText = eventHorizonEscapeAegis.value ? '已锚定吸积盘外缘' : '常规能障'
         appendOrbitalLog(`[阶段 3/5] 潮汐阻尼器[${damperText}]，视界逃逸护盾[${aegisText}]`, 'text-purple-300')
 
-        setTimeout(() => {
+        scheduleTimeout(() => {
           orbitalSimStage.value = 5
           appendOrbitalLog(`[阶段 4/5] 弹弓末速度解算: ${calculatedOrbitalVelocity.value}，龙骨潮汐应变率: ${calculatedStructuralStress.value}`, 'text-emerald-300')
 
-          setTimeout(() => {
+          scheduleTimeout(() => {
             isOrbitalSimulating.value = false
             orbitalSimFinished.value = true
             appendOrbitalLog(`✓ [阶段 5/5] 星轨弹弓解算成功！安全度: ${calculatedTrajectorySafety.value}，生成离线航图证书`, 'text-emerald-400 font-bold')
@@ -4488,22 +4505,22 @@ const runMythicCruiseSimulation = () => {
   mythicSimStep.value = 1
   mythicSimCurrentLog.value = '阶段 1/5: 扫描全地形神话载具动力骨架，初始化磁约束等离子喷口...'
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     mythicSimStep.value = 2
     mythicSimCurrentLog.value = '阶段 2/5: 注入高纯以太晶核燃料，展开 4.2x 亚光速曲率反重力力场...'
   }, 400)
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     mythicSimStep.value = 3
     mythicSimCurrentLog.value = '阶段 3/5: 加载暗物质自适应护盾，对齐深渊水压与外层空间极温...'
   }, 800)
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     mythicSimStep.value = 4
     mythicSimCurrentLog.value = '阶段 4/5: 激活超光速突破器，对齐 Godot 4.6 LTS 大世界物理流引擎...'
   }, 1200)
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     mythicSimStep.value = 5
     mythicSimCurrentLog.value = '阶段 5/5: 生成载具巡航方案证书，锁定实机运行时航行物理参数！'
     isSimulatingMythicCruise.value = false
@@ -4749,14 +4766,18 @@ const runSpatiotemporalWarpSimulation = () => {
   ]
 
   let idx = 0
-  const interval = setInterval(() => {
+  if (warpDriveInterval) clearInterval(warpDriveInterval)
+  warpDriveInterval = setInterval(() => {
     if (idx < steps.length) {
       warpDriveSimProgress.value = steps[idx].p
       warpDriveSimStep.value = steps[idx].step
       warpDriveLogs.value.push(steps[idx].log)
       idx++
     } else {
-      clearInterval(interval)
+      if (warpDriveInterval) {
+        clearInterval(warpDriveInterval)
+        warpDriveInterval = null
+      }
       isWarpDriveSimulating.value = false
       message.success('载具时空跃迁驱动沙盘推演圆满完成！')
     }
@@ -5051,6 +5072,46 @@ const vol06AcceptanceList = [
 </script>
 
 <style scoped>
+.vehicle-source-heading {
+  white-space: normal;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  line-height: 1.5;
+}
+@media (max-width: 639px) {
+  .sub-src-title > h3.vehicle-source-heading {
+    font-size: 13px;
+    letter-spacing: normal;
+    width: 100%;
+  }
+}
+.certification-label {
+  max-width: 100%;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  line-height: 1.5;
+}
+.sub-src-title > span:first-child {
+  max-width: 100%;
+  overflow: visible;
+  text-overflow: clip;
+}
+.mythic-src-title .mythic-src-badge {
+  max-width: 100%;
+  height: auto;
+  min-height: 20px;
+}
+.mythic-src-title :deep(.n-tag__content) {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+
+
 .text-glow-amber {
   text-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
 }
@@ -5214,6 +5275,34 @@ button:not(.n-button) {
   :deep(.n-base-selection-label:focus-visible),
   .n-switch:focus-visible {
     outline-color: #1d4ed8;
+  }
+}
+
+/* 统一键盘焦点环、亮色警示次级按钮悬停对比度与减少动态效果支持 */
+.vehicles-page :is(a, button, [role="button"], [role="tab"], input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 3px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: light) {
+  .vehicles-page :is(a, button, [role="button"], [role="tab"], input, select, textarea, [tabindex="0"]):focus-visible {
+    outline-color: #0284c7;
+  }
+  .vehicles-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover),
+  .vehicles-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover :is(.n-button__content, .n-button__icon, .n-button__icon *)) {
+    color: #451a03 !important;
+    -webkit-text-fill-color: #451a03 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vehicles-page *,
+  .vehicles-page *::before,
+  .vehicles-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 </style>
