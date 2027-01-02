@@ -534,7 +534,7 @@
             </span>
             <span class="text-gray-500 text-[10px] font-mono">32 Bytes Block</span>
           </div>
-          <pre class="text-[11px] font-mono text-cyan-300 overflow-x-auto leading-relaxed bg-black/60 p-3 rounded-lg border border-slate-900">{{ hexDumpText }}</pre>
+          <pre tabindex="0" role="region" aria-label="角色结构体十六进制 RAM 快照" class="text-[11px] font-mono text-cyan-300 overflow-x-auto leading-relaxed bg-black/60 p-3 rounded-lg border border-slate-900">{{ hexDumpText }}</pre>
         </div>
       </div>
     </div>
@@ -571,11 +571,12 @@
               <n-tag size="tiny" type="warning" round>{{ cheat.category }}</n-tag>
             </div>
             <p class="text-xs text-gray-400 leading-relaxed">{{ cheat.desc }}</p>
-            <div class="p-2.5 bg-slate-900/90 rounded border border-slate-800/80 flex items-center justify-between text-xs font-mono text-cyan-300">
-              <code>{{ cheat.code }}</code>
+            <div class="p-2.5 bg-slate-900/90 rounded border border-slate-800/80 flex items-center justify-between gap-2 text-xs font-mono text-cyan-300">
+              <code class="min-w-0 break-all">{{ cheat.code }}</code>
               <button
                 type="button"
-                class="text-[11px] text-amber-400 hover:text-amber-300 cursor-pointer ml-2 shrink-0"
+                :aria-label="`复制指令：${cheat.name}`"
+                class="modifier-cheat-copy text-[11px] text-amber-400 hover:text-amber-300 cursor-pointer ml-2 shrink-0"
                 @click="copySingleCheat(cheat.code)"
               >
                 复制
@@ -607,7 +608,7 @@
           </n-button>
         </div>
 
-        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-[550px]">{{ gdScriptCode }}</pre>
+        <pre tabindex="0" role="region" aria-label="GM 调试控制台 Godot 源码" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-[550px]">{{ gdScriptCode }}</pre>
       </div>
     </div>
 
@@ -834,7 +835,7 @@
             </n-button>
           </div>
         </div>
-        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-amber-300 overflow-x-auto leading-relaxed max-h-[420px]">{{ currentModifierCode }}</pre>
+        <pre tabindex="0" role="region" aria-label="词缀炼金与审计工坊 Godot 源码" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-amber-300 overflow-x-auto leading-relaxed max-h-[420px]">{{ currentModifierCode }}</pre>
       </div>
     </div>
 
@@ -1105,7 +1106,7 @@
             </n-button>
           </div>
         </div>
-        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-red-300 overflow-x-auto leading-relaxed max-h-[420px]">{{ currentGmCode }}</pre>
+        <pre tabindex="0" role="region" aria-label="GM 内存热补丁与沙箱调试 Godot 源码" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-red-300 overflow-x-auto leading-relaxed max-h-[420px]">{{ currentGmCode }}</pre>
       </div>
     </div>
   </div>
@@ -1505,17 +1506,47 @@ const cheatCodes = [
   { id: 'cc-tp', name: '传送至终焉虚无核心', category: 'Godot CLI', code: 'teleport_to_map("void-core")', desc: '无视门禁直接到达最终决战', icon: '🌌' }
 ]
 
+const copyTextToClipboard = async (text: string, successMsg: string) => {
+  let ok = false
+  try {
+    if (navigator?.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text)
+      ok = true
+    }
+  } catch {
+    // 回退到 execCommand 复制
+  }
+  if (!ok) {
+    let ta: HTMLTextAreaElement | null = null
+    try {
+      ta = document.createElement('textarea')
+      ta.value = text
+      ta.setAttribute('readonly', '')
+      ta.style.position = 'fixed'
+      ta.style.opacity = '0'
+      document.body.appendChild(ta)
+      ta.select()
+      ok = document.execCommand('copy')
+    } catch {
+      ok = false
+    } finally {
+      ta?.remove()
+    }
+  }
+  if (ok) {
+    message.success(successMsg)
+  } else {
+    message.error('复制失败，请手动选中文本复制')
+  }
+}
+
 const copySingleCheat = (code: string) => {
-  navigator.clipboard.writeText(code).then(() => {
-    message.success(`已复制指令: ${code}`)
-  })
+  void copyTextToClipboard(code, `已复制指令: ${code}`)
 }
 
 const copyAllCheatCodes = () => {
   const all = cheatCodes.map(c => `[${c.category}] ${c.name}: ${c.code}`).join('\n')
-  navigator.clipboard.writeText(all).then(() => {
-    message.success('已复制全部金手指指令到剪贴板！')
-  })
+  void copyTextToClipboard(all, '已复制全部金手指指令到剪贴板！')
 }
 
 // Godot 4.x 代码
@@ -1601,11 +1632,7 @@ func _log(text: String) -> void:
 `
 
 const copyGdScript = () => {
-  navigator.clipboard.writeText(gdScriptCode).then(() => {
-    message.success('gm_debugger_console.gd 源码已复制到剪贴板！')
-  }).catch(() => {
-    message.info('源码已复制')
-  })
+  void copyTextToClipboard(gdScriptCode, 'gm_debugger_console.gd 源码已复制到剪贴板！')
 }
 
 // ==================== v2.2.314 词缀炼金与审计工坊状态与方法 ====================
@@ -1951,11 +1978,7 @@ const currentModifierCode = computed(() => {
 })
 
 const copyActiveModifierCode = () => {
-  navigator.clipboard.writeText(currentModifierCode.value).then(() => {
-    message.success(`${activeModifierCodeTab.value}.gd 源码已复制到剪贴板！`)
-  }).catch(() => {
-    message.info('源码已复制')
-  })
+  void copyTextToClipboard(currentModifierCode.value, `${activeModifierCodeTab.value}.gd 源码已复制到剪贴板！`)
 }
 
 // ==========================================
@@ -2173,11 +2196,7 @@ const exportGmCert = () => {
 - shadow_memory_audit_guard.gd
 ================================================================================`
 
-  navigator.clipboard.writeText(content).then(() => {
-    message.success('全景 GM 内存注入与调试报告已复制到剪贴板！')
-  }).catch(() => {
-    message.info('报告已复制')
-  })
+  void copyTextToClipboard(content, '全景 GM 内存注入与调试报告已复制到剪贴板！')
 }
 
 const gmCodeTabs = [
@@ -2299,11 +2318,7 @@ const currentGmCode = computed(() => {
 })
 
 const copyActiveGmCode = () => {
-  navigator.clipboard.writeText(currentGmCode.value).then(() => {
-    message.success(`${activeGmCodeTab.value}.gd 源码已复制到剪贴板！`)
-  }).catch(() => {
-    message.info('源码已复制')
-  })
+  void copyTextToClipboard(currentGmCode.value, `${activeGmCodeTab.value}.gd 源码已复制到剪贴板！`)
 }
 
 </script>
@@ -2450,6 +2465,86 @@ const copyActiveGmCode = () => {
     text-overflow: clip;
     overflow-wrap: anywhere;
     line-height: 1.35;
+  }
+}
+
+.modifier-page button:focus-visible,
+.modifier-page [role="button"]:focus-visible,
+.modifier-page [role="tabpanel"]:focus-visible,
+.modifier-page pre[tabindex="0"]:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: light) {
+  .modifier-page button:focus-visible,
+  .modifier-page [role="button"]:focus-visible,
+  .modifier-page [role="tabpanel"]:focus-visible,
+  .modifier-page pre[tabindex="0"]:focus-visible {
+    outline-color: #1e40af;
+  }
+  .modifier-page .modifier-mode-tabs > button[aria-selected="false"]:hover {
+    background-color: #e2e8f0 !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+  }
+  .modifier-page .modifier-mode-tabs > button[aria-selected="true"] {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+  }
+  .modifier-page .modifier-cheat-copy {
+    color: #92400e !important;
+    -webkit-text-fill-color: #92400e !important;
+  }
+  .modifier-page .modifier-cheat-copy:hover {
+    color: #78350f !important;
+    -webkit-text-fill-color: #78350f !important;
+    text-decoration: underline;
+  }
+  html .modifier-page.modifier-page :deep(.n-button.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)) {
+    background-color: #fef3c7 !important;
+    background-image: none !important;
+  }
+  html .modifier-page.modifier-page :deep(.n-button.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)),
+  html .modifier-page.modifier-page :deep(.n-button.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active) *) {
+    color: #78350f !important;
+    -webkit-text-fill-color: #78350f !important;
+  }
+  html .modifier-page.modifier-page :deep(.n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)) {
+    background-color: #ffe4e6 !important;
+    background-image: none !important;
+  }
+  html .modifier-page.modifier-page :deep(.n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)),
+  html .modifier-page.modifier-page :deep(.n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active) *) {
+    color: #881337 !important;
+    -webkit-text-fill-color: #881337 !important;
+  }
+  html .modifier-page.modifier-page :deep(.n-button.n-button--info-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)) {
+    background-color: #e0f2fe !important;
+    background-image: none !important;
+  }
+  html .modifier-page.modifier-page :deep(.n-button.n-button--info-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)),
+  html .modifier-page.modifier-page :deep(.n-button.n-button--info-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active) *) {
+    color: #075985 !important;
+    -webkit-text-fill-color: #075985 !important;
+  }
+  html .modifier-page.modifier-page :deep(.n-button.n-button--primary-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)) {
+    background-color: #dcfce7 !important;
+    background-image: none !important;
+  }
+  html .modifier-page.modifier-page :deep(.n-button.n-button--primary-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)),
+  html .modifier-page.modifier-page :deep(.n-button.n-button--primary-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active) *) {
+    color: #14532d !important;
+    -webkit-text-fill-color: #14532d !important;
+  }
+  html .modifier-page.modifier-page :deep(.n-button.n-button--default-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)) {
+    background-color: #e2e8f0 !important;
+    background-image: none !important;
+  }
+  html .modifier-page.modifier-page :deep(.n-button.n-button--default-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)),
+  html .modifier-page.modifier-page :deep(.n-button.n-button--default-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active) *) {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
   }
 }
 </style>
