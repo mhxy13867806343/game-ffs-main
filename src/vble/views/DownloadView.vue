@@ -183,10 +183,10 @@
               :class="bench.isFastest ? 'border-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.25)] ring-1 ring-amber-400/50' : 'border-slate-800'"
             >
               <div v-if="bench.isFastest" class="absolute -right-6 -top-6 w-14 h-14 bg-amber-500/20 rounded-full blur-xl pointer-events-none"></div>
-              <div class="flex items-center justify-between gap-1 mb-2">
-                <div class="flex items-center gap-1.5 font-bold text-white text-xs truncate">
+              <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
+                <div class="dl-bench-name flex items-center gap-1.5 font-bold text-white text-xs min-w-0">
                   <span>{{ bench.icon }}</span>
-                  <span class="truncate">{{ bench.name }}</span>
+                  <span class="break-words">{{ bench.name }}</span>
                 </div>
                 <n-tag size="tiny" :type="bench.isFastest ? 'warning' : 'info'" round strong>
                   {{ bench.statusText }}
@@ -258,13 +258,13 @@
                   {{ channel.icon }}
                 </div>
                 <div>
-                  <div class="flex items-center gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
                     <h3 class="text-lg font-black text-white">{{ channel.name }}</h3>
                     <n-tag :type="channel.badgeType" size="tiny" round strong>
                       {{ channel.badge }}
                     </n-tag>
                   </div>
-                  <p class="text-xs text-gray-400 mt-0.5 line-clamp-1">
+                  <p class="text-xs text-gray-400 mt-0.5 break-words">
                     {{ channel.speedTip }}
                   </p>
                 </div>
@@ -3268,4 +3268,17 @@ const copyDistScript = () => {
 @media (prefers-color-scheme: dark) {
   .download-page .dl-telemetry-purple { color: #d8b4fe !important; -webkit-text-fill-color: #d8b4fe !important; }
 }
+
+@media (prefers-color-scheme: light) {
+  .download-page #download-panel-verifier :deep(.n-button--primary-type.n-button--secondary:hover) {
+    background-color: #eff6ff !important;
+    color: #1e3a8a !important;
+    -webkit-text-fill-color: #1e3a8a !important;
+  }
+  .download-page #download-panel-verifier :deep(.n-button--primary-type.n-button--secondary:hover .n-button__content) {
+    color: #1e3a8a !important;
+    -webkit-text-fill-color: #1e3a8a !important;
+  }
+}
+
 </style>
