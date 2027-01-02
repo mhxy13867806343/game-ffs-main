@@ -462,7 +462,7 @@
                 name="download-verifier-manifest"
                 aria-label="选择官方预设包体标准指纹"
                 v-model="selectedManifestIndex"
-                class="w-full bg-slate-950 border border-slate-700 text-xs text-gray-200 rounded-lg p-2 focus:border-cyan-400 focus:outline-none"
+                class="w-full bg-slate-950 border border-slate-700 text-xs text-gray-200 rounded-lg p-2 focus:border-cyan-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 @change="syncOfficialHash"
               >
                 <option v-for="(item, idx) in officialHashes" :key="item.filename" :value="idx">
@@ -2998,6 +2998,11 @@ const runDistributionSimulation = () => {
 
   let idx = 0
   downloadDistInterval = setInterval(() => {
+    if (downloadDisposed) {
+      if (downloadDistInterval) clearInterval(downloadDistInterval)
+      downloadDistInterval = null
+      return
+    }
     if (idx < steps.length) {
       distSimProgress.value = steps[idx].p
       distSimStep.value = steps[idx].step
@@ -3211,6 +3216,18 @@ const copyDistScript = () => {
   }
 }
 
+.download-page button:focus-visible,
+.download-page a[href]:focus-visible,
+.download-page select:focus-visible,
+.download-page input:focus-visible,
+.download-page :deep(button.n-button:focus-visible),
+.download-page :deep(a.n-button:focus-visible),
+.download-page :deep(.n-switch[role="switch"]:focus-visible),
+.download-page :deep(.n-slider-handle:focus-visible) {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
 @media (prefers-color-scheme: light) {
   .download-page .dl-telemetry-emerald { color: #065f46 !important; -webkit-text-fill-color: #065f46 !important; }
   .download-page .dl-telemetry-cyan,
@@ -3222,7 +3239,32 @@ const copyDistScript = () => {
   }
   .download-page .dl-telemetry-amber { color: #92400e !important; -webkit-text-fill-color: #92400e !important; }
   .download-page .dl-telemetry-purple { color: #6b21a8 !important; -webkit-text-fill-color: #6b21a8 !important; }
+
+  .download-page button[class*="hover:text-white"]:hover,
+  .download-page button[class*="hover:text-gray-200"]:hover {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+  }
+
+  .download-page button[class*="hover:text-cyan-300"]:hover,
+  .download-page a[class*="hover:text-cyan-300"]:hover {
+    color: #0e7490 !important;
+    -webkit-text-fill-color: #0e7490 !important;
+  }
+
+  .download-page button:focus-visible,
+  .download-page a[href]:focus-visible,
+  .download-page select:focus-visible,
+  .download-page input:focus-visible,
+  .download-page :deep(button.n-button:focus-visible),
+  .download-page :deep(a.n-button:focus-visible),
+  .download-page :deep(.n-switch[role="switch"]:focus-visible),
+  .download-page :deep(.n-slider-handle:focus-visible) {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 2px;
+  }
 }
+
 @media (prefers-color-scheme: dark) {
   .download-page .dl-telemetry-purple { color: #d8b4fe !important; -webkit-text-fill-color: #d8b4fe !important; }
 }

@@ -1071,14 +1071,16 @@
               </div>
 
               <!-- 动态进度条 -->
-              <div class="relative w-full bg-slate-950 rounded-full h-3.5 overflow-hidden border border-slate-800">
+              <div class="relative w-full bg-slate-950 rounded-full h-5 overflow-hidden border border-slate-800">
                 <div
                   class="h-full rounded-full transition-all duration-75 ease-linear"
                   :class="member.gauge >= 100 ? 'bg-gradient-to-r from-emerald-400 to-cyan-300 shadow-[0_0_12px_rgba(52,211,153,0.8)]' : 'bg-gradient-to-r from-cyan-600 to-cyan-400'"
                   :style="{ width: `${member.gauge}%` }"
                 />
-                <div class="absolute inset-0 flex items-center justify-center text-[9px] font-mono font-bold text-white drop-shadow">
-                  {{ member.gauge.toFixed(1) }}%
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <span class="px-1.5 rounded bg-slate-950/85 text-[11px] leading-tight font-mono font-bold text-white">
+                    {{ member.gauge.toFixed(1) }}%
+                  </span>
                 </div>
               </div>
             </div>
@@ -2905,8 +2907,22 @@ onMounted(() => {
 })
 
 let armorPenSimTimer: ReturnType<typeof setInterval> | null = null
+const attrTimers = new Set<ReturnType<typeof setTimeout>>()
+let attrDisposed = false
+let damp08RafId: number | null = null
+let damp08TimerId: ReturnType<typeof setTimeout> | null = null
+
+function attrTimeout(callback: () => void, delay: number) {
+  const id = setTimeout(() => {
+    attrTimers.delete(id)
+    if (!attrDisposed) callback()
+  }, delay)
+  attrTimers.add(id)
+  return id
+}
 
 onUnmounted(() => {
+  attrDisposed = true
   if (atbTimer) {
     clearInterval(atbTimer)
     atbTimer = null
@@ -2915,6 +2931,16 @@ onUnmounted(() => {
     clearInterval(armorPenSimTimer)
     armorPenSimTimer = null
   }
+  if (damp08RafId !== null) {
+    cancelAnimationFrame(damp08RafId)
+    damp08RafId = null
+  }
+  if (damp08TimerId !== null) {
+    clearTimeout(damp08TimerId)
+    damp08TimerId = null
+  }
+  attrTimers.forEach((id) => clearTimeout(id))
+  attrTimers.clear()
 })
 
 // 六维属性软上限断点矩阵
@@ -3257,7 +3283,7 @@ const simulateTranscendenceCombat = () => {
     `[1.5s] 🛡️ 满破生命极值 ${calculatedMaxHP.value.toLocaleString()} HP 毫发无损，判定战阶为【${combatPowerRank.value}】！`
   ]
 
-  setTimeout(() => {
+  attrTimeout(() => {
     isSimulatingCombat.value = false
   }, 1000)
 }
@@ -3489,26 +3515,26 @@ function runQuantumSimulation() {
   quantumSimStage.value = 1
   appendQuantumLog('▶ 启动五阶段量子属性张量跃迁推演程序...', 'text-rose-400')
 
-  setTimeout(() => {
+  attrTimeout(() => {
     quantumSimStage.value = 2
     appendQuantumLog(`[阶段 1/5] 初始化 ${quantumDegrees.value} 维希尔伯特态矢量底座，时空曲率: ${tensorCurvature.value.toFixed(2)} G`, 'text-cyan-300')
 
-    setTimeout(() => {
+    attrTimeout(() => {
       quantumSimStage.value = 3
       appendQuantumLog(`[阶段 2/5] 激活特征本征能级 ${eigenEnergyLevel.value} MeV，虚数投影比率 ${imaginaryStatRatio.value}%`, 'text-amber-300')
 
-      setTimeout(() => {
+      attrTimeout(() => {
         quantumSimStage.value = 4
         const pauliText = pauliExclusionBreaker.value ? '已破缺(二次幂无上限)' : '未破缺(经典简并态)'
         const waveText = waveFunctionLock.value ? '已锚定波峰' : '自由振荡'
         appendQuantumLog(`[阶段 3/5] 校验泡利不相容态[${pauliText}]与波函数坍缩[${waveText}]`, 'text-purple-300')
 
-        setTimeout(() => {
+        attrTimeout(() => {
           quantumSimStage.value = 5
           const shieldText = planckShield.value ? '已注入普朗克负熵能量膜' : '常规能障'
           appendQuantumLog(`[阶段 4/5] 普朗克护盾状态[${shieldText}]，最终战力: ${calculatedQuantumCombatPower.value.toLocaleString()} CP`, 'text-emerald-300')
 
-          setTimeout(() => {
+          attrTimeout(() => {
             isQuantumSimulating.value = false
             quantumSimFinished.value = true
             appendQuantumLog(`✓ [阶段 5/5] 量子张量多维跃迁推演完成！破限伤害: ${calculatedEigenDamage.value.toLocaleString()}，矩阵稳态率: ${calculatedStabilityRating.value}`, 'text-emerald-400 font-bold')
@@ -3920,10 +3946,17 @@ function damp08Play() {
   damp08Animate.value = false
   damp08Top.value = damp08Before.value
   damp08Buffer.value = damp08Before.value
-  requestAnimationFrame(() => {
+  if (damp08RafId !== null) cancelAnimationFrame(damp08RafId)
+  if (damp08TimerId !== null) clearTimeout(damp08TimerId)
+  damp08RafId = requestAnimationFrame(() => {
+    damp08RafId = null
+    if (attrDisposed) return
     damp08Top.value = damp08After.value
     damp08Animate.value = true
-    window.setTimeout(() => { damp08Buffer.value = damp08After.value }, 50)
+    damp08TimerId = setTimeout(() => {
+      damp08TimerId = null
+      if (!attrDisposed) damp08Buffer.value = damp08After.value
+    }, 50)
   })
   damp08Msg.value = '顶层瞬间掉落至真实生命值 ' + damp08After.value + '%；底层缓冲条以 1.5s 线性阻尼回退到 ' + damp08After.value + '%'
 }
@@ -4373,6 +4406,11 @@ const badgeContractEvidence = [
   .attributes-page :deep(.attr-breakpoint-role-tag .n-tag__content) {
     color: #1e3a8a !important;
     -webkit-text-fill-color: #1e3a8a !important;
+  }
+
+  .attributes-page button[class*="hover:text-white"]:hover {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
   }
 }
 

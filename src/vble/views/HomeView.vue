@@ -2365,6 +2365,14 @@ const filteredPortal27Volumes = computed(() => {
   }
 }
 
+.home-portal button:focus-visible,
+.home-portal a[href]:focus-visible,
+.home-portal :deep(button.n-button:focus-visible),
+.home-portal :deep(a.n-button:focus-visible) {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
 /* 亮色模式：加深 27 卷契约矩阵、新闻标题、下载盒与适龄提示等低对比度文字 */
 @media (prefers-color-scheme: light) {
   .home-portal .text-amber-200,
@@ -2378,5 +2386,30 @@ const filteredPortal27Volumes = computed(() => {
   .home-portal .text-cyan-400 {
     color: #155e75 !important;
   }
+
+  .home-portal button[class*="hover:text-white"]:hover {
+    color: #0f172a !important;
+  }
+
+  .home-portal [class*="hover:text-cyan-200"]:hover,
+  .home-portal [class*="hover:text-cyan-300"]:hover,
+  .home-portal .group:hover [class*="group-hover:text-cyan-300"] {
+    color: #0e7490 !important;
+  }
+
+  .home-portal [class*="hover:text-amber-200"]:hover,
+  .home-portal [class*="hover:text-amber-300"]:hover,
+  .home-portal .group:hover [class*="group-hover:text-amber-300"] {
+    color: #92400e !important;
+  }
+
+  .home-portal button:focus-visible,
+  .home-portal a[href]:focus-visible,
+  .home-portal :deep(button.n-button:focus-visible),
+  .home-portal :deep(a.n-button:focus-visible) {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 2px;
+  }
 }
+
 </style>
