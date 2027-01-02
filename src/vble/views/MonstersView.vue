@@ -6202,6 +6202,13 @@ const simCurupiraState = computed(() => {
 }
 
 @media (prefers-color-scheme: light) {
+  .monsters-page :deep(.n-pagination-item--clickable:hover) .monsters-pagination-control:not([aria-current="page"]),
+  .monsters-page .monsters-pagination-control:not([aria-current="page"]):hover {
+    color: #1e3a8a;
+    -webkit-text-fill-color: #1e3a8a;
+  }
+}
+@media (prefers-color-scheme: light) {
   .monsters-pagination-control:focus-visible {
     outline-color: #1d4ed8;
   }
