@@ -147,7 +147,7 @@
 
       <!-- Tab 1: 章节与实机节拍追踪器映射总表 -->
       <div v-if="volStoryContractTab === 'bridge'" class="space-y-3 text-xs">
-        <div class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2 overflow-x-auto">
+        <div tabindex="0" role="region" aria-label="可滚动数据表格" class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2 overflow-x-auto">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="font-bold text-cyan-300 text-sm">🔗 VOL.24 §五 · 已收录 {{ chapters.length }} 章光暗编号与实机 {{ mainStoryBeatsList.length }} 节拍 (mainStoryBeatsConfig.ts) 双向映射总表</span>
             <span class="font-mono text-[11px] text-amber-300">WLD-AC-01~03 · SCN-AC-01/02/05</span>
@@ -212,7 +212,7 @@
             </div>
           </div>
           <div class="font-bold text-violet-200 text-xs">§1.2 三阶段演变流程图（原文照录）</div>
-          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol01-phase-graph>graph TD
+          <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol01-phase-graph>graph TD
     A["第一阶段：第一世界 (Light World)&lt;br/&gt;四元素水晶驻留，地表繁荣"] --&gt;|水晶碎裂 混沌失衡| B["第二阶段：第二世界 (Dark World)&lt;br/&gt;暗之水晶侵蚀，魔王爪牙肆虐"]
     B --&gt;|次元裂隙 绝对重组| C["第三阶段：第三世界 (Merged World)&lt;br/&gt;双界拼贴融合，次元裂隙开启"]
     C --&gt;|终极突破 宇宙跃迁| D["终焉决战：虚无核心 / 月之地下溪谷&lt;br/&gt;新艾克斯德斯湮灭战"]</pre>
@@ -228,7 +228,7 @@
               <li>光暗双极宿命：光之战士（Sol、Sarah、Aigis、Glaive）与暗之战士（Nacht 及暗阵营同伴）并非正邪对立，而是双月引力在人间的两种具象投射。水晶破碎不是终结，而是光与暗跨越世界隔阂、重建宇宙平衡的必由试炼。</li>
             </ul>
             <div class="font-bold text-cyan-100 text-[11px]">1.2 世界的三阶段演变历程（Three-Phase World Progression）</div>
-            <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">graph TD
+            <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">graph TD
     A["第一阶段：第一世界 (Light World)&lt;br/&gt;四元素水晶驻留，地表繁荣"] --&gt;|水晶碎裂 混沌失衡| B["第二阶段：第二世界 (Dark World)&lt;br/&gt;暗之水晶侵蚀，魔王爪牙肆虐"]
     B --&gt;|次元裂隙 绝对重组| C["第三阶段：第三世界 (Merged World)&lt;br/&gt;双界拼贴融合，次元裂隙开启"]
     C --&gt;|终极突破 宇宙跃迁| D["终焉决战：虚无核心 / 月之地下溪谷&lt;br/&gt;新艾克斯德斯湮灭战"]</pre>
@@ -328,7 +328,7 @@
           </div>
           <div class="pt-2 space-y-2" data-vol01-collision>
             <div class="font-bold text-sky-300 text-sm">🧭 VOL.01 §5 世界地图物理碰撞层（原文展示）</div>
-            <div class="overflow-x-auto">
+            <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto">
               <table class="m-scroll-table w-full text-left border-collapse text-xs">
                 <thead><tr class="text-sky-200 border-b border-slate-700"><th class="py-1 pr-2">地形类型</th><th class="py-1 pr-2">Tile</th><th class="py-1 pr-2">步行</th><th class="py-1 pr-2">陆行鸟</th><th class="py-1 pr-2">帆船</th><th class="py-1 pr-2">潜水艇</th><th class="py-1">飞空艇</th></tr></thead>
                 <tbody>
@@ -354,7 +354,7 @@
               <div class="font-bold text-cyan-100 text-[11px]">VOL.01 §6 权威实机口径说明（原文照录）</div>
             <div class="text-gray-400 italic">权威实机口径说明：§2 的「12 章 96 节拍」为早期致敬 FF5 的概念大纲；实机 Godot 引擎（main_story_tracking_early.gd 13 节拍、main_story_tracking_middle.gd 14 节拍、main_story_tracking_late.gd 17 节拍）与站点数据源 src/vble/config/mainStoryBeatsConfig.ts 实际运行 序章 + 12 章共 44 个标准节拍（Beats），并与 13 卷古王陵（ch08_knight_returns）、14 卷密西迪亚（ch10_mysidia）等合同严格绑定：</div>
             </div>
-            <div class="overflow-x-auto max-h-72 overflow-y-auto">
+            <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto max-h-72 overflow-y-auto">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-fuchsia-200 border-b border-slate-700 sticky top-0 bg-slate-950">
@@ -382,7 +382,7 @@
           </div>
           <div class="p-3.5 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2" data-vol01-beats-middle>
             <div class="font-bold text-orange-300 text-sm">📜 VOL.01 §6.2 中期阶段 Middle（ch04 ~ ch07，共 14 节拍）（原文展示）</div>
-            <div class="overflow-x-auto max-h-72 overflow-y-auto">
+            <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto max-h-72 overflow-y-auto">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-orange-200 border-b border-slate-700 sticky top-0 bg-slate-950">
@@ -408,7 +408,7 @@
           </div>
           <div class="p-3.5 rounded-xl bg-slate-950/85 border border-rose-500/30 space-y-2" data-vol01-beats-late>
             <div class="font-bold text-rose-300 text-sm">📜 VOL.01 §6.3 后期阶段 Late（ch08 ~ ch12，共 17 节拍）（原文展示）</div>
-            <div class="overflow-x-auto max-h-72 overflow-y-auto">
+            <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto max-h-72 overflow-y-auto">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-rose-200 border-b border-slate-700 sticky top-0 bg-slate-950">
@@ -434,7 +434,7 @@
           </div>
           <div class="p-3.5 rounded-xl bg-slate-950/85 border border-amber-500/30 space-y-2" data-vol01-consistency>
             <div class="font-bold text-amber-300 text-sm">⚖️ VOL.01 §7 跨卷一致性说明（原文展示）</div>
-            <div class="overflow-x-auto">
+            <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-amber-200 border-b border-slate-700">
@@ -461,7 +461,7 @@
           </div>
           <div class="p-3.5 rounded-xl bg-slate-950/85 border border-teal-500/30 space-y-2" data-vol01-acceptance>
             <div class="font-bold text-teal-300 text-sm">✅ VOL.01 §8 验收标准（原文展示）</div>
-            <div class="overflow-x-auto">
+            <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr class="text-teal-200 border-b border-slate-700">
@@ -491,7 +491,7 @@
             <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/CharactersView.vue（wldC02HeroMappings）</li>
           </ul>
           <div class="text-gray-300 leading-relaxed">官网当前五行展示（照录源码，不作改名裁定）：</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">内部 ID</th><th class="py-1 pr-2">标注的 VOL.01 §1.1</th><th class="py-1 pr-2">标注的 VOL.05 §1.2</th><th class="py-1 pr-2">标注的合同名</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">sol</td><td class="py-1 pr-2">Sol (索尔)</td><td class="py-1 pr-2">黎川 (Li Chuan)</td><td class="py-1 pr-2">sol / 晨辉骑士</td></tr>
@@ -514,7 +514,7 @@
             <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/StoryView.vue（vol24ChapterBeatBridge / vol24ExtraPalettes）</li>
           </ul>
           <div class="font-bold text-cyan-100 text-[11px]">8.1 已实现（官网展示）</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">第五节 30 章↔44 节拍映射</td><td class="py-1 pr-2">可见 Ch.01 至 Ch.30 的分组、部分 act / beat_id 起讫与若干共享 map_id</td><td class="py-1 pr-2"><strong class="text-gray-100">不在此重复本表</strong>。台上把第五节的 14 行压成 10 行：Ch.10～11 与 Ch.12 合成「DARK/LIGHT」；Ch.13～15 与 16～18、Ch.21～22 与 23～25、Ch.26～27 与 28～30 同样被合并。权威分组、色盘属性与地图仍以本节为准。现已把桥表按本节恢复为 14 行，分组、篇章属性、实机追踪章节、节拍 ID 与地图 ID 照录本表，并去掉「N拍」括注</td></tr>
@@ -525,7 +525,7 @@
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">8.2 未纳入或不得误读</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">96 节拍概念大纲 vs 44 节拍实机稿</td><td class="py-1 pr-2">《01_WORLD_BIBLE.md》WLD-C01</td><td class="py-1 pr-2">工坊按 44 节拍陈列，冲突未关闭；§2 灵感稿仍保留</td></tr>
@@ -534,7 +534,7 @@
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">8.3 门户展示验收对照</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网剧情工坊映射/色盘页签，不是引擎，亦不替代第五节）</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">SCN-PORTAL-01</td><td class="py-1 pr-2">映射桥覆盖 Ch.01～30 与 44 节拍起讫的大段对应</td><td class="py-1 pr-2">可见 10 行分组；核对细节必须回到第五节 14 行原文，不得以合并行或门禁括注改写合同</td></tr>
@@ -581,7 +581,7 @@
           </div>
           <div class="text-[10px] text-gray-500">按 VOL.10 §1 原文展示；与 VOL.01 §6 的 44 节拍实机稿并存，不关闭 WLD-C01。</div>
         <div class="font-bold text-gray-200 text-[11px]">§1 三篇演进流程图（mermaid 源码照录）</div>
-        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol10-arcs-diagram>flowchart TD
+        <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol10-arcs-diagram>flowchart TD
     subgraph 地球母界篇 (Chapters 0 ~ 22)
         P1["【序~4章】始源与永昼龙 (地面·风之水晶)"]
         P2["【5~6章】世界树仙林 (天空·木之水晶 / 地球·木之位)"]
@@ -640,7 +640,7 @@
           <div class="text-gray-300">§4.2 星轨顺序：水星（极速双动水银）→ 金星（硫酸温室剧毒）→ 地球（盖亚地核板块冲击）→ 火星（战神赤荒战意）→ 木星（大红斑强电离雷暴）→ 土星（冰晶光环时空停滞）→ 天王星（98 度极轴偏转绝对零度）→ 海王星（超音速大黑斑法力抽干）→ 冥王星（柯伊伯带冥界死宣）→ 日核天座太阳决战（每回合 5 动 / 25 形态 / 全技能 / 拟态心控）。</div>
           <div class="text-[10px] text-gray-500">按 VOL.10 §4.1 / §4.2 原文展示；行星环境修正推演仍见虚空天体页 §6.2 工坊。</div>
         <div class="font-bold text-gray-200 text-[11px]">§4.2 九大行星战役定位流程图（原文照录）</div>
-        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol10-planets-diagram>[虚空城穹顶碎裂]
+        <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol10-planets-diagram>[虚空城穹顶碎裂]
        │
        ▼
  [水星战场 (Mercury)] ──(极速双动水银)
@@ -681,7 +681,7 @@
           <div class="font-bold text-cyan-100 text-[11px]">2.2 地下之四水晶 (Subterranean: Deep Nether)</div>
           <div class="text-gray-300">沉重与阴性的元素以太沉降凝固于地幔裂谷、深海海沟与地心冥界：</div>
           <div class="text-[10px] text-gray-500">以上为 VOL.10 §2 / §2.1 / §2.2 引言原文照录。</div>
-          <div class="overflow-x-auto max-h-64 overflow-y-auto">
+          <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto max-h-64 overflow-y-auto">
             <table class="w-full text-left border-collapse text-[11px]">
               <thead>
                 <tr class="text-cyan-200 border-b border-slate-700 sticky top-0 bg-slate-950">
@@ -707,7 +707,7 @@
           </div>
           <div class="text-[10px] text-gray-500">按 VOL.10 §2.1 / §2.2 原文展示。</div>
         <div class="font-bold text-gray-200 text-[11px]">§2 八大水晶立体分布图（原文照录）</div>
-        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol10-crystal-diagram>                    【天空与穹顶】
+        <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol10-crystal-diagram>                    【天空与穹顶】
                           ▲
          [天空·木之水晶]  │  [天空·光明水晶]
          (世界树天顶)     │  (浮空秘法都)
@@ -728,7 +728,7 @@
           <div class="font-bold text-cyan-200 text-[11px]">VOL.10 §2.1 / §2.2 八大水晶分布两表（原文照录）</div>
           <div class="font-bold text-cyan-100 text-[11px]">2.1 地面与天空之四水晶 (Surface &amp; Sky: Light Ether)</div>
           <div class="text-gray-300 leading-relaxed">轻灵与阳性的元素以太升腾聚结于地表神殿与天穹浮岛：</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">水晶名称</th><th class="py-1 pr-2">空间维度</th><th class="py-1 pr-2">所属主线章节</th><th class="py-1 pr-2">遭遇地图/场景</th><th class="py-1 pr-2">剧情节点与守护者</th><th class="py-1 pr-2">战利品与觉醒职业</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><strong class="text-gray-100">风之水晶</strong></td><td class="py-1 pr-2"><strong class="text-gray-100">地面 (Surface)</strong></td><td class="py-1 pr-2"><strong class="text-gray-100">第 1 ~ 4 章</strong><br>(始源与龙骑篇)</td><td class="py-1 pr-2">origin_temple<br>longqi_nest</td><td class="py-1 pr-2">帝国猎龙队封锁高风天顶，风之以太激荡</td><td class="py-1 pr-2">龙骑士 (Dragoon)、白魔道士</td></tr>
@@ -739,7 +739,7 @@
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">2.2 地下之四水晶 (Subterranean: Deep Nether)</div>
           <div class="text-gray-300 leading-relaxed">沉重与阴性的元素以太沉降凝固于地幔裂谷、深海海沟与地心冥界：</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">水晶名称</th><th class="py-1 pr-2">空间维度</th><th class="py-1 pr-2">所属主线章节</th><th class="py-1 pr-2">遭遇地图/场景</th><th class="py-1 pr-2">剧情节点与守护者</th><th class="py-1 pr-2">战利品与觉醒职业</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2"><strong class="text-gray-100">水之水晶</strong></td><td class="py-1 pr-2"><strong class="text-gray-100">地下 (Subterranean)</strong></td><td class="py-1 pr-2"><strong class="text-gray-100">第 7 ~ 9 章</strong><br>(航路与诗人篇)</td><td class="py-1 pr-2">mermaid_bay<br>mermaid_undersea 海沟</td><td class="py-1 pr-2">沉入万仞海底古裂隙，水将斯提克斯守护</td><td class="py-1 pr-2">吟游诗人 (Bard)、潜水通行证</td></tr>
@@ -764,7 +764,7 @@
           </div>
           <div class="text-[10px] text-gray-500">按 VOL.10 §3.1 / §3.2 原文展示；下方乘区推演仍只演算 §6.1。</div>
         <div class="font-bold text-gray-200 text-[11px]">§3 地球正五行与月球逆五行镜像图（原文照录）</div>
-        <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol10-wuxing-diagram>  ┌─────────────────────────────────────────────────────────────┐
+        <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto" data-vol10-wuxing-diagram>  ┌─────────────────────────────────────────────────────────────┐
   │                 【地球母界：正五行生生之环】                │
   │                                                             │
   │      [金 (Metal)] ───&gt; [木 (Wood)] ───&gt; [水 (Water)]        │
@@ -791,7 +791,7 @@
             <li>地球法则：顺生正五行（万物生长演化，金生水、水生木、木生火、火生土、土生金之循环基点，排布序列为：金 → 木 → 水 → 火 → 地）。</li>
             <li>月球法则：逆转镜像五行（虚空与反重力之镜，法则恰好完全反向颠倒，排布序列为：地 → 火 → 水 → 木 → 金）。</li>
           </ul>
-          <pre class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">  ┌─────────────────────────────────────────────────────────────┐
+          <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-950/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">  ┌─────────────────────────────────────────────────────────────┐
   │                 【地球母界：正五行生生之环】                │
   │                                                             │
   │      [金 (Metal)] ───&gt; [木 (Wood)] ───&gt; [水 (Water)]        │
@@ -872,7 +872,7 @@
         </div>
         <div class="lg:col-span-2 p-3.5 rounded-xl bg-slate-950/85 border border-orange-500/30 space-y-2" data-vol10-map-catalog>
           <div class="font-bold text-orange-300 text-sm">🗺️ VOL.10 §5 剧情脚本与地图对照表（story_map_catalog.gd 挂接规范 · 原文展示）</div>
-          <div class="overflow-x-auto max-h-72 overflow-y-auto">
+          <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto max-h-72 overflow-y-auto">
             <table class="w-full text-left border-collapse text-[11px]">
               <thead>
                 <tr class="text-orange-200 border-b border-slate-700 sticky top-0 bg-slate-950">
@@ -904,7 +904,7 @@
           <div class="text-[10px] text-gray-500">按 VOL.10 §5 原文展示；不是地图加载运行时。</div>
         <div class="p-3 rounded-lg bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs lg:col-span-2" data-vol10-acceptance>
           <div class="font-bold text-lime-300 text-sm">✅ VOL.10 §7 验收标准（原文展示）</div>
-          <div class="overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-[11px]">
               <thead>
                 <tr class="text-lime-200 border-b border-slate-700">
@@ -942,13 +942,13 @@
         </div>
         </div>
         <div class="p-4 rounded-xl bg-slate-950/85 border border-slate-800 space-y-3">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="font-bold text-amber-300 text-sm">☯️ VOL.10 §6 地球正五行 vs 月球逆五行生克乘区推演器</span>
             <span class="px-2 py-0.5 rounded font-mono text-[11px] font-bold bg-amber-500/20 text-amber-300">
               {{ simWuxingResult.multiplierLabel }}
             </span>
           </div>
-          <div class="grid grid-cols-3 gap-2">
+          <div class="story-wuxing-grid grid grid-cols-3 gap-2">
             <div>
               <label for="story-sim-wuxing-realm" class="text-gray-400 block mb-1">所在天体法则:</label>
               <select id="story-sim-wuxing-realm" name="story-sim-wuxing-realm" aria-label="所在天体法则" v-model="simWuxingRealm" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-white text-xs">
@@ -982,7 +982,7 @@
             <li>相克（Counter）：造成 1.50x 弱点伤害（标记 WEAK）。</li>
             <li>相生（Generate / 同源滋养）：若攻击属性生助目标属性，伤害衰减为 0.75x；在第 30 章「五行圣所（void_five_phases）」5 体同台战中，相生属性攻击会为对应灵神恢复 25% 伤害值 的 HP。</li>
           </ul>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">攻击属性 \ 目标属性</th><th class="py-1 pr-2">金 (Metal)</th><th class="py-1 pr-2">木 (Wood)</th><th class="py-1 pr-2">水 (Water)</th><th class="py-1 pr-2">火 (Fire)</th><th class="py-1 pr-2">土/地 (Earth)</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">金 (Metal)</td><td class="py-1 pr-2">1.00x</td><td class="py-1 pr-2">1.50x (金克木)</td><td class="py-1 pr-2">0.75x (金生水)</td><td class="py-1 pr-2">1.00x</td><td class="py-1 pr-2">1.00x</td></tr>
@@ -1080,10 +1080,10 @@
           <div class="text-gray-300">整个游戏主线严格规划为 全 30 章节，划分为三大宏观篇章阶段：</div>
           <div class="font-mono text-[11px] text-yellow-100">【第一阶段：光明篇】第 1 ～ 10 章 · 光之纪元 · 永昼秩序与裂解之兆 → 【第二阶段：黑暗篇】第 11 ～ 20 章 · 暗之纪元 · 永夜侵蚀与深渊试炼 → 【第三阶段：综合结局篇】第 21 ～ 30 章 · 合流纪元 · 双界拼贴与终焉湮灭</div>
           <div class="font-bold text-yellow-200 text-[11px]">§一 宏观三大阶段划分流程图（mermaid 源码照录）</div>
-          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto whitespace-pre" data-vol24-macro-eras-diagram>graph LR
+          <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto whitespace-pre" data-vol24-macro-eras-diagram>graph LR
     P1["【第一阶段：光明篇】&lt;br/&gt;第 1 ～ 10 章&lt;br/&gt;光之纪元 · 永昼秩序与裂解之兆"] --&gt; P2["【第二阶段：黑暗篇】&lt;br/&gt;第 11 ～ 20 章&lt;br/&gt;暗之纪元 · 永夜侵蚀与深渊试炼"]
     P2 --&gt; P3["【第三阶段：综合结局篇】&lt;br/&gt;第 21 ～ 30 章&lt;br/&gt;合流纪元 · 双界拼贴与终焉湮灭"]</pre>
-          <div class="overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-[11px]">
               <thead>
                 <tr class="text-yellow-200 border-b border-slate-700">
@@ -1179,7 +1179,7 @@
           <div class="text-gray-300">3. 队伍视点与控制权切换：光明章节：激活 光之队 成员与前排模型；黑暗章节：激活 暗之队 成员与前排模型；综合结局篇（第 21~30 章）：解除队伍锁定，开放 8 人全阵容自由组合。</div>
           <div class="text-gray-300">4. 剧情战役不可逃跑约束：任何章节中的剧情 Boss 战役（标有 encounter_id），严格锁定不可逃跑（can_escape = false），并赋予剧情 Boss 专属光环与高亮血条。</div>
           <div class="font-bold text-teal-200 text-[11px]">§四 文档与代码对应关系</div>
-          <div class="overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-[11px]">
               <thead>
                 <tr class="text-teal-200 border-b border-slate-700">
@@ -1230,7 +1230,7 @@
           <div class="text-gray-400 italic">本规范统摄游戏全 30 章节的宏观大篇章划分、微观章节光暗交替流转逻辑，以及基于此规则驱动的地图场景动态生成与渲染规范。</div>
           <div class="text-gray-400 italic">游戏主线承载核心灵魂：光与暗双线视点交错并进、黄昏合流、终焉决战。</div>
           <div class="font-bold text-lime-200 text-[11px]">§2.2 全 30 章节光暗属性与场景生成映射总表</div>
-          <div class="overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-[11px]">
               <thead>
                 <tr class="text-lime-200 border-b border-slate-700">
@@ -1549,7 +1549,7 @@
             </table>
           </div>
           <div class="font-bold text-lime-200 text-[11px]">§七 验收标准 (Acceptance Criteria)</div>
-          <div class="overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-[11px]">
               <thead>
                 <tr class="text-lime-200 border-b border-slate-700">
@@ -1593,11 +1593,11 @@
         <div class="lg:col-span-2 p-4 rounded-xl bg-slate-950/85 border border-yellow-500/30 space-y-2 text-xs" data-vol24-diagrams>
           <div class="font-bold text-yellow-300 text-sm">🌗 VOL.24 三大阶段划分图与第六节切图状态机图（原文照录）</div>
           <div class="font-bold text-yellow-200 text-[11px]">§一 宏观三大阶段划分图</div>
-          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">graph LR
+          <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">graph LR
     P1["【第一阶段：光明篇】&lt;br/&gt;第 1 ～ 10 章&lt;br/&gt;光之纪元 · 永昼秩序与裂解之兆"] --&gt; P2["【第二阶段：黑暗篇】&lt;br/&gt;第 11 ～ 20 章&lt;br/&gt;暗之纪元 · 永夜侵蚀与深渊试炼"]
     P2 --&gt; P3["【第三阶段：综合结局篇】&lt;br/&gt;第 21 ～ 30 章&lt;br/&gt;合流纪元 · 双界拼贴与终焉湮灭"]</pre>
           <div class="font-bold text-yellow-200 text-[11px]">第六节 场景动态实例化与切图状态机图</div>
-          <pre class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">stateDiagram-v2
+          <pre tabindex="0" role="region" aria-label="图表或源码" class="p-2 rounded bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-gray-300 overflow-x-auto">stateDiagram-v2
     [*] --&gt; RequestTransition: 触发传送门 / 剧情跳章 (target_map_id, spawn_pos)
     RequestTransition --&gt; ValidateGate: 校验章节门禁与载具资格 (can_enter_scene)
     ValidateGate --&gt; Rejected: 门禁未满足 (保留原场景与输入)
@@ -1617,7 +1617,7 @@
             <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/StoryView.vue（simWuxingRealm / simWuxingResult）</li>
           </ul>
           <div class="font-bold text-cyan-100 text-[11px]">8.1 已实现（官网展示）</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">合同</th><th class="py-1 pr-2">官网行为</th><th class="py-1 pr-2">说明</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">§6.1 地球正五行</td><td class="py-1 pr-2">默认地球、金攻木，显示 1.50x、预览 2000 × 1.50 = 3,000；金生水等相生显示 0.75x（1,500）；无关系显示 1.00x</td><td class="py-1 pr-2">与本节矩阵及 CEL-AC-02 的地球示例一致。2000 只是台上预览基数，不是合同伤害；推演器下方按 §6.1 原文照录地球正五行 vs 月球逆五行伤害乘区矩阵与月球逆五行反转规则</td></tr>
@@ -1627,7 +1627,7 @@
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">8.2 未纳入或不得误读</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">对象</th><th class="py-1 pr-2">出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">九大行星环境修正</td><td class="py-1 pr-2">§6.2、CEL-AC-04</td><td class="py-1 pr-2">不在本（剧情页五行）工坊；对照见虚空天体页 /vble/celestial#vol10-planetary-mods-studio，矩阵文案对齐 §6.2 / celestialConfig.ts；现于 §5 剧情脚本与地图对照表原文卡内按 §7 原文加 CEL-AC-01～04 验收标准表，展示不代表已通过</td></tr>
@@ -1635,7 +1635,7 @@
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">8.3 门户展示验收对照</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="可滚动数据表格" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网五行下拉，不是引擎，亦不关闭未写清的圣所伤害口径）</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">CEL-PORTAL-01</td><td class="py-1 pr-2">地球金克木为 1.50x，月球金攻木不克制、木攻金为 1.50x</td><td class="py-1 pr-2">切换天体与属性后，三条预览与 CEL-AC-02 示例一致</td></tr>
@@ -1648,7 +1648,7 @@
     </div>
 
     <!-- 主模式切换标签页 -->
-    <div class="flex items-center gap-2 border-b border-slate-800 pb-2 overflow-x-auto scrollbar-none">
+    <div role="group" aria-label="剧情浏览模式" class="story-mode-nav flex items-center gap-2 border-b border-slate-800 pb-2 overflow-x-auto scrollbar-none">
       <button
         v-for="mode in navModes"
         :key="mode.key"
@@ -1687,6 +1687,14 @@
         >
           {{ p.name }}
         </n-button>
+      </div>
+
+      <div v-if="selectedParty !== 'all'" class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-300">
+        <span role="status" aria-live="polite">匹配 {{ filteredChapters.length }} / {{ chapters.length }} 章</span>
+        <button type="button" class="px-2.5 py-1 rounded-lg text-xs border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="selectedParty = 'all'">查看全章节</button>
+      </div>
+      <div v-if="filteredChapters.length === 0" role="status" class="text-center py-8 bg-slate-900 border border-slate-800 rounded-xl text-sm text-gray-300">
+        当前阵营下暂无匹配的章节。
       </div>
 
       <!-- 章节时间轴卡片 -->
@@ -1957,7 +1965,7 @@
             <div class="space-y-2">
               <label class="text-xs text-gray-300 block font-semibold">3. 封印之城太古神兵开启次序：</label>
               <div class="grid grid-cols-2 gap-2">
-                <button
+                <button :aria-pressed="choices.forge === 'sword'"
                   type="button"
                   class="p-2 rounded-lg text-xs font-semibold border transition-all text-left"
                   :class="choices.forge === 'sword'
@@ -1968,7 +1976,7 @@
                   <div>🗡️ 圣剑神圣破邪</div>
                   <div class="text-[10px] text-gray-500 mt-0.5">物理破坏加成</div>
                 </button>
-                <button
+                <button :aria-pressed="choices.forge === 'staff'"
                   type="button"
                   class="p-2 rounded-lg text-xs font-semibold border transition-all text-left"
                   :class="choices.forge === 'staff'
@@ -1986,7 +1994,7 @@
             <div class="space-y-2">
               <label class="text-xs text-gray-300 block font-semibold">4. 虚空真祖决战前的本源融合：</label>
               <div class="grid grid-cols-2 gap-2">
-                <button
+                <button :aria-pressed="choices.voidConvergence === 'balance'"
                   type="button"
                   class="p-2 rounded-lg text-xs font-semibold border transition-all text-left"
                   :class="choices.voidConvergence === 'balance'
@@ -1997,7 +2005,7 @@
                   <div>☯️ 光暗双核同调</div>
                   <div class="text-[10px] text-gray-500 mt-0.5">触发真结局路线</div>
                 </button>
-                <button
+                <button :aria-pressed="choices.voidConvergence === 'polar'"
                   type="button"
                   class="p-2 rounded-lg text-xs font-semibold border transition-all text-left"
                   :class="choices.voidConvergence === 'polar'
@@ -2076,8 +2084,8 @@
     <div v-if="activeMode === 'engine_code'" class="space-y-4">
       <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
-          <div class="flex flex-wrap items-center gap-3">
-            <button
+          <div role="group" aria-label="主线状态机源码" class="flex flex-wrap items-center gap-3 min-w-0 max-w-full">
+            <button :aria-pressed="activeGdTab === 'timeline'"
               type="button"
               class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all"
               :class="activeGdTab === 'timeline'
@@ -2087,7 +2095,7 @@
             >
               story_timeline_manager.gd
             </button>
-            <button
+            <button :aria-pressed="activeGdTab === 'ending'"
               type="button"
               class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all"
               :class="activeGdTab === 'ending'
@@ -2097,7 +2105,7 @@
             >
               ending_destiny_resolver.gd
             </button>
-            <button
+            <button :aria-pressed="activeGdTab === 'epilogue'"
               type="button"
               class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all"
               :class="activeGdTab === 'epilogue'
@@ -2114,7 +2122,7 @@
           </n-button>
         </div>
 
-        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-[550px]"><code v-if="activeGdTab === 'timeline'">{{ gdScriptCode }}</code><code v-else-if="activeGdTab === 'ending'">{{ gdScriptEndingCode }}</code><code v-else>{{ gdScriptEpilogueCode }}</code></pre>
+        <pre tabindex="0" role="region" aria-label="图表或源码" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-[550px]"><code v-if="activeGdTab === 'timeline'">{{ gdScriptCode }}</code><code v-else-if="activeGdTab === 'ending'">{{ gdScriptEndingCode }}</code><code v-else>{{ gdScriptEpilogueCode }}</code></pre>
       </div>
     </div>
 
@@ -2416,12 +2424,12 @@
               <span>{{ convergenceSimulationStep >= idx + 1 ? '✅' : '⏳' }}</span>
               <span>第 {{ idx + 1 }} 阶: {{ stg.title }}</span>
             </div>
-            <div class="text-[10px] leading-tight opacity-80">{{ stg.desc }}</div>
+            <div class="text-[10px] leading-tight">{{ stg.desc }}</div>
           </div>
         </div>
 
         <!-- 推演日志视窗 -->
-        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-gray-300 max-h-48 overflow-y-auto space-y-1">
+        <div tabindex="0" role="region" aria-label="可滚动内容" class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-gray-300 max-h-48 overflow-y-auto space-y-1">
           <div v-for="(log, idx) in convergenceLogs" :key="idx" class="flex items-start gap-2">
             <span class="text-indigo-400 select-none">›</span>
             <span :class="log.color || 'text-gray-300'">{{ log.text }}</span>
@@ -2457,7 +2465,7 @@
         </div>
 
         <div class="relative">
-          <pre class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-cyan-300 font-mono overflow-x-auto leading-relaxed max-h-96">{{ currentConvergenceScriptCode }}</pre>
+          <pre tabindex="0" role="region" aria-label="图表或源码" class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-cyan-300 font-mono overflow-x-auto leading-relaxed max-h-96">{{ currentConvergenceScriptCode }}</pre>
           <button
             type="button"
             class="absolute top-3 right-3 px-2.5 py-1 rounded bg-slate-800/80 hover:bg-slate-700 text-[11px] text-gray-300 border border-slate-700 cursor-pointer transition-colors"
@@ -2776,7 +2784,7 @@
                   <span class="text-xl shrink-0">{{ ending.icon }}</span>
                   <div class="min-w-0">
                     <div class="text-xs font-bold text-white leading-snug break-words">{{ ending.title }}</div>
-                    <div class="text-[10px] text-gray-400 font-mono truncate">{{ ending.id }}</div>
+                    <div class="text-[10px] text-gray-400 font-mono break-all">{{ ending.id }}</div>
                   </div>
                 </div>
                 <div class="mt-2 text-[10px] text-gray-400 line-clamp-2 leading-tight">
@@ -3020,7 +3028,7 @@
               </div>
 
               <!-- 实时创世日志流 -->
-              <div class="p-2.5 rounded bg-slate-950 border border-slate-800 text-[10px] space-y-1 max-h-24 overflow-y-auto font-mono text-gray-300">
+              <div tabindex="0" role="region" aria-label="可滚动内容" class="p-2.5 rounded bg-slate-950 border border-slate-800 text-[10px] space-y-1 max-h-24 overflow-y-auto font-mono text-gray-300">
                 <div v-for="(log, idx) in epilogueLogs" :key="idx" class="flex items-start gap-1">
                   <span class="text-purple-400 shrink-0">•</span>
                   <span>{{ log }}</span>
@@ -3230,7 +3238,7 @@
 
           <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
             <div class="text-[11px] text-gray-400">史诗编年史认证评级</div>
-            <div class="text-sm sm:text-base font-black text-emerald-400 font-mono mt-1 truncate">
+            <div class="text-sm sm:text-base font-black text-emerald-400 font-mono mt-1 break-words">
               {{ epicChronicleTierBadge }}
             </div>
             <div class="text-[10px] text-gray-500 mt-0.5">终焉神战史诗规范</div>
@@ -3252,7 +3260,7 @@
             processing
             status="info"
           />
-          <div class="max-h-36 overflow-y-auto space-y-1 font-mono text-[11px] text-gray-400 pt-2 border-t border-slate-900">
+          <div tabindex="0" role="region" aria-label="可滚动内容" class="max-h-36 overflow-y-auto space-y-1 font-mono text-[11px] text-gray-400 pt-2 border-t border-slate-900">
             <div v-for="(log, idx) in epicChronicleLogs" :key="idx" class="flex items-start gap-2">
               <span class="text-purple-500">›</span>
               <span :class="idx === epicChronicleLogs.length - 1 ? 'text-purple-300 font-bold' : 'text-gray-400'">{{ log }}</span>
@@ -3303,7 +3311,7 @@
               </n-button>
             </div>
           </div>
-          <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-purple-300 overflow-x-auto leading-relaxed max-h-[460px]">{{ currentEpicChronicleScriptCode }}</pre>
+          <pre tabindex="0" role="region" aria-label="图表或源码" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-purple-300 overflow-x-auto leading-relaxed max-h-[460px]">{{ currentEpicChronicleScriptCode }}</pre>
         </div>
       </div>
     </div>
@@ -3360,6 +3368,53 @@ function scn24Flee(kind: string) {
   scn24FleeMsg.value = scn24Encounter.value ? kind + '：无法逃离（剧情首领战 can_escape = false）' : kind + '：当前战斗不带 encounter_id，本卷 SCN-AC-03 只约束剧情首领战，普通战斗结果此处不判定'
 }
 import { ref, computed, reactive , onMounted, onUnmounted} from 'vue'
+
+let viewDisposed = false
+const viewTimeouts = new Set<ReturnType<typeof setTimeout>>()
+const viewIntervals = new Set<ReturnType<typeof setInterval>>()
+const scheduleViewTimeout = (fn: () => void, ms: number) => {
+  if (viewDisposed) return null
+  const id = setTimeout(() => {
+    viewTimeouts.delete(id)
+    if (!viewDisposed) fn()
+  }, ms)
+  viewTimeouts.add(id)
+  return id
+}
+const scheduleViewInterval = (fn: () => void, ms: number) => {
+  if (viewDisposed) return null
+  const id = setInterval(() => {
+    if (viewDisposed) {
+      clearInterval(id)
+      viewIntervals.delete(id)
+      return
+    }
+    fn()
+  }, ms)
+  viewIntervals.add(id)
+  return id
+}
+const clearViewInterval = (id: ReturnType<typeof setInterval> | null) => {
+  if (id !== null) {
+    clearInterval(id)
+    viewIntervals.delete(id)
+  }
+}
+const viewWaiters = new Set<() => void>()
+const waitForView = (ms: number) => new Promise<void>((resolve) => {
+  if (viewDisposed) { resolve(); return }
+  const done = () => { viewWaiters.delete(done); resolve() }
+  viewWaiters.add(done)
+  scheduleViewTimeout(done, ms)
+})
+onUnmounted(() => {
+  viewDisposed = true
+  viewTimeouts.forEach(id => clearTimeout(id))
+  viewTimeouts.clear()
+  viewIntervals.forEach(id => clearInterval(id))
+  viewIntervals.clear()
+  Array.from(viewWaiters).forEach(done => done())
+})
 import { extractStudioAnchorFromHash, STUDIO_TAB_EVENT } from '../utils/studioAnchor'
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
@@ -4423,27 +4478,32 @@ const runConvergenceSimulation = async () => {
   }
 
   appendLog('[INIT] 启动全域平行世界线收束与因果坍缩管线...', 'text-indigo-400 font-bold')
-  await new Promise(r => setTimeout(r, 400))
+  await waitForView(400)
+  if (viewDisposed) return
 
   // Step 1
   convergenceSimulationStep.value = 1
   appendLog(`[STEP 1] 扫描世界线【${currentTimeline.value.name}】，因果干涉熵值 ${causalityEntropy.value.toFixed(2)} S/k，微扰频谱锁定。`, 'text-cyan-300')
-  await new Promise(r => setTimeout(r, 450))
+  await waitForView(450)
+  if (viewDisposed) return
 
   // Step 2
   convergenceSimulationStep.value = 2
   appendLog(`[STEP 2] 激活霍金时序防环护盾: ${chronologyProtectionField.value ? '已就绪' : '未开启'}；排斥势垒 ${calculatedParadoxBarrier.value.toLocaleString()} J。`, 'text-purple-300')
-  await new Promise(r => setTimeout(r, 450))
+  await waitForView(450)
+  if (viewDisposed) return
 
   // Step 3
   convergenceSimulationStep.value = 3
   appendLog(`[STEP 3] 量子抉择相干度 ${decisionCoherence.value}%，观测者锚定仪锁定波态，发散旁支剪枝完成！`, 'text-rose-400 font-bold')
-  await new Promise(r => setTimeout(r, 500))
+  await waitForView(500)
+  if (viewDisposed) return
 
   // Step 4
   convergenceSimulationStep.value = 4
   appendLog(`[STEP 4] 吸引子半径 ${attractorRadius.value} Mpc，释放引力拉力 ${calculatedAttractorPull.value.toFixed(1)} G，世界线大收敛达成！`, 'text-emerald-300')
-  await new Promise(r => setTimeout(r, 450))
+  await waitForView(450)
+  if (viewDisposed) return
 
   // Step 5
   convergenceSimulationStep.value = 5
@@ -4675,14 +4735,14 @@ const runEpicChronicleSimulation = () => {
   ]
 
   let idx = 0
-  const interval = setInterval(() => {
+  const interval = scheduleViewInterval(() => {
     if (idx < steps.length) {
       epicChronicleSimProgress.value = steps[idx].p
       epicChronicleSimStep.value = steps[idx].step
       epicChronicleLogs.value.push(steps[idx].log)
       idx++
     } else {
-      clearInterval(interval)
+      clearViewInterval(interval)
       isEpicChronicleSimulating.value = false
       message?.success(`已收录 ${chapters.value.length} 章主线史诗编年史沙盘推演圆满完成！`)
     }
@@ -5192,4 +5252,161 @@ input:focus-visible,
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+/* 统一键盘焦点环 */
+.story-page :is(a, button, [role="button"], [role="tab"], input, select, textarea, summary, [tabindex="0"]):focus-visible,
+.story-page :deep(.n-button:focus-visible) {
+  outline: 3px solid #22d3ee;
+  outline-offset: 2px;
+}
+.story-page :is(pre, [class~="overflow-x-auto"], [class~="overflow-y-auto"], [class~="overflow-auto"])[tabindex="0"]:focus-visible {
+  outline-offset: -3px;
+}
+@media (prefers-color-scheme: light) {
+  .story-page :is(a, button, [role="button"], [role="tab"], input, select, textarea, summary, [tabindex="0"]):focus-visible,
+  .story-page :deep(.n-button:focus-visible) {
+    outline-color: #1d4ed8;
+  }
+  .story-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover),
+  .story-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover :is(.n-button__content, .n-button__icon, .n-button__icon *)) {
+    color: #451a03 !important;
+    -webkit-text-fill-color: #451a03 !important;
+  }
+}
+
+/* 窄屏与平板：允许长文本折行、网格与弹性子项收缩，滚动限制在局部容器内 */
+@media (max-width: 1279px) {
+  .story-page :is(.grid, .flex) > :is(div, section, article, nav, p) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .story-page :is(h1, h2, h3, h4, p, td, th) {
+    overflow-wrap: anywhere;
+  }
+  .story-page :deep(.n-card) {
+    min-width: 0;
+  }
+  .story-page :deep(.n-card-header__main),
+  .story-page :deep(.n-card-content) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .story-page :deep(.n-tag) {
+    max-width: 100%;
+    height: auto;
+    min-height: 20px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    white-space: normal;
+  }
+  .story-page :deep(.n-tag.n-tag--round) {
+    border-radius: 12px;
+  }
+  .story-page :deep(.n-tag .n-tag__content) {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    overflow: visible;
+    line-height: 1.35;
+  }
+  .story-page :deep(.n-button) {
+    max-width: 100%;
+    height: auto;
+    min-height: 22px;
+  }
+  .story-page :deep(.n-button .n-button__content) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  .story-page :is([class~="overflow-x-auto"], [class~="overflow-y-auto"], [class~="overflow-auto"], pre) {
+    max-width: 100%;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+  }
+  .story-page :is(input, select, textarea) {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-page,
+  .story-page *,
+  .story-page *::before,
+  .story-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.story-mode-nav {
+  padding-top: 4px;
+  padding-inline: 4px;
+  scroll-padding-inline: 4px;
+}
+.story-mode-nav > button {
+  flex-shrink: 0;
+}
+@media (max-width: 639px) {
+  .story-page .story-wuxing-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .story-wuxing-grid > div,
+  .story-wuxing-grid select {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+@media (min-width: 641px) and (max-width: 1279px) {
+  .story-page .portal-src-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .story-page .portal-src-head > .portal-src-title {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .story-page .portal-src-head > .portal-src-tabs {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    padding: 4px;
+  }
+  .story-page .portal-src-head > .portal-src-tabs > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+/* 暗色模式：半透明辅助文字提高可读性；不使用 !important 以保留亮色主题与既有专用样式 */
+@media (prefers-color-scheme: dark) {
+  .story-page [class~="text-cyan-300/80"] {
+    color: #a5f3fc;
+  }
+  .story-page [class~="text-emerald-300/80"] {
+    color: #a7f3d0;
+  }
+  .story-page [class~="text-indigo-300/80"] {
+    color: #c7d2fe;
+  }
+  .story-page [class~="text-purple-300/80"] {
+    color: #e9d5ff;
+  }
+  .story-page [class~="text-yellow-400/90"] {
+    color: #fef08a;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .story-page [class~="text-purple-500"] {
+    color: #7e22ce !important;
+    -webkit-text-fill-color: #7e22ce !important;
+  }
+}
+
 </style>

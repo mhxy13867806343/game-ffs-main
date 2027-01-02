@@ -88,6 +88,11 @@
         </div>
       </div>
 
+      <div v-if="bestiaryChapterFilter.trim()" class="flex flex-wrap items-center gap-2 text-xs text-gray-300">
+        <span role="status" aria-live="polite">当前显示 {{ filteredBestiaryChapters.length }} / {{ bestiary14Chapters.length }} 个主题章节</span>
+        <button v-if="filteredBestiaryChapters.length > 0" type="button" class="px-2.5 py-1 rounded-lg text-xs border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="clearBestiaryChapterFilter">清除章节筛选</button>
+      </div>
+
       <!-- 主题章网格卡片 -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         <div
@@ -220,8 +225,8 @@
       </div>
       <div class="text-gray-300">优先参考科学机构、博物馆、古籍与文学原文；游戏和动漫补充官方发行介绍、作品资料及玩家维护索引。<strong class="text-gray-100">资料栏包含直接条目和主题目录两种入口：目录用于继续查找，不表示目录页逐句记载了正文全部细节。</strong> 对“现实是否存在”“古籍与史实的区别”“月球、真月和角色身份”等易混淆问题已附专门说明。网页可能改版或限制访问；玩家资料、不同译本与具体游戏版本仍应相互核对。</div>
       <div class="text-gray-300">所有条目均为概括式介绍，不摘录长段原作。以下链接为文档内可点击的出处／检索入口。</div>
-      <div class="text-[11px] text-gray-400">当前显示 {{ filteredVol17Sources.length }} / {{ vol17Sources.length }} 条</div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-[520px] overflow-y-auto pr-1">
+      <div class="flex flex-wrap items-center gap-2 text-[11px] text-gray-400"><span role="status" aria-live="polite">当前显示 {{ filteredVol17Sources.length }} / {{ vol17Sources.length }} 条</span><button v-if="vol17SourceFilter.trim() && filteredVol17Sources.length > 0" type="button" class="px-2.5 py-1 rounded-lg text-xs border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="clearVol17SourceFilter">清除资料筛选</button></div>
+      <div tabindex="0" role="region" aria-label="VOL.17 资料来源列表" class="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-[520px] overflow-y-auto pr-1">
         <div v-for="s in filteredVol17Sources" :key="s.title" class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 space-y-0.5">
           <div class="font-bold text-gray-100">{{ s.title }}</div>
           <div class="text-gray-300"><strong class="text-amber-200">类型：</strong>{{ s.type }}</div>
@@ -440,8 +445,8 @@
       <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-300">
         <span data-vol17-catalog-count aria-live="polite">当前显示 {{ vol17CatalogFiltered.length }} / {{ vol17CatalogEntries.length }} 条<span v-if="vol17CatalogFiltered.length">，第 {{ vol17CatalogPage }} / {{ vol17CatalogPageCount }} 页</span></span>
         <span class="flex flex-wrap items-center gap-1.5">
-          <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-200 disabled:opacity-40" :disabled="vol17CatalogPage <= 1" @click="vol17CatalogPage--">上一页</button>
-          <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-200 disabled:opacity-40" :disabled="vol17CatalogPage >= vol17CatalogPageCount" @click="vol17CatalogPage++">下一页</button>
+          <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-200 disabled:opacity-40" :disabled="vol17CatalogPage <= 1" @click="vol17CatalogPage = Math.max(1, vol17CatalogPage - 1)">上一页</button>
+          <button type="button" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-200 disabled:opacity-40" :disabled="vol17CatalogPage >= vol17CatalogPageCount" @click="vol17CatalogPage = Math.min(vol17CatalogPageCount, vol17CatalogPage + 1)">下一页</button>
           <form class="flex items-center gap-1" data-vol17-catalog-jump @submit.prevent="jumpVol17CatalogPage">
             <label class="whitespace-nowrap text-gray-200" for="vol17-catalog-jump-input">跳至</label>
             <input name="vol17-catalog-jump-input"
@@ -488,13 +493,16 @@
           </tbody>
         </table>
       </div>
+      <div v-if="vol17CatalogFiltered.length > 0 && (vol17CatalogQuery || vol17CatalogChapter !== 'all' || vol17CatalogGroup !== 'all')" class="flex flex-wrap items-center gap-2">
+        <button type="button" class="px-2.5 py-1 rounded-lg text-xs border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer" @click="resetVol17Catalog">重置检索与章节筛选</button>
+      </div>
       <div v-if="vol17CatalogFiltered.length === 0" class="flex flex-wrap items-center gap-2 text-gray-400" role="status">
         <span>没有匹配的编目记录。</span>
         <button
           v-if="vol17CatalogQuery || vol17CatalogChapter !== 'all' || vol17CatalogGroup !== 'all'"
           type="button"
           class="px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-gray-200 cursor-pointer"
-          @click="vol17CatalogQuery = ''; vol17CatalogChapter = 'all'; vol17CatalogGroup = 'all'"
+          @click="resetVol17Catalog"
         >重置检索与章节筛选</button>
       </div>
       <div class="text-[10px] text-gray-500">按 VOL.17 第 01～14 章各分组下的条目表原文照录 650 条编目记录的编号、名称、来源／时代、身份类型、识别说明与资料标记（资料标记链接只保留文字），并按原文所在分组归类。文首原文说明：全篇 650 条编目记录，分为 14 个主题章、40 个分组，不是「650 种真实生物」，也不是战斗力排行榜；编号只用于查找，不代表强弱排名。本表是文档编目的检索展示，不表示 650 只怪物已在游戏中可遇或已通过验收。</div>
@@ -1666,7 +1674,7 @@
             </div>
 
             <!-- 演化日志流 -->
-            <div class="p-2.5 rounded bg-slate-950/90 border border-slate-800 text-[11px] font-mono space-y-1 text-gray-300 max-h-24 overflow-y-auto">
+            <div tabindex="0" role="region" aria-label="可滚动内容" class="p-2.5 rounded bg-slate-950/90 border border-slate-800 text-[11px] font-mono space-y-1 text-gray-300 max-h-24 overflow-y-auto">
               <div v-for="(log, idx) in evolutionLogs" :key="idx" class="text-gray-300 leading-snug">
                 {{ log }}
               </div>
@@ -1880,7 +1888,7 @@
           </div>
 
           <!-- 核心属性栏 (HP / MP / ATK / DEF) -->
-          <div class="grid grid-cols-4 gap-1.5 bg-slate-900/80 p-2 rounded-lg border border-slate-800/80 text-center mb-3">
+          <div class="monsters-card-stats grid grid-cols-4 gap-1.5 bg-slate-900/80 p-2 rounded-lg border border-slate-800/80 text-center mb-3">
             <div>
               <div class="text-[10px] text-gray-400">生命 HP</div>
               <div class="text-xs font-bold text-emerald-400 font-mono">{{ m.hp }}</div>
@@ -1943,7 +1951,7 @@
             </span>
             <span v-else class="text-gray-500">无掉落</span>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
+          <div class="flex flex-wrap items-center gap-1.5 max-w-full">
             <span class="text-[10px] text-amber-400 font-mono">
               {{ m.exp }} EXP
             </span>
@@ -2106,7 +2114,7 @@
           <n-button size="tiny" secondary :aria-disabled="activeMonsterIndex >= filteredMonsters.length - 1" @click="navigateMonsterDetail(1)">下一只 →</n-button>
         </nav>
         <!-- 头部概览 -->
-        <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
+        <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-wrap items-center justify-between gap-2">
           <div>
             <div class="text-xs text-gray-400">系统编号: <span class="font-mono text-gray-200">{{ activeMonster.id }}</span></div>
             <div class="text-xs text-gray-400">种族形态: <span class="text-cyan-300 font-bold">{{ activeMonster.raceText || activeMonster.race }}</span></div>
@@ -2348,7 +2356,7 @@
         </div>
 
         <!-- 招式列表展示 -->
-        <div class="space-y-2 max-h-[300px] overflow-y-auto pr-1">
+        <div role="region" aria-label="已知基础招式列表" tabindex="0" class="space-y-2 max-h-[300px] overflow-y-auto pr-1">
           <div v-if="getKnownBaseMovesList.length === 0" class="text-center py-8 text-gray-500 text-xs space-y-2" role="status">
             <p>当前分类下暂无已收录的无条件基础招式</p>
             <n-button v-if="selectedMoveKindFilter !== 'all'" size="tiny" secondary @click="selectedMoveKindFilter = 'all'">查看全部招式</n-button>
@@ -2476,7 +2484,7 @@
                   transform: `scale(${1 + resistanceHardening / 200})`
                 }"
               ></div>
-              <svg class="w-64 h-64 opacity-50 animate-[spin_55s_linear_infinite]" viewBox="0 0 200 200">
+              <svg aria-hidden="true" focusable="false" class="w-64 h-64 opacity-50 animate-[spin_55s_linear_infinite]" viewBox="0 0 200 200">
                 <circle cx="100" cy="100" r="85" fill="none" stroke="rgba(16,185,129,0.4)" stroke-width="1.5" stroke-dasharray="3 3" />
                 <polygon points="100,20 170,70 150,150 50,150 30,70" fill="none" stroke="rgba(52,211,153,0.5)" stroke-width="1.2" />
                 <circle cx="100" cy="100" r="35" fill="none" stroke="rgba(245,158,11,0.5)" stroke-width="1" stroke-dasharray="2 2" />
@@ -2549,7 +2557,7 @@
               </span>
               <span class="text-[10px] text-gray-500">解析度: 分子级</span>
             </div>
-            <div class="space-y-1 text-[11px] text-gray-300 max-h-28 overflow-y-auto custom-scrollbar">
+            <div tabindex="0" role="region" aria-label="可滚动内容" class="space-y-1 text-[11px] text-gray-300 max-h-28 overflow-y-auto custom-scrollbar">
               <div v-for="(log, idx) in geneSimLogs" :key="idx" class="flex items-start gap-1.5">
                 <span class="text-emerald-400 select-none">&gt;</span>
                 <span :class="log.includes('完成') || log.includes('成功') || log.includes('抑制') ? 'text-emerald-400' : 'text-gray-300'">{{ log }}</span>
@@ -3326,12 +3334,26 @@ function jumpVol17CatalogPage() {
     return
   }
   const n = Number(raw)
+  if (!Number.isFinite(n)) {
+    vol17CatalogJumpMsg.value = '请输入 1 至 ' + total + ' 之间的整数页码。'
+    return
+  }
   const target = Math.min(Math.max(n, 1), total)
   vol17CatalogPage.value = target
   vol17CatalogJumpInput.value = ''
   vol17CatalogJumpMsg.value = target === n ? '' : '页码 ' + n + ' 超出范围，已跳至第 ' + target + ' 页（共 ' + total + ' 页）。'
 }
 watch([vol17CatalogQuery, vol17CatalogChapter, vol17CatalogGroup], () => { vol17CatalogJumpMsg.value = '' })
+
+function resetVol17Catalog() {
+  vol17CatalogQuery.value = ''
+  vol17CatalogChapter.value = 'all'
+  vol17CatalogGroup.value = 'all'
+  vol17CatalogPage.value = 1
+  vol17CatalogJumpInput.value = ''
+  vol17CatalogJumpMsg.value = ''
+  document.getElementById('monsters-vol17-catalog-query')?.focus({ preventScroll: true })
+}
 const eco22Phase = ref('')
 const eco22Msg = ref('')
 const eco22Node = computed(() => {
@@ -3366,6 +3388,45 @@ function eco22Reset(how: string) {
   }
 }
 import { ref, computed, watch, onUnmounted, type Directive } from 'vue'
+
+let viewDisposed = false
+const viewTimeouts = new Set<ReturnType<typeof setTimeout>>()
+const viewIntervals = new Set<ReturnType<typeof setInterval>>()
+const scheduleViewTimeout = (fn: () => void, ms: number) => {
+  if (viewDisposed) return null
+  const id = setTimeout(() => {
+    viewTimeouts.delete(id)
+    if (!viewDisposed) fn()
+  }, ms)
+  viewTimeouts.add(id)
+  return id
+}
+const scheduleViewInterval = (fn: () => void, ms: number) => {
+  if (viewDisposed) return null
+  const id = setInterval(() => {
+    if (viewDisposed) {
+      clearInterval(id)
+      viewIntervals.delete(id)
+      return
+    }
+    fn()
+  }, ms)
+  viewIntervals.add(id)
+  return id
+}
+const clearViewInterval = (id: ReturnType<typeof setInterval> | null) => {
+  if (id !== null) {
+    clearInterval(id)
+    viewIntervals.delete(id)
+  }
+}
+onUnmounted(() => {
+  viewDisposed = true
+  viewTimeouts.forEach(id => clearTimeout(id))
+  viewTimeouts.clear()
+  viewIntervals.forEach(id => clearInterval(id))
+  viewIntervals.clear()
+})
 import { useMessage } from 'naive-ui'
 import { useGameStore } from '../stores/gameStore'
 import { getGodotNoticesByListPath } from '../config/godotNoticesConfig'
@@ -4151,13 +4212,14 @@ const navigateMonsterDetail = (offset: number) => {
   currentPage.value = Math.floor((index + offset) / pageSize.value) + 1
   void nextTick(() => {
     document.querySelector('.monster-detail-modal')?.scrollTo({ top: 0 })
-    document.querySelector('.monster-detail-modal .n-card-content')?.scrollTo({ top: 0 })
+    document.querySelectorAll('.monster-detail-modal .n-card-content, .monster-detail-modal .n-card__content').forEach(el => el.scrollTo({ top: 0 }))
   })
 }
 
 watch(showDetailModal, (shown) => {
+  if (!shown) showKnownMovesInnerModal.value = false
   if (shown) return
-  window.setTimeout(() => {
+  scheduleViewTimeout(() => {
     if (showDetailModal.value) return
     const active = document.activeElement
     if (!active || active === document.body || active.closest('.monster-detail-modal')) {
@@ -4567,19 +4629,19 @@ const runGeneSimulation = () => {
   isSimulatingGene.value = true
   geneSimLogs.value = ['[0.00s] 开始提取 ' + currentTaxon.value.name + ' 分子级基因测序图谱...']
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     geneSimLogs.value.unshift(`[0.38s] 解算元素抗性硬化度 ${resistanceHardening.value}%，注入逆向弱点暴露熵 ${vulnerabilityEntropy.value}`)
   }, 380)
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     geneSimLogs.value.unshift(`[0.82s] 激活细胞自愈再生抑制剂，Boss 每回合隐秘回血 ${regenInhibitor.value ? '已成功完全阻断' : '未阻断'}`)
   }, 820)
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     geneSimLogs.value.unshift(`[1.25s] 锁定弱点核心部位【${currentTaxon.value.weakness}】，暴击弱点穿透增伤倍率 ${calculatedVulnerabilityMultiplier.value}x`)
   }, 1250)
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     geneSimLogs.value.unshift(`[1.70s] 基因逆向工程推演完成！残留抗性 ${calculatedEffectiveResistance.value}%，破防预计 ${calculatedBreakDuration.value}s，材料掉率 ${calculatedMaterialDropChance.value}%`)
     isSimulatingGene.value = false
     if (message) message.success('太古魔物基因逆向工程推演完成，弱点打击方案已锁定！')
@@ -4891,22 +4953,22 @@ const runAbyssSimulation = () => {
   abyssSimStep.value = 1
   abyssSimCurrentLog.value = '阶段 1/5: 扫描深渊以太畸变侵蚀场，初始化魔物染色体双螺旋...'
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     abyssSimStep.value = 2
     abyssSimCurrentLog.value = '阶段 2/5: 演算词缀代际隐性杂交，分离抗性显性与狂暴隐性片段...'
   }, 400)
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     abyssSimStep.value = 3
     abyssSimCurrentLog.value = '阶段 3/5: 加载首领狂暴超频阈值，校准硬直脱壳承伤断路器...'
   }, 800)
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     abyssSimStep.value = 4
     abyssSimCurrentLog.value = '阶段 4/5: 注入词缀逆转环，生成全息战斗破防易伤矩阵...'
   }, 1200)
 
-  setTimeout(() => {
+  scheduleViewTimeout(() => {
     abyssSimStep.value = 5
     abyssSimCurrentLog.value = '阶段 5/5: 输出深渊变异推演证书，锁定 Godot 4.6 LTS 运行时实机参数！'
     isSimulatingAbyss.value = false
@@ -5193,11 +5255,11 @@ const runWeaknessDropSimulation = () => {
   isSimulatingWeaknessDrop.value = true
   currentDropSimStage.value = 0
 
-  const interval = setInterval(() => {
+  const interval = scheduleViewInterval(() => {
     if (currentDropSimStage.value < dropSimulationStages.length - 1) {
       currentDropSimStage.value++
     } else {
-      clearInterval(interval)
+      clearViewInterval(interval)
       isSimulatingWeaknessDrop.value = false
       if (message) {
         message.success(`【稀有掉落沙盘】推演成功！综合稀有掉率达 ${calculatedDropMetrics.value.effectiveDropRate}，弱点易伤倍率：${calculatedDropMetrics.value.weaknessMultiplier}`)
@@ -5965,6 +6027,210 @@ const simCurupiraState = computed(() => {
   background-color: #047857 !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
+}
+
+
+/* 统一键盘焦点环 */
+.monsters-page :is(a, button, [role="button"], [role="tab"], input, select, textarea, summary, [tabindex="0"]):focus-visible,
+.monsters-page :deep(.n-button:focus-visible) {
+  outline: 3px solid #22d3ee;
+  outline-offset: 2px;
+}
+.monsters-page :is(pre, [class~="overflow-x-auto"], [class~="overflow-y-auto"], [class~="overflow-auto"])[tabindex="0"]:focus-visible {
+  outline-offset: -3px;
+}
+@media (prefers-color-scheme: light) {
+  .monsters-page :is(a, button, [role="button"], [role="tab"], input, select, textarea, summary, [tabindex="0"]):focus-visible,
+  .monsters-page :deep(.n-button:focus-visible) {
+    outline-color: #1d4ed8;
+  }
+  .monsters-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover),
+  .monsters-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover :is(.n-button__content, .n-button__icon, .n-button__icon *)) {
+    color: #451a03 !important;
+    -webkit-text-fill-color: #451a03 !important;
+  }
+}
+
+/* 窄屏与平板：允许长文本折行、网格与弹性子项收缩，滚动限制在局部容器内 */
+@media (max-width: 1279px) {
+  .monsters-page :is(.grid, .flex) > :is(div, section, article, nav, p) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .monsters-page :is(h1, h2, h3, h4, p, td, th) {
+    overflow-wrap: anywhere;
+  }
+  .monsters-page :deep(.n-card) {
+    min-width: 0;
+  }
+  .monsters-page :deep(.n-card-header__main),
+  .monsters-page :deep(.n-card-content) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .monsters-page :deep(.n-tag) {
+    max-width: 100%;
+    height: auto;
+    min-height: 20px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    white-space: normal;
+  }
+  .monsters-page :deep(.n-tag.n-tag--round) {
+    border-radius: 12px;
+  }
+  .monsters-page :deep(.n-tag .n-tag__content) {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    overflow: visible;
+    line-height: 1.35;
+  }
+  .monsters-page :deep(.n-button) {
+    max-width: 100%;
+    height: auto;
+    min-height: 22px;
+  }
+  .monsters-page :deep(.n-button .n-button__content) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  .monsters-page :is([class~="overflow-x-auto"], [class~="overflow-y-auto"], [class~="overflow-auto"], pre) {
+    max-width: 100%;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+  }
+  .monsters-page :is(input, select, textarea) {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .monsters-page,
+  .monsters-page *,
+  .monsters-page *::before,
+  .monsters-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 639px) {
+  .monsters-page .monsters-card-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 641px) and (max-width: 1279px) {
+  .bestiary-drop-src-head > .src-tabs-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .bestiary-drop-src-head .src-tabs-strip {
+    display: inline-flex;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+  }
+}
+.monster-detail-modal :deep(.n-card-header__main) {
+  min-width: 0;
+}
+.monster-detail-modal :deep(.n-tag) {
+  max-width: 100%;
+  height: auto;
+  min-height: 20px;
+  white-space: normal;
+}
+.monster-detail-modal :deep(.n-tag .n-tag__content) {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.monster-detail-modal :deep(.n-card-content) {
+  overflow-wrap: anywhere;
+}
+@media (prefers-color-scheme: light) {
+  .monster-detail-modal .n-card-content,
+  .monster-detail-modal :deep(.n-card-content) {
+    border-color: #cbd5e1;
+  }
+  .monster-detail-modal :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover),
+  .monster-detail-modal :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover .n-button__content) {
+    color: #451a03 !important;
+    -webkit-text-fill-color: #451a03 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .monster-detail-modal *,
+  .monster-detail-modal *::before,
+  .monster-detail-modal *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .monsters-page :deep(.n-pagination) {
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 4px;
+    row-gap: 6px;
+    max-width: 100%;
+  }
+  .monsters-page :deep(.n-pagination > *) {
+    margin-left: 0;
+    max-width: 100%;
+  }
+  .monsters-page :deep(.n-pagination > .n-pagination-prefix) {
+    flex: 1 0 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .monsters-page [class~="hover:text-gray-200"]:hover {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .monsters-pagination-control:focus-visible {
+    outline-color: #1d4ed8;
+  }
+}
+
+/* 暗色模式：半透明辅助文字提高可读性；不使用 !important 以保留亮色主题与既有专用样式 */
+@media (prefers-color-scheme: dark) {
+  .monsters-page [class~="text-amber-200/90"],
+  .monster-detail-modal [class~="text-amber-200/90"],
+  .monsters-page [class~="text-amber-400/80"],
+  .monster-detail-modal [class~="text-amber-400/80"] {
+    color: #fde68a;
+  }
+  .monsters-page [class~="text-cyan-200/90"],
+  .monster-detail-modal [class~="text-cyan-200/90"],
+  .monsters-page [class~="text-cyan-400/80"],
+  .monster-detail-modal [class~="text-cyan-400/80"] {
+    color: #a5f3fc;
+  }
+  .monsters-page [class~="text-emerald-200/80"],
+  .monster-detail-modal [class~="text-emerald-200/80"] {
+    color: #a7f3d0;
+  }
+  .monsters-page [class~="text-purple-300/80"],
+  .monster-detail-modal [class~="text-purple-300/80"],
+  .monsters-page [class~="text-purple-400/80"],
+  .monster-detail-modal [class~="text-purple-400/80"] {
+    color: #e9d5ff;
+  }
 }
 
 </style>
