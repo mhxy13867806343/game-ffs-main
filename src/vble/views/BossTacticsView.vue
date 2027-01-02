@@ -3536,8 +3536,8 @@ func get_next_upgrade_cost() -&gt; int:
 
     <!-- 专区 4: 首领多阶段伤害轴与狂暴时间轴演练工坊 (Boss Phase Timeline Studio) -->
     <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#1a0f1d] via-[#150d18] to-[#0c0812] border border-rose-500/40 shadow-2xl space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
-        <div>
+      <div class="boss-timeline-header flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
             <span class="text-2xl">⏱️</span>
             <h2 class="text-lg sm:text-xl font-black text-white text-glow-amber">首领多阶段机制轴与狂暴倒计时推演工坊 (Boss Timeline Studio)</h2>
@@ -3546,7 +3546,7 @@ func get_next_upgrade_cost() -&gt; int:
             可视化复盘新·埃克斯迪斯、神龙、欧米茄与吉尔伽美什的秒级出招轴，演练大爆炸判定帧、开局海啸吸收帧与狂暴软灭团应对窗口。
           </p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="boss-timeline-tags flex flex-wrap items-center gap-2">
           <n-tag type="error" round size="small">秒级高精时间轴</n-tag>
           <n-tag type="warning" round size="small">阶段硬狂暴预警</n-tag>
         </div>
@@ -7937,6 +7937,21 @@ function bosAcShStart() {
     color: #451a03 !important;
     -webkit-text-fill-color: #451a03 !important;
   }
+}
+
+.boss-tactics-page .boss-timeline-header {
+  flex-wrap: wrap;
+}
+@media (min-width: 640px) {
+  .boss-tactics-page .boss-timeline-header > div:first-child {
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+}
+.boss-tactics-page .boss-timeline-tags {
+  flex-wrap: wrap;
+  max-width: 100%;
+  min-width: 0;
 }
 
 </style>
