@@ -223,6 +223,27 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-jan02-2159-spotlight-practice',
+    version: 'game-2027-01-02',
+    date: '2027-01-02',
+    title: '一代 01-02 22:05：补伞院、影偶台、涌泉坳与轮休室练习，桌面未提交改动仍为 76 个文件',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🛠️',
+    tagType: 'info',
+    description: '依据 codex/exploration-20270102 在 2027-01-02 22:04:48（上海时间）的提交 f60d2ab1a「加入轮休室取筹练习与双方记录并验证39条终局路径」整理。此前还有 21:55:51 的 e21ccaa7e 与 21:59:03 的 bfadae214。同时记录桌面 antigravity/starlight-academy-20261215 截至核对时尚未提交的 76 个文件。',
+    highlights: [
+      '21:56 提交 e21ccaa7e（21:55:51）：补伞院地图按 B 练习分伞。显示纸檐、葵帽的两份记录和四张领伞条。按 1–4 或点原图挑伞，E 核对，Z 从末尾取下，R 重来。用正式 wayside_games.gd 的 mismatch 和 undo，首个错配的条子与伞同时标亮，不触发剧情。文档记录按两份记录独立核对 24 种排列，只有一种完全正确。无头及 Metal 480×520 通过首次错配、重复挂伞、提前核对、鼠标撤回和完成锁定。十二地与九关回归通过。',
+      '21:59 提交 bfadae214（21:59:03）：影偶台地图按 B 打开走灯练习。1 / E 定影，2 切连续与逐格，3 前进，R 重来。使用原小鼠、纸狗贴图和正式 tick / advance_lamp；照空保留已演幕次，末幕停灯，不接正式剧情。文档记录无头与 Metal 480×520 验证三幕 0.46 / 0.37 / 0.31 秒间隔、折返、手动暂停、落空、末幕锁定、重来、大帧只进一格。实测真实帧自动走灯，返回地图后 0.55 秒灯位不变。十二地及九关回归通过。',
+      '22:02 提交 e5562ce64（22:02:04）：涌泉坳按 B 进入推石练习，使用正式棋面与 walk、covered、undo。方向键或按钮移动，Z 退一步，R 重来。区分岩壁与连推阻挡，涉水、压稳分别标记，完成仍可撤回。文档记录无头与 Metal 480×520 通过墙面阻挡、禁止连推、石头移开后涉水与恢复泉眼、双泉覆盖、完成锁定与撤回。键鼠混合走通 11 步再逐步还原初始棋面。十二地及九关回归通过。',
+      '22:05 提交 f60d2ab1a（22:04:48）：轮休室按 B 练习取筹。数字 1–4 或点按钮取左一、左二、右一、右二；R 重新交班。直接复用正式 take 和 remaining。文档记录从左四右五独立枚举铜勺策略下的 39 条终局路径，3 条玩家胜、36 条负。无头和 Metal 480×520 对照验证通过。文档写明四处街巷练习已覆盖。桌面 22:05:03 另有未跟踪文件 tools/audit_gen1_readiness.py，说明为一键静态门禁，尚未提交，也没有附带运行结果。',
+      '桌面分支仍停在 cab28a514，工作区有 76 个尚未提交的改动文件（621 行新增、44 行删除）。相对已记录的 69 个文件，新增 map_pin_editor.gd、memorist_allocation_page.gd、fat_chocobo_vault_page.gd、achievement_shelf.gd、travel_journal_settings.gd、settings_frame_rate.gd 与 wild_journal.gd。settings_frame_rate.gd 在退出时断开帧率范围变化信号。wild_journal.gd 在五境辨影答对时播放增益音效，答错时播放不可用音效，练习完成时播放升级音效。地图标记在追踪、删除或改标记时补确认、取消或存档点音效；记忆点分配在重置时播放取消音效、应用时播放增益音效；陆行鸟仓库在库存变化或容量不足时播放不可用音效，存取成功时播放存档点音效；成就架切换时播放菜单点击音效；旅途手记在魔法快捷格绑定变化时播放存档点音效，加入补货目标时播放菜单确认音效。这些改动尚未提交。configs/ 与 player_manual.json 无变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-jan02-2149-frame-practice',
     version: 'game-2027-01-02',
     date: '2027-01-02',

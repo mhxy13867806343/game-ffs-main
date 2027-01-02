@@ -1,4 +1,4 @@
-# Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 21:53 上海时间）
+# Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 22:05 上海时间）
 
 本页根据用户 Mac 上的游戏仓库 `godot-2d-turn-based` 只读核对整理。所有分支名、提交号、文件名与数字均取自该仓库的 git 记录和文档原文；本页不补充原文没有的数值。原仓库未被修改。
 
@@ -16,9 +16,9 @@
 | 项目 | 记录 |
 |---|---|
 | 分支 | `codex/exploration-20270102`（独立工作树 `~/.codex/worktrees/explore-0102/godot-2d-turn-based`） |
-| 最新提交 | `531984106`，2027-01-02 21:52:58 +0800，「在独立手札加入西风围场赶驹练习并验证围栏和进圈判定」 |
+| 最新提交 | `f60d2ab1a`，2027-01-02 22:04:48 +0800，「加入轮休室取筹练习与双方记录并验证39条终局路径」 |
 | 基线 | `cab28a514`（桌面当前分支 `antigravity/starlight-academy-20261215` 的顶端） |
-| 改动文件 | 新增 `docs/EXPLORATION_0102.md`、`tools/exploration_0102/challenge.gd`、`tools/exploration_0102/run.sh`、`tools/exploration_0102/site_map.gd`、`tools/exploration_0102/kiln_check.gd`、`tools/exploration_0102/survey_check.gd`、`tools/exploration_0102/water_check.gd`、`tools/exploration_0102/water_hint.gd`、`tools/exploration_0102/barge_rehearsal.gd`、`tools/exploration_0102/seam_practice.gd`、`tools/exploration_0102/glass_practice.gd`、`tools/exploration_0102/frame_practice.gd`、`tools/exploration_0102/foal_practice.gd`；`docs/PROJECT_SCHEDULE.md` 末尾追加 1 行 |
+| 改动文件 | 新增 `docs/EXPLORATION_0102.md`、`tools/exploration_0102/challenge.gd`、`tools/exploration_0102/run.sh`、`tools/exploration_0102/site_map.gd`、`tools/exploration_0102/kiln_check.gd`、`tools/exploration_0102/survey_check.gd`、`tools/exploration_0102/water_check.gd`、`tools/exploration_0102/water_hint.gd`、`tools/exploration_0102/barge_rehearsal.gd`、`tools/exploration_0102/seam_practice.gd`、`tools/exploration_0102/glass_practice.gd`、`tools/exploration_0102/frame_practice.gd`、`tools/exploration_0102/foal_practice.gd`、`tools/exploration_0102/umbrella_practice.gd`、`tools/exploration_0102/spotlight_practice.gd`、`tools/exploration_0102/boulder_practice.gd`、`tools/exploration_0102/token_practice.gd`；`docs/PROJECT_SCHEDULE.md` 末尾追加 1 行 |
 | 约束 | 原文：「仅在 codex/exploration-20270102 工作，不合并、不推送。」「单线程每 3 分钟更新，上海时间 01-03 00:00 停止。」 |
 
 本分支 2027-01-02 晚间提交：
@@ -45,6 +45,10 @@
 | `05728a680` | 21:46:41 | 在存色室增加独立比色练习并验证全部样片排列 |
 | `ece3c0eef` | 21:49:45 | 为芦影汀增加独立取景练习并验证镜框像素边界 |
 | `531984106` | 21:52:58 | 在独立手札加入西风围场赶驹练习并验证围栏和进圈判定 |
+| `e21ccaa7e` | 21:55:51 | 在补伞院加入独立分伞练习并核验全部领伞排列 |
+| `bfadae214` | 21:59:03 | 为影偶台加入三幕走灯练习及连续逐格时序验证 |
+| `e5562ce64` | 22:02:04 | 在独立手札加入涌泉坳推石练习和泉眼地形回退验证 |
+| `f60d2ab1a` | 22:04:48 | 加入轮休室取筹练习与双方记录并验证39条终局路径 |
 
 `docs/EXPLORATION_0102.md` 各轮记录摘要（原文见源文档库）：
 
@@ -88,6 +92,13 @@
 
 - 源文档 `docs/EXPLORATION_0102.md` 在上次收录时已包含 21:44 补翼棚缝补练习记录。对应提交是 `ac15121ea`（21:43:51）。其后提交 `05728a680`（21:46）在存色室增加独立比色练习，提交 `ece3c0eef`（21:49）为芦影汀增加独立取景练习，提交 `531984106`（21:52:58）在独立手札加入西风围场赶驹练习。芦影汀按 B 打开取景练习，方向键或按钮平移，5 变焦，6 / E 落笔，R 重来。练习完成不触发剧情。文档记录无头和 Metal 480×520 验证三档四向停边、木桩相切与侵入一个像素。十二地及九关回归通过。
 - 截至本次核对，桌面工作区未提交改动增至 69 个文件（590 行新增、43 行删除），HEAD 仍是 `cab28a514`。相对 21:42 记录的 61 个文件，新增 `carwen_lantern_panel.gd`、`necropolis_remedies.gd`、`necropolis_riddle.gd`、`fengdu_panel.gd`、`surgate_voice_case.gd`、`wayside_journeys_panel.gd`、`wayside_stories_panel.gd` 与 `wayside_workshop_panel.gd`。这些改动尚未提交。
+- 提交 `e21ccaa7e`（21:55:51）在补伞院加入独立分伞练习。文档 21:56 记录：补伞院地图按 B 练习分伞，显示纸檐、葵帽的两份记录和四张领伞条。按 1–4 或点原图挑伞，E 核对，Z 从末尾取下，R 重来。用正式 `wayside_games.gd` 的 mismatch 和 undo，首个错配的条子与伞同时标亮，不触发剧情。按两份记录独立核对 24 种排列，只有一种完全正确。无头及 Metal 480×520 通过首次错配、重复挂伞、提前核对、鼠标撤回和完成锁定。十二地与九关回归通过。
+- 提交 `bfadae214`（21:59:03）为影偶台加入三幕走灯练习。文档 21:59 记录：影偶台地图按 B 打开走灯练习。1 / E 定影，2 切连续与逐格，3 前进，R 重来。使用原小鼠、纸狗贴图和正式 tick / advance_lamp；照空保留已演幕次，末幕停灯，不接正式剧情。无头与 Metal 480×520 验证三幕 0.46 / 0.37 / 0.31 秒间隔、折返、手动暂停、落空、末幕锁定、重来、大帧只进一格。十二地及九关回归通过。下一步写明核对涌泉坳推石玩法。
+- 提交 `e5562ce64`（22:02:04）在独立手札加入涌泉坳推石练习。文档 22:02 记录：涌泉坳按 B 进入推石练习，使用正式棋面与 walk、covered、undo。方向键或按钮移动，Z 退一步，R 重来。区分岩壁与连推阻挡，涉水、压稳分别标记，完成仍可撤回。无头与 Metal 480×520 通过墙面阻挡、禁止连推、石头移开后涉水与恢复泉眼、双泉覆盖、完成锁定与撤回。键鼠混合走通 11 步再逐步还原初始棋面。十二地及九关回归通过。下一步写明核对轮休室取筹玩法。
+- 提交 `f60d2ab1a`（22:04:48）加入轮休室取筹练习。文档 22:05 记录：轮休室按 B 练习取筹。数字 1–4 或点按钮取左一、左二、右一、右二；R 重新交班。直接复用正式 take 和 remaining。两盘显示筹数，逐回合列出双方拿法与剩余数量，玩家取末筹时明确标出铜勺未取。从左四右五独立枚举铜勺策略下的 39 条终局路径，3 条玩家胜、36 条负。无头和 Metal 480×520 对照验证路径数、非法取筹、应手数量、双方终局、重来和鼠标完成。文档写明四处街巷练习已覆盖。
+- 桌面另有未跟踪文件 `tools/audit_gen1_readiness.py`（22:05:03），说明为一键静态门禁，会调用探索音频覆盖检查并核对 FLAG_KEY 唯一性等。该文件尚未提交，也没有附带运行结果。
+- 截至本次核对，桌面工作区未提交改动增至 76 个文件（621 行新增、44 行删除），HEAD 仍是 `cab28a514`。相对 74 个文件，新增 `settings_frame_rate.gd` 与 `wild_journal.gd`。前者在退出时断开帧率范围变化信号，后者在答对时播放增益音效、答错时播放不可用音效、练习完成时播放升级音效。这些改动尚未提交。
+- 截至本次核对，桌面工作区未提交改动增至 74 个文件（608 行新增、43 行删除），HEAD 仍是 `cab28a514`。相对上次记录的 69 个文件，新增 `map_pin_editor.gd`、`memorist_allocation_page.gd`、`fat_chocobo_vault_page.gd`、`achievement_shelf.gd` 与 `travel_journal_settings.gd`，为地图标记、记忆点分配、陆行鸟仓库、成就架和旅途手记设置补了确认、取消、存档点、增益或菜单点击音效。这些改动尚未提交。
 
 ## 四、此前网站尚未收录的 Codex / Antigravity 文档
 
