@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1000" viewBox="0 0 1280 1000"><rect width="1280" height="960" fill="#6b6c68"/>
+<rect x="544" y="128" width="192" height="768" fill="#a9b1ac"/>
+<rect x="192" y="448" width="896" height="128" fill="#a9b1ac"/>
+<rect x="224" y="768" width="832" height="96" fill="#a9b1ac"/>
+<rect x="448" y="192" width="384" height="192" fill="#a9b1ac"/>
+<rect x="64" y="64" width="1152" height="64" fill="#303b42" stroke="#c5cecc"/>
+<rect x="64" y="920" width="1152" height="16" fill="#303b42" stroke="#c5cecc"/>
+<rect x="64" y="128" width="48" height="792" fill="#303b42" stroke="#c5cecc"/>
+<rect x="1168" y="128" width="48" height="792" fill="#303b42" stroke="#c5cecc"/>
+<rect x="244" y="344" width="152" height="72" fill="#80a4b3"/><text x="240" y="376" fill="white">WestArchiveShelf</text>
+<rect x="884" y="344" width="152" height="72" fill="#80a4b3"/><text x="880" y="376" fill="white">EastArchiveShelf</text>
+<rect x="244" y="664" width="152" height="72" fill="#80a4b3"/><text x="240" y="696" fill="white">LowerWestShelf</text>
+<rect x="884" y="664" width="152" height="72" fill="#80a4b3"/><text x="880" y="696" fill="white">LowerEastShelf</text>
+<rect x="486" y="676" width="52" height="28" fill="#80a4b3"/><text x="432" y="664" fill="white">ArchivePillar0</text>
+<rect x="742" y="676" width="52" height="28" fill="#80a4b3"/><text x="688" y="664" fill="white">ArchivePillar1</text>
+<circle cx="640" cy="880" r="10" fill="#e5c569"/><text x="532" y="860" fill="white" font-size="18">古卷馆方向（未接）</text>
+<circle cx="640" cy="512" r="10" fill="#e5c569"/><text x="532" y="492" fill="white" font-size="18">古卷西翼</text>
+<text x="32" y="985" fill="#20303b" font-size="20">古卷西翼静态图纸 · 原书架完整152×72脚底/遮挡 · 不接古卷剧情</text></svg>

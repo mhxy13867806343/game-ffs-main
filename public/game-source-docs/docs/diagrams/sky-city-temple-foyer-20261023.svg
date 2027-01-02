@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1280" viewBox="0 0 1280 1280"><style>text{font-family:system-ui,'PingFang SC',sans-serif;fill:#173349}.label{font-size:18px;text-anchor:middle}</style><rect width="1280" height="1280" fill="#eef6fa"/><text x="48" y="48" font-size="28" font-weight="700">天空之城 · 圣殿前厅</text><text x="48" y="80" font-size="18">六柱与四向开口石厅 / 仅静态组件 / 无祭坛服务、NPC或转场</text><g transform="translate(0,112)"><rect width="1280" height="960" fill="#d6e8f2"/>
+<rect x="256" y="128" width="768" height="704" fill="#f7efdc" stroke="#6b8194"/>
+<rect x="544" y="832" width="192" height="64" fill="#f7efdc" stroke="#6b8194"/>
+<rect x="128" y="384" width="128" height="256" fill="#f7efdc" stroke="#6b8194"/>
+<rect x="1024" y="384" width="128" height="256" fill="#f7efdc" stroke="#6b8194"/>
+<rect x="544" y="128" width="192" height="768" fill="#d5ece4" opacity=".85"/>
+<rect x="128" y="448" width="1024" height="128" fill="#d5ece4" opacity=".85"/>
+<rect x="256" y="128" width="288" height="32" fill="#839bb1"/>
+<rect x="736" y="128" width="288" height="32" fill="#839bb1"/>
+<rect x="256" y="160" width="32" height="224" fill="#839bb1"/>
+<rect x="256" y="640" width="32" height="192" fill="#839bb1"/>
+<rect x="992" y="160" width="32" height="224" fill="#839bb1"/>
+<rect x="992" y="640" width="32" height="192" fill="#839bb1"/>
+<rect x="256" y="800" width="288" height="32" fill="#839bb1"/>
+<rect x="736" y="800" width="288" height="32" fill="#839bb1"/>
+<rect x="390" y="308" width="52" height="28" fill="#d7b66e" stroke="#927a41"/>
+<rect x="838" y="308" width="52" height="28" fill="#d7b66e" stroke="#927a41"/>
+<rect x="390" y="500" width="52" height="28" fill="#d7b66e" stroke="#927a41"/>
+<rect x="838" y="500" width="52" height="28" fill="#d7b66e" stroke="#927a41"/>
+<rect x="390" y="692" width="52" height="28" fill="#d7b66e" stroke="#927a41"/>
+<rect x="838" y="692" width="52" height="28" fill="#d7b66e" stroke="#927a41"/>
+<circle cx="640" cy="784" r="6" fill="#008689"/><text class="label" x="640" y="762">前厅来向</text>
+<circle cx="640" cy="240" r="6" fill="#008689"/><text class="label" x="640" y="218">北侧来向</text>
+<circle cx="272" cy="480" r="6" fill="#008689"/><text class="label" x="272" y="458">西侧来向</text>
+<circle cx="1008" cy="480" r="6" fill="#008689"/><text class="label" x="1008" y="458">东侧来向</text>
+<circle cx="640" cy="848" r="6" fill="#008689"/><text class="label" x="640" y="826">广场·未接</text>
+<circle cx="640" cy="176" r="6" fill="#008689"/><text class="label" x="640" y="154">内殿·未接</text>
+<circle cx="176" cy="480" r="6" fill="#008689"/><text class="label" x="176" y="458">西廊·未接</text>
+<circle cx="1104" cy="480" r="6" fill="#008689"/><text class="label" x="1104" y="458">东廊·未接</text>
+<circle cx="416" cy="368" r="6" fill="#008689"/><text class="label" x="416" y="346">第1列西柱前</text>
+<circle cx="864" cy="368" r="6" fill="#008689"/><text class="label" x="864" y="346">第1列东柱前</text>
+<circle cx="416" cy="560" r="6" fill="#008689"/><text class="label" x="416" y="538">第2列西柱前</text>
+<circle cx="864" cy="560" r="6" fill="#008689"/><text class="label" x="864" y="538">第2列东柱前</text>
+<circle cx="416" cy="752" r="6" fill="#008689"/><text class="label" x="416" y="730">第3列西柱前</text>
+<circle cx="864" cy="752" r="6" fill="#008689"/><text class="label" x="864" y="730">第3列东柱前</text>
+<text class="label" x="640" y="540">中轴通廊</text></g><text x="48" y="1120" font-size="18">八段32px原石墙 / 六原2倍白金柱完整52×28墙足 / 四向口仅作文字预留</text><text x="48" y="1158" font-size="18">604格连续石台 / 54云界段 / 图为设计示意，非运行截图或世界入口</text></svg>

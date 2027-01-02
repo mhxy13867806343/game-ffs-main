@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1000" viewBox="0 0 1280 1000"><rect width="1280" height="960" fill="#6b6c68"/>
+<rect x="544" y="160" width="192" height="704" fill="#a9b1ac"/>
+<rect x="224" y="448" width="832" height="128" fill="#a9b1ac"/>
+<rect x="224" y="704" width="832" height="128" fill="#a9b1ac"/>
+<rect x="64" y="64" width="1152" height="64" fill="#303b42" stroke="#c5cecc"/>
+<rect x="64" y="920" width="1152" height="16" fill="#303b42" stroke="#c5cecc"/>
+<rect x="64" y="128" width="48" height="792" fill="#303b42" stroke="#c5cecc"/>
+<rect x="1168" y="128" width="48" height="792" fill="#303b42" stroke="#c5cecc"/>
+<rect x="512" y="640" width="256" height="64" fill="#303b42" stroke="#c5cecc"/>
+<rect x="568" y="372" width="144" height="76" fill="#80a4b3"/><text x="560" y="408" fill="white">FurnaceMachinery</text>
+<rect x="292" y="576" width="120" height="64" fill="#80a4b3"/><text x="272" y="600" fill="white">WestCabinet</text>
+<rect x="868" y="576" width="120" height="64" fill="#80a4b3"/><text x="848" y="600" fill="white">EastCabinet</text>
+<circle cx="640" cy="880" r="10" fill="#e5c569"/><text x="532" y="836" fill="white" font-size="18">锤厅方向（未接）</text>
+<circle cx="640" cy="560" r="10" fill="#e5c569"/><text x="532" y="516" fill="white" font-size="18">炉心室（未接推进）</text>
+<text x="32" y="985" fill="#20303b" font-size="20">炉心静态布局示意 · 非运行画面 · 无温度/燃料/锻造/推进</text></svg>

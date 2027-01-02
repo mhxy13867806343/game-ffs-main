@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1280" width="1280" height="1280"><title>云上海市静态街区方案</title><style>text{font-family:system-ui,'PingFang SC',sans-serif;fill:#173349}.label{font-size:18px;text-anchor:middle}.small{font-size:15px;text-anchor:middle}</style><rect width="1280" height="1280" fill="#eef6fa"/><text x="48" y="48" font-size="28" font-weight="700">天空之城 · 云上海市</text><text x="48" y="80" font-size="18">静态街区布局 / 四处中性商楼外观 / 无营业牌、NPC、商品或转场</text><g transform="translate(0,112)"><rect width="1280" height="960" fill="#d6e8f2"/>
+<rect x="128" y="224" width="1024" height="640" fill="#f7edd9" stroke="#87949e" stroke-width="2"/>
+<rect x="544" y="128" width="192" height="96" fill="#f7edd9" stroke="#87949e" stroke-width="2"/>
+<rect x="544" y="864" width="192" height="64" fill="#f7edd9" stroke="#87949e" stroke-width="2"/>
+<rect x="544" y="128" width="192" height="800" fill="#d5eee6" opacity=".9"/>
+<rect x="128" y="448" width="1024" height="160" fill="#d5eee6" opacity=".9"/>
+<rect x="240" y="322" width="224" height="64" fill="#b4c7db" stroke="#687e95" stroke-width="2"/><text x="352" y="361" class="label">中性商楼 1</text><text x="352" y="385" class="small">完整原墙体224×64</text>
+<rect x="816" y="322" width="224" height="64" fill="#b4c7db" stroke="#687e95" stroke-width="2"/><text x="928" y="361" class="label">中性商楼 2</text><text x="928" y="385" class="small">完整原墙体224×64</text>
+<rect x="240" y="658" width="224" height="64" fill="#b4c7db" stroke="#687e95" stroke-width="2"/><text x="352" y="697" class="label">中性商楼 3</text><text x="352" y="721" class="small">完整原墙体224×64</text>
+<rect x="816" y="658" width="224" height="64" fill="#b4c7db" stroke="#687e95" stroke-width="2"/><text x="928" y="697" class="label">中性商楼 4</text><text x="928" y="721" class="small">完整原墙体224×64</text>
+<circle cx="1008" cy="480" r="6" fill="#007f85"/><text x="1008" y="463" class="small">广场来向</text>
+<circle cx="640" cy="240" r="6" fill="#007f85"/><text x="640" y="223" class="small">北向返回站位</text>
+<circle cx="640" cy="816" r="6" fill="#007f85"/><text x="640" y="799" class="small">南向返回站位</text>
+<circle cx="272" cy="480" r="6" fill="#007f85"/><text x="272" y="463" class="small">西侧来向</text>
+<circle cx="1104" cy="480" r="6" fill="#007f85"/><text x="1104" y="463" class="small">广场·未接</text>
+<circle cx="640" cy="176" r="6" fill="#007f85"/><text x="640" y="159" class="small">北向街区</text>
+<circle cx="640" cy="880" r="6" fill="#007f85"/><text x="640" y="863" class="small">南向街区</text>
+<circle cx="176" cy="480" r="6" fill="#007f85"/><text x="176" y="463" class="small">西街·未接</text>
+<circle cx="352" cy="448" r="6" fill="#007f85"/><text x="352" y="431" class="small">北侧西楼前场</text>
+<circle cx="928" cy="448" r="6" fill="#007f85"/><text x="928" y="431" class="small">北侧东楼前场</text>
+<circle cx="352" cy="784" r="6" fill="#007f85"/><text x="352" y="767" class="small">南侧西楼前场</text>
+<circle cx="928" cy="784" r="6" fill="#007f85"/><text x="928" y="767" class="small">南侧东楼前场</text>
+<text x="640" y="520" class="label">中庭与十字街道保持净空</text>
+<text x="640" y="550" class="small">南北宽192 / 东西宽160</text>
+</g><text x="48" y="1110" font-size="18">矩形表示完整楼体脚底碰撞，不是门洞；所有文字点都没有Area。</text><text x="48" y="1148" font-size="18">图为布局示意，不是运行截图。已有中央广场与天空港不改。</text></svg>

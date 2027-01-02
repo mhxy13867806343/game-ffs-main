@@ -1,0 +1,73 @@
+# Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 21:07 上海时间）
+
+本页根据用户 Mac 上的游戏仓库 `godot-2d-turn-based` 只读核对整理。所有分支名、提交号、文件名与数字均取自该仓库的 git 记录和文档原文；本页不补充原文没有的数值。原仓库未被修改。
+
+配套入口：网站「源文档库」页面 `#/vble/source-docs` 收录了游戏仓库 `docs/` 下全部 Markdown 文档、`docs/diagrams/` 图示以及根目录 `AGENTS.md`，内容与原文件逐字一致。
+
+## 一、双方分工（摘自 docs/PROJECT_SCHEDULE.md「分工与 2026-12-15 交接」）
+
+- **Codex** 重点负责世界探索、城镇与洞窟玩法、角色及敌人表现、相关资源接入。分支 `codex/world-20261215`，检查点 `736e74cee`。分批验证见该分支 `docs/CODEX_2026-12-15.md`。
+- **Antigravity** 重点负责研习院、公会、体验辅助系统、场景与环境音。分支 `antigravity/starlight-academy-20261215`。
+- **共同工作**：先认领功能和文件，核对另一边的最新提交及未提交改动。公共菜单、存档、战斗和音频入口由一方改动，另一方核对接口。
+- **AGENTS.md** 规定：开工前先读 `docs/PROJECT_SCHEDULE.md`，用户要求的新增与改期追加到该页；要求提交时指本地提交，只有用户明确要求时才推送到获授权的非 Gitee 远端。
+
+## 二、Codex 最新进展：独立三地探索试炼（2027-01-02）
+
+| 项目 | 记录 |
+|---|---|
+| 分支 | `codex/exploration-20270102`（独立工作树 `~/.codex/worktrees/explore-0102/godot-2d-turn-based`） |
+| 最新提交 | `852637a49`，2027-01-02 21:07:25 +0800，「补全三地试炼现场与返程指引并验证翻页保留试算」 |
+| 基线 | `cab28a514`（桌面当前分支 `antigravity/starlight-academy-20261215` 的顶端） |
+| 改动文件 | 新增 `docs/EXPLORATION_0102.md`、`tools/exploration_0102/challenge.gd`、`tools/exploration_0102/run.sh`；`docs/PROJECT_SCHEDULE.md` 末尾追加 1 行 |
+| 约束 | 原文：「仅在 codex/exploration-20270102 工作，不合并、不推送。」「单线程每 3 分钟更新，上海时间 01-03 00:00 停止。」 |
+
+本分支 2027-01-02 晚间提交：
+
+| 提交 | 时间（上海时间） | 说明 |
+|---|---|---|
+| `3f8f5d521` | 20:55:36 | 新增独立三地探索试炼与九关回归检查 |
+| `10d14c433` | 20:58:18 | 支持三地试炼键盘解题、通关复练和小窗口布局检查 |
+| `2873a5aa1` | 21:01:35 | 保留选中旗名并按三地试炼实际偏差给出提示 |
+| `4386517da` | 21:04:38 | 在三地试炼中显示主线条件和入口并同步键鼠焦点 |
+| `852637a49` | 21:07:25 | 补全三地试炼现场与返程指引并验证翻页保留试算 |
+
+`docs/EXPLORATION_0102.md` 各轮记录摘要（原文见源文档库）：
+
+- **20:55** 雪尺坪、灰釉窑、潮田各三关。从可行操作生成新目标，通过正式规则判定。正式游戏没有新增入口。`tools/exploration_0102/run.sh --check` 在 Godot 4.6.3 无头通过九关、九次误提交、六次撤回、九次重试和最终结算。
+- **20:58** 方向键选雪格，1–3 调火或拨闸，E 提交，Z 撤回，R 重试。九关完成后点数字或 Shift 加 1–9 复练。结算后锁定当前操作，重试或换关可继续。无头输入回归通过；面板尺寸在 480×520 内。
+- **21:01** 三类试炼采用蓝底金色标题和等宽操作区。选到旗位保留旗名。未解题提交时按实际距离、轮数、收火、累计受热或缺水量反馈。Godot 4.6.3 默认 Metal 窗口 480×520 复核第 1、5、9 关，中文与按钮完整。
+- **21:04** 修复坐标点击东旗后切到方向键时焦点停留旧格的问题。H 或「路线」可切换主线开放条件、大陆地点坐标和当地支线入口，仅展示，不读取存档。
+- **21:07** H 或按钮依次切换入口、现场、返程和操作。现场按委托人、搭档、操作台、回访排列。返程区分支线南口、原地点落脚点与返回大陆的位置。翻页保留试算读数与历史。临时副本模拟支线错配、缺失 WORLD_RETURN、坐标非数字，三项均报出对应地图并以 1 退出。下一步：增加可切换的现场方位图。
+
+运行方式（原文）：在独立工作树根目录运行 `tools/exploration_0102/run.sh`，可通过 GODOT 指定 Godot 4.6.3。启动时临时复制正式试算规则和工作坊配置，退出后移除临时项目。鼠标点选，按各关目标提交。练习不读取存档，不发放正式奖励。
+
+## 三、Antigravity 最新进展
+
+- 桌面当前分支 `antigravity/starlight-academy-20261215`，顶端 `cab28a514`（2026-12-31 09:22:37 +0800）：「chore(sync): integrate 2026-12-30 Gen-1 code, Codex 00-32 fixes, QoL/i18n/UI polish, and docs (exclude heavy PNG blobs & test scripts)」。
+- 2026-12-30 的整合波次记录在 `docs/ANTIGRAVITY_TO_CODEX_HANDOFF_2026-12-30.md`：上午 Waves 1–16（UI 皮肤、F9/F12 改键、退出泄漏清理、三语对齐、无损 PNG 优化等），下午段 Waves 17–25（AF1–AF10，分支 `antigravity/afternoon-20261230`，工具单测、皮肤/防闪烁/信号清理）。交接台账记载下午段无损 PNG 压缩 62,103,085 字节（约 62.10 MB），全天累计 90,660,866 字节（约 90.66 MB）。
+- 截至 21:07 核对，桌面工作区有 12 个尚未提交的改动文件（249 行新增、21 行删除），包括 `gdscripts/scene/ui/cave_station_panel.gd`、`djinn_panel.gd`、`dungeon_step_panel.gd`、`dream_chapter.gd`、`snow_letter_panel.gd`、`partyMenu/team_equipment_panel.gd`、`textScroll/journey_card_panel.gd`、`coliseum/ai_tech_duel_panel.gd`、`coliseum/bp_exchange_panel.gd`、`scene/battle/battleScene/djinn_battle.gd`、`json/maps/exploration_audio.json`，内容主要是面板接入 UI 皮肤配色、菜单确认/取消音效与战斗音效，以及探索音频映射补充；另有 `docs/PROJECT_SCHEDULE.md` 追加的 2027-01-02 Codex 世界探索独立开发一行。`docs/EXPLORATION_0102.md` 写明 cave_station_panel、djinn_panel、dungeon_step_panel 是「桌面正在改」的文件，Codex 侧避开它们。这些改动尚未提交，因此没有提交号。
+
+## 四、此前网站尚未收录的 Codex / Antigravity 文档
+
+核对方法：在网站仓库 `origin/main`（`f5044e390`）的 `public/`、`src/`、`tools/` 中查找每个源文档的文件名。网站的「最新更新」和「一代进度」页面曾引用部分文件名作为依据，但源文档全文此前没有在网站上提供阅览。本次已将下列文档全文收录进源文档库：
+
+| 源文档 | 内容 | 此前网站是否出现过文件名 |
+|---|---|---|
+| `docs/DEVELOPMENT_2026-12-14.md` | 12 月 14 日游戏开发；11:12 起按用户要求与 Antigravity 分工 | 否 |
+| `docs/CODEX_2026-12-15.md` | Codex 12 月 15 日开发记录（世界探索、城镇与洞窟分批） | 否 |
+| `docs/CODEX_2026-12-16.md` | 12 月 16 日基础版开发 | 否 |
+| `docs/NECROPOLIS_2026-12-16.md` | 亡灵之城开发记录（分支 `codex/necropolis-20261216`） | 否 |
+| `docs/PLAYTHROUGH_2026-12-13.md` | 12 月 13 日可玩路线与验收记录 | 否 |
+| `docs/EXPLORATION_0102.md` | 旅途手札 · 三地试炼（2027-01-02 Codex） | 否 |
+| `docs/ANTIGRAVITY_TO_CODEX_HANDOFF_2026-12-30.md` | Antigravity → Codex 交接台账（2026-12-30） | 是（仅引用） |
+| `docs/GEN1_1231_PROGRESS.md` | 一代1231 分组核对与接续 | 是（仅引用） |
+| `docs/PROJECT_SCHEDULE.md` | 游戏开发总排期与需求记录（Codex 与 Antigravity 共用） | 是（仅引用） |
+| `docs/V1_TO_V2_SCOPE_CUT_AND_HANDOFF_2026-12-23.md` | 一代转二代范围裁剪与交接 | 是（仅引用） |
+| `docs/PLAYER_EXPERIENCE_AUDIT_2026-12-27.md` | 玩家体验排查 | 是（仅引用） |
+| `AGENTS.md` | 项目约束、共享排期与 git 发布规则 | 是（仅开发数据工坊工具引用） |
+
+## 五、docs/ 其余历史文档
+
+游戏仓库 `docs/` 下共 162 份 Markdown（含 2027-01-02 新增的 `docs/EXPLORATION_0102.md`），另有根目录 `AGENTS.md`。按文件名核对，其中多数此前未在网站出现。本次全部按原文收录到源文档库，包括静态场景说明、路线说明、支线实现记录、功能分配记录、遗忘篇三卷等。每份文档在源文档库列表中标注「此前网站未引用」或「此前网站已引用文件名」。
+
+说明：源文档中指向游戏仓库其他目录（如 `../gdscripts/`、`../news-world/`、`verification/`）的相对链接，目标文件不在本次收录范围内，页面上保留文字但不跳转；`docs/` 内部的 Markdown 互链和 `diagrams/` 图示可以正常打开。

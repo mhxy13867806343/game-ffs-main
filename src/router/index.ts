@@ -331,6 +331,12 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '二代《星海方舟》 - 预告' }
       },
       {
+        path: 'source-docs',
+        name: 'VbleSourceDocs',
+        component: () => import('@/vble/views/SourceDocsView.vue'),
+        meta: { title: '源文档库 · Codex 与 Antigravity 开发文档 - 罪终幻想之太阳的毁灭' }
+      },
+      {
         path: 'configs',
         name: 'VbleConfigs',
         component: () => import('@/vble/views/ConfigsView.vue'),

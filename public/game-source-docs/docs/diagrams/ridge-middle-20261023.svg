@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1030" viewBox="0 0 1280 1030"><rect width="1280" height="960" fill="#bca57b"/>
+<rect x="160" y="448" width="960" height="160" fill="#d9c499"/>
+<rect x="544" y="256" width="192" height="448" fill="#d9c499"/>
+<rect x="384" y="640" width="512" height="128" fill="#d9c499"/>
+<rect x="64" y="128" width="384" height="192" fill="#75644e" stroke="#352d24" stroke-width="2"/>
+<rect x="64" y="256" width="384" height="64" fill="#594633"/>
+<rect x="832" y="128" width="384" height="192" fill="#75644e" stroke="#352d24" stroke-width="2"/>
+<rect x="832" y="256" width="384" height="64" fill="#594633"/>
+<rect x="64" y="672" width="256" height="224" fill="#75644e" stroke="#352d24" stroke-width="2"/>
+<rect x="64" y="832" width="256" height="64" fill="#594633"/>
+<rect x="960" y="672" width="256" height="224" fill="#75644e" stroke="#352d24" stroke-width="2"/>
+<rect x="960" y="832" width="256" height="64" fill="#594633"/>
+<ellipse cx="640" cy="288" rx="79.19999999999999" ry="79.19999999999999" fill="#ac864f" stroke="#5a452e"/><text x="640" y="294" text-anchor="middle" font-size="20">原空巢（可通行）</text>
+<circle cx="200" cy="520" r="10" fill="#eee1b0"/><text x="200" y="496" text-anchor="middle" font-family="sans-serif" font-size="20">西口方向（未接）</text>
+<circle cx="1080" cy="520" r="10" fill="#eee1b0"/><text x="1080" y="496" text-anchor="middle" font-family="sans-serif" font-size="20">龙栖岭方向（未接）</text>
+<rect y="960" width="1280" height="70" fill="#20262e"/><text x="32" y="990" fill="white" font-family="sans-serif" font-size="19">通岭中腹 · 静态图纸示意（非运行截图/新增游戏美术）</text><text x="32" y="1018" fill="#cad2dd" font-family="sans-serif" font-size="17">4完整岩台＋4边界；空巢无身体；不接世界/明怪/战斗/剧情</text></svg>

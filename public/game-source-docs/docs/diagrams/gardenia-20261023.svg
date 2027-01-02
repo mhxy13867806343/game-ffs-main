@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1000" viewBox="0 0 1280 1000"><rect width="1280" height="960" fill="#6b6c68"/>
+<rect x="448" y="192" width="448" height="256" fill="#a9b1ac"/>
+<rect x="544" y="448" width="192" height="448" fill="#a9b1ac"/>
+<rect x="224" y="704" width="832" height="128" fill="#a9b1ac"/>
+<rect x="64" y="64" width="1152" height="64" fill="#303b42" stroke="#c5cecc"/>
+<rect x="64" y="920" width="1152" height="16" fill="#303b42" stroke="#c5cecc"/>
+<rect x="64" y="128" width="48" height="792" fill="#303b42" stroke="#c5cecc"/>
+<rect x="1168" y="128" width="48" height="792" fill="#303b42" stroke="#c5cecc"/>
+<rect x="406" y="324" width="52" height="28" fill="#80a4b3"/><text x="352" y="312" fill="white">GardeniaStagePillar0</text>
+<rect x="790" y="324" width="52" height="28" fill="#80a4b3"/><text x="736" y="312" fill="white">GardeniaStagePillar1</text>
+<rect x="292" y="580" width="120" height="60" fill="#80a4b3"/><text x="272" y="600" fill="white">GardeniaTable0</text>
+<rect x="868" y="580" width="120" height="60" fill="#80a4b3"/><text x="848" y="600" fill="white">GardeniaTable1</text>
+<circle cx="640" cy="880" r="10" fill="#e5c569"/><text x="532" y="860" fill="white" font-size="18">园月馆外方向（未接）</text>
+<circle cx="640" cy="512" r="10" fill="#e5c569"/><text x="532" y="492" fill="white" font-size="18">园月馆</text>
+<text x="32" y="985" fill="#20303b" font-size="20">园月馆静态图纸 · 原舞台木板/地毯/柱桌 · 与沙月剧场独立</text></svg>

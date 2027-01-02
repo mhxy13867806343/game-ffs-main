@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1040" viewBox="0 0 2560 1040">
+<g transform="translate(0,0)"><rect width="1280" height="960" fill="#6b6c68"/>
+<rect x="544" y="128" width="192" height="768" fill="#a9b1ac"/>
+<rect x="224" y="448" width="832" height="128" fill="#a9b1ac"/>
+<rect x="224" y="736" width="832" height="96" fill="#a9b1ac"/>
+<rect x="64" y="64" width="1152" height="64" fill="#303b42" stroke="#c5cecc"/>
+<rect x="64" y="920" width="480" height="16" fill="#303b42" stroke="#c5cecc"/>
+<rect x="736" y="920" width="480" height="16" fill="#303b42" stroke="#c5cecc"/>
+<rect x="64" y="128" width="48" height="792" fill="#303b42" stroke="#c5cecc"/>
+<rect x="1168" y="128" width="48" height="792" fill="#303b42" stroke="#c5cecc"/>
+<rect x="480" y="384" width="64" height="320" fill="#303b42" stroke="#c5cecc"/>
+<rect x="324" y="324" width="56" height="28" fill="#80a4b3"/>
+<rect x="900" y="644" width="56" height="28" fill="#80a4b3"/>
+<rect x="592" y="832" width="96" height="96" fill="#8c968a" stroke="#e5c569"/><text x="532" y="808" fill="white" font-size="18">塔庭方向（未接）</text>
+<rect x="592" y="152" width="96" height="96" fill="#8c968a" stroke="#e5c569"/><text x="532" y="280" fill="white" font-size="18">双顶方向（未接）</text>
+<text x="32" y="990" fill="#20303b" font-size="24">左叉 · 独立冻结图纸 · 非运行画面/未正式互连</text></g>
+<g transform="translate(1280,0)"><rect width="1280" height="960" fill="#6b6c68"/>
+<rect x="544" y="128" width="192" height="768" fill="#a9b1ac"/>
+<rect x="224" y="448" width="832" height="128" fill="#a9b1ac"/>
+<rect x="224" y="736" width="832" height="96" fill="#a9b1ac"/>
+<rect x="64" y="64" width="1152" height="64" fill="#303b42" stroke="#c5cecc"/>
+<rect x="64" y="920" width="480" height="16" fill="#303b42" stroke="#c5cecc"/>
+<rect x="736" y="920" width="480" height="16" fill="#303b42" stroke="#c5cecc"/>
+<rect x="64" y="128" width="48" height="792" fill="#303b42" stroke="#c5cecc"/>
+<rect x="1168" y="128" width="48" height="792" fill="#303b42" stroke="#c5cecc"/>
+<rect x="736" y="384" width="64" height="320" fill="#303b42" stroke="#c5cecc"/>
+<rect x="900" y="324" width="56" height="28" fill="#80a4b3"/>
+<rect x="324" y="644" width="56" height="28" fill="#80a4b3"/>
+<rect x="592" y="832" width="96" height="96" fill="#8c968a" stroke="#e5c569"/><text x="532" y="808" fill="white" font-size="18">塔庭方向（未接）</text>
+<rect x="592" y="152" width="96" height="96" fill="#8c968a" stroke="#e5c569"/><text x="532" y="280" fill="white" font-size="18">双顶方向（未接）</text>
+<text x="32" y="990" fill="#20303b" font-size="24">右叉 · 独立冻结图纸 · 非运行画面/未正式互连</text></g>
+</svg>

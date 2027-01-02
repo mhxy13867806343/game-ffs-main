@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1280" viewBox="0 0 1280 1280"><style>text{font-family:system-ui,'PingFang SC',sans-serif;fill:#173349}.label{font-size:18px;text-anchor:middle}</style><rect width="1280" height="1280" fill="#eef6fa"/><text x="48" y="48" font-size="28" font-weight="700">天空之城 · 天空之城·苍穹御座空置静态厅</text><text x="48" y="80" font-size="18">复用现有素材 / 独立静态组件 / 无NPC、服务、机关或世界转场</text><g transform="translate(0,112)"><rect width="1280" height="960" fill="#d6e8f2"/>
+<rect x="128" y="128" width="1024" height="704" fill="#f7efdc" stroke="#6b8194"/>
+<rect x="544" y="832" width="192" height="64" fill="#f7efdc" stroke="#6b8194"/>
+<rect x="448" y="160" width="128" height="640" fill="#d5ece4" opacity=".85"/>
+<rect x="704" y="160" width="128" height="640" fill="#d5ece4" opacity=".85"/>
+<rect x="160" y="416" width="960" height="96" fill="#d5ece4" opacity=".85"/>
+<rect x="128" y="128" width="1024" height="32" fill="#839bb1"/>
+<rect x="128" y="160" width="32" height="672" fill="#839bb1"/>
+<rect x="1120" y="160" width="32" height="672" fill="#839bb1"/>
+<rect x="128" y="800" width="416" height="32" fill="#839bb1"/>
+<rect x="736" y="800" width="416" height="32" fill="#839bb1"/>
+<rect x="326" y="356" width="52" height="28" fill="#a3c8dd" stroke="#6b8194"/>
+<text class="label" x="352" y="381">西北白金柱 52×28</text>
+<rect x="902" y="356" width="52" height="28" fill="#a3c8dd" stroke="#6b8194"/>
+<text class="label" x="928" y="381">东北白金柱 52×28</text>
+<rect x="326" y="628" width="52" height="28" fill="#a3c8dd" stroke="#6b8194"/>
+<text class="label" x="352" y="653">西南白金柱 52×28</text>
+<rect x="902" y="628" width="52" height="28" fill="#a3c8dd" stroke="#6b8194"/>
+<text class="label" x="928" y="653">东南白金柱 52×28</text>
+<rect x="592" y="288" width="96" height="64" fill="#a3c8dd" stroke="#6b8194"/>
+<text class="label" x="640" y="313">原白金红绒御座 96×64</text>
+<circle cx="640" cy="752" r="6" fill="#008689"/><text class="label" x="640" y="730">南侧来向</text>
+<circle cx="512" cy="240" r="6" fill="#008689"/><text class="label" x="512" y="218">西北站位</text>
+<circle cx="640" cy="848" r="6" fill="#008689"/><text class="label" x="640" y="826">前厅·未接</text>
+<circle cx="352" cy="416" r="6" fill="#008689"/><text class="label" x="352" y="394">西北柱前</text>
+<circle cx="928" cy="416" r="6" fill="#008689"/><text class="label" x="928" y="394">东北柱前</text>
+<circle cx="352" cy="688" r="6" fill="#008689"/><text class="label" x="352" y="666">西南柱前</text>
+<circle cx="928" cy="688" r="6" fill="#008689"/><text class="label" x="928" y="666">东南柱前</text>
+<circle cx="640" cy="384" r="6" fill="#008689"/><text class="label" x="640" y="362">御座前场</text>
+<circle cx="512" cy="352" r="6" fill="#008689"/><text class="label" x="512" y="330">御座西侧</text>
+<circle cx="768" cy="352" r="6" fill="#008689"/><text class="label" x="768" y="330">御座东侧</text>
+<circle cx="640" cy="208" r="6" fill="#008689"/><text class="label" x="640" y="186">御座后场</text>
+<circle cx="640" cy="480" r="6" fill="#008689"/><text class="label" x="640" y="458">中央内庭</text>
+</g><text x="48" y="1120" font-size="18">716格连续石台 / 54云界段 / 68真实矩形含原外围墙</text><text x="48" y="1158" font-size="18">文字均为未接方向或站位；图为设计示意，并非运行截图、自然进入或视觉验收</text></svg>

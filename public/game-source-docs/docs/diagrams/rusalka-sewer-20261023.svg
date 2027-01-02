@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1000" viewBox="0 0 1280 1000"><rect width="1280" height="960" fill="#264753"/>
+<rect x="544" y="160" width="192" height="704" fill="#778e8e"/>
+<rect x="224" y="704" width="832" height="128" fill="#778e8e"/>
+<rect x="224" y="288" width="896" height="160" fill="#778e8e"/>
+<rect x="64" y="64" width="1152" height="64" fill="#263339" stroke="#a9d3de"/>
+<rect x="64" y="896" width="1152" height="40" fill="#263339" stroke="#a9d3de"/>
+<rect x="64" y="128" width="48" height="768" fill="#263339" stroke="#a9d3de"/>
+<rect x="1168" y="128" width="48" height="768" fill="#263339" stroke="#a9d3de"/>
+<rect x="480" y="288" width="64" height="384" fill="#263339" stroke="#a9d3de"/>
+<rect x="800" y="192" width="64" height="352" fill="#263339" stroke="#a9d3de"/>
+<circle cx="208" cy="784" r="28" fill="#bc98bc"/><text x="208" y="749" fill="white">Coral0</text>
+<circle cx="1072" cy="784" r="28" fill="#bc98bc"/><text x="1072" y="749" fill="white">Coral1</text>
+<circle cx="640" cy="848" r="10" fill="#f0cc80"/><text x="540" y="808" fill="white" font-size="20">下水道口方向（未接）</text>
+<circle cx="1080" cy="360" r="10" fill="#f0cc80"/><text x="980" y="320" fill="white" font-size="20">泵房方向（未接）</text>
+<text x="32" y="985" fill="#20303b" font-size="20">潮沟静态布局示意 · 非运行画面 · 无注册/排水/水位/主线推进</text></svg>

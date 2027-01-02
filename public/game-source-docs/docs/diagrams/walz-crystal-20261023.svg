@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1000" viewBox="0 0 1280 1000"><rect width="1280" height="960" fill="#6b6c68"/>
+<rect x="544" y="128" width="192" height="768" fill="#a9b1ac"/>
+<rect x="224" y="448" width="832" height="128" fill="#a9b1ac"/>
+<rect x="224" y="704" width="832" height="128" fill="#a9b1ac"/>
+<rect x="64" y="64" width="1152" height="64" fill="#303b42" stroke="#c5cecc"/>
+<rect x="64" y="920" width="1152" height="16" fill="#303b42" stroke="#c5cecc"/>
+<rect x="64" y="128" width="48" height="792" fill="#303b42" stroke="#c5cecc"/>
+<rect x="1168" y="128" width="48" height="792" fill="#303b42" stroke="#c5cecc"/>
+<rect x="544" y="448" width="192" height="64" fill="#303b42" stroke="#c5cecc"/>
+<rect x="352" y="308" width="96" height="76" fill="#80a4b3"/><text x="320" y="344" fill="white">WestTowerCrystal</text>
+<rect x="832" y="564" width="96" height="76" fill="#80a4b3"/><text x="800" y="600" fill="white">EastTowerCrystal</text>
+<circle cx="200" cy="520" r="10" fill="#e5c569"/><text x="92" y="476" fill="white" font-size="18">一层方向（未接）</text>
+<circle cx="1080" cy="280" r="10" fill="#e5c569"/><text x="972" y="236" fill="white" font-size="18">塔顶方向（未接）</text>
+<text x="32" y="985" fill="#20303b" font-size="20">沃水塔二层静态图纸 · 非运行画面 · 无职业解锁/层间传送</text></svg>

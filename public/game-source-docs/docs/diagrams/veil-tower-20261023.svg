@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="600" viewBox="0 0 3840 1000">
+<g transform="translate(0,0)"><rect width="1280" height="960" fill="#6b6c68"/>
+<rect x="544" y="128" width="192" height="768" fill="#a9b1ac"/>
+<rect x="192" y="640" width="352" height="128" fill="#a9b1ac"/>
+<rect x="736" y="288" width="384" height="128" fill="#a9b1ac"/>
+<rect x="64" y="64" width="1152" height="64" fill="#303b42"/>
+<rect x="64" y="920" width="1152" height="16" fill="#303b42"/>
+<rect x="64" y="128" width="48" height="792" fill="#303b42"/>
+<rect x="1168" y="128" width="48" height="792" fill="#303b42"/>
+<rect x="352" y="320" width="128" height="320" fill="#303b42"/>
+<rect x="800" y="192" width="128" height="320" fill="#303b42"/>
+<rect x="512" y="192" width="256" height="128" fill="#303b42"/>
+<rect x="228" y="676" width="56" height="28" fill="#445568" stroke="white"/>
+<rect x="996" y="676" width="56" height="28" fill="#445568" stroke="white"/>
+<circle cx="640" cy="880" r="8" fill="#e5c569"/><text x="532" y="860" fill="white" font-size="20">大陆方向（未接）</text>
+<circle cx="1080" cy="360" r="8" fill="#e5c569"/><text x="972" y="288" fill="white" font-size="20">镜廊方向（未接）</text>
+<circle cx="640" cy="336" r="8" fill="#e5c569"/><text x="532" y="316" fill="white" font-size="20">封门</text>
+<text x="32" y="985" font-size="24">障光塔一层封堵 · 13完整身体 · 独立静态未接玩法</text></g>
+<g transform="translate(1280,0)"><rect width="1280" height="960" fill="#6b6c68"/>
+<rect x="544" y="128" width="192" height="768" fill="#a9b1ac"/>
+<rect x="224" y="448" width="832" height="128" fill="#a9b1ac"/>
+<rect x="224" y="704" width="832" height="128" fill="#a9b1ac"/>
+<rect x="64" y="64" width="1152" height="64" fill="#303b42"/>
+<rect x="64" y="920" width="1152" height="16" fill="#303b42"/>
+<rect x="64" y="128" width="48" height="792" fill="#303b42"/>
+<rect x="1168" y="128" width="48" height="792" fill="#303b42"/>
+<rect x="544" y="448" width="192" height="64" fill="#303b42"/>
+<rect x="288" y="360" width="64" height="24" fill="#445568" stroke="white"/>
+<rect x="928" y="360" width="64" height="24" fill="#445568" stroke="white"/>
+<rect x="288" y="712" width="64" height="24" fill="#445568" stroke="white"/>
+<rect x="928" y="712" width="64" height="24" fill="#445568" stroke="white"/>
+<circle cx="200" cy="520" r="8" fill="#e5c569"/><text x="92" y="448" fill="white" font-size="20">一层方向（未接）</text>
+<circle cx="1080" cy="280" r="8" fill="#e5c569"/><text x="972" y="208" fill="white" font-size="20">塔顶方向（未接）</text>
+<text x="32" y="985" font-size="24">障光塔镜廊 · 13完整身体 · 独立静态未接玩法</text></g>
+<g transform="translate(2560,0)"><rect width="1280" height="960" fill="#6b6c68"/>
+<rect x="544" y="128" width="192" height="736" fill="#a9b1ac"/>
+<rect x="224" y="448" width="832" height="128" fill="#a9b1ac"/>
+<rect x="224" y="704" width="832" height="128" fill="#a9b1ac"/>
+<rect x="448" y="192" width="384" height="256" fill="#a9b1ac"/>
+<rect x="64" y="64" width="1152" height="64" fill="#303b42"/>
+<rect x="64" y="920" width="1152" height="16" fill="#303b42"/>
+<rect x="64" y="128" width="48" height="792" fill="#303b42"/>
+<rect x="1168" y="128" width="48" height="792" fill="#303b42"/>
+<rect x="512" y="576" width="256" height="64" fill="#303b42"/>
+<rect x="326" y="324" width="52" height="28" fill="#445568" stroke="white"/>
+<rect x="902" y="324" width="52" height="28" fill="#445568" stroke="white"/>
+<rect x="326" y="676" width="52" height="28" fill="#445568" stroke="white"/>
+<rect x="902" y="676" width="52" height="28" fill="#445568" stroke="white"/>
+<circle cx="640" cy="880" r="8" fill="#e5c569"/><text x="532" y="860" fill="white" font-size="20">镜廊方向（未接）</text>
+<circle cx="640" cy="500" r="8" fill="#e5c569"/><text x="532" y="480" fill="white" font-size="20">障光台</text>
+<text x="32" y="985" font-size="24">障光塔顶层 · 13完整身体 · 独立静态未接玩法</text></g>
+</svg>
