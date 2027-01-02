@@ -128,10 +128,11 @@
             placeholder="过滤 SHA / D01 / T02 / 北窟..."
             size="small"
             clearable
-            class="w-48 max-w-full"
-           :input-props="{ id: 'roadmap-vol26-filter', name: 'roadmap-vol26-filter', 'aria-label': '过滤 SHA / D01 / T02 / 北窟' }">
-            <template #prefix><span>🔍</span></template>
+            class="roadmap-vol26-search w-48 max-w-full"
+           :input-props="{ id: 'roadmap-vol26-filter', name: 'roadmap-vol26-filter', 'aria-label': '过滤 SHA / D01 / T02 / 北窟', onKeydown: onVol26SearchKeydown }">
+            <template #prefix><span aria-hidden="true">🔍</span></template>
           </n-input>
+          <span v-if="vol26Tab === 'commits'" class="page-search-count" aria-live="polite" aria-atomic="true">共 {{ filteredVol26Commits.length }} / {{ vol26CommitLedger.length }} 条记录</span>
         </div>
       </div>
 
@@ -492,7 +493,7 @@
               <n-tag size="tiny" :type="epoch.statusType" round strong>{{ epoch.statusLabel }}</n-tag>
             </div>
             <div class="text-sm font-bold text-white mt-2">{{ epoch.title }}</div>
-            <div class="text-[11px] text-gray-400 mt-1 line-clamp-2 leading-relaxed">{{ epoch.subtitle }}</div>
+            <div class="text-[11px] text-gray-400 mt-1 leading-relaxed break-words">{{ epoch.subtitle }}</div>
             
             <div class="mt-3 space-y-1">
               <div class="flex justify-between text-[10px] font-mono text-gray-400">
@@ -516,8 +517,8 @@
             <div class="flex items-center gap-3">
               <span class="text-3xl">{{ selectedEpoch.icon }}</span>
               <div>
-                <h4 class="text-base font-bold text-white flex items-center gap-2">
-                  <span>{{ selectedEpoch.title }}</span>
+                <h4 class="text-base font-bold text-white flex flex-wrap items-center gap-2">
+                  <span class="min-w-0 break-words">{{ selectedEpoch.title }}</span>
                   <span class="text-xs font-mono text-amber-300 px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20">
                     {{ selectedEpoch.versionRange }}
                   </span>
@@ -735,6 +736,18 @@
         </button>
       </div>
 
+      <div class="space-y-2" role="search" aria-label="检索功能规划">
+        <label for="roadmap-feature-search" class="page-search-label block">搜索功能规划</label>
+        <div class="flex items-center gap-2 min-w-0">
+          <input id="roadmap-feature-search" name="roadmap-feature-search" v-model="featureQuery" type="text" class="page-search-input" placeholder="搜索功能名称、描述或预定版本…" aria-describedby="roadmap-feature-count" @keydown="onFeatureSearchKeydown" />
+          <button v-if="featureQuery" type="button" class="audit-reset shrink-0 px-3 py-2 rounded-lg border cursor-pointer" aria-label="清空功能规划搜索" @click="featureQuery = ''; focusViewElement('roadmap-feature-search')">清空</button>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="roadmap-feature-count" class="page-search-count" aria-live="polite" aria-atomic="true">共 {{ filteredFeatures.length }} / {{ features.length }} 项功能规划</span>
+          <button v-if="(featureQuery || activeStatus !== 'all') && filteredFeatures.length" type="button" class="audit-reset px-3 py-1 rounded-lg border cursor-pointer" @click="resetAllFeatureFilters">重置筛选</button>
+        </div>
+      </div>
+
       <!-- 规划功能卡片流 -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
         <div
@@ -744,7 +757,7 @@
         >
           <div class="space-y-3">
             <!-- 顶部状态与标签 -->
-            <div class="flex items-center justify-between gap-2 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2 min-w-0">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="text-2xl shrink-0">{{ feature.icon }}</span>
                 <h3 class="text-base sm:text-lg font-bold text-white min-w-0 break-words">{{ feature.title }}</h3>
@@ -798,7 +811,7 @@
       </div>
       <div v-if="filteredFeatures.length === 0" role="status" class="audit-empty p-6 rounded-xl border border-dashed text-center space-y-3 text-sm">
         <p>当前筛选条件下没有功能规划</p>
-        <button type="button" class="audit-reset px-3 py-1.5 rounded-lg border cursor-pointer" @click="resetFeatureFilters">查看全部规划</button>
+        <button type="button" class="audit-reset px-3 py-1.5 rounded-lg border cursor-pointer" @click="featureQuery ? resetAllFeatureFilters() : resetFeatureFilters()">查看全部规划</button>
       </div>
     </div>
 
@@ -1359,7 +1372,7 @@
         </div>
 
         <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar" role="region" tabindex="0" aria-label="纪元演化 Godot 源码">
-          <pre><code>{{ currentEpochScriptCode }}</code></pre>
+          <pre class="page-inner-pre"><code>{{ currentEpochScriptCode }}</code></pre>
         </div>
       </div>
     </div>
@@ -1433,27 +1446,55 @@ function scheduleViewInterval(callback: () => void, delay: number, group: string
 }
 
 function focusViewElement(id: string) {
-  void auditNextTick(() => document.getElementById(id)?.focus())
+  void auditNextTick(() => { if (!viewDisposed) document.getElementById(id)?.focus() })
 }
 
-function writeViewClipboard(text: string): Promise<void> {
+async function writePageClipboard(text: string): Promise<boolean> {
+  if (viewDisposed) return false
+  const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
   try {
-    if (!navigator.clipboard || !navigator.clipboard.writeText) {
-      return Promise.reject(new Error('Clipboard unavailable'))
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text)
+      return true
     }
-    return navigator.clipboard.writeText(text)
-  } catch (error) {
-    return Promise.reject(error)
+  } catch {
+    // 继续尝试备用复制
+  }
+  if (viewDisposed) return false
+  const currentFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+  let ta: HTMLTextAreaElement | null = null
+  try {
+    ta = document.createElement('textarea')
+    ta.value = text
+    ta.setAttribute('readonly', '')
+    ta.setAttribute('aria-hidden', 'true')
+    ta.tabIndex = -1
+    ta.style.position = 'fixed'
+    ta.style.opacity = '0'
+    ta.style.pointerEvents = 'none'
+    document.body.appendChild(ta)
+    ta.select()
+    return document.execCommand('copy')
+  } catch {
+    return false
+  } finally {
+    ta?.remove()
+    const restore = currentFocus && currentFocus !== document.body && currentFocus.isConnected ? currentFocus : previousFocus
+    if (!viewDisposed && restore?.isConnected) restore.focus({ preventScroll: true })
   }
 }
-
-function copyViewText(text: string, success: string) {
-  void writeViewClipboard(text).then(() => {
-    if (!viewDisposed) message.success(success)
-  }).catch(() => {
-    if (!viewDisposed) message.error('复制失败，请手动选取复制')
+function copyViewText(text: string, success: string, onSuccess?: () => void) {
+  void writePageClipboard(text).then((ok) => {
+    if (viewDisposed) return
+    if (ok) {
+      onSuccess?.()
+      message.success(success)
+    } else {
+      message.error('复制失败，请手动选取复制')
+    }
   })
 }
+
 import '@/vble/styles/core-interactions.css'
 type Nc26Place = 'world' | 'north_cave' | 'north_cave_2' | 'north_cave_3' | 'wind_altar_in'
 interface Nc26Door { from: Nc26Place; label: string; to: Nc26Place; pos: string }
@@ -1979,10 +2020,28 @@ const features = ref<FeaturePlan[]>([
   }
 ])
 
+const featureQuery = ref('')
 const filteredFeatures = computed(() => {
-  if (activeStatus.value === 'all') return features.value
-  return features.value.filter(item => item.status === activeStatus.value)
+  const terms = featureQuery.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  return features.value.filter(item => {
+    if (activeStatus.value !== 'all' && item.status !== activeStatus.value) return false
+    if (!terms.length) return true
+    const text = [item.id, item.title, item.description, item.statusLabel, item.targetVersion, ...item.specs].join(' ').toLowerCase()
+    return terms.every(term => text.includes(term))
+  })
 })
+const onFeatureSearchKeydown = (event: KeyboardEvent) => {
+  if (isSearchEscape(event) && featureQuery.value) {
+    event.preventDefault()
+    event.stopPropagation()
+    featureQuery.value = ''
+  }
+}
+const resetAllFeatureFilters = () => {
+  featureQuery.value = ''
+  activeStatus.value = 'all'
+  focusViewElement('roadmap-feature-search')
+}
 
 const getStatusCount = (key: string) => {
   if (key === 'all') return features.value.length
@@ -2113,11 +2172,7 @@ const toggleProposalVote = (prop: CommunityProposal) => {
 
 const copyAllProposalsJson = () => {
   const json = JSON.stringify(communityProposals.value, null, 2)
-  writeViewClipboard(json).then(() => {
-    message.success('已将社区心愿提案列表复制到剪贴板！')
-  }).catch(() => {
-    message.error('复制失败，请手动选取复制')
-  })
+  copyViewText(json, '已将社区心愿提案列表复制到剪贴板！')
 }
 
 // Godot 4.x 代码展示
@@ -2249,11 +2304,7 @@ func _save_persisted_feature_flags() -> void:
 `
 
 const copyGdScript = () => {
-  writeViewClipboard(gdScriptCode).then(() => {
-    message.success('feature_pipeline_manager.gd 源码已复制到剪贴板！')
-  }).catch(() => {
-    message.error('复制失败，请手动选取复制')
-  })
+  copyViewText(gdScriptCode, 'feature_pipeline_manager.gd 源码已复制到剪贴板！')
 }
 
 // ==================== v2.2.310 跨纪元路线图工坊状态与方法 ====================
@@ -2708,11 +2759,7 @@ const currentRoadmapCode = computed(() => {
 })
 
 const copyActiveRoadmapCode = () => {
-  writeViewClipboard(currentRoadmapCode.value).then(() => {
-    message.success(`${activeRoadmapCodeTab.value}.gd 源码已复制到剪贴板！`)
-  }).catch(() => {
-    message.error('复制失败，请手动选取复制')
-  })
+  copyViewText(currentRoadmapCode.value, `${activeRoadmapCodeTab.value}.gd 源码已复制到剪贴板！`)
 }
 
 
@@ -2983,6 +3030,15 @@ const vol26RouteContracts = [
     windAltar: '(640,512)调查晶石台触发 draft1.ogg (-20dB, 最长2秒)；合法旧在场档在 closed gate 下仍可由南口返回大陆'
   }
 ]
+
+const isSearchEscape = (event: KeyboardEvent) => event.key === 'Escape' && !event.isComposing
+const onVol26SearchKeydown = (event: KeyboardEvent) => {
+  if (isSearchEscape(event) && vol26Filter.value) {
+    event.preventDefault()
+    event.stopPropagation()
+    vol26Filter.value = ''
+  }
+}
 
 const resetVol26Filter = () => {
   vol26Filter.value = ''
@@ -3461,6 +3517,71 @@ onUnmounted(() => {
 .roadmap-view .feature-card :deep(.n-tag.feature-status-badge .n-tag__content) {
   white-space: nowrap;
   overflow-wrap: normal;
+}
+
+.roadmap-view .page-search-input {
+  display: block; width: 100%; min-width: 0; min-height: 38px;
+  padding: 8px 12px; border: 1px solid #94a3b8; border-radius: 8px;
+  background-color: #0f172a; color: #f8fafc;
+  -webkit-text-fill-color: #f8fafc; font-size: 14px;
+}
+.roadmap-view .page-search-label, .roadmap-view .page-search-count {
+  color: #e2e8f0; -webkit-text-fill-color: #e2e8f0; font-size: 12px;
+}
+.roadmap-view .page-search-label { font-weight: 700; }
+.roadmap-view :is(input, textarea)::placeholder,
+.roadmap-view :deep(.n-input__placeholder) {
+  color: #cbd5e1 !important; -webkit-text-fill-color: #cbd5e1 !important; opacity: 1;
+}
+.roadmap-view :is(button:not(:disabled):not(.n-button--disabled), [role="button"]):hover {
+  outline: 1px dashed #67e8f9; outline-offset: -3px;
+}
+.roadmap-view :is(button:not(:disabled):not(.n-button--disabled), [role="button"]):active {
+  outline: 2px solid #fcd34d; outline-offset: -3px;
+}
+.roadmap-view :is(button, a[href], input, select, textarea, summary, [tabindex="0"], [role="button"]):focus-visible,
+.roadmap-view :deep(.n-button:focus-visible) {
+  outline: 2px solid #67e8f9; outline-offset: 2px;
+}
+.roadmap-view :is([role="region"], [role="tab"], [role="tabpanel"]):focus-visible { outline-offset: -2px; }
+.roadmap-view .n-button--disabled:hover { outline: none; }
+.roadmap-view a[href]:not(.n-button):hover { text-decoration: underline; text-underline-offset: 3px; }
+.roadmap-view :is(h1, h2, h3, h4) { overflow-wrap: anywhere; }
+.roadmap-view select { max-width: 100%; min-width: 0; box-sizing: border-box; }
+.roadmap-view pre.page-inner-pre { overflow: visible; max-width: 100%; }
+@media (prefers-color-scheme: light) {
+  .roadmap-view .page-search-input {
+    background-color: #ffffff; border-color: #475569;
+    color: #0f172a !important; -webkit-text-fill-color: #0f172a !important;
+  }
+  .roadmap-view .page-search-label, .roadmap-view .page-search-count {
+    color: #1e293b !important; -webkit-text-fill-color: #1e293b !important;
+  }
+  .roadmap-view :is(input, textarea)::placeholder,
+  .roadmap-view :deep(.n-input__placeholder) {
+    color: #475569 !important; -webkit-text-fill-color: #475569 !important;
+  }
+  .roadmap-view :is(button:not(:disabled):not(.n-button--disabled), [role="button"]):hover { outline-color: #1d4ed8; }
+  .roadmap-view :is(button:not(:disabled):not(.n-button--disabled), [role="button"]):active { outline-color: #9a3412; }
+  .roadmap-view :is(button, a[href], input, select, textarea, summary, [tabindex="0"], [role="button"]):focus-visible,
+  .roadmap-view :deep(.n-button:focus-visible) { outline-color: #1d4ed8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roadmap-view, .roadmap-view *, .roadmap-view :deep(*) {
+    animation: none !important; transition: none !important; scroll-behavior: auto !important;
+  }
+}
+
+.roadmap-view .rounded-full { max-width: 100%; }
+.roadmap-view code:not(pre code) { overflow-wrap: anywhere; }
+.roadmap-view .audit-main-tabs {
+  padding: 4px;
+  scroll-padding-inline: 4px;
+}
+@media (max-width: 639px) {
+  .roadmap-view :deep(.roadmap-vol26-search.n-input) {
+    width: 100%;
+  }
 }
 </style>
 

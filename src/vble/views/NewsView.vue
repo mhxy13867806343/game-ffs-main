@@ -17,11 +17,11 @@
           <span v-else class="text-cyan-400 font-medium">资讯中心</span>
           <template v-if="currentArticle">
             <span>/</span>
-            <span class="text-cyan-400 truncate max-w-xs">{{ currentArticle.typeLabel }}</span>
+            <span class="text-cyan-400 break-words min-w-0 max-w-full">{{ currentArticle.typeLabel }}</span>
           </template>
           <template v-else-if="missingArticleId">
             <span>/</span>
-            <span class="text-amber-300 truncate max-w-xs">未找到档案</span>
+            <span class="text-amber-300 break-words min-w-0 max-w-full">未找到档案</span>
           </template>
         </div>
         <div class="flex flex-wrap items-center gap-2 mb-1">
@@ -192,7 +192,7 @@
             {{ currentArticle.title }}
           </h1>
 
-          <div class="flex items-center gap-3 text-xs text-gray-400 pt-1">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-400 pt-1">
             <span>发布作者: <strong class="text-amber-300 font-semibold">{{ currentArticle.author }}</strong></span>
             <span>•</span>
             <span>单机运行环境: <span class="text-cyan-400 font-mono font-semibold">Godot 4.6 Offline</span></span>
@@ -259,12 +259,12 @@
             @keydown.space.prevent
             @keyup.space.prevent="selectArticle(rel.id, $event)"
           >
-            <div class="overflow-hidden">
-              <div class="flex items-center gap-2 mb-1">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
                 <n-tag size="tiny" :type="rel.tagType">{{ rel.typeLabel }}</n-tag>
                 <span class="text-[11px] text-gray-400 font-mono">{{ rel.date }}</span>
               </div>
-              <div class="text-xs sm:text-sm font-semibold text-gray-200 group-hover:text-cyan-300 truncate">
+              <div class="text-xs sm:text-sm font-semibold text-gray-200 group-hover:text-cyan-300 break-words">
                 {{ rel.title }}
               </div>
             </div>
@@ -279,7 +279,7 @@
       <!-- 顶部过滤控制器：高对比度分类标签栏 + 搜索框 -->
       <div class="bg-[#121626]/90 border border-slate-700/60 rounded-2xl p-3 sm:p-4 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-3">
         <!-- 分类切换标签栏 -->
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-1.5 md:pb-0 scrollbar-none">
+        <div class="news-category-filters flex flex-wrap items-center gap-1.5 min-w-0 md:flex-1" role="group" aria-label="按资讯分类筛选">
           <button
             v-for="cat in categoryList"
             :key="cat.id"
@@ -302,20 +302,25 @@
         </div>
 
         <!-- 关键词搜索输入框 -->
-        <div class="w-full md:w-64">
+        <div class="w-full md:w-64 md:shrink-0">
           <n-input
             v-model:value="searchKeyword"
             placeholder="搜索资讯标题、攻略关键词..."
             clearable
             size="small"
             round
-            :input-props="{ id: 'news-search', name: 'news-search', 'aria-label': '搜索资讯标题、攻略关键词' }"
+            :input-props="{ id: 'news-search', name: 'news-search', 'aria-label': '搜索资讯标题、攻略关键词', 'aria-describedby': 'news-search-count', onKeydown: onNewsSearchKeydown }"
           >
             <template #prefix>
-              <span class="text-gray-400">🔍</span>
+              <span class="text-gray-400" aria-hidden="true">🔍</span>
             </template>
           </n-input>
         </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <p id="news-search-count" class="page-search-count" aria-live="polite" aria-atomic="true">共 {{ filteredArticleList.length }} / {{ homeNewsList.length }} 篇单机档案<span v-if="filteredArticleList.length">，当前第 {{ currentPage }} / {{ newsPageCount }} 页</span></p>
+        <button v-if="(searchKeyword || activeCategory !== 'all') && filteredArticleList.length" type="button" class="news-reset-search px-3 py-1 rounded-lg border text-xs font-bold cursor-pointer" @click="resetNewsSearch">重置筛选</button>
       </div>
 
       <!-- 热门精选大横幅 (全部标签且第一页时展示) -->
@@ -332,8 +337,8 @@
         @keyup.space.prevent="selectArticle(featuredArticle.id, $event)"
       >
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div class="space-y-2">
-            <div class="flex items-center gap-2">
+          <div class="space-y-2 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
               <n-tag type="error" size="small" round strong>精选头条</n-tag>
               <n-tag :type="featuredArticle.tagType" size="small" round>{{ featuredArticle.typeLabel }}</n-tag>
               <span class="text-xs text-amber-300 font-mono">{{ featuredArticle.date }}</span>
@@ -342,7 +347,7 @@
             <h2 class="text-base sm:text-xl font-bold text-white group-hover:text-amber-300 transition-colors">
               {{ featuredArticle.title }}
             </h2>
-            <p class="text-xs sm:text-sm text-gray-300 line-clamp-2 max-w-3xl">
+            <p class="text-xs sm:text-sm text-gray-300 break-words max-w-3xl">
               {{ featuredArticle.summary }}
             </p>
           </div>
@@ -369,8 +374,8 @@
             @keydown.space.prevent
             @keyup.space.prevent="selectArticle(item.id, $event)"
           >
-            <div class="space-y-1.5 overflow-hidden flex-1">
-              <div class="flex items-center gap-2">
+            <div class="space-y-1.5 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
                 <n-tag size="tiny" :type="item.tagType" round strong>{{ item.typeLabel }}</n-tag>
                 <span v-if="item.isHot" class="px-1.5 py-0.2 rounded bg-red-950/80 text-red-400 border border-red-800 text-[10px] font-bold">
                   HOT
@@ -382,7 +387,7 @@
               <h3 class="text-sm sm:text-base font-bold text-gray-100 group-hover:text-cyan-300 transition-colors">
                 {{ item.title }}
               </h3>
-              <p class="text-xs text-gray-400 line-clamp-1">
+              <p class="text-xs text-gray-400 break-words leading-relaxed">
                 {{ item.summary }}
               </p>
             </div>
@@ -400,7 +405,7 @@
         </div>
 
         <!-- Naive UI 精美分页器 -->
-        <div v-if="filteredArticleList.length > pageSize" class="flex justify-center items-center py-5 border-t border-slate-800/80" @click.capture="captureSimplePaginationActivation" @click="preserveSimplePaginationFocus">
+        <div v-if="filteredArticleList.length > pageSize" role="navigation" aria-label="资讯列表分页" class="flex justify-center items-center py-5 border-t border-slate-800/80" @click.capture="captureSimplePaginationActivation" @click="preserveSimplePaginationFocus">
           <n-pagination
             id="news-pagination"
             name="news-pagination"
@@ -442,21 +447,22 @@
       <!-- 无搜索结果兜底 -->
       <div
         v-else
-        class="p-12 text-center rounded-2xl bg-[#121626]/60 border border-slate-800 space-y-3"
+        role="status"
+        class="p-6 sm:p-12 text-center rounded-2xl bg-[#121626]/60 border border-slate-800 space-y-3"
       >
         <span class="text-4xl block">🔍</span>
         <h4 class="text-base font-bold text-gray-300">暂未搜索到符合条件的单机档案</h4>
         <p class="text-xs text-gray-500 max-w-sm mx-auto">
           请尝试更换搜索关键词，或切换至「全部」分类浏览全量档案。
         </p>
-        <n-button size="small" type="primary" secondary @click="resetFilters">
+        <n-button size="small" type="primary" secondary @click="resetNewsSearch">
           重置筛选条件
         </n-button>
       </div>
     </div>
 
     <!-- 模式 B2：运营事件与大版本雷达沙盘 -->
-    <div id="news-mode-panel-event_radar" role="tabpanel" aria-labelledby="news-mode-tab-event_radar" v-else-if="activeMode === 'event_radar'" class="space-y-6">
+    <div id="news-mode-panel-event_radar" role="tabpanel" tabindex="0" aria-labelledby="news-mode-tab-event_radar" v-else-if="activeMode === 'event_radar'" class="space-y-6">
       <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
@@ -499,7 +505,7 @@
 
             <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs">
               <span class="text-gray-500">开放场景: <strong class="text-gray-300">{{ evt.map }}</strong></span>
-              <n-button size="tiny" round :type="evt.status === 'active' ? 'warning' : 'default'" secondary @click="toggleEventReminder(evt)">
+              <n-button size="tiny" round :type="evt.status === 'active' ? 'warning' : 'default'" secondary @click="toggleEventReminder(evt)" :aria-pressed="!!evt.reminded" :aria-label="(evt.reminded ? '取消提醒：' : '预约通知：') + evt.title">
                 {{ evt.reminded ? '🔔 已提醒' : '🔕 预约通知' }}
               </n-button>
             </div>
@@ -509,7 +515,7 @@
     </div>
 
     <!-- 模式 B3：官方开发问答与玩家留言板 -->
-    <div id="news-mode-panel-community_qa" role="tabpanel" aria-labelledby="news-mode-tab-community_qa" v-else-if="activeMode === 'community_qa'" class="space-y-6">
+    <div id="news-mode-panel-community_qa" role="tabpanel" tabindex="0" aria-labelledby="news-mode-tab-community_qa" v-else-if="activeMode === 'community_qa'" class="space-y-6">
       <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
@@ -585,19 +591,19 @@
 
           <!-- 热门问答展示列表 -->
           <div class="lg:col-span-2 space-y-3">
-            <div class="flex items-center justify-between text-xs font-bold text-gray-300">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-gray-300">
               <span>🔥 官方认证问答与热心玩家留言 (按点赞排序)</span>
               <span class="text-gray-500 font-normal">累计 {{ qaList.length }} 条记录</span>
             </div>
 
-            <div class="space-y-3 max-h-[520px] overflow-y-auto pr-1">
+            <div class="space-y-3 max-h-[520px] overflow-y-auto pr-1" role="region" tabindex="0" aria-label="官方问答与玩家留言">
               <div
                 v-for="qa in sortedQaList"
                 :key="qa.id"
                 class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-slate-700 transition-all space-y-2.5"
               >
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2 min-w-0">
                     <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-900 text-amber-300 border border-slate-800">
                       {{ qa.category }}
                     </span>
@@ -622,7 +628,7 @@
                     round
                     :type="qa.voted ? 'warning' : 'default'"
                     :secondary="!qa.voted"
-                    @click="toggleQaVote(qa)"
+                    @click="toggleQaVote(qa)" :aria-pressed="!!qa.voted" :aria-label="'觉得有用：' + qa.title"
                   >
                     <span>{{ qa.voted ? '❤️ 已赞' : '🤍 有用' }} ({{ qa.votes }})</span>
                   </n-button>
@@ -635,7 +641,7 @@
     </div>
 
     <!-- 模式 B5：版本热更补丁清单与单机存档无损迁徙沙盘 -->
-    <div id="news-mode-panel-patch_manifest" role="tabpanel" aria-labelledby="news-mode-tab-patch_manifest" v-else-if="activeMode === 'patch_manifest'" class="space-y-6">
+    <div id="news-mode-panel-patch_manifest" role="tabpanel" tabindex="0" aria-labelledby="news-mode-tab-patch_manifest" v-else-if="activeMode === 'patch_manifest'" class="space-y-6">
       <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-[#12162a] via-[#101426] to-[#0c1020] border border-cyan-500/40 shadow-2xl space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
           <div>
@@ -679,7 +685,7 @@
                   <span class="font-mono font-bold text-amber-300 text-xs">{{ patch.version }}</span>
                   <n-tag size="tiny" :type="patch.tagType">{{ patch.targetModule }}</n-tag>
                 </div>
-                <div class="text-xs font-bold text-white truncate">{{ patch.title }}</div>
+                <div class="text-xs font-bold text-white break-words">{{ patch.title }}</div>
                 <div class="text-[10px] text-gray-400 leading-snug">{{ patch.featureSummary }}</div>
               </div>
 
@@ -690,7 +696,7 @@
                 </div>
                 <div class="flex justify-between text-gray-500">
                   <span>安全哈希:</span>
-                  <span class="text-cyan-400 truncate max-w-[120px]">{{ patch.hash }}</span>
+                  <span class="text-cyan-400 min-w-0 max-w-full break-all text-right">{{ patch.hash }}</span>
                 </div>
               </div>
             </div>
@@ -712,7 +718,7 @@
                 <select
                   id="news-save-origin"
                   name="news-save-origin"
-                  v-model="sourceSaveVersion"
+                  v-model="sourceSaveVersion" :disabled="isMigrating"
                   class="w-full bg-slate-950 border border-slate-700 text-xs text-gray-200 rounded-lg p-2 focus:border-amber-400 focus:outline-none"
                   @change="handleSourceVersionChange"
                 >
@@ -799,7 +805,7 @@
           <div class="p-5 rounded-xl bg-slate-950 border border-slate-800 flex flex-col justify-between space-y-3">
             <div class="space-y-2">
               <span class="text-xs font-bold text-gray-400 block">实时迁徙审计流水 (Audit Log):</span>
-              <div class="p-3 rounded-lg bg-slate-900/80 border border-slate-800 text-xs font-mono space-y-1.5 h-44 overflow-y-auto leading-relaxed">
+              <div class="p-3 rounded-lg bg-slate-900/80 border border-slate-800 text-xs font-mono space-y-1.5 h-44 overflow-y-auto leading-relaxed break-words" role="region" tabindex="0" aria-label="实时迁徙审计流水">
                 <div v-for="(log, idx) in migrationLogs" :key="idx" class="text-gray-300 text-[11px]">
                   {{ log }}
                 </div>
@@ -816,7 +822,7 @@
     </div>
 
     <!-- 模式 B5：全域编年史与世界线演化沙盘 (World Chronicle & Timeline Evolution Studio) -->
-    <div id="news-mode-panel-chronicle_evolution" role="tabpanel" aria-labelledby="news-mode-tab-chronicle_evolution" v-if="activeMode === 'chronicle_evolution'" class="space-y-6">
+    <div id="news-mode-panel-chronicle_evolution" role="tabpanel" tabindex="0" aria-labelledby="news-mode-tab-chronicle_evolution" v-if="activeMode === 'chronicle_evolution'" class="space-y-6">
       <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#1c1208] via-[#121626] to-[#0a0f1d] border border-amber-500/40 shadow-[0_0_35px_rgba(245,158,11,0.22)] space-y-6">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-amber-950 pb-5">
           <div>
@@ -861,7 +867,7 @@
               </div>
 
               <!-- 分支切换按键 -->
-              <div class="grid grid-cols-2 gap-2">
+              <div class="news-worldline-grid grid grid-cols-1 sm:grid-cols-2 gap-2" role="group" aria-label="时空世界线分支">
                 <button
                   v-for="wl in worldlinesList"
                   :key="wl.id"
@@ -870,11 +876,11 @@
                   :class="selectedWorldlineId === wl.id
                     ? 'bg-amber-950/70 border-amber-400 text-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.3)]'
                     : 'bg-slate-950 border-slate-800 text-gray-400 hover:border-slate-700'"
-                  @click="selectWorldline(wl.id)"
+                  @click="selectWorldline(wl.id)" :aria-pressed="selectedWorldlineId === wl.id"
                 >
-                  <div class="text-xs font-bold truncate flex items-center gap-1">
-                    <span>{{ wl.icon }}</span>
-                    <span>{{ wl.name }}</span>
+                  <div class="text-xs font-bold flex items-start gap-1">
+                    <span class="shrink-0" aria-hidden="true">{{ wl.icon }}</span>
+                    <span class="min-w-0 break-words">{{ wl.name }}</span>
                   </div>
                   <div class="text-[10px] text-gray-400 font-mono mt-0.5">{{ wl.epochRange }}</div>
                 </button>
@@ -969,7 +975,7 @@
               </div>
 
               <!-- 里程碑事件清单 -->
-              <div class="space-y-2 max-h-56 overflow-y-auto pr-1">
+              <div class="space-y-2 max-h-56 overflow-y-auto pr-1" role="region" tabindex="0" aria-label="世界线里程碑事件">
                 <div
                   v-for="ev in timelineMilestonesList"
                   :key="ev.id"
@@ -984,7 +990,7 @@
               </div>
 
               <!-- 实时演化记录 -->
-              <div class="p-2 rounded bg-slate-950 border border-slate-800 text-[10px] space-y-1 max-h-20 overflow-y-auto font-mono text-gray-400">
+              <div class="p-2 rounded bg-slate-950 border border-slate-800 text-[10px] space-y-1 max-h-20 overflow-y-auto font-mono text-gray-400" role="region" tabindex="0" aria-label="实时演化记录">
                 <div v-for="(log, idx) in evolutionLogs" :key="idx" class="flex items-start gap-1">
                   <span class="text-amber-400 shrink-0">•</span>
                   <span>{{ log }}</span>
@@ -1001,7 +1007,7 @@
     </div>
 
     <!-- 模式 B5：全域时空战报广播与去中心化公告签名工坊 -->
-    <div id="news-mode-panel-broadcast_studio" role="tabpanel" aria-labelledby="news-mode-tab-broadcast_studio" v-if="activeMode === 'broadcast_studio'" class="space-y-6">
+    <div id="news-mode-panel-broadcast_studio" role="tabpanel" tabindex="0" aria-labelledby="news-mode-tab-broadcast_studio" v-if="activeMode === 'broadcast_studio'" class="space-y-6">
       <div class="p-6 sm:p-8 rounded-2xl bg-[#0b1020]/95 border border-cyan-500/30 space-y-6 shadow-[0_0_35px_rgba(6,182,212,0.18)] relative overflow-hidden">
         <div class="absolute -right-20 -top-20 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -1022,7 +1028,7 @@
             </p>
           </div>
 
-          <div class="flex items-center gap-2 shrink-0">
+          <div class="flex flex-wrap items-center gap-2 min-w-0 max-w-full lg:shrink-0">
             <n-button
               type="primary"
               size="small"
@@ -1048,7 +1054,7 @@
         </div>
 
         <!-- 频道预设 Channels -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" role="group" aria-label="广播频道预设">
           <div
             v-for="ch in broadcastChannels"
             :key="ch.id"
@@ -1056,7 +1062,7 @@
             :class="selectedBroadcastChannelId === ch.id
               ? 'bg-cyan-950/40 border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.25)]'
               : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'"
-            @click="applyBroadcastChannel(ch.id)"
+            @click="applyBroadcastChannel(ch.id)" role="button" tabindex="0" :aria-pressed="selectedBroadcastChannelId === ch.id" @keydown="onNewsCardKeydown"
           >
             <div>
               <div class="flex items-center justify-between mb-1.5">
@@ -1066,7 +1072,7 @@
                 </span>
               </div>
               <div class="font-bold text-xs text-gray-200">{{ ch.name }}</div>
-              <div class="text-[10px] text-gray-400 mt-0.5 line-clamp-1">{{ ch.summary }}</div>
+              <div class="text-[10px] text-gray-400 mt-0.5 break-words">{{ ch.summary }}</div>
             </div>
             <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px]">
               <span class="text-gray-400">发射功率:</span>
@@ -1149,7 +1155,7 @@
               </div>
               <div class="p-3 rounded-lg bg-slate-950/70 border border-slate-800">
                 <div class="text-[10px] text-gray-400">综合网络评级</div>
-                <div class="font-mono text-purple-400 font-bold text-xs mt-0.5 truncate">{{ broadcastMetrics.rating }}</div>
+                <div class="font-mono text-purple-400 font-bold text-xs mt-0.5 break-words">{{ broadcastMetrics.rating }}</div>
                 <div class="text-[9px] text-gray-500 mt-0.5">全域去中心化</div>
               </div>
             </div>
@@ -1162,7 +1168,7 @@
                 </span>
                 <span class="text-[10px] text-gray-500">拓扑同步: 实时同步</span>
               </div>
-              <div class="space-y-1 text-[11px] text-gray-300 max-h-28 overflow-y-auto custom-scrollbar">
+              <div class="space-y-1 text-[11px] text-gray-300 max-h-28 overflow-y-auto custom-scrollbar" role="region" tabindex="0" aria-label="战报广播分发与验签日志">
                 <div v-for="(log, idx) in broadcastSimulationLogs" :key="idx" class="flex items-start gap-1.5">
                   <span class="news-log-prefix text-cyan-500 select-none" aria-hidden="true">&gt;</span>
                   <span :class="log.includes('完成') || log.includes('成功') ? 'text-emerald-400' : 'text-gray-300'">{{ log }}</span>
@@ -1252,7 +1258,7 @@
     </div>
 
     <!-- 模式 B6：Godot 4.x 引擎广播分发系统源码 -->
-    <div id="news-mode-panel-engine_code" role="tabpanel" aria-labelledby="news-mode-tab-engine_code" v-if="activeMode === 'engine_code'" class="space-y-4">
+    <div id="news-mode-panel-engine_code" role="tabpanel" tabindex="0" aria-labelledby="news-mode-tab-engine_code" v-if="activeMode === 'engine_code'" class="space-y-4">
       <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div class="flex flex-wrap items-center gap-3">
@@ -1262,12 +1268,12 @@
               </span>
               <h3 class="text-base font-bold text-white">官方离线广播与编年史演化架构源码</h3>
             </div>
-            <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800 flex-wrap">
+            <div class="news-engine-tabs flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800 flex-wrap min-w-0 max-w-full" role="tablist" aria-label="离线广播与编年史源码切换" @keydown="onNewsTabKeydown">
               <button
                 type="button"
                 class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
                 :class="activeCodeTab === 'bulletin' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
-                @click="activeCodeTab = 'bulletin'"
+                @click="activeCodeTab = 'bulletin'" role="tab" id="news-engine-tab-bulletin" aria-controls="news-engine-code-panel" :aria-selected="activeCodeTab === 'bulletin'" :tabindex="activeCodeTab === 'bulletin' ? 0 : -1"
               >
                 game_event_bulletin_manager.gd
               </button>
@@ -1275,7 +1281,7 @@
                 type="button"
                 class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
                 :class="activeCodeTab === 'patch' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
-                @click="activeCodeTab = 'patch'"
+                @click="activeCodeTab = 'patch'" role="tab" id="news-engine-tab-patch" aria-controls="news-engine-code-panel" :aria-selected="activeCodeTab === 'patch'" :tabindex="activeCodeTab === 'patch' ? 0 : -1"
               >
                 save_migration_patch_resolver.gd
               </button>
@@ -1283,7 +1289,7 @@
                 type="button"
                 class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
                 :class="activeCodeTab === 'chronicle' ? 'bg-purple-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
-                @click="activeCodeTab = 'chronicle'"
+                @click="activeCodeTab = 'chronicle'" role="tab" id="news-engine-tab-chronicle" aria-controls="news-engine-code-panel" :aria-selected="activeCodeTab === 'chronicle'" :tabindex="activeCodeTab === 'chronicle' ? 0 : -1"
               >
                 world_chronicle_evolution_simulator.gd
               </button>
@@ -1291,7 +1297,7 @@
                 type="button"
                 class="px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer"
                 :class="activeCodeTab === 'broadcast' ? 'bg-emerald-500 text-slate-950 font-bold' : 'text-gray-400 hover:text-white'"
-                @click="activeCodeTab = 'broadcast'"
+                @click="activeCodeTab = 'broadcast'" role="tab" id="news-engine-tab-broadcast" aria-controls="news-engine-code-panel" :aria-selected="activeCodeTab === 'broadcast'" :tabindex="activeCodeTab === 'broadcast' ? 0 : -1"
               >
                 spatiotemporal_broadcast_engine.gd
               </button>
@@ -1303,7 +1309,7 @@
           </n-button>
         </div>
 
-        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-[550px]">{{ activeCodeTab === 'bulletin' ? gdScriptCode : activeCodeTab === 'patch' ? gdSaveMigrationCode : activeCodeTab === 'chronicle' ? gdChronicleCode : gdBroadcastCode }}</pre>
+        <pre id="news-engine-code-panel" role="tabpanel" :aria-labelledby="'news-engine-tab-' + activeCodeTab" tabindex="0" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-[550px]">{{ activeCodeTab === 'bulletin' ? gdScriptCode : activeCodeTab === 'patch' ? gdSaveMigrationCode : activeCodeTab === 'chronicle' ? gdChronicleCode : gdBroadcastCode }}</pre>
       </div>
     </div>
 
@@ -1343,7 +1349,7 @@
         <div
           v-for="archetype in newsArchetypes"
           :key="archetype.id"
-          @click="selectNewsArchetype(archetype)"
+          @click="selectNewsArchetype(archetype)" role="button" tabindex="0" :aria-pressed="selectedNewsArchetype.id === archetype.id" @keydown="onNewsCardKeydown"
           :class="[
             'p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden',
             selectedNewsArchetype.id === archetype.id
@@ -1473,7 +1479,7 @@
           border-radius="4px"
         />
 
-        <div class="h-32 bg-slate-900/90 rounded-lg p-3 font-mono text-xs overflow-y-auto space-y-1 text-gray-300 border border-slate-800/80">
+        <div class="h-32 bg-slate-900/90 rounded-lg p-3 font-mono text-xs overflow-y-auto space-y-1 text-gray-300 border border-slate-800/80" role="region" tabindex="0" aria-label="时空联播运行日志">
           <div v-for="(log, idx) in newsLogs" :key="idx" class="flex items-start gap-2">
             <span class="text-gray-500 shrink-0">[{{ log.time }}]</span>
             <span :class="log.color">{{ log.text }}</span>
@@ -1507,6 +1513,7 @@
             </p>
           </div>
           <div class="src-tabs-row src-btn-tabs flex items-center gap-2">
+            <div class="src-tabs-strip news-code-tabs flex flex-wrap items-center gap-2 min-w-0 max-w-full" role="tablist" aria-label="时空联播源码切换" @keydown="onNewsTabKeydown">
             <n-button
               v-for="codeTab in newsCodeTabs"
               :key="codeTab.id"
@@ -1514,17 +1521,18 @@
               round
               :type="activeNewsCodeTab === codeTab.id ? 'info' : 'default'"
               :secondary="activeNewsCodeTab !== codeTab.id"
-              @click="activeNewsCodeTab = codeTab.id"
+              @click="activeNewsCodeTab = codeTab.id" role="tab" :id="'news-broadcast-code-tab-' + codeTab.id" aria-controls="news-broadcast-code-panel" :aria-selected="activeNewsCodeTab === codeTab.id" :tabindex="activeNewsCodeTab === codeTab.id ? 0 : -1"
             >
               {{ codeTab.name }}
             </n-button>
+            </div>
             <n-button size="tiny" round secondary type="info" @click="copyActiveNewsCode">
               <template #icon><span>📋</span></template>
               复制代码
             </n-button>
           </div>
         </div>
-        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-emerald-300 overflow-x-auto leading-relaxed max-h-[420px]">{{ currentNewsCode }}</pre>
+        <pre id="news-broadcast-code-panel" role="tabpanel" :aria-labelledby="'news-broadcast-code-tab-' + activeNewsCodeTab" tabindex="0" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-emerald-300 overflow-x-auto leading-relaxed max-h-[420px]">{{ currentNewsCode }}</pre>
       </div>
     </div>
 
@@ -1580,7 +1588,7 @@
           :key="arch.id"
           class="p-4 rounded-xl border transition-all cursor-pointer relative"
           :class="selectedEventArchetypeId === arch.id ? 'bg-emerald-950/40 border-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.3)]' : 'bg-slate-800/40 border-slate-700/60 hover:border-emerald-500/40'"
-          @click="selectEventArchetype(arch.id)"
+          @click="selectEventArchetype(arch.id)" role="button" tabindex="0" :aria-pressed="selectedEventArchetypeId === arch.id" @keydown="onNewsCardKeydown"
         >
           <div class="flex items-center justify-between mb-2">
             <span class="text-2xl">{{ arch.icon }}</span>
@@ -1712,7 +1720,7 @@
             <n-tag size="small" type="success" round>res://scripts/network/operations/</n-tag>
           </div>
           <div class="src-tabs-row flex items-center gap-2">
-            <n-radio-group class="src-tabs-strip" v-model:value="activeOperationsScriptTab" size="small" id="news-operations-script-tab" name="news-operations-script-tab" v-control-id aria-label="运营引擎源码页签">
+            <n-radio-group class="src-tabs-strip" v-model:value="activeOperationsScriptTab" size="small" id="news-operations-script-tab" name="news-operations-script-tab" v-control-id role="radiogroup" aria-label="运营引擎源码页签">
               <n-radio-button value="calendar_manager">活动历法调度器</n-radio-button>
               <n-radio-button value="welfare_validator">福利兑换校验器</n-radio-button>
               <n-radio-button value="anti_sybil">女巫防刷守卫</n-radio-button>
@@ -1723,8 +1731,8 @@
           </div>
         </div>
 
-        <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
-          <pre><code>{{ currentOperationsScriptCode }}</code></pre>
+        <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar" role="region" tabindex="0" aria-label="运营引擎 Godot 源码">
+          <pre class="page-inner-pre"><code>{{ currentOperationsScriptCode }}</code></pre>
         </div>
       </div>
     </div>
@@ -1968,15 +1976,81 @@ const resetFilters = () => {
   searchKeyword.value = ''
   resetPage()
 }
+const newsPageCount = computed(() => Math.max(1, Math.ceil(filteredArticleList.value.length / pageSize.value)))
+const resetNewsSearch = () => {
+  resetFilters()
+  void nextTick(() => {
+    if (!newsDisposed) document.getElementById('news-search')?.focus({ preventScroll: true })
+  })
+}
+const onNewsSearchKeydown = (event: KeyboardEvent) => {
+  if (event.key === 'Escape' && !event.isComposing && searchKeyword.value) {
+    event.preventDefault()
+    event.stopPropagation()
+    searchKeyword.value = ''
+  }
+}
+const onNewsCardKeydown = (event: KeyboardEvent) => {
+  if (event.target !== event.currentTarget) return
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault()
+    if (!event.repeat) (event.currentTarget as HTMLElement).click()
+  }
+}
+
+
+async function writePageClipboard(text: string): Promise<boolean> {
+  if (newsDisposed) return false
+  const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text)
+      return true
+    }
+  } catch {
+    // 继续尝试备用复制
+  }
+  if (newsDisposed) return false
+  const currentFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+  let ta: HTMLTextAreaElement | null = null
+  try {
+    ta = document.createElement('textarea')
+    ta.value = text
+    ta.setAttribute('readonly', '')
+    ta.setAttribute('aria-hidden', 'true')
+    ta.tabIndex = -1
+    ta.style.position = 'fixed'
+    ta.style.opacity = '0'
+    ta.style.pointerEvents = 'none'
+    document.body.appendChild(ta)
+    ta.select()
+    return document.execCommand('copy')
+  } catch {
+    return false
+  } finally {
+    ta?.remove()
+    const restore = currentFocus && currentFocus !== document.body && currentFocus.isConnected ? currentFocus : previousFocus
+    if (!newsDisposed && restore?.isConnected) restore.focus({ preventScroll: true })
+  }
+}
+function copyPageText(text: string, success: string, onSuccess?: () => void) {
+  void writePageClipboard(text).then((ok) => {
+    if (newsDisposed) return
+    if (ok) {
+      onSuccess?.()
+      message.success(success)
+    } else {
+      message.error('复制失败，请手动选取复制')
+    }
+  })
+}
 
 const copyArticleLink = () => {
   const id = currentArticle.value?.id
   const href = id
     ? `${window.location.origin}${window.location.pathname}${window.location.search}#/vble/news/${id}`
     : window.location.href
-  navigator.clipboard.writeText(href).then(() => {
-    message.success('文章链接已复制到剪贴板！')
-  })
+  copyPageText(href, '文章链接已复制到剪贴板！')
 }
 
 // 离线单机周期活动
@@ -2144,9 +2218,7 @@ const toggleQaVote = (qa: CommunityQa) => {
 
 const copyAllQaText = () => {
   const text = qaList.value.map(q => `【${q.category}】${q.title}\n问: ${q.content}\n答: ${q.officialAnswer || '暂无解答'}\n`).join('\n---\n')
-  navigator.clipboard.writeText(text).then(() => {
-    message.success('已导出全部问答文本到剪贴板！')
-  })
+  copyPageText(text, '已导出全部问答文本到剪贴板！')
 }
 
 // ================= 模式 B5: 版本热更补丁与单机存档无损迁徙系统 =================
@@ -2246,12 +2318,14 @@ const migrationLogs = ref<string[]>([
 ])
 const activeCodeTab = ref<'bulletin' | 'patch' | 'chronicle' | 'broadcast'>('broadcast')
 const copiedCode = ref(false)
+let copiedCodeTimer: ReturnType<typeof setTimeout> | undefined
 let migrationTimer: ReturnType<typeof setInterval> | null = null
 
 // 离开页面时统一清理本页启动的定时器，避免卸载后继续改写状态或弹出提示
 const newsTimers = new Set<ReturnType<typeof setTimeout>>()
 let newsDisposed = false
 function newsTimeout(callback: () => void, delay: number) {
+  if (newsDisposed) return
   const id = setTimeout(() => {
     newsTimers.delete(id)
     if (!newsDisposed) callback()
@@ -2294,7 +2368,7 @@ function onNewsTabKeydown(event: KeyboardEvent) {
   event.preventDefault()
   tabs[next].click()
   tabs[next].focus()
-  void nextTick(() => tabs[next]?.focus())
+  void nextTick(() => { if (!newsDisposed && tabs[next]?.isConnected) tabs[next].focus() })
 }
 
 onBeforeUnmount(() => {
@@ -2387,12 +2461,7 @@ const exportPatchAuditCert = () => {
 
   const report = lines.join('\n')
 
-  try {
-    navigator.clipboard.writeText(report)
-    message.success('已复制《版本热更补丁与单机存档迁徙审计证书》至剪贴板！')
-  } catch {
-    // ignore
-  }
+  copyPageText(report, '已复制《版本热更补丁与单机存档迁徙审计证书》至剪贴板！')
 
   const blob = new Blob([report], { type: 'text/plain;charset=utf-8' })
   const url = URL.createObjectURL(blob)
@@ -2537,11 +2606,15 @@ const copyGdScript = () => {
     code = gdBroadcastCode
     filename = 'spatiotemporal_broadcast_engine.gd'
   }
-  navigator.clipboard.writeText(code).then(() => {
+  copyPageText(code, `${filename} 源码已复制到剪贴板！`, () => {
+    if (copiedCodeTimer) {
+      clearTimeout(copiedCodeTimer)
+      newsTimers.delete(copiedCodeTimer)
+    }
     copiedCode.value = true
-    message.success(`${filename} 源码已复制到剪贴板！`)
-    newsTimeout(() => {
+    copiedCodeTimer = newsTimeout(() => {
       copiedCode.value = false
+      copiedCodeTimer = undefined
     }, 3000)
   })
 }
@@ -2986,9 +3059,8 @@ const exportBroadcastCertificate = () => {
 
   const certContent = certLines.join('\n')
 
-  if (navigator && navigator.clipboard) {
-    navigator.clipboard.writeText(certContent).catch(() => {})
-  }
+  const copied = writePageClipboard(certContent)
+  let downloaded = false
 
   try {
     const blob = new Blob([certContent], { type: 'text/plain;charset=utf-8' })
@@ -3000,11 +3072,18 @@ const exportBroadcastCertificate = () => {
     a.click()
     document.body.removeChild(a)
     URL.revokeObjectURL(url)
+    downloaded = true
   } catch (err) {
     console.error('File download fallback error:', err)
   }
 
-  message.success('时空战报广播签名方案书已导出并同步至剪贴板！')
+  void copied.then((ok) => {
+    if (newsDisposed) return
+    if (downloaded && ok) message.success('时空战报广播签名方案书已导出并同步至剪贴板！')
+    else if (downloaded) message.info('时空战报广播签名方案书已下载，复制到剪贴板失败。')
+    else if (ok) message.info('文件下载失败，时空战报广播签名方案书已复制到剪贴板。')
+    else message.error('导出与复制均失败，请手动选取复制')
+  })
 }
 
 const gdBroadcastCode = [
@@ -3366,11 +3445,7 @@ const currentNewsCode = computed(() => {
 })
 
 const copyActiveNewsCode = () => {
-  navigator.clipboard.writeText(currentNewsCode.value).then(() => {
-    message.success(`${activeNewsCodeTab.value}.gd 源码已复制到剪贴板！`)
-  }).catch(() => {
-    message.info('源码已复制')
-  })
+  copyPageText(currentNewsCode.value, `${activeNewsCodeTab.value}.gd 源码已复制到剪贴板！`)
 }
 
 
@@ -3521,10 +3596,7 @@ const exportOperationsCertificate = () => {
 安全校验哈希: SHA-256:${hash}
 验证状态: 官方运营历法与女巫防刷引擎认证通过 (Godot 4.6 LTS Verified)
 =======================================================`
-  if (navigator && navigator.clipboard) {
-    navigator.clipboard.writeText(cert)
-    if (message) message.success('已导出官方运营方案防伪证书到剪贴板！')
-  }
+  copyPageText(cert, '已导出官方运营方案防伪证书到剪贴板！')
 }
 
 const activeOperationsScriptTab = ref<'calendar_manager' | 'welfare_validator' | 'anti_sybil'>('calendar_manager')
@@ -3589,10 +3661,7 @@ const currentOperationsScriptCode = computed(() => {
 })
 
 const copyOperationsScript = () => {
-  if (navigator && navigator.clipboard) {
-    navigator.clipboard.writeText(currentOperationsScriptCode.value)
-    if (message) message.success('已复制 Godot 4.6 LTS 运营系统源码到剪贴板！')
-  }
+  copyPageText(currentOperationsScriptCode.value, '已复制 Godot 4.6 LTS 运营系统源码到剪贴板！')
 }
 
 </script>
@@ -3785,6 +3854,113 @@ button[role="tab"] span.news-mode-badge {
     background: #f1f5f9;
     border-color: #0284c7;
     color: #0369a1;
+  }
+}
+
+.news-page .page-search-input {
+  display: block; width: 100%; min-width: 0; min-height: 38px;
+  padding: 8px 12px; border: 1px solid #94a3b8; border-radius: 8px;
+  background-color: #0f172a; color: #f8fafc;
+  -webkit-text-fill-color: #f8fafc; font-size: 14px;
+}
+.news-page .page-search-label, .news-page .page-search-count {
+  color: #e2e8f0; -webkit-text-fill-color: #e2e8f0; font-size: 12px;
+}
+.news-page .page-search-label { font-weight: 700; }
+.news-page :is(input, textarea)::placeholder,
+.news-page :deep(.n-input__placeholder) {
+  color: #cbd5e1 !important; -webkit-text-fill-color: #cbd5e1 !important; opacity: 1;
+}
+.news-page :is(button:not(:disabled):not(.n-button--disabled), [role="button"]):hover {
+  outline: 1px dashed #67e8f9; outline-offset: -3px;
+}
+.news-page :is(button:not(:disabled):not(.n-button--disabled), [role="button"]):active {
+  outline: 2px solid #fcd34d; outline-offset: -3px;
+}
+.news-page :is(button, a[href], input, select, textarea, summary, [tabindex="0"], [role="button"]):focus-visible,
+.news-page :deep(.n-button:focus-visible) {
+  outline: 2px solid #67e8f9; outline-offset: 2px;
+}
+.news-page :is([role="region"], [role="tab"], [role="tabpanel"]):focus-visible { outline-offset: -2px; }
+.news-page .n-button--disabled:hover { outline: none; }
+.news-page a[href]:not(.n-button):hover { text-decoration: underline; text-underline-offset: 3px; }
+.news-page :is(h1, h2, h3, h4) { overflow-wrap: anywhere; }
+.news-page select { max-width: 100%; min-width: 0; box-sizing: border-box; }
+.news-page pre.page-inner-pre { overflow: visible; max-width: 100%; }
+@media (prefers-color-scheme: light) {
+  .news-page .page-search-input {
+    background-color: #ffffff; border-color: #475569;
+    color: #0f172a !important; -webkit-text-fill-color: #0f172a !important;
+  }
+  .news-page .page-search-label, .news-page .page-search-count {
+    color: #1e293b !important; -webkit-text-fill-color: #1e293b !important;
+  }
+  .news-page :is(input, textarea)::placeholder,
+  .news-page :deep(.n-input__placeholder) {
+    color: #475569 !important; -webkit-text-fill-color: #475569 !important;
+  }
+  .news-page :is(button:not(:disabled):not(.n-button--disabled), [role="button"]):hover { outline-color: #1d4ed8; }
+  .news-page :is(button:not(:disabled):not(.n-button--disabled), [role="button"]):active { outline-color: #9a3412; }
+  .news-page :is(button, a[href], input, select, textarea, summary, [tabindex="0"], [role="button"]):focus-visible,
+  .news-page :deep(.n-button:focus-visible) { outline-color: #1d4ed8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .news-page, .news-page *, .news-page :deep(*) {
+    animation: none !important; transition: none !important; scroll-behavior: auto !important;
+  }
+}
+
+.news-page .news-reset-search {
+  background-color: #1e293b;
+  color: #e2e8f0;
+  -webkit-text-fill-color: #e2e8f0;
+  border-color: #94a3b8;
+}
+.news-page .news-reset-search:hover {
+  background-color: #334155;
+  border-color: #67e8f9;
+}
+.news-page .news-reset-search:active { background-color: #0e7490; color: #ffffff; -webkit-text-fill-color: #ffffff; }
+.news-page :is(.article-content-body, .article-heading),
+.news-page :deep(.article-content-body *) {
+  overflow-wrap: anywhere;
+}
+.news-page .news-engine-tabs > button {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.news-page .headline-banner h2,
+.news-page .news-card h3 { overflow-wrap: anywhere; }
+.news-page .news-category-filters > button { max-width: 100%; white-space: normal; }
+.news-page :deep(.n-pagination) { max-width: 100%; flex-wrap: wrap; justify-content: center; }
+.news-pagination-control:not(:disabled):active {
+  background: #334155;
+  border-color: #fcd34d;
+  color: #ffffff;
+}
+.news-page select:disabled { opacity: .65; cursor: not-allowed; }
+@media (prefers-color-scheme: light) {
+  .news-page .news-reset-search {
+    background-color: #f1f5f9;
+    color: #075985 !important;
+    -webkit-text-fill-color: #075985 !important;
+    border-color: #64748b;
+  }
+  .news-page .news-reset-search:hover { background-color: #e0f2fe; border-color: #1d4ed8; }
+  .news-page .news-reset-search:active { background-color: #dbeafe; }
+  .news-pagination-control:not(:disabled):active {
+    background: #e0e7ff;
+    border-color: #9a3412;
+    color: #1e3a8a;
+  }
+  .news-page [role="tab"]:focus-visible { outline-color: #1d4ed8; }
+}
+@media (prefers-color-scheme: light) {
+  .news-log-prefix {
+    color: #155e75 !important;
+    -webkit-text-fill-color: #155e75 !important;
   }
 }
 </style>
