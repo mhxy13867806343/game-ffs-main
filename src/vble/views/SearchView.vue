@@ -71,7 +71,7 @@
           size="large"
           round
           clearable
-          class="shadow-xl text-base"
+          class="global-search-input shadow-xl text-base"
         >
           <template #prefix>🔍</template>
         </n-input>
@@ -2455,6 +2455,52 @@ a[href]:focus-visible,
     color: #020617 !important;
     -webkit-text-fill-color: #020617 !important;
   }
+}
+
+
+/* 完整显示下拉框当前选中项 */
+.search-page :deep(.n-select .n-base-selection-label) { height: auto; min-height: 28px; }
+.search-page :deep(.n-select .n-base-selection-input) { overflow: visible; min-width: 0; }
+.search-page :deep(.n-select .n-base-selection-input__content) {
+  white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere;
+}
+
+.search-page :deep(.global-search-input) {
+  min-height: 40px;
+  height: auto;
+}
+.search-page :deep(.global-search-input .n-input-wrapper) {
+  min-height: 40px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  box-sizing: border-box;
+  align-items: center;
+}
+.search-page :deep(.global-search-input .n-input__input) {
+  min-width: 0;
+  min-height: 28px;
+}
+.search-page :deep(.global-search-input .n-input__input-mirror) {
+  height: 28px;
+  line-height: 28px;
+}
+.search-page .global-search-input:not(.n-input--empty) :deep(.n-input__input-mirror) {
+  height: 28px;
+}
+.search-page .global-search-input.n-input--empty :deep(.n-input__input-mirror) {
+  display: none;
+}
+.search-page :deep(.global-search-input .n-input__placeholder) {
+  position: relative !important;
+  inset: auto !important;
+  min-width: 0;
+  height: auto;
+  min-height: 28px;
+  padding: 0;
+  white-space: normal !important;
+  overflow: visible !important;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
 }
 
 </style>

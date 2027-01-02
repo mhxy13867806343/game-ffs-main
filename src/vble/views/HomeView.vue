@@ -5,7 +5,7 @@
       <div class="flex items-center gap-2 min-w-0 overflow-hidden">
         <span class="home-release-badge px-2 py-0.5 rounded bg-red-600 text-white font-bold text-[10px] md:text-[11px] flex-shrink-0">RELEASE</span>
         <span class="text-amber-300 font-semibold flex-shrink-0">【v2.2.372 全域{{ whitepapersList.length }}卷契约总成版】</span>
-        <span class="text-gray-300 truncate text-[11px] md:text-xs">
+        <span class="home-release-desc text-gray-300 text-[11px] md:text-xs">
           【{{ whitepapersList.length }}卷权威白皮书 (VOL.01~VOL.27) × 交互契约沙盘工坊全量打通！五层架构 DAG (L0~L4) 一键双向直达】
         </span>
       </div>
@@ -129,7 +129,7 @@
         <div class="lg:col-span-8 space-y-6">
           <!-- 焦点大图轮播 -->
           <div class="carousel-container rounded-2xl overflow-hidden border border-slate-700/60 shadow-[0_0_25px_rgba(0,0,0,0.6)] relative group">
-            <n-carousel autoplay dot-type="line" show-arrow class="h-56 sm:h-72 md:h-96">
+            <n-carousel autoplay dot-type="line" show-arrow class="home-main-carousel h-56 sm:h-72 md:h-96">
               <div
                 v-for="banner in homeCarouselBanners"
                 :key="banner.id"
@@ -155,7 +155,7 @@
                   <h2 class="text-base sm:text-xl md:text-2xl font-black text-white text-glow-amber mb-1 sm:mb-2 leading-snug">
                     {{ banner.title }}
                   </h2>
-                  <p class="text-[11px] sm:text-xs text-gray-300 line-clamp-2 max-w-2xl">
+                  <p class="text-[11px] sm:text-xs text-gray-300 max-w-2xl break-words">
                     {{ banner.desc }}
                   </p>
                 </div>
@@ -210,7 +210,7 @@
             >
               <div class="flex items-center gap-2 overflow-hidden">
                 <n-tag size="tiny" type="error" round>精选</n-tag>
-                <span class="text-xs sm:text-sm font-bold text-amber-300 hover:text-amber-200 truncate">
+                <span class="home-news-title text-xs sm:text-sm font-bold text-amber-300 hover:text-amber-200">
                   {{ headlineNews.title }}
                 </span>
               </div>
@@ -233,7 +233,7 @@
               >
                 <div class="flex items-center gap-2 overflow-hidden">
                   <n-tag size="tiny" :type="item.tagType">{{ item.typeLabel }}</n-tag>
-                  <span class="text-gray-300 hover:text-cyan-300 truncate">
+                  <span class="home-news-title text-gray-300 hover:text-cyan-300">
                     {{ item.title }}
                   </span>
                   <span v-if="item.isHot" class="text-[10px] text-red-400 font-bold flex-shrink-0">HOT</span>
@@ -2409,6 +2409,63 @@ const filteredPortal27Volumes = computed(() => {
   .home-portal :deep(a.n-button:focus-visible) {
     outline: 2px solid #1d4ed8;
     outline-offset: 2px;
+  }
+}
+
+
+/* 首页公告与资讯完整换行 */
+@media (max-width: 1023px) {
+  .home-portal .portal-marquee > .min-w-0 {
+    display: flex;
+    flex-wrap: wrap;
+    overflow: visible;
+    row-gap: .25rem;
+  }
+  .home-portal .portal-marquee > .min-w-0 > span {
+    flex-shrink: 1;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .home-portal .home-release-desc { flex-basis: 100%; }
+}
+.home-portal .portal-marquee > .min-w-0 > span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.home-portal .portal-marquee > .min-w-0 {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.home-portal .home-release-desc { flex: 1 1 16rem; min-width: 0; }
+.home-portal .headline-box > .overflow-hidden,
+.home-portal .news-row > .overflow-hidden {
+  min-width: 0;
+  overflow: visible;
+  flex: 1 1 auto;
+}
+.home-portal .home-news-title {
+  min-width: 0;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.home-portal .headline-box :deep(.n-tag),
+.home-portal .news-row :deep(.n-tag) { flex-shrink: 0; }
+
+@media (prefers-color-scheme: light) {
+  .home-portal .news-row:hover {
+    background-color: #f1f5f9 !important;
+    background-image: none !important;
+  }
+  .home-portal #nexus-studio :deep(.n-button--warning-type.n-button--secondary:hover) {
+    background-color: #fffbeb !important;
+    color: #78350f !important;
+    -webkit-text-fill-color: #78350f !important;
+  }
+  .home-portal #nexus-studio :deep(.n-button--warning-type.n-button--secondary:hover .n-button__content) {
+    color: #78350f !important;
+    -webkit-text-fill-color: #78350f !important;
   }
 }
 

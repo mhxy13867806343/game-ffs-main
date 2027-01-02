@@ -4461,5 +4461,25 @@ const badgeContractEvidence = [
   opacity: 1 !important;
 }
 
+
+/* 完整显示下拉框当前选中项 */
+.attributes-page :deep(.n-select .n-base-selection-label) { height: auto; min-height: 28px; }
+.attributes-page :deep(.n-select .n-base-selection-input) { overflow: visible; min-width: 0; }
+.attributes-page :deep(.n-select .n-base-selection-input__content) {
+  white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere;
+}
+
+@media (prefers-color-scheme: light) {
+  .attributes-page :deep(.n-button--warning-type.n-button--secondary:hover) {
+    background-color: #fffbeb !important;
+    color: #78350f !important;
+    -webkit-text-fill-color: #78350f !important;
+  }
+  .attributes-page :deep(.n-button--warning-type.n-button--secondary:hover .n-button__content) {
+    color: #78350f !important;
+    -webkit-text-fill-color: #78350f !important;
+  }
+}
+
 </style>
 
