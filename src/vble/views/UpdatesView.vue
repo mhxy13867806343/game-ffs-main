@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-jan02-2122-map-and-desktop-audio',
+    version: 'game-2027-01-02',
+    date: '2027-01-02',
+    title: '一代 01-02 21:25：三地试炼补回访预览，桌面继续调整音效循环与皮肤色',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🛠️',
+    tagType: 'info',
+    description: '依据 codex/exploration-20270102 在 2027-01-02 21:16 至 21:22（上海时间）的提交，以及桌面目录 antigravity/starlight-academy-20261215 此后尚未提交的改动整理。21:16 为 e40af5fdf「在潮田练习提交后预览相邻两畦水量并验证全部分水组合」，21:19 为 8102747c3「按两旗距离修正雪尺坪方向提示并逐格验证读数」，21:22 为 da94734d5「允许在首关独立查阅三地现场方位和往返路线」，21:25 为 7e4e184cc「为独立方位图增加按需开启的六条支线回访预览」。四者接在已记录的 c3bd599bc 之后。',
+    highlights: [
+      '21:16 提交 e40af5fdf 新增 tools/exploration_0102/water_hint.gd 与 water_check.gd。潮田未达标提交后显示第一处偏差、对应闸门、下一拨两畦的实际水量变化。满闸会提示该闸下次全给右畦。用试算副本预览，不自动操作，拨闸或撤回后旧提示清除。文档记录三关共 192 个分水局面逐个检查，按提示均能在 9 拨以内达标，预览与实际拨闸一致，原试算和撤回记录保留。无头和 Metal 480×520 窗口回归通过，检查满闸画面和提交按钮位置。',
+      '21:19 提交 8102747c3 新增 tools/exploration_0102/survey_check.gd。旧雪尺坪提示只看西旗，三关候选方向中有 12 个越界、28 个使目标更远。现按两旗距离差与和选一步，提交未命中才提示方向和下一格的两旗读数。文档记录以出题格为独立参照，从 75 个起点按界面文字用方向键共走 240 步。每步均为相邻格，到目标距离减一，实际读数与预报一致。九关无头与 Metal 窗口均通过。可用 tools/exploration_0102/run.sh --check-window 直接复现 480×520 窗口回归。',
+      '21:22 提交 da94734d5 更新 docs/EXPLORATION_0102.md、challenge.gd 与 site_map.gd。从首关按 M 即可查阅全部三地，点地点标签或按左右方括号切换，H 查看所选地点的入口、现场与返程，再按一次回到点位。切换只替换地图，关卡及复练权限保持原样。文档记录无头与 Metal 480×520 通过首关查三地、九页路线、首尾循环、鼠标返回点位、焦点与关卡恢复、九关回归，并检查潮田入口画面，中文和按钮完整。下一步写明核对地图查询与现场文案的一致性。',
+      '桌面目录 HEAD 仍是 cab28a514，21:26 核对时有 56 个尚未提交的改动文件（496 行新增、40 行删除）。21:17 之后 audio_manager.gd 为 mix_、fusion_、tech_、blue_ 前缀分别分发炼金调合、合体技、职业特技和青魔法音效；battle_scene_actions.gd 在合体领悟时播放升级音效，并在炼金调合成功时播放 bubble_replenish.mp3；21:20 mini_bgm_capsule.gd 复制独立音频副本，对 MP3 或 Ogg 启用循环，播放音量由 -2.0 改为 -7.0。21:23 又改了 academy_ui_theme.gd、soundtrack_jukebox_panel.gd、qol_v1_fireworks_festival_panel.gd 和 qol_v1_soundtrack_mood_panel.gd，播放前复制独立音频副本，并对 MP3 或 Ogg 启用循环。21:26 又改了 abyss_trade_style.gd，金色描边、正文色和默认面板底色、边框色改为读取皮肤色。这些改动尚未提交，也没有附带验证记录。21:25 提交 7e4e184cc 更新 docs/EXPLORATION_0102.md、challenge.gd 与 site_map.gd。地图按 V 打开结局预览，按 1 或 2 查看对应的回访提示、两位人物及操作台变化。Esc / V 回地图，切换地点自动隐藏，M 返回练习。文档写明未调用剧情或存档系统。无头与 Metal 小窗口覆盖六条分支、18 段内容、关闭隐藏和九关回归。未在正式游戏选择结局。configs/ 与 player_manual.json 无变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-jan02-2113-kiln-undo-hint',
     version: 'game-2027-01-02',
     date: '2027-01-02',
