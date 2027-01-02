@@ -52,6 +52,7 @@ const loading = ref(false)
 const loadError = ref('')
 const contentEl = ref<HTMLElement | null>(null)
 let requestId = 0
+let activeController: AbortController | null = null
 
 function fileUrl(p: string) {
   return import.meta.env.BASE_URL + 'game-source-docs/' + p.split('/').map(encodeURIComponent).join('/')
@@ -102,28 +103,34 @@ const rendered = computed(() => {
   })
   let tableIndex = 0
   let codeIndex = 0
-  html = html.replace(/<(table|pre)>/g, (_, tag: string) => {
+  html = html.replace(/<(table|pre)(\b[^>]*)>/g, (_, tag: string, attrs: string) => {
     const label = tag === 'table' ? '文档表格 ' + (++tableIndex) : '文档代码块 ' + (++codeIndex)
-    return '<' + tag + ' tabindex="0" role="region" aria-label="' + label + '">'
+    return '<' + tag + attrs + ' tabindex="0" role="region" aria-label="' + label + '">'
   })
   return html
 })
 
 async function loadDoc(p: string) {
   const id = ++requestId
+  activeController?.abort()
+  const controller = new AbortController()
+  activeController = controller
   loading.value = true
   loadError.value = ''
   try {
-    const res = await fetch(fileUrl(p))
+    const res = await fetch(fileUrl(p), { signal: controller.signal })
     if (id !== requestId) return
     if (!res.ok) throw new Error('HTTP ' + res.status)
     rawText.value = await res.text()
   } catch (err) {
-    if (id !== requestId) return
+    if (id !== requestId || (err instanceof DOMException && err.name === 'AbortError')) return
     rawText.value = ''
     loadError.value = '文档加载失败：' + (err instanceof Error ? err.message : String(err))
   } finally {
-    if (id === requestId) loading.value = false
+    if (id === requestId) {
+      loading.value = false
+      if (activeController === controller) activeController = null
+    }
   }
 }
 
@@ -164,6 +171,8 @@ function formatSize(n: number) {
 }
 
 const currentIndex = computed(() => filtered.value.findIndex(e => e.path === currentPath.value))
+const canPrev = computed(() => filtered.value.length > 0 && (currentIndex.value < 0 || currentIndex.value > 0))
+const canNext = computed(() => filtered.value.length > 0 && (currentIndex.value < 0 || currentIndex.value < filtered.value.length - 1))
 function step(delta: number) {
   const list = filtered.value
   if (!list.length) return
@@ -172,7 +181,11 @@ function step(delta: number) {
   selectDoc(list[next].path)
 }
 
-onBeforeUnmount(() => { requestId++ })
+onBeforeUnmount(() => {
+  requestId++
+  activeController?.abort()
+  activeController = null
+})
 </script>
 
 <template>
@@ -260,13 +273,16 @@ onBeforeUnmount(() => { requestId++ })
             <div class="sd-item-path font-mono text-xs mt-1 break-all">{{ current.group === '本次整理' ? '网站整理 · ' : 'godot-2d-turn-based/' }}{{ current.path }}</div>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button type="button" class="sd-nav-btn px-2.5 py-1 rounded-md text-xs font-bold border cursor-pointer" @click="step(-1)">上一份</button>
-            <button type="button" class="sd-nav-btn px-2.5 py-1 rounded-md text-xs font-bold border cursor-pointer" @click="step(1)">下一份</button>
-            <a :href="fileUrl(current.path)" target="_blank" rel="noopener noreferrer" class="sd-nav-btn px-2.5 py-1 rounded-md text-xs font-bold border">查看原文</a>
+            <button type="button" class="sd-nav-btn px-2.5 py-1 rounded-md text-xs font-bold border cursor-pointer" :disabled="!canPrev" @click="step(-1)">上一份</button>
+            <button type="button" class="sd-nav-btn px-2.5 py-1 rounded-md text-xs font-bold border cursor-pointer" :disabled="!canNext" @click="step(1)">下一份</button>
+            <a :href="fileUrl(current.path)" target="_blank" rel="noopener noreferrer" class="sd-nav-btn px-2.5 py-1 rounded-md text-xs font-bold border">查看原文<span class="sr-only">（在新窗口打开）</span></a>
           </div>
         </div>
         <div v-if="loading" class="text-sm text-gray-400" role="status">正在加载文档…</div>
-        <div v-else-if="loadError" class="text-sm sd-error" role="alert">{{ loadError }}</div>
+        <div v-else-if="loadError" class="text-sm sd-error flex flex-wrap items-center gap-3" role="alert">
+          <span>{{ loadError }}</span>
+          <button type="button" class="sd-reset px-2.5 py-1 rounded-md text-xs font-bold border cursor-pointer" @click="loadDoc(currentPath)">重试加载</button>
+        </div>
         <article v-else class="sd-markdown min-w-0" @click="onContentClick" v-html="rendered"></article>
       </section>
     </div>
@@ -290,7 +306,8 @@ onBeforeUnmount(() => { requestId++ })
 .sd-scope-btn:hover { border-color: #22d3ee; }
 .sd-scope-btn--active { background: #0e7490; border-color: #22d3ee; color: #ffffff; }
 .sd-reset, .sd-nav-btn { background: #1e293b; border-color: #334155; color: #67e8f9; text-decoration: none; display: inline-block; }
-.sd-reset:hover, .sd-nav-btn:hover { border-color: #22d3ee; color: #a5f3fc; }
+.sd-reset:hover, .sd-nav-btn:not(:disabled):hover { border-color: #22d3ee; color: #a5f3fc; }
+.sd-nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .sd-item { background: rgba(15, 23, 42, 0.7); border-color: #1e293b; }
 .sd-item:hover { border-color: #475569; }
 .sd-item--active { background: rgba(6, 182, 212, 0.15); border-color: rgba(34, 211, 238, 0.7); }
@@ -331,12 +348,31 @@ onBeforeUnmount(() => { requestId++ })
   .source-docs-view .header-card { background: linear-gradient(to right, #eff6ff, #ffffff, #ecfeff); border-color: #bae6fd; }
   .source-docs-view .header-card h1, .source-docs-view .header-card .text-white { color: #0f172a !important; }
   .source-docs-view .header-card .text-gray-300, .source-docs-view .header-card .text-gray-400 { color: #334155 !important; }
-  .source-docs-view .header-card .text-cyan-300 { color: #0e7490 !important; }
+  .source-docs-view .header-card .text-cyan-300 { color: #0e7490 !important; background-color: #e0f2fe !important; border-color: #7dd3fc !important; }
   .sd-inline-code { color: #0e7490; }
   .sd-scope-btn { background: #f1f5f9; border-color: #cbd5e1; color: #1e293b; }
-  .sd-scope-btn--active { background: #0369a1; border-color: #0369a1; color: #ffffff; }
+  .sd-scope-btn:hover { background: #e0f2fe; border-color: #0369a1; color: #0c4a6e; }
+  .sd-scope-btn--active, .sd-scope-btn--active:hover { background: #0369a1; border-color: #0369a1; color: #ffffff; }
   .sd-reset, .sd-nav-btn { background: #f1f5f9; border-color: #cbd5e1; color: #075985; }
-  .sd-reset:hover, .sd-nav-btn:hover { border-color: #0369a1; color: #0c4a6e; }
+  .sd-reset:hover, .sd-nav-btn:not(:disabled):hover { background: #e0f2fe; border-color: #0369a1; color: #0c4a6e; }
+  .source-docs-view :deep(.n-button.n-button--info-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)) {
+    background-color: #e0f2fe !important;
+    background-image: none !important;
+  }
+  .source-docs-view :deep(.n-button.n-button--info-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)),
+  .source-docs-view :deep(.n-button.n-button--info-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active) *) {
+    color: #075985 !important;
+    -webkit-text-fill-color: #075985 !important;
+  }
+  .source-docs-view :deep(.n-button.n-button--success-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)) {
+    background-color: #d1fae5 !important;
+    background-image: none !important;
+  }
+  .source-docs-view :deep(.n-button.n-button--success-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)),
+  .source-docs-view :deep(.n-button.n-button--success-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active) *) {
+    color: #065f46 !important;
+    -webkit-text-fill-color: #065f46 !important;
+  }
   .sd-item { background: #ffffff; border-color: #e2e8f0; }
   .sd-item:hover { border-color: #94a3b8; }
   .sd-item--active { background: #e0f2fe; border-color: #0284c7; }

@@ -1607,7 +1607,7 @@
             </button>
             <button
               type="button"
-              class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-gray-200 border border-slate-700 transition-all cursor-pointer flex items-center gap-1"
+              class="armory-dark-btn px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-gray-200 border border-slate-700 transition-all cursor-pointer flex items-center gap-1"
               @click="exportRuneReforgeCertificate"
             >
               <span>📄</span> 导出证书
@@ -1632,7 +1632,7 @@
             </span>
             <button
               type="button"
-              class="text-xs text-gray-400 hover:text-white px-2 py-0.5 rounded bg-slate-900 border border-slate-800 cursor-pointer"
+              class="armory-terminal-clear text-xs text-gray-400 hover:text-white px-2 py-0.5 rounded bg-slate-900 border border-slate-800 cursor-pointer"
               @click="runeTerminalLogs = []"
             >
               清屏
@@ -1692,7 +1692,7 @@
           </div>
         </div>
 
-        <pre class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-purple-300 font-mono overflow-x-auto leading-relaxed max-h-96">{{ currentGdRuneCode }}</pre>
+        <pre tabindex="0" role="region" aria-label="太古神兵符文锻造 Godot 源码" class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-purple-300 font-mono overflow-x-auto leading-relaxed max-h-96">{{ currentGdRuneCode }}</pre>
       </div>
     </div>
 
@@ -1943,7 +1943,7 @@
                 type="button"
                 :aria-pressed="activePartyCodeTab === 'matrix'"
                 class="px-2.5 py-1 text-xs rounded transition-all"
-                :class="activePartyCodeTab === 'matrix' ? 'bg-amber-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
+                :class="activePartyCodeTab === 'matrix' ? 'armory-code-tab--active bg-amber-600 text-white font-bold' : 'armory-code-tab text-gray-400 hover:text-white'"
                 @click="activePartyCodeTab = 'matrix'"
               >
                 party_loadout_matrix.gd
@@ -1952,7 +1952,7 @@
                 type="button"
                 :aria-pressed="activePartyCodeTab === 'exchanger'"
                 class="px-2.5 py-1 text-xs rounded transition-all"
-                :class="activePartyCodeTab === 'exchanger' ? 'bg-amber-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
+                :class="activePartyCodeTab === 'exchanger' ? 'armory-code-tab--active bg-amber-600 text-white font-bold' : 'armory-code-tab text-gray-400 hover:text-white'"
                 @click="activePartyCodeTab = 'exchanger'"
               >
                 cross_hero_exchanger.gd
@@ -1961,7 +1961,7 @@
                 type="button"
                 :aria-pressed="activePartyCodeTab === 'breaker'"
                 class="px-2.5 py-1 text-xs rounded transition-all"
-                :class="activePartyCodeTab === 'breaker' ? 'bg-amber-600 text-white font-bold' : 'text-gray-400 hover:text-white'"
+                :class="activePartyCodeTab === 'breaker' ? 'armory-code-tab--active bg-amber-600 text-white font-bold' : 'armory-code-tab text-gray-400 hover:text-white'"
                 @click="activePartyCodeTab = 'breaker'"
               >
                 damage_cap_breaker.gd
@@ -1973,7 +1973,7 @@
           </div>
         </div>
 
-        <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
+        <div tabindex="0" role="region" aria-label="四人战队配装协同 Godot 源码" class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
           <pre><code>{{ currentPartyLoadoutCode }}</code></pre>
         </div>
       </div>
@@ -2633,7 +2633,7 @@
           </div>
         </div>
 
-        <div class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
+        <div tabindex="0" role="region" aria-label="词缀平衡与属性极值 Godot 源码" class="p-3.5 rounded-lg bg-[#0d1117] border border-slate-800 font-mono text-[11px] text-gray-300 overflow-x-auto max-h-72 custom-scrollbar">
           <pre><code>{{ currentAffixScriptCode }}</code></pre>
         </div>
       </div>
@@ -2780,19 +2780,19 @@
           <div v-for="w in invIds" :key="w" class="p-2 rounded bg-slate-900 border border-slate-800 space-y-1">
             <div class="flex justify-between"><span class="text-gray-300">{{ w }}</span><span class="text-amber-300">背包 {{ invBag[w] }}</span></div>
             <div class="flex flex-wrap gap-1">
-              <button type="button" class="px-1.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="invBag[w] = Math.max(0, invBag[w] - 1)">−</button>
-              <button type="button" class="px-1.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="invBag[w] = Math.min(9999, invBag[w] + 1)">+</button>
-              <button type="button" class="px-1.5 rounded border border-rose-500/40 bg-slate-950 text-rose-200 cursor-pointer" @click="invBag[w] = 9999">9999</button>
+              <button type="button" :aria-label="`${w} 背包数量减 1`" class="px-1.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="invBag[w] = Math.max(0, invBag[w] - 1)">−</button>
+              <button type="button" :aria-label="`${w} 背包数量加 1`" class="px-1.5 rounded border border-slate-600 bg-slate-950 text-gray-200 cursor-pointer" @click="invBag[w] = Math.min(9999, invBag[w] + 1)">+</button>
+              <button type="button" :aria-label="`${w} 背包数量设为 9999`" class="px-1.5 rounded border border-rose-500/40 bg-slate-950 text-rose-200 cursor-pointer" @click="invBag[w] = 9999">9999</button>
             </div>
           </div>
         </div>
         <div class="flex flex-wrap gap-2 items-center">
-          <span class="text-gray-400">选择武器</span>
-          <select v-model="invPick" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono text-[11px]">
+          <label for="armory-inv-pick" class="text-gray-400">选择武器</label>
+          <select id="armory-inv-pick" name="armory-inv-pick" v-model="invPick" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-gray-200 font-mono text-[11px]">
             <option v-for="w in invIds" :key="w" :value="w">{{ w }}</option>
           </select>
-          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="invLearned" class="accent-orange-400" /><span>本档二刀流严格 true</span></label>
-          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="invShield" class="accent-rose-400" /><span>盾槽已装备盾牌</span></label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input id="armory-inv-learned" name="armory-inv-learned" type="checkbox" v-model="invLearned" class="accent-orange-400" /><span>本档二刀流严格 true</span></label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input id="armory-inv-shield" name="armory-inv-shield" type="checkbox" v-model="invShield" class="accent-rose-400" /><span>盾槽已装备盾牌</span></label>
         </div>
         <div class="grid grid-cols-3 gap-2 font-mono text-center">
           <div class="p-2 rounded bg-slate-900 border border-slate-800">主手：<b class="text-emerald-300">{{ invMain || '空' }}</b></div>
@@ -2864,7 +2864,7 @@
           <div class="text-gray-400 italic"><strong class="text-gray-100">口径必须分开</strong>：本节只记录官网文档站已交付的<strong class="text-gray-100">规则推演台</strong>，用于对照本卷 §8.3 / §9 / §10 与《15_NINJA_TEACHING.md》§3。它<strong class="text-gray-100">不是</strong> Godot / 引擎战斗运行时，也不能替代忍者传承 v1 在引擎侧的隔离实现（该实现状态以 VOL.15 文首与附录 A 为准）。</div>
           <div class="font-bold text-cyan-100 text-[11px]">11.1 条款出处（避免章节号误引）</div>
           <div class="text-gray-300 leading-relaxed">官网更新日志与推演台标题曾把「二刀流须空置盾槽」写成「VOL.04 §8.3」。准确出处如下，后续引用应写清款次，不要把 §8.3 整节当成双持专章。</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="11.1 条款出处对照表" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">读者看到的规则</th><th class="py-1 pr-2">权威出处</th><th class="py-1 pr-2">说明</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">二刀流等被动在自由人 / 模仿士上常驻，但仍须空置盾槽</td><td class="py-1 pr-2">本卷 <strong class="text-gray-100">§8.3 第 3 款</strong></td><td class="py-1 pr-2">§8.3 标题是「Master 继承规则」，盾槽只是装备前置示例</td></tr>
@@ -2878,7 +2878,7 @@
             <li><strong class="text-gray-100">实现位置</strong>：src/vble/views/ArmorySimulatorView.vue（锚点 vol04-vol15-dualwield-jobswitch-studio）</li>
             <li><strong class="text-gray-100">发布记录</strong>：站点更新日志 v2.2.378（2026-11-07）</li>
           </ul>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="11.2 已实现官网推演台对照表" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">模块</th><th class="py-1 pr-2">官网已交付的对照能力</th><th class="py-1 pr-2">对应合同</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">双持装配校验</td><td class="py-1 pr-2">须同时满足：已习得【二刀流】、盾槽空置、主副手都在四 ID 白名单内；任一项失败则拒绝装配、维持单持</td><td class="py-1 pr-2">VOL.15 §3；本卷 §8.3 第 3 款</td></tr>
@@ -2893,7 +2893,7 @@
           <div class="text-gray-400 italic">职业 HP 上限与装备可用职业是推演示例数据（界面已注明），用于演示 JOB-AC-05 / JOB-AC-06 与 VOL.15 job_limit 为空的 2003，<strong class="text-gray-100">不是</strong>全量职业数值表。</div>
           <div class="font-bold text-cyan-100 text-[11px]">11.3 未纳入本推演台（仍属设计或引擎合同，勿当成官网已可玩）</div>
           <div class="text-gray-300 leading-relaxed">下列条款在白皮书或引擎隔离实现中有效，但 <strong class="text-gray-100">v2.2.378 官网推演台尚未覆盖</strong>。读者或后续批次不得把它们写成「门户已实装」。</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="11.3 未纳入推演台条款说明表" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">条款</th><th class="py-1 pr-2">权威出处</th><th class="py-1 pr-2">当前官网状态</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">MP 按新旧上限比例换算、向下取整且 ≥ 1</td><td class="py-1 pr-2">本卷 §9</td><td class="py-1 pr-2">转职卡下方有独立 MP 三滑杆（当前/旧上限/新上限）；默认 100/200→120 得 60。输入不是职业合同上限</td></tr>
@@ -2905,7 +2905,7 @@
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">11.4 门户推演验收对照</div>
-          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" role="region" aria-label="11.4 门户推演验收对照表" class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网推演台，而非引擎）</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">JOB-PORTAL-01</td><td class="py-1 pr-2">四 ID 白名单拒绝名单外武器</td><td class="py-1 pr-2">主手或副手选「其他单手武器」或 2010，装配校验失败</td></tr>
@@ -2928,7 +2928,7 @@
 
 <script setup lang="ts">
 import '@/vble/styles/core-interactions.css'
-import { ref, computed, reactive, watch, onMounted } from 'vue'
+import { ref, computed, reactive, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useMessage } from 'naive-ui'
 import {
   ARMORY_ITEMS,
@@ -2942,6 +2942,59 @@ import { sealedAltarWeaponIds, rareTailWeaponIds } from '../config/legendaryWeap
 import { equipmentPresetSlots } from '../config/equipmentPresetSlotsConfig'
 
 const message = useMessage()
+
+const armoryTimers: ReturnType<typeof setTimeout>[] = []
+let affixSimInterval: ReturnType<typeof setInterval> | null = null
+const clearArmoryTimers = () => {
+  while (armoryTimers.length) {
+    const t = armoryTimers.pop()
+    if (t !== undefined) clearTimeout(t)
+  }
+}
+const clearAffixInterval = () => {
+  if (affixSimInterval !== null) {
+    clearInterval(affixSimInterval)
+    affixSimInterval = null
+  }
+}
+onBeforeUnmount(() => {
+  clearArmoryTimers()
+  clearAffixInterval()
+})
+
+const copyTextToClipboard = async (text: string, successMsg: string) => {
+  let ok = false
+  try {
+    if (navigator?.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text)
+      ok = true
+    }
+  } catch {
+    // 回退到 execCommand 复制
+  }
+  if (!ok) {
+    let ta: HTMLTextAreaElement | null = null
+    try {
+      ta = document.createElement('textarea')
+      ta.value = text
+      ta.setAttribute('readonly', '')
+      ta.style.position = 'fixed'
+      ta.style.opacity = '0'
+      document.body.appendChild(ta)
+      ta.select()
+      ok = document.execCommand('copy')
+    } catch {
+      ok = false
+    } finally {
+      ta?.remove()
+    }
+  }
+  if (ok) {
+    message?.success(successMsg)
+  } else {
+    message?.error('复制失败，请手动选中文本复制')
+  }
+}
 
 // ================= 物语顶栏状态 (PartyStoryHeader 同步) =================
 const chapterPresets = [
@@ -4453,34 +4506,34 @@ function runRuneReforgeSimulation() {
   runeSimStage.value = 1
   appendRuneLog('▶ 启动五阶段神兵符文锻造淬炼程序...', 'text-purple-400 font-bold')
 
-  setTimeout(() => {
+  armoryTimers.push(setTimeout(() => {
     runeSimStage.value = 2
     appendRuneLog(`[阶段 1/5] 载入流派【${currentRuneSchoolObj.value.name}】，初始阶数: +${runeRefineLevel.value} 阶，以太纯净度: ${aetherPurityRating.value}%`, 'text-cyan-300')
 
-    setTimeout(() => {
+    armoryTimers.push(setTimeout(() => {
       runeSimStage.value = 3
       appendRuneLog(`[阶段 2/5] 注入词缀相干度 ${affixSynergyRatio.value}%，谐波同步率 ${resonanceHarmonics.value.toFixed(1)}x`, 'text-amber-300')
 
-      setTimeout(() => {
+      armoryTimers.push(setTimeout(() => {
         runeSimStage.value = 4
         const wardText = antiExplosionWard.value ? '已展开 (防碎防掉阶)' : '未启用'
         const lockText = perfectAffixLock.value ? '已锁定前置极品' : '全量洗练'
         appendRuneLog(`[阶段 3/5] 防爆护身符[${wardText}]，词缀锁定[${lockText}]`, 'text-purple-300')
 
-        setTimeout(() => {
+        armoryTimers.push(setTimeout(() => {
           runeSimStage.value = 5
           appendRuneLog(`[阶段 4/5] 附加攻击力: +${calculatedRefinedAttackPower.value.toLocaleString()} ATK，暴击倍率: ${calculatedCritDamageMultiplier.value}`, 'text-emerald-300')
 
-          setTimeout(() => {
+          armoryTimers.push(setTimeout(() => {
             isRuneSimulating.value = false
             runeSimFinished.value = true
             appendRuneLog(`✓ [阶段 5/5] 符文淬炼大圆满！成功率: ${calculatedReforgeSuccessChance.value}，位阶: ${calculatedRuneTier.value}`, 'text-emerald-400 font-bold')
             message.success('太古神兵符文锻造五阶段推演完成！')
-          }, 350)
-        }, 350)
-      }, 350)
-    }, 350)
-  }, 350)
+          }, 350))
+        }, 350))
+      }, 350))
+    }, 350))
+  }, 350))
 }
 
 function exportRuneReforgeCertificate() {
@@ -4706,27 +4759,27 @@ const runPartyLoadoutSimulation = () => {
   partySimStep.value = 1
   partySimCurrentLog.value = '阶段 1/5: 捕获全队四位主角 32 个装备槽位属性，初始化配装全息拓扑...'
 
-  setTimeout(() => {
+  armoryTimers.push(setTimeout(() => {
     partySimStep.value = 2
     partySimCurrentLog.value = '阶段 2/5: 注入以太共鸣催化剂，校准 80% 队伍契合度与跨角色互换协议...'
-  }, 400)
+  }, 400))
 
-  setTimeout(() => {
+  armoryTimers.push(setTimeout(() => {
     partySimStep.value = 3
     partySimCurrentLog.value = '阶段 3/5: 加载伤害天花板穿透器，激活全队生命护盾无损均摊网络...'
-  }, 800)
+  }, 800))
 
-  setTimeout(() => {
+  armoryTimers.push(setTimeout(() => {
     partySimStep.value = 4
     partySimCurrentLog.value = '阶段 4/5: 运算四人双手互搏与连续魔连携，对齐 Godot 4.6 LTS 实机伤害管线...'
-  }, 1200)
+  }, 1200))
 
-  setTimeout(() => {
+  armoryTimers.push(setTimeout(() => {
     partySimStep.value = 5
     partySimCurrentLog.value = '阶段 5/5: 生成战队配装方案证书，锁定实机运行时装备数值！'
     isSimulatingPartyLoadout.value = false
     message.success('战队配装协同与破限推演完成！')
-  }, 1600)
+  }, 1600))
 }
 
 const exportPartyLoadoutCertificate = () => {
@@ -4852,13 +4905,7 @@ const currentPartyLoadoutCode = computed(() => {
 })
 
 const copyPartyLoadoutCode = () => {
-  if (navigator && navigator.clipboard) {
-    navigator.clipboard.writeText(currentPartyLoadoutCode.value).then(() => {
-      message.success('Godot 4.6 LTS 战队配装源码已复制至剪贴板！')
-    }).catch(() => {
-      message.error('复制失败，请手动选取复制')
-    })
-  }
+  void copyTextToClipboard(currentPartyLoadoutCode.value, 'Godot 4.6 LTS 战队配装源码已复制至剪贴板！')
 }
 
 // ==========================================
@@ -4979,11 +5026,12 @@ const runAffixEquilibriumSimulation = () => {
   isSimulatingAffixEquilibrium.value = true
   currentAffixSimStage.value = 0
 
-  const interval = setInterval(() => {
+  clearAffixInterval()
+  affixSimInterval = setInterval(() => {
     if (currentAffixSimStage.value < affixSimulationStages.length - 1) {
       currentAffixSimStage.value++
     } else {
-      clearInterval(interval)
+      clearAffixInterval()
       isSimulatingAffixEquilibrium.value = false
       if (message) {
         message.success(`【配装极值沙盘】推演成功！战队综合秒伤评分：${calculatedAffixMetrics.value.partyCombinedDPSRating}`)
@@ -5007,10 +5055,7 @@ const exportAffixEquilibriumCertificate = () => {
 安全校验哈希: SHA-256:${hash}
 验证状态: 官方配装沙盘与多段乱击引擎认证通过 (Godot 4.6 LTS Verified)
 =======================================================`
-  if (navigator && navigator.clipboard) {
-    navigator.clipboard.writeText(cert)
-    if (message) message.success('已导出配装沙盘方案证书到剪贴板！')
-  }
+  void copyTextToClipboard(cert, '已导出配装沙盘方案证书到剪贴板！')
 }
 
 const activeAffixScriptTab = ref<'equilibrium_engine' | 'rapid_fire' | 'dual_wield_governor'>('equilibrium_engine')
@@ -5068,10 +5113,7 @@ const currentAffixScriptCode = computed(() => {
 })
 
 const copyAffixScript = () => {
-  if (navigator && navigator.clipboard) {
-    navigator.clipboard.writeText(currentAffixScriptCode.value)
-    if (message) message.success('已复制 Godot 4.6 LTS 配装沙盘源码到剪贴板！')
-  }
+  void copyTextToClipboard(currentAffixScriptCode.value, '已复制 Godot 4.6 LTS 配装沙盘源码到剪贴板！')
 }
 
 
@@ -5588,9 +5630,82 @@ const jobSwitchResult = computed(() => {
     min-height: 44px;
   }
 }
+.armory-page button:focus-visible,
+.armory-page [role="button"]:focus-visible,
+.armory-page select:focus-visible,
+.armory-page input:focus-visible,
+.armory-page pre[tabindex="0"]:focus-visible,
+.armory-page [role="region"][tabindex="0"]:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
 @media (prefers-color-scheme: light) {
-  .armory-page .armory-slot-main:focus-visible {
+  .armory-page .armory-slot-main:focus-visible,
+  .armory-page button:focus-visible,
+  .armory-page [role="button"]:focus-visible,
+  .armory-page select:focus-visible,
+  .armory-page input:focus-visible,
+  .armory-page pre[tabindex="0"]:focus-visible,
+  .armory-page [role="region"][tabindex="0"]:focus-visible {
     outline-color: #b45309;
+  }
+  .armory-page .armory-terminal-clear:hover,
+  .armory-page .armory-code-tab:hover,
+  .armory-page .armory-dark-btn:hover {
+    background-color: #e2e8f0 !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+  }
+  .armory-page .armory-code-tab--active,
+  .armory-page .armory-code-tab--active:hover {
+    background-color: #b45309 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+  html .armory-page.armory-page :deep(.n-button.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)) {
+    background-color: #fef3c7 !important;
+    background-image: none !important;
+  }
+  html .armory-page.armory-page :deep(.n-button.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)),
+  html .armory-page.armory-page :deep(.n-button.n-button--warning-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active) *) {
+    color: #78350f !important;
+    -webkit-text-fill-color: #78350f !important;
+  }
+  html .armory-page.armory-page :deep(.n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)) {
+    background-color: #ffe4e6 !important;
+    background-image: none !important;
+  }
+  html .armory-page.armory-page :deep(.n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)),
+  html .armory-page.armory-page :deep(.n-button.n-button--error-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active) *) {
+    color: #881337 !important;
+    -webkit-text-fill-color: #881337 !important;
+  }
+  html .armory-page.armory-page :deep(.n-button.n-button--info-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)) {
+    background-color: #e0f2fe !important;
+    background-image: none !important;
+  }
+  html .armory-page.armory-page :deep(.n-button.n-button--info-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)),
+  html .armory-page.armory-page :deep(.n-button.n-button--info-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active) *) {
+    color: #075985 !important;
+    -webkit-text-fill-color: #075985 !important;
+  }
+  html .armory-page.armory-page :deep(.n-button.n-button--success-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)) {
+    background-color: #d1fae5 !important;
+    background-image: none !important;
+  }
+  html .armory-page.armory-page :deep(.n-button.n-button--success-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)),
+  html .armory-page.armory-page :deep(.n-button.n-button--success-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active) *) {
+    color: #065f46 !important;
+    -webkit-text-fill-color: #065f46 !important;
+  }
+  html .armory-page.armory-page :deep(.n-button.n-button--primary-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)) {
+    background-color: #dcfce7 !important;
+    background-image: none !important;
+  }
+  html .armory-page.armory-page :deep(.n-button.n-button--primary-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active)),
+  html .armory-page.armory-page :deep(.n-button.n-button--primary-type:not(.n-button--disabled):is(.n-button--secondary, .n-button--tertiary):is(:hover, :active) *) {
+    color: #14532d !important;
+    -webkit-text-fill-color: #14532d !important;
   }
 }
 </style>

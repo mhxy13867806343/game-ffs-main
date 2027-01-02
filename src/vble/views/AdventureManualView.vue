@@ -693,7 +693,7 @@ b, li::marker { color: var(--m-accent); font-weight: 600; font-variant-numeric: 
 .manual-section ol, .manual-section pre {
   padding: 18px 26px 18px 48px;
   background: var(--m-surface);
-  border-left: 3px solid #65bfc5;
+  border-left: 3px solid var(--m-accent);
   border-radius: 0 10px 10px 0;
   margin: 0 0 14px;
 }
@@ -728,6 +728,7 @@ mark.current-match { background: #fdba74; color: #231b05; outline: 2px solid #fd
   box-shadow: 0 4px 18px rgba(0,0,0,.25);
   cursor: pointer; font-size: 14px;
 }
+.manual-floating-back:hover { border-color: var(--m-accent); background: var(--m-active); }
 @media (prefers-color-scheme: light) {
   .adventure-manual {
     --m-bg: #ffffff;
@@ -762,7 +763,8 @@ mark.current-match { background: #fdba74; color: #231b05; outline: 2px solid #fd
   .manual-sidebar { margin-bottom: 28px; }
   .manual-nav { position: static; max-height: none; overflow: visible; padding: 0; border: 1px solid var(--m-border); border-radius: 10px; background: var(--m-surface); }
   .manual-toc-title { display: none; }
-  .manual-toc-toggle { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; background: transparent; border: 0; color: var(--m-heading); font-size: 15px; text-align: left; cursor: pointer; }
+  .manual-toc-toggle { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; background: transparent; border: 0; border-radius: 9px; color: var(--m-heading); font-size: 15px; text-align: left; cursor: pointer; }
+  .manual-toc-toggle:hover { background: var(--m-active); }
   .manual-current { flex: 1; min-width: 0; color: var(--m-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .manual-toc { display: none; padding: 0 8px 8px; max-height: 60vh; overflow-y: auto; }
   .manual-toc.is-open { display: block; }
@@ -866,6 +868,10 @@ body.adventure-manual-active {
   .adventure-manual .manual-header p {
     color: #334155 !important;
     -webkit-text-fill-color: #334155 !important;
+  }
+  .adventure-manual .manual-emblem {
+    border-color: rgba(133, 77, 14, 0.35);
+    outline-color: rgba(133, 77, 14, 0.25);
   }
 }
 </style>
