@@ -3,8 +3,8 @@
     <!-- 头部横幅 -->
     <header class="header-card p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-red-950/80 via-slate-900/90 to-purple-950/80 border border-red-500/30 shadow-[0_0_35px_rgba(239,68,68,0.15)] relative overflow-hidden">
       <div class="absolute -right-16 -top-16 w-56 h-56 bg-red-500/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
-      <div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-        <div class="min-w-0 flex-1">
+      <div class="boss-hero-layout relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <div class="boss-hero-content min-w-0 flex-1">
           <div class="flex flex-wrap items-center gap-2 mb-2">
             <span class="px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-300 font-mono font-bold text-xs border border-red-500/30 max-w-full break-words leading-snug">
               VBLE World Bosses, VOL.03 Boss Sheet &amp;VOL.18/19 Reaper Studio v2.2.371
@@ -19,7 +19,7 @@
             收录风之神殿翼手龙、卡尔纳克液态火焰、大桥死斗，乃至神龙大海啸、欧米茄与终焉虚空首领破限处决工坊。全息实装狂暴破盾、连携机制与针对克制沙盘。
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-2 self-start xl:self-auto xl:max-w-[460px] xl:justify-end">
+        <div class="boss-hero-actions flex flex-wrap items-center gap-2 self-start xl:self-auto xl:max-w-[460px] xl:justify-end">
           <n-button
             type="info"
             size="medium"
@@ -7859,6 +7859,66 @@ function bosAcShStart() {
     width: 32px;
     height: 32px;
   }
+}
+
+/* 顶部横幅：恢复右侧操作区宽度限制，保证标题区占据主要宽度 */
+.boss-tactics-page > .header-card > .boss-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.boss-tactics-page > .header-card > .boss-hero-layout > .boss-hero-content,
+.boss-tactics-page > .header-card > .boss-hero-layout > .boss-hero-actions {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.boss-tactics-page > .header-card .boss-hero-content h1 {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.boss-tactics-page > .header-card .boss-hero-content h1 > span:not(.shrink-0) {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+@media (min-width: 1280px) {
+  .boss-tactics-page > .header-card > .boss-hero-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+    gap: 1.5rem;
+  }
+}
+
+/* 原生滑块：html 的深色色彩方案会让浅色模式下的剩余轨道变黑，这里按主题显式设置 */
+.boss-tactics-page :deep(input[type="range"]) {
+  --boss-range-accent: #fda4af;
+  color-scheme: dark;
+  accent-color: var(--boss-range-accent);
+  background: transparent;
+}
+.boss-tactics-page :deep(input[type="range"].accent-rose-400) { --boss-range-accent: #fda4af; }
+.boss-tactics-page :deep(input[type="range"].accent-emerald-400) { --boss-range-accent: #6ee7b7; }
+.boss-tactics-page :deep(input[type="range"].accent-lime-400) { --boss-range-accent: #bef264; }
+.boss-tactics-page :deep(input[type="range"].accent-purple-400) { --boss-range-accent: #d8b4fe; }
+.boss-tactics-page :deep(input[type="range"].accent-cyan-400) { --boss-range-accent: #67e8f9; }
+
+@media (prefers-color-scheme: light) {
+  .boss-tactics-page :deep(input[type="range"]) {
+    color-scheme: light;
+    background: transparent;
+  }
+  .boss-tactics-page :deep(input[type="range"]),
+  .boss-tactics-page :deep(input[type="range"].accent-rose-400) { --boss-range-accent: #be123c; }
+  .boss-tactics-page :deep(input[type="range"].accent-emerald-400) { --boss-range-accent: #047857; }
+  .boss-tactics-page :deep(input[type="range"].accent-lime-400) { --boss-range-accent: #4d7c0f; }
+  .boss-tactics-page :deep(input[type="range"].accent-purple-400) { --boss-range-accent: #7e22ce; }
+  .boss-tactics-page :deep(input[type="range"].accent-cyan-400) { --boss-range-accent: #0e7490; }
 }
 
 @media (prefers-reduced-motion: reduce) {
