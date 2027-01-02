@@ -1,4 +1,4 @@
-# Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 21:33 上海时间）
+# Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 21:42 上海时间）
 
 本页根据用户 Mac 上的游戏仓库 `godot-2d-turn-based` 只读核对整理。所有分支名、提交号、文件名与数字均取自该仓库的 git 记录和文档原文；本页不补充原文没有的数值。原仓库未被修改。
 
@@ -16,9 +16,9 @@
 | 项目 | 记录 |
 |---|---|
 | 分支 | `codex/exploration-20270102`（独立工作树 `~/.codex/worktrees/explore-0102/godot-2d-turn-based`） |
-| 最新提交 | `4672a1899`，2027-01-02 21:31:58 +0800，「在独立手札接入四处街巷支线的路线与回访查询」 |
+| 最新提交 | `801147fc8`，2027-01-02 21:40:43 +0800，「在独立手札加入平底船坞船期协商预演和改选验证」 |
 | 基线 | `cab28a514`（桌面当前分支 `antigravity/starlight-academy-20261215` 的顶端） |
-| 改动文件 | 新增 `docs/EXPLORATION_0102.md`、`tools/exploration_0102/challenge.gd`、`tools/exploration_0102/run.sh`、`tools/exploration_0102/site_map.gd`、`tools/exploration_0102/kiln_check.gd`、`tools/exploration_0102/survey_check.gd`、`tools/exploration_0102/water_check.gd`、`tools/exploration_0102/water_hint.gd`；`docs/PROJECT_SCHEDULE.md` 末尾追加 1 行 |
+| 改动文件 | 新增 `docs/EXPLORATION_0102.md`、`tools/exploration_0102/challenge.gd`、`tools/exploration_0102/run.sh`、`tools/exploration_0102/site_map.gd`、`tools/exploration_0102/kiln_check.gd`、`tools/exploration_0102/survey_check.gd`、`tools/exploration_0102/water_check.gd`、`tools/exploration_0102/water_hint.gd`、`tools/exploration_0102/barge_rehearsal.gd`；`docs/PROJECT_SCHEDULE.md` 末尾追加 1 行 |
 | 约束 | 原文：「仅在 codex/exploration-20270102 工作，不合并、不推送。」「单线程每 3 分钟更新，上海时间 01-03 00:00 停止。」 |
 
 本分支 2027-01-02 晚间提交：
@@ -38,6 +38,9 @@
 | `7e4e184cc` | 21:25:36 | 为独立方位图增加按需开启的六条支线回访预览 |
 | `97af9e699` | 21:28:31 | 让回访预览支持长文滚动并隔离缺失的分支内容 |
 | `4672a1899` | 21:31:58 | 在独立手札接入四处街巷支线的路线与回访查询 |
+| `8aa46d864` | 21:34:37 | 在七地方位图标注支线起点并区分不同交谈条件 |
+| `5a1b9a95a` | 21:38:03 | 在独立手札收录五处见闻并支持平底船坞多人回访 |
+| `801147fc8` | 21:40:43 | 在独立手札加入平底船坞船期协商预演和改选验证 |
 
 `docs/EXPLORATION_0102.md` 各轮记录摘要（原文见源文档库）：
 
@@ -54,6 +57,9 @@
 - **21:25** 地图按 V 打开结局预览，按 1 或 2 查看对应的回访提示、两位人物及操作台变化（对照正式面板 `choices[0]` 对应 `first`、`choices[1]` 对应 `second`），分支标题独立于焦点，Esc/V 回地图、切换地点自动隐藏、M 返回练习，未调用剧情或存档系统。无头与 Metal 小窗口覆盖六条分支、18 段内容、关闭隐藏和九关回归。下一步：处理可选回访信息缺项或过长时的局部降级显示。
 - **21:28** 可选回访提示或对白缺失时仅标注缺段，缺选项名显示分支编号；超长标题在正文完整展示，正文支持滚轮、Page Up / Down、Home / End，切换分支回到顶部、底部按钮固定。用内存副本模拟缺项、24 行标题和 900 字正文，无头与 Metal 480×520 窗口通过末段完整显示、切换复位、另一分支可读及九关回归。正式数据未修改。下一步：核对补伞院、影偶台、涌泉坳、轮休室在独立手札的路线查询缺口。
 - **21:31** 独立手札 M 地图补齐补伞院、影偶台、涌泉坳、轮休室，按各自原地图 GATE、坐标和事件表显示入口、交谈与收尾顺序、返程，按 decision 目标区分两种回访，四处仅供查询、保留原三地九关。核对四处实际脚本与 `docs/WAYSIDE_STORIES.md`，无头和 Metal 480×520 通过七地 28 点位命中及不重叠、21 页路线、14 个结局、42 段回访与原九关回归。下一步：解决七地地图中编号被误读成强制顺序的问题。
+- **21:34** 七地地图用金色及起点键列表区分九个可接取点，1–4 为选点快捷键；按原事件表确定初始焦点，轮休室直接定位铜勺七号，补伞院提示两份记录，影偶台提示任选接戏，涌泉坳标明先借撬棍。无头及 Metal 小窗口通过起点、焦点、七地查询和九关回归，正式入口和存档未改。下一步：查看 `docs/WAYSIDE_JOURNEYS.md` 和正式见闻配置，核对尚未覆盖的探索路线。
+- **21:38** 独立手札补齐西风围场、芦影汀、补翼棚、平底船坞、存色室的路线与回访，按见闻 pages 中实际选项定位起点与两种结局；平底船坞单列竹跷和船牌，5 键选南口，原九关不变。核对五处 GATE 和地图条目，无头及 Metal 480×520 通过十二地 15 个接取点、49 个点位、36 页路线、24 个结局、74 段回访与九关回归。下一步：核对平底船坞多轮商量路线，按已有 pages 生成只读分步预演。
+- **21:40** 平底船坞地图按 B 打开船期协商预演，沿用正式 pages 的选项与目标（新增 `tools/exploration_0102/barge_rehearsal.gd`）：1 / 2 提议，出现换人按钮时按 3 可回船主处或返回对方，挂牌前可改选，两种收尾可重演，B / Esc 返回地图、M 回原练习，不写存档、不触发正式剧情。无头及 Metal 480×520 通过 22 次键盘操作和 4 次按钮坐标点击，覆盖被拒、换人、回退、改选、两种挂牌与重新开始，十二地与九关回归通过。下一步：核对补翼棚缝补规则及独立练习缺口。
 
 运行方式（原文）：在独立工作树根目录运行 `tools/exploration_0102/run.sh`，可通过 GODOT 指定 Godot 4.6.3。启动时临时复制正式试算规则和工作坊配置，退出后移除临时项目。鼠标点选，按各关目标提交。练习不读取存档，不发放正式奖励。
 
@@ -68,6 +74,7 @@
 - 21:32 桌面 docs/PROJECT_SCHEDULE.md 新增未提交排期行「一 · 批量开发（01-02～01-04 视听接入与 01-05～01-08 功能收口）」，负责人为 Antigravity。
 
 - 截至 21:33 核对，桌面工作区共有 57 个尚未提交的改动文件（516 行新增、40 行删除），涵盖：28 个 `gdscripts/scene/ui/**/*.gd` 界面脚本（皮肤配色、菜单音效、防闪烁、`_exit_tree()` 信号清理、5 处 BGM 复制独立音频副本并启用 `.loop = true`，以及 `save_diagnostics_panel.gd` 新增 `exploration_audio.json` 探针校验方案/专属地图/地貌覆盖数）、23 个 `gdscripts/scene/world/*.gd` 世界探索脚本（退出信号断开清理）、2 个战斗脚本（`djinn_battle.gd` 与 `battle_scene_actions.gd`）、`gdscripts/autoload/audio_manager.gd`（`mix_`/`fusion_`/`tech_`/`blue_` 前缀魔法音效分发）、`json/maps/exploration_audio.json`（新增 40 张专属地图与 `forest`/`house`/`stone` 3 类地貌）以及 `docs/PROJECT_SCHEDULE.md`。
+- 截至 21:42 核对，桌面工作区未提交改动增至 61 个文件（539 行新增、41 行删除，HEAD 仍为 `cab28a514`）：在 21:33 记录的 57 个文件基础上，21:34–21:38 新增 4 个界面脚本改动——`gdscripts/scene/ui/shop/sale_recovery.gd`（报价过期或兑换失败播不可用音效、赎回成功播存档点音效）、`gdscripts/scene/ui/shop/shop_order_review.gd`（清单失效播不可用音效、清空/撤销切换播确认音效）、`gdscripts/scene/ui/necropolis_camp.gd`（调排/选道具/恢复操作补确认、恢复或不可用音效）与 `gdscripts/scene/ui/necropolis_watch.gd`（`EFFECTS` 由 `const` 改为静态属性读取 `Undead.EFFECTS`）；此时 `gdscripts/scene/ui/**/*.gd` 合计 33 个、`gdscripts/scene/world/*.gd` 23 个、`gdscripts/scene/battle/**/*.gd` 2 个，其余 3 个为 `audio_manager.gd`、`exploration_audio.json` 与 `docs/PROJECT_SCHEDULE.md`。上述改动仍未提交。
 - `docs/PROJECT_SCHEDULE.md` 末尾已新增 2027-01-02 Antigravity 批量开发（Batch 1–11）与 Codex 世界探索独立开发两行排期记录。Antigravity 排期行记录已通过 `audit_exploration_audio_coverage.py`（`profiles=22 map_profiles=113 theme_profiles=47 loudness=219 errors=0`）、`audit_title_and_release_gates.gd`（`monsters=8433 missing_tex=0 missing_loc=0 qol_panels=7/7`）、全仓静态总检（634 `FLAG_KEY` 0 冲突、3,799 JSON 0 错、17,575 `res://` 0 游戏断链、三语 374/374/374 对齐）及多轮 Godot 4.6.3 无头编译验证；桌面改动尚未提交，待真机窗口试听与后续定时收尾。`docs/EXPLORATION_0102.md` 写明 `cave_station_panel`、`djinn_panel`、`dungeon_step_panel` 是「桌面正在改」的文件，Codex 侧避开它们。
 
 ## 四、此前网站尚未收录的 Codex / Antigravity 文档
