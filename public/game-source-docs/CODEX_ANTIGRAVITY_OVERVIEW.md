@@ -1,4 +1,4 @@
-# Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 22:32 上海时间）
+# Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 22:40 上海时间）
 
 本页根据用户 Mac 上的游戏仓库 `godot-2d-turn-based` 只读核对整理。所有分支名、提交号、文件名与数字均取自该仓库的 git 记录和文档原文；本页不补充原文没有的数值。原仓库未被修改。
 
@@ -16,9 +16,9 @@
 | 项目 | 记录 |
 |---|---|
 | 分支 | `codex/exploration-20270102`（独立工作树 `~/.codex/worktrees/explore-0102/godot-2d-turn-based`） |
-| 最新提交 | `72d628c5e`，2027-01-02 22:31:58 +0800，「在独立手札加入藏栎坡播果练习并验证整手撤回」 |
+| 最新提交 | `0729d7b1`，2027-01-02 22:38:17 +0800，「在独立手札加入接字巷双路线练习和七处回访」 |
 | 基线 | `cab28a514`（桌面当前分支 `antigravity/starlight-academy-20261215` 的顶端） |
-| 改动文件 | 新增 `docs/EXPLORATION_0102.md`、`tools/exploration_0102/challenge.gd`、`tools/exploration_0102/run.sh`、`tools/exploration_0102/site_map.gd`、`tools/exploration_0102/kiln_check.gd`、`tools/exploration_0102/survey_check.gd`、`tools/exploration_0102/water_check.gd`、`tools/exploration_0102/water_hint.gd`、`tools/exploration_0102/barge_rehearsal.gd`、`tools/exploration_0102/seam_practice.gd`、`tools/exploration_0102/glass_practice.gd`、`tools/exploration_0102/frame_practice.gd`、`tools/exploration_0102/foal_practice.gd`、`tools/exploration_0102/umbrella_practice.gd`、`tools/exploration_0102/spotlight_practice.gd`、`tools/exploration_0102/boulder_practice.gd`、`tools/exploration_0102/token_practice.gd`、`tools/exploration_0102/gesture_practice.gd`、`tools/exploration_0102/slide_practice.gd`、`tools/exploration_0102/seed_practice.gd`、`tools/exploration_0102/balance_practice.gd`、`tools/exploration_0102/print_practice.gd`、`tools/exploration_0102/dew_practice.gd`、`tools/exploration_0102/acorn_practice.gd`；`docs/PROJECT_SCHEDULE.md` 末尾追加 1 行 |
+| 改动文件 | 新增 `docs/EXPLORATION_0102.md`、`tools/exploration_0102/challenge.gd`、`tools/exploration_0102/run.sh`、`tools/exploration_0102/site_map.gd`、`tools/exploration_0102/kiln_check.gd`、`tools/exploration_0102/survey_check.gd`、`tools/exploration_0102/water_check.gd`、`tools/exploration_0102/water_hint.gd`、`tools/exploration_0102/barge_rehearsal.gd`、`tools/exploration_0102/seam_practice.gd`、`tools/exploration_0102/glass_practice.gd`、`tools/exploration_0102/frame_practice.gd`、`tools/exploration_0102/foal_practice.gd`、`tools/exploration_0102/umbrella_practice.gd`、`tools/exploration_0102/spotlight_practice.gd`、`tools/exploration_0102/boulder_practice.gd`、`tools/exploration_0102/token_practice.gd`、`tools/exploration_0102/gesture_practice.gd`、`tools/exploration_0102/slide_practice.gd`、`tools/exploration_0102/seed_practice.gd`、`tools/exploration_0102/fold_practice.gd`、`tools/exploration_0102/word_practice.gd`、`tools/exploration_0102/balance_practice.gd`、`tools/exploration_0102/print_practice.gd`、`tools/exploration_0102/dew_practice.gd`、`tools/exploration_0102/acorn_practice.gd`；`docs/PROJECT_SCHEDULE.md` 末尾追加 1 行 |
 | 约束 | 原文：「仅在 codex/exploration-20270102 工作，不合并、不推送。」「单线程每 3 分钟更新，上海时间 01-03 00:00 停止。」 |
 
 本分支 2027-01-02 晚间提交：
@@ -58,6 +58,8 @@
 | `38d14d7b4` | 22:26:21 | 在独立手札加入林间四事路线与双结局回访 |
 | `4012f804b` | 22:29:01 | 在独立手札加入收露台弹叶架练习与在途取消检查 |
 | `72d628c5e` | 22:31:58 | 在独立手札加入藏栎坡播果练习并验证整手撤回 |
+| `8ed4549e` | 22:35:27 | 在独立手札加入叠蜡间试折与错折展开检查 |
+| `0729d7b1` | 22:38:17 | 在独立手札加入接字巷双路线练习和七处回访 |
 
 `docs/EXPLORATION_0102.md` 各轮记录摘要（原文见源文档库）：
 
@@ -101,6 +103,19 @@
 - **22:29** 提交 `4012f804b`「在独立手札加入收露台弹叶架练习与在途取消检查」，新增 `tools/exploration_0102/dew_practice.gd`。文档记录：林间地图选收露台按 B，左右调力、上下调角，E 弹出，R 重来。复用正式弹叶架、三张花图和风势配置。飞行中锁定参数，离场或重来取消在途露珠。无头和 Metal 480×520 验证近远偏差、三种风势命中、飞行锁定、跨帧落地和取消，核对顺风飞行截图，三地试炼 9/9。下一步核对藏栎坡五窝木槽的播种方向、入仓和重试规则。
 - **22:32** 提交 `72d628c5e`「在独立手札加入藏栎坡播果练习并验证整手撤回」，新增 `tools/exploration_0102/acorn_practice.gd`。文档记录：林间地图选藏栎坡按 B，点木窝或按 1–5 向右播果，Z 撤回整手，R 重来。复用正式播棋盘，标明窝号、颗数、上次取空与过满的木窝。无头和 Metal 480×520 验证颗数不符不记手、第五窝过满、撤回还原仓数和上次标记、十一手入仓与重置，核对过满截图，三地试炼 9/9。下一步核对叠蜡间样板、试折方向及撤回判定。
 - 截至 22:31 核对，桌面 `antigravity/starlight-academy-20261215` 的 HEAD 仍是 `cab28a514`，已跟踪未提交改动增至 138 个文件（902 行新增、45 行删除），另有未跟踪的 `tools/audit_gen1_readiness.py`（合计 139 项）。相对 22:20 的 92 个已跟踪文件，22:22:52 新增 18 个世界脚本（`airship_autopilot.gd`、`ash_roster_field.gd`、`bounty_tracking_hud.gd`、`cave_overview_page.gd`、`chapter_tablet.gd`、`clockwork_exchange.gd`、`clockwork_field.gd`、`dragon_herb_field.gd`、`fulmination_sites.gd`、`karnak_coast_connections_view.gd`、`lix_wayfinder.gd`、`lost_necklace_encounter.gd`、`northern_route_query_view.gd`、`oasis_spring_field.gd`、`old_knight_sword_field.gd`、`outer_sea_beacons.gd`、`resident_source_registry.gd`、`sea_bounty_field.gd`），22:25:55 新增 22 个世界脚本（`sq10_ancient_terminal_service.gd`、`temple_manuscript_field.gd`、`wreck_shoal_sites.gd` 与 19 个 `tavern_*.gd`），22:28:52 新增 6 个界面脚本（`shop/shop_page.gd`、`shop/shop_menu.gd`、`rift_supply_budget.gd`、`partyMenu/puzzle_history_page.gd`、`partyMenu/equipment_preset_panel.gd`、`partyMenu/equipment_preset_compare.gd`），均在 `_exit_tree()` 中补充全局信号（`StoryManager.story_changed`、`GameState.inventory_changed` / `mode_changed` / `gold_changed`）断开清理。这些改动尚未提交。
+
+- 截至 22:34 核对，桌面 `antigravity/starlight-academy-20261215` 的 HEAD 仍是 `cab28a514`。已跟踪的未提交改动为 150 个文件（958 行新增、48 行删除），另有未跟踪的 `tools/audit_gen1_readiness.py`。相对 22:30 记录的 138 个文件，22:32:00 新增 `forgotten_archive.gd`、`forgotten_garden.gd`、`forgotten_harbor.gd`、`forgotten_mirror_slice.gd`、`forgotten_old_town.gd`、`forgotten_outer_gate.gd`、`istory_grove_weather.gd`、`story_map_scene.gd`、`equipment_page.gd`、`item_page.gd` 与 `party_menu.gd`；22:32:42 又新增 `twilight_environment.gd`。这些脚本在退出时断开已连接的剧情、背包或金币信号。`twilight_environment.gd` 把原先的局部刷新回调保存下来，退出时再断开。这些改动尚未提交。
+
+- **22:35** 提交 `8ed4549e`「在独立手札加入叠蜡间试折与错折展开检查」，新增 `tools/exploration_0102/fold_practice.gd`。文档记录：林间地图选叠蜡间按 B，方向键或点击选外边往里折，Z 展开，E 试合，R 重来。沿用正式折布规则，练习副本将蜡点转为整数，避免小数挤出圆点。无头和 Metal 480×520 验证横纵禁折、尺寸相同但点数不符、展开纠错、六折试合与重置。复核四格整数样板截图，三地试炼 9/9。下一步写明核对接字巷两条接字路径和中途换路条件。
+- 22:34:56 桌面修订了未提交的 `docs/PROJECT_SCHEDULE.md`：2027-01-02 Antigravity 批量开发一行由 Batch 1–11 改为 Batch 1–32，并补记商店、亡灵之城、见闻面板音效，以及 `story_map_scene`、`party_menu` 等信号清理和 `tools/audit_gen1_readiness.py`。该文件校验和由 `284e1b2a95582b8d7d3ccce63635fdaa0f58bf34330a9133615ba31faaac70c1` 变为 `a27e0cc7ebe46453c0fa9f5100ba94e6d205de5f931e374de370aba96f1be35f`。此时已跟踪的未提交改动仍为 150 个文件（958 行新增、48 行删除）。
+
+- **22:38** 提交 `0729d7b1`「在独立手札加入接字巷双路线练习和七处回访」，新增 `tools/exploration_0102/word_practice.gd`。文档记录：林间地图选接字巷按 B，按 1–7 或点选人物与招牌，E 确认，R 重来。沿用正式事件页，展示接词记录，途中可找雨禾换路。两条路线均能选两种结局并查看七处回访。无头与 Metal 480×520 验证提前到灯架、四处换路、四种路线与结局组合、七处回访和重置。核对起始、接到灯、花灯回访截图。三地试炼 9/9。文档写明五份 wayside 数据合计 21 处已覆盖。下一步写明核对全表的入口、返程及接取提示与源数据是否一致，补齐独立手札的使用说明。
+- 22:38:02 桌面又修改 `gdscripts/systems/sq10_ancient_seal_service.gd`，在结束会话时断开已连接的剧情、模式和退出信号。此时已跟踪的未提交改动为 151 个文件（972 行新增、48 行删除），另有未跟踪的 `tools/audit_gen1_readiness.py`。
+
+
+
+
+
 
 ## 三、Antigravity 最新进展
 
