@@ -405,4 +405,12 @@ const castHeroes = computed(() => {
   text-decoration: none;
 }
 
+@media (prefers-color-scheme: light) {
+  .story-detail-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover),
+  .story-detail-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover :is(.n-button__content, .n-button__icon, .n-button__icon *)) {
+    color: #451a03 !important;
+    -webkit-text-fill-color: #451a03 !important;
+  }
+}
+
 </style>

@@ -7931,4 +7931,12 @@ function bosAcShStart() {
     scroll-behavior: auto !important;
   }
 }
+@media (prefers-color-scheme: light) {
+  .boss-tactics-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover),
+  .boss-tactics-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover :is(.n-button__content, .n-button__icon, .n-button__icon *)) {
+    color: #451a03 !important;
+    -webkit-text-fill-color: #451a03 !important;
+  }
+}
+
 </style>
