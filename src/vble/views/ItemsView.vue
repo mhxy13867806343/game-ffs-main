@@ -522,7 +522,7 @@
           </div>
         </div>
 
-        <div class="overflow-x-auto rounded-xl border border-slate-800">
+        <div tabindex="0" class="overflow-x-auto rounded-xl border border-slate-800">
           <table class="w-full min-w-[640px] text-xs text-left">
             <thead class="bg-slate-900/90 text-gray-400 font-mono uppercase border-b border-slate-800">
               <tr>
@@ -570,7 +570,7 @@
         <p class="text-xs text-gray-400">
           战斗背包调合扩展内核源码，负责双元材料哈希索引、合法性校验、状态倍率覆写与战斗飘字广播：
         </p>
-        <pre class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-cyan-300 font-mono overflow-x-auto leading-relaxed">{{ alchemyScriptCode }}</pre>
+        <pre tabindex="0" class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-cyan-300 font-mono overflow-x-auto leading-relaxed">{{ alchemyScriptCode }}</pre>
       </div>
     </div>
 
@@ -659,7 +659,7 @@
               :step="1"
               :tooltip="false"
             />
-            <div class="flex justify-between text-[10px] text-gray-500 font-mono">
+            <div class="flex justify-between text-[10px] text-gray-300 font-mono">
               <span>1 片 (基础试铸)</span>
               <span>25 片 (黄金平衡)</span>
               <span>50 片 (神兵极境)</span>
@@ -681,7 +681,7 @@
               :step="5"
               :tooltip="false"
             />
-            <div class="flex justify-between text-[10px] text-gray-500 font-mono">
+            <div class="flex justify-between text-[10px] text-gray-300 font-mono">
               <span>10% (杂质以太)</span>
               <span>60% (高纯遗迹液)</span>
               <span>100% (始源纯粹核)</span>
@@ -703,7 +703,7 @@
               :step="100"
               :tooltip="false"
             />
-            <div class="flex justify-between text-[10px] text-gray-500 font-mono">
+            <div class="flex justify-between text-[10px] text-gray-300 font-mono">
               <span>800 ℃ (初火)</span>
               <span>2200 ℃ (星核熔断)</span>
               <span>3600 ℃ (超新星炽炎)</span>
@@ -725,7 +725,7 @@
               :step="0.1"
               :tooltip="false"
             />
-            <div class="flex justify-between text-[10px] text-gray-500 font-mono">
+            <div class="flex justify-between text-[10px] text-gray-300 font-mono">
               <span>1.0x (官方平价)</span>
               <span>3.0x (黑市溢价对冲)</span>
               <span>5.0x (虚空套利极境)</span>
@@ -853,7 +853,7 @@
             class="p-2.5 rounded-lg border text-xs transition-all flex flex-col justify-between"
             :class="currentSimulationStep >= idx + 1
               ? 'bg-amber-950/40 border-amber-500/60 text-amber-300'
-              : 'bg-slate-900/60 border-slate-800/80 text-gray-500'"
+              : 'bg-slate-900/60 border-slate-800/80 text-gray-300'"
           >
             <div class="font-bold mb-1 flex items-center gap-1">
               <span>{{ currentSimulationStep >= idx + 1 ? '✅' : '⏳' }}</span>
@@ -869,7 +869,7 @@
             <span class="text-amber-500 select-none">›</span>
             <span :class="log.color || 'text-gray-300'">{{ log.text }}</span>
           </div>
-          <div v-if="reforgeLogs.length === 0" class="text-gray-600 italic">
+          <div v-if="reforgeLogs.length === 0" class="text-gray-300 italic">
             等待启动推演... 点击上方【启动全流程重铸推演】按键开始推演。
           </div>
         </div>
@@ -900,7 +900,7 @@
         </div>
 
         <div class="relative">
-          <pre class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-cyan-300 font-mono overflow-x-auto leading-relaxed max-h-96">{{ currentReforgeScriptCode }}</pre>
+          <pre tabindex="0" class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-cyan-300 font-mono overflow-x-auto leading-relaxed max-h-96">{{ currentReforgeScriptCode }}</pre>
           <button
             type="button"
             class="absolute top-3 right-3 px-2.5 py-1 rounded bg-slate-800/80 hover:bg-slate-700 text-[11px] text-gray-300 border border-slate-700 cursor-pointer transition-colors"
@@ -1122,7 +1122,7 @@
 
         <div class="h-32 bg-slate-900/90 rounded-lg p-3 font-mono text-xs overflow-y-auto space-y-1 text-gray-300 border border-slate-800/80">
           <div v-for="(log, idx) in brewLogs" :key="idx" class="flex items-start gap-2">
-            <span class="text-gray-500 shrink-0">[{{ log.time }}]</span>
+            <span class="text-gray-300 shrink-0">[{{ log.time }}]</span>
             <span :class="log.color">{{ log.text }}</span>
           </div>
         </div>
@@ -1172,7 +1172,7 @@
             </n-button>
           </div>
         </div>
-        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-emerald-300 overflow-x-auto leading-relaxed max-h-[420px]">{{ currentBrewCode }}</pre>
+        <pre tabindex="0" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-emerald-300 overflow-x-auto leading-relaxed max-h-[420px]">{{ currentBrewCode }}</pre>
       </div>
     </div>
 
@@ -1259,7 +1259,7 @@
               <span class="font-mono text-teal-400 font-bold">{{ inventoryCapacityUncap }} 格槽位</span>
             </div>
             <n-slider v-control-label="'背包栏位解限容量 (Inventory Capacity)'" v-model:value="inventoryCapacityUncap" :min="64" :max="512" :step="16" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <div class="flex justify-between text-[10px] text-gray-300">
               <span>64 格 (标准单机)</span>
               <span>256 格 (扩容稳态)</span>
               <span>512 格 (海量仓储大世界)</span>
@@ -1272,7 +1272,7 @@
               <span class="font-mono text-teal-400 font-bold">{{ itemStackLimitUncap }} 个/格</span>
             </div>
             <n-slider v-control-label="'同类道具堆叠上限 (Item Stack Limit)'" v-model:value="itemStackLimitUncap" :min="99" :max="9999" :step="100" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <div class="flex justify-between text-[10px] text-gray-300">
               <span>99 个 (复古限制)</span>
               <span>999 个 (现代标准)</span>
               <span>9999 个 (绝对无上限)</span>
@@ -1285,7 +1285,7 @@
               <span class="font-mono text-teal-400 font-bold">{{ sortingAlgorithmLatency.toFixed(2) }} ms</span>
             </div>
             <n-slider v-control-label="'启发式排序解算节拍 (Sort Latency Target)'" v-model:value="sortingAlgorithmLatency" :min="0.1" :max="2.0" :step="0.05" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <div class="flex justify-between text-[10px] text-gray-300">
               <span>0.10 ms (微秒级零卡顿)</span>
               <span>0.35 ms (多线程平衡)</span>
               <span>2.00 ms (深度聚类分析)</span>
@@ -1298,7 +1298,7 @@
               <span class="font-mono text-teal-400 font-bold">Tier-{{ autoDeconstructThreshold }} ({{ autoDeconstructThreshold === 0 ? '不分解' : '分解劣质白装' }})</span>
             </div>
             <n-slider v-control-label="'自动无损分解粗糙品阶阈值 (Deconstruct Tier)'" v-model:value="autoDeconstructThreshold" :min="0" :max="5" :step="1" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <div class="flex justify-between text-[10px] text-gray-300">
               <span>Tier-0 保留全部</span>
               <span>Tier-2 自动融炼灰白</span>
               <span>Tier-5 高阶精炼转化</span>
@@ -1315,7 +1315,7 @@
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-slate-800">
               <div>
                 <div class="text-xs font-bold text-gray-200">拾取掉落物时自动整理</div>
-                <div class="text-[10px] text-gray-500">后台零感知合并零碎堆叠与同类插槽</div>
+                <div class="text-[10px] text-gray-300">后台零感知合并零碎堆叠与同类插槽</div>
               </div>
               <n-switch aria-label="拾取掉落物时自动整理" v-model:value="autoSortOnLoot" size="small" />
             </div>
@@ -1323,7 +1323,7 @@
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-slate-800">
               <div>
                 <div class="text-xs font-bold text-gray-200">关键剧情信物绝对锁定</div>
-                <div class="text-[10px] text-gray-500">防止误售或丢弃主线水晶残简</div>
+                <div class="text-[10px] text-gray-300">防止误售或丢弃主线水晶残简</div>
               </div>
               <n-switch aria-label="关键剧情信物绝对锁定" v-model:value="preventKeyItemDrop" size="small" />
             </div>
@@ -1331,7 +1331,7 @@
             <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-slate-800">
               <div>
                 <div class="text-xs font-bold text-gray-200">炼金配方批量一键自循环合成</div>
-                <div class="text-[10px] text-gray-500">自动消耗低级素材批量制备特级圣药</div>
+                <div class="text-[10px] text-gray-300">自动消耗低级素材批量制备特级圣药</div>
               </div>
               <n-switch aria-label="炼金配方批量一键自循环合成" v-model:value="batchBrewOneClick" size="small" />
             </div>
@@ -1388,7 +1388,7 @@
 
         <div class="h-32 bg-slate-900/90 rounded-lg p-3 font-mono text-xs overflow-y-auto space-y-1 text-gray-300 border border-slate-800/80">
           <div v-for="(log, idx) in inventoryLogs" :key="idx" class="flex items-start gap-2">
-            <span class="text-gray-500 shrink-0">[{{ log.time }}]</span>
+            <span class="text-gray-300 shrink-0">[{{ log.time }}]</span>
             <span :class="log.color">{{ log.text }}</span>
           </div>
         </div>
@@ -1437,7 +1437,7 @@
             </n-button>
           </div>
         </div>
-        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-teal-300 overflow-x-auto leading-relaxed max-h-[420px]">{{ currentInventoryCode }}</pre>
+        <pre tabindex="0" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-teal-300 overflow-x-auto leading-relaxed max-h-[420px]">{{ currentInventoryCode }}</pre>
       </div>
     </div>
 
@@ -1521,7 +1521,7 @@
               <div class="font-mono text-[10px] text-amber-300">tier {{ r.tier }} · §2 无同名同素材条目</div>
             </div>
           </div>
-          <div class="text-[10px] text-gray-500">9.2：这三条来自 mixRecipes.ts，推演台以前只从 §2 卡片做单向对照。本卡只做反向展示，不把它们写成 §2 别名，也不在裁定前删除或改写任一侧。「恢复药」与本卷「回复药」用字是否同一道具仍未裁定，本对照按原文照录。</div>
+          <div class="text-[10px] text-gray-300">9.2：这三条来自 mixRecipes.ts，推演台以前只从 §2 卡片做单向对照。本卡只做反向展示，不把它们写成 §2 别名，也不在裁定前删除或改写任一侧。「恢复药」与本卷「回复药」用字是否同一道具仍未裁定，本对照按原文照录。</div>
         </div>
 
         <!-- 选中禁忌秘方实时战斗突破模拟器 -->
@@ -1573,7 +1573,7 @@
           <div class="text-gray-300">药师通过“调合（Mix）”指令，可在战斗中将两件普通道具瞬时融合为逆转战局的生体灵药：</div>
           <div class="space-y-1" data-vol05-mix-table-original>
             <div class="font-bold text-emerald-200 text-[11px]">§2 药师禁忌调合配方矩阵（原文照录）</div>
-            <div class="overflow-x-auto"><table class="m-scroll-table w-full text-left border-collapse text-[11px]">
+            <div tabindex="0" class="overflow-x-auto"><table class="m-scroll-table w-full text-left border-collapse text-[11px]">
               <thead><tr class="text-emerald-200 border-b border-slate-700"><th class="py-1 pr-2">调合素材 A</th><th class="py-1 pr-2">调合素材 B</th><th class="py-1 pr-2">产出终极灵药</th><th class="py-1 pr-2">功效与战斗判定机制</th></tr></thead>
               <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">回复药 (Potion)</td><td class="py-1 pr-2">龙之牙 (Dragon Fang)</td><td class="py-1 pr-2">生体龙之灵药</td><td class="py-1 pr-2">单体 HP 上限提升 100%，并瞬时补满全部 HP</td></tr>
@@ -1583,16 +1583,16 @@
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">毒消 (Antidote)</td><td class="py-1 pr-2">龟壳 (Turtle Shell)</td><td class="py-1 pr-2">生铁硬化 (Iron Wall)</td><td class="py-1 pr-2">物理防御力提升 200%，免疫击飞与打退硬直</td></tr>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">眼药 (Eyedrop)</td><td class="py-1 pr-2">龙之牙 (Dragon Fang)</td><td class="py-1 pr-2">黑暗之光 (Dark Mist)</td><td class="py-1 pr-2">敌全场 80% 概率赋予盲目、沉默与减速三重压制</td></tr>
               </tbody></table></div>
-            <div class="text-[10px] text-gray-500">按 VOL.05 §2 配方表原文照录；上方秘方卡与双源对账不改写本表。ECO-C03 仍待策划裁定。</div>
+            <div class="text-[10px] text-gray-300">按 VOL.05 §2 配方表原文照录；上方秘方卡与双源对账不改写本表。ECO-C03 仍待策划裁定。</div>
           </div>
           <div class="text-gray-400 italic">官网推演台对照（非引擎运行时、亦不关闭 §7 ECO-C03）见本卷 §9。本节 6 条仍是白皮书配方原文；与 mixRecipes.ts 名称、素材均不同的冲突仍待策划裁定，不得把任一表单方面写成已经统一。</div>
-          <div class="text-[10px] text-gray-500">按 VOL.05 §2 表前引言与表后说明原文照录；ECO-C03 仍待策划裁定。</div>
+          <div class="text-[10px] text-gray-300">按 VOL.05 §2 表前引言与表后说明原文照录；ECO-C03 仍待策划裁定。</div>
         </div>
       <div class="p-4 rounded-xl bg-slate-950/85 border border-lime-500/30 space-y-2 text-xs">
         <div class="font-bold text-lime-300 text-sm">🧪 MIX-F01 / F03 / F04 / F05 / F06 独立效果窗（不改写上方三个数字栏）</div>
         <div class="font-mono text-gray-200">当前激活秘方：{{ currentForbiddenMix.id }} {{ currentForbiddenMix.product }}</div>
         <div v-if="currentForbiddenMix.id === 'MIX-F03'" class="space-y-2">
-          <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" v-model="mixFxDown" class="accent-lime-400" /><span>目标队员已倒地</span></label>
+          <label class="flex items-center gap-2 cursor-pointer"><input id="items-mixFxDown" name="items-mixFxDown" type="checkbox" v-model="mixFxDown" class="accent-lime-400" /><span>目标队员已倒地</span></label>
           <button type="button" class="px-2 py-0.5 rounded border border-lime-500/50 bg-lime-900/40 text-lime-100 cursor-pointer" @click="mixFxUse">对目标使用</button>
           <div class="font-mono text-gray-200">目标状态：{{ mixFxDown ? '倒地' : '未倒地' }} · 自动复活（Reraise）：{{ mixFxReraise ? '已挂上' : '未挂上' }}</div>
         </div>
@@ -1622,7 +1622,7 @@
         </div>
         <div v-else class="text-gray-400">请在上方选择 MIX-F01、MIX-F03、MIX-F04、MIX-F05 或 MIX-F06。F02 仍由三个数字栏显示。</div>
         <div v-if="mixFxMsg" class="font-mono text-lime-200">{{ mixFxMsg }}</div>
-        <div class="text-[10px] text-gray-500">效果文字取自 §2 与本页 simSummary。基础最大 MP 沿用上方只读换算，该换算只存在于推演台。展示台不是调合运行时。</div>
+        <div class="text-[10px] text-gray-300">效果文字取自 §2 与本页 simSummary。基础最大 MP 沿用上方只读换算，该换算只存在于推演台。展示台不是调合运行时。</div>
       </div>
 
       <!-- 2. VOL.04 §4 青魔道士 30 大青魔法黄金三法则习得验证器 & 黑冲击 Lv/2 -> 5级即死连携台 -->
@@ -1667,21 +1667,21 @@
           <!-- 三黄金法则开关验证 -->
           <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2.5">
             <div class="text-xs font-bold text-white">研习条件开关：</div>
-            <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               <label class="flex items-center gap-2 p-2 rounded bg-slate-950 border border-slate-800 cursor-pointer">
-                <input v-model="blueRuleEquipped" type="checkbox" class="accent-cyan-400" />
+                <input id="items-blueRuleEquipped" name="items-blueRuleEquipped" v-model="blueRuleEquipped" type="checkbox" class="accent-cyan-400" />
                 <span>① 受击队员装备【学习】</span>
               </label>
               <label class="flex items-center gap-2 p-2 rounded bg-slate-950 border border-slate-800 cursor-pointer">
-                <input v-model="blueRuleHitBySkill" type="checkbox" class="accent-cyan-400" />
+                <input id="items-blueRuleHitBySkill" name="items-blueRuleHitBySkill" v-model="blueRuleHitBySkill" type="checkbox" class="accent-cyan-400" />
                 <span>② 被该法术亲身命中</span>
               </label>
               <label class="flex items-center gap-2 p-2 rounded bg-slate-950 border border-slate-800 cursor-pointer">
-                <input v-model="blueRuleSurvived" type="checkbox" class="accent-cyan-400" />
+                <input id="items-blueRuleSurvived" name="items-blueRuleSurvived" v-model="blueRuleSurvived" type="checkbox" class="accent-cyan-400" />
                 <span>③ 当前行动结算后存活</span>
               </label>
               <label class="flex items-center gap-2 p-2 rounded bg-slate-950 border border-slate-800 cursor-pointer">
-                <input v-model="blueRuleBeastControl" type="checkbox" class="accent-amber-400" />
+                <input id="items-blueRuleBeastControl" name="items-blueRuleBeastControl" v-model="blueRuleBeastControl" type="checkbox" class="accent-amber-400" />
                 <span>④ 魔兽使【操纵】诱导施放</span>
               </label>
             </div>
@@ -1789,7 +1789,7 @@
             <li><strong class="text-gray-100">发布记录</strong>：站点更新日志 v2.2.375（2026-11-07）首次交付；v2.2.377 按本卷 §2 原文校正效果文案，并去掉无出处的 Lv.255、19,998 上限等表述</li>
           </ul>
           <div class="text-gray-300 leading-relaxed">推演台以白皮书 §2 为卡片主数据，逐条标注与 mixRecipes.ts 的关系，<strong class="text-gray-100">不擅自合并两表</strong>：</div>
-          <div class="overflow-x-auto"><table class="m-scroll-table w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" class="overflow-x-auto"><table class="m-scroll-table w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">推演台编号</th><th class="py-1 pr-2">白皮书 §2 产出</th><th class="py-1 pr-2">素材 A + B（与 §2 一致）</th><th class="py-1 pr-2">官网对站点源的标注</th><th class="py-1 pr-2">点击后实际改写的数字</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">MIX-F01</td><td class="py-1 pr-2">生体龙之灵药</td><td class="py-1 pr-2">回复药 + 龙之牙</td><td class="py-1 pr-2">近似：巨人之药（巨人之血 + 圣水）；效果相近，名称与素材不同，待合并</td><td class="py-1 pr-2">战中 HP 上限 = 基础最大 HP × 2</td></tr>
@@ -1801,7 +1801,7 @@
             </tbody>
           </table></div>
           <div class="text-gray-300 leading-relaxed">滑动控件与显示范围（以校正后源码为准，不是白皮书公式）：</div>
-          <div class="overflow-x-auto"><table class="m-scroll-table m-scroll-controls w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" class="overflow-x-auto"><table class="m-scroll-table m-scroll-controls w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">控件 / 显示</th><th class="py-1 pr-2">源码行为</th><th class="py-1 pr-2">说明</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">受调合目标基础等级</td><td class="py-1 pr-2">滑杆 1～99，默认 52</td><td class="py-1 pr-2">仅 MIX-F02 在显示上 +20；<strong class="text-gray-100">没有</strong> Lv.255 上限</td></tr>
@@ -1812,7 +1812,7 @@
           </table></div>
           <div class="text-gray-300 leading-relaxed">同页该工坊后半还有 VOL.04 §4 青魔法研习验证器与「黑之冲击 ÷2 × 龙之力 +20 → 等级5即死」推演，合同正文在《04_JOB_SYSTEM.md》，不在本卷展开，以免两卷重复维护。</div>
           <div class="font-bold text-cyan-100 text-[11px]">9.2 未纳入本推演台或仍待裁定（勿当成官网已可玩或已经统一口径）</div>
-          <div class="overflow-x-auto"><table class="m-scroll-table w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" class="overflow-x-auto"><table class="m-scroll-table w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">条款或对象</th><th class="py-1 pr-2">权威出处</th><th class="py-1 pr-2">当前状态</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">将 §2 与 mixRecipes.ts 合并为一张权威配方表</td><td class="py-1 pr-2">§7 ECO-C03</td><td class="py-1 pr-2"><strong class="text-gray-100">仍待策划裁定</strong>。推演台只展示差异，不关闭清单；ECO-AC-06 仍要求全部冲突关闭前不发布经济数值版本</td></tr>
@@ -1824,7 +1824,7 @@
             </tbody>
           </table></div>
           <div class="font-bold text-cyan-100 text-[11px]">9.3 门户推演验收对照</div>
-          <div class="overflow-x-auto"><table class="m-scroll-table w-full text-left border-collapse text-[11px]">
+          <div tabindex="0" class="overflow-x-auto"><table class="m-scroll-table w-full text-left border-collapse text-[11px]">
             <thead><tr class="text-cyan-200 border-b border-slate-700"><th class="py-1 pr-2">编号</th><th class="py-1 pr-2">验收项</th><th class="py-1 pr-2">判定方式（针对官网推演台，而非引擎，亦不视为关闭 ECO-C03）</th></tr></thead>
             <tbody>
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-PORTAL-01</td><td class="py-1 pr-2">六条 §2 配方名称、素材、效果与白皮书一致</td><td class="py-1 pr-2">六张卡片分别显示生体龙之灵药、龙之力、生命祝福、法力超频、生铁硬化、黑暗之光，素材与功效可对上 §2 表</td></tr>
@@ -1835,7 +1835,7 @@
               <tr class="border-b border-slate-800/70 align-top text-gray-300"><td class="py-1 pr-2">ECO-PORTAL-06</td><td class="py-1 pr-2">无出处上限不得作为合同出现</td><td class="py-1 pr-2">等级滑杆 1～99。HP 滑杆 min=1,000、步进 250，默认 6,500（F01 显示 13,000）；步进最右为 9,750（翻倍 19,500）。属性虽写 max=9,999，但该值不在格子上，不得把 9,999 或 19,998 写成可稳定复现的输入，更不能当成白皮书上限</td></tr>
             </tbody>
           </table></div>
-        <div class="text-[10px] text-gray-500">按 VOL.05 §9 原文照录；门户对照说明，展示不代表验收已通过。ECO-C01～C04 仍待裁定。</div>
+        <div class="text-[10px] text-gray-300">按 VOL.05 §9 原文照录；门户对照说明，展示不代表验收已通过。ECO-C01～C04 仍待裁定。</div>
       </div>
     </div>
   </div>
@@ -1844,6 +1844,31 @@
 <script setup lang="ts">
 import { vControlLabel } from '@/vble/utils/controlLabel'
 import type { Directive } from 'vue'
+import { onUnmounted } from 'vue'
+
+let isItemsUnmounted = false
+const pendingTimeouts = new Set<ReturnType<typeof setTimeout>>()
+const scheduleTimeout = (fn: () => void, ms: number) => {
+  const id = setTimeout(() => {
+    pendingTimeouts.delete(id)
+    if (!isItemsUnmounted) fn()
+  }, ms)
+  pendingTimeouts.add(id)
+  return id
+}
+const waitMs = (ms: number) => new Promise<boolean>((resolve) => {
+  const id = setTimeout(() => {
+    pendingTimeouts.delete(id)
+    resolve(!isItemsUnmounted)
+  }, ms)
+  pendingTimeouts.add(id)
+})
+onUnmounted(() => {
+  isItemsUnmounted = true
+  pendingTimeouts.forEach(id => clearTimeout(id))
+  pendingTimeouts.clear()
+})
+
 import { useGameStore } from '../stores/gameStore'
 import { usePagination } from '@/composables/usePagination'
 import { getGodotNoticesByListPath } from '../config/godotNoticesConfig'
@@ -1958,7 +1983,7 @@ const applySimItemUse = () => {
     usageNotice.value = `✅ 对【${target.name}】使用了【${item.name}】（扣除1个）：${detail}`
   }
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     usageNotice.value = ''
   }, 4000)
 }
@@ -2230,7 +2255,7 @@ const synthesisResult = computed<AlchemyRecipe>(() => {
 
 const triggerAlchemyMix = () => {
   mixNotice.value = `⚗️ 调合成功！炼成【${synthesisResult.value.name}】，已释放战术效能！`
-  setTimeout(() => {
+  scheduleTimeout(() => {
     mixNotice.value = ''
   }, 3500)
 }
@@ -2241,7 +2266,7 @@ const loadRecipeToReactor = (r: AlchemyRecipe) => {
   if (ing1) selectedIngA.value = ing1
   if (ing2) selectedIngB.value = ing2
   mixNotice.value = `已将【${r.name}】配方原料载入即时反应炉！`
-  setTimeout(() => {
+  scheduleTimeout(() => {
     mixNotice.value = ''
   }, 2500)
 }
@@ -2442,27 +2467,27 @@ const runReforgeSimulation = async () => {
   }
 
   appendLog('[INIT] 启动太古神兵重铸与遗迹远古炼金合成管线...', 'text-amber-400 font-bold')
-  await new Promise(r => setTimeout(r, 400))
+  if (!(await waitMs(400))) return
 
   // Step 1
   currentSimulationStep.value = 1
   appendLog(`[STEP 1] 扫描 ${shardCount.value} 枚太古神兵碎片，检测以太纯度 ${aetherFluxPurity.value}%，共鸣频率相干锁定。`, 'text-cyan-300')
-  await new Promise(r => setTimeout(r, 450))
+  if (!(await waitMs(450))) return
 
   // Step 2
   currentSimulationStep.value = 2
   appendLog(`[STEP 2] 激活以太残渣无损回收阀: ${aetherResidueRecovery.value ? '已就绪 (85%返还)' : '未开启'}；极品锁相环: ${transmutationPurityLock.value ? '已锁定' : '未开启'}。`, 'text-purple-300')
-  await new Promise(r => setTimeout(r, 450))
+  if (!(await waitMs(450))) return
 
   // Step 3
   currentSimulationStep.value = 3
   appendLog(`[STEP 3] 远古高炉升温至 ${catalystTemp.value} ℃！分子晶格彻底熔铸，流派【${currentArchetype.value.name}】神性注入，战力估值 +${calculatedReforgeCP.value} CP！`, 'text-rose-400 font-bold')
-  await new Promise(r => setTimeout(r, 500))
+  if (!(await waitMs(500))) return
 
   // Step 4
   currentSimulationStep.value = 4
   appendLog(`[STEP 4] 穿越时空黑市裂隙，折现汇率 ${blackMarketRate.value.toFixed(2)}x，隐匿披风免税结算期望获利 ${calculatedArbitrageProfit.value.toLocaleString()} Gil！`, 'text-emerald-300')
-  await new Promise(r => setTimeout(r, 450))
+  if (!(await waitMs(450))) return
 
   // Step 5
   currentSimulationStep.value = 5
@@ -2785,7 +2810,7 @@ const runBrewingSimulation = () => {
     { time: new Date().toLocaleTimeString(), text: `[CauldronHeat] 炉温锁定 ${cauldronHeat.value} °C，主材配比纯度 ${reagentPurity.value}%`, color: 'text-emerald-400' }
   ]
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     brewSimStage.value = 2
     brewSimProgress.value = 40
     brewSimStageName.value = '催化反应计时与气压安全泄压门禁'
@@ -2796,7 +2821,7 @@ const runBrewingSimulation = () => {
     })
   }, 400)
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     brewSimStage.value = 3
     brewSimProgress.value = 65
     brewSimStageName.value = '圣水稀释调和与全队以太扩散光环挂载'
@@ -2807,7 +2832,7 @@ const runBrewingSimulation = () => {
     })
   }, 800)
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     brewSimStage.value = 4
     brewSimProgress.value = 85
     brewSimStageName.value = '恢复上限天花板突破与药力结晶封装'
@@ -2818,7 +2843,7 @@ const runBrewingSimulation = () => {
     })
   }, 1200)
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     brewSimStage.value = 5
     brewSimProgress.value = 100
     brewSimStageName.value = '推演闭环完成，圣药认证证书已签署'
@@ -3078,7 +3103,7 @@ const runSimulatedInventory = () => {
     color: 'text-teal-300'
   })
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     inventoryStep.value = 2
     inventoryLogs.value.unshift({
       time: new Date().toLocaleTimeString(),
@@ -3087,7 +3112,7 @@ const runSimulatedInventory = () => {
     })
   }, 400)
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     inventoryStep.value = 3
     inventoryLogs.value.unshift({
       time: new Date().toLocaleTimeString(),
@@ -3096,7 +3121,7 @@ const runSimulatedInventory = () => {
     })
   }, 800)
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     inventoryStep.value = 4
     inventoryLogs.value.unshift({
       time: new Date().toLocaleTimeString(),
@@ -3105,7 +3130,7 @@ const runSimulatedInventory = () => {
     })
   }, 1200)
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     inventoryStep.value = 5
     const hash = 'INV-SHA256-' + Math.random().toString(16).substring(2, 10).toUpperCase() + Math.random().toString(16).substring(2, 6).toUpperCase()
     inventoryCertHash.value = hash
@@ -3744,5 +3769,33 @@ const blueComboResult = computed(() => {
   }
 }
 
+
+/* 统一键盘焦点环、亮色警示次级按钮悬停对比度与减少动态效果支持 */
+.items-page :is(a, button, [role="button"], input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 3px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: light) {
+  .items-page :is(a, button, [role="button"], input, select, textarea, [tabindex="0"]):focus-visible {
+    outline-color: #0284c7;
+  }
+  .items-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover),
+  .items-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover :is(.n-button__content, .n-button__icon, .n-button__icon *)) {
+    color: #451a03 !important;
+    -webkit-text-fill-color: #451a03 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .items-page *,
+  .items-page *::before,
+  .items-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 </style>
 

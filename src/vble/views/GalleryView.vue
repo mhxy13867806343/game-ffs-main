@@ -89,22 +89,22 @@
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">精选视觉资产</div>
         <div class="text-2xl font-black text-cyan-400 font-mono mt-1">{{ galleryData.length }} 幅</div>
-        <div class="text-[10px] text-gray-500 mt-0.5">战斗 / 地貌 / UI / 特效</div>
+        <div class="text-[10px] text-gray-300 mt-0.5">战斗 / 地貌 / UI / 特效</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">魔导特效管线</div>
         <div class="text-2xl font-black text-amber-400 font-mono mt-1">{{ categories.filter(c => c.id !== 'all').length }} 大类型</div>
-        <div class="text-[10px] text-gray-500 mt-0.5">战斗 / 地貌 / UI / 特效</div>
+        <div class="text-[10px] text-gray-300 mt-0.5">战斗 / 地貌 / UI / 特效</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">目标渲染性能</div>
         <div class="text-2xl font-black text-emerald-400 font-mono mt-1">60 ~ 120 FPS</div>
-        <div class="text-[10px] text-gray-500 mt-0.5">Forward+ / Mobile 动态适配</div>
+        <div class="text-[10px] text-gray-300 mt-0.5">Forward+ / Mobile 动态适配</div>
       </div>
       <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
         <div class="text-xs text-gray-400">着色器控制核心</div>
         <div class="text-2xl font-black text-purple-400 font-mono mt-1">Godot 4.x</div>
-        <div class="text-[10px] text-gray-500 mt-0.5">vfx_controller.gd</div>
+        <div class="text-[10px] text-gray-300 mt-0.5">vfx_controller.gd</div>
       </div>
     </div>
 
@@ -164,7 +164,7 @@
         </div>
 
         <div class="p-4 pt-2 border-t border-slate-800/80 flex items-center justify-between">
-          <span class="text-[11px] text-gray-500">渲染通道: Forward+</span>
+          <span class="text-[11px] text-gray-300">渲染通道: Forward+</span>
           <n-button size="tiny" secondary type="info" @click="openModal(item)">
             🔍 放大检视
           </n-button>
@@ -300,7 +300,7 @@
                 <div class="text-3xl font-black font-mono mt-1 tracking-wider" :class="vfxPerfResult.fpsColor">
                   {{ vfxPerfResult.fps }} FPS
                 </div>
-                <div class="text-[10px] text-gray-500 mt-1">
+                <div class="text-[10px] text-gray-300 mt-1">
                   {{ vfxPerfResult.fpsSummary }}
                 </div>
               </div>
@@ -334,7 +334,7 @@
             </div>
           </div>
 
-          <div class="pt-2 text-[10px] text-gray-500 border-t border-slate-800 flex items-center justify-between">
+          <div class="pt-2 text-[10px] text-gray-300 border-t border-slate-800 flex items-center justify-between">
             <span>引擎算法: vfx_particle_controller.gd</span>
             <span class="text-cyan-400">VBLE Render Engine v2.2.212</span>
           </div>
@@ -376,16 +376,16 @@
     <!-- 📺 复古像素 CRT 显像管与色差滤镜仿真实验室 (Retro Pixel CRT Shader Studio) -->
     <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#0a0f1d] via-[#10172c] to-[#0a0f1d] border border-amber-500/40 shadow-[0_0_35px_rgba(245,158,11,0.15)] space-y-6 relative overflow-hidden">
       <!-- 顶部标题与介绍 -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="shrink-0 px-2.5 py-0.5 rounded text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
               RETRO CRT SHADER LAB
             </span>
-            <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-              <span>📺</span> 复古像素 CRT 显像管与色差滤镜仿真实验室
-            </h2>
           </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 leading-snug">
+            <span>📺</span> 复古像素 CRT 显像管与色差滤镜仿真实验室
+          </h2>
           <p class="text-xs text-gray-400 mt-1">
             动态模拟 90 年代特丽珑 PVM 显像管扫描线 (Scanlines)、RGB 棱镜色差分离、球面失真与荧光粉余辉，一键唤醒纯正黄金复古视效。
           </p>
@@ -417,7 +417,7 @@
           <!-- 经典 CRT 电视外壳框体 -->
           <div class="w-full max-w-lg p-3 sm:p-5 rounded-3xl bg-gradient-to-b from-stone-800 via-stone-900 to-stone-950 border-4 border-stone-700 shadow-2xl relative">
             <!-- 顶部散热孔装饰与复古标识 -->
-            <div class="flex items-center justify-between px-2 pb-2 text-[10px] text-stone-400 font-mono">
+            <div class="flex items-center justify-between px-2 pb-2 text-[10px] text-gray-300 font-mono">
               <span class="flex items-center gap-1">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                 <span>PVM-1992 TRINITRON</span>
@@ -455,7 +455,7 @@
             <!-- 底部机身控制旋钮与开关 -->
             <div class="flex items-center justify-between pt-3 px-3">
               <div class="flex items-center gap-2">
-                <span class="text-[10px] text-stone-400">样张切换:</span>
+                <span class="text-[10px] text-gray-300">样张切换:</span>
                 <button
                   v-for="(_img, idx) in crtSampleImages"
                   :key="idx"
@@ -475,7 +475,7 @@
               </div>
             </div>
           </div>
-          <div class="text-[11px] text-gray-500 mt-2 text-center">
+          <div class="text-[11px] text-gray-300 mt-2 text-center">
             💡 提示：左侧为 WebGL/CSS 着色器实时渲染显像；可拖拽右侧滑块自定义你的专属复古视效！
           </div>
         </div>
@@ -640,7 +640,7 @@
                   场景 {{ idx + 1 }}
                 </button>
               </div>
-              <span class="text-[10px] text-gray-500">动态色彩直方图解算</span>
+              <span class="text-[10px] text-gray-300">动态色彩直方图解算</span>
             </div>
 
             <!-- 动态三色波形卡片 -->
@@ -678,7 +678,7 @@
             <span class="flex items-center gap-1.5">
               <span>🎛️</span> 后处理调色参数 (Grading Uniforms)
             </span>
-            <span class="text-[10px] text-gray-500 font-mono">0.12ms 算力极简</span>
+            <span class="text-[10px] text-gray-300 font-mono">0.12ms 算力极简</span>
           </div>
 
           <!-- 曝光度 -->
@@ -697,7 +697,7 @@
               <span class="font-mono text-amber-400 font-bold">{{ gradingColorTemp }} K</span>
             </div>
             <n-slider aria-label="色温平衡 (Color Temperature) 滑杆" v-model:value="gradingColorTemp" :min="3200" :max="7800" :step="100" />
-            <div class="flex justify-between text-[9px] text-gray-500">
+            <div class="flex justify-between text-[9px] text-gray-300">
               <span>3200K 暖金晨曦</span>
               <span>5500K 中性日光</span>
               <span>7800K 冰蓝冷月</span>
@@ -889,22 +889,22 @@
             <div class="p-3 rounded-lg bg-slate-950/70 border border-slate-800">
               <div class="text-[10px] text-gray-400">介质散射系数 σs</div>
               <div class="font-mono text-cyan-400 font-bold text-sm mt-0.5">{{ volumetricMetrics.sigma_s }}</div>
-              <div class="text-[9px] text-gray-500 mt-0.5">Rayleigh/Mie 散射</div>
+              <div class="text-[9px] text-gray-300 mt-0.5">Rayleigh/Mie 散射</div>
             </div>
             <div class="p-3 rounded-lg bg-slate-950/70 border border-slate-800">
               <div class="text-[10px] text-gray-400">介质吸收系数 σa</div>
               <div class="font-mono text-amber-400 font-bold text-sm mt-0.5">{{ volumetricMetrics.sigma_a }}</div>
-              <div class="text-[9px] text-gray-500 mt-0.5">以太吸收衰减</div>
+              <div class="text-[9px] text-gray-300 mt-0.5">以太吸收衰减</div>
             </div>
             <div class="p-3 rounded-lg bg-slate-950/70 border border-slate-800">
               <div class="text-[10px] text-gray-400">显存 VRAM 占用</div>
               <div class="font-mono text-purple-400 font-bold text-sm mt-0.5">{{ volumetricMetrics.vramUsage }} MB</div>
-              <div class="text-[9px] text-gray-500 mt-0.5">3D Froxel 缓冲</div>
+              <div class="text-[9px] text-gray-300 mt-0.5">3D Froxel 缓冲</div>
             </div>
             <div class="p-3 rounded-lg bg-slate-950/70 border border-slate-800">
               <div class="text-[10px] text-gray-400">综合管线评级</div>
               <div class="font-mono text-emerald-400 font-bold text-xs mt-0.5 truncate">{{ volumetricMetrics.rating }}</div>
-              <div class="text-[9px] text-gray-500 mt-0.5">Forward+ Clustered</div>
+              <div class="text-[9px] text-gray-300 mt-0.5">Forward+ Clustered</div>
             </div>
           </div>
 
@@ -914,7 +914,7 @@
               <span class="flex items-center gap-1.5 text-cyan-300 font-bold">
                 <span>💻</span> 光线步进着色器分步执行日志 (Shader Execution Terminal)
               </span>
-              <span class="text-[10px] text-gray-500">步进缓存: 实时同步</span>
+              <span class="text-[10px] text-gray-300">步进缓存: 实时同步</span>
             </div>
             <div class="space-y-1 text-[11px] text-gray-300 max-h-28 overflow-y-auto custom-scrollbar">
               <div v-for="(log, idx) in volumetricSimulationLogs" :key="idx" class="flex items-start gap-1.5">
@@ -947,7 +947,7 @@
               <span class="font-mono text-cyan-400 font-bold">{{ volumetricDensity.toFixed(2) }}</span>
             </div>
             <n-slider aria-label="雾介质基础密度 (Fog Media Density) 滑杆" v-model:value="volumetricDensity" :min="0.01" :max="1.0" :step="0.01" />
-            <div class="flex justify-between text-[9px] text-gray-500">
+            <div class="flex justify-between text-[9px] text-gray-300">
               <span>0.01 薄雾清晨</span>
               <span>0.50 密林烟障</span>
               <span>1.00 虚空浓云</span>
@@ -1060,7 +1060,7 @@
         </div>
       </div>
 
-      <pre class="p-4 rounded-xl bg-slate-950 text-xs font-mono text-emerald-300 overflow-x-auto leading-relaxed border border-slate-900 max-h-56 custom-scrollbar"><code v-if="activeGalleryGodotTab === 'volumetric'">{{ godotVolumetricShaderCode }}</code><code v-else-if="activeGalleryGodotTab === 'orchestrator'">{{ godotOrchestratorCode }}</code><code v-else-if="activeGalleryGodotTab === 'vfx'">{{ godotCodeText }}</code><code v-else>{{ godotGradingCodeText }}</code></pre>
+      <pre tabindex="0" class="p-4 rounded-xl bg-slate-950 text-xs font-mono text-emerald-300 overflow-x-auto leading-relaxed border border-slate-900 max-h-56 custom-scrollbar"><code v-if="activeGalleryGodotTab === 'volumetric'">{{ godotVolumetricShaderCode }}</code><code v-else-if="activeGalleryGodotTab === 'orchestrator'">{{ godotOrchestratorCode }}</code><code v-else-if="activeGalleryGodotTab === 'vfx'">{{ godotCodeText }}</code><code v-else>{{ godotGradingCodeText }}</code></pre>
     </div>
 
     <!-- 第六部分: 全域超光速着色器管线、全息折射光栅与虚空全光谱渲染工坊 (Holographic Spectrum Studio v2.2.298) -->
@@ -1153,7 +1153,7 @@
               :step="50"
               :tooltip="false"
             />
-            <div class="flex justify-between text-[10px] text-gray-500 font-mono">
+            <div class="flex justify-between text-[10px] text-gray-300 font-mono">
               <span>100 条 (宽距光条)</span>
               <span>600 条 (纳米高阶衍射)</span>
               <span>1200 条 (极细超密彩虹栅)</span>
@@ -1175,7 +1175,7 @@
               :step="0.05"
               :tooltip="false"
             />
-            <div class="flex justify-between text-[10px] text-gray-500 font-mono">
+            <div class="flex justify-between text-[10px] text-gray-300 font-mono">
               <span>1.10 (弱色散单色)</span>
               <span>1.65 (高透水晶三棱镜)</span>
               <span>2.50 (金刚石极高色散)</span>
@@ -1197,7 +1197,7 @@
               :step="500"
               :tooltip="false"
             />
-            <div class="flex justify-between text-[10px] text-gray-500 font-mono">
+            <div class="flex justify-between text-[10px] text-gray-300 font-mono">
               <span>2000 K (烛光炽红)</span>
               <span>6500 K (标准日光 D65)</span>
               <span>12000 K (天狼星高能蓝白)</span>
@@ -1219,7 +1219,7 @@
               :step="1"
               :tooltip="false"
             />
-            <div class="flex justify-between text-[10px] text-gray-500 font-mono">
+            <div class="flex justify-between text-[10px] text-gray-300 font-mono">
               <span>1 次 (直接漫反射)</span>
               <span>4 次 (多次焦散互射)</span>
               <span>8 次 (完全无偏电影全局光)</span>
@@ -1347,7 +1347,7 @@
             class="p-2.5 rounded-lg border text-xs transition-all flex flex-col justify-between"
             :class="spectrumSimulationStep >= idx + 1
               ? 'bg-amber-950/40 border-amber-500/60 text-amber-300'
-              : 'bg-slate-900/60 border-slate-800/80 text-gray-500'"
+              : 'bg-slate-900/60 border-slate-800/80 text-gray-300'"
           >
             <div class="font-bold mb-1 flex items-center gap-1">
               <span>{{ spectrumSimulationStep >= idx + 1 ? '✅' : '⏳' }}</span>
@@ -1363,7 +1363,7 @@
             <span class="text-amber-400 select-none">›</span>
             <span :class="log.color || 'text-gray-300'">{{ log.text }}</span>
           </div>
-          <div v-if="spectrumLogs.length === 0" class="text-gray-600 italic">
+          <div v-if="spectrumLogs.length === 0" class="text-gray-300 italic">
             等待启动推演... 点击上方【启动全流程光谱渲染推演】按键开始推演。
           </div>
         </div>
@@ -1394,7 +1394,7 @@
         </div>
 
         <div class="relative">
-          <pre class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-cyan-300 font-mono overflow-x-auto leading-relaxed max-h-96">{{ currentSpectrumScriptCode }}</pre>
+          <pre tabindex="0" class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-cyan-300 font-mono overflow-x-auto leading-relaxed max-h-96">{{ currentSpectrumScriptCode }}</pre>
           <button
             type="button"
             class="absolute top-3 right-3 px-2.5 py-1 rounded bg-slate-800/80 hover:bg-slate-700 text-[11px] text-gray-300 border border-slate-700 cursor-pointer transition-colors"
@@ -1485,7 +1485,7 @@
               <span class="text-cyan-400 font-mono font-bold">{{ shaderFpsBudget }} FPS (极速微秒响应)</span>
             </div>
             <n-slider aria-label="动态着色器帧率预算 (FPS) 滑杆" v-model:value="shaderFpsBudget" :min="30" :max="144" :step="1" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <div class="flex justify-between text-[10px] text-gray-300">
               <span>30 FPS 节能</span>
               <span>60 FPS 标准</span>
               <span>144 FPS 电竞极速</span>
@@ -1498,7 +1498,7 @@
               <span class="text-amber-400 font-mono font-bold">{{ superSampleFactor.toFixed(1) }}x (TSR 超采样)</span>
             </div>
             <n-slider aria-label="4K 超分抗锯齿采样倍率 (x) 滑杆" v-model:value="superSampleFactor" :min="1.0" :max="4.0" :step="0.5" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <div class="flex justify-between text-[10px] text-gray-300">
               <span>1.0x 原生</span>
               <span>2.0x 双倍超分</span>
               <span>4.0x 极意精细</span>
@@ -1511,7 +1511,7 @@
               <span class="text-purple-400 font-mono font-bold">{{ chromaticAberration.toFixed(2) }} (柯西色散)</span>
             </div>
             <n-slider aria-label="动态色差与以太辉光强度 滑杆" v-model:value="chromaticAberration" :min="0.05" :max="1.00" :step="0.05" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <div class="flex justify-between text-[10px] text-gray-300">
               <span>0.05 微弱色散</span>
               <span>0.35 柔和魔导</span>
               <span>1.00 强烈扭曲</span>
@@ -1524,7 +1524,7 @@
               <span class="text-emerald-400 font-mono font-bold">{{ pixelGridDensity }} Px (复古点阵)</span>
             </div>
             <n-slider aria-label="全息像素网格密度 (Grid) 滑杆" v-model:value="pixelGridDensity" :min="64" :max="512" :step="32" />
-            <div class="flex justify-between text-[10px] text-gray-500">
+            <div class="flex justify-between text-[10px] text-gray-300">
               <span>64 粗颗粒</span>
               <span>256 经典 SFC</span>
               <span>512 极细致像素</span>
@@ -1567,7 +1567,7 @@
           <div class="text-xl sm:text-2xl font-black text-cyan-400 font-mono mt-1">
             {{ frameTimeLatencyMs }} ms
           </div>
-          <div class="text-[10px] text-gray-500 mt-0.5">对应 {{ shaderFpsBudget }} FPS 预算</div>
+          <div class="text-[10px] text-gray-300 mt-0.5">对应 {{ shaderFpsBudget }} FPS 预算</div>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
@@ -1575,7 +1575,7 @@
           <div class="text-xl sm:text-2xl font-black text-amber-400 font-mono mt-1">
             {{ vramBandwidthMb }} MB
           </div>
-          <div class="text-[10px] text-gray-500 mt-0.5">VRAM 安全带宽</div>
+          <div class="text-[10px] text-gray-300 mt-0.5">VRAM 安全带宽</div>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
@@ -1583,7 +1583,7 @@
           <div class="text-xl sm:text-2xl font-black text-emerald-400 font-mono mt-1">
             {{ visualFidelityPct }}%
           </div>
-          <div class="text-[10px] text-gray-500 mt-0.5">SSIM 画面结构相似度</div>
+          <div class="text-[10px] text-gray-300 mt-0.5">SSIM 画面结构相似度</div>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
@@ -1591,7 +1591,7 @@
           <div class="text-sm sm:text-base font-black text-purple-400 font-mono mt-1 truncate">
             {{ panoramicTierBadge }}
           </div>
-          <div class="text-[10px] text-gray-500 mt-0.5">全息动态壁纸认证</div>
+          <div class="text-[10px] text-gray-300 mt-0.5">全息动态壁纸认证</div>
         </div>
       </div>
 
@@ -1661,7 +1661,7 @@
             </n-button>
           </div>
         </div>
-        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-[460px]">{{ currentPanoramicScriptCode }}</pre>
+        <pre tabindex="0" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed max-h-[460px]">{{ currentPanoramicScriptCode }}</pre>
       </div>
     </div>
 
@@ -1746,7 +1746,7 @@
                 <span class="font-mono text-cyan-400 font-bold">{{ archiveColorSaturation }}%</span>
               </div>
               <n-slider aria-label="原画色彩饱和度与动态色域 滑杆" v-model:value="archiveColorSaturation" :min="80" :max="160" :step="1" />
-              <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
+              <div class="flex justify-between text-[10px] text-gray-300 mt-0.5">
                 <span>80% (自然素雅)</span>
                 <span>120% (标准推荐)</span>
                 <span>160% (魔导极彩)</span>
@@ -1761,7 +1761,7 @@
                 <span class="font-mono text-amber-400 font-bold">{{ archiveHdrBloomThreshold.toFixed(2) }}</span>
               </div>
               <n-slider aria-label="高光 HDR 泛光扩散阈值 滑杆" v-model:value="archiveHdrBloomThreshold" :min="0.50" :max="3.00" :step="0.05" />
-              <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
+              <div class="flex justify-between text-[10px] text-gray-300 mt-0.5">
                 <span>0.50 (强光弥漫)</span>
                 <span>1.40 (电影级阈值)</span>
                 <span>3.00 (硬核克制)</span>
@@ -1776,7 +1776,7 @@
                 <span class="font-mono text-emerald-400 font-bold">{{ archiveCasSharpness.toFixed(2) }}</span>
               </div>
               <n-slider aria-label="纹理超分辨率锐化强度 (CAS) 滑杆" v-model:value="archiveCasSharpness" :min="0.00" :max="1.00" :step="0.05" />
-              <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
+              <div class="flex justify-between text-[10px] text-gray-300 mt-0.5">
                 <span>0.00 (无锐化柔焦)</span>
                 <span>0.45 (自适应中位)</span>
                 <span>1.00 (微米级细节)</span>
@@ -1791,7 +1791,7 @@
                 <span class="font-mono text-purple-400 font-bold">{{ archiveSnapshotDepth }} 份</span>
               </div>
               <n-slider aria-label="视觉归档历史快照留存深度 滑杆" v-model:value="archiveSnapshotDepth" :min="5" :max="50" :step="1" />
-              <div class="flex justify-between text-[10px] text-gray-500 mt-0.5">
+              <div class="flex justify-between text-[10px] text-gray-300 mt-0.5">
                 <span>5 份 (轻量缓存)</span>
                 <span>24 份 (标准编年史)</span>
                 <span>50 份 (全域溯源)</span>
@@ -1879,7 +1879,7 @@
             class="p-2.5 rounded-lg border text-center transition-all"
             :class="archiveSimulationStep >= idx + 1
               ? 'bg-indigo-950/40 border-indigo-500/60 text-indigo-300'
-              : 'bg-slate-950/60 border-slate-800 text-gray-500'"
+              : 'bg-slate-950/60 border-slate-800 text-gray-300'"
           >
             <div class="text-[10px] font-mono mb-1">STAGE 0{{ idx + 1 }}</div>
             <div class="text-xs font-bold text-white mb-0.5">{{ step.name }}</div>
@@ -1896,10 +1896,10 @@
 
       <!-- 源码展台与引擎驱动 (Godot 4.6 LTS) -->
       <div class="p-5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-4">
-        <div class="gal-badge-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
-          <div class="gal-badge-src-title flex items-center gap-2">
-            <span class="gal-godot-badge px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-xs font-mono font-bold">GODOT 4.6 LTS</span>
-            <h3 class="text-sm font-bold text-white">全息原画着色器与视觉归档核心架构源码</h3>
+        <div class="gal-badge-src-head flex flex-col xl:flex-row xl:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div class="gal-badge-src-title flex flex-wrap items-center gap-2 min-w-0 flex-1">
+            <span class="gal-godot-badge shrink-0 px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-xs font-mono font-bold">GODOT 4.6 LTS</span>
+            <h3 class="text-sm font-bold text-white [text-wrap:balance]">全息原画着色器与视觉归档核心架构源码</h3>
           </div>
           <div class="gal-badge-src-tabs flex items-center gap-2">
             <div class="gal-badge-src-strip flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
@@ -1937,7 +1937,7 @@
             </n-button>
           </div>
         </div>
-        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-indigo-300 overflow-x-auto leading-relaxed max-h-[460px]">{{ currentArchiveScriptCode }}</pre>
+        <pre tabindex="0" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-indigo-300 overflow-x-auto leading-relaxed max-h-[460px]">{{ currentArchiveScriptCode }}</pre>
       </div>
     </div>
 
@@ -1970,7 +1970,34 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onUnmounted } from 'vue'
+
+let isGalleryUnmounted = false
+const pendingTimeouts = new Set<ReturnType<typeof setTimeout>>()
+const pendingIntervals = new Set<ReturnType<typeof setInterval>>()
+const scheduleTimeout = (fn: () => void, ms: number) => {
+  const id = setTimeout(() => {
+    pendingTimeouts.delete(id)
+    if (!isGalleryUnmounted) fn()
+  }, ms)
+  pendingTimeouts.add(id)
+  return id
+}
+const waitMs = (ms: number) => new Promise<boolean>((resolve) => {
+  const id = setTimeout(() => {
+    pendingTimeouts.delete(id)
+    resolve(!isGalleryUnmounted)
+  }, ms)
+  pendingTimeouts.add(id)
+})
+onUnmounted(() => {
+  isGalleryUnmounted = true
+  pendingTimeouts.forEach(id => clearTimeout(id))
+  pendingTimeouts.clear()
+  pendingIntervals.forEach(id => clearInterval(id))
+  pendingIntervals.clear()
+})
+
 import { useMessage } from 'naive-ui'
 import { galleryList, type GalleryItem } from '../config/galleryConfig'
 import '@/vble/styles/core-interactions.css'
@@ -2215,7 +2242,7 @@ const copyGodotCode = async () => {
     await navigator.clipboard.writeText(textToCopy)
     copiedCode.value = true
     message.success(`已复制 ${fileName} 核心实机代码！`)
-    setTimeout(() => {
+    scheduleTimeout(() => {
       copiedCode.value = false
     }, 3000)
   } catch {
@@ -2679,7 +2706,7 @@ const simulateVolumetricRaymarching = () => {
     `[${ts}] ✨ 步进渲染解算完成！帧耗时 ${volumetricMetrics.value.latencyMs} ms，显存占用 ${volumetricMetrics.value.vramUsage} MB`
   ]
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     isSimulatingVolumetric.value = false
     message.success(`⚡ 体积雾光线步进演算完成！平均延迟 ${volumetricMetrics.value.latencyMs} ms`)
   }, 600)
@@ -2976,27 +3003,27 @@ const runSpectrumSimulation = async () => {
   }
 
   appendLog('[INIT] 启动全域超光速着色器与全光谱渲染管线...', 'text-amber-400 font-bold')
-  await new Promise(r => setTimeout(r, 400))
+  if (!(await waitMs(400))) return
 
   // Step 1
   spectrumSimulationStep.value = 1
   appendLog(`[STEP 1] 选定流派【${currentSpectrum.value.name}】，光栅密度 ${gratingDensity.value} 条/mm，柯西色散指数 ${dispersionIndex.value.toFixed(2)}。`, 'text-cyan-300')
-  await new Promise(r => setTimeout(r, 450))
+  if (!(await waitMs(450))) return
 
   // Step 2
   spectrumSimulationStep.value = 2
   appendLog(`[STEP 2] 时间序列降噪 TSR: ${temporalDenoiseTSR.value ? '已就绪' : '未开启'}；光敏性安全防护: ${photosensitiveAegis.value ? '已开启 (防过曝)' : '未开启'}。`, 'text-purple-300')
-  await new Promise(r => setTimeout(r, 450))
+  if (!(await waitMs(450))) return
 
   // Step 3
   spectrumSimulationStep.value = 3
   appendLog(`[STEP 3] 色温 ${colorTemperature.value} K 黑体辐射采样，光追反弹 ${rayBounceDepth.value} 次，辐射通量达 ${calculatedPhotonFlux.value.toLocaleString()} Lux！`, 'text-rose-400 font-bold')
-  await new Promise(r => setTimeout(r, 500))
+  if (!(await waitMs(500))) return
 
   // Step 4
   spectrumSimulationStep.value = 4
   appendLog(`[STEP 4] 显存零抖动锁相: 占用仅 ${calculatedVramUsage.value} MB，帧延迟 ${calculatedFrameLatency.value.toFixed(2)} ms，极速 ${Math.round(1000 / calculatedFrameLatency.value)} FPS！`, 'text-emerald-300')
-  await new Promise(r => setTimeout(r, 450))
+  if (!(await waitMs(450))) return
 
   // Step 5
   spectrumSimulationStep.value = 5
@@ -3263,6 +3290,7 @@ const runPanoramicSimulation = () => {
 
   let idx = 0
   const interval = setInterval(() => {
+    if (isGalleryUnmounted) { clearInterval(interval); pendingIntervals.delete(interval); return }
     if (idx < steps.length) {
       panoramicSimProgress.value = steps[idx].p
       panoramicSimStep.value = steps[idx].step
@@ -3270,10 +3298,12 @@ const runPanoramicSimulation = () => {
       idx++
     } else {
       clearInterval(interval)
+      pendingIntervals.delete(interval)
       isPanoramicSimulating.value = false
       message?.success('全景壁纸与着色器沙盘推演圆满成功！')
     }
   }, 250)
+  pendingIntervals.add(interval)
 }
 
 const exportPanoramicCert = () => {
@@ -3547,28 +3577,28 @@ const runVisualArchiveSimulation = () => {
     `[${new Date().toLocaleTimeString()}] 阶段 1: 原始原画色彩空间解码中 (Rec.2020 广色域映射: ${archiveRec2020Mapping.value ? '已开启' : '关闭'})`
   ]
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     archiveSimulationStep.value = 2
     archiveSimulationLogs.value.push(
       `[${new Date().toLocaleTimeString()}] 阶段 2: GPU 零拷贝 DMA 显存驻留通道同步完成 (吞吐节省: ${calculatedArchiveVramSaving.value}%)`
     )
   }, 250)
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     archiveSimulationStep.value = 3
     archiveSimulationLogs.value.push(
       `[${new Date().toLocaleTimeString()}] 阶段 3: AMD FSR CAS 自适应锐化滤波执行完毕 (锐化强度: ${archiveCasSharpness.value.toFixed(2)})`
     )
   }, 500)
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     archiveSimulationStep.value = 4
     archiveSimulationLogs.value.push(
       `[${new Date().toLocaleTimeString()}] 阶段 4: 时空频域隐形防伪水印嵌入完成 (验真可信度: ${calculatedArchiveAuthenticity.value}%)`
     )
   }, 750)
 
-  setTimeout(() => {
+  scheduleTimeout(() => {
     archiveSimulationStep.value = 5
     archiveSimulationLogs.value.push(
       `[${new Date().toLocaleTimeString()}] ✨ 阶段 5: 视觉归档历史快照封包完成 (留存深度: ${archiveSnapshotDepth.value} 份，色准: ${calculatedArchiveDeltaE.value} ΔE)`
@@ -3925,6 +3955,34 @@ const copyArchiveScript = () => {
     grid-column: 2;
     justify-self: start;
     white-space: nowrap;
+  }
+}
+
+/* 统一键盘焦点环、亮色警示次级按钮悬停对比度与减少动态效果支持 */
+.gallery-page :is(a, button, [role="button"], input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 3px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: light) {
+  .gallery-page :is(a, button, [role="button"], input, select, textarea, [tabindex="0"]):focus-visible {
+    outline-color: #0284c7;
+  }
+  .gallery-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover),
+  .gallery-page :deep(.n-button.n-button--warning-type.n-button--secondary:not(.n-button--disabled):hover :is(.n-button__content, .n-button__icon, .n-button__icon *)) {
+    color: #451a03 !important;
+    -webkit-text-fill-color: #451a03 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-page *,
+  .gallery-page *::before,
+  .gallery-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 </style>
