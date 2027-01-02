@@ -1,8 +1,8 @@
 [
  {
   "path": "CODEX_ANTIGRAVITY_OVERVIEW.md",
-  "title": "Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 23:02 上海时间）",
-  "bytes": 53112,
+  "title": "Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 23:08 上海时间）",
+  "bytes": 54638,
   "group": "本次整理",
   "codex": 0,
   "antigravity": 0,
@@ -462,7 +462,7 @@
  {
   "path": "docs/EXPLORATION_0102.md",
   "title": "旅途手札 · 三地试炼",
-  "bytes": 29285,
+  "bytes": 29803,
   "group": "docs",
   "codex": 1,
   "antigravity": 0,
@@ -912,7 +912,7 @@
  {
   "path": "docs/PROJECT_SCHEDULE.md",
   "title": "游戏开发总排期与需求记录",
-  "bytes": 234969,
+  "bytes": 235423,
   "group": "docs",
   "codex": 412,
   "antigravity": 222,
