@@ -223,6 +223,44 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-jan02-2131-wayside-query',
+    version: 'game-2027-01-02',
+    date: '2027-01-02',
+    title: '一代 01-02 21:31：独立手札补齐四处街巷支线查询，桌面排期新增批量开发记录',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🛠️',
+    tagType: 'info',
+    description: '依据 codex/exploration-20270102 在 2027-01-02 21:31:58（上海时间）的提交 4672a1899「在独立手札接入四处街巷支线的路线与回访查询」整理。该提交接在已记录的 97af9e699 之后。同时记录桌面 docs/PROJECT_SCHEDULE.md 在 21:32 新增的未提交排期行。',
+    highlights: [
+      '独立手札的 M 地图补齐补伞院、影偶台、涌泉坳、轮休室。按各自原地图 GATE、坐标和事件表显示入口、交谈与收尾顺序、返程，按 decision 目标区分两种回访。四处仅供查询，保留原三地九关。',
+      '文档记录核对四处实际脚本与 docs/WAYSIDE_STORIES.md；无头和 Metal 480×520 通过七地 28 点位命中及不重叠、21 页路线、14 个结局、42 段回访与原九关回归。逐张检查新增四图。未走正式游戏。',
+      '桌面 docs/PROJECT_SCHEDULE.md 新增一行「一 · 批量开发（01-02～01-04 视听接入与 01-05～01-08 功能收口）」，负责人为 Antigravity。该行写明 Batch 1–11 每 3 分钟定时推进至 00:00，并记录视听、循环、信号清理和存档诊断探针。验收栏写明相关审计与无头编译验证已通过，待真机窗口试听与后续定时收尾。该行尚未提交。configs/ 与 player_manual.json 无变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
+    id: 'up-game-v1-jan02-2128-visit-scroll',
+    version: 'game-2027-01-02',
+    date: '2027-01-02',
+    title: '一代 01-02 21:28：回访预览支持长文滚动，桌面补工作台音效与探索音频诊断',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🛠️',
+    tagType: 'info',
+    description: '依据 codex/exploration-20270102 在 2027-01-02 21:28:31（上海时间）的提交 97af9e699「让回访预览支持长文滚动并隔离缺失的分支内容」整理。该提交接在已记录的 7e4e184cc 之后。同时记录桌面 antigravity/starlight-academy-20261215 在 21:29 的未提交改动。',
+    highlights: [
+      '可选回访提示或对白缺失时仅标注缺段，缺选项名显示分支编号。超长标题在正文完整展示，正文支持滚轮、Page Up / Down、Home / End。切换分支回到顶部，底部按钮固定。',
+      '文档记录用内存副本模拟缺项、24 行标题和 900 字正文。无头和 Metal 480×520 窗口通过，检查末段完整显示、切换复位、另一分支可读及九关回归。正式数据未修改。下一步写明对照 docs/WAYSIDE_STORIES.md 与实际地图，核对补伞院、影偶台、涌泉坳、轮休室在独立手札的路线查询缺口。',
+      '桌面目录 HEAD 仍是 cab28a514，21:29 核对时有 57 个尚未提交的改动文件（515 行新增、40 行删除）。21:29 又改了 field_workbench.gd 与 save_diagnostics_panel.gd：工作台在制作条件变化、制作成功和切换配方固定时补音效，退出时断开库存变化信号；存档诊断面板增加探索音频覆盖检查。这些改动尚未提交，也没有附带验证记录。configs/ 与 player_manual.json 无变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-jan02-2122-map-and-desktop-audio',
     version: 'game-2027-01-02',
     date: '2027-01-02',

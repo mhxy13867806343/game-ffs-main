@@ -1,4 +1,4 @@
-# Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 21:26 上海时间）
+# Codex 与 Google Antigravity 开发文档总览（截至 2027-01-02 21:32 上海时间）
 
 本页根据用户 Mac 上的游戏仓库 `godot-2d-turn-based` 只读核对整理。所有分支名、提交号、文件名与数字均取自该仓库的 git 记录和文档原文；本页不补充原文没有的数值。原仓库未被修改。
 
@@ -16,7 +16,7 @@
 | 项目 | 记录 |
 |---|---|
 | 分支 | `codex/exploration-20270102`（独立工作树 `~/.codex/worktrees/explore-0102/godot-2d-turn-based`） |
-| 最新提交 | `7e4e184cc`，2027-01-02 21:25:36 +0800，「为独立方位图增加按需开启的六条支线回访预览」 |
+| 最新提交 | `4672a1899`，2027-01-02 21:31:58 +0800，「在独立手札接入四处街巷支线的路线与回访查询」 |
 | 基线 | `cab28a514`（桌面当前分支 `antigravity/starlight-academy-20261215` 的顶端） |
 | 改动文件 | 新增 `docs/EXPLORATION_0102.md`、`tools/exploration_0102/challenge.gd`、`tools/exploration_0102/run.sh`、`tools/exploration_0102/site_map.gd`、`tools/exploration_0102/kiln_check.gd`、`tools/exploration_0102/survey_check.gd`、`tools/exploration_0102/water_check.gd`、`tools/exploration_0102/water_hint.gd`；`docs/PROJECT_SCHEDULE.md` 末尾追加 1 行 |
 | 约束 | 原文：「仅在 codex/exploration-20270102 工作，不合并、不推送。」「单线程每 3 分钟更新，上海时间 01-03 00:00 停止。」 |
@@ -36,6 +36,8 @@
 | `8102747c3` | 21:19:14 | 按两旗距离修正雪尺坪方向提示并逐格验证读数 |
 | `da94734d5` | 21:22:28 | 允许在首关独立查阅三地现场方位和往返路线 |
 | `7e4e184cc` | 21:25:36 | 为独立方位图增加按需开启的六条支线回访预览 |
+| `97af9e699` | 21:28:31 | 让回访预览支持长文滚动并隔离缺失的分支内容 |
+| `4672a1899` | 21:31:58 | 在独立手札接入四处街巷支线的路线与回访查询 |
 
 `docs/EXPLORATION_0102.md` 各轮记录摘要（原文见源文档库）：
 
@@ -50,6 +52,8 @@
 - **21:19** 雪尺坪改按两旗距离差与和选一步（旧提示只看西旗，三关候选方向中有 12 个越界、28 个使目标更远），提交未命中才提示方向和下一格两旗读数。以出题格为独立参照，从 75 个起点按界面文字用方向键共走 240 步，每步到目标距离减一且读数与预报一致；九关无头与 Metal 窗口通过（可用 `tools/exploration_0102/run.sh --check-window` 复现 480×520 窗口回归）。
 - **21:22** 从首关按 M 即可查阅全部三地，点地点标签或按左右方括号切换，H 查看所选地点的入口、现场与返程，再按一次回到点位；切换只替换地图，关卡及复练权限保持原样。无头与 Metal 480×520 通过首关查三地、九页路线、首尾循环、鼠标返回点位、焦点与关卡恢复及九关回归。
 - **21:25** 地图按 V 打开结局预览，按 1 或 2 查看对应的回访提示、两位人物及操作台变化（对照正式面板 `choices[0]` 对应 `first`、`choices[1]` 对应 `second`），分支标题独立于焦点，Esc/V 回地图、切换地点自动隐藏、M 返回练习，未调用剧情或存档系统。无头与 Metal 小窗口覆盖六条分支、18 段内容、关闭隐藏和九关回归。下一步：处理可选回访信息缺项或过长时的局部降级显示。
+- **21:28** 可选回访提示或对白缺失时仅标注缺段，缺选项名显示分支编号。超长标题在正文完整展示，正文支持滚轮、Page Up / Down、Home / End。用内存副本模拟缺项、24 行标题和 900 字正文。无头和 Metal 480×520 窗口通过。正式数据未修改。
+- **21:31** 独立手札的 M 地图补齐补伞院、影偶台、涌泉坳、轮休室。四处仅供查询，保留原三地九关。无头和 Metal 480×520 通过七地 28 点位、21 页路线、14 个结局、42 段回访与原九关回归。
 
 运行方式（原文）：在独立工作树根目录运行 `tools/exploration_0102/run.sh`，可通过 GODOT 指定 Godot 4.6.3。启动时临时复制正式试算规则和工作坊配置，退出后移除临时项目。鼠标点选，按各关目标提交。练习不读取存档，不发放正式奖励。
 
@@ -57,12 +61,12 @@
 
 - 桌面当前分支 `antigravity/starlight-academy-20261215`，顶端 `cab28a514`（2026-12-31 09:22:37 +0800）：「chore(sync): integrate 2026-12-30 Gen-1 code, Codex 00-32 fixes, QoL/i18n/UI polish, and docs (exclude heavy PNG blobs & test scripts)」。
 - 2026-12-30 的整合波次记录在 `docs/ANTIGRAVITY_TO_CODEX_HANDOFF_2026-12-30.md`：上午 Waves 1–16（UI 皮肤、F9/F12 改键、退出泄漏清理、三语对齐、无损 PNG 优化等），下午段 Waves 17–25（AF1–AF10，分支 `antigravity/afternoon-20261230`，工具单测、皮肤/防闪烁/信号清理）。交接台账记载下午段无损 PNG 压缩 62,103,085 字节（约 62.10 MB），全天累计 90,660,866 字节（约 90.66 MB）。
-- 截至 21:25 核对，桌面工作区共有 55 个尚未提交的改动文件（491 行新增、36 行删除），包括 27 个 `gdscripts/scene/ui/**/*.gd` 界面脚本（前 9 个接入 UI 皮肤配色、菜单音效与防闪烁，后续 13 个补充 `_exit_tree()` 信号断开清理，`mini_bgm_capsule.gd` 改为复制音频副本启用循环并将音量对齐至 `-7.0 dB`）、23 个 `gdscripts/scene/world/*.gd` 世界探索脚本（新增 `_exit_tree()` 断开 `StoryManager.story_changed` 等信号清理）、2 个战斗脚本（`djinn_battle.gd` 与 `battle_scene_actions.gd`，补充合体领悟升级音效及炼金调合音效）、`gdscripts/autoload/audio_manager.gd`（补充 `mix_`/`fusion_`/`tech_`/`blue_` 前缀魔法音效分发）、`json/maps/exploration_audio.json`（探索音频映射补充，+45 行）以及 `docs/PROJECT_SCHEDULE.md` 追加的 2027-01-02 Codex 世界探索独立开发一行。`docs/EXPLORATION_0102.md` 写明 cave_station_panel、djinn_panel、dungeon_step_panel 是「桌面正在改」的文件，Codex 侧避开它们。这些改动尚未提交，因此没有提交号。
-
-- 截至 21:26 核对，桌面工作区共有 56 个尚未提交的改动文件（496 行新增、40 行删除），包括 10 个 UI/战斗脚本（`cave_station_panel.gd`、`djinn_panel.gd`、`dungeon_step_panel.gd`、`dream_chapter.gd`、`snow_letter_panel.gd`、`partyMenu/team_equipment_panel.gd`、`textScroll/journey_card_panel.gd`、`coliseum/ai_tech_duel_panel.gd`、`coliseum/bp_exchange_panel.gd`、`scene/battle/battleScene/djinn_battle.gd`，主要接入 UI 皮肤配色、菜单与战斗音效）、23 个 `gdscripts/scene/world/*.gd` 世界探索脚本（新增 `_exit_tree()` 断开 `StoryManager.story_changed` 等信号清理）、`json/maps/exploration_audio.json`（探索音频映射补充，+45 行）以及 `docs/PROJECT_SCHEDULE.md` 追加的 2027-01-02 Codex 世界探索独立开发一行。`docs/EXPLORATION_0102.md` 写明 cave_station_panel、djinn_panel、dungeon_step_panel 是「桌面正在改」的文件，Codex 侧避开它们。这些改动尚未提交，因此没有提交号。
+- 截至 21:29 核对，桌面工作区共有 57 个尚未提交的改动文件（515 行新增、40 行删除），包括 27 个 `gdscripts/scene/ui/**/*.gd` 界面脚本（前 9 个接入 UI 皮肤配色、菜单音效与防闪烁，后续 13 个补充 `_exit_tree()` 信号断开清理，`mini_bgm_capsule.gd` 改为复制音频副本启用循环并将音量对齐至 `-7.0 dB`）、23 个 `gdscripts/scene/world/*.gd` 世界探索脚本（新增 `_exit_tree()` 断开 `StoryManager.story_changed` 等信号清理）、2 个战斗脚本（`djinn_battle.gd` 与 `battle_scene_actions.gd`，补充合体领悟升级音效及炼金调合音效）、`gdscripts/autoload/audio_manager.gd`（补充 `mix_`/`fusion_`/`tech_`/`blue_` 前缀魔法音效分发）、`json/maps/exploration_audio.json`（探索音频映射补充，+45 行）以及 `docs/PROJECT_SCHEDULE.md` 追加的 2027-01-02 Codex 世界探索独立开发一行。`docs/EXPLORATION_0102.md` 写明 cave_station_panel、djinn_panel、dungeon_step_panel 是「桌面正在改」的文件，Codex 侧避开它们。 21:26 又改了 abyss_trade_style.gd，默认金色描边、正文色和面板底色、边框色改为读取皮肤色。21:29 又改了 field_workbench.gd 与 save_diagnostics_panel.gd：工作台补制作相关音效并在退出时断开库存变化信号；存档诊断面板增加探索音频覆盖检查。这些改动尚未提交，因此没有提交号。
 
 
-- 21:13 之后桌面又有未提交改动。`gdscripts/autoload/audio_manager.gd`（21:17:09）为 `mix_`、`fusion_`、`tech_`、`blue_` 前缀分别分发炼金调合、合体技、职业特技和青魔法音效。`gdscripts/scene/battle/battleScene/battle_scene_actions.gd`（21:17:09）在合体领悟闪光时，非无头且存在 `play_level_up` 时播放升级音效；炼金调合成功且非无头时播放 `bubble_replenish.mp3`。`gdscripts/scene/ui/mini_bgm_capsule.gd`（21:20:38）复制独立音频副本后，对 MP3 或 Ogg 启用循环，播放音量由 -2.0 改为 -7.0，注释写明不改动导入共享资源，音量与探索 BGM 基准对齐。21:23:07 又改了 academy_ui_theme.gd、soundtrack_jukebox_panel.gd、qol_v1_fireworks_festival_panel.gd 和 qol_v1_soundtrack_mood_panel.gd：播放前复制独立音频副本，并对 MP3 或 Ogg 启用循环。21:26:08 又改了 abyss_trade_style.gd：金色描边、正文色，以及默认面板底色和边框色改为通过 UiSkinThemeSystem.resolve_color 读取皮肤色。这些改动尚未提交，也没有附带验证记录。
+- 21:13 之后桌面又有未提交改动。`gdscripts/autoload/audio_manager.gd`（21:17:09）为 `mix_`、`fusion_`、`tech_`、`blue_` 前缀分别分发炼金调合、合体技、职业特技和青魔法音效。`gdscripts/scene/battle/battleScene/battle_scene_actions.gd`（21:17:09）在合体领悟闪光时，非无头且存在 `play_level_up` 时播放升级音效；炼金调合成功且非无头时播放 `bubble_replenish.mp3`。`gdscripts/scene/ui/mini_bgm_capsule.gd`（21:20:38）复制独立音频副本后，对 MP3 或 Ogg 启用循环，播放音量由 -2.0 改为 -7.0，注释写明不改动导入共享资源，音量与探索 BGM 基准对齐。21:23:07 又改了 academy_ui_theme.gd、soundtrack_jukebox_panel.gd、qol_v1_fireworks_festival_panel.gd 和 qol_v1_soundtrack_mood_panel.gd：播放前复制独立音频副本，并对 MP3 或 Ogg 启用循环。21:26:08 又改了 abyss_trade_style.gd：金色描边、正文色，以及默认面板底色和边框色改为通过 UiSkinThemeSystem.resolve_color 读取皮肤色。21:29:06 又改了 field_workbench.gd 与 save_diagnostics_panel.gd：工作台补制作相关音效并在退出时断开库存变化信号；存档诊断面板增加探索音频覆盖检查。这些改动尚未提交，也没有附带验证记录。
+
+- 21:32 桌面 docs/PROJECT_SCHEDULE.md 新增未提交排期行「一 · 批量开发（01-02～01-04 视听接入与 01-05～01-08 功能收口）」，负责人为 Antigravity。
 
 ## 四、此前网站尚未收录的 Codex / Antigravity 文档
 
