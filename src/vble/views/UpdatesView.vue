@@ -223,6 +223,26 @@ interface UpdateRecord {
 
 const updateList: UpdateRecord[] = [
   {
+    id: 'up-game-v1-jan02-2107-exploration-return-guide',
+    version: 'game-2027-01-02',
+    date: '2027-01-02',
+    title: '一代 01-02 21:10：三地试炼补全现场与返程指引，并增加现场方位图',
+    category: 'system',
+    categoryName: '一代游戏开发进度',
+    icon: '🛠️',
+    tagType: 'info',
+    description: '依据 codex/exploration-20270102 在 2027-01-02 21:07 至 21:10（上海时间）的提交整理。21:07 为 852637a49「补全三地试炼现场与返程指引并验证翻页保留试算」，21:10 为 6f75b2307「为三地试炼增加可切换的现场方位图和点位查询」。二者接在已记录的 4386517da 之后。',
+    highlights: [
+      'H 或按钮依次切换入口、现场、返程和操作。现场按委托人、搭档、操作台、回访排列。返程区分支线南口、原地点落脚点与返回大陆的位置。',
+      '文档记录无头及 Metal 480×520 窗口均在三类试算中途翻页，检查读数与历史不变后继续完成。九关及三类复练通过。',
+      '临时副本模拟支线错配、缺失 WORLD_RETURN、坐标非数字，三项均报出对应地图并以 1 退出，无脚本异常。文档写明未改正式地图或走正式游戏路线。下一步是增加可切换的现场方位图。',
+      '21:10 提交 6f75b2307 新增 tools/exploration_0102/site_map.gd。M 或「地图」查看三地现场方位。按 1–4 或点击查看委托人、搭档、操作台、南口的名称、位置与用途。M、Esc 或返回按钮关闭，恢复原焦点和试算。按坐标等比缩放，示意图不代表通行路径。文档记录 Godot 无头和 480×520 Metal 窗口通过三图 12 个点位、键鼠开关、试算隔离及九关回归，并逐张核对三图渲染，名称与按钮无重叠。只改独立工具。21:07 提交改了 docs/EXPLORATION_0102.md 和 tools/exploration_0102/challenge.gd。桌面目录随后又出现未提交改动：gdscripts/scene/world/ 下 23 个脚本在退出或退役时断开已连接的信号。其中 north_cave_visit.gd 与 wind_altar_visit.gd 断开剧情、背包、模式、加载失败和场景切换信号；oni_orochi_overworld_visual.gd 的王座节点断开 story_changed；tavern_vintage_intel.gd 在退役时改为调用 _retire()，并断开剧情、模式和场景切换信号；hunter_crystal_hunt.gd 断开视口尺寸信号；village_treasure_hint.gd 断开剧情和模式信号；其余多为退出时断开 StoryManager.story_changed。configs/ 与 player_manual.json 无变化。',
+    ],
+    relatedLinks: [
+      { label: '一代开发进度纪要', path: '/vble/v1-progress', icon: '📗' }
+    ],
+  },
+  {
     id: 'up-game-v1-jan02-2101-exploration-trial',
     version: 'game-2027-01-02',
     date: '2027-01-02',
