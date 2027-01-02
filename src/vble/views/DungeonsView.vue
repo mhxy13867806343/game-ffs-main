@@ -2223,6 +2223,8 @@
             <!-- 队伍探查配置 -->
             <div class="p-3 bg-slate-950 rounded-lg border border-slate-800 space-y-1.5 text-xs">
               <div class="text-gray-400 font-bold text-[11px] mb-1">探险先锋阵容特质感知：</div>
+              <div class="party-traits-scroll overflow-x-auto max-w-full min-w-0" tabindex="0" role="region" aria-label="探险先锋阵容特质感知">
+              <div class="party-traits-list space-y-1.5">
               <div class="flex justify-between items-center">
                 <span class="text-gray-300">🗡️ 巴兹 (骑士):</span>
                 <span class="font-mono text-cyan-400">重盾破击 / 机关顶防</span>
@@ -2238,6 +2240,8 @@
               <div class="flex justify-between items-center">
                 <span class="text-gray-300">🔮 可露儿 (风水士):</span>
                 <span class="font-mono text-emerald-400">轻足陷阱免除 (Light Step)</span>
+              </div>
+              </div>
               </div>
             </div>
           </div>
@@ -2281,12 +2285,12 @@
 
           <!-- 隐秘通道探索板 -->
           <div class="p-3 bg-slate-950 rounded-lg border border-purple-500/30 space-y-2 text-xs">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-white flex items-center gap-1.5">
-                <span>🚪</span>
-                <span>暗墙隐秘通道探知</span>
+            <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-1.5">
+              <span class="font-bold text-white flex items-center gap-1.5 min-w-0 max-w-full">
+                <span class="shrink-0">🚪</span>
+                <span class="secret-passage-heading min-w-0">暗墙隐秘通道探知</span>
               </span>
-              <n-tag size="tiny" :type="secretPassageFound ? 'success' : 'default'">
+              <n-tag class="self-start sm:self-auto shrink-0" size="tiny" :type="secretPassageFound ? 'success' : 'default'">
                 {{ secretPassageFound ? '✨ 暗道已定位' : '🧱 未探明暗壁' }}
               </n-tag>
             </div>
@@ -5583,6 +5587,23 @@ const reefTestCases = [
 </script>
 
 <style scoped>
+.party-traits-list > div {
+  gap: 0.5rem;
+}
+.party-traits-list > div > span {
+  white-space: nowrap;
+}
+@media (max-width: 639px) {
+  .party-traits-list {
+    min-width: 380px;
+  }
+}
+.secret-passage-heading {
+  text-wrap: balance;
+  line-height: 1.5;
+}
+
+
 /* 640–860px：完整分页器（前缀统计 + 页码 + 每页条数 + 跳页）总宽超出内容区，640px 时前缀与跳页输入框被挤出视口；允许分页器换行并居中 */
 @media (min-width: 640px) and (max-width: 860px) {
   .n-pagination {

@@ -2382,9 +2382,9 @@
       <!-- Godot 4.6 LTS 实机驱动源码展台 -->
       <div class="bg-slate-900/80 p-4 sm:p-5 rounded-xl border border-slate-800 space-y-3 relative z-10">
         <div class="studio-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2">
-          <div class="flex items-center gap-2">
-            <span class="text-sm font-bold text-gray-200">Godot 4.6 LTS 实机引擎源码架构展台</span>
-            <n-tag size="tiny" type="warning" round>RefCounted 零开销架构</n-tag>
+          <div class="mythic-src-title flex flex-col items-start sm:flex-row sm:flex-wrap sm:items-center gap-2 min-w-0 max-w-full">
+            <span class="vehicle-source-heading text-sm font-bold text-gray-200 min-w-0 max-w-full">Godot 4.6 LTS 实机引擎源码架构展台</span>
+            <n-tag size="tiny" type="warning" round class="mythic-src-badge">RefCounted 零开销架构</n-tag>
           </div>
           <div class="studio-src-tabs src-tabs-row flex items-center gap-2">
             <div role="tablist" aria-label="神话载具推进脚本切换" class="src-tabs-strip flex rounded-lg bg-slate-950 p-1 border border-slate-800">
@@ -2604,9 +2604,9 @@
           <div class="text-[10px] text-gray-300 mt-0.5">重力泡稳定度</div>
         </div>
 
-        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
+        <div class="min-w-0 p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
           <div class="text-[11px] text-gray-400">星舰航行家认证评级</div>
-          <div class="text-sm sm:text-base font-black text-purple-400 font-mono mt-1 truncate">
+          <div class="certification-label text-sm sm:text-base font-black text-purple-400 font-mono mt-1">
             {{ warpDriveTierBadge }}
           </div>
           <div class="text-[10px] text-gray-300 mt-0.5">全域星舰动力标准</div>
@@ -2638,10 +2638,10 @@
 
       <!-- Godot 4.6 LTS 源码展台 (3 Tabs) -->
       <div class="p-5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-4">
-        <div class="sub-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
-          <div class="sub-src-title flex items-center gap-2">
+        <div class="sub-src-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3 min-w-0">
+          <div class="sub-src-title flex flex-col items-start sm:flex-row sm:items-center gap-2 min-w-0 max-w-full">
             <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-xs font-mono font-bold">GODOT 4.6 LTS</span>
-            <h3 class="text-sm font-bold text-white">时空曲率跃迁驱动与巡航引擎源码展台</h3>
+            <h3 class="vehicle-source-heading text-sm font-bold text-white min-w-0 max-w-full">时空曲率跃迁驱动与巡航引擎源码展台</h3>
           </div>
           <div class="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
             <div tabindex="0" role="tablist" aria-label="时空跃迁驱动脚本切换" class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-800 overflow-x-auto max-w-full min-w-0">
@@ -5072,6 +5072,46 @@ const vol06AcceptanceList = [
 </script>
 
 <style scoped>
+.vehicle-source-heading {
+  white-space: normal;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  line-height: 1.5;
+}
+@media (max-width: 639px) {
+  .sub-src-title > h3.vehicle-source-heading {
+    font-size: 13px;
+    letter-spacing: normal;
+    width: 100%;
+  }
+}
+.certification-label {
+  max-width: 100%;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  line-height: 1.5;
+}
+.sub-src-title > span:first-child {
+  max-width: 100%;
+  overflow: visible;
+  text-overflow: clip;
+}
+.mythic-src-title .mythic-src-badge {
+  max-width: 100%;
+  height: auto;
+  min-height: 20px;
+}
+.mythic-src-title :deep(.n-tag__content) {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+
+
 .text-glow-amber {
   text-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
 }

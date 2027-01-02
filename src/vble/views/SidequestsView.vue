@@ -1731,7 +1731,7 @@
       <!-- 双核心工坊阵列 -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- 栏 1: 发掘调配与参数调谐 (5 cols) -->
-        <div class="lg:col-span-5 p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-4 flex flex-col justify-between">
+        <div class="lg:col-span-5 min-w-0 p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-4 flex flex-col justify-between">
           <div class="space-y-3.5">
             <div class="flex items-center justify-between text-xs font-bold border-b border-slate-800 pb-2">
               <span class="text-amber-300 flex items-center gap-1.5">
@@ -1885,12 +1885,12 @@
                 紧急撤回探险队
               </n-button>
             </div>
-            <div class="flex items-center gap-2">
-              <n-button size="small" secondary type="info" class="flex-1" @click="exportTreasureHuntCert">
+            <div class="treasure-cert-actions flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 min-w-0 max-w-full">
+              <n-button size="small" secondary type="info" class="flex-1 min-w-0 max-w-full w-full sm:w-auto" @click="exportTreasureHuntCert">
                 <template #icon><span>📜</span></template>
                 导出寻宝勘探证书
               </n-button>
-              <n-button size="small" secondary class="flex-1" @click="copyTreasureHuntChain">
+              <n-button size="small" secondary class="flex-1 min-w-0 max-w-full w-full sm:w-auto" @click="copyTreasureHuntChain">
                 <template #icon><span>🔗</span></template>
                 复制勘探参数
               </n-button>
@@ -1902,11 +1902,11 @@
         <div class="lg:col-span-7 space-y-4">
           <!-- 发掘实时进度与阶段展台 -->
           <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3">
-            <div class="flex items-center justify-between text-xs font-bold border-b border-slate-800 pb-2">
-              <span class="text-cyan-300 flex items-center gap-1.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs font-bold border-b border-slate-800 pb-2">
+              <span class="text-cyan-300 flex items-center gap-1.5 min-w-0">
                 <span>📡</span> 地脉发掘深潜进度与时序
               </span>
-              <span class="font-mono font-bold" :class="excavationProgress === 100 ? 'text-emerald-400' : 'text-amber-400'">
+              <span class="font-mono font-bold min-w-0" :class="excavationProgress === 100 ? 'text-emerald-400' : 'text-amber-400'">
                 {{ excavationProgress }}% · {{ currentExcavationPhaseTitle }}
               </span>
             </div>
@@ -2646,9 +2646,9 @@
           <div class="text-[10px] text-gray-300 mt-0.5">含双倍防空箱加权</div>
         </div>
 
-        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
+        <div class="min-w-0 p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
           <div class="text-[11px] text-gray-400">传奇冒险家认证评级</div>
-          <div class="text-sm sm:text-base font-black text-purple-400 font-mono mt-1 truncate">
+          <div class="certification-label text-sm sm:text-base font-black text-purple-400 font-mono mt-1">
             {{ epochQuestTierBadge }}
           </div>
           <div class="text-[10px] text-gray-300 mt-0.5">跨纪元因果链规范</div>
@@ -4501,6 +4501,34 @@ const simChocoboRaceOdds = computed(() => {
 </script>
 
 <style scoped>
+.certification-label {
+  max-width: 100%;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  line-height: 1.5;
+}
+
+@media (max-width: 639px) {
+  .treasure-cert-actions :deep(.n-button) {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 28px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    flex: 0 0 auto;
+  }
+  .treasure-cert-actions :deep(.n-button__content) {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
 
 /* 移动端：多列表格保持列宽并在容器内横向滚动，避免列被挤窄 */
 @media (max-width: 767px) {
